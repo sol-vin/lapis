@@ -7282,6 +7282,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Godot/Projection" data-name="godot::projection">
+      <a href="../Godot/Projection.html">Projection</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Godot/ProjectSettings" data-name="godot::projectsettings">
       <a href="../Godot/ProjectSettings.html">ProjectSettings</a>
       
@@ -10244,6 +10249,11 @@
   
   <li class=" current" data-id="lapis/Godot/Variant" data-name="godot::variant">
       <a href="../Godot/Variant.html">Variant</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Godot/VariantPackArena" data-name="godot::variantpackarena">
+      <a href="../Godot/VariantPackArena.html">VariantPackArena</a>
       
     </li>
   
@@ -13733,12 +13743,27 @@ unboxing for primitive and engine math types.</p>
       </li>
     
       <li class="entry-summary">
+        <a href="#new%28val%3AGodotArray%28T%29%29forallT-class-method" class="signature"><strong>.new</strong>(val : GodotArray(T)) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28val%3AArray%28T%29%29forallT-class-method" class="signature"><strong>.new</strong>(val : Array(T)) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28val%3AHash%28K%2CV%29%29forallK%2CV-class-method" class="signature"><strong>.new</strong>(val : Hash(K, V)) forall K, V</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#new%28raw%3AVariantValue%3Dnil%29-class-method" class="signature"><strong>.new</strong>(raw : VariantValue = <span class="n">nil</span>)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#new%28val%3AVariant%29%3AVariant-class-method" class="signature"><strong>.new</strong>(val : Variant) : Variant</a>
+        <a href="#new%28val%3AVariant%29-class-method" class="signature"><strong>.new</strong>(val : Variant)</a>
         
       </li>
     
@@ -13772,6 +13797,11 @@ unboxing for primitive and engine math types.</p>
         
       </li>
     
+      <li class="entry-summary">
+        <a href="#new%28val%3ANodePath%29-class-method" class="signature"><strong>.new</strong>(val : NodePath)</a>
+        
+      </li>
+    
   </ul>
 
 
@@ -13799,7 +13829,7 @@ unboxing for primitive and engine math types.</p>
       </li>
     
       <li class="entry-summary">
-        <a href="#value_to_arg%28val%29%3ALibBridge%3A%3AVariantArg-class-method" class="signature"><strong>.value_to_arg</strong>(val) : LibBridge::VariantArg</a>
+        <a href="#value_to_arg%28val%2Carena%3AVariantPackArena%7CNil%3Dnil%2Celem_vtype_override%3AInt32%3D0%29%3ALibBridge%3A%3AVariantArg-class-method" class="signature"><strong>.value_to_arg</strong>(val, arena : VariantPackArena | Nil = <span class="n">nil</span>, elem_vtype_override : Int32 = <span class="n">0</span>) : LibBridge::VariantArg</a>
         
       </li>
     
@@ -13845,7 +13875,27 @@ unboxing for primitive and engine math types.</p>
       </li>
     
       <li class="entry-summary">
+        <a href="#array%3F%3ABool-instance-method" class="signature"><strong>#array?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_a%3AGodotArray%28Variant%29-instance-method" class="signature"><strong>#as_a</strong> : GodotArray(Variant)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#as_aabb%3AAABB-instance-method" class="signature"><strong>#as_aabb</strong> : AABB</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_array%3AGodotArray%28Variant%29-instance-method" class="signature"><strong>#as_array</strong> : GodotArray(Variant)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_array_of%28type%3AT.class%29%3AGodotArray%28T%29forallT-instance-method" class="signature"><strong>#as_array_of</strong>(type : <span class="t">T</span>.<span class="k">class</span>) : GodotArray(T) forall T</a>
         
       </li>
     
@@ -13925,7 +13975,62 @@ unboxing for primitive and engine math types.</p>
       </li>
     
       <li class="entry-summary">
+        <a href="#as_packed_byte_array%3APackedByteArray-instance-method" class="signature"><strong>#as_packed_byte_array</strong> : PackedByteArray</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_color_array%3APackedColorArray-instance-method" class="signature"><strong>#as_packed_color_array</strong> : PackedColorArray</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_float32_array%3APackedFloat32Array-instance-method" class="signature"><strong>#as_packed_float32_array</strong> : PackedFloat32Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_float64_array%3APackedFloat64Array-instance-method" class="signature"><strong>#as_packed_float64_array</strong> : PackedFloat64Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_int32_array%3APackedInt32Array-instance-method" class="signature"><strong>#as_packed_int32_array</strong> : PackedInt32Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_int64_array%3APackedInt64Array-instance-method" class="signature"><strong>#as_packed_int64_array</strong> : PackedInt64Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_string_array%3APackedStringArray-instance-method" class="signature"><strong>#as_packed_string_array</strong> : PackedStringArray</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_vector2_array%3APackedVector2Array-instance-method" class="signature"><strong>#as_packed_vector2_array</strong> : PackedVector2Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_vector3_array%3APackedVector3Array-instance-method" class="signature"><strong>#as_packed_vector3_array</strong> : PackedVector3Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_vector4_array%3APackedVector4Array-instance-method" class="signature"><strong>#as_packed_vector4_array</strong> : PackedVector4Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#as_plane%3APlane-instance-method" class="signature"><strong>#as_plane</strong> : Plane</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_projection%3AProjection-instance-method" class="signature"><strong>#as_projection</strong> : Projection</a>
         
       </li>
     
@@ -13941,6 +14046,11 @@ unboxing for primitive and engine math types.</p>
     
       <li class="entry-summary">
         <a href="#as_rect2i%3ARect2i-instance-method" class="signature"><strong>#as_rect2i</strong> : Rect2i</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_rid%3ARID-instance-method" class="signature"><strong>#as_rid</strong> : RID</a>
         
       </li>
     
@@ -14052,6 +14162,16 @@ unboxing for primitive and engine math types.</p>
       </li>
     
       <li class="entry-summary">
+        <a href="#dict%3F%3ABool-instance-method" class="signature"><strong>#dict?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#dictionary%3F%3ABool-instance-method" class="signature"><strong>#dictionary?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#empty%3F%3ABool-instance-method" class="signature"><strong>#empty?</strong> : Bool</a>
         
       </li>
@@ -14087,7 +14207,7 @@ unboxing for primitive and engine math types.</p>
       </li>
     
       <li class="entry-summary">
-        <a href="#to_arg%3ALibBridge%3A%3AVariantArg-instance-method" class="signature"><strong>#to_arg</strong> : LibBridge::VariantArg</a>
+        <a href="#to_arg%28arena%3AVariantPackArena%7CNil%3Dnil%2Celem_vtype_override%3AInt32%3D0%29%3ALibBridge%3A%3AVariantArg-instance-method" class="signature"><strong>#to_arg</strong>(arena : VariantPackArena | Nil = <span class="n">nil</span>, elem_vtype_override : Int32 = <span class="n">0</span>) : LibBridge::VariantArg</a>
         
       </li>
     
@@ -14183,6 +14303,48 @@ unboxing for primitive and engine math types.</p>
       </div>
     </div>
   
+    <div class="entry-detail" id="new(val:GodotArray(T))forallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(val : <a href="../Godot/GodotArray.html">GodotArray</a>(T)) forall T
+
+        <a class="method-permalink" href="#new%28val%3AGodotArray%28T%29%29forallT-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(val:Array(T))forallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(val : <a href="../Array.html">Array</a>(T)) forall T
+
+        <a class="method-permalink" href="#new%28val%3AArray%28T%29%29forallT-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(val:Hash(K,V))forallK,V-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(val : <a href="../Hash.html">Hash</a>(K, V)) forall K, V
+
+        <a class="method-permalink" href="#new%28val%3AHash%28K%2CV%29%29forallK%2CV-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="new(raw:VariantValue=nil)-class-method">
       <div class="signature">
         
@@ -14197,12 +14359,12 @@ unboxing for primitive and engine math types.</p>
       </div>
     </div>
   
-    <div class="entry-detail" id="new(val:Variant):Variant-class-method">
+    <div class="entry-detail" id="new(val:Variant)-class-method">
       <div class="signature">
         
-        def self.<strong>new</strong>(val : <a href="../Godot/Variant.html">Variant</a>) : <a href="../Godot/Variant.html">Variant</a>
+        def self.<strong>new</strong>(val : <a href="../Godot/Variant.html">Variant</a>)
 
-        <a class="method-permalink" href="#new%28val%3AVariant%29%3AVariant-class-method">#</a>
+        <a class="method-permalink" href="#new%28val%3AVariant%29-class-method">#</a>
       </div>
       
       <br/>
@@ -14295,6 +14457,20 @@ unboxing for primitive and engine math types.</p>
       </div>
     </div>
   
+    <div class="entry-detail" id="new(val:NodePath)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(val : <a href="../Godot/NodePath.html">NodePath</a>)
+
+        <a class="method-permalink" href="#new%28val%3ANodePath%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
 
 
   
@@ -14340,12 +14516,12 @@ unboxing for primitive and engine math types.</p>
       </div>
     </div>
   
-    <div class="entry-detail" id="value_to_arg(val):LibBridge::VariantArg-class-method">
+    <div class="entry-detail" id="value_to_arg(val,arena:VariantPackArena|Nil=nil,elem_vtype_override:Int32=0):LibBridge::VariantArg-class-method">
       <div class="signature">
         
-        def self.<strong>value_to_arg</strong>(val) : LibBridge::VariantArg
+        def self.<strong>value_to_arg</strong>(val, arena : <a href="../Godot/VariantPackArena.html">VariantPackArena</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, elem_vtype_override : Int32 = <span class="n">0</span>) : LibBridge::VariantArg
 
-        <a class="method-permalink" href="#value_to_arg%28val%29%3ALibBridge%3A%3AVariantArg-class-method">#</a>
+        <a class="method-permalink" href="#value_to_arg%28val%2Carena%3AVariantPackArena%7CNil%3Dnil%2Celem_vtype_override%3AInt32%3D0%29%3ALibBridge%3A%3AVariantArg-class-method">#</a>
       </div>
       
       <br/>
@@ -14438,12 +14614,68 @@ unboxing for primitive and engine math types.</p>
       </div>
     </div>
   
+    <div class="entry-detail" id="array?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>array?</strong> : Bool
+
+        <a class="method-permalink" href="#array%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_a:GodotArray(Variant)-instance-method">
+      <div class="signature">
+        
+        def <strong>as_a</strong> : <a href="../Godot/GodotArray.html">GodotArray</a>(<a href="../Godot/Variant.html">Variant</a>)
+
+        <a class="method-permalink" href="#as_a%3AGodotArray%28Variant%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="as_aabb:AABB-instance-method">
       <div class="signature">
         
         def <strong>as_aabb</strong> : <a href="../Godot/AABB.html">AABB</a>
 
         <a class="method-permalink" href="#as_aabb%3AAABB-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_array:GodotArray(Variant)-instance-method">
+      <div class="signature">
+        
+        def <strong>as_array</strong> : <a href="../Godot/GodotArray.html">GodotArray</a>(<a href="../Godot/Variant.html">Variant</a>)
+
+        <a class="method-permalink" href="#as_array%3AGodotArray%28Variant%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_array_of(type:T.class):GodotArray(T)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>as_array_of</strong>(type : <span class="t">T</span>.<span class="k">class</span>) : <a href="../Godot/GodotArray.html">GodotArray</a>(T) forall T
+
+        <a class="method-permalink" href="#as_array_of%28type%3AT.class%29%3AGodotArray%28T%29forallT-instance-method">#</a>
       </div>
       
       <br/>
@@ -14662,12 +14894,166 @@ unboxing for primitive and engine math types.</p>
       </div>
     </div>
   
+    <div class="entry-detail" id="as_packed_byte_array:PackedByteArray-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_byte_array</strong> : <a href="../Godot/PackedByteArray.html">PackedByteArray</a>
+
+        <a class="method-permalink" href="#as_packed_byte_array%3APackedByteArray-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_color_array:PackedColorArray-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_color_array</strong> : <a href="../Godot/PackedColorArray.html">PackedColorArray</a>
+
+        <a class="method-permalink" href="#as_packed_color_array%3APackedColorArray-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_float32_array:PackedFloat32Array-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_float32_array</strong> : <a href="../Godot/PackedFloat32Array.html">PackedFloat32Array</a>
+
+        <a class="method-permalink" href="#as_packed_float32_array%3APackedFloat32Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_float64_array:PackedFloat64Array-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_float64_array</strong> : <a href="../Godot/PackedFloat64Array.html">PackedFloat64Array</a>
+
+        <a class="method-permalink" href="#as_packed_float64_array%3APackedFloat64Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_int32_array:PackedInt32Array-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_int32_array</strong> : <a href="../Godot/PackedInt32Array.html">PackedInt32Array</a>
+
+        <a class="method-permalink" href="#as_packed_int32_array%3APackedInt32Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_int64_array:PackedInt64Array-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_int64_array</strong> : <a href="../Godot/PackedInt64Array.html">PackedInt64Array</a>
+
+        <a class="method-permalink" href="#as_packed_int64_array%3APackedInt64Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_string_array:PackedStringArray-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_string_array</strong> : <a href="../Godot/PackedStringArray.html">PackedStringArray</a>
+
+        <a class="method-permalink" href="#as_packed_string_array%3APackedStringArray-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_vector2_array:PackedVector2Array-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_vector2_array</strong> : <a href="../Godot/PackedVector2Array.html">PackedVector2Array</a>
+
+        <a class="method-permalink" href="#as_packed_vector2_array%3APackedVector2Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_vector3_array:PackedVector3Array-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_vector3_array</strong> : <a href="../Godot/PackedVector3Array.html">PackedVector3Array</a>
+
+        <a class="method-permalink" href="#as_packed_vector3_array%3APackedVector3Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_vector4_array:PackedVector4Array-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_vector4_array</strong> : <a href="../Godot/PackedVector4Array.html">PackedVector4Array</a>
+
+        <a class="method-permalink" href="#as_packed_vector4_array%3APackedVector4Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="as_plane:Plane-instance-method">
       <div class="signature">
         
         def <strong>as_plane</strong> : <a href="../Godot/Plane.html">Plane</a>
 
         <a class="method-permalink" href="#as_plane%3APlane-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_projection:Projection-instance-method">
+      <div class="signature">
+        
+        def <strong>as_projection</strong> : <a href="../Godot/Projection.html">Projection</a>
+
+        <a class="method-permalink" href="#as_projection%3AProjection-instance-method">#</a>
       </div>
       
       <br/>
@@ -14710,6 +15096,20 @@ unboxing for primitive and engine math types.</p>
         def <strong>as_rect2i</strong> : <a href="../Godot/Rect2i.html">Rect2i</a>
 
         <a class="method-permalink" href="#as_rect2i%3ARect2i-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_rid:RID-instance-method">
+      <div class="signature">
+        
+        def <strong>as_rid</strong> : <a href="../Godot/RID.html">RID</a>
+
+        <a class="method-permalink" href="#as_rid%3ARID-instance-method">#</a>
       </div>
       
       <br/>
@@ -15017,6 +15417,34 @@ unboxing for primitive and engine math types.</p>
       </div>
     </div>
   
+    <div class="entry-detail" id="dict?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>dict?</strong> : Bool
+
+        <a class="method-permalink" href="#dict%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="dictionary?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>dictionary?</strong> : Bool
+
+        <a class="method-permalink" href="#dictionary%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="empty?:Bool-instance-method">
       <div class="signature">
         
@@ -15115,12 +15543,12 @@ unboxing for primitive and engine math types.</p>
       </div>
     </div>
   
-    <div class="entry-detail" id="to_arg:LibBridge::VariantArg-instance-method">
+    <div class="entry-detail" id="to_arg(arena:VariantPackArena|Nil=nil,elem_vtype_override:Int32=0):LibBridge::VariantArg-instance-method">
       <div class="signature">
         
-        def <strong>to_arg</strong> : LibBridge::VariantArg
+        def <strong>to_arg</strong>(arena : <a href="../Godot/VariantPackArena.html">VariantPackArena</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, elem_vtype_override : Int32 = <span class="n">0</span>) : LibBridge::VariantArg
 
-        <a class="method-permalink" href="#to_arg%3ALibBridge%3A%3AVariantArg-instance-method">#</a>
+        <a class="method-permalink" href="#to_arg%28arena%3AVariantPackArena%7CNil%3Dnil%2Celem_vtype_override%3AInt32%3D0%29%3ALibBridge%3A%3AVariantArg-instance-method">#</a>
       </div>
       
       <br/>

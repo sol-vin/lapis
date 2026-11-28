@@ -7282,6 +7282,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Godot/Projection" data-name="godot::projection">
+      <a href="../Godot/Projection.html">Projection</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Godot/ProjectSettings" data-name="godot::projectsettings">
       <a href="../Godot/ProjectSettings.html">ProjectSettings</a>
       
@@ -10244,6 +10249,11 @@
   
   <li class=" " data-id="lapis/Godot/Variant" data-name="godot::variant">
       <a href="../Godot/Variant.html">Variant</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Godot/VariantPackArena" data-name="godot::variantpackarena">
+      <a href="../Godot/VariantPackArena.html">VariantPackArena</a>
       
     </li>
   
@@ -13707,12 +13717,12 @@
   </h2>
   
     
-      libgodot/collections.cr:732
+      libgodot/collections.cr:785
     
     <br/>
   
     
-      libgodot/collections.cr:743
+      libgodot/collections.cr:796
     
     <br/>
   
@@ -13723,6 +13733,25 @@
   
 
 
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="VARIANT_TYPE">
+        <strong>VARIANT_TYPE</strong> = <code><span class="n">29</span></code>
+      </dt>
+      
+    
+  </dl>
 
 
 
@@ -13743,6 +13772,11 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#from%28bytes%3ABytes%29%3APackedByteArray-class-method" class="signature"><strong>.from</strong>(bytes : Bytes) : PackedByteArray</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#from_bridge_payload%28payload_ptr%3APointer%28Void%29%29%3APackedByteArray-class-method" class="signature"><strong>.from_bridge_payload</strong>(payload_ptr : Pointer(Void)) : PackedByteArray</a>
         
       </li>
@@ -13753,12 +13787,22 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#new%28ptr%3APointer%28Void%29%29-class-method" class="signature"><strong>.new</strong>(ptr : Pointer(Void))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#new%28size%3AInt%2Cinitial_value%3AUInt8%3D0_u8%29-class-method" class="signature"><strong>.new</strong>(size : Int, initial_value : UInt8 = <span class="n">0_u8</span>)</a>
         
       </li>
     
       <li class="entry-summary">
         <a href="#new%28initial_items%3AArray%28UInt8%29%29-class-method" class="signature"><strong>.new</strong>(initial_items : Array(UInt8))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28bytes%3ABytes%29-class-method" class="signature"><strong>.new</strong>(bytes : Bytes)</a>
         
       </li>
     
@@ -13792,6 +13836,11 @@
     
       <li class="entry-summary">
         <a href="#%3D%3D%28other%3APackedByteArray%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : PackedByteArray) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3AArray%28UInt8%29%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : Array(UInt8)) : Bool</a>
         
       </li>
     
@@ -13951,6 +14000,11 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#to_slice%3ABytes-instance-method" class="signature"><strong>#to_slice</strong> : Bytes</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#to_unsafe%3APointer%28UInt8%29-instance-method" class="signature"><strong>#to_unsafe</strong> : Pointer(UInt8)</a>
         
       </li>
@@ -14040,6 +14094,20 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="from(bytes:Bytes):PackedByteArray-class-method">
+      <div class="signature">
+        
+        def self.<strong>from</strong>(bytes : Bytes) : <a href="../Godot/PackedByteArray.html">PackedByteArray</a>
+
+        <a class="method-permalink" href="#from%28bytes%3ABytes%29%3APackedByteArray-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="from_bridge_payload(payload_ptr:Pointer(Void)):PackedByteArray-class-method">
       <div class="signature">
         
@@ -14068,6 +14136,20 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="new(ptr:Pointer(Void))-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(ptr : Pointer(Void))
+
+        <a class="method-permalink" href="#new%28ptr%3APointer%28Void%29%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="new(size:Int,initial_value:UInt8=0_u8)-class-method">
       <div class="signature">
         
@@ -14088,6 +14170,20 @@
         def self.<strong>new</strong>(initial_items : <a href="../Array.html">Array</a>(UInt8))
 
         <a class="method-permalink" href="#new%28initial_items%3AArray%28UInt8%29%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(bytes:Bytes)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(bytes : Bytes)
+
+        <a class="method-permalink" href="#new%28bytes%3ABytes%29-class-method">#</a>
       </div>
       
       <br/>
@@ -14146,6 +14242,20 @@
         def <strong>==</strong>(other : <a href="../Godot/PackedByteArray.html">PackedByteArray</a>) : Bool
 
         <a class="method-permalink" href="#%3D%3D%28other%3APackedByteArray%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:Array(UInt8)):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : <a href="../Array.html">Array</a>(UInt8)) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3AArray%28UInt8%29%29%3ABool-instance-method">#</a>
       </div>
       
       <br/>
@@ -14608,6 +14718,20 @@
           <p>Returns an <code><a href="../Array.html">Array</a></code> with all the elements in the collection.</p>
 <pre><code class="language-crystal">(<span class="n">1</span>..<span class="n">5</span>).to_a <span class="c"># =&gt; [1, 2, 3, 4, 5]</span></code></pre>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_slice:Bytes-instance-method">
+      <div class="signature">
+        
+        def <strong>to_slice</strong> : Bytes
+
+        <a class="method-permalink" href="#to_slice%3ABytes-instance-method">#</a>
+      </div>
       
       <br/>
       <div>

@@ -7282,6 +7282,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Godot/Projection" data-name="godot::projection">
+      <a href="../Godot/Projection.html">Projection</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Godot/ProjectSettings" data-name="godot::projectsettings">
       <a href="../Godot/ProjectSettings.html">ProjectSettings</a>
       
@@ -10244,6 +10249,11 @@
   
   <li class=" " data-id="lapis/Godot/Variant" data-name="godot::variant">
       <a href="../Godot/Variant.html">Variant</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Godot/VariantPackArena" data-name="godot::variantpackarena">
+      <a href="../Godot/VariantPackArena.html">VariantPackArena</a>
       
     </li>
   
@@ -13810,8 +13820,8 @@
     add_filter</a>, 
     
   
-    <a href="../Godot/FileDialog.html#add_option%28name%3AString%2Cvalues%3APointer%28Void%29%2Cdefault_value_index%3AInt64%29%3AVoid-instance-method" class="tooltip">
-      <span>add_option(name : String, values : Pointer(Void), default_value_index : Int64) : Void</span>
+    <a href="../Godot/FileDialog.html#add_option%28name%3AString%2Cvalues%3AGodot%3A%3APackedStringArray%7CArray%28String%29%2Cdefault_value_index%3AInt64%29%3AVoid-instance-method" class="tooltip">
+      <span>add_option(name : String, values : Godot::PackedStringArray | Array(String), default_value_index : Int64) : Void</span>
     add_option</a>, 
     
   
@@ -13830,8 +13840,8 @@
     bind_filename_filter_changed</a>, 
     
   
-    <a href="../Godot/FileDialog.html#bind_files_selected%28callback%3AProc%28Pointer%28Void%29%2CR%29%2Conce%3ABool%3Dfalse%29%3AUInt64forallR-instance-method" class="tooltip">
-      <span>bind_files_selected(callback : Proc(Pointer(Void), R), once : Bool = <span class="n">false</span>) : UInt64 forall R<br/>bind_files_selected(once : Bool = <span class="n">false</span>, &block : Pointer(Void) -> Void) : UInt64</span>
+    <a href="../Godot/FileDialog.html#bind_files_selected%28callback%3AProc%28Godot%3A%3APackedStringArray%2CR%29%2Conce%3ABool%3Dfalse%29%3AUInt64forallR-instance-method" class="tooltip">
+      <span>bind_files_selected(callback : Proc(Godot::PackedStringArray, R), once : Bool = <span class="n">false</span>) : UInt64 forall R<br/>bind_files_selected(once : Bool = <span class="n">false</span>, &block : Godot::PackedStringArray -> Void) : UInt64</span>
     bind_files_selected</a>, 
     
   
@@ -14070,8 +14080,8 @@
     filename_filter_changed_slot</a>, 
     
   
-    <a href="../Godot/FileDialog.html#files_selected%3AGodot%3A%3ATypedSignal%28Pointer%28Void%29%29-instance-method" class="tooltip">
-      <span>files_selected : Godot::TypedSignal(Pointer(Void))</span>
+    <a href="../Godot/FileDialog.html#files_selected%3AGodot%3A%3ATypedSignal%28Godot%3A%3APackedStringArray%29-instance-method" class="tooltip">
+      <span>files_selected : Godot::TypedSignal(Godot::PackedStringArray)</span>
     files_selected</a>, 
     
   
@@ -14085,8 +14095,8 @@
     files_selected_signal_hash</a>, 
     
   
-    <a href="../Godot/FileDialog.html#files_selected_slot%3ALapis%3A%3ACore%3A%3AStaticSignalSlot%28Pointer%28Void%29%29-instance-method" class="tooltip">
-      <span>files_selected_slot : Lapis::Core::StaticSignalSlot(Pointer(Void))</span>
+    <a href="../Godot/FileDialog.html#files_selected_slot%3ALapis%3A%3ACore%3A%3AStaticSignalSlot%28Godot%3A%3APackedStringArray%29-instance-method" class="tooltip">
+      <span>files_selected_slot : Lapis::Core::StaticSignalSlot(Godot::PackedStringArray)</span>
     files_selected_slot</a>, 
     
   
@@ -14155,8 +14165,8 @@
     get_display_mode</a>, 
     
   
-    <a href="../Godot/FileDialog.html#get_favorite_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_favorite_list : Pointer(Void)</span>
+    <a href="../Godot/FileDialog.html#get_favorite_list%3AGodot%3A%3APackedStringArray-instance-method" class="tooltip">
+      <span>get_favorite_list : Godot::PackedStringArray</span>
     get_favorite_list</a>, 
     
   
@@ -14170,8 +14180,8 @@
     get_filename_filter</a>, 
     
   
-    <a href="../Godot/FileDialog.html#get_filters%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_filters : Pointer(Void)</span>
+    <a href="../Godot/FileDialog.html#get_filters%3AGodot%3A%3APackedStringArray-instance-method" class="tooltip">
+      <span>get_filters : Godot::PackedStringArray</span>
     get_filters</a>, 
     
   
@@ -14195,13 +14205,13 @@
     get_option_name</a>, 
     
   
-    <a href="../Godot/FileDialog.html#get_option_values%28option%3AInt64%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_option_values(option : Int64) : Pointer(Void)</span>
+    <a href="../Godot/FileDialog.html#get_option_values%28option%3AInt64%29%3AGodot%3A%3APackedStringArray-instance-method" class="tooltip">
+      <span>get_option_values(option : Int64) : Godot::PackedStringArray</span>
     get_option_values</a>, 
     
   
-    <a href="../Godot/FileDialog.html#get_recent_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_recent_list : Pointer(Void)</span>
+    <a href="../Godot/FileDialog.html#get_recent_list%3AGodot%3A%3APackedStringArray-instance-method" class="tooltip">
+      <span>get_recent_list : Godot::PackedStringArray</span>
     get_recent_list</a>, 
     
   
@@ -14210,8 +14220,8 @@
     get_root_subfolder</a>, 
     
   
-    <a href="../Godot/FileDialog.html#get_selected_options%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_selected_options : Pointer(Void)</span>
+    <a href="../Godot/FileDialog.html#get_selected_options%3AGodot%3A%3ADictionary-instance-method" class="tooltip">
+      <span>get_selected_options : Godot::Dictionary</span>
     get_selected_options</a>, 
     
   
@@ -14415,8 +14425,8 @@
     set_display_mode</a>, 
     
   
-    <a href="../Godot/FileDialog.html#set_favorite_list%28favorites%3APointer%28Void%29%29%3AVoid-instance-method" class="tooltip">
-      <span>set_favorite_list(favorites : Pointer(Void)) : Void</span>
+    <a href="../Godot/FileDialog.html#set_favorite_list%28favorites%3AGodot%3A%3APackedStringArray%7CArray%28String%29%29%3AVoid-instance-method" class="tooltip">
+      <span>set_favorite_list(favorites : Godot::PackedStringArray | Array(String)) : Void</span>
     set_favorite_list</a>, 
     
   
@@ -14430,8 +14440,8 @@
     set_filename_filter</a>, 
     
   
-    <a href="../Godot/FileDialog.html#set_filters%28filters%3APointer%28Void%29%29%3AVoid-instance-method" class="tooltip">
-      <span>set_filters(filters : Pointer(Void)) : Void</span>
+    <a href="../Godot/FileDialog.html#set_filters%28filters%3AGodot%3A%3APackedStringArray%7CArray%28String%29%29%3AVoid-instance-method" class="tooltip">
+      <span>set_filters(filters : Godot::PackedStringArray | Array(String)) : Void</span>
     set_filters</a>, 
     
   
@@ -14465,13 +14475,13 @@
     set_option_name</a>, 
     
   
-    <a href="../Godot/FileDialog.html#set_option_values%28option%3AInt64%2Cvalues%3APointer%28Void%29%29%3AVoid-instance-method" class="tooltip">
-      <span>set_option_values(option : Int64, values : Pointer(Void)) : Void</span>
+    <a href="../Godot/FileDialog.html#set_option_values%28option%3AInt64%2Cvalues%3AGodot%3A%3APackedStringArray%7CArray%28String%29%29%3AVoid-instance-method" class="tooltip">
+      <span>set_option_values(option : Int64, values : Godot::PackedStringArray | Array(String)) : Void</span>
     set_option_values</a>, 
     
   
-    <a href="../Godot/FileDialog.html#set_recent_list%28recents%3APointer%28Void%29%29%3AVoid-instance-method" class="tooltip">
-      <span>set_recent_list(recents : Pointer(Void)) : Void</span>
+    <a href="../Godot/FileDialog.html#set_recent_list%28recents%3AGodot%3A%3APackedStringArray%7CArray%28String%29%29%3AVoid-instance-method" class="tooltip">
+      <span>set_recent_list(recents : Godot::PackedStringArray | Array(String)) : Void</span>
     set_recent_list</a>, 
     
   
@@ -14525,8 +14535,8 @@
     unbind_filename_filter_changed</a>, 
     
   
-    <a href="../Godot/FileDialog.html#unbind_files_selected%28callback%3AProc%28Pointer%28Void%29%2CR%29%29%3ABoolforallR-instance-method" class="tooltip">
-      <span>unbind_files_selected(callback : Proc(Pointer(Void), R)) : Bool forall R<br/>unbind_files_selected(token : UInt64) : Bool</span>
+    <a href="../Godot/FileDialog.html#unbind_files_selected%28callback%3AProc%28Godot%3A%3APackedStringArray%2CR%29%29%3ABoolforallR-instance-method" class="tooltip">
+      <span>unbind_files_selected(callback : Proc(Godot::PackedStringArray, R)) : Bool forall R<br/>unbind_files_selected(token : UInt64) : Bool</span>
     unbind_files_selected</a>, 
     
   
@@ -14564,18 +14574,18 @@
   <h3>Class methods inherited from class <code><a href="../Godot/FileDialog.html">Godot::FileDialog</a></code></h3>
   
   
-    <a href="../Godot/FileDialog.html#get_favorite_list%3APointer%28Void%29-class-method" class="tooltip">
-      <span>get_favorite_list : Pointer(Void)</span>
+    <a href="../Godot/FileDialog.html#get_favorite_list%3AGodot%3A%3APackedStringArray-class-method" class="tooltip">
+      <span>get_favorite_list : Godot::PackedStringArray</span>
     get_favorite_list</a>, 
     
   
-    <a href="../Godot/FileDialog.html#get_recent_list%3APointer%28Void%29-class-method" class="tooltip">
-      <span>get_recent_list : Pointer(Void)</span>
+    <a href="../Godot/FileDialog.html#get_recent_list%3AGodot%3A%3APackedStringArray-class-method" class="tooltip">
+      <span>get_recent_list : Godot::PackedStringArray</span>
     get_recent_list</a>, 
     
   
-    <a href="../Godot/FileDialog.html#set_favorite_list%28favorites%3APointer%28Void%29%29%3AVoid-class-method" class="tooltip">
-      <span>set_favorite_list(favorites : Pointer(Void)) : Void</span>
+    <a href="../Godot/FileDialog.html#set_favorite_list%28favorites%3AGodot%3A%3APackedStringArray%7CArray%28String%29%29%3AVoid-class-method" class="tooltip">
+      <span>set_favorite_list(favorites : Godot::PackedStringArray | Array(String)) : Void</span>
     set_favorite_list</a>, 
     
   
@@ -14589,8 +14599,8 @@
     set_get_thumbnail_callback</a>, 
     
   
-    <a href="../Godot/FileDialog.html#set_recent_list%28recents%3APointer%28Void%29%29%3AVoid-class-method" class="tooltip">
-      <span>set_recent_list(recents : Pointer(Void)) : Void</span>
+    <a href="../Godot/FileDialog.html#set_recent_list%28recents%3AGodot%3A%3APackedStringArray%7CArray%28String%29%29%3AVoid-class-method" class="tooltip">
+      <span>set_recent_list(recents : Godot::PackedStringArray | Array(String)) : Void</span>
     set_recent_list</a>
     
   
@@ -15077,8 +15087,8 @@
     bind_dpi_changed</a>, 
     
   
-    <a href="../Godot/Window.html#bind_files_dropped%28callback%3AProc%28Pointer%28Void%29%2CR%29%2Conce%3ABool%3Dfalse%29%3AUInt64forallR-instance-method" class="tooltip">
-      <span>bind_files_dropped(callback : Proc(Pointer(Void), R), once : Bool = <span class="n">false</span>) : UInt64 forall R<br/>bind_files_dropped(once : Bool = <span class="n">false</span>, &block : Pointer(Void) -> Void) : UInt64</span>
+    <a href="../Godot/Window.html#bind_files_dropped%28callback%3AProc%28Godot%3A%3APackedStringArray%2CR%29%2Conce%3ABool%3Dfalse%29%3AUInt64forallR-instance-method" class="tooltip">
+      <span>bind_files_dropped(callback : Proc(Godot::PackedStringArray, R), once : Bool = <span class="n">false</span>) : UInt64 forall R<br/>bind_files_dropped(once : Bool = <span class="n">false</span>, &block : Godot::PackedStringArray -> Void) : UInt64</span>
     bind_files_dropped</a>, 
     
   
@@ -15407,8 +15417,8 @@
     extend_to_title?</a>, 
     
   
-    <a href="../Godot/Window.html#files_dropped%3AGodot%3A%3ATypedSignal%28Pointer%28Void%29%29-instance-method" class="tooltip">
-      <span>files_dropped : Godot::TypedSignal(Pointer(Void))</span>
+    <a href="../Godot/Window.html#files_dropped%3AGodot%3A%3ATypedSignal%28Godot%3A%3APackedStringArray%29-instance-method" class="tooltip">
+      <span>files_dropped : Godot::TypedSignal(Godot::PackedStringArray)</span>
     files_dropped</a>, 
     
   
@@ -15422,8 +15432,8 @@
     files_dropped_signal_hash</a>, 
     
   
-    <a href="../Godot/Window.html#files_dropped_slot%3ALapis%3A%3ACore%3A%3AStaticSignalSlot%28Pointer%28Void%29%29-instance-method" class="tooltip">
-      <span>files_dropped_slot : Lapis::Core::StaticSignalSlot(Pointer(Void))</span>
+    <a href="../Godot/Window.html#files_dropped_slot%3ALapis%3A%3ACore%3A%3AStaticSignalSlot%28Godot%3A%3APackedStringArray%29-instance-method" class="tooltip">
+      <span>files_dropped_slot : Lapis::Core::StaticSignalSlot(Godot::PackedStringArray)</span>
     files_dropped_slot</a>, 
     
   
@@ -15602,8 +15612,8 @@
     get_mode</a>, 
     
   
-    <a href="../Godot/Window.html#get_mouse_passthrough_polygon%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_mouse_passthrough_polygon : Pointer(Void)</span>
+    <a href="../Godot/Window.html#get_mouse_passthrough_polygon%3AGodot%3A%3APackedVector2Array-instance-method" class="tooltip">
+      <span>get_mouse_passthrough_polygon : Godot::PackedVector2Array</span>
     get_mouse_passthrough_polygon</a>, 
     
   
@@ -16492,8 +16502,8 @@
     set_mode</a>, 
     
   
-    <a href="../Godot/Window.html#set_mouse_passthrough_polygon%28polygon%3APointer%28Void%29%29%3AVoid-instance-method" class="tooltip">
-      <span>set_mouse_passthrough_polygon(polygon : Pointer(Void)) : Void</span>
+    <a href="../Godot/Window.html#set_mouse_passthrough_polygon%28polygon%3AGodot%3A%3APackedVector2Array%7CArray%28Godot%3A%3AVector2%29%29%3AVoid-instance-method" class="tooltip">
+      <span>set_mouse_passthrough_polygon(polygon : Godot::PackedVector2Array | Array(Godot::Vector2)) : Void</span>
     set_mouse_passthrough_polygon</a>, 
     
   
@@ -16757,8 +16767,8 @@
     unbind_dpi_changed</a>, 
     
   
-    <a href="../Godot/Window.html#unbind_files_dropped%28callback%3AProc%28Pointer%28Void%29%2CR%29%29%3ABoolforallR-instance-method" class="tooltip">
-      <span>unbind_files_dropped(callback : Proc(Pointer(Void), R)) : Bool forall R<br/>unbind_files_dropped(token : UInt64) : Bool</span>
+    <a href="../Godot/Window.html#unbind_files_dropped%28callback%3AProc%28Godot%3A%3APackedStringArray%2CR%29%29%3ABoolforallR-instance-method" class="tooltip">
+      <span>unbind_files_dropped(callback : Proc(Godot::PackedStringArray, R)) : Bool forall R<br/>unbind_files_dropped(token : UInt64) : Bool</span>
     unbind_files_dropped</a>, 
     
   
@@ -17188,8 +17198,8 @@
     get_drag_threshold</a>, 
     
   
-    <a href="../Godot/Viewport.html#get_embedded_subwindows%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_embedded_subwindows : Pointer(Void)</span>
+    <a href="../Godot/Viewport.html#get_embedded_subwindows%3AGodot%3A%3AGodotArray%28Godot%3A%3AWindow%29-instance-method" class="tooltip">
+      <span>get_embedded_subwindows : Godot::GodotArray(Godot::Window)</span>
     get_embedded_subwindows</a>, 
     
   
@@ -19064,8 +19074,8 @@
     find_child_by_regex</a>, 
     
   
-    <a href="../Godot/Node.html#find_children%28pattern%3AString%2Cget_type%3AString%3D%22%22%2Crecursive%3ABool%3Dtrue%2Cowned%3ABool%3Dtrue%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>find_children(pattern : String, get_type : String = <span class="s">&quot;&quot;</span>, recursive : Bool = <span class="n">true</span>, owned : Bool = <span class="n">true</span>) : Pointer(Void)<br/>find_children(regex : Regex, recursive : Bool = <span class="n">true</span>) : Array(Node)<br/>find_children(regex : Regex, type : <span class="t">T</span>.<span class="k">class</span>, recursive : Bool = <span class="n">true</span>) : Array(T) forall T</span>
+    <a href="../Godot/Node.html#find_children%28pattern%3AString%2Cget_type%3AString%3D%22%22%2Crecursive%3ABool%3Dtrue%2Cowned%3ABool%3Dtrue%29%3AGodot%3A%3AGodotArray%28Godot%3A%3ANode%29-instance-method" class="tooltip">
+      <span>find_children(pattern : String, get_type : String = <span class="s">&quot;&quot;</span>, recursive : Bool = <span class="n">true</span>, owned : Bool = <span class="n">true</span>) : Godot::GodotArray(Godot::Node)<br/>find_children(regex : Regex, recursive : Bool = <span class="n">true</span>) : Array(Node)<br/>find_children(regex : Regex, type : <span class="t">T</span>.<span class="k">class</span>, recursive : Bool = <span class="n">true</span>) : Array(T) forall T</span>
     find_children</a>, 
     
   
@@ -19149,8 +19159,8 @@
     get_editor_description</a>, 
     
   
-    <a href="../Godot/Node.html#get_groups%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_groups : Pointer(Void)</span>
+    <a href="../Godot/Node.html#get_groups%3AGodot%3A%3AGodotArray%28String%29-instance-method" class="tooltip">
+      <span>get_groups : Godot::GodotArray(String)</span>
     get_groups</a>, 
     
   
@@ -19189,8 +19199,8 @@
     get_node?</a>, 
     
   
-    <a href="../Godot/Node.html#get_node_and_resource%28path%3ANodePath%7CString%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_node_and_resource(path : NodePath | String) : Pointer(Void)</span>
+    <a href="../Godot/Node.html#get_node_and_resource%28path%3ANodePath%7CString%29%3AGodot%3A%3AGodotArray%28Godot%3A%3AVariant%29-instance-method" class="tooltip">
+      <span>get_node_and_resource(path : NodePath | String) : Godot::GodotArray(Godot::Variant)</span>
     get_node_and_resource</a>, 
     
   
@@ -19219,8 +19229,8 @@
     get_nodes</a>, 
     
   
-    <a href="../Godot/Node.html#get_orphan_node_ids%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_orphan_node_ids : Pointer(Void)</span>
+    <a href="../Godot/Node.html#get_orphan_node_ids%3AGodot%3A%3AGodotArray%28Int64%29-instance-method" class="tooltip">
+      <span>get_orphan_node_ids : Godot::GodotArray(Int64)</span>
     get_orphan_node_ids</a>, 
     
   
@@ -19829,8 +19839,8 @@
     processing_unhandled_key_input?</a>, 
     
   
-    <a href="../Godot/Node.html#propagate_call%28method%3AString%2Cargs%3APointer%28Void%29%2Cparent_first%3ABool%3Dfalse%29%3AVoid-instance-method" class="tooltip">
-      <span>propagate_call(method : String, args : Pointer(Void), parent_first : Bool = <span class="n">false</span>) : Void</span>
+    <a href="../Godot/Node.html#propagate_call%28method%3AString%2Cargs%3AGodot%3A%3AGodotArray%7CArray%3DGodot%3A%3AGodotArray%28Godot%3A%3AVariant%29.new%2Cparent_first%3ABool%3Dfalse%29%3AVoid-instance-method" class="tooltip">
+      <span>propagate_call(method : String, args : Godot::GodotArray | Array = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">Variant</span>).new, parent_first : Bool = <span class="n">false</span>) : Void</span>
     propagate_call</a>, 
     
   
@@ -20353,8 +20363,8 @@
     decompose_node_path</a>, 
     
   
-    <a href="../Godot/Node.html#get_orphan_node_ids%3APointer%28Void%29-class-method" class="tooltip">
-      <span>get_orphan_node_ids : Pointer(Void)</span>
+    <a href="../Godot/Node.html#get_orphan_node_ids%3AGodot%3A%3AGodotArray%28Int64%29-class-method" class="tooltip">
+      <span>get_orphan_node_ids : Godot::GodotArray(Int64)</span>
     get_orphan_node_ids</a>, 
     
   
@@ -20479,8 +20489,8 @@
     active?</a>, 
     
   
-    <a href="../Godot/Object.html#add_user_signal%28signal%3AString%2Carguments%3APointer%28Void%29%29%3AVoid-instance-method" class="tooltip">
-      <span>add_user_signal(signal : String, arguments : Pointer(Void)) : Void</span>
+    <a href="../Godot/Object.html#add_user_signal%28signal%3AString%2Carguments%3AGodot%3A%3AGodotArray%7CArray%3DGodot%3A%3AGodotArray%28Godot%3A%3AVariant%29.new%29%3AVoid-instance-method" class="tooltip">
+      <span>add_user_signal(signal : String, arguments : Godot::GodotArray | Array = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">Variant</span>).new) : Void</span>
     add_user_signal</a>, 
     
   
@@ -20564,8 +20574,8 @@
     build</a>, 
     
   
-    <a href="../Godot/Object.html#call%28method%3AString%2Cargs%3AArray%28Variant%29%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>call(method : String, args : Array(Variant)) : Pointer(Void)<br/>call(method : String, *args) : Pointer(Void)</span>
+    <a href="../Godot/Object.html#call%28method%3AString%2Cargs%3AArray%28Variant%29%29%3AVariant-instance-method" class="tooltip">
+      <span>call(method : String, args : Array(Variant)) : Variant<br/>call(method : String, *args) : Variant</span>
     call</a>, 
     
   
@@ -20604,8 +20614,8 @@
     call_str</a>, 
     
   
-    <a href="../Godot/Object.html#callv%28method%3AString%2Carg_array%3APointer%28Void%29%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>callv(method : String, arg_array : Pointer(Void)) : Pointer(Void)</span>
+    <a href="../Godot/Object.html#callv%28method%3AString%2Carg_array%3AGodot%3A%3AGodotArray%7CArray%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>callv(method : String, arg_array : Godot::GodotArray | Array) : Pointer(Void)</span>
     callv</a>, 
     
   
@@ -20759,8 +20769,8 @@
     get_class</a>, 
     
   
-    <a href="../Godot/Object.html#get_incoming_connections%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_incoming_connections : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_incoming_connections%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_incoming_connections : Godot::GodotArray(Godot::Dictionary)</span>
     get_incoming_connections</a>, 
     
   
@@ -20809,8 +20819,8 @@
     get_meta_i64</a>, 
     
   
-    <a href="../Godot/Object.html#get_meta_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_meta_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_meta_list%3AGodot%3A%3AGodotArray%28String%29-instance-method" class="tooltip">
+      <span>get_meta_list : Godot::GodotArray(String)</span>
     get_meta_list</a>, 
     
   
@@ -20844,13 +20854,13 @@
     get_method_argument_count</a>, 
     
   
-    <a href="../Godot/Object.html#get_method_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_method_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_method_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_method_list : Godot::GodotArray(Godot::Dictionary)</span>
     get_method_list</a>, 
     
   
-    <a href="../Godot/Object.html#get_property_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_property_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_property_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_property_list : Godot::GodotArray(Godot::Dictionary)</span>
     get_property_list</a>, 
     
   
@@ -20859,13 +20869,13 @@
     get_script</a>, 
     
   
-    <a href="../Godot/Object.html#get_signal_connection_list%28signal%3AString%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_signal_connection_list(signal : String) : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_signal_connection_list%28signal%3AString%29%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_signal_connection_list(signal : String) : Godot::GodotArray(Godot::Dictionary)</span>
     get_signal_connection_list</a>, 
     
   
-    <a href="../Godot/Object.html#get_signal_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_signal_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_signal_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_signal_list : Godot::GodotArray(Godot::Dictionary)</span>
     get_signal_list</a>, 
     
   

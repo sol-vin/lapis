@@ -7282,6 +7282,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Godot/Projection" data-name="godot::projection">
+      <a href="../Godot/Projection.html">Projection</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Godot/ProjectSettings" data-name="godot::projectsettings">
       <a href="../Godot/ProjectSettings.html">ProjectSettings</a>
       
@@ -10244,6 +10249,11 @@
   
   <li class=" " data-id="lapis/Godot/Variant" data-name="godot::variant">
       <a href="../Godot/Variant.html">Variant</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Godot/VariantPackArena" data-name="godot::variantpackarena">
+      <a href="../Godot/VariantPackArena.html">VariantPackArena</a>
       
     </li>
   
@@ -13737,7 +13747,7 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#add_polygon%28polygon%3APointer%28Void%29%29%3AVoid-instance-method" class="signature"><strong>#add_polygon</strong>(polygon : Pointer(Void)) : Void</a>
+        <a href="#add_polygon%28polygon%3AGodot%3A%3APackedInt32Array%7CArray%28Int32%29%29%3AVoid-instance-method" class="signature"><strong>#add_polygon</strong>(polygon : Godot::PackedInt32Array | Array(Int32)) : Void</a>
         
       </li>
     
@@ -14175,7 +14185,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#get_polygon%28idx%3AInt64%29%3APointer%28Void%29-instance-method" class="signature"><strong>#get_polygon</strong>(idx : Int64) : Pointer(Void)</a>
+        <a href="#get_polygon%28idx%3AInt64%29%3AGodot%3A%3APackedInt32Array-instance-method" class="signature"><strong>#get_polygon</strong>(idx : Int64) : Godot::PackedInt32Array</a>
         
       </li>
     
@@ -14210,7 +14220,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#get_vertices%3APointer%28Void%29-instance-method" class="signature"><strong>#get_vertices</strong> : Pointer(Void)</a>
+        <a href="#get_vertices%3AGodot%3A%3APackedVector3Array-instance-method" class="signature"><strong>#get_vertices</strong> : Godot::PackedVector3Array</a>
         
       </li>
     
@@ -14396,7 +14406,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#set_vertices%28vertices%3APointer%28Void%29%29%3AVoid-instance-method" class="signature"><strong>#set_vertices</strong>(vertices : Pointer(Void)) : Void</a>
+        <a href="#set_vertices%28vertices%3AGodot%3A%3APackedVector3Array%7CArray%28Godot%3A%3AVector3%29%29%3AVoid-instance-method" class="signature"><strong>#set_vertices</strong>(vertices : Godot::PackedVector3Array | Array(Godot::Vector3)) : Void</a>
         
       </li>
     
@@ -14989,8 +14999,8 @@
     active?</a>, 
     
   
-    <a href="../Godot/Object.html#add_user_signal%28signal%3AString%2Carguments%3APointer%28Void%29%29%3AVoid-instance-method" class="tooltip">
-      <span>add_user_signal(signal : String, arguments : Pointer(Void)) : Void</span>
+    <a href="../Godot/Object.html#add_user_signal%28signal%3AString%2Carguments%3AGodot%3A%3AGodotArray%7CArray%3DGodot%3A%3AGodotArray%28Godot%3A%3AVariant%29.new%29%3AVoid-instance-method" class="tooltip">
+      <span>add_user_signal(signal : String, arguments : Godot::GodotArray | Array = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">Variant</span>).new) : Void</span>
     add_user_signal</a>, 
     
   
@@ -15074,8 +15084,8 @@
     build</a>, 
     
   
-    <a href="../Godot/Object.html#call%28method%3AString%2Cargs%3AArray%28Variant%29%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>call(method : String, args : Array(Variant)) : Pointer(Void)<br/>call(method : String, *args) : Pointer(Void)</span>
+    <a href="../Godot/Object.html#call%28method%3AString%2Cargs%3AArray%28Variant%29%29%3AVariant-instance-method" class="tooltip">
+      <span>call(method : String, args : Array(Variant)) : Variant<br/>call(method : String, *args) : Variant</span>
     call</a>, 
     
   
@@ -15114,8 +15124,8 @@
     call_str</a>, 
     
   
-    <a href="../Godot/Object.html#callv%28method%3AString%2Carg_array%3APointer%28Void%29%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>callv(method : String, arg_array : Pointer(Void)) : Pointer(Void)</span>
+    <a href="../Godot/Object.html#callv%28method%3AString%2Carg_array%3AGodot%3A%3AGodotArray%7CArray%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>callv(method : String, arg_array : Godot::GodotArray | Array) : Pointer(Void)</span>
     callv</a>, 
     
   
@@ -15269,8 +15279,8 @@
     get_class</a>, 
     
   
-    <a href="../Godot/Object.html#get_incoming_connections%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_incoming_connections : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_incoming_connections%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_incoming_connections : Godot::GodotArray(Godot::Dictionary)</span>
     get_incoming_connections</a>, 
     
   
@@ -15319,8 +15329,8 @@
     get_meta_i64</a>, 
     
   
-    <a href="../Godot/Object.html#get_meta_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_meta_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_meta_list%3AGodot%3A%3AGodotArray%28String%29-instance-method" class="tooltip">
+      <span>get_meta_list : Godot::GodotArray(String)</span>
     get_meta_list</a>, 
     
   
@@ -15354,13 +15364,13 @@
     get_method_argument_count</a>, 
     
   
-    <a href="../Godot/Object.html#get_method_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_method_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_method_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_method_list : Godot::GodotArray(Godot::Dictionary)</span>
     get_method_list</a>, 
     
   
-    <a href="../Godot/Object.html#get_property_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_property_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_property_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_property_list : Godot::GodotArray(Godot::Dictionary)</span>
     get_property_list</a>, 
     
   
@@ -15369,13 +15379,13 @@
     get_script</a>, 
     
   
-    <a href="../Godot/Object.html#get_signal_connection_list%28signal%3AString%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_signal_connection_list(signal : String) : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_signal_connection_list%28signal%3AString%29%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_signal_connection_list(signal : String) : Godot::GodotArray(Godot::Dictionary)</span>
     get_signal_connection_list</a>, 
     
   
-    <a href="../Godot/Object.html#get_signal_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_signal_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_signal_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_signal_list : Godot::GodotArray(Godot::Dictionary)</span>
     get_signal_list</a>, 
     
   
@@ -15926,12 +15936,12 @@
     Instance Method Detail
   </h2>
   
-    <div class="entry-detail" id="add_polygon(polygon:Pointer(Void)):Void-instance-method">
+    <div class="entry-detail" id="add_polygon(polygon:Godot::PackedInt32Array|Array(Int32)):Void-instance-method">
       <div class="signature">
         
-        def <strong>add_polygon</strong>(polygon : Pointer(Void)) : Void
+        def <strong>add_polygon</strong>(polygon : <a href="../Godot/PackedInt32Array.html">Godot::PackedInt32Array</a> | <a href="../Array.html">Array</a>(Int32)) : Void
 
-        <a class="method-permalink" href="#add_polygon%28polygon%3APointer%28Void%29%29%3AVoid-instance-method">#</a>
+        <a class="method-permalink" href="#add_polygon%28polygon%3AGodot%3A%3APackedInt32Array%7CArray%28Int32%29%29%3AVoid-instance-method">#</a>
       </div>
       
       <br/>
@@ -17126,12 +17136,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="get_polygon(idx:Int64):Pointer(Void)-instance-method">
+    <div class="entry-detail" id="get_polygon(idx:Int64):Godot::PackedInt32Array-instance-method">
       <div class="signature">
         
-        def <strong>get_polygon</strong>(idx : Int64) : Pointer(Void)
+        def <strong>get_polygon</strong>(idx : Int64) : <a href="../Godot/PackedInt32Array.html">Godot::PackedInt32Array</a>
 
-        <a class="method-permalink" href="#get_polygon%28idx%3AInt64%29%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#get_polygon%28idx%3AInt64%29%3AGodot%3A%3APackedInt32Array-instance-method">#</a>
       </div>
       
       <br/>
@@ -17224,12 +17234,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="get_vertices:Pointer(Void)-instance-method">
+    <div class="entry-detail" id="get_vertices:Godot::PackedVector3Array-instance-method">
       <div class="signature">
         
-        def <strong>get_vertices</strong> : Pointer(Void)
+        def <strong>get_vertices</strong> : <a href="../Godot/PackedVector3Array.html">Godot::PackedVector3Array</a>
 
-        <a class="method-permalink" href="#get_vertices%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#get_vertices%3AGodot%3A%3APackedVector3Array-instance-method">#</a>
       </div>
       
       <br/>
@@ -17740,12 +17750,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="set_vertices(vertices:Pointer(Void)):Void-instance-method">
+    <div class="entry-detail" id="set_vertices(vertices:Godot::PackedVector3Array|Array(Godot::Vector3)):Void-instance-method">
       <div class="signature">
         
-        def <strong>set_vertices</strong>(vertices : Pointer(Void)) : Void
+        def <strong>set_vertices</strong>(vertices : <a href="../Godot/PackedVector3Array.html">Godot::PackedVector3Array</a> | <a href="../Array.html">Array</a>(<a href="../Godot/Vector3.html">Godot::Vector3</a>)) : Void
 
-        <a class="method-permalink" href="#set_vertices%28vertices%3APointer%28Void%29%29%3AVoid-instance-method">#</a>
+        <a class="method-permalink" href="#set_vertices%28vertices%3AGodot%3A%3APackedVector3Array%7CArray%28Godot%3A%3AVector3%29%29%3AVoid-instance-method">#</a>
       </div>
       
       <br/>

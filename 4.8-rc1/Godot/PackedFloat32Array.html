@@ -7282,6 +7282,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Godot/Projection" data-name="godot::projection">
+      <a href="../Godot/Projection.html">Projection</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Godot/ProjectSettings" data-name="godot::projectsettings">
       <a href="../Godot/ProjectSettings.html">ProjectSettings</a>
       
@@ -10244,6 +10249,11 @@
   
   <li class=" " data-id="lapis/Godot/Variant" data-name="godot::variant">
       <a href="../Godot/Variant.html">Variant</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Godot/VariantPackArena" data-name="godot::variantpackarena">
+      <a href="../Godot/VariantPackArena.html">VariantPackArena</a>
       
     </li>
   
@@ -13707,12 +13717,12 @@
   </h2>
   
     
-      libgodot/collections.cr:735
+      libgodot/collections.cr:788
     
     <br/>
   
     
-      libgodot/collections.cr:785
+      libgodot/collections.cr:850
     
     <br/>
   
@@ -13723,6 +13733,25 @@
   
 
 
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="VARIANT_TYPE">
+        <strong>VARIANT_TYPE</strong> = <code><span class="n">32</span></code>
+      </dt>
+      
+    
+  </dl>
 
 
 
@@ -13749,6 +13778,11 @@
     
       <li class="entry-summary">
         <a href="#from_raw%28data_ptr%3APointer%28Void%29%2Ccount%3AInt64%29%3APackedFloat32Array-class-method" class="signature"><strong>.from_raw</strong>(data_ptr : Pointer(Void), count : Int64) : PackedFloat32Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28ptr%3APointer%28Void%29%29-class-method" class="signature"><strong>.new</strong>(ptr : Pointer(Void))</a>
         
       </li>
     
@@ -13792,6 +13826,11 @@
     
       <li class="entry-summary">
         <a href="#%3D%3D%28other%3APackedFloat32Array%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : PackedFloat32Array) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3AArray%28Float32%29%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : Array(Float32)) : Bool</a>
         
       </li>
     
@@ -14068,6 +14107,20 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="new(ptr:Pointer(Void))-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(ptr : Pointer(Void))
+
+        <a class="method-permalink" href="#new%28ptr%3APointer%28Void%29%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="new(size:Int,initial_value:Float32=0.0_f32)-class-method">
       <div class="signature">
         
@@ -14146,6 +14199,20 @@
         def <strong>==</strong>(other : <a href="../Godot/PackedFloat32Array.html">PackedFloat32Array</a>) : Bool
 
         <a class="method-permalink" href="#%3D%3D%28other%3APackedFloat32Array%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:Array(Float32)):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : <a href="../Array.html">Array</a>(<a href="../Float32.html">Float32</a>)) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3AArray%28Float32%29%29%3ABool-instance-method">#</a>
       </div>
       
       <br/>

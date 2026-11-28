@@ -7282,6 +7282,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Godot/Projection" data-name="godot::projection">
+      <a href="../Godot/Projection.html">Projection</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Godot/ProjectSettings" data-name="godot::projectsettings">
       <a href="../Godot/ProjectSettings.html">ProjectSettings</a>
       
@@ -10244,6 +10249,11 @@
   
   <li class=" " data-id="lapis/Godot/Variant" data-name="godot::variant">
       <a href="../Godot/Variant.html">Variant</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Godot/VariantPackArena" data-name="godot::variantpackarena">
+      <a href="../Godot/VariantPackArena.html">VariantPackArena</a>
       
     </li>
   
@@ -13830,6 +13840,11 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#free_godot_container%28vtype%3AInt32%2Cptr%3APointer%28Void%29%7CNil%29%3AVoid-class-method" class="signature"><strong>.free_godot_container</strong>(vtype : Int32, ptr : Pointer(Void) | Nil) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#free_nodepath%28ptr%3APointer%28Void%29%7CNil%29%3AVoid-class-method" class="signature"><strong>.free_nodepath</strong>(ptr : Pointer(Void) | Nil) : Void</a>
         
       </li>
@@ -13979,7 +13994,22 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#make_godot_array%28items%2Celem_vtype%3AInt32%3D0%2Celem_class%3AString%3D%22%22%29%3APointer%28Void%29-class-method" class="signature"><strong>.make_godot_array</strong>(items, elem_vtype : Int32 = <span class="n">0</span>, elem_class : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#make_godot_dictionary%28dict_or_hash%29%3APointer%28Void%29-class-method" class="signature"><strong>.make_godot_dictionary</strong>(dict_or_hash) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#make_nodepath%28path%3AString%29%3APointer%28Void%29-class-method" class="signature"><strong>.make_nodepath</strong>(path : String) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#make_packed_array%28vtype%3AInt32%2Cval%29%3APointer%28Void%29-class-method" class="signature"><strong>.make_packed_array</strong>(vtype : Int32, val) : Pointer(Void)</a>
         
       </li>
     
@@ -14060,6 +14090,11 @@
     
       <li class="entry-summary">
         <a href="#object_call_ret_string%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AString-class-method" class="signature"><strong>.object_call_ret_string</strong>(godot_obj : Pointer(Void), method_name : String, *args) : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_call_ret_variant%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AVariant-class-method" class="signature"><strong>.object_call_ret_variant</strong>(godot_obj : Pointer(Void), method_name : String, *args) : Variant</a>
         
       </li>
     
@@ -14363,6 +14398,26 @@
     
       <li class="entry-summary">
         <a href="#type_from_variant%28type%3AInt32%2Cdst%3APointer%28Void%29%2Cvariant_ptr%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.type_from_variant</strong>(type : Int32, dst : Pointer(Void), variant_ptr : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unpack_godot_array%28ptr%3APointer%28Void%29%2Celem_type%3AT.class%2Cdestroy%3ABool%3Dtrue%29%3AGodotArray%28T%29forallT-class-method" class="signature"><strong>.unpack_godot_array</strong>(ptr : Pointer(Void), elem_type : <span class="t">T</span>.<span class="k">class</span>, destroy : Bool = <span class="n">true</span>) : GodotArray(T) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unpack_godot_array_store%28ptr%3APointer%28Void%29%2C_elem_type%3AT.class%2Cdestroy%3ABool%3Dtrue%29%3AArray%28T%29forallT-class-method" class="signature"><strong>.unpack_godot_array_store</strong>(ptr : Pointer(Void), _elem_type : <span class="t">T</span>.<span class="k">class</span>, destroy : Bool = <span class="n">true</span>) : Array(T) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unpack_godot_dictionary%28ptr%3APointer%28Void%29%2Cdestroy%3ABool%3Dtrue%29%3AGodot%3A%3ADictionary-class-method" class="signature"><strong>.unpack_godot_dictionary</strong>(ptr : Pointer(Void), destroy : Bool = <span class="n">true</span>) : Godot::Dictionary</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unpack_packed_array%28vtype%3AInt32%2Cptr%3APointer%28Void%29%2C_type%3AP.class%2Cdestroy%3ABool%3Dtrue%29%3APforallP-class-method" class="signature"><strong>.unpack_packed_array</strong>(vtype : Int32, ptr : Pointer(Void), _type : <span class="t">P</span>.<span class="k">class</span>, destroy : Bool = <span class="n">true</span>) : P forall P</a>
         
       </li>
     
@@ -14803,6 +14858,20 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="free_godot_container(vtype:Int32,ptr:Pointer(Void)|Nil):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>free_godot_container</strong>(vtype : Int32, ptr : Pointer(Void) | <a href="../Nil.html">Nil</a>) : Void
+
+        <a class="method-permalink" href="#free_godot_container%28vtype%3AInt32%2Cptr%3APointer%28Void%29%7CNil%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="free_nodepath(ptr:Pointer(Void)|Nil):Void-class-method">
       <div class="signature">
         
@@ -15219,12 +15288,54 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="make_godot_array(items,elem_vtype:Int32=0,elem_class:String=&quot;&quot;):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>make_godot_array</strong>(items, elem_vtype : Int32 = <span class="n">0</span>, elem_class : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : Pointer(Void)
+
+        <a class="method-permalink" href="#make_godot_array%28items%2Celem_vtype%3AInt32%3D0%2Celem_class%3AString%3D%22%22%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="make_godot_dictionary(dict_or_hash):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>make_godot_dictionary</strong>(dict_or_hash) : Pointer(Void)
+
+        <a class="method-permalink" href="#make_godot_dictionary%28dict_or_hash%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="make_nodepath(path:String):Pointer(Void)-class-method">
       <div class="signature">
         
         def self.<strong>make_nodepath</strong>(path : <a href="../String.html">String</a>) : Pointer(Void)
 
         <a class="method-permalink" href="#make_nodepath%28path%3AString%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="make_packed_array(vtype:Int32,val):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>make_packed_array</strong>(vtype : Int32, val) : Pointer(Void)
+
+        <a class="method-permalink" href="#make_packed_array%28vtype%3AInt32%2Cval%29%3APointer%28Void%29-class-method">#</a>
       </div>
       
       <br/>
@@ -15449,6 +15560,20 @@
         def self.<strong>object_call_ret_string</strong>(godot_obj : Pointer(Void), method_name : <a href="../String.html">String</a>, *args) : <a href="../String.html">String</a>
 
         <a class="method-permalink" href="#object_call_ret_string%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AString-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_call_ret_variant(godot_obj:Pointer(Void),method_name:String,*args):Variant-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_call_ret_variant</strong>(godot_obj : Pointer(Void), method_name : <a href="../String.html">String</a>, *args) : <a href="../Godot/Variant.html">Variant</a>
+
+        <a class="method-permalink" href="#object_call_ret_variant%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AVariant-class-method">#</a>
       </div>
       
       <br/>
@@ -16299,6 +16424,62 @@ BEFORE Godot runs <code>ResourceCache::clear()</code> and <code>ObjectDB::cleanu
         def self.<strong>type_from_variant</strong>(type : Int32, dst : Pointer(Void), variant_ptr : Pointer(Void)) : Void
 
         <a class="method-permalink" href="#type_from_variant%28type%3AInt32%2Cdst%3APointer%28Void%29%2Cvariant_ptr%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unpack_godot_array(ptr:Pointer(Void),elem_type:T.class,destroy:Bool=true):GodotArray(T)forallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>unpack_godot_array</strong>(ptr : Pointer(Void), elem_type : <span class="t">T</span>.<span class="k">class</span>, destroy : Bool = <span class="n">true</span>) : <a href="../Godot/GodotArray.html">GodotArray</a>(T) forall T
+
+        <a class="method-permalink" href="#unpack_godot_array%28ptr%3APointer%28Void%29%2Celem_type%3AT.class%2Cdestroy%3ABool%3Dtrue%29%3AGodotArray%28T%29forallT-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unpack_godot_array_store(ptr:Pointer(Void),_elem_type:T.class,destroy:Bool=true):Array(T)forallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>unpack_godot_array_store</strong>(ptr : Pointer(Void), _elem_type : <span class="t">T</span>.<span class="k">class</span>, destroy : Bool = <span class="n">true</span>) : <a href="../Array.html">Array</a>(T) forall T
+
+        <a class="method-permalink" href="#unpack_godot_array_store%28ptr%3APointer%28Void%29%2C_elem_type%3AT.class%2Cdestroy%3ABool%3Dtrue%29%3AArray%28T%29forallT-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unpack_godot_dictionary(ptr:Pointer(Void),destroy:Bool=true):Godot::Dictionary-class-method">
+      <div class="signature">
+        
+        def self.<strong>unpack_godot_dictionary</strong>(ptr : Pointer(Void), destroy : Bool = <span class="n">true</span>) : <a href="../Godot/Dictionary.html">Godot::Dictionary</a>
+
+        <a class="method-permalink" href="#unpack_godot_dictionary%28ptr%3APointer%28Void%29%2Cdestroy%3ABool%3Dtrue%29%3AGodot%3A%3ADictionary-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unpack_packed_array(vtype:Int32,ptr:Pointer(Void),_type:P.class,destroy:Bool=true):PforallP-class-method">
+      <div class="signature">
+        
+        def self.<strong>unpack_packed_array</strong>(vtype : Int32, ptr : Pointer(Void), _type : <span class="t">P</span>.<span class="k">class</span>, destroy : Bool = <span class="n">true</span>) : P forall P
+
+        <a class="method-permalink" href="#unpack_packed_array%28vtype%3AInt32%2Cptr%3APointer%28Void%29%2C_type%3AP.class%2Cdestroy%3ABool%3Dtrue%29%3APforallP-class-method">#</a>
       </div>
       
       <br/>

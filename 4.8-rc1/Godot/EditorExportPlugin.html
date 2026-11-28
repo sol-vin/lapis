@@ -7282,6 +7282,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Godot/Projection" data-name="godot::projection">
+      <a href="../Godot/Projection.html">Projection</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Godot/ProjectSettings" data-name="godot::projectsettings">
       <a href="../Godot/ProjectSettings.html">ProjectSettings</a>
       
@@ -10244,6 +10249,11 @@
   
   <li class=" " data-id="lapis/Godot/Variant" data-name="godot::variant">
       <a href="../Godot/Variant.html">Variant</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Godot/VariantPackArena" data-name="godot::variantpackarena">
+      <a href="../Godot/VariantPackArena.html">VariantPackArena</a>
       
     </li>
   
@@ -13772,12 +13782,12 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#add_apple_embedded_platform_spm_package%28url%3AString%2Cversion%3AString%2Cproducts%3APointer%28Void%29%29%3AVoid-instance-method" class="signature"><strong>#add_apple_embedded_platform_spm_package</strong>(url : String, version : String, products : Pointer(Void)) : Void</a>
+        <a href="#add_apple_embedded_platform_spm_package%28url%3AString%2Cversion%3AString%2Cproducts%3AGodot%3A%3APackedStringArray%7CArray%28String%29%29%3AVoid-instance-method" class="signature"><strong>#add_apple_embedded_platform_spm_package</strong>(url : String, version : String, products : Godot::PackedStringArray | Array(String)) : Void</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#add_file%28path%3AString%2Cfile%3APointer%28Void%29%2Cremap%3ABool%29%3AVoid-instance-method" class="signature"><strong>#add_file</strong>(path : String, file : Pointer(Void), remap : Bool) : Void</a>
+        <a href="#add_file%28path%3AString%2Cfile%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Cremap%3ABool%29%3AVoid-instance-method" class="signature"><strong>#add_file</strong>(path : String, file : Godot::PackedByteArray | Bytes | Array(UInt8), remap : Bool) : Void</a>
         
       </li>
     
@@ -13822,7 +13832,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#add_shared_object%28path%3AString%2Ctags%3APointer%28Void%29%2Ctarget%3AString%29%3AVoid-instance-method" class="signature"><strong>#add_shared_object</strong>(path : String, tags : Pointer(Void), target : String) : Void</a>
+        <a href="#add_shared_object%28path%3AString%2Ctags%3AGodot%3A%3APackedStringArray%7CArray%28String%29%2Ctarget%3AString%29%3AVoid-instance-method" class="signature"><strong>#add_shared_object</strong>(path : String, tags : Godot::PackedStringArray | Array(String), target : String) : Void</a>
         
       </li>
     
@@ -14117,8 +14127,8 @@
     active?</a>, 
     
   
-    <a href="../Godot/Object.html#add_user_signal%28signal%3AString%2Carguments%3APointer%28Void%29%29%3AVoid-instance-method" class="tooltip">
-      <span>add_user_signal(signal : String, arguments : Pointer(Void)) : Void</span>
+    <a href="../Godot/Object.html#add_user_signal%28signal%3AString%2Carguments%3AGodot%3A%3AGodotArray%7CArray%3DGodot%3A%3AGodotArray%28Godot%3A%3AVariant%29.new%29%3AVoid-instance-method" class="tooltip">
+      <span>add_user_signal(signal : String, arguments : Godot::GodotArray | Array = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">Variant</span>).new) : Void</span>
     add_user_signal</a>, 
     
   
@@ -14202,8 +14212,8 @@
     build</a>, 
     
   
-    <a href="../Godot/Object.html#call%28method%3AString%2Cargs%3AArray%28Variant%29%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>call(method : String, args : Array(Variant)) : Pointer(Void)<br/>call(method : String, *args) : Pointer(Void)</span>
+    <a href="../Godot/Object.html#call%28method%3AString%2Cargs%3AArray%28Variant%29%29%3AVariant-instance-method" class="tooltip">
+      <span>call(method : String, args : Array(Variant)) : Variant<br/>call(method : String, *args) : Variant</span>
     call</a>, 
     
   
@@ -14242,8 +14252,8 @@
     call_str</a>, 
     
   
-    <a href="../Godot/Object.html#callv%28method%3AString%2Carg_array%3APointer%28Void%29%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>callv(method : String, arg_array : Pointer(Void)) : Pointer(Void)</span>
+    <a href="../Godot/Object.html#callv%28method%3AString%2Carg_array%3AGodot%3A%3AGodotArray%7CArray%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>callv(method : String, arg_array : Godot::GodotArray | Array) : Pointer(Void)</span>
     callv</a>, 
     
   
@@ -14397,8 +14407,8 @@
     get_class</a>, 
     
   
-    <a href="../Godot/Object.html#get_incoming_connections%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_incoming_connections : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_incoming_connections%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_incoming_connections : Godot::GodotArray(Godot::Dictionary)</span>
     get_incoming_connections</a>, 
     
   
@@ -14447,8 +14457,8 @@
     get_meta_i64</a>, 
     
   
-    <a href="../Godot/Object.html#get_meta_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_meta_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_meta_list%3AGodot%3A%3AGodotArray%28String%29-instance-method" class="tooltip">
+      <span>get_meta_list : Godot::GodotArray(String)</span>
     get_meta_list</a>, 
     
   
@@ -14482,13 +14492,13 @@
     get_method_argument_count</a>, 
     
   
-    <a href="../Godot/Object.html#get_method_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_method_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_method_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_method_list : Godot::GodotArray(Godot::Dictionary)</span>
     get_method_list</a>, 
     
   
-    <a href="../Godot/Object.html#get_property_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_property_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_property_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_property_list : Godot::GodotArray(Godot::Dictionary)</span>
     get_property_list</a>, 
     
   
@@ -14497,13 +14507,13 @@
     get_script</a>, 
     
   
-    <a href="../Godot/Object.html#get_signal_connection_list%28signal%3AString%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_signal_connection_list(signal : String) : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_signal_connection_list%28signal%3AString%29%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_signal_connection_list(signal : String) : Godot::GodotArray(Godot::Dictionary)</span>
     get_signal_connection_list</a>, 
     
   
-    <a href="../Godot/Object.html#get_signal_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_signal_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_signal_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_signal_list : Godot::GodotArray(Godot::Dictionary)</span>
     get_signal_list</a>, 
     
   
@@ -15152,12 +15162,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="add_apple_embedded_platform_spm_package(url:String,version:String,products:Pointer(Void)):Void-instance-method">
+    <div class="entry-detail" id="add_apple_embedded_platform_spm_package(url:String,version:String,products:Godot::PackedStringArray|Array(String)):Void-instance-method">
       <div class="signature">
         
-        def <strong>add_apple_embedded_platform_spm_package</strong>(url : <a href="../String.html">String</a>, version : <a href="../String.html">String</a>, products : Pointer(Void)) : Void
+        def <strong>add_apple_embedded_platform_spm_package</strong>(url : <a href="../String.html">String</a>, version : <a href="../String.html">String</a>, products : <a href="../Godot/PackedStringArray.html">Godot::PackedStringArray</a> | <a href="../Array.html">Array</a>(<a href="../String.html">String</a>)) : Void
 
-        <a class="method-permalink" href="#add_apple_embedded_platform_spm_package%28url%3AString%2Cversion%3AString%2Cproducts%3APointer%28Void%29%29%3AVoid-instance-method">#</a>
+        <a class="method-permalink" href="#add_apple_embedded_platform_spm_package%28url%3AString%2Cversion%3AString%2Cproducts%3AGodot%3A%3APackedStringArray%7CArray%28String%29%29%3AVoid-instance-method">#</a>
       </div>
       
       <br/>
@@ -15166,12 +15176,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="add_file(path:String,file:Pointer(Void),remap:Bool):Void-instance-method">
+    <div class="entry-detail" id="add_file(path:String,file:Godot::PackedByteArray|Bytes|Array(UInt8),remap:Bool):Void-instance-method">
       <div class="signature">
         
-        def <strong>add_file</strong>(path : <a href="../String.html">String</a>, file : Pointer(Void), remap : Bool) : Void
+        def <strong>add_file</strong>(path : <a href="../String.html">String</a>, file : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8), remap : Bool) : Void
 
-        <a class="method-permalink" href="#add_file%28path%3AString%2Cfile%3APointer%28Void%29%2Cremap%3ABool%29%3AVoid-instance-method">#</a>
+        <a class="method-permalink" href="#add_file%28path%3AString%2Cfile%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Cremap%3ABool%29%3AVoid-instance-method">#</a>
       </div>
       
       <br/>
@@ -15292,12 +15302,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="add_shared_object(path:String,tags:Pointer(Void),target:String):Void-instance-method">
+    <div class="entry-detail" id="add_shared_object(path:String,tags:Godot::PackedStringArray|Array(String),target:String):Void-instance-method">
       <div class="signature">
         
-        def <strong>add_shared_object</strong>(path : <a href="../String.html">String</a>, tags : Pointer(Void), target : <a href="../String.html">String</a>) : Void
+        def <strong>add_shared_object</strong>(path : <a href="../String.html">String</a>, tags : <a href="../Godot/PackedStringArray.html">Godot::PackedStringArray</a> | <a href="../Array.html">Array</a>(<a href="../String.html">String</a>), target : <a href="../String.html">String</a>) : Void
 
-        <a class="method-permalink" href="#add_shared_object%28path%3AString%2Ctags%3APointer%28Void%29%2Ctarget%3AString%29%3AVoid-instance-method">#</a>
+        <a class="method-permalink" href="#add_shared_object%28path%3AString%2Ctags%3AGodot%3A%3APackedStringArray%7CArray%28String%29%2Ctarget%3AString%29%3AVoid-instance-method">#</a>
       </div>
       
       <br/>

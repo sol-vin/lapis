@@ -7282,6 +7282,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Godot/Projection" data-name="godot::projection">
+      <a href="../Godot/Projection.html">Projection</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Godot/ProjectSettings" data-name="godot::projectsettings">
       <a href="../Godot/ProjectSettings.html">ProjectSettings</a>
       
@@ -10244,6 +10249,11 @@
   
   <li class=" " data-id="lapis/Godot/Variant" data-name="godot::variant">
       <a href="../Godot/Variant.html">Variant</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Godot/VariantPackArena" data-name="godot::variantpackarena">
+      <a href="../Godot/VariantPackArena.html">VariantPackArena</a>
       
     </li>
   
@@ -13724,6 +13734,11 @@ Implements Enumerable and provides seamless conversion to/from Crystal Array.</p
     
     <br/>
   
+    
+      libgodot/variant.cr
+    
+    <br/>
+  
 
 
 
@@ -13741,12 +13756,22 @@ Implements Enumerable and provides seamless conversion to/from Crystal Array.</p
   <ul class="list-summary">
     
       <li class="entry-summary">
+        <a href="#_from_variant%28v%3AVariant%29%3Aself-class-method" class="signature"><strong>._from_variant</strong>(v : Variant) : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#new%28ptr%3APointer%28Void%29%3DPointer%28Void%29.null%29-class-method" class="signature"><strong>.new</strong>(ptr : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null)</a>
         
       </li>
     
       <li class="entry-summary">
         <a href="#new%28initial_items%3AArray%28T%29%29-class-method" class="signature"><strong>.new</strong>(initial_items : Array(T))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28initial_items%3AEnumerable%28T%29%29-class-method" class="signature"><strong>.new</strong>(initial_items : Enumerable(T))</a>
         
       </li>
     
@@ -13765,7 +13790,7 @@ Implements Enumerable and provides seamless conversion to/from Crystal Array.</p
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#from%28items%3AArray%28T%29%29%3AGodotArray%28T%29-class-method" class="signature"><strong>.from</strong>(items : Array(T)) : GodotArray(T)</a>
+        <a href="#from%28items%3AEnumerable%28T%29%29%3AGodotArray%28T%29-class-method" class="signature"><strong>.from</strong>(items : Enumerable(T)) : GodotArray(T)</a>
         
       </li>
     
@@ -13792,6 +13817,16 @@ Implements Enumerable and provides seamless conversion to/from Crystal Array.</p
     
       <li class="entry-summary">
         <a href="#%3C%3C%28value%3AT%29%3Aself-instance-method" class="signature"><strong>#<<</strong>(value : T) : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3AGodotArray%28T%29%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : GodotArray(T)) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3AArray%28T%29%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : Array(T)) : Bool</a>
         
       </li>
     
@@ -14007,6 +14042,20 @@ Implements Enumerable and provides seamless conversion to/from Crystal Array.</p
     Constructor Detail
   </h2>
   
+    <div class="entry-detail" id="_from_variant(v:Variant):self-class-method">
+      <div class="signature">
+        
+        def self.<strong>_from_variant</strong>(v : <a href="../Godot/Variant.html">Variant</a>) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#_from_variant%28v%3AVariant%29%3Aself-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="new(ptr:Pointer(Void)=Pointer(Void).null)-class-method">
       <div class="signature">
         
@@ -14035,6 +14084,20 @@ Implements Enumerable and provides seamless conversion to/from Crystal Array.</p
       </div>
     </div>
   
+    <div class="entry-detail" id="new(initial_items:Enumerable(T))-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(initial_items : Enumerable(T))
+
+        <a class="method-permalink" href="#new%28initial_items%3AEnumerable%28T%29%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
 
 
   
@@ -14047,12 +14110,12 @@ Implements Enumerable and provides seamless conversion to/from Crystal Array.</p
     Class Method Detail
   </h2>
   
-    <div class="entry-detail" id="from(items:Array(T)):GodotArray(T)-class-method">
+    <div class="entry-detail" id="from(items:Enumerable(T)):GodotArray(T)-class-method">
       <div class="signature">
         
-        def self.<strong>from</strong>(items : <a href="../Array.html">Array</a>(T)) : <a href="../Godot/GodotArray.html">GodotArray</a>(T)
+        def self.<strong>from</strong>(items : Enumerable(T)) : <a href="../Godot/GodotArray.html">GodotArray</a>(T)
 
-        <a class="method-permalink" href="#from%28items%3AArray%28T%29%29%3AGodotArray%28T%29-class-method">#</a>
+        <a class="method-permalink" href="#from%28items%3AEnumerable%28T%29%29%3AGodotArray%28T%29-class-method">#</a>
       </div>
       
       <br/>
@@ -14095,6 +14158,34 @@ Implements Enumerable and provides seamless conversion to/from Crystal Array.</p
         def <strong><<</strong>(value : T) : <span class="k">self</span>
 
         <a class="method-permalink" href="#%3C%3C%28value%3AT%29%3Aself-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:GodotArray(T)):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : <a href="../Godot/GodotArray.html">GodotArray</a>(T)) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3AGodotArray%28T%29%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:Array(T)):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : <a href="../Array.html">Array</a>(T)) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3AArray%28T%29%29%3ABool-instance-method">#</a>
       </div>
       
       <br/>

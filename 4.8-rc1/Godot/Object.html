@@ -7282,6 +7282,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Godot/Projection" data-name="godot::projection">
+      <a href="../Godot/Projection.html">Projection</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Godot/ProjectSettings" data-name="godot::projectsettings">
       <a href="../Godot/ProjectSettings.html">ProjectSettings</a>
       
@@ -10244,6 +10249,11 @@
   
   <li class=" " data-id="lapis/Godot/Variant" data-name="godot::variant">
       <a href="../Godot/Variant.html">Variant</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Godot/VariantPackArena" data-name="godot::variantpackarena">
+      <a href="../Godot/VariantPackArena.html">VariantPackArena</a>
       
     </li>
   
@@ -14217,7 +14227,7 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
       </li>
     
       <li class="entry-summary">
-        <a href="#add_user_signal%28signal%3AString%2Carguments%3APointer%28Void%29%29%3AVoid-instance-method" class="signature"><strong>#add_user_signal</strong>(signal : String, arguments : Pointer(Void)) : Void</a>
+        <a href="#add_user_signal%28signal%3AString%2Carguments%3AGodot%3A%3AGodotArray%7CArray%3DGodot%3A%3AGodotArray%28Godot%3A%3AVariant%29.new%29%3AVoid-instance-method" class="signature"><strong>#add_user_signal</strong>(signal : String, arguments : Godot::GodotArray | Array = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">Variant</span>).new) : Void</a>
         
       </li>
     
@@ -14360,16 +14370,16 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
       </li>
     
       <li class="entry-summary">
-        <a href="#call%28method%3AString%2Cargs%3AArray%28Variant%29%29%3APointer%28Void%29-instance-method" class="signature"><strong>#call</strong>(method : String, args : Array(Variant)) : Pointer(Void)</a>
+        <a href="#call%28method%3AString%2Cargs%3AArray%28Variant%29%29%3AVariant-instance-method" class="signature"><strong>#call</strong>(method : String, args : Array(Variant)) : Variant</a>
         
-          <div class="summary"><p>Calls the named method on the object with an array of Variants.</p></div>
+          <div class="summary"><p>Calls the named method on the object with an array of Variants, returning the result as a <code><a href="../Godot/Variant.html">Godot::Variant</a></code>.</p></div>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#call%28method%3AString%2C%2Aargs%29%3APointer%28Void%29-instance-method" class="signature"><strong>#call</strong>(method : String, *args) : Pointer(Void)</a>
+        <a href="#call%28method%3AString%2C%2Aargs%29%3AVariant-instance-method" class="signature"><strong>#call</strong>(method : String, *args) : Variant</a>
         
-          <div class="summary"><p>Calls the named method on the object with variable arguments.</p></div>
+          <div class="summary"><p>Calls the named method on the object with variable arguments, returning the result as a <code><a href="../Godot/Variant.html">Godot::Variant</a></code>.</p></div>
         
       </li>
     
@@ -14423,7 +14433,7 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
       </li>
     
       <li class="entry-summary">
-        <a href="#callv%28method%3AString%2Carg_array%3APointer%28Void%29%29%3APointer%28Void%29-instance-method" class="signature"><strong>#callv</strong>(method : String, arg_array : Pointer(Void)) : Pointer(Void)</a>
+        <a href="#callv%28method%3AString%2Carg_array%3AGodot%3A%3AGodotArray%7CArray%29%3APointer%28Void%29-instance-method" class="signature"><strong>#callv</strong>(method : String, arg_array : Godot::GodotArray | Array) : Pointer(Void)</a>
         
       </li>
     
@@ -14688,7 +14698,7 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
       </li>
     
       <li class="entry-summary">
-        <a href="#get_incoming_connections%3APointer%28Void%29-instance-method" class="signature"><strong>#get_incoming_connections</strong> : Pointer(Void)</a>
+        <a href="#get_incoming_connections%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="signature"><strong>#get_incoming_connections</strong> : Godot::GodotArray(Godot::Dictionary)</a>
         
       </li>
     
@@ -14775,7 +14785,7 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
       </li>
     
       <li class="entry-summary">
-        <a href="#get_meta_list%3APointer%28Void%29-instance-method" class="signature"><strong>#get_meta_list</strong> : Pointer(Void)</a>
+        <a href="#get_meta_list%3AGodot%3A%3AGodotArray%28String%29-instance-method" class="signature"><strong>#get_meta_list</strong> : Godot::GodotArray(String)</a>
         
       </li>
     
@@ -14814,12 +14824,12 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
       </li>
     
       <li class="entry-summary">
-        <a href="#get_method_list%3APointer%28Void%29-instance-method" class="signature"><strong>#get_method_list</strong> : Pointer(Void)</a>
+        <a href="#get_method_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="signature"><strong>#get_method_list</strong> : Godot::GodotArray(Godot::Dictionary)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#get_property_list%3APointer%28Void%29-instance-method" class="signature"><strong>#get_property_list</strong> : Pointer(Void)</a>
+        <a href="#get_property_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="signature"><strong>#get_property_list</strong> : Godot::GodotArray(Godot::Dictionary)</a>
         
       </li>
     
@@ -14829,12 +14839,12 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
       </li>
     
       <li class="entry-summary">
-        <a href="#get_signal_connection_list%28signal%3AString%29%3APointer%28Void%29-instance-method" class="signature"><strong>#get_signal_connection_list</strong>(signal : String) : Pointer(Void)</a>
+        <a href="#get_signal_connection_list%28signal%3AString%29%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="signature"><strong>#get_signal_connection_list</strong>(signal : String) : Godot::GodotArray(Godot::Dictionary)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#get_signal_list%3APointer%28Void%29-instance-method" class="signature"><strong>#get_signal_list</strong> : Pointer(Void)</a>
+        <a href="#get_signal_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="signature"><strong>#get_signal_list</strong> : Godot::GodotArray(Godot::Dictionary)</a>
         
       </li>
     
@@ -16143,12 +16153,12 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
       </div>
     </div>
   
-    <div class="entry-detail" id="add_user_signal(signal:String,arguments:Pointer(Void)):Void-instance-method">
+    <div class="entry-detail" id="add_user_signal(signal:String,arguments:Godot::GodotArray|Array=Godot::GodotArray(Godot::Variant).new):Void-instance-method">
       <div class="signature">
         
-        def <strong>add_user_signal</strong>(signal : <a href="../String.html">String</a>, arguments : Pointer(Void)) : Void
+        def <strong>add_user_signal</strong>(signal : <a href="../String.html">String</a>, arguments : <a href="../Godot/GodotArray.html">Godot::GodotArray</a> | <a href="../Array.html">Array</a> = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">Variant</span>).new) : Void
 
-        <a class="method-permalink" href="#add_user_signal%28signal%3AString%2Carguments%3APointer%28Void%29%29%3AVoid-instance-method">#</a>
+        <a class="method-permalink" href="#add_user_signal%28signal%3AString%2Carguments%3AGodot%3A%3AGodotArray%7CArray%3DGodot%3A%3AGodotArray%28Godot%3A%3AVariant%29.new%29%3AVoid-instance-method">#</a>
       </div>
       
       <br/>
@@ -16538,17 +16548,17 @@ Returns <code><a href="../Godot/AwaitStatus.html">AwaitStatus</a>(<a href="../Ar
       </div>
     </div>
   
-    <div class="entry-detail" id="call(method:String,args:Array(Variant)):Pointer(Void)-instance-method">
+    <div class="entry-detail" id="call(method:String,args:Array(Variant)):Variant-instance-method">
       <div class="signature">
         
-        def <strong>call</strong>(method : <a href="../String.html">String</a>, args : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>)) : Pointer(Void)
+        def <strong>call</strong>(method : <a href="../String.html">String</a>, args : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>)) : <a href="../Godot/Variant.html">Variant</a>
 
-        <a class="method-permalink" href="#call%28method%3AString%2Cargs%3AArray%28Variant%29%29%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#call%28method%3AString%2Cargs%3AArray%28Variant%29%29%3AVariant-instance-method">#</a>
       </div>
       
         <div class="doc">
           
-          <p>Calls the named method on the object with an array of Variants.</p>
+          <p>Calls the named method on the object with an array of Variants, returning the result as a <code><a href="../Godot/Variant.html">Godot::Variant</a></code>.</p>
         </div>
       
       <br/>
@@ -16557,17 +16567,17 @@ Returns <code><a href="../Godot/AwaitStatus.html">AwaitStatus</a>(<a href="../Ar
       </div>
     </div>
   
-    <div class="entry-detail" id="call(method:String,*args):Pointer(Void)-instance-method">
+    <div class="entry-detail" id="call(method:String,*args):Variant-instance-method">
       <div class="signature">
         
-        def <strong>call</strong>(method : <a href="../String.html">String</a>, *args) : Pointer(Void)
+        def <strong>call</strong>(method : <a href="../String.html">String</a>, *args) : <a href="../Godot/Variant.html">Variant</a>
 
-        <a class="method-permalink" href="#call%28method%3AString%2C%2Aargs%29%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#call%28method%3AString%2C%2Aargs%29%3AVariant-instance-method">#</a>
       </div>
       
         <div class="doc">
           
-          <p>Calls the named method on the object with variable arguments.
+          <p>Calls the named method on the object with variable arguments, returning the result as a <code><a href="../Godot/Variant.html">Godot::Variant</a></code>.
 If this wrapper points to a live Crystal subclass instance, dispatches polymorphically through it.</p>
         </div>
       
@@ -16710,12 +16720,12 @@ If this wrapper points to a live Crystal subclass instance, dispatches polymorph
       </div>
     </div>
   
-    <div class="entry-detail" id="callv(method:String,arg_array:Pointer(Void)):Pointer(Void)-instance-method">
+    <div class="entry-detail" id="callv(method:String,arg_array:Godot::GodotArray|Array):Pointer(Void)-instance-method">
       <div class="signature">
         
-        def <strong>callv</strong>(method : <a href="../String.html">String</a>, arg_array : Pointer(Void)) : Pointer(Void)
+        def <strong>callv</strong>(method : <a href="../String.html">String</a>, arg_array : <a href="../Godot/GodotArray.html">Godot::GodotArray</a> | <a href="../Array.html">Array</a>) : Pointer(Void)
 
-        <a class="method-permalink" href="#callv%28method%3AString%2Carg_array%3APointer%28Void%29%29%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#callv%28method%3AString%2Carg_array%3AGodot%3A%3AGodotArray%7CArray%29%3APointer%28Void%29-instance-method">#</a>
       </div>
       
       <br/>
@@ -17436,12 +17446,12 @@ that automatically rewinds when the block finishes.</p>
       </div>
     </div>
   
-    <div class="entry-detail" id="get_incoming_connections:Pointer(Void)-instance-method">
+    <div class="entry-detail" id="get_incoming_connections:Godot::GodotArray(Godot::Dictionary)-instance-method">
       <div class="signature">
         
-        def <strong>get_incoming_connections</strong> : Pointer(Void)
+        def <strong>get_incoming_connections</strong> : <a href="../Godot/GodotArray.html">Godot::GodotArray</a>(<a href="../Godot/Dictionary.html">Godot::Dictionary</a>)
 
-        <a class="method-permalink" href="#get_incoming_connections%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#get_incoming_connections%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method">#</a>
       </div>
       
       <br/>
@@ -17689,12 +17699,12 @@ stack <code>Void*</code> as a 24-byte <code><a href="../Godot/Variant.html">Vari
       </div>
     </div>
   
-    <div class="entry-detail" id="get_meta_list:Pointer(Void)-instance-method">
+    <div class="entry-detail" id="get_meta_list:Godot::GodotArray(String)-instance-method">
       <div class="signature">
         
-        def <strong>get_meta_list</strong> : Pointer(Void)
+        def <strong>get_meta_list</strong> : <a href="../Godot/GodotArray.html">Godot::GodotArray</a>(<a href="../String.html">String</a>)
 
-        <a class="method-permalink" href="#get_meta_list%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#get_meta_list%3AGodot%3A%3AGodotArray%28String%29-instance-method">#</a>
       </div>
       
       <br/>
@@ -17804,12 +17814,12 @@ stack <code>Void*</code> as a 24-byte <code><a href="../Godot/Variant.html">Vari
       </div>
     </div>
   
-    <div class="entry-detail" id="get_method_list:Pointer(Void)-instance-method">
+    <div class="entry-detail" id="get_method_list:Godot::GodotArray(Godot::Dictionary)-instance-method">
       <div class="signature">
         
-        def <strong>get_method_list</strong> : Pointer(Void)
+        def <strong>get_method_list</strong> : <a href="../Godot/GodotArray.html">Godot::GodotArray</a>(<a href="../Godot/Dictionary.html">Godot::Dictionary</a>)
 
-        <a class="method-permalink" href="#get_method_list%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#get_method_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method">#</a>
       </div>
       
       <br/>
@@ -17818,12 +17828,12 @@ stack <code>Void*</code> as a 24-byte <code><a href="../Godot/Variant.html">Vari
       </div>
     </div>
   
-    <div class="entry-detail" id="get_property_list:Pointer(Void)-instance-method">
+    <div class="entry-detail" id="get_property_list:Godot::GodotArray(Godot::Dictionary)-instance-method">
       <div class="signature">
         
-        def <strong>get_property_list</strong> : Pointer(Void)
+        def <strong>get_property_list</strong> : <a href="../Godot/GodotArray.html">Godot::GodotArray</a>(<a href="../Godot/Dictionary.html">Godot::Dictionary</a>)
 
-        <a class="method-permalink" href="#get_property_list%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#get_property_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method">#</a>
       </div>
       
       <br/>
@@ -17846,12 +17856,12 @@ stack <code>Void*</code> as a 24-byte <code><a href="../Godot/Variant.html">Vari
       </div>
     </div>
   
-    <div class="entry-detail" id="get_signal_connection_list(signal:String):Pointer(Void)-instance-method">
+    <div class="entry-detail" id="get_signal_connection_list(signal:String):Godot::GodotArray(Godot::Dictionary)-instance-method">
       <div class="signature">
         
-        def <strong>get_signal_connection_list</strong>(signal : <a href="../String.html">String</a>) : Pointer(Void)
+        def <strong>get_signal_connection_list</strong>(signal : <a href="../String.html">String</a>) : <a href="../Godot/GodotArray.html">Godot::GodotArray</a>(<a href="../Godot/Dictionary.html">Godot::Dictionary</a>)
 
-        <a class="method-permalink" href="#get_signal_connection_list%28signal%3AString%29%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#get_signal_connection_list%28signal%3AString%29%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method">#</a>
       </div>
       
       <br/>
@@ -17860,12 +17870,12 @@ stack <code>Void*</code> as a 24-byte <code><a href="../Godot/Variant.html">Vari
       </div>
     </div>
   
-    <div class="entry-detail" id="get_signal_list:Pointer(Void)-instance-method">
+    <div class="entry-detail" id="get_signal_list:Godot::GodotArray(Godot::Dictionary)-instance-method">
       <div class="signature">
         
-        def <strong>get_signal_list</strong> : Pointer(Void)
+        def <strong>get_signal_list</strong> : <a href="../Godot/GodotArray.html">Godot::GodotArray</a>(<a href="../Godot/Dictionary.html">Godot::Dictionary</a>)
 
-        <a class="method-permalink" href="#get_signal_list%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#get_signal_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method">#</a>
       </div>
       
       <br/>

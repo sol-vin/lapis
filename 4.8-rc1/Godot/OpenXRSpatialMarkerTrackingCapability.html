@@ -7282,6 +7282,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Godot/Projection" data-name="godot::projection">
+      <a href="../Godot/Projection.html">Projection</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Godot/ProjectSettings" data-name="godot::projectsettings">
       <a href="../Godot/ProjectSettings.html">ProjectSettings</a>
       
@@ -10244,6 +10249,11 @@
   
   <li class=" " data-id="lapis/Godot/Variant" data-name="godot::variant">
       <a href="../Godot/Variant.html">Variant</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Godot/VariantPackArena" data-name="godot::variantpackarena">
+      <a href="../Godot/VariantPackArena.html">VariantPackArena</a>
       
     </li>
   
@@ -13751,7 +13761,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#do_entity_update%28spatial_context%3AInt64%2Ccomponent_data%3APointer%28Void%29%2Cnext_snapshot_create%3AOpenXRStructureBase%7CNil%3Dnil%2Cnext_snapshot_query%3AOpenXRStructureBase%7CNil%3Dnil%29%3AVoid-instance-method" class="signature"><strong>#do_entity_update</strong>(spatial_context : Int64, component_data : Pointer(Void), next_snapshot_create : OpenXRStructureBase | Nil = <span class="n">nil</span>, next_snapshot_query : OpenXRStructureBase | Nil = <span class="n">nil</span>) : Void</a>
+        <a href="#do_entity_update%28spatial_context%3AInt64%2Ccomponent_data%3AEnumerable%28Godot%3A%3AOpenXRSpatialComponentData%29%2Cnext_snapshot_create%3AOpenXRStructureBase%7CNil%3Dnil%2Cnext_snapshot_query%3AOpenXRStructureBase%7CNil%3Dnil%29%3AVoid-instance-method" class="signature"><strong>#do_entity_update</strong>(spatial_context : Int64, component_data : Enumerable(Godot::OpenXRSpatialComponentData), next_snapshot_create : OpenXRStructureBase | Nil = <span class="n">nil</span>, next_snapshot_query : OpenXRStructureBase | Nil = <span class="n">nil</span>) : Void</a>
         
       </li>
     
@@ -13835,7 +13845,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#start_entity_discovery%28spatial_context%3AInt64%2Ccomponent_data%3APointer%28Void%29%2Cnext_snapshot_create%3AOpenXRStructureBase%7CNil%2Cnext_snapshot_query%3AOpenXRStructureBase%7CNil%2Cuser_callback%3APointer%28Void%29%29%3AOpenXRFutureResult-instance-method" class="signature"><strong>#start_entity_discovery</strong>(spatial_context : Int64, component_data : Pointer(Void), next_snapshot_create : OpenXRStructureBase | Nil, next_snapshot_query : OpenXRStructureBase | Nil, user_callback : Pointer(Void)) : OpenXRFutureResult</a>
+        <a href="#start_entity_discovery%28spatial_context%3AInt64%2Ccomponent_data%3AEnumerable%28Godot%3A%3AOpenXRSpatialComponentData%29%2Cnext_snapshot_create%3AOpenXRStructureBase%7CNil%2Cnext_snapshot_query%3AOpenXRStructureBase%7CNil%2Cuser_callback%3APointer%28Void%29%29%3AOpenXRFutureResult-instance-method" class="signature"><strong>#start_entity_discovery</strong>(spatial_context : Int64, component_data : Enumerable(Godot::OpenXRSpatialComponentData), next_snapshot_create : OpenXRStructureBase | Nil, next_snapshot_query : OpenXRStructureBase | Nil, user_callback : Pointer(Void)) : OpenXRFutureResult</a>
         
       </li>
     
@@ -13991,8 +14001,8 @@
     active?</a>, 
     
   
-    <a href="../Godot/Object.html#add_user_signal%28signal%3AString%2Carguments%3APointer%28Void%29%29%3AVoid-instance-method" class="tooltip">
-      <span>add_user_signal(signal : String, arguments : Pointer(Void)) : Void</span>
+    <a href="../Godot/Object.html#add_user_signal%28signal%3AString%2Carguments%3AGodot%3A%3AGodotArray%7CArray%3DGodot%3A%3AGodotArray%28Godot%3A%3AVariant%29.new%29%3AVoid-instance-method" class="tooltip">
+      <span>add_user_signal(signal : String, arguments : Godot::GodotArray | Array = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">Variant</span>).new) : Void</span>
     add_user_signal</a>, 
     
   
@@ -14076,8 +14086,8 @@
     build</a>, 
     
   
-    <a href="../Godot/Object.html#call%28method%3AString%2Cargs%3AArray%28Variant%29%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>call(method : String, args : Array(Variant)) : Pointer(Void)<br/>call(method : String, *args) : Pointer(Void)</span>
+    <a href="../Godot/Object.html#call%28method%3AString%2Cargs%3AArray%28Variant%29%29%3AVariant-instance-method" class="tooltip">
+      <span>call(method : String, args : Array(Variant)) : Variant<br/>call(method : String, *args) : Variant</span>
     call</a>, 
     
   
@@ -14116,8 +14126,8 @@
     call_str</a>, 
     
   
-    <a href="../Godot/Object.html#callv%28method%3AString%2Carg_array%3APointer%28Void%29%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>callv(method : String, arg_array : Pointer(Void)) : Pointer(Void)</span>
+    <a href="../Godot/Object.html#callv%28method%3AString%2Carg_array%3AGodot%3A%3AGodotArray%7CArray%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>callv(method : String, arg_array : Godot::GodotArray | Array) : Pointer(Void)</span>
     callv</a>, 
     
   
@@ -14271,8 +14281,8 @@
     get_class</a>, 
     
   
-    <a href="../Godot/Object.html#get_incoming_connections%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_incoming_connections : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_incoming_connections%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_incoming_connections : Godot::GodotArray(Godot::Dictionary)</span>
     get_incoming_connections</a>, 
     
   
@@ -14321,8 +14331,8 @@
     get_meta_i64</a>, 
     
   
-    <a href="../Godot/Object.html#get_meta_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_meta_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_meta_list%3AGodot%3A%3AGodotArray%28String%29-instance-method" class="tooltip">
+      <span>get_meta_list : Godot::GodotArray(String)</span>
     get_meta_list</a>, 
     
   
@@ -14356,13 +14366,13 @@
     get_method_argument_count</a>, 
     
   
-    <a href="../Godot/Object.html#get_method_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_method_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_method_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_method_list : Godot::GodotArray(Godot::Dictionary)</span>
     get_method_list</a>, 
     
   
-    <a href="../Godot/Object.html#get_property_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_property_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_property_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_property_list : Godot::GodotArray(Godot::Dictionary)</span>
     get_property_list</a>, 
     
   
@@ -14371,13 +14381,13 @@
     get_script</a>, 
     
   
-    <a href="../Godot/Object.html#get_signal_connection_list%28signal%3AString%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_signal_connection_list(signal : String) : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_signal_connection_list%28signal%3AString%29%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_signal_connection_list(signal : String) : Godot::GodotArray(Godot::Dictionary)</span>
     get_signal_connection_list</a>, 
     
   
-    <a href="../Godot/Object.html#get_signal_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_signal_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_signal_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_signal_list : Godot::GodotArray(Godot::Dictionary)</span>
     get_signal_list</a>, 
     
   
@@ -14966,12 +14976,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="do_entity_update(spatial_context:Int64,component_data:Pointer(Void),next_snapshot_create:OpenXRStructureBase|Nil=nil,next_snapshot_query:OpenXRStructureBase|Nil=nil):Void-instance-method">
+    <div class="entry-detail" id="do_entity_update(spatial_context:Int64,component_data:Enumerable(Godot::OpenXRSpatialComponentData),next_snapshot_create:OpenXRStructureBase|Nil=nil,next_snapshot_query:OpenXRStructureBase|Nil=nil):Void-instance-method">
       <div class="signature">
         
-        def <strong>do_entity_update</strong>(spatial_context : Int64, component_data : Pointer(Void), next_snapshot_create : <a href="../Godot/OpenXRStructureBase.html">OpenXRStructureBase</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, next_snapshot_query : <a href="../Godot/OpenXRStructureBase.html">OpenXRStructureBase</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : Void
+        def <strong>do_entity_update</strong>(spatial_context : Int64, component_data : Enumerable(<a href="../Godot/OpenXRSpatialComponentData.html">Godot::OpenXRSpatialComponentData</a>), next_snapshot_create : <a href="../Godot/OpenXRStructureBase.html">OpenXRStructureBase</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, next_snapshot_query : <a href="../Godot/OpenXRStructureBase.html">OpenXRStructureBase</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : Void
 
-        <a class="method-permalink" href="#do_entity_update%28spatial_context%3AInt64%2Ccomponent_data%3APointer%28Void%29%2Cnext_snapshot_create%3AOpenXRStructureBase%7CNil%3Dnil%2Cnext_snapshot_query%3AOpenXRStructureBase%7CNil%3Dnil%29%3AVoid-instance-method">#</a>
+        <a class="method-permalink" href="#do_entity_update%28spatial_context%3AInt64%2Ccomponent_data%3AEnumerable%28Godot%3A%3AOpenXRSpatialComponentData%29%2Cnext_snapshot_create%3AOpenXRStructureBase%7CNil%3Dnil%2Cnext_snapshot_query%3AOpenXRStructureBase%7CNil%3Dnil%29%3AVoid-instance-method">#</a>
       </div>
       
       <br/>
@@ -15197,12 +15207,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="start_entity_discovery(spatial_context:Int64,component_data:Pointer(Void),next_snapshot_create:OpenXRStructureBase|Nil,next_snapshot_query:OpenXRStructureBase|Nil,user_callback:Pointer(Void)):OpenXRFutureResult-instance-method">
+    <div class="entry-detail" id="start_entity_discovery(spatial_context:Int64,component_data:Enumerable(Godot::OpenXRSpatialComponentData),next_snapshot_create:OpenXRStructureBase|Nil,next_snapshot_query:OpenXRStructureBase|Nil,user_callback:Pointer(Void)):OpenXRFutureResult-instance-method">
       <div class="signature">
         
-        def <strong>start_entity_discovery</strong>(spatial_context : Int64, component_data : Pointer(Void), next_snapshot_create : <a href="../Godot/OpenXRStructureBase.html">OpenXRStructureBase</a> | <a href="../Nil.html">Nil</a>, next_snapshot_query : <a href="../Godot/OpenXRStructureBase.html">OpenXRStructureBase</a> | <a href="../Nil.html">Nil</a>, user_callback : Pointer(Void)) : <a href="../Godot/OpenXRFutureResult.html">OpenXRFutureResult</a>
+        def <strong>start_entity_discovery</strong>(spatial_context : Int64, component_data : Enumerable(<a href="../Godot/OpenXRSpatialComponentData.html">Godot::OpenXRSpatialComponentData</a>), next_snapshot_create : <a href="../Godot/OpenXRStructureBase.html">OpenXRStructureBase</a> | <a href="../Nil.html">Nil</a>, next_snapshot_query : <a href="../Godot/OpenXRStructureBase.html">OpenXRStructureBase</a> | <a href="../Nil.html">Nil</a>, user_callback : Pointer(Void)) : <a href="../Godot/OpenXRFutureResult.html">OpenXRFutureResult</a>
 
-        <a class="method-permalink" href="#start_entity_discovery%28spatial_context%3AInt64%2Ccomponent_data%3APointer%28Void%29%2Cnext_snapshot_create%3AOpenXRStructureBase%7CNil%2Cnext_snapshot_query%3AOpenXRStructureBase%7CNil%2Cuser_callback%3APointer%28Void%29%29%3AOpenXRFutureResult-instance-method">#</a>
+        <a class="method-permalink" href="#start_entity_discovery%28spatial_context%3AInt64%2Ccomponent_data%3AEnumerable%28Godot%3A%3AOpenXRSpatialComponentData%29%2Cnext_snapshot_create%3AOpenXRStructureBase%7CNil%2Cnext_snapshot_query%3AOpenXRStructureBase%7CNil%2Cuser_callback%3APointer%28Void%29%29%3AOpenXRFutureResult-instance-method">#</a>
       </div>
       
       <br/>

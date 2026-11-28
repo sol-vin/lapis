@@ -7282,6 +7282,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Godot/Projection" data-name="godot::projection">
+      <a href="../Godot/Projection.html">Projection</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Godot/ProjectSettings" data-name="godot::projectsettings">
       <a href="../Godot/ProjectSettings.html">ProjectSettings</a>
       
@@ -10244,6 +10249,11 @@
   
   <li class=" " data-id="lapis/Godot/Variant" data-name="godot::variant">
       <a href="../Godot/Variant.html">Variant</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Godot/VariantPackArena" data-name="godot::variantpackarena">
+      <a href="../Godot/VariantPackArena.html">VariantPackArena</a>
       
     </li>
   
@@ -13771,7 +13781,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#blas_create%28geometries%3APointer%28Void%29%2Cflags%3AAccelerationStructureFlagBits%7CInt%29%3AInt64-instance-method" class="signature"><strong>#blas_create</strong>(geometries : Pointer(Void), flags : AccelerationStructureFlagBits | Int) : Int64</a>
+        <a href="#blas_create%28geometries%3AEnumerable%28Godot%3A%3ARDAccelerationStructureGeometry%29%2Cflags%3AAccelerationStructureFlagBits%7CInt%29%3AInt64-instance-method" class="signature"><strong>#blas_create</strong>(geometries : Enumerable(Godot::RDAccelerationStructureGeometry), flags : AccelerationStructureFlagBits | Int) : Int64</a>
         
       </li>
     
@@ -13786,7 +13796,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#buffer_get_data%28buffer%3AInt64%2Coffset_bytes%3AInt64%3D0_i64%2Csize_bytes%3AInt64%3D0_i64%29%3APointer%28Void%29-instance-method" class="signature"><strong>#buffer_get_data</strong>(buffer : Int64, offset_bytes : Int64 = <span class="n">0_i64</span>, size_bytes : Int64 = <span class="n">0_i64</span>) : Pointer(Void)</a>
+        <a href="#buffer_get_data%28buffer%3AInt64%2Coffset_bytes%3AInt64%3D0_i64%2Csize_bytes%3AInt64%3D0_i64%29%3AGodot%3A%3APackedByteArray-instance-method" class="signature"><strong>#buffer_get_data</strong>(buffer : Int64, offset_bytes : Int64 = <span class="n">0_i64</span>, size_bytes : Int64 = <span class="n">0_i64</span>) : Godot::PackedByteArray</a>
         
       </li>
     
@@ -13801,7 +13811,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#buffer_update%28buffer%3AInt64%2Coffset%3AInt64%2Csize_bytes%3AInt64%2Cdata%3APointer%28Void%29%29%3AGodot%3A%3AError-instance-method" class="signature"><strong>#buffer_update</strong>(buffer : Int64, offset : Int64, size_bytes : Int64, data : Pointer(Void)) : Godot::Error</a>
+        <a href="#buffer_update%28buffer%3AInt64%2Coffset%3AInt64%2Csize_bytes%3AInt64%2Cdata%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%29%3AGodot%3A%3AError-instance-method" class="signature"><strong>#buffer_update</strong>(buffer : Int64, offset : Int64, size_bytes : Int64, data : Godot::PackedByteArray | Bytes | Array(UInt8)) : Godot::Error</a>
         
       </li>
     
@@ -13846,12 +13856,12 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#compute_list_set_push_constant%28compute_list%3AInt64%2Cbuffer%3APointer%28Void%29%2Csize_bytes%3AInt64%29%3AVoid-instance-method" class="signature"><strong>#compute_list_set_push_constant</strong>(compute_list : Int64, buffer : Pointer(Void), size_bytes : Int64) : Void</a>
+        <a href="#compute_list_set_push_constant%28compute_list%3AInt64%2Cbuffer%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Csize_bytes%3AInt64%29%3AVoid-instance-method" class="signature"><strong>#compute_list_set_push_constant</strong>(compute_list : Int64, buffer : Godot::PackedByteArray | Bytes | Array(UInt8), size_bytes : Int64) : Void</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#compute_pipeline_create%28shader%3AInt64%2Cspecialization_constants%3APointer%28Void%29%29%3AInt64-instance-method" class="signature"><strong>#compute_pipeline_create</strong>(shader : Int64, specialization_constants : Pointer(Void)) : Int64</a>
+        <a href="#compute_pipeline_create%28shader%3AInt64%2Cspecialization_constants%3AEnumerable%28Godot%3A%3ARDPipelineSpecializationConstant%29%3DGodot%3A%3AGodotArray%28Godot%3A%3ARDPipelineSpecializationConstant%29.new%29%3AInt64-instance-method" class="signature"><strong>#compute_pipeline_create</strong>(shader : Int64, specialization_constants : Enumerable(Godot::RDPipelineSpecializationConstant) = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">RDPipelineSpecializationConstant</span>).new) : Int64</a>
         
       </li>
     
@@ -13888,7 +13898,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#draw_list_begin%28framebuffer%3AInt64%2Cdraw_flags%3ADrawFlags%7CInt%2Cclear_color_values%3APointer%28Void%29%2Cclear_depth_value%3AFloat64%3D1.0%2Cclear_stencil_value%3AInt64%3D0_i64%2Cregion%3ARect2%3DRect2.new%280.to_f32%2C0.to_f32%2C0.to_f32%2C0.to_f32%29%2Cbreadcrumb%3AInt64%3D0_i64%29%3AInt64-instance-method" class="signature"><strong>#draw_list_begin</strong>(framebuffer : Int64, draw_flags : DrawFlags | Int, clear_color_values : Pointer(Void), clear_depth_value : Float64 = <span class="n">1.0</span>, clear_stencil_value : Int64 = <span class="n">0_i64</span>, region : Rect2 = <span class="t">Rect2</span>.new(<span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32), breadcrumb : Int64 = <span class="n">0_i64</span>) : Int64</a>
+        <a href="#draw_list_begin%28framebuffer%3AInt64%2Cdraw_flags%3ADrawFlags%7CInt%3D0%2Cclear_color_values%3AGodot%3A%3APackedColorArray%7CArray%28Godot%3A%3AColor%29%3DGodot%3A%3APackedColorArray.new%2Cclear_depth_value%3AFloat64%3D1.0%2Cclear_stencil_value%3AInt64%3D0_i64%2Cregion%3ARect2%3DRect2.new%280.to_f32%2C0.to_f32%2C0.to_f32%2C0.to_f32%29%2Cbreadcrumb%3AInt64%3D0_i64%29%3AInt64-instance-method" class="signature"><strong>#draw_list_begin</strong>(framebuffer : Int64, draw_flags : DrawFlags | Int = <span class="n">0</span>, clear_color_values : Godot::PackedColorArray | Array(Godot::Color) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedColorArray</span>.new, clear_depth_value : Float64 = <span class="n">1.0</span>, clear_stencil_value : Int64 = <span class="n">0_i64</span>, region : Rect2 = <span class="t">Rect2</span>.new(<span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32), breadcrumb : Int64 = <span class="n">0_i64</span>) : Int64</a>
         
       </li>
     
@@ -13898,7 +13908,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#draw_list_begin_split%28framebuffer%3AInt64%2Csplits%3AInt64%2Cinitial_color_action%3AInitialAction%7CInt%2Cfinal_color_action%3AFinalAction%7CInt%2Cinitial_depth_action%3AInitialAction%7CInt%2Cfinal_depth_action%3AFinalAction%7CInt%2Cclear_color_values%3APointer%28Void%29%2Cclear_depth%3AFloat64%2Cclear_stencil%3AInt64%2Cregion%3ARect2%2Cstorage_textures%3APointer%28Void%29%29%3APointer%28Void%29-instance-method" class="signature"><strong>#draw_list_begin_split</strong>(framebuffer : Int64, splits : Int64, initial_color_action : InitialAction | Int, final_color_action : FinalAction | Int, initial_depth_action : InitialAction | Int, final_depth_action : FinalAction | Int, clear_color_values : Pointer(Void), clear_depth : Float64, clear_stencil : Int64, region : Rect2, storage_textures : Pointer(Void)) : Pointer(Void)</a>
+        <a href="#draw_list_begin_split%28framebuffer%3AInt64%2Csplits%3AInt64%2Cinitial_color_action%3AInitialAction%7CInt%2Cfinal_color_action%3AFinalAction%7CInt%2Cinitial_depth_action%3AInitialAction%7CInt%2Cfinal_depth_action%3AFinalAction%7CInt%2Cclear_color_values%3AGodot%3A%3APackedColorArray%7CArray%28Godot%3A%3AColor%29%3DGodot%3A%3APackedColorArray.new%2Cclear_depth%3AFloat64%3D1.0%2Cclear_stencil%3AInt64%3D0_i64%2Cregion%3ARect2%3DRect2.new%280.to_f32%2C0.to_f32%2C0.to_f32%2C0.to_f32%29%2Cstorage_textures%3AEnumerable%28Godot%3A%3ARID%29%7CEnumerable%28Int64%29%3DGodot%3A%3AGodotArray%28Godot%3A%3ARID%29.new%29%3AGodot%3A%3APackedInt64Array-instance-method" class="signature"><strong>#draw_list_begin_split</strong>(framebuffer : Int64, splits : Int64, initial_color_action : InitialAction | Int, final_color_action : FinalAction | Int, initial_depth_action : InitialAction | Int, final_depth_action : FinalAction | Int, clear_color_values : Godot::PackedColorArray | Array(Godot::Color) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedColorArray</span>.new, clear_depth : Float64 = <span class="n">1.0</span>, clear_stencil : Int64 = <span class="n">0_i64</span>, region : Rect2 = <span class="t">Rect2</span>.new(<span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32), storage_textures : Enumerable(Godot::RID) | Enumerable(Int64) = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">RID</span>).new) : Godot::PackedInt64Array</a>
         
       </li>
     
@@ -13923,7 +13933,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#draw_list_bind_vertex_buffers_format%28draw_list%3AInt64%2Cvertex_format%3AInt64%2Cvertex_count%3AInt64%2Cvertex_buffers%3APointer%28Void%29%2Coffsets%3APointer%28Void%29%29%3AVoid-instance-method" class="signature"><strong>#draw_list_bind_vertex_buffers_format</strong>(draw_list : Int64, vertex_format : Int64, vertex_count : Int64, vertex_buffers : Pointer(Void), offsets : Pointer(Void)) : Void</a>
+        <a href="#draw_list_bind_vertex_buffers_format%28draw_list%3AInt64%2Cvertex_format%3AInt64%2Cvertex_count%3AInt64%2Cvertex_buffers%3AEnumerable%28Godot%3A%3ARID%29%7CEnumerable%28Int64%29%2Coffsets%3AGodot%3A%3APackedInt64Array%7CArray%28Int64%29%3DGodot%3A%3APackedInt64Array.new%29%3AVoid-instance-method" class="signature"><strong>#draw_list_bind_vertex_buffers_format</strong>(draw_list : Int64, vertex_format : Int64, vertex_count : Int64, vertex_buffers : Enumerable(Godot::RID) | Enumerable(Int64), offsets : Godot::PackedInt64Array | Array(Int64) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedInt64Array</span>.new) : Void</a>
         
       </li>
     
@@ -13958,7 +13968,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#draw_list_set_push_constant%28draw_list%3AInt64%2Cbuffer%3APointer%28Void%29%2Csize_bytes%3AInt64%29%3AVoid-instance-method" class="signature"><strong>#draw_list_set_push_constant</strong>(draw_list : Int64, buffer : Pointer(Void), size_bytes : Int64) : Void</a>
+        <a href="#draw_list_set_push_constant%28draw_list%3AInt64%2Cbuffer%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Csize_bytes%3AInt64%29%3AVoid-instance-method" class="signature"><strong>#draw_list_set_push_constant</strong>(draw_list : Int64, buffer : Godot::PackedByteArray | Bytes | Array(UInt8), size_bytes : Int64) : Void</a>
         
       </li>
     
@@ -13968,12 +13978,12 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#draw_list_switch_to_next_pass_split%28splits%3AInt64%29%3APointer%28Void%29-instance-method" class="signature"><strong>#draw_list_switch_to_next_pass_split</strong>(splits : Int64) : Pointer(Void)</a>
+        <a href="#draw_list_switch_to_next_pass_split%28splits%3AInt64%29%3AGodot%3A%3APackedInt64Array-instance-method" class="signature"><strong>#draw_list_switch_to_next_pass_split</strong>(splits : Int64) : Godot::PackedInt64Array</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#framebuffer_create%28textures%3APointer%28Void%29%2Cvalidate_with_format%3AInt64%3D-1_i64%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method" class="signature"><strong>#framebuffer_create</strong>(textures : Pointer(Void), validate_with_format : Int64 = <span class="n">-1_i64</span>, view_count : Int64 = <span class="n">1_i64</span>) : Int64</a>
+        <a href="#framebuffer_create%28textures%3AEnumerable%28Godot%3A%3ARID%29%7CEnumerable%28Int64%29%2Cvalidate_with_format%3AInt64%3D-1_i64%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method" class="signature"><strong>#framebuffer_create</strong>(textures : Enumerable(Godot::RID) | Enumerable(Int64), validate_with_format : Int64 = <span class="n">-1_i64</span>, view_count : Int64 = <span class="n">1_i64</span>) : Int64</a>
         
       </li>
     
@@ -13983,12 +13993,12 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#framebuffer_create_multipass%28textures%3APointer%28Void%29%2Cpasses%3APointer%28Void%29%2Cvalidate_with_format%3AInt64%3D-1_i64%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method" class="signature"><strong>#framebuffer_create_multipass</strong>(textures : Pointer(Void), passes : Pointer(Void), validate_with_format : Int64 = <span class="n">-1_i64</span>, view_count : Int64 = <span class="n">1_i64</span>) : Int64</a>
+        <a href="#framebuffer_create_multipass%28textures%3AEnumerable%28Godot%3A%3ARID%29%7CEnumerable%28Int64%29%2Cpasses%3AEnumerable%28Godot%3A%3ARDFramebufferPass%29%2Cvalidate_with_format%3AInt64%3D-1_i64%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method" class="signature"><strong>#framebuffer_create_multipass</strong>(textures : Enumerable(Godot::RID) | Enumerable(Int64), passes : Enumerable(Godot::RDFramebufferPass), validate_with_format : Int64 = <span class="n">-1_i64</span>, view_count : Int64 = <span class="n">1_i64</span>) : Int64</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#framebuffer_format_create%28attachments%3APointer%28Void%29%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method" class="signature"><strong>#framebuffer_format_create</strong>(attachments : Pointer(Void), view_count : Int64 = <span class="n">1_i64</span>) : Int64</a>
+        <a href="#framebuffer_format_create%28attachments%3AEnumerable%28Godot%3A%3ARDAttachmentFormat%29%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method" class="signature"><strong>#framebuffer_format_create</strong>(attachments : Enumerable(Godot::RDAttachmentFormat), view_count : Int64 = <span class="n">1_i64</span>) : Int64</a>
         
       </li>
     
@@ -13998,7 +14008,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#framebuffer_format_create_multipass%28attachments%3APointer%28Void%29%2Cpasses%3APointer%28Void%29%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method" class="signature"><strong>#framebuffer_format_create_multipass</strong>(attachments : Pointer(Void), passes : Pointer(Void), view_count : Int64 = <span class="n">1_i64</span>) : Int64</a>
+        <a href="#framebuffer_format_create_multipass%28attachments%3AEnumerable%28Godot%3A%3ARDAttachmentFormat%29%2Cpasses%3AEnumerable%28Godot%3A%3ARDFramebufferPass%29%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method" class="signature"><strong>#framebuffer_format_create_multipass</strong>(attachments : Enumerable(Godot::RDAttachmentFormat), passes : Enumerable(Godot::RDFramebufferPass), view_count : Int64 = <span class="n">1_i64</span>) : Int64</a>
         
       </li>
     
@@ -14177,7 +14187,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#hit_sbt_range_update%28hit_sbt%3AInt64%2Crange%3AInt64%2Coffset%3AInt64%2Chit_group_indices%3APointer%28Void%29%29%3AGodot%3A%3AError-instance-method" class="signature"><strong>#hit_sbt_range_update</strong>(hit_sbt : Int64, range : Int64, offset : Int64, hit_group_indices : Pointer(Void)) : Godot::Error</a>
+        <a href="#hit_sbt_range_update%28hit_sbt%3AInt64%2Crange%3AInt64%2Coffset%3AInt64%2Chit_group_indices%3AGodot%3A%3APackedInt32Array%7CArray%28Int32%29%29%3AGodot%3A%3AError-instance-method" class="signature"><strong>#hit_sbt_range_update</strong>(hit_sbt : Int64, range : Int64, offset : Int64, hit_group_indices : Godot::PackedInt32Array | Array(Int32)) : Godot::Error</a>
         
       </li>
     
@@ -14192,7 +14202,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#index_buffer_create%28size_indices%3AInt64%2Cformat%3AIndexBufferFormat%7CInt%2Cdata%3APointer%28Void%29%2Cuse_restart_indices%3ABool%3Dfalse%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method" class="signature"><strong>#index_buffer_create</strong>(size_indices : Int64, format : IndexBufferFormat | Int, data : Pointer(Void), use_restart_indices : Bool = <span class="n">false</span>, creation_bits : BufferCreationBits | Int = <span class="n">0</span>) : Int64</a>
+        <a href="#index_buffer_create%28size_indices%3AInt64%2Cformat%3AIndexBufferFormat%7CInt%2Cdata%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%2Cuse_restart_indices%3ABool%3Dfalse%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method" class="signature"><strong>#index_buffer_create</strong>(size_indices : Int64, format : IndexBufferFormat | Int, data : Godot::PackedByteArray | Bytes | Array(UInt8) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>.new, use_restart_indices : Bool = <span class="n">false</span>, creation_bits : BufferCreationBits | Int = <span class="n">0</span>) : Int64</a>
         
       </li>
     
@@ -14222,7 +14232,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#raytracing_list_set_push_constant%28raytracing_list%3AInt64%2Cbuffer%3APointer%28Void%29%2Csize_bytes%3AInt64%29%3AVoid-instance-method" class="signature"><strong>#raytracing_list_set_push_constant</strong>(raytracing_list : Int64, buffer : Pointer(Void), size_bytes : Int64) : Void</a>
+        <a href="#raytracing_list_set_push_constant%28raytracing_list%3AInt64%2Cbuffer%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Csize_bytes%3AInt64%29%3AVoid-instance-method" class="signature"><strong>#raytracing_list_set_push_constant</strong>(raytracing_list : Int64, buffer : Godot::PackedByteArray | Bytes | Array(UInt8), size_bytes : Int64) : Void</a>
         
       </li>
     
@@ -14232,7 +14242,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#raytracing_pipeline_create%28raygen_shaders%3APointer%28Void%29%2Cmiss_shaders%3APointer%28Void%29%2Chit_groups%3APointer%28Void%29%2Cmax_trace_recursion_depth%3AInt64%29%3AInt64-instance-method" class="signature"><strong>#raytracing_pipeline_create</strong>(raygen_shaders : Pointer(Void), miss_shaders : Pointer(Void), hit_groups : Pointer(Void), max_trace_recursion_depth : Int64) : Int64</a>
+        <a href="#raytracing_pipeline_create%28raygen_shaders%3AEnumerable%28Godot%3A%3ARDPipelineShader%29%2Cmiss_shaders%3AEnumerable%28Godot%3A%3ARDPipelineShader%29%2Chit_groups%3AEnumerable%28Godot%3A%3ARDHitGroup%29%2Cmax_trace_recursion_depth%3AInt64%29%3AInt64-instance-method" class="signature"><strong>#raytracing_pipeline_create</strong>(raygen_shaders : Enumerable(Godot::RDPipelineShader), miss_shaders : Enumerable(Godot::RDPipelineShader), hit_groups : Enumerable(Godot::RDHitGroup), max_trace_recursion_depth : Int64) : Int64</a>
         
       </li>
     
@@ -14249,7 +14259,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#render_pipeline_create%28shader%3AInt64%2Cframebuffer_format%3AInt64%2Cvertex_format%3AInt64%2Cprimitive%3ARenderPrimitive%7CInt%2Crasterization_state%3ARDPipelineRasterizationState%7CNil%2Cmultisample_state%3ARDPipelineMultisampleState%7CNil%2Cstencil_state%3ARDPipelineDepthStencilState%7CNil%2Ccolor_blend_state%3ARDPipelineColorBlendState%7CNil%2Cdynamic_state_flags%3APipelineDynamicStateFlags%7CInt%2Cfor_render_pass%3AInt64%2Cspecialization_constants%3APointer%28Void%29%29%3AInt64-instance-method" class="signature"><strong>#render_pipeline_create</strong>(shader : Int64, framebuffer_format : Int64, vertex_format : Int64, primitive : RenderPrimitive | Int, rasterization_state : RDPipelineRasterizationState | Nil, multisample_state : RDPipelineMultisampleState | Nil, stencil_state : RDPipelineDepthStencilState | Nil, color_blend_state : RDPipelineColorBlendState | Nil, dynamic_state_flags : PipelineDynamicStateFlags | Int, for_render_pass : Int64, specialization_constants : Pointer(Void)) : Int64</a>
+        <a href="#render_pipeline_create%28shader%3AInt64%2Cframebuffer_format%3AInt64%2Cvertex_format%3AInt64%2Cprimitive%3ARenderPrimitive%7CInt%2Crasterization_state%3ARDPipelineRasterizationState%7CNil%2Cmultisample_state%3ARDPipelineMultisampleState%7CNil%2Cstencil_state%3ARDPipelineDepthStencilState%7CNil%2Ccolor_blend_state%3ARDPipelineColorBlendState%7CNil%2Cdynamic_state_flags%3APipelineDynamicStateFlags%7CInt%3D0%2Cfor_render_pass%3AInt64%3D0_i64%2Cspecialization_constants%3AEnumerable%28Godot%3A%3ARDPipelineSpecializationConstant%29%3DGodot%3A%3AGodotArray%28Godot%3A%3ARDPipelineSpecializationConstant%29.new%29%3AInt64-instance-method" class="signature"><strong>#render_pipeline_create</strong>(shader : Int64, framebuffer_format : Int64, vertex_format : Int64, primitive : RenderPrimitive | Int, rasterization_state : RDPipelineRasterizationState | Nil, multisample_state : RDPipelineMultisampleState | Nil, stencil_state : RDPipelineDepthStencilState | Nil, color_blend_state : RDPipelineColorBlendState | Nil, dynamic_state_flags : PipelineDynamicStateFlags | Int = <span class="n">0</span>, for_render_pass : Int64 = <span class="n">0_i64</span>, specialization_constants : Enumerable(Godot::RDPipelineSpecializationConstant) = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">RDPipelineSpecializationConstant</span>).new) : Int64</a>
         
       </li>
     
@@ -14303,7 +14313,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#shader_compile_binary_from_spirv%28spirv_data%3ARDShaderSPIRV%7CNil%2Cname%3AString%3D%22%22%29%3APointer%28Void%29-instance-method" class="signature"><strong>#shader_compile_binary_from_spirv</strong>(spirv_data : RDShaderSPIRV | Nil, name : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</a>
+        <a href="#shader_compile_binary_from_spirv%28spirv_data%3ARDShaderSPIRV%7CNil%2Cname%3AString%3D%22%22%29%3AGodot%3A%3APackedByteArray-instance-method" class="signature"><strong>#shader_compile_binary_from_spirv</strong>(spirv_data : RDShaderSPIRV | Nil, name : String = <span class="s">&quot;&quot;</span>) : Godot::PackedByteArray</a>
         
       </li>
     
@@ -14313,7 +14323,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#shader_create_from_bytecode%28binary_data%3APointer%28Void%29%2Cplaceholder_rid%3AInt64%29%3AInt64-instance-method" class="signature"><strong>#shader_create_from_bytecode</strong>(binary_data : Pointer(Void), placeholder_rid : Int64) : Int64</a>
+        <a href="#shader_create_from_bytecode%28binary_data%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Cplaceholder_rid%3AInt64%29%3AInt64-instance-method" class="signature"><strong>#shader_create_from_bytecode</strong>(binary_data : Godot::PackedByteArray | Bytes | Array(UInt8), placeholder_rid : Int64) : Int64</a>
         
       </li>
     
@@ -14333,7 +14343,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#storage_buffer_create%28size_bytes%3AInt64%2Cdata%3APointer%28Void%29%2Cusage%3AStorageBufferUsage%7CInt%3D0%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method" class="signature"><strong>#storage_buffer_create</strong>(size_bytes : Int64, data : Pointer(Void), usage : StorageBufferUsage | Int = <span class="n">0</span>, creation_bits : BufferCreationBits | Int = <span class="n">0</span>) : Int64</a>
+        <a href="#storage_buffer_create%28size_bytes%3AInt64%2Cdata%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%2Cusage%3AStorageBufferUsage%7CInt%3D0%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method" class="signature"><strong>#storage_buffer_create</strong>(size_bytes : Int64, data : Godot::PackedByteArray | Bytes | Array(UInt8) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>.new, usage : StorageBufferUsage | Int = <span class="n">0</span>, creation_bits : BufferCreationBits | Int = <span class="n">0</span>) : Int64</a>
         
       </li>
     
@@ -14348,7 +14358,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#texture_buffer_create%28size_bytes%3AInt64%2Cformat%3ADataFormat%7CInt%2Cdata%3APointer%28Void%29%29%3AInt64-instance-method" class="signature"><strong>#texture_buffer_create</strong>(size_bytes : Int64, format : DataFormat | Int, data : Pointer(Void)) : Int64</a>
+        <a href="#texture_buffer_create%28size_bytes%3AInt64%2Cformat%3ADataFormat%7CInt%2Cdata%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%29%3AInt64-instance-method" class="signature"><strong>#texture_buffer_create</strong>(size_bytes : Int64, format : DataFormat | Int, data : Godot::PackedByteArray | Bytes | Array(UInt8) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>.new) : Int64</a>
         
       </li>
     
@@ -14363,7 +14373,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#texture_create%28format%3ARDTextureFormat%7CNil%2Cview%3ARDTextureView%7CNil%2Cdata%3APointer%28Void%29%29%3AInt64-instance-method" class="signature"><strong>#texture_create</strong>(format : RDTextureFormat | Nil, view : RDTextureView | Nil, data : Pointer(Void)) : Int64</a>
+        <a href="#texture_create%28format%3ARDTextureFormat%7CNil%2Cview%3ARDTextureView%7CNil%2Cdata%3AEnumerable%28Godot%3A%3APackedByteArray%29%3DGodot%3A%3AGodotArray%28Godot%3A%3APackedByteArray%29.new%29%3AInt64-instance-method" class="signature"><strong>#texture_create</strong>(format : RDTextureFormat | Nil, view : RDTextureView | Nil, data : Enumerable(Godot::PackedByteArray) = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>).new) : Int64</a>
         
       </li>
     
@@ -14383,7 +14393,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#texture_get_data%28texture%3AInt64%2Clayer%3AInt64%29%3APointer%28Void%29-instance-method" class="signature"><strong>#texture_get_data</strong>(texture : Int64, layer : Int64) : Pointer(Void)</a>
+        <a href="#texture_get_data%28texture%3AInt64%2Clayer%3AInt64%29%3AGodot%3A%3APackedByteArray-instance-method" class="signature"><strong>#texture_get_data</strong>(texture : Int64, layer : Int64) : Godot::PackedByteArray</a>
         
       </li>
     
@@ -14466,12 +14476,12 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#texture_update%28texture%3AInt64%2Clayer%3AInt64%2Cdata%3APointer%28Void%29%29%3AGodot%3A%3AError-instance-method" class="signature"><strong>#texture_update</strong>(texture : Int64, layer : Int64, data : Pointer(Void)) : Godot::Error</a>
+        <a href="#texture_update%28texture%3AInt64%2Clayer%3AInt64%2Cdata%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%29%3AGodot%3A%3AError-instance-method" class="signature"><strong>#texture_update</strong>(texture : Int64, layer : Int64, data : Godot::PackedByteArray | Bytes | Array(UInt8)) : Godot::Error</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#tlas_build%28tlas%3AInt64%2Cinstances%3APointer%28Void%29%29%3AGodot%3A%3AError-instance-method" class="signature"><strong>#tlas_build</strong>(tlas : Int64, instances : Pointer(Void)) : Godot::Error</a>
+        <a href="#tlas_build%28tlas%3AInt64%2Cinstances%3AEnumerable%28Godot%3A%3ARDAccelerationStructureInstance%29%29%3AGodot%3A%3AError-instance-method" class="signature"><strong>#tlas_build</strong>(tlas : Int64, instances : Enumerable(Godot::RDAccelerationStructureInstance)) : Godot::Error</a>
         
       </li>
     
@@ -14481,12 +14491,12 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#uniform_buffer_create%28size_bytes%3AInt64%2Cdata%3APointer%28Void%29%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method" class="signature"><strong>#uniform_buffer_create</strong>(size_bytes : Int64, data : Pointer(Void), creation_bits : BufferCreationBits | Int = <span class="n">0</span>) : Int64</a>
+        <a href="#uniform_buffer_create%28size_bytes%3AInt64%2Cdata%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method" class="signature"><strong>#uniform_buffer_create</strong>(size_bytes : Int64, data : Godot::PackedByteArray | Bytes | Array(UInt8) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>.new, creation_bits : BufferCreationBits | Int = <span class="n">0</span>) : Int64</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#uniform_set_create%28uniforms%3APointer%28Void%29%2Cshader%3AInt64%2Cshader_set%3AInt64%29%3AInt64-instance-method" class="signature"><strong>#uniform_set_create</strong>(uniforms : Pointer(Void), shader : Int64, shader_set : Int64) : Int64</a>
+        <a href="#uniform_set_create%28uniforms%3AEnumerable%28Godot%3A%3ARDUniform%29%2Cshader%3AInt64%2Cshader_set%3AInt64%29%3AInt64-instance-method" class="signature"><strong>#uniform_set_create</strong>(uniforms : Enumerable(Godot::RDUniform), shader : Int64, shader_set : Int64) : Int64</a>
         
       </li>
     
@@ -14503,17 +14513,17 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#vertex_array_create%28vertex_count%3AInt64%2Cvertex_format%3AInt64%2Csrc_buffers%3APointer%28Void%29%2Coffsets%3APointer%28Void%29%29%3AInt64-instance-method" class="signature"><strong>#vertex_array_create</strong>(vertex_count : Int64, vertex_format : Int64, src_buffers : Pointer(Void), offsets : Pointer(Void)) : Int64</a>
+        <a href="#vertex_array_create%28vertex_count%3AInt64%2Cvertex_format%3AInt64%2Csrc_buffers%3AEnumerable%28Godot%3A%3ARID%29%7CEnumerable%28Int64%29%2Coffsets%3AGodot%3A%3APackedInt64Array%7CArray%28Int64%29%3DGodot%3A%3APackedInt64Array.new%29%3AInt64-instance-method" class="signature"><strong>#vertex_array_create</strong>(vertex_count : Int64, vertex_format : Int64, src_buffers : Enumerable(Godot::RID) | Enumerable(Int64), offsets : Godot::PackedInt64Array | Array(Int64) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedInt64Array</span>.new) : Int64</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#vertex_buffer_create%28size_bytes%3AInt64%2Cdata%3APointer%28Void%29%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method" class="signature"><strong>#vertex_buffer_create</strong>(size_bytes : Int64, data : Pointer(Void), creation_bits : BufferCreationBits | Int = <span class="n">0</span>) : Int64</a>
+        <a href="#vertex_buffer_create%28size_bytes%3AInt64%2Cdata%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method" class="signature"><strong>#vertex_buffer_create</strong>(size_bytes : Int64, data : Godot::PackedByteArray | Bytes | Array(UInt8) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>.new, creation_bits : BufferCreationBits | Int = <span class="n">0</span>) : Int64</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#vertex_format_create%28vertex_descriptions%3APointer%28Void%29%29%3AInt64-instance-method" class="signature"><strong>#vertex_format_create</strong>(vertex_descriptions : Pointer(Void)) : Int64</a>
+        <a href="#vertex_format_create%28vertex_descriptions%3AEnumerable%28Godot%3A%3ARDVertexAttribute%29%29%3AInt64-instance-method" class="signature"><strong>#vertex_format_create</strong>(vertex_descriptions : Enumerable(Godot::RDVertexAttribute)) : Int64</a>
         
       </li>
     
@@ -14628,8 +14638,8 @@
     active?</a>, 
     
   
-    <a href="../Godot/Object.html#add_user_signal%28signal%3AString%2Carguments%3APointer%28Void%29%29%3AVoid-instance-method" class="tooltip">
-      <span>add_user_signal(signal : String, arguments : Pointer(Void)) : Void</span>
+    <a href="../Godot/Object.html#add_user_signal%28signal%3AString%2Carguments%3AGodot%3A%3AGodotArray%7CArray%3DGodot%3A%3AGodotArray%28Godot%3A%3AVariant%29.new%29%3AVoid-instance-method" class="tooltip">
+      <span>add_user_signal(signal : String, arguments : Godot::GodotArray | Array = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">Variant</span>).new) : Void</span>
     add_user_signal</a>, 
     
   
@@ -14713,8 +14723,8 @@
     build</a>, 
     
   
-    <a href="../Godot/Object.html#call%28method%3AString%2Cargs%3AArray%28Variant%29%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>call(method : String, args : Array(Variant)) : Pointer(Void)<br/>call(method : String, *args) : Pointer(Void)</span>
+    <a href="../Godot/Object.html#call%28method%3AString%2Cargs%3AArray%28Variant%29%29%3AVariant-instance-method" class="tooltip">
+      <span>call(method : String, args : Array(Variant)) : Variant<br/>call(method : String, *args) : Variant</span>
     call</a>, 
     
   
@@ -14753,8 +14763,8 @@
     call_str</a>, 
     
   
-    <a href="../Godot/Object.html#callv%28method%3AString%2Carg_array%3APointer%28Void%29%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>callv(method : String, arg_array : Pointer(Void)) : Pointer(Void)</span>
+    <a href="../Godot/Object.html#callv%28method%3AString%2Carg_array%3AGodot%3A%3AGodotArray%7CArray%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>callv(method : String, arg_array : Godot::GodotArray | Array) : Pointer(Void)</span>
     callv</a>, 
     
   
@@ -14908,8 +14918,8 @@
     get_class</a>, 
     
   
-    <a href="../Godot/Object.html#get_incoming_connections%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_incoming_connections : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_incoming_connections%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_incoming_connections : Godot::GodotArray(Godot::Dictionary)</span>
     get_incoming_connections</a>, 
     
   
@@ -14958,8 +14968,8 @@
     get_meta_i64</a>, 
     
   
-    <a href="../Godot/Object.html#get_meta_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_meta_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_meta_list%3AGodot%3A%3AGodotArray%28String%29-instance-method" class="tooltip">
+      <span>get_meta_list : Godot::GodotArray(String)</span>
     get_meta_list</a>, 
     
   
@@ -14993,13 +15003,13 @@
     get_method_argument_count</a>, 
     
   
-    <a href="../Godot/Object.html#get_method_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_method_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_method_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_method_list : Godot::GodotArray(Godot::Dictionary)</span>
     get_method_list</a>, 
     
   
-    <a href="../Godot/Object.html#get_property_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_property_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_property_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_property_list : Godot::GodotArray(Godot::Dictionary)</span>
     get_property_list</a>, 
     
   
@@ -15008,13 +15018,13 @@
     get_script</a>, 
     
   
-    <a href="../Godot/Object.html#get_signal_connection_list%28signal%3AString%29%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_signal_connection_list(signal : String) : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_signal_connection_list%28signal%3AString%29%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_signal_connection_list(signal : String) : Godot::GodotArray(Godot::Dictionary)</span>
     get_signal_connection_list</a>, 
     
   
-    <a href="../Godot/Object.html#get_signal_list%3APointer%28Void%29-instance-method" class="tooltip">
-      <span>get_signal_list : Pointer(Void)</span>
+    <a href="../Godot/Object.html#get_signal_list%3AGodot%3A%3AGodotArray%28Godot%3A%3ADictionary%29-instance-method" class="tooltip">
+      <span>get_signal_list : Godot::GodotArray(Godot::Dictionary)</span>
     get_signal_list</a>, 
     
   
@@ -15593,12 +15603,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="blas_create(geometries:Pointer(Void),flags:AccelerationStructureFlagBits|Int):Int64-instance-method">
+    <div class="entry-detail" id="blas_create(geometries:Enumerable(Godot::RDAccelerationStructureGeometry),flags:AccelerationStructureFlagBits|Int):Int64-instance-method">
       <div class="signature">
         
-        def <strong>blas_create</strong>(geometries : Pointer(Void), flags : <a href="../Godot/RenderingDevice/AccelerationStructureFlagBits.html">AccelerationStructureFlagBits</a> | <a href="../Int.html">Int</a>) : Int64
+        def <strong>blas_create</strong>(geometries : Enumerable(<a href="../Godot/RDAccelerationStructureGeometry.html">Godot::RDAccelerationStructureGeometry</a>), flags : <a href="../Godot/RenderingDevice/AccelerationStructureFlagBits.html">AccelerationStructureFlagBits</a> | <a href="../Int.html">Int</a>) : Int64
 
-        <a class="method-permalink" href="#blas_create%28geometries%3APointer%28Void%29%2Cflags%3AAccelerationStructureFlagBits%7CInt%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#blas_create%28geometries%3AEnumerable%28Godot%3A%3ARDAccelerationStructureGeometry%29%2Cflags%3AAccelerationStructureFlagBits%7CInt%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -15635,12 +15645,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="buffer_get_data(buffer:Int64,offset_bytes:Int64=0_i64,size_bytes:Int64=0_i64):Pointer(Void)-instance-method">
+    <div class="entry-detail" id="buffer_get_data(buffer:Int64,offset_bytes:Int64=0_i64,size_bytes:Int64=0_i64):Godot::PackedByteArray-instance-method">
       <div class="signature">
         
-        def <strong>buffer_get_data</strong>(buffer : Int64, offset_bytes : Int64 = <span class="n">0_i64</span>, size_bytes : Int64 = <span class="n">0_i64</span>) : Pointer(Void)
+        def <strong>buffer_get_data</strong>(buffer : Int64, offset_bytes : Int64 = <span class="n">0_i64</span>, size_bytes : Int64 = <span class="n">0_i64</span>) : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a>
 
-        <a class="method-permalink" href="#buffer_get_data%28buffer%3AInt64%2Coffset_bytes%3AInt64%3D0_i64%2Csize_bytes%3AInt64%3D0_i64%29%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#buffer_get_data%28buffer%3AInt64%2Coffset_bytes%3AInt64%3D0_i64%2Csize_bytes%3AInt64%3D0_i64%29%3AGodot%3A%3APackedByteArray-instance-method">#</a>
       </div>
       
       <br/>
@@ -15677,12 +15687,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="buffer_update(buffer:Int64,offset:Int64,size_bytes:Int64,data:Pointer(Void)):Godot::Error-instance-method">
+    <div class="entry-detail" id="buffer_update(buffer:Int64,offset:Int64,size_bytes:Int64,data:Godot::PackedByteArray|Bytes|Array(UInt8)):Godot::Error-instance-method">
       <div class="signature">
         
-        def <strong>buffer_update</strong>(buffer : Int64, offset : Int64, size_bytes : Int64, data : Pointer(Void)) : <a href="../Godot/Error.html">Godot::Error</a>
+        def <strong>buffer_update</strong>(buffer : Int64, offset : Int64, size_bytes : Int64, data : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8)) : <a href="../Godot/Error.html">Godot::Error</a>
 
-        <a class="method-permalink" href="#buffer_update%28buffer%3AInt64%2Coffset%3AInt64%2Csize_bytes%3AInt64%2Cdata%3APointer%28Void%29%29%3AGodot%3A%3AError-instance-method">#</a>
+        <a class="method-permalink" href="#buffer_update%28buffer%3AInt64%2Coffset%3AInt64%2Csize_bytes%3AInt64%2Cdata%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%29%3AGodot%3A%3AError-instance-method">#</a>
       </div>
       
       <br/>
@@ -15803,12 +15813,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="compute_list_set_push_constant(compute_list:Int64,buffer:Pointer(Void),size_bytes:Int64):Void-instance-method">
+    <div class="entry-detail" id="compute_list_set_push_constant(compute_list:Int64,buffer:Godot::PackedByteArray|Bytes|Array(UInt8),size_bytes:Int64):Void-instance-method">
       <div class="signature">
         
-        def <strong>compute_list_set_push_constant</strong>(compute_list : Int64, buffer : Pointer(Void), size_bytes : Int64) : Void
+        def <strong>compute_list_set_push_constant</strong>(compute_list : Int64, buffer : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8), size_bytes : Int64) : Void
 
-        <a class="method-permalink" href="#compute_list_set_push_constant%28compute_list%3AInt64%2Cbuffer%3APointer%28Void%29%2Csize_bytes%3AInt64%29%3AVoid-instance-method">#</a>
+        <a class="method-permalink" href="#compute_list_set_push_constant%28compute_list%3AInt64%2Cbuffer%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Csize_bytes%3AInt64%29%3AVoid-instance-method">#</a>
       </div>
       
       <br/>
@@ -15817,12 +15827,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="compute_pipeline_create(shader:Int64,specialization_constants:Pointer(Void)):Int64-instance-method">
+    <div class="entry-detail" id="compute_pipeline_create(shader:Int64,specialization_constants:Enumerable(Godot::RDPipelineSpecializationConstant)=Godot::GodotArray(Godot::RDPipelineSpecializationConstant).new):Int64-instance-method">
       <div class="signature">
         
-        def <strong>compute_pipeline_create</strong>(shader : Int64, specialization_constants : Pointer(Void)) : Int64
+        def <strong>compute_pipeline_create</strong>(shader : Int64, specialization_constants : Enumerable(<a href="../Godot/RDPipelineSpecializationConstant.html">Godot::RDPipelineSpecializationConstant</a>) = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">RDPipelineSpecializationConstant</span>).new) : Int64
 
-        <a class="method-permalink" href="#compute_pipeline_create%28shader%3AInt64%2Cspecialization_constants%3APointer%28Void%29%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#compute_pipeline_create%28shader%3AInt64%2Cspecialization_constants%3AEnumerable%28Godot%3A%3ARDPipelineSpecializationConstant%29%3DGodot%3A%3AGodotArray%28Godot%3A%3ARDPipelineSpecializationConstant%29.new%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -15920,12 +15930,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="draw_list_begin(framebuffer:Int64,draw_flags:DrawFlags|Int,clear_color_values:Pointer(Void),clear_depth_value:Float64=1.0,clear_stencil_value:Int64=0_i64,region:Rect2=Rect2.new(0.to_f32,0.to_f32,0.to_f32,0.to_f32),breadcrumb:Int64=0_i64):Int64-instance-method">
+    <div class="entry-detail" id="draw_list_begin(framebuffer:Int64,draw_flags:DrawFlags|Int=0,clear_color_values:Godot::PackedColorArray|Array(Godot::Color)=Godot::PackedColorArray.new,clear_depth_value:Float64=1.0,clear_stencil_value:Int64=0_i64,region:Rect2=Rect2.new(0.to_f32,0.to_f32,0.to_f32,0.to_f32),breadcrumb:Int64=0_i64):Int64-instance-method">
       <div class="signature">
         
-        def <strong>draw_list_begin</strong>(framebuffer : Int64, draw_flags : <a href="../Godot/RenderingDevice/DrawFlags.html">DrawFlags</a> | <a href="../Int.html">Int</a>, clear_color_values : Pointer(Void), clear_depth_value : <a href="../Float64.html">Float64</a> = <span class="n">1.0</span>, clear_stencil_value : Int64 = <span class="n">0_i64</span>, region : <a href="../Godot/Rect2.html">Rect2</a> = <span class="t">Rect2</span>.new(<span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32), breadcrumb : Int64 = <span class="n">0_i64</span>) : Int64
+        def <strong>draw_list_begin</strong>(framebuffer : Int64, draw_flags : <a href="../Godot/RenderingDevice/DrawFlags.html">DrawFlags</a> | <a href="../Int.html">Int</a> = <span class="n">0</span>, clear_color_values : <a href="../Godot/PackedColorArray.html">Godot::PackedColorArray</a> | <a href="../Array.html">Array</a>(<a href="../Godot/Color.html">Godot::Color</a>) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedColorArray</span>.new, clear_depth_value : <a href="../Float64.html">Float64</a> = <span class="n">1.0</span>, clear_stencil_value : Int64 = <span class="n">0_i64</span>, region : <a href="../Godot/Rect2.html">Rect2</a> = <span class="t">Rect2</span>.new(<span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32), breadcrumb : Int64 = <span class="n">0_i64</span>) : Int64
 
-        <a class="method-permalink" href="#draw_list_begin%28framebuffer%3AInt64%2Cdraw_flags%3ADrawFlags%7CInt%2Cclear_color_values%3APointer%28Void%29%2Cclear_depth_value%3AFloat64%3D1.0%2Cclear_stencil_value%3AInt64%3D0_i64%2Cregion%3ARect2%3DRect2.new%280.to_f32%2C0.to_f32%2C0.to_f32%2C0.to_f32%29%2Cbreadcrumb%3AInt64%3D0_i64%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#draw_list_begin%28framebuffer%3AInt64%2Cdraw_flags%3ADrawFlags%7CInt%3D0%2Cclear_color_values%3AGodot%3A%3APackedColorArray%7CArray%28Godot%3A%3AColor%29%3DGodot%3A%3APackedColorArray.new%2Cclear_depth_value%3AFloat64%3D1.0%2Cclear_stencil_value%3AInt64%3D0_i64%2Cregion%3ARect2%3DRect2.new%280.to_f32%2C0.to_f32%2C0.to_f32%2C0.to_f32%29%2Cbreadcrumb%3AInt64%3D0_i64%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -15948,12 +15958,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="draw_list_begin_split(framebuffer:Int64,splits:Int64,initial_color_action:InitialAction|Int,final_color_action:FinalAction|Int,initial_depth_action:InitialAction|Int,final_depth_action:FinalAction|Int,clear_color_values:Pointer(Void),clear_depth:Float64,clear_stencil:Int64,region:Rect2,storage_textures:Pointer(Void)):Pointer(Void)-instance-method">
+    <div class="entry-detail" id="draw_list_begin_split(framebuffer:Int64,splits:Int64,initial_color_action:InitialAction|Int,final_color_action:FinalAction|Int,initial_depth_action:InitialAction|Int,final_depth_action:FinalAction|Int,clear_color_values:Godot::PackedColorArray|Array(Godot::Color)=Godot::PackedColorArray.new,clear_depth:Float64=1.0,clear_stencil:Int64=0_i64,region:Rect2=Rect2.new(0.to_f32,0.to_f32,0.to_f32,0.to_f32),storage_textures:Enumerable(Godot::RID)|Enumerable(Int64)=Godot::GodotArray(Godot::RID).new):Godot::PackedInt64Array-instance-method">
       <div class="signature">
         
-        def <strong>draw_list_begin_split</strong>(framebuffer : Int64, splits : Int64, initial_color_action : <a href="../Godot/RenderingDevice/InitialAction.html">InitialAction</a> | <a href="../Int.html">Int</a>, final_color_action : <a href="../Godot/RenderingDevice/FinalAction.html">FinalAction</a> | <a href="../Int.html">Int</a>, initial_depth_action : <a href="../Godot/RenderingDevice/InitialAction.html">InitialAction</a> | <a href="../Int.html">Int</a>, final_depth_action : <a href="../Godot/RenderingDevice/FinalAction.html">FinalAction</a> | <a href="../Int.html">Int</a>, clear_color_values : Pointer(Void), clear_depth : <a href="../Float64.html">Float64</a>, clear_stencil : Int64, region : <a href="../Godot/Rect2.html">Rect2</a>, storage_textures : Pointer(Void)) : Pointer(Void)
+        def <strong>draw_list_begin_split</strong>(framebuffer : Int64, splits : Int64, initial_color_action : <a href="../Godot/RenderingDevice/InitialAction.html">InitialAction</a> | <a href="../Int.html">Int</a>, final_color_action : <a href="../Godot/RenderingDevice/FinalAction.html">FinalAction</a> | <a href="../Int.html">Int</a>, initial_depth_action : <a href="../Godot/RenderingDevice/InitialAction.html">InitialAction</a> | <a href="../Int.html">Int</a>, final_depth_action : <a href="../Godot/RenderingDevice/FinalAction.html">FinalAction</a> | <a href="../Int.html">Int</a>, clear_color_values : <a href="../Godot/PackedColorArray.html">Godot::PackedColorArray</a> | <a href="../Array.html">Array</a>(<a href="../Godot/Color.html">Godot::Color</a>) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedColorArray</span>.new, clear_depth : <a href="../Float64.html">Float64</a> = <span class="n">1.0</span>, clear_stencil : Int64 = <span class="n">0_i64</span>, region : <a href="../Godot/Rect2.html">Rect2</a> = <span class="t">Rect2</span>.new(<span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32, <span class="n">0</span>.to_f32), storage_textures : Enumerable(<a href="../Godot/RID.html">Godot::RID</a>) | Enumerable(Int64) = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">RID</span>).new) : <a href="../Godot/PackedInt64Array.html">Godot::PackedInt64Array</a>
 
-        <a class="method-permalink" href="#draw_list_begin_split%28framebuffer%3AInt64%2Csplits%3AInt64%2Cinitial_color_action%3AInitialAction%7CInt%2Cfinal_color_action%3AFinalAction%7CInt%2Cinitial_depth_action%3AInitialAction%7CInt%2Cfinal_depth_action%3AFinalAction%7CInt%2Cclear_color_values%3APointer%28Void%29%2Cclear_depth%3AFloat64%2Cclear_stencil%3AInt64%2Cregion%3ARect2%2Cstorage_textures%3APointer%28Void%29%29%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#draw_list_begin_split%28framebuffer%3AInt64%2Csplits%3AInt64%2Cinitial_color_action%3AInitialAction%7CInt%2Cfinal_color_action%3AFinalAction%7CInt%2Cinitial_depth_action%3AInitialAction%7CInt%2Cfinal_depth_action%3AFinalAction%7CInt%2Cclear_color_values%3AGodot%3A%3APackedColorArray%7CArray%28Godot%3A%3AColor%29%3DGodot%3A%3APackedColorArray.new%2Cclear_depth%3AFloat64%3D1.0%2Cclear_stencil%3AInt64%3D0_i64%2Cregion%3ARect2%3DRect2.new%280.to_f32%2C0.to_f32%2C0.to_f32%2C0.to_f32%29%2Cstorage_textures%3AEnumerable%28Godot%3A%3ARID%29%7CEnumerable%28Int64%29%3DGodot%3A%3AGodotArray%28Godot%3A%3ARID%29.new%29%3AGodot%3A%3APackedInt64Array-instance-method">#</a>
       </div>
       
       <br/>
@@ -16018,12 +16028,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="draw_list_bind_vertex_buffers_format(draw_list:Int64,vertex_format:Int64,vertex_count:Int64,vertex_buffers:Pointer(Void),offsets:Pointer(Void)):Void-instance-method">
+    <div class="entry-detail" id="draw_list_bind_vertex_buffers_format(draw_list:Int64,vertex_format:Int64,vertex_count:Int64,vertex_buffers:Enumerable(Godot::RID)|Enumerable(Int64),offsets:Godot::PackedInt64Array|Array(Int64)=Godot::PackedInt64Array.new):Void-instance-method">
       <div class="signature">
         
-        def <strong>draw_list_bind_vertex_buffers_format</strong>(draw_list : Int64, vertex_format : Int64, vertex_count : Int64, vertex_buffers : Pointer(Void), offsets : Pointer(Void)) : Void
+        def <strong>draw_list_bind_vertex_buffers_format</strong>(draw_list : Int64, vertex_format : Int64, vertex_count : Int64, vertex_buffers : Enumerable(<a href="../Godot/RID.html">Godot::RID</a>) | Enumerable(Int64), offsets : <a href="../Godot/PackedInt64Array.html">Godot::PackedInt64Array</a> | <a href="../Array.html">Array</a>(Int64) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedInt64Array</span>.new) : Void
 
-        <a class="method-permalink" href="#draw_list_bind_vertex_buffers_format%28draw_list%3AInt64%2Cvertex_format%3AInt64%2Cvertex_count%3AInt64%2Cvertex_buffers%3APointer%28Void%29%2Coffsets%3APointer%28Void%29%29%3AVoid-instance-method">#</a>
+        <a class="method-permalink" href="#draw_list_bind_vertex_buffers_format%28draw_list%3AInt64%2Cvertex_format%3AInt64%2Cvertex_count%3AInt64%2Cvertex_buffers%3AEnumerable%28Godot%3A%3ARID%29%7CEnumerable%28Int64%29%2Coffsets%3AGodot%3A%3APackedInt64Array%7CArray%28Int64%29%3DGodot%3A%3APackedInt64Array.new%29%3AVoid-instance-method">#</a>
       </div>
       
       <br/>
@@ -16116,12 +16126,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="draw_list_set_push_constant(draw_list:Int64,buffer:Pointer(Void),size_bytes:Int64):Void-instance-method">
+    <div class="entry-detail" id="draw_list_set_push_constant(draw_list:Int64,buffer:Godot::PackedByteArray|Bytes|Array(UInt8),size_bytes:Int64):Void-instance-method">
       <div class="signature">
         
-        def <strong>draw_list_set_push_constant</strong>(draw_list : Int64, buffer : Pointer(Void), size_bytes : Int64) : Void
+        def <strong>draw_list_set_push_constant</strong>(draw_list : Int64, buffer : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8), size_bytes : Int64) : Void
 
-        <a class="method-permalink" href="#draw_list_set_push_constant%28draw_list%3AInt64%2Cbuffer%3APointer%28Void%29%2Csize_bytes%3AInt64%29%3AVoid-instance-method">#</a>
+        <a class="method-permalink" href="#draw_list_set_push_constant%28draw_list%3AInt64%2Cbuffer%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Csize_bytes%3AInt64%29%3AVoid-instance-method">#</a>
       </div>
       
       <br/>
@@ -16144,12 +16154,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="draw_list_switch_to_next_pass_split(splits:Int64):Pointer(Void)-instance-method">
+    <div class="entry-detail" id="draw_list_switch_to_next_pass_split(splits:Int64):Godot::PackedInt64Array-instance-method">
       <div class="signature">
         
-        def <strong>draw_list_switch_to_next_pass_split</strong>(splits : Int64) : Pointer(Void)
+        def <strong>draw_list_switch_to_next_pass_split</strong>(splits : Int64) : <a href="../Godot/PackedInt64Array.html">Godot::PackedInt64Array</a>
 
-        <a class="method-permalink" href="#draw_list_switch_to_next_pass_split%28splits%3AInt64%29%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#draw_list_switch_to_next_pass_split%28splits%3AInt64%29%3AGodot%3A%3APackedInt64Array-instance-method">#</a>
       </div>
       
       <br/>
@@ -16158,12 +16168,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="framebuffer_create(textures:Pointer(Void),validate_with_format:Int64=-1_i64,view_count:Int64=1_i64):Int64-instance-method">
+    <div class="entry-detail" id="framebuffer_create(textures:Enumerable(Godot::RID)|Enumerable(Int64),validate_with_format:Int64=-1_i64,view_count:Int64=1_i64):Int64-instance-method">
       <div class="signature">
         
-        def <strong>framebuffer_create</strong>(textures : Pointer(Void), validate_with_format : Int64 = <span class="n">-1_i64</span>, view_count : Int64 = <span class="n">1_i64</span>) : Int64
+        def <strong>framebuffer_create</strong>(textures : Enumerable(<a href="../Godot/RID.html">Godot::RID</a>) | Enumerable(Int64), validate_with_format : Int64 = <span class="n">-1_i64</span>, view_count : Int64 = <span class="n">1_i64</span>) : Int64
 
-        <a class="method-permalink" href="#framebuffer_create%28textures%3APointer%28Void%29%2Cvalidate_with_format%3AInt64%3D-1_i64%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#framebuffer_create%28textures%3AEnumerable%28Godot%3A%3ARID%29%7CEnumerable%28Int64%29%2Cvalidate_with_format%3AInt64%3D-1_i64%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -16186,12 +16196,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="framebuffer_create_multipass(textures:Pointer(Void),passes:Pointer(Void),validate_with_format:Int64=-1_i64,view_count:Int64=1_i64):Int64-instance-method">
+    <div class="entry-detail" id="framebuffer_create_multipass(textures:Enumerable(Godot::RID)|Enumerable(Int64),passes:Enumerable(Godot::RDFramebufferPass),validate_with_format:Int64=-1_i64,view_count:Int64=1_i64):Int64-instance-method">
       <div class="signature">
         
-        def <strong>framebuffer_create_multipass</strong>(textures : Pointer(Void), passes : Pointer(Void), validate_with_format : Int64 = <span class="n">-1_i64</span>, view_count : Int64 = <span class="n">1_i64</span>) : Int64
+        def <strong>framebuffer_create_multipass</strong>(textures : Enumerable(<a href="../Godot/RID.html">Godot::RID</a>) | Enumerable(Int64), passes : Enumerable(<a href="../Godot/RDFramebufferPass.html">Godot::RDFramebufferPass</a>), validate_with_format : Int64 = <span class="n">-1_i64</span>, view_count : Int64 = <span class="n">1_i64</span>) : Int64
 
-        <a class="method-permalink" href="#framebuffer_create_multipass%28textures%3APointer%28Void%29%2Cpasses%3APointer%28Void%29%2Cvalidate_with_format%3AInt64%3D-1_i64%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#framebuffer_create_multipass%28textures%3AEnumerable%28Godot%3A%3ARID%29%7CEnumerable%28Int64%29%2Cpasses%3AEnumerable%28Godot%3A%3ARDFramebufferPass%29%2Cvalidate_with_format%3AInt64%3D-1_i64%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -16200,12 +16210,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="framebuffer_format_create(attachments:Pointer(Void),view_count:Int64=1_i64):Int64-instance-method">
+    <div class="entry-detail" id="framebuffer_format_create(attachments:Enumerable(Godot::RDAttachmentFormat),view_count:Int64=1_i64):Int64-instance-method">
       <div class="signature">
         
-        def <strong>framebuffer_format_create</strong>(attachments : Pointer(Void), view_count : Int64 = <span class="n">1_i64</span>) : Int64
+        def <strong>framebuffer_format_create</strong>(attachments : Enumerable(<a href="../Godot/RDAttachmentFormat.html">Godot::RDAttachmentFormat</a>), view_count : Int64 = <span class="n">1_i64</span>) : Int64
 
-        <a class="method-permalink" href="#framebuffer_format_create%28attachments%3APointer%28Void%29%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#framebuffer_format_create%28attachments%3AEnumerable%28Godot%3A%3ARDAttachmentFormat%29%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -16228,12 +16238,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="framebuffer_format_create_multipass(attachments:Pointer(Void),passes:Pointer(Void),view_count:Int64=1_i64):Int64-instance-method">
+    <div class="entry-detail" id="framebuffer_format_create_multipass(attachments:Enumerable(Godot::RDAttachmentFormat),passes:Enumerable(Godot::RDFramebufferPass),view_count:Int64=1_i64):Int64-instance-method">
       <div class="signature">
         
-        def <strong>framebuffer_format_create_multipass</strong>(attachments : Pointer(Void), passes : Pointer(Void), view_count : Int64 = <span class="n">1_i64</span>) : Int64
+        def <strong>framebuffer_format_create_multipass</strong>(attachments : Enumerable(<a href="../Godot/RDAttachmentFormat.html">Godot::RDAttachmentFormat</a>), passes : Enumerable(<a href="../Godot/RDFramebufferPass.html">Godot::RDFramebufferPass</a>), view_count : Int64 = <span class="n">1_i64</span>) : Int64
 
-        <a class="method-permalink" href="#framebuffer_format_create_multipass%28attachments%3APointer%28Void%29%2Cpasses%3APointer%28Void%29%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#framebuffer_format_create_multipass%28attachments%3AEnumerable%28Godot%3A%3ARDAttachmentFormat%29%2Cpasses%3AEnumerable%28Godot%3A%3ARDFramebufferPass%29%2Cview_count%3AInt64%3D1_i64%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -16728,12 +16738,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="hit_sbt_range_update(hit_sbt:Int64,range:Int64,offset:Int64,hit_group_indices:Pointer(Void)):Godot::Error-instance-method">
+    <div class="entry-detail" id="hit_sbt_range_update(hit_sbt:Int64,range:Int64,offset:Int64,hit_group_indices:Godot::PackedInt32Array|Array(Int32)):Godot::Error-instance-method">
       <div class="signature">
         
-        def <strong>hit_sbt_range_update</strong>(hit_sbt : Int64, range : Int64, offset : Int64, hit_group_indices : Pointer(Void)) : <a href="../Godot/Error.html">Godot::Error</a>
+        def <strong>hit_sbt_range_update</strong>(hit_sbt : Int64, range : Int64, offset : Int64, hit_group_indices : <a href="../Godot/PackedInt32Array.html">Godot::PackedInt32Array</a> | <a href="../Array.html">Array</a>(Int32)) : <a href="../Godot/Error.html">Godot::Error</a>
 
-        <a class="method-permalink" href="#hit_sbt_range_update%28hit_sbt%3AInt64%2Crange%3AInt64%2Coffset%3AInt64%2Chit_group_indices%3APointer%28Void%29%29%3AGodot%3A%3AError-instance-method">#</a>
+        <a class="method-permalink" href="#hit_sbt_range_update%28hit_sbt%3AInt64%2Crange%3AInt64%2Coffset%3AInt64%2Chit_group_indices%3AGodot%3A%3APackedInt32Array%7CArray%28Int32%29%29%3AGodot%3A%3AError-instance-method">#</a>
       </div>
       
       <br/>
@@ -16770,12 +16780,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="index_buffer_create(size_indices:Int64,format:IndexBufferFormat|Int,data:Pointer(Void),use_restart_indices:Bool=false,creation_bits:BufferCreationBits|Int=0):Int64-instance-method">
+    <div class="entry-detail" id="index_buffer_create(size_indices:Int64,format:IndexBufferFormat|Int,data:Godot::PackedByteArray|Bytes|Array(UInt8)=Godot::PackedByteArray.new,use_restart_indices:Bool=false,creation_bits:BufferCreationBits|Int=0):Int64-instance-method">
       <div class="signature">
         
-        def <strong>index_buffer_create</strong>(size_indices : Int64, format : <a href="../Godot/RenderingDevice/IndexBufferFormat.html">IndexBufferFormat</a> | <a href="../Int.html">Int</a>, data : Pointer(Void), use_restart_indices : Bool = <span class="n">false</span>, creation_bits : <a href="../Godot/RenderingDevice/BufferCreationBits.html">BufferCreationBits</a> | <a href="../Int.html">Int</a> = <span class="n">0</span>) : Int64
+        def <strong>index_buffer_create</strong>(size_indices : Int64, format : <a href="../Godot/RenderingDevice/IndexBufferFormat.html">IndexBufferFormat</a> | <a href="../Int.html">Int</a>, data : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>.new, use_restart_indices : Bool = <span class="n">false</span>, creation_bits : <a href="../Godot/RenderingDevice/BufferCreationBits.html">BufferCreationBits</a> | <a href="../Int.html">Int</a> = <span class="n">0</span>) : Int64
 
-        <a class="method-permalink" href="#index_buffer_create%28size_indices%3AInt64%2Cformat%3AIndexBufferFormat%7CInt%2Cdata%3APointer%28Void%29%2Cuse_restart_indices%3ABool%3Dfalse%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#index_buffer_create%28size_indices%3AInt64%2Cformat%3AIndexBufferFormat%7CInt%2Cdata%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%2Cuse_restart_indices%3ABool%3Dfalse%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -16854,12 +16864,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="raytracing_list_set_push_constant(raytracing_list:Int64,buffer:Pointer(Void),size_bytes:Int64):Void-instance-method">
+    <div class="entry-detail" id="raytracing_list_set_push_constant(raytracing_list:Int64,buffer:Godot::PackedByteArray|Bytes|Array(UInt8),size_bytes:Int64):Void-instance-method">
       <div class="signature">
         
-        def <strong>raytracing_list_set_push_constant</strong>(raytracing_list : Int64, buffer : Pointer(Void), size_bytes : Int64) : Void
+        def <strong>raytracing_list_set_push_constant</strong>(raytracing_list : Int64, buffer : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8), size_bytes : Int64) : Void
 
-        <a class="method-permalink" href="#raytracing_list_set_push_constant%28raytracing_list%3AInt64%2Cbuffer%3APointer%28Void%29%2Csize_bytes%3AInt64%29%3AVoid-instance-method">#</a>
+        <a class="method-permalink" href="#raytracing_list_set_push_constant%28raytracing_list%3AInt64%2Cbuffer%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Csize_bytes%3AInt64%29%3AVoid-instance-method">#</a>
       </div>
       
       <br/>
@@ -16882,12 +16892,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="raytracing_pipeline_create(raygen_shaders:Pointer(Void),miss_shaders:Pointer(Void),hit_groups:Pointer(Void),max_trace_recursion_depth:Int64):Int64-instance-method">
+    <div class="entry-detail" id="raytracing_pipeline_create(raygen_shaders:Enumerable(Godot::RDPipelineShader),miss_shaders:Enumerable(Godot::RDPipelineShader),hit_groups:Enumerable(Godot::RDHitGroup),max_trace_recursion_depth:Int64):Int64-instance-method">
       <div class="signature">
         
-        def <strong>raytracing_pipeline_create</strong>(raygen_shaders : Pointer(Void), miss_shaders : Pointer(Void), hit_groups : Pointer(Void), max_trace_recursion_depth : Int64) : Int64
+        def <strong>raytracing_pipeline_create</strong>(raygen_shaders : Enumerable(<a href="../Godot/RDPipelineShader.html">Godot::RDPipelineShader</a>), miss_shaders : Enumerable(<a href="../Godot/RDPipelineShader.html">Godot::RDPipelineShader</a>), hit_groups : Enumerable(<a href="../Godot/RDHitGroup.html">Godot::RDHitGroup</a>), max_trace_recursion_depth : Int64) : Int64
 
-        <a class="method-permalink" href="#raytracing_pipeline_create%28raygen_shaders%3APointer%28Void%29%2Cmiss_shaders%3APointer%28Void%29%2Chit_groups%3APointer%28Void%29%2Cmax_trace_recursion_depth%3AInt64%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#raytracing_pipeline_create%28raygen_shaders%3AEnumerable%28Godot%3A%3ARDPipelineShader%29%2Cmiss_shaders%3AEnumerable%28Godot%3A%3ARDPipelineShader%29%2Chit_groups%3AEnumerable%28Godot%3A%3ARDHitGroup%29%2Cmax_trace_recursion_depth%3AInt64%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -16929,12 +16939,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="render_pipeline_create(shader:Int64,framebuffer_format:Int64,vertex_format:Int64,primitive:RenderPrimitive|Int,rasterization_state:RDPipelineRasterizationState|Nil,multisample_state:RDPipelineMultisampleState|Nil,stencil_state:RDPipelineDepthStencilState|Nil,color_blend_state:RDPipelineColorBlendState|Nil,dynamic_state_flags:PipelineDynamicStateFlags|Int,for_render_pass:Int64,specialization_constants:Pointer(Void)):Int64-instance-method">
+    <div class="entry-detail" id="render_pipeline_create(shader:Int64,framebuffer_format:Int64,vertex_format:Int64,primitive:RenderPrimitive|Int,rasterization_state:RDPipelineRasterizationState|Nil,multisample_state:RDPipelineMultisampleState|Nil,stencil_state:RDPipelineDepthStencilState|Nil,color_blend_state:RDPipelineColorBlendState|Nil,dynamic_state_flags:PipelineDynamicStateFlags|Int=0,for_render_pass:Int64=0_i64,specialization_constants:Enumerable(Godot::RDPipelineSpecializationConstant)=Godot::GodotArray(Godot::RDPipelineSpecializationConstant).new):Int64-instance-method">
       <div class="signature">
         
-        def <strong>render_pipeline_create</strong>(shader : Int64, framebuffer_format : Int64, vertex_format : Int64, primitive : <a href="../Godot/RenderingDevice/RenderPrimitive.html">RenderPrimitive</a> | <a href="../Int.html">Int</a>, rasterization_state : <a href="../Godot/RDPipelineRasterizationState.html">RDPipelineRasterizationState</a> | <a href="../Nil.html">Nil</a>, multisample_state : <a href="../Godot/RDPipelineMultisampleState.html">RDPipelineMultisampleState</a> | <a href="../Nil.html">Nil</a>, stencil_state : <a href="../Godot/RDPipelineDepthStencilState.html">RDPipelineDepthStencilState</a> | <a href="../Nil.html">Nil</a>, color_blend_state : <a href="../Godot/RDPipelineColorBlendState.html">RDPipelineColorBlendState</a> | <a href="../Nil.html">Nil</a>, dynamic_state_flags : <a href="../Godot/RenderingDevice/PipelineDynamicStateFlags.html">PipelineDynamicStateFlags</a> | <a href="../Int.html">Int</a>, for_render_pass : Int64, specialization_constants : Pointer(Void)) : Int64
+        def <strong>render_pipeline_create</strong>(shader : Int64, framebuffer_format : Int64, vertex_format : Int64, primitive : <a href="../Godot/RenderingDevice/RenderPrimitive.html">RenderPrimitive</a> | <a href="../Int.html">Int</a>, rasterization_state : <a href="../Godot/RDPipelineRasterizationState.html">RDPipelineRasterizationState</a> | <a href="../Nil.html">Nil</a>, multisample_state : <a href="../Godot/RDPipelineMultisampleState.html">RDPipelineMultisampleState</a> | <a href="../Nil.html">Nil</a>, stencil_state : <a href="../Godot/RDPipelineDepthStencilState.html">RDPipelineDepthStencilState</a> | <a href="../Nil.html">Nil</a>, color_blend_state : <a href="../Godot/RDPipelineColorBlendState.html">RDPipelineColorBlendState</a> | <a href="../Nil.html">Nil</a>, dynamic_state_flags : <a href="../Godot/RenderingDevice/PipelineDynamicStateFlags.html">PipelineDynamicStateFlags</a> | <a href="../Int.html">Int</a> = <span class="n">0</span>, for_render_pass : Int64 = <span class="n">0_i64</span>, specialization_constants : Enumerable(<a href="../Godot/RDPipelineSpecializationConstant.html">Godot::RDPipelineSpecializationConstant</a>) = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">RDPipelineSpecializationConstant</span>).new) : Int64
 
-        <a class="method-permalink" href="#render_pipeline_create%28shader%3AInt64%2Cframebuffer_format%3AInt64%2Cvertex_format%3AInt64%2Cprimitive%3ARenderPrimitive%7CInt%2Crasterization_state%3ARDPipelineRasterizationState%7CNil%2Cmultisample_state%3ARDPipelineMultisampleState%7CNil%2Cstencil_state%3ARDPipelineDepthStencilState%7CNil%2Ccolor_blend_state%3ARDPipelineColorBlendState%7CNil%2Cdynamic_state_flags%3APipelineDynamicStateFlags%7CInt%2Cfor_render_pass%3AInt64%2Cspecialization_constants%3APointer%28Void%29%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#render_pipeline_create%28shader%3AInt64%2Cframebuffer_format%3AInt64%2Cvertex_format%3AInt64%2Cprimitive%3ARenderPrimitive%7CInt%2Crasterization_state%3ARDPipelineRasterizationState%7CNil%2Cmultisample_state%3ARDPipelineMultisampleState%7CNil%2Cstencil_state%3ARDPipelineDepthStencilState%7CNil%2Ccolor_blend_state%3ARDPipelineColorBlendState%7CNil%2Cdynamic_state_flags%3APipelineDynamicStateFlags%7CInt%3D0%2Cfor_render_pass%3AInt64%3D0_i64%2Cspecialization_constants%3AEnumerable%28Godot%3A%3ARDPipelineSpecializationConstant%29%3DGodot%3A%3AGodotArray%28Godot%3A%3ARDPipelineSpecializationConstant%29.new%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -17079,12 +17089,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="shader_compile_binary_from_spirv(spirv_data:RDShaderSPIRV|Nil,name:String=&quot;&quot;):Pointer(Void)-instance-method">
+    <div class="entry-detail" id="shader_compile_binary_from_spirv(spirv_data:RDShaderSPIRV|Nil,name:String=&quot;&quot;):Godot::PackedByteArray-instance-method">
       <div class="signature">
         
-        def <strong>shader_compile_binary_from_spirv</strong>(spirv_data : <a href="../Godot/RDShaderSPIRV.html">RDShaderSPIRV</a> | <a href="../Nil.html">Nil</a>, name : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : Pointer(Void)
+        def <strong>shader_compile_binary_from_spirv</strong>(spirv_data : <a href="../Godot/RDShaderSPIRV.html">RDShaderSPIRV</a> | <a href="../Nil.html">Nil</a>, name : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a>
 
-        <a class="method-permalink" href="#shader_compile_binary_from_spirv%28spirv_data%3ARDShaderSPIRV%7CNil%2Cname%3AString%3D%22%22%29%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#shader_compile_binary_from_spirv%28spirv_data%3ARDShaderSPIRV%7CNil%2Cname%3AString%3D%22%22%29%3AGodot%3A%3APackedByteArray-instance-method">#</a>
       </div>
       
       <br/>
@@ -17107,12 +17117,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="shader_create_from_bytecode(binary_data:Pointer(Void),placeholder_rid:Int64):Int64-instance-method">
+    <div class="entry-detail" id="shader_create_from_bytecode(binary_data:Godot::PackedByteArray|Bytes|Array(UInt8),placeholder_rid:Int64):Int64-instance-method">
       <div class="signature">
         
-        def <strong>shader_create_from_bytecode</strong>(binary_data : Pointer(Void), placeholder_rid : Int64) : Int64
+        def <strong>shader_create_from_bytecode</strong>(binary_data : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8), placeholder_rid : Int64) : Int64
 
-        <a class="method-permalink" href="#shader_create_from_bytecode%28binary_data%3APointer%28Void%29%2Cplaceholder_rid%3AInt64%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#shader_create_from_bytecode%28binary_data%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Cplaceholder_rid%3AInt64%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -17163,12 +17173,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="storage_buffer_create(size_bytes:Int64,data:Pointer(Void),usage:StorageBufferUsage|Int=0,creation_bits:BufferCreationBits|Int=0):Int64-instance-method">
+    <div class="entry-detail" id="storage_buffer_create(size_bytes:Int64,data:Godot::PackedByteArray|Bytes|Array(UInt8)=Godot::PackedByteArray.new,usage:StorageBufferUsage|Int=0,creation_bits:BufferCreationBits|Int=0):Int64-instance-method">
       <div class="signature">
         
-        def <strong>storage_buffer_create</strong>(size_bytes : Int64, data : Pointer(Void), usage : <a href="../Godot/RenderingDevice/StorageBufferUsage.html">StorageBufferUsage</a> | <a href="../Int.html">Int</a> = <span class="n">0</span>, creation_bits : <a href="../Godot/RenderingDevice/BufferCreationBits.html">BufferCreationBits</a> | <a href="../Int.html">Int</a> = <span class="n">0</span>) : Int64
+        def <strong>storage_buffer_create</strong>(size_bytes : Int64, data : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>.new, usage : <a href="../Godot/RenderingDevice/StorageBufferUsage.html">StorageBufferUsage</a> | <a href="../Int.html">Int</a> = <span class="n">0</span>, creation_bits : <a href="../Godot/RenderingDevice/BufferCreationBits.html">BufferCreationBits</a> | <a href="../Int.html">Int</a> = <span class="n">0</span>) : Int64
 
-        <a class="method-permalink" href="#storage_buffer_create%28size_bytes%3AInt64%2Cdata%3APointer%28Void%29%2Cusage%3AStorageBufferUsage%7CInt%3D0%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#storage_buffer_create%28size_bytes%3AInt64%2Cdata%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%2Cusage%3AStorageBufferUsage%7CInt%3D0%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -17205,12 +17215,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="texture_buffer_create(size_bytes:Int64,format:DataFormat|Int,data:Pointer(Void)):Int64-instance-method">
+    <div class="entry-detail" id="texture_buffer_create(size_bytes:Int64,format:DataFormat|Int,data:Godot::PackedByteArray|Bytes|Array(UInt8)=Godot::PackedByteArray.new):Int64-instance-method">
       <div class="signature">
         
-        def <strong>texture_buffer_create</strong>(size_bytes : Int64, format : <a href="../Godot/RenderingDevice/DataFormat.html">DataFormat</a> | <a href="../Int.html">Int</a>, data : Pointer(Void)) : Int64
+        def <strong>texture_buffer_create</strong>(size_bytes : Int64, format : <a href="../Godot/RenderingDevice/DataFormat.html">DataFormat</a> | <a href="../Int.html">Int</a>, data : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>.new) : Int64
 
-        <a class="method-permalink" href="#texture_buffer_create%28size_bytes%3AInt64%2Cformat%3ADataFormat%7CInt%2Cdata%3APointer%28Void%29%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#texture_buffer_create%28size_bytes%3AInt64%2Cformat%3ADataFormat%7CInt%2Cdata%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -17247,12 +17257,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="texture_create(format:RDTextureFormat|Nil,view:RDTextureView|Nil,data:Pointer(Void)):Int64-instance-method">
+    <div class="entry-detail" id="texture_create(format:RDTextureFormat|Nil,view:RDTextureView|Nil,data:Enumerable(Godot::PackedByteArray)=Godot::GodotArray(Godot::PackedByteArray).new):Int64-instance-method">
       <div class="signature">
         
-        def <strong>texture_create</strong>(format : <a href="../Godot/RDTextureFormat.html">RDTextureFormat</a> | <a href="../Nil.html">Nil</a>, view : <a href="../Godot/RDTextureView.html">RDTextureView</a> | <a href="../Nil.html">Nil</a>, data : Pointer(Void)) : Int64
+        def <strong>texture_create</strong>(format : <a href="../Godot/RDTextureFormat.html">RDTextureFormat</a> | <a href="../Nil.html">Nil</a>, view : <a href="../Godot/RDTextureView.html">RDTextureView</a> | <a href="../Nil.html">Nil</a>, data : Enumerable(<a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a>) = <span class="t">Godot</span><span class="t">::</span><span class="t">GodotArray</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>).new) : Int64
 
-        <a class="method-permalink" href="#texture_create%28format%3ARDTextureFormat%7CNil%2Cview%3ARDTextureView%7CNil%2Cdata%3APointer%28Void%29%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#texture_create%28format%3ARDTextureFormat%7CNil%2Cview%3ARDTextureView%7CNil%2Cdata%3AEnumerable%28Godot%3A%3APackedByteArray%29%3DGodot%3A%3AGodotArray%28Godot%3A%3APackedByteArray%29.new%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -17303,12 +17313,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="texture_get_data(texture:Int64,layer:Int64):Pointer(Void)-instance-method">
+    <div class="entry-detail" id="texture_get_data(texture:Int64,layer:Int64):Godot::PackedByteArray-instance-method">
       <div class="signature">
         
-        def <strong>texture_get_data</strong>(texture : Int64, layer : Int64) : Pointer(Void)
+        def <strong>texture_get_data</strong>(texture : Int64, layer : Int64) : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a>
 
-        <a class="method-permalink" href="#texture_get_data%28texture%3AInt64%2Clayer%3AInt64%29%3APointer%28Void%29-instance-method">#</a>
+        <a class="method-permalink" href="#texture_get_data%28texture%3AInt64%2Clayer%3AInt64%29%3AGodot%3A%3APackedByteArray-instance-method">#</a>
       </div>
       
       <br/>
@@ -17533,12 +17543,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="texture_update(texture:Int64,layer:Int64,data:Pointer(Void)):Godot::Error-instance-method">
+    <div class="entry-detail" id="texture_update(texture:Int64,layer:Int64,data:Godot::PackedByteArray|Bytes|Array(UInt8)):Godot::Error-instance-method">
       <div class="signature">
         
-        def <strong>texture_update</strong>(texture : Int64, layer : Int64, data : Pointer(Void)) : <a href="../Godot/Error.html">Godot::Error</a>
+        def <strong>texture_update</strong>(texture : Int64, layer : Int64, data : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8)) : <a href="../Godot/Error.html">Godot::Error</a>
 
-        <a class="method-permalink" href="#texture_update%28texture%3AInt64%2Clayer%3AInt64%2Cdata%3APointer%28Void%29%29%3AGodot%3A%3AError-instance-method">#</a>
+        <a class="method-permalink" href="#texture_update%28texture%3AInt64%2Clayer%3AInt64%2Cdata%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%29%3AGodot%3A%3AError-instance-method">#</a>
       </div>
       
       <br/>
@@ -17547,12 +17557,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="tlas_build(tlas:Int64,instances:Pointer(Void)):Godot::Error-instance-method">
+    <div class="entry-detail" id="tlas_build(tlas:Int64,instances:Enumerable(Godot::RDAccelerationStructureInstance)):Godot::Error-instance-method">
       <div class="signature">
         
-        def <strong>tlas_build</strong>(tlas : Int64, instances : Pointer(Void)) : <a href="../Godot/Error.html">Godot::Error</a>
+        def <strong>tlas_build</strong>(tlas : Int64, instances : Enumerable(<a href="../Godot/RDAccelerationStructureInstance.html">Godot::RDAccelerationStructureInstance</a>)) : <a href="../Godot/Error.html">Godot::Error</a>
 
-        <a class="method-permalink" href="#tlas_build%28tlas%3AInt64%2Cinstances%3APointer%28Void%29%29%3AGodot%3A%3AError-instance-method">#</a>
+        <a class="method-permalink" href="#tlas_build%28tlas%3AInt64%2Cinstances%3AEnumerable%28Godot%3A%3ARDAccelerationStructureInstance%29%29%3AGodot%3A%3AError-instance-method">#</a>
       </div>
       
       <br/>
@@ -17575,12 +17585,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="uniform_buffer_create(size_bytes:Int64,data:Pointer(Void),creation_bits:BufferCreationBits|Int=0):Int64-instance-method">
+    <div class="entry-detail" id="uniform_buffer_create(size_bytes:Int64,data:Godot::PackedByteArray|Bytes|Array(UInt8)=Godot::PackedByteArray.new,creation_bits:BufferCreationBits|Int=0):Int64-instance-method">
       <div class="signature">
         
-        def <strong>uniform_buffer_create</strong>(size_bytes : Int64, data : Pointer(Void), creation_bits : <a href="../Godot/RenderingDevice/BufferCreationBits.html">BufferCreationBits</a> | <a href="../Int.html">Int</a> = <span class="n">0</span>) : Int64
+        def <strong>uniform_buffer_create</strong>(size_bytes : Int64, data : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>.new, creation_bits : <a href="../Godot/RenderingDevice/BufferCreationBits.html">BufferCreationBits</a> | <a href="../Int.html">Int</a> = <span class="n">0</span>) : Int64
 
-        <a class="method-permalink" href="#uniform_buffer_create%28size_bytes%3AInt64%2Cdata%3APointer%28Void%29%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#uniform_buffer_create%28size_bytes%3AInt64%2Cdata%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -17589,12 +17599,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="uniform_set_create(uniforms:Pointer(Void),shader:Int64,shader_set:Int64):Int64-instance-method">
+    <div class="entry-detail" id="uniform_set_create(uniforms:Enumerable(Godot::RDUniform),shader:Int64,shader_set:Int64):Int64-instance-method">
       <div class="signature">
         
-        def <strong>uniform_set_create</strong>(uniforms : Pointer(Void), shader : Int64, shader_set : Int64) : Int64
+        def <strong>uniform_set_create</strong>(uniforms : Enumerable(<a href="../Godot/RDUniform.html">Godot::RDUniform</a>), shader : Int64, shader_set : Int64) : Int64
 
-        <a class="method-permalink" href="#uniform_set_create%28uniforms%3APointer%28Void%29%2Cshader%3AInt64%2Cshader_set%3AInt64%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#uniform_set_create%28uniforms%3AEnumerable%28Godot%3A%3ARDUniform%29%2Cshader%3AInt64%2Cshader_set%3AInt64%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -17636,12 +17646,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="vertex_array_create(vertex_count:Int64,vertex_format:Int64,src_buffers:Pointer(Void),offsets:Pointer(Void)):Int64-instance-method">
+    <div class="entry-detail" id="vertex_array_create(vertex_count:Int64,vertex_format:Int64,src_buffers:Enumerable(Godot::RID)|Enumerable(Int64),offsets:Godot::PackedInt64Array|Array(Int64)=Godot::PackedInt64Array.new):Int64-instance-method">
       <div class="signature">
         
-        def <strong>vertex_array_create</strong>(vertex_count : Int64, vertex_format : Int64, src_buffers : Pointer(Void), offsets : Pointer(Void)) : Int64
+        def <strong>vertex_array_create</strong>(vertex_count : Int64, vertex_format : Int64, src_buffers : Enumerable(<a href="../Godot/RID.html">Godot::RID</a>) | Enumerable(Int64), offsets : <a href="../Godot/PackedInt64Array.html">Godot::PackedInt64Array</a> | <a href="../Array.html">Array</a>(Int64) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedInt64Array</span>.new) : Int64
 
-        <a class="method-permalink" href="#vertex_array_create%28vertex_count%3AInt64%2Cvertex_format%3AInt64%2Csrc_buffers%3APointer%28Void%29%2Coffsets%3APointer%28Void%29%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#vertex_array_create%28vertex_count%3AInt64%2Cvertex_format%3AInt64%2Csrc_buffers%3AEnumerable%28Godot%3A%3ARID%29%7CEnumerable%28Int64%29%2Coffsets%3AGodot%3A%3APackedInt64Array%7CArray%28Int64%29%3DGodot%3A%3APackedInt64Array.new%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -17650,12 +17660,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="vertex_buffer_create(size_bytes:Int64,data:Pointer(Void),creation_bits:BufferCreationBits|Int=0):Int64-instance-method">
+    <div class="entry-detail" id="vertex_buffer_create(size_bytes:Int64,data:Godot::PackedByteArray|Bytes|Array(UInt8)=Godot::PackedByteArray.new,creation_bits:BufferCreationBits|Int=0):Int64-instance-method">
       <div class="signature">
         
-        def <strong>vertex_buffer_create</strong>(size_bytes : Int64, data : Pointer(Void), creation_bits : <a href="../Godot/RenderingDevice/BufferCreationBits.html">BufferCreationBits</a> | <a href="../Int.html">Int</a> = <span class="n">0</span>) : Int64
+        def <strong>vertex_buffer_create</strong>(size_bytes : Int64, data : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>.new, creation_bits : <a href="../Godot/RenderingDevice/BufferCreationBits.html">BufferCreationBits</a> | <a href="../Int.html">Int</a> = <span class="n">0</span>) : Int64
 
-        <a class="method-permalink" href="#vertex_buffer_create%28size_bytes%3AInt64%2Cdata%3APointer%28Void%29%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#vertex_buffer_create%28size_bytes%3AInt64%2Cdata%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%2Ccreation_bits%3ABufferCreationBits%7CInt%3D0%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
@@ -17664,12 +17674,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="vertex_format_create(vertex_descriptions:Pointer(Void)):Int64-instance-method">
+    <div class="entry-detail" id="vertex_format_create(vertex_descriptions:Enumerable(Godot::RDVertexAttribute)):Int64-instance-method">
       <div class="signature">
         
-        def <strong>vertex_format_create</strong>(vertex_descriptions : Pointer(Void)) : Int64
+        def <strong>vertex_format_create</strong>(vertex_descriptions : Enumerable(<a href="../Godot/RDVertexAttribute.html">Godot::RDVertexAttribute</a>)) : Int64
 
-        <a class="method-permalink" href="#vertex_format_create%28vertex_descriptions%3APointer%28Void%29%29%3AInt64-instance-method">#</a>
+        <a class="method-permalink" href="#vertex_format_create%28vertex_descriptions%3AEnumerable%28Godot%3A%3ARDVertexAttribute%29%29%3AInt64-instance-method">#</a>
       </div>
       
       <br/>
