@@ -32,7 +32,7 @@ queries.times do |q|
   from_id = (q.to_i64 * 17_i64) % (max_id + 1_i64)
   to_id = ((max_id - q.to_i64 * 31_i64) % (max_id + 1_i64)).abs
   path = astar.get_id_path(from_id, to_id)
-  total_steps += 1_i64 unless path.null?
+  total_steps += 1_i64 if path.size > 0
 end
 
 elapsed = (Time.instant - start_time).total_milliseconds
