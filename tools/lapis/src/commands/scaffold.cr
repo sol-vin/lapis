@@ -52,6 +52,90 @@ Examples:
 HELP
       end
 
+      record PreservedBootSplash,
+        lines : Array(String),
+        logo_bytes : Bytes?
+
+      def self.stage_default_boot_splash_logo(dest : Path, root : Path, overwrite : Bool = false) : Bool
+        logo_dest = dest.join("logo.png")
+        return false if !overwrite && File.exists?(logo_dest)
+
+        if Core::BakedFileSystem.has_file?("template/logo.png")
+          return Core::BakedFileSystem.extract_file("template/logo.png", logo_dest, overwrite: overwrite)
+        end
+
+        [
+          root.join("logo.png"),
+          root.join("template/logo.png"),
+        ].each do |cand|
+          if File.exists?(cand)
+            FileUtils.mkdir_p(logo_dest.parent) unless Dir.exists?(logo_dest.parent)
+            FileUtils.cp(cand.to_s, logo_dest.to_s)
+            return true
+          end
+        end
+
+        if (exe = Process.executable_path)
+          exe_root = Path.new(exe).parent.parent
+          [exe_root.join("logo.png"), exe_root.join("template/logo.png")].each do |cand|
+            if File.exists?(cand)
+              FileUtils.mkdir_p(logo_dest.parent) unless Dir.exists?(logo_dest.parent)
+              FileUtils.cp(cand.to_s, logo_dest.to_s)
+              return true
+            end
+          end
+        end
+
+        false
+      end
+
+      def self.capture_existing_boot_splash(dest : Path) : PreservedBootSplash?
+        godot_proj = dest.join("project.godot")
+        has_proj = File.exists?(godot_proj)
+        lines = if has_proj
+                  (File.read(godot_proj) rescue "").lines.select(&.lstrip.starts_with?("boot_splash/"))
+                else
+                  [] of String
+                end
+        logo_path = dest.join("logo.png")
+        has_custom_logo = File.exists?(logo_path)
+        return nil if lines.empty? && !has_custom_logo
+        logo_bytes = has_custom_logo ? (File.open(logo_path.to_s, "rb") { |io| io.getb_to_end } rescue nil) : nil
+        PreservedBootSplash.new(lines: lines, logo_bytes: logo_bytes)
+      end
+
+      def self.restore_existing_boot_splash!(dest : Path, preserved : PreservedBootSplash?) : Void
+        return unless p = preserved
+        if lb = p.logo_bytes
+          File.write(dest.join("logo.png"), lb)
+        end
+        return if p.lines.empty?
+        godot_proj = dest.join("project.godot")
+        return unless File.exists?(godot_proj)
+        content = File.read(godot_proj)
+        stripped = content.lines.reject(&.lstrip.starts_with?("boot_splash/"))
+        out_lines = [] of String
+        inserted = false
+        stripped.each do |line|
+          out_lines << line
+          if !inserted && line.lstrip.starts_with?("config/features=")
+            p.lines.each { |bl| out_lines << bl }
+            inserted = true
+          end
+        end
+        if !inserted
+          if app_idx = out_lines.index { |l| l.strip == "[application]" }
+            insert_pos = app_idx + 1
+            p.lines.reverse_each { |bl| out_lines.insert(insert_pos, bl) }
+          else
+            out_lines << ""
+            out_lines << "[application]"
+            p.lines.each { |bl| out_lines << bl }
+          end
+        end
+        File.write(godot_proj, out_lines.join("\n") + (content.ends_with?("\n") ? "\n" : ""))
+      end
+
       private def self.customize_project_files(
         dst_dir : Path,
         proj_title : String,
@@ -216,6 +300,8 @@ MD
           created_dest = true
         end
 
+        preserved_splash = created_dest ? nil : capture_existing_boot_splash(dest)
+
         Core::Logger.step("Scaffold", "Creating new Lapis game '#{proj_title}' at #{dest}...")
 
         # 5. Copy and customize template files
@@ -244,6 +330,8 @@ MD
             end
           end
         end
+
+        restore_existing_boot_splash!(dest, preserved_splash)
 
         # Apply feature configuration if provided
         if features || !addons.empty?
@@ -370,7 +458,14 @@ MD
         FileUtils.mkdir_p(ex_dir.join("scenes"))
         FileUtils.mkdir_p(ex_dir.join("bin"))
 
-        # project.godot
+        # logo.png + icon.svg + project.godot
+        stage_default_boot_splash_logo(ex_dir, root, overwrite: false)
+        if Core::BakedFileSystem.has_file?("template/icon.svg")
+          Core::BakedFileSystem.extract_file("template/icon.svg", ex_dir.join("icon.svg"), overwrite: false)
+        elsif File.exists?(root.join("icon.svg"))
+          FileUtils.cp(root.join("icon.svg").to_s, ex_dir.join("icon.svg").to_s)
+        end
+
         target_v = Core::GodotFinder.expected_version(root.to_s)
         feat_ver = target_v.split(/[\.-]/)[0..1].join(".")
         File.write(ex_dir.join("project.godot"), <<-GODOT
@@ -381,6 +476,10 @@ config_version=5
 config/name="#{name}"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("#{feat_ver}")
+boot_splash/bg_color=Color(1, 1, 1, 1)
+boot_splash/image="res://logo.png"
+boot_splash/fullsize=false
+config/icon="res://icon.svg"
 GODOT
         )
 
@@ -904,6 +1003,8 @@ CR
             FileUtils.mkdir_p(dest)
           end
 
+          preserved_addon_splash = capture_existing_boot_splash(dest)
+
           Core::Logger.step("Scaffold", "Creating standalone GDExtension addon project '#{title}' at #{dest}...")
 
           if use_baked
@@ -940,6 +1041,7 @@ CR
 
           # Customize files in dest
           customize_addon_project_files(dest, title, slug, pascal, author, desc, root, local_dep)
+          restore_existing_boot_splash!(dest, preserved_addon_splash)
 
           # Also provide root .gdextension for root discovery and backwards compatibility
           if File.exists?(new_gdm)

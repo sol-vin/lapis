@@ -7,7 +7,8 @@ describe "Lapis Upgrade" do
       FileUtils.mkdir_p(proj_dir.join("src"))
       FileUtils.mkdir_p(proj_dir.join("addons/crystal_integration"))
 
-      # 1. Setup legacy project files
+      # 1. Setup legacy project files (with custom user boot splash that must NOT be modified!)
+      File.write(proj_dir.join("logo.png"), "USER_IN_PLACE_LOGO")
       File.write(proj_dir.join("project.godot"), <<-GODOT
 ; Engine configuration file.
 config_version=5
@@ -15,6 +16,7 @@ config_version=5
 [application]
 config/name="Legacy Game"
 config/features=PackedStringArray("4.8")
+boot_splash/image="res://user_splash.png"
 GODOT
       )
 
@@ -59,9 +61,13 @@ CR
       File.exists?(proj_dir.join("lib/lapis/shard.yml")).should be_true
       File.exists?(proj_dir.join("lib/lapis/.gdignore")).should be_true
 
-      # 5. Verify addon manifests refreshed
+      # 5. Verify addon manifests refreshed and user boot splash / logo.png preserved untouched
       File.exists?(proj_dir.join("addons/crystal_integration/crystal.gdextension")).should be_true
       File.exists?(proj_dir.join("addons/crystal_integration/plugin.cfg")).should be_true
+      upgraded_cfg = File.read(proj_dir.join("project.godot"))
+      upgraded_cfg.should contain("boot_splash/image=\"res://user_splash.png\"")
+      upgraded_cfg.should_not contain("boot_splash/image=\"res://logo.png\"")
+      File.read(proj_dir.join("logo.png")).should eq("USER_IN_PLACE_LOGO")
     end
   end
 end

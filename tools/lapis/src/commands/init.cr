@@ -88,10 +88,11 @@ HELP
 
         Core::Logger.step("Init", "Initializing Lapis Crystal integration in #{target_dir}...")
 
-        # 1. Ensure minimal project.godot if missing
+        # 1. Ensure minimal project.godot if missing (never modify an existing project.godot's boot splash!)
         godot_proj = target_dir.join("project.godot")
         unless File.exists?(godot_proj)
           Core::Logger.info("Creating default project.godot...")
+          Scaffold.stage_default_boot_splash_logo(target_dir, root, overwrite: false)
           cfg_content = <<-GODOT
 ; Engine configuration file.
 config_version=5
@@ -100,6 +101,9 @@ config_version=5
 
 config/name="#{proj_name || target_dir.basename}"
 config/features=PackedStringArray("4.8")
+boot_splash/bg_color=Color(1, 1, 1, 1)
+boot_splash/image="res://logo.png"
+boot_splash/fullsize=false
 GODOT
           File.write(godot_proj, cfg_content)
         end

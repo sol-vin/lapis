@@ -15,10 +15,13 @@ describe "Lapis Subcommands" do
         File.exists?(target_dir.join("src/main.cr")).should be_true
         File.exists?(target_dir.join("scenes/main.tscn")).should be_true
 
-        # Verify project title in project.godot
+        # Verify project title and Lapis boot splash in project.godot
         p_godot = File.read(target_dir.join("project.godot"))
         p_godot.should contain("config/name=\"Cool Game\"")
         p_godot.should contain("config_version=5")
+        p_godot.should contain("boot_splash/image=\"res://logo.png\"")
+        p_godot.should contain("boot_splash/bg_color=Color(1, 1, 1, 1)")
+        File.exists?(target_dir.join("logo.png")).should be_true
 
         # Verify shard.yml
         shard = File.read(target_dir.join("shard.yml"))
@@ -114,10 +117,37 @@ describe "Lapis Subcommands" do
         res.success?.should be_false
         res.all_output.should contain("not empty")
 
-        # With --force, should succeed
+        #With --force, should succeed while preserving any existing custom boot splash and logo.png
+        File.write(target_dir.join("logo.png"), "CUSTOM_USER_LOGO_BYTES")
+        File.write(target_dir.join("project.godot"), "; Engine configuration file.\nconfig_version=5\n\n[application]\n\nconfig/name=\"Old\"\nconfig/features=PackedStringArray(\"4.8\")\nboot_splash/bg_color=Color(0, 0, 0, 1)\nboot_splash/image=\"res://my_custom_splash.png\"\n")
+
         res_forced = LapisSpecHelper.run_lapis(["new", "game", "existing_game", "-t", target_dir.to_s, "--skip-godot", "--force"])
         res_forced.success?.should be_true
         File.exists?(target_dir.join("project.godot")).should be_true
+        forced_cfg = File.read(target_dir.join("project.godot"))
+        forced_cfg.should contain("boot_splash/image=\"res://my_custom_splash.png\"")
+        forced_cfg.should contain("boot_splash/bg_color=Color(0, 0, 0, 1)")
+        forced_cfg.should_not contain("boot_splash/image=\"res://logo.png\"")
+        File.read(target_dir.join("logo.png")).should eq("CUSTOM_USER_LOGO_BYTES")
+
+        # Also verify lapis init --force never modifies an existing project's boot splash
+        res_init = LapisSpecHelper.run_lapis(["init", "--force", "-p", target_dir.to_s])
+        res_init.success?.should be_true
+        init_cfg = File.read(target_dir.join("project.godot"))
+        init_cfg.should contain("boot_splash/image=\"res://my_custom_splash.png\"")
+        File.read(target_dir.join("logo.png")).should eq("CUSTOM_USER_LOGO_BYTES")
+      end
+    end
+
+    it "scaffolds a new example project with Lapis logo.png and boot_splash" do
+      LapisSpecHelper.with_temp_dir("scaffold_example_splash_test") do |dir|
+        ex_dir = dir.join("demo_splash")
+        res = LapisSpecHelper.run_lapis(["new", "example", "demo_splash", "-t", ex_dir.to_s])
+        res.success?.should be_true
+        File.exists?(ex_dir.join("logo.png")).should be_true
+        ex_cfg = File.read(ex_dir.join("project.godot"))
+        ex_cfg.should contain("boot_splash/image=\"res://logo.png\"")
+        ex_cfg.should contain("boot_splash/bg_color=Color(1, 1, 1, 1)")
       end
     end
   end
