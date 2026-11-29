@@ -184,4 +184,36 @@ if File.exists?(template_main_tscn)
   puts "  ✓ template/scenes/main.tscn verified pure of test runner pollution"
 end
 
+# -------------------------------------------------------------
+# [Spec 7] Lapis Boot Splash & logo.png Parity Across All Lapis Projects
+# -------------------------------------------------------------
+puts "[Spec 7] Verifying Lapis logo.png and boot_splash settings across root, templates, performance, and examples..."
+
+root_logo_path = File.join(root_dir, "logo.png")
+if !File.exists?(root_logo_path)
+  abort "ERROR: Root 'logo.png' missing at #{root_logo_path}!"
+end
+root_logo_bytes = File.open(root_logo_path, "rb") { |io| io.getb_to_end }
+
+(["."] + consumer_projects).each do |proj|
+  proj_dir = proj == "." ? root_dir : File.join(root_dir, proj)
+  next unless Dir.exists?(proj_dir)
+
+  logo_file = File.join(proj_dir, "logo.png")
+  if !File.exists?(logo_file)
+    abort "ERROR: Project '#{proj}' is missing 'logo.png'!"
+  end
+  proj_logo_bytes = File.open(logo_file, "rb") { |io| io.getb_to_end }
+  if proj_logo_bytes != root_logo_bytes
+    abort "ERROR: Project '#{proj}/logo.png' (#{proj_logo_bytes.size} bytes) does not match root 'logo.png' (#{root_logo_bytes.size} bytes)!"
+  end
+
+  godot_cfg = File.read(File.join(proj_dir, "project.godot"))
+  unless godot_cfg.includes?("boot_splash/image=\"res://logo.png\"") && godot_cfg.includes?("boot_splash/bg_color=Color(1, 1, 1, 1)")
+    abort "ERROR: Project '#{proj}/project.godot' is missing Lapis boot_splash configuration!"
+  end
+
+  puts "  ✓ #{proj} logo.png (#{proj_logo_bytes.size} bytes) & boot_splash verified"
+end
+
 puts "=== All Project Scaffolding & Directory Integrity Specifications Passed! ==="

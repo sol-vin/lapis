@@ -13,6 +13,9 @@ config_version=5
 config/name="Multiplayer Demo"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
+boot_splash/bg_color=Color(1, 1, 1, 1)
+boot_splash/image="res://logo.png"
+boot_splash/fullsize=false
 config/icon="res://icon.svg"
 
 [display]

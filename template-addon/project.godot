@@ -12,6 +12,9 @@ config_version=5
 
 config/name="Crystal Addon Test Runner"
 config/features=PackedStringArray("4.8")
+boot_splash/bg_color=Color(1, 1, 1, 1)
+boot_splash/image="res://logo.png"
+boot_splash/fullsize=false
 
 [editor_plugins]
 
