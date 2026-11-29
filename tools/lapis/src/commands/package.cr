@@ -1917,6 +1917,7 @@ CFG
         force_compile : Bool = false,
         threads : Bool = false,
         monolithic : Bool = false,
+        fibers : Bool? = nil,
         without_benchmarks : Bool = true,
       ) : Int32
         root = Core::Env::ROOT_DIR
@@ -1934,6 +1935,9 @@ CFG
         build_args << "-r" if release
         build_args << "-F" if force_compile
         build_args << "--threads" if threads
+        if !(fb = fibers).nil?
+          build_args << (fb ? "--fibers" : "--no-fibers")
+        end
         build_args << (without_benchmarks ? "--without-benchmarks" : "--with-benchmarks")
 
         build_code = Build.build_web(build_args)
@@ -2012,6 +2016,10 @@ CFG
         web_dir = target_dir || proj_dir.join("dist/web")
         FileUtils.rm_rf(web_dir) if Dir.exists?(web_dir)
         FileUtils.mkdir_p(web_dir)
+        if web_dir.parent.expand != proj_dir.expand && web_dir.expand.to_s.starts_with?(proj_dir.expand.to_s)
+          gdignore = web_dir.parent.join(".gdignore")
+          File.write(gdignore, "") unless File.exists?(gdignore)
+        end
 
         index_html = web_dir.join("index.html")
         export_flag = release ? "--export-release" : "--export-debug"
@@ -2141,6 +2149,7 @@ HELP
         debug_diagnostics = false
         web_threads = false
         web_monolithic = false
+        web_fibers : Bool? = nil
 
         parser = OptionParser.new do |opts|
           opts.banner = "Usage: lapis package #{target} [options]"
@@ -2155,6 +2164,8 @@ HELP
           opts.on("-f", "--force", "Force compilation") { force = true }
           opts.on("--threads", "Enable SharedArrayBuffer pthreads for Web packaging") { web_threads = true }
           opts.on("--monolithic", "Link monolithic WebAssembly template via Godot SCons") { web_monolithic = true }
+          opts.on("--fibers", "Force full Binaryen Asyncify fiber instrumentation for Web") { web_fibers = true }
+          opts.on("--no-fibers", "Skip full Asyncify call-graph transform for Web") { web_fibers = false }
           opts.on("--debug", "Package game with diagnostic crash reporter and portable radare2 harness") { debug_diagnostics = true }
           opts.on("--diagnostics", "Alias for --debug") { debug_diagnostics = true }
           opts.on("--pck", "Package project into a standalone Godot PCK (.pck)") { target = "pck" }
@@ -2247,7 +2258,7 @@ HELP
           if platform_arg.try(&.downcase) == "web"
             proj_str = (pp = project_path) && !["windows", "linux", "macos", "android", "web"].includes?(pp.downcase) ? pp : "."
             proj = Path.new(proj_str).expand
-            package_web(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, threads: web_threads, monolithic: web_monolithic, without_benchmarks: without_benchmarks)
+            package_web(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, threads: web_threads, monolithic: web_monolithic, fibers: web_fibers, without_benchmarks: without_benchmarks)
           else
             proj_str = (pp = project_path) && !["windows", "linux", "macos", "android"].includes?(pp.downcase) ? pp : "."
             proj = Path.new(proj_str).expand
@@ -2256,7 +2267,7 @@ HELP
         when "web", "html5", "wasm"
           proj_str = (pp = project_path) && !["windows", "linux", "macos", "android", "web"].includes?(pp.downcase) ? pp : "."
           proj = Path.new(proj_str).expand
-          package_web(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, threads: web_threads, monolithic: web_monolithic, without_benchmarks: without_benchmarks)
+          package_web(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, threads: web_threads, monolithic: web_monolithic, fibers: web_fibers, without_benchmarks: without_benchmarks)
         when "debug"
           proj_str = (pp = project_path) && !["windows", "linux", "macos", "android"].includes?(pp.downcase) ? pp : "."
           proj = Path.new(proj_str).expand

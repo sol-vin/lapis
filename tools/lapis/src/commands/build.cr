@@ -1033,11 +1033,13 @@ module Lapis
       end
 
       # Detects whether the target project's Crystal gameplay/addon sources spawn or yield
-      # Crystal Fibers (`godot_spawn`, `spawn`, `Fiber.yield`, `Signal#await`, `Coroutine`).
+      # Crystal Fibers (`godot_spawn`, `spawn`, `Fiber.yield`, `Signal#await`, `Coroutine`)
+      # on WebAssembly, ignoring desktop-only `{% unless flag?(:wasm) %}` / `{% else %}` blocks.
       # Frame-driven Godot games that do not switch fibers only need Asyncify import lowering,
       # cutting Binaryen post-link optimization from minutes down to a few seconds.
       def self.project_uses_wasm_fibers?(proj_dir : Path) : Bool
         fiber_re = /\bgodot_spawn\b|\bspawn\s*(?:\(|do\b|\{)|::spawn\b|\bFiber\.(?:yield|new)\b|\bCoroutine\b|\.await\b/
+        wasm_flag_re = /flag\?\(:(?:wasm|web|emscripten|wasm_side_module)\)/
         roots = [proj_dir.join("src"), proj_dir.join("addons")]
         roots.each do |r|
           next unless Dir.exists?(r)
@@ -1046,9 +1048,38 @@ module Lapis
             next if norm.includes?("/addons/crystal_integration/")
             next if norm.matches?(/\/addons\/[^\/]+\/(?:lib|spec)\//)
             content = File.read(file) rescue ""
+            # Stack entries: {is_wasm_cond, branch_active_on_wasm}
+            macro_stack = [] of Tuple(Bool, Bool)
             content.each_line do |line|
               stripped = line.lstrip
               next if stripped.starts_with?("#")
+              if stripped.starts_with?("{%")
+                if m = stripped.match(/^\{\%-?\s*(if|unless)\b(.*?)\%\}/)
+                  kw = m[1]
+                  cond = m[2]
+                  if cond.matches?(wasm_flag_re)
+                    negated = cond.includes?("!flag?")
+                    is_pos = (kw == "if") ? !negated : negated
+                    macro_stack << {true, is_pos}
+                  else
+                    macro_stack << {false, true}
+                  end
+                  next
+                elsif stripped.matches?(/^\{\%-?\s*else\b/)
+                  if !macro_stack.empty?
+                    is_wc, act = macro_stack.pop
+                    macro_stack << (is_wc ? {true, !act} : {false, true})
+                  end
+                  next
+                elsif stripped.matches?(/^\{\%-?\s*(?:for|begin)\b/)
+                  macro_stack << {false, true}
+                  next
+                elsif stripped.matches?(/^\{\%-?\s*end\b/)
+                  macro_stack.pop unless macro_stack.empty?
+                  next
+                end
+              end
+              next unless macro_stack.all?(&.[1])
               return true if stripped.matches?(fiber_re)
             end
           end
