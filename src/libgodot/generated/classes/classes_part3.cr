@@ -24501,9 +24501,10 @@ module Godot
     @@mb_get_spawn_function : Void* = Pointer(Void).null
     def get_spawn_function() : Pointer(Void)
       godot_bind(@@mb_get_spawn_function, "MultiplayerSpawner", "get_spawn_function", 1307783378_i64)
-      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      ret_buf = StaticArray(UInt64, 2).new(0_u64)
       godot_ptrcall(@@mb_get_spawn_function, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      addr = ret_buf[0] != 0_u64 ? ret_buf[0] : ret_buf[1]
+      Pointer(Void).new(addr)
     end
     @@mb_set_spawn_function : Void* = Pointer(Void).null
     def set_spawn_function(spawn_function : Pointer(Void)) : Void
@@ -24974,9 +24975,10 @@ module Godot
       val_0 = rid
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      ret_buf = StaticArray(UInt64, 2).new(0_u64)
       godot_ptrcall(@@mb_get_popup_open_callback, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      addr = ret_buf[0] != 0_u64 ? ret_buf[0] : ret_buf[1]
+      Pointer(Void).new(addr)
     end
     # Class-level singleton delegator for `get_popup_open_callback`
     def self.get_popup_open_callback(rid : Int64) : Pointer(Void)
@@ -25002,9 +25004,10 @@ module Godot
       val_0 = rid
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      ret_buf = StaticArray(UInt64, 2).new(0_u64)
       godot_ptrcall(@@mb_get_popup_close_callback, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      addr = ret_buf[0] != 0_u64 ? ret_buf[0] : ret_buf[1]
+      Pointer(Void).new(addr)
     end
     # Class-level singleton delegator for `get_popup_close_callback`
     def self.get_popup_close_callback(rid : Int64) : Pointer(Void)
@@ -25464,9 +25467,10 @@ module Godot
       val_1 = idx.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      ret_buf = StaticArray(UInt64, 2).new(0_u64)
       godot_ptrcall(@@mb_get_item_callback, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      addr = ret_buf[0] != 0_u64 ? ret_buf[0] : ret_buf[1]
+      Pointer(Void).new(addr)
     end
     # Class-level singleton delegator for `get_item_callback`
     def self.get_item_callback(rid : Int64, idx : Int64) : Pointer(Void)
@@ -25480,9 +25484,10 @@ module Godot
       val_1 = idx.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      ret_buf = StaticArray(UInt64, 2).new(0_u64)
       godot_ptrcall(@@mb_get_item_key_callback, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      addr = ret_buf[0] != 0_u64 ? ret_buf[0] : ret_buf[1]
+      Pointer(Void).new(addr)
     end
     # Class-level singleton delegator for `get_item_key_callback`
     def self.get_item_key_callback(rid : Int64, idx : Int64) : Pointer(Void)

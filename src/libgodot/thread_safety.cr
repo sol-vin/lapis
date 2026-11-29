@@ -106,11 +106,22 @@ module Godot
       end
     end
 
+    @[AlwaysInline]
+    def self.has_scheduler_context?(fiber : Fiber = Fiber.current) : Bool
+      {% if flag?(:without_mt) || flag?(:preview_mt) %}
+        true
+      {% else %}
+        !fiber.execution_context?.nil?
+      {% end %}
+    end
+
     # Fast query for native OS thread ID (~1ns, TLS segment register read)
     def self.current_thread_id : UInt64
-      {% if flag?(:win32) %}
+      {% if flag?(:without_mt) %}
+        1_u64
+      {% elsif flag?(:win32) %}
         LibC.GetCurrentThreadId.to_u64
-      {% elsif flag?(:darwin) || flag?(:freebsd) || flag?(:openbsd) %}
+      {% elsif flag?(:darwin) || flag?(:freebsd) || flag?(:openbsd) || flag?(:wasm) %}
         LibC.pthread_self.address.to_u64
       {% else %}
         LibC.pthread_self.to_u64
@@ -151,19 +162,22 @@ module Godot
     def self.context_description : String
       os_id = current_thread_id
       f = Fiber.current
-      ec = f.execution_context?
-      ec_desc = case ec
-                when nil
-                  "unmanaged OS thread (Thread.new, no ExecutionContext)"
-                when Fiber::ExecutionContext::Parallel
-                  "Fiber::ExecutionContext::Parallel('#{ec.name}')"
-                when Fiber::ExecutionContext::Concurrent
-                  "Fiber::ExecutionContext::Concurrent('#{ec.name}')"
-                when Fiber::ExecutionContext::Isolated
-                  "Fiber::ExecutionContext::Isolated"
-                else
-                  "#{ec.class.name}('#{ec.name}')"
-                end
+      ec_desc = {% if flag?(:without_mt) %}
+                  "single-threaded scheduler (without_mt)"
+                {% else %}
+                  case ec = f.execution_context?
+                  when nil
+                    "unmanaged OS thread (Thread.new, no ExecutionContext)"
+                  when Fiber::ExecutionContext::Parallel
+                    "Fiber::ExecutionContext::Parallel('#{ec.name}')"
+                  when Fiber::ExecutionContext::Concurrent
+                    "Fiber::ExecutionContext::Concurrent('#{ec.name}')"
+                  when Fiber::ExecutionContext::Isolated
+                    "Fiber::ExecutionContext::Isolated"
+                  else
+                    "#{ec.class.name}('#{ec.name}')"
+                  end
+                {% end %}
       "Fiber '#{f.name || "anonymous"}' in #{ec_desc} [OS Thread ID: #{os_id}]"
     end
 

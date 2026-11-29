@@ -789,9 +789,10 @@ def generate_class_code(io : IO, c : JSON::Any, keywords : Hash(String, String),
           io.puts "      godot_ptrcall(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr}, ret_var.to_unsafe.as(Void*))"
           io.puts "      Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))"
         elsif ["Callable", "Signal"].includes?(ret_type_godot)
-          io.puts "      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)"
+          io.puts "      ret_buf = StaticArray(UInt64, 2).new(0_u64)"
           io.puts "      godot_ptrcall(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr}, ret_buf.to_unsafe.as(Void*))"
-          io.puts "      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]"
+          io.puts "      addr = ret_buf[0] != 0_u64 ? ret_buf[0] : ret_buf[1]"
+          io.puts "      Pointer(Void).new(addr)"
         else
           io.puts "      ret_ptr = Pointer(Void).null"
           io.puts "      godot_ptrcall(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr}, pointerof(ret_ptr).as(Void*))"

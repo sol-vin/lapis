@@ -16613,9 +16613,10 @@ module Godot
     @@mb_get_auth_callback : Void* = Pointer(Void).null
     def get_auth_callback() : Pointer(Void)
       godot_bind(@@mb_get_auth_callback, "SceneMultiplayer", "get_auth_callback", 1307783378_i64)
-      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      ret_buf = StaticArray(UInt64, 2).new(0_u64)
       godot_ptrcall(@@mb_get_auth_callback, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      addr = ret_buf[0] != 0_u64 ? ret_buf[0] : ret_buf[1]
+      Pointer(Void).new(addr)
     end
     @@mb_set_auth_timeout : Void* = Pointer(Void).null
     def set_auth_timeout(timeout : Float64) : Void
@@ -42803,9 +42804,10 @@ module Godot
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      ret_buf = StaticArray(UInt64, 2).new(0_u64)
       godot_ptrcall(@@mb_get_custom_draw_callback, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      addr = ret_buf[0] != 0_u64 ? ret_buf[0] : ret_buf[1]
+      Pointer(Void).new(addr)
     end
     @@mb_set_custom_stylebox : Void* = Pointer(Void).null
     def set_custom_stylebox(column : Int64, stylebox : StyleBox?) : Void

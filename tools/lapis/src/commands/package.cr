@@ -1776,6 +1776,279 @@ CONTROL
         0
       end
 
+      def self.ensure_web_export_preset(
+        proj_dir : Path,
+        threads : Bool = false,
+        monolithic : Bool = false,
+        custom_template : String? = nil,
+      ) : Nil
+        presets_file = proj_dir.join("export_presets.cfg")
+        ext_val = monolithic ? "false" : "true"
+        thr_val = threads ? "true" : "false"
+        tpl_val = custom_template || ""
+
+        if !File.exists?(presets_file)
+          content = <<-CFG
+[preset.0]
+
+name="Web"
+platform="Web"
+runnable=true
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter="*.gdextension,*.cfg,*.map,*.pal,*.fgd,*.tres,*.ogg,*.gdshader,*.gdshaderinc,*.txt,*.json"
+exclude_filter=""
+export_path="dist/web/index.html"
+encryption_include_filters=""
+encryption_exclude_filters=""
+encrypt_pck=false
+encrypt_directory=false
+
+[preset.0.options]
+
+custom_template/debug="#{tpl_val}"
+custom_template/release="#{tpl_val}"
+variant/extensions_support=#{ext_val}
+variant/thread_support=#{thr_val}
+vram_texture_compression/for_desktop=true
+vram_texture_compression/for_mobile=false
+html/export_icon=true
+html/custom_html_shell=""
+html/head_include=""
+html/canvas_resize_policy=2
+html/focus_canvas_on_start=true
+html/experimental_virtual_keyboard=false
+progressive_web_app/enabled=false
+CFG
+          File.write(presets_file, content + "\n")
+          return
+        end
+
+        existing = File.read(presets_file)
+        if existing.includes?("name=\"Web\"") && existing.includes?("platform=\"Web\"")
+          # Update Web preset options in-place cleanly
+          lines = existing.lines
+          in_web_preset = false
+          in_web_options = false
+          web_preset_idx : String? = nil
+          updated_lines = lines.map do |line|
+            stripped = line.strip
+            if stripped =~ /^\[preset\.(\d+)\]$/
+              in_web_preset = false
+              in_web_options = false
+              web_preset_idx = $1
+              line
+            elsif web_preset_idx && stripped == "name=\"Web\""
+              in_web_preset = true
+              line
+            elsif web_preset_idx && in_web_preset && stripped == "[preset.#{web_preset_idx}.options]"
+              in_web_options = true
+              line
+            elsif stripped.starts_with?("[") && stripped != "[preset.#{web_preset_idx}.options]"
+              in_web_options = false
+              web_preset_idx = nil if !in_web_preset
+              line
+            elsif in_web_options && stripped.starts_with?("variant/extensions_support=")
+              "variant/extensions_support=#{ext_val}"
+            elsif in_web_options && stripped.starts_with?("variant/thread_support=")
+              "variant/thread_support=#{thr_val}"
+            elsif in_web_options && custom_template && stripped.starts_with?("custom_template/release=")
+              "custom_template/release=\"#{tpl_val}\""
+            elsif in_web_options && custom_template && stripped.starts_with?("custom_template/debug=")
+              "custom_template/debug=\"#{tpl_val}\""
+            else
+              line
+            end
+          end
+          new_text = updated_lines.join("\n") + (existing.ends_with?("\n") ? "\n" : "")
+          File.write(presets_file, new_text) if new_text != existing
+        else
+          max_idx = -1
+          existing.scan(/^\[preset\.(\d+)\]/m) do |m|
+            idx = m[1].to_i? || 0
+            max_idx = idx if idx > max_idx
+          end
+          next_idx = max_idx + 1
+          block = <<-CFG
+
+[preset.#{next_idx}]
+
+name="Web"
+platform="Web"
+runnable=true
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter="*.gdextension,*.cfg,*.map,*.pal,*.fgd,*.tres,*.ogg,*.gdshader,*.gdshaderinc,*.txt,*.json"
+exclude_filter=""
+export_path="dist/web/index.html"
+encryption_include_filters=""
+encryption_exclude_filters=""
+encrypt_pck=false
+encrypt_directory=false
+
+[preset.#{next_idx}.options]
+
+custom_template/debug="#{tpl_val}"
+custom_template/release="#{tpl_val}"
+variant/extensions_support=#{ext_val}
+variant/thread_support=#{thr_val}
+vram_texture_compression/for_desktop=true
+vram_texture_compression/for_mobile=false
+html/export_icon=true
+html/custom_html_shell=""
+html/head_include=""
+html/canvas_resize_policy=2
+html/focus_canvas_on_start=true
+html/experimental_virtual_keyboard=false
+progressive_web_app/enabled=false
+CFG
+          File.write(presets_file, existing.rstrip + "\n" + block + "\n")
+        end
+      end
+
+      def self.package_web(
+        project_path : Path,
+        name : String? = nil,
+        release : Bool = true,
+        target_dir : Path? = nil,
+        out_path : Path? = nil,
+        force_compile : Bool = false,
+        threads : Bool = false,
+        monolithic : Bool = false,
+        without_benchmarks : Bool = true,
+      ) : Int32
+        root = Core::Env::ROOT_DIR
+        proj_dir = project_path.expand
+        unless Dir.exists?(proj_dir) && File.exists?(proj_dir.join("project.godot"))
+          Core::Logger.error("Web Packaging Error: No project.godot found in '#{proj_dir}'.")
+          return 1
+        end
+
+        game_name = name || detect_project_name(proj_dir)
+        clean_name = game_name.gsub(/[^a-zA-Z0-9_\-]/, "-").downcase
+        Core::Logger.step("PackageWeb", "Packaging HTML5 / WebAssembly build for '#{game_name}' (#{threads ? "threads" : "nothreads"}#{monolithic ? ", monolithic" : ", GDExtension dlink"})...")
+
+        build_args = ["-p", proj_dir.to_s]
+        build_args << "-r" if release
+        build_args << "-F" if force_compile
+        build_args << "--threads" if threads
+        build_args << (without_benchmarks ? "--without-benchmarks" : "--with-benchmarks")
+
+        build_code = Build.build_web(build_args)
+        return build_code if build_code != 0
+
+        custom_tpl : String? = nil
+        if monolithic
+          godot_src = ENV["GODOT_SOURCE_DIR"]?
+          if godot_src.nil? || godot_src.empty? || !Dir.exists?(godot_src)
+            Core::Logger.error("Monolithic Web build (--monolithic) requires GODOT_SOURCE_DIR pointing to a Godot 4.8 source checkout.")
+            Core::Logger.info("Standard zero-SCons Web builds work out of the box without --monolithic (`lapis package web -r`).")
+            return 1
+          end
+
+          tc = WebToolchain.resolve(proj_dir)
+          deps_dir = threads ? tc.threads_deps_dir : tc.nothreads_deps_dir
+          em_dir = tc.empp_bin ? Path.new(tc.empp_bin.not_nil!).parent : nil
+          emar_bin = em_dir ? (Core::Env.windows? ? em_dir.join("emar.exe").to_s : em_dir.join("emar").to_s) : Process.find_executable("emar")
+          unless emar_bin && deps_dir
+            Core::Logger.error("Could not locate emar / web static archives for monolithic link.")
+            return 1
+          end
+
+          work_dir = proj_dir.join(".godot/lapis_web")
+          mono_a = work_dir.join("liblapis_monolithic.a")
+          File.delete(mono_a) if File.exists?(mono_a)
+          Core::ProcessRunner.run(emar_bin, ["rcs", mono_a.to_s, work_dir.join("crystal_bridge.o").to_s, work_dir.join("game.o").to_s])
+
+          scons_bin = Process.find_executable("scons") || "scons"
+          scons_args = [
+            "platform=web",
+            "target=#{release ? "template_release" : "template_debug"}",
+            "dlink_enabled=no",
+            "threads=#{threads ? "yes" : "no"}",
+            "LINKFLAGS=#{mono_a} #{!threads ? deps_dir.join("libgc.a") : ""} #{deps_dir.join("libpcre2-8.a")} -fwasm-exceptions",
+          ]
+          scons_status = Core::ProcessRunner.run(scons_bin, scons_args, chdir: godot_src)
+          unless scons_status.success?
+            Core::Logger.error("Monolithic Godot SCons Web build failed.")
+            return 1
+          end
+          tpl_zip = Dir.glob(Path.new(godot_src, "bin").to_s.gsub('\\', '/') + "/godot.web*.zip").first?
+          custom_tpl = tpl_zip if tpl_zip
+        end
+
+        ensure_web_export_preset(proj_dir, threads: threads, monolithic: monolithic, custom_template: custom_tpl)
+        Sync.ensure_extension_list(proj_dir)
+
+        godot_exe = Commands::Setup.ensure_godot_binary(proj_dir)
+        unless godot_exe && File.exists?(godot_exe)
+          Core::Logger.error("Godot binary not found. Run 'lapis setup' first.")
+          return 1
+        end
+
+        expected_ver = Core::GodotFinder.expected_version(proj_dir.to_s)
+        ver_folder = expected_ver.gsub('-', '.')
+        tpl_base = if Core::Env.windows?
+                     Path.new(ENV["APPDATA"]? || Path.home.join("AppData/Roaming").to_s).join("Godot/export_templates", ver_folder)
+                   elsif Core::Env.macos?
+                     Path.home.join("Library/Application Support/Godot/export_templates", ver_folder)
+                   else
+                     Path.home.join(".local/share/godot/export_templates", ver_folder)
+                   end
+        dlink_tpl_name = "web_dlink_#{threads ? "threads" : "nothreads"}_#{release ? "release" : "debug"}.zip"
+        if !File.exists?(tpl_base.join(dlink_tpl_name)) && custom_tpl.nil?
+          Core::Logger.step("PackageWeb", "Installing Godot #{expected_ver} export templates...")
+          Setup.install_templates(root, expected_ver)
+        end
+
+        # Ensure Godot's resource/import cache is warm before headless Web export
+        if !Dir.exists?(proj_dir.join(".godot/imported"))
+          Core::Logger.step("PackageWeb", "Importing project assets via headless Godot...")
+          Core::ProcessRunner.run(godot_exe, ["--headless", "--path", proj_dir.to_s, "--import"])
+        end
+
+        web_dir = target_dir || proj_dir.join("dist/web")
+        FileUtils.rm_rf(web_dir) if Dir.exists?(web_dir)
+        FileUtils.mkdir_p(web_dir)
+
+        index_html = web_dir.join("index.html")
+        export_flag = release ? "--export-release" : "--export-debug"
+        Core::Logger.step("PackageWeb", "Exporting HTML5 bundle -> #{index_html}...")
+        exp_status = Core::ProcessRunner.run(
+          godot_exe,
+          ["--headless", "--path", proj_dir.to_s, export_flag, "Web", index_html.to_s.gsub('\\', '/')]
+        )
+
+        unless exp_status.success? && File.exists?(index_html)
+          Core::Logger.error("Godot headless Web export failed (exit #{exp_status.exit_code? || -1}).")
+          return 1
+        end
+
+        # Guard HTMLCanvasElement.prototype.requestPointerLock against unhandled Promise rejections
+        # when Godot requests MOUSE_MODE_CAPTURED across deferred scene transitions or unfocused tabs.
+        if File.exists?(index_html)
+          html_src = File.read(index_html)
+          unless html_src.includes?("__lapisPointerLockGuarded")
+            pl_guard = "<script>(function(){if(window.__lapisPointerLockGuarded||typeof HTMLCanvasElement==='undefined')return;window.__lapisPointerLockGuarded=true;var orig=HTMLCanvasElement.prototype.requestPointerLock;if(typeof orig==='function'){HTMLCanvasElement.prototype.requestPointerLock=function(){try{var p=orig.apply(this,arguments);if(p&&typeof p.catch==='function')p.catch(function(){});return p;}catch(_e){}};}})();</script>\n"
+            patched_html = html_src.includes?("<script src=\"index.js\">") ? html_src.sub("<script src=\"index.js\">", "#{pl_guard}<script src=\"index.js\">") : (pl_guard + html_src)
+            File.write(index_html, patched_html)
+          end
+        end
+
+        # Verify side module game.wasm was exported alongside index.wasm
+        if !monolithic && !File.exists?(web_dir.join("game.wasm"))
+          src_wasm = proj_dir.join("addons/crystal_integration/bin/web/game.wasm")
+          safe_copy(src_wasm, web_dir.join("game.wasm")) if File.exists?(src_wasm)
+        end
+
+        zip_file = out_path || proj_dir.join("dist/#{clean_name}-web.zip")
+        zip_directory(web_dir, zip_file, strip_prefix: web_dir)
+        Core::Logger.success("Web bundle ready at #{web_dir} (archive: #{zip_file.basename})")
+        0
+      end
+
       def self.print_help
         puts <<-HELP
 \e[35m=== Lapis: Release & Archive Packaging Tool ===\e[0m
@@ -1785,6 +2058,7 @@ Usage: lapis package <target> [options]
 Targets:
   installer             Package standalone game installer (.exe on Windows, .deb on Linux)
   game                  Package a playable standalone Godot game (PCK + runner + DLLs)
+  web                   Package playable HTML5 / WebAssembly game bundle (dist/web/ + <name>-web.zip)
   source                Package portable project source into <name>-source.zip (excludes bin, lib, log, .godot, .git)
   pck                   Export standalone Godot pack file (.pck)
   template              Package the starter game template into template-project.zip
@@ -1865,11 +2139,13 @@ HELP
         skip_benchmarks = false
         without_benchmarks = false
         debug_diagnostics = false
+        web_threads = false
+        web_monolithic = false
 
         parser = OptionParser.new do |opts|
           opts.banner = "Usage: lapis package #{target} [options]"
           opts.on("-p PATH", "--project=PATH", "Project directory path or platform") { |p| project_path = p }
-          opts.on("--platform=NAME", "Target platform name (windows, linux, macos, android)") { |pl| platform_arg = pl }
+          opts.on("--platform=NAME", "Target platform name (windows, linux, macos, android, web)") { |pl| platform_arg = pl }
           opts.on("-n NAME", "--name=NAME", "Target name") { |n| name = n }
           opts.on("-t DIR", "--target-dir=DIR", "Target staging directory") { |t| target_dir = t }
           opts.on("-o PATH", "--output=PATH", "Explicit output archive path") { |o| output_file = o }
@@ -1877,6 +2153,8 @@ HELP
           opts.on("-a ARCH", "--arch=ARCH", "Package architecture (amd64, arm64)") { |a| arch_arg = a }
           opts.on("-r", "--release", "Compile/package with optimizations") { release = true }
           opts.on("-f", "--force", "Force compilation") { force = true }
+          opts.on("--threads", "Enable SharedArrayBuffer pthreads for Web packaging") { web_threads = true }
+          opts.on("--monolithic", "Link monolithic WebAssembly template via Godot SCons") { web_monolithic = true }
           opts.on("--debug", "Package game with diagnostic crash reporter and portable radare2 harness") { debug_diagnostics = true }
           opts.on("--diagnostics", "Alias for --debug") { debug_diagnostics = true }
           opts.on("--pck", "Package project into a standalone Godot PCK (.pck)") { target = "pck" }
@@ -1966,9 +2244,19 @@ HELP
           final_out = out_path || (td_path ? td_path.join("benchmarks-#{plat}.zip") : nil)
           package_benchmarks(root, final_out, platform_name: plat, release: release)
         when "game"
-          proj_str = (pp = project_path) && !["windows", "linux", "macos", "android"].includes?(pp.downcase) ? pp : "."
+          if platform_arg.try(&.downcase) == "web"
+            proj_str = (pp = project_path) && !["windows", "linux", "macos", "android", "web"].includes?(pp.downcase) ? pp : "."
+            proj = Path.new(proj_str).expand
+            package_web(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, threads: web_threads, monolithic: web_monolithic, without_benchmarks: without_benchmarks)
+          else
+            proj_str = (pp = project_path) && !["windows", "linux", "macos", "android"].includes?(pp.downcase) ? pp : "."
+            proj = Path.new(proj_str).expand
+            package_game(proj, name: name, release: release, target_dir: td_path, force_compile: force, embed_pck: embed_pck, portable: portable, without_benchmarks: without_benchmarks, debug_diagnostics: debug_diagnostics)
+          end
+        when "web", "html5", "wasm"
+          proj_str = (pp = project_path) && !["windows", "linux", "macos", "android", "web"].includes?(pp.downcase) ? pp : "."
           proj = Path.new(proj_str).expand
-          package_game(proj, name: name, release: release, target_dir: td_path, force_compile: force, embed_pck: embed_pck, portable: portable, without_benchmarks: without_benchmarks, debug_diagnostics: debug_diagnostics)
+          package_web(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, threads: web_threads, monolithic: web_monolithic, without_benchmarks: without_benchmarks)
         when "debug"
           proj_str = (pp = project_path) && !["windows", "linux", "macos", "android"].includes?(pp.downcase) ? pp : "."
           proj = Path.new(proj_str).expand

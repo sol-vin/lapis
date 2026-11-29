@@ -31,6 +31,8 @@ struct VariantArg {
     float vec_val[4];
 };
 
+static_assert(sizeof(VariantArg) == 56, "VariantArg size mismatch (expected 56 bytes on both 32-bit and 64-bit)");
+
 /**
  * Lightweight type-tagged pointer passed into vararg signal emitters and dispatches.
  */

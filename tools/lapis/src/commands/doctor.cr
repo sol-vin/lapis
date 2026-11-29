@@ -5,6 +5,7 @@ require "../core/godot_finder"
 require "../core/tool_checker"
 require "./shard_manager"
 require "./sync"
+require "./web_audit"
 require "option_parser"
 require "opal"
 
@@ -288,6 +289,42 @@ HELP
             :warn,
             "Missing runtime libraries: #{missing_libs.join(", ")}",
             "Run 'lapis deps' to verify and copy required runtime libraries."
+          )
+        end
+
+        # 7b. WebAssembly / HTML5 Toolchain Readiness
+        web_tc = Commands::WebToolchain.resolve(target_dir)
+        if w_cr = web_tc.crystal_bin
+          items << CheckItem.new("WASM Crystal Compiler", :pass, "#{w_cr} (LLVM >= 24 WebAssembly)")
+        else
+          items << CheckItem.new(
+            "WASM Crystal Compiler",
+            :info,
+            "Not configured (optional — needed for 'lapis build web')",
+            "Set CRYSTAL_WASM_BIN to sol-vin/crystal wasm32-emscripten compiler."
+          )
+        end
+
+        if (w_em = web_tc.empp_bin) && (w_opt = web_tc.wasm_opt_bin)
+          items << CheckItem.new("Emscripten SDK", :pass, "#{w_em} + #{File.basename(w_opt)}")
+        else
+          items << CheckItem.new(
+            "Emscripten SDK",
+            :info,
+            "em++ / wasm-opt not detected (optional — needed for Web exports)",
+            "Set EMSDK or run 'lapis setup web'."
+          )
+        end
+
+        if nt_deps = web_tc.nothreads_deps_dir
+          mt_label = web_tc.threads_deps_dir ? "nothreads + threads" : "nothreads"
+          items << CheckItem.new("Web Static Libraries", :pass, "libgc.a & libpcre2-8.a (#{mt_label}) in #{nt_deps.parent}")
+        else
+          items << CheckItem.new(
+            "Web Static Libraries",
+            :info,
+            "rsrc/web/ static archives not built (optional — needed for Web exports)",
+            "Run 'lapis setup web' to build libgc.a and libpcre2-8.a."
           )
         end
 

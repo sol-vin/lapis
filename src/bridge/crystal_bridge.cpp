@@ -388,7 +388,7 @@ crystal_library_init(GDExtensionInterfaceGetProcAddress p_get_proc_address,
   GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_PIN |
                          GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
                      (LPCSTR)&crystal_library_init, &hBridgeMod);
-#elif !defined(__APPLE__) && !defined(__ANDROID__)
+#elif !defined(__APPLE__) && !defined(__ANDROID__) && !defined(__EMSCRIPTEN__)
   Dl_info dli;
   if (dladdr((void *)&crystal_library_init, &dli) && dli.dli_fname) {
     dlopen(dli.dli_fname, RTLD_NOW | RTLD_NODELETE);

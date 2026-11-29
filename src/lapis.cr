@@ -1,5 +1,8 @@
 {% unless @top_level.has_constant?(:Godot) %}
-require "./libgodot/crash_handler"
+require "./libgodot/platform"
+{% unless flag?(:wasm) || flag?(:web) %}
+  require "./libgodot/crash_handler"
+{% end %}
 require "./libgodot/gc_safety"
 require "./libgodot/types"
 require "./libgodot/variant"
@@ -15,8 +18,10 @@ require "./libgodot/bridge"
 require "./libgodot/channel"
 require "./libgodot/collections"
 require "./libgodot/gdextension_interface"
-require "./libgodot/c_api"
-require "./libgodot/instance"
+{% unless flag?(:wasm) || flag?(:web) %}
+  require "./libgodot/c_api"
+  require "./libgodot/instance"
+{% end %}
 require "./libgodot/generated/global_enums"
 require "./libgodot/generated/classes/all_classes"
 require "./libgodot/generated/singletons"
@@ -31,19 +36,19 @@ require "./lapis/math"
 require "./lapis/extras"
 require "./lapis/gd_extras"
 require "./lapis/cs_extras"
-{% if flag?(:testing) || flag?(:editor) || (!flag?(:release) && !flag?(:no_testing)) %}
+{% if flag?(:testing) || (!flag?(:wasm) && !flag?(:web) && (flag?(:editor) || (!flag?(:release) && !flag?(:no_testing)))) %}
   require "./libgodot/testing"
 {% end %}
-{% if flag?(:benchmarks) || flag?(:editor) || (!flag?(:release) && !flag?(:no_benchmarks)) %}
+{% if flag?(:benchmarks) || (!flag?(:wasm) && !flag?(:web) && (flag?(:editor) || (!flag?(:release) && !flag?(:no_benchmarks)))) %}
   require "./libgodot/benchmarks"
 {% end %}
-{% if flag?(:testing) || flag?(:benchmarks) || flag?(:editor) || (!flag?(:release) && !flag?(:no_profiler)) %}
+{% if flag?(:profiler) || (!flag?(:wasm) && !flag?(:web) && (flag?(:testing) || flag?(:benchmarks) || flag?(:editor) || (!flag?(:release) && !flag?(:no_profiler)))) %}
   require "./libgodot/profiler"
 {% end %}
-{% unless flag?(:release) %}
+{% unless flag?(:release) || flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
   require "./libgodot/debugger/agent"
 {% end %}
-{% unless flag?(:release) || flag?(:libgodot_addon) || flag?(:no_editor) %}
+{% unless flag?(:release) || flag?(:libgodot_addon) || flag?(:no_editor) || flag?(:wasm) || flag?(:web) %}
   require "./libgodot/script"
   require "./libgodot/debugger/radare_driver"
   require "./libgodot/editor"

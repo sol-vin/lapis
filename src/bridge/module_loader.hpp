@@ -439,10 +439,22 @@ inline bool is_runtime_dependency_library(const char *name) {
  * - Segment 10: Copy companion .pdb for radare2 source-level debugging of shadow DLL.
  * - Segment 11: Dynamic LoadLibrary, resolve `crystal_godot_init(&g_bridge_api)`, and register GC thread.
  */
+#ifdef LAPIS_STATIC_BRIDGE
+extern "C" void crystal_godot_init(const BridgeAPI *api);
+#endif
+
 inline void load_crystal_game_library(GDExtensionClassLibraryPtr p_library = nullptr) {
     if (p_library) {
         g_library = p_library;
     }
+#ifdef LAPIS_STATIC_BRIDGE
+    if (!g_primary_library && p_library) {
+        g_primary_library = p_library;
+    }
+    godot_log_verbose("[CrystalBridge] Initializing statically linked Crystal WebAssembly/monolithic module...");
+    crystal_godot_init(&g_bridge_api);
+    return;
+#endif
     char bridge_dir[MAX_PATH] = {0};
 
     // --- Segment 1: Bridge Directory Resolution ---

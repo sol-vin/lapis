@@ -13,11 +13,14 @@ module Lapis
 \e[36m=== Lapis: Binary Analysis & Hardening Auditor ===\e[0m
 
 Usage: lapis analyze <binary> [options]
+       lapis analyze --web-check [-p <project_dir>] [--json]
 
 Arguments:
-  <binary>                   Path to binary (.dll, .so, .exe, or .dylib)
+  <binary>                   Path to binary (.dll, .so, .exe, .dylib, or .wasm)
 
 Options:
+  --web-check                Statically audit Crystal project & addons for HTML5/WebAssembly compatibility
+  -p, --path=DIR             Project directory for --web-check (default: current project)
   --chart, --tui             Display visual radare2 binary metrics chart dashboard
   --json                     Output structured machine-readable JSON report
   --budget-check             Enforce section size budgets (exits with code 1 on violation)
@@ -41,14 +44,18 @@ HELP
         end
 
         binary_path : String? = nil
+        project_path : String? = nil
         output_file : String? = nil
         mode_json = false
         mode_chart = false
         budget_check = false
         quick_mode = false
+        web_check = false
 
         parser = OptionParser.new do |opts|
           opts.banner = "Usage: lapis analyze <binary> [options]"
+          opts.on("--web-check", "Audit project sources for WebAssembly/HTML5 compatibility") { web_check = true }
+          opts.on("-p DIR", "--path=DIR", "Project directory for --web-check") { |d| project_path = d }
           opts.on("--chart", "Display visual binary metrics chart") { mode_chart = true }
           opts.on("--tui", "Display visual binary metrics chart") { mode_chart = true }
           opts.on("--json", "Output structured JSON report") { mode_json = true }
@@ -63,6 +70,17 @@ HELP
         end
 
         parser.parse(args)
+
+        if web_check
+          proj_dir = if pp = project_path
+                       Path.new(pp).expand
+                     elsif bp = binary_path
+                       Path.new(bp).expand
+                     else
+                       Core::Env.find_project_dir(Path.new(Dir.current).expand) || Path.new(Dir.current).expand
+                     end
+          return WebAudit.run_cli(proj_dir, json_mode: mode_json)
+        end
 
         target_file = binary_path
         unless target_file && File.exists?(target_file)

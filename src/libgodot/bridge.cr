@@ -186,8 +186,8 @@ module Godot
       text_edit_get_line : (Void*, Int64, LibC::Char*, Int32 -> Int32)
       object_connect_signal : (Void*, LibC::Char*, UInt32 -> Void)
       object_disconnect_signal : (Void*, LibC::Char* -> Void)
-      register_signal_callback : ((UInt64, LibC::Char*, VariantArg*, Int32 -> Void) -> Void)
-      register_deinit_callback : ((-> Void) -> Void)
+      register_signal_callback : (Void* -> Void)
+      register_deinit_callback : (Void* -> Void)
       is_loader_registered : (-> Int32)
       set_loader_registered : (Int32 -> Void)
       is_saver_registered : (-> Int32)
@@ -198,7 +198,7 @@ module Godot
       set_language_object : (Void* -> Void)
       set_reloading : (Int32 -> Void)
       is_reloading : (-> Int32)
-      set_debugger_cleanup : ((-> Void) -> Void)
+      set_debugger_cleanup : (Void* -> Void)
       trigger_debugger_cleanup : (-> Void)
       ref_get_object : (Void* -> Void*)
       script_get_source_code : (Void* -> LibC::Char*)
@@ -216,8 +216,8 @@ module Godot
       image_update_buffer : (Void*, Int32, Int32, UInt8, Int32, UInt8*, Int64 -> Void)
       image_copy_to_buffer : (Void*, UInt8*, Int64 -> Int64)
       packed_byte_array_operator_index : (Void*, Int64 -> UInt8*)
-      register_frame_callback : ((-> Void) -> Void)
-      register_main_loop_shutdown_callback : ((-> Void) -> Void)
+      register_frame_callback : (Void* -> Void)
+      register_main_loop_shutdown_callback : (Void* -> Void)
       make_packed_array : (Int32, Void*, Int64 -> Void*)
       make_godot_array : (VariantArg*, Int64, Int32, LibC::Char* -> Void*)
       make_godot_dictionary : (VariantArg*, Int64 -> Void*)
@@ -317,6 +317,7 @@ module Godot
     @@native_deinit_cb : (-> Void)? = nil
     @@native_frame_cb : (-> Void)? = nil
     @@native_ml_shutdown_cb : (-> Void)? = nil
+    @@native_debugger_cleanup_cb : (-> Void)? = nil
 
     # Retrieves the active Crystal instance root table for testing and diagnostics
     def self.alive_instances : Hash(Void*, Godot::Object)
@@ -357,6 +358,37 @@ module Godot
     def self.api : LibBridge::BridgeAPI*
       @@api
     end
+
+    {% if flag?(:emscripten) %}
+      @[AlwaysInline]
+      def self.with_wasm_fiber_boundary(&block : -> Nil) : Nil
+        Fiber.wasm_run_root do
+          block.call
+          0
+        end
+        nil
+      end
+
+      @[AlwaysInline]
+      def self.with_wasm_fiber_boundary_ptr(&block : -> Void*) : Void*
+        res = Pointer(Void).null
+        Fiber.wasm_run_root do
+          res = block.call
+          0
+        end
+        res
+      end
+    {% else %}
+      @[AlwaysInline]
+      def self.with_wasm_fiber_boundary(& : -> Nil) : Nil
+        yield
+      end
+
+      @[AlwaysInline]
+      def self.with_wasm_fiber_boundary_ptr(& : -> Void*) : Void*
+        yield
+      end
+    {% end %}
 
     class_property? init_done : Bool = false
     @@initialized : Bool = false
@@ -421,34 +453,38 @@ module Godot
       # Callbacks for C host — every C-ABI callback is wrapped in `begin ... rescue` so Crystal SEH
       # exceptions (`0xE06D7363`) never unwind across `extern "C"` into `crystal_bridge.dll` / `godot.exe`.
       create_fn = ->(desc : LibBridge::CrystalClassDesc*, godot_obj : Void*) : Void* {
-        begin
-          class_name = String.new(desc.value.name)
-          Godot.log_internal("Bridge", "[create_fn] ENTERED: class_name='#{class_name}', godot_obj=#{godot_obj}")
-          if entry = Godot::ClassRegistry.find(class_name)
-            prev_creating = Bridge.creating_extension?
-            Bridge._set_creating_extension(true)
-            inst = begin
-              entry.create_proc.call(godot_obj)
-            ensure
-              Bridge._set_creating_extension(prev_creating)
+        Bridge.with_wasm_fiber_boundary_ptr do
+          out_ptr = Pointer(Void).null
+          begin
+            class_name = String.new(desc.value.name)
+            Godot.log_internal("Bridge", "[create_fn] ENTERED: class_name='#{class_name}', godot_obj=#{godot_obj}")
+            if entry = Godot::ClassRegistry.find(class_name)
+              prev_creating = Bridge.creating_extension?
+              Bridge._set_creating_extension(true)
+              inst = begin
+                entry.create_proc.call(godot_obj)
+              ensure
+                Bridge._set_creating_extension(prev_creating)
+              end
+              if inst.is_a?(Godot::RefCounted)
+                inst._mark_extension_self!
+              end
+              Godot.log_internal("Bridge", "[create_fn] inst=#{inst.class.name} (#{inst}) for class_name='#{class_name}'")
+              boxed = Box(Godot::Object).box(inst)
+              @@alive_mutex.synchronize do
+                @@alive_instances[boxed] = inst
+                @@alive_instances_by_ptr[godot_obj] = inst
+              end
+              inst.pointer = godot_obj
+              out_ptr = boxed
+            else
+              Godot.printerr("[create_fn] FAILED: class '#{class_name}' not found in ClassRegistry!")
             end
-            if inst.is_a?(Godot::RefCounted)
-              inst._mark_extension_self!
-            end
-            Godot.log_internal("Bridge", "[create_fn] inst=#{inst.class.name} (#{inst}) for class_name='#{class_name}'")
-            boxed = Box(Godot::Object).box(inst)
-            @@alive_mutex.synchronize do
-              @@alive_instances[boxed] = inst
-              @@alive_instances_by_ptr[godot_obj] = inst
-            end
-            inst.pointer = godot_obj
-            return boxed
+          rescue ex : Exception
+            Bridge.report_callback_exception("create_instance", ex)
           end
-          Godot.printerr("[create_fn] FAILED: class '#{class_name}' not found in ClassRegistry!")
-        rescue ex : Exception
-          Bridge.report_callback_exception("create_instance", ex)
+          out_ptr
         end
-        Pointer(Void).null
       }
 
       free_fn = ->(crystal_inst : Void*) {
@@ -473,38 +509,41 @@ module Godot
       }
 
       virtual_fn = ->(crystal_inst : Void*, method_name : LibC::Char*, delta : Float64) {
-        begin
-          if !crystal_inst.null?
-            inst = @@alive_mutex.synchronize { @@alive_instances[crystal_inst]? }
-            if inst && inst.alive?
-              m = String.new(method_name)
-              if (m == "_ready" || m == "_enter_tree")
-                {% if @top_level.has_constant?("Godot") && @top_level.constant("Godot").has_constant?("AutoloadManager") %}
-                  unless Godot::AutoloadManager.mounted?
-                    Godot::AutoloadManager.mount_to_tree rescue nil
+        Bridge.with_wasm_fiber_boundary do
+          begin
+            if !crystal_inst.null?
+              inst = @@alive_mutex.synchronize { @@alive_instances[crystal_inst]? }
+              if inst && inst.alive?
+                m = String.new(method_name)
+                if (m == "_ready" || m == "_enter_tree")
+                  {% if @top_level.has_constant?("Godot") && @top_level.constant("Godot").has_constant?("AutoloadManager") %}
+                    unless Godot::AutoloadManager.mounted?
+                      Godot::AutoloadManager.mount_to_tree rescue nil
+                    end
+                  {% end %}
+                end
+                {% unless flag?(:release) || flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+                  if (m == "_ready" || m == "_enter_tree") && !Godot::Debugger::Agent.initialized?
+                    Godot::Debugger::Agent.initialize_agent rescue nil
                   end
                 {% end %}
-              end
-              {% unless flag?(:release) %}
-                if (m == "_ready" || m == "_enter_tree") && !Godot::Debugger::Agent.initialized?
-                  Godot::Debugger::Agent.initialize_agent rescue nil
-                end
-              {% end %}
-              {% if flag?(:profile_dispatches) %}
-                t0 = ::Time.monotonic
-                begin
+                {% if flag?(:profile_dispatches) %}
+                  t0 = ::Time.monotonic
+                  begin
+                    inst._godot_call_virtual(m, delta)
+                  ensure
+                    ::Godot::DispatchProfiler.record(inst.class.name, m, (::Time.monotonic - t0).total_nanoseconds)
+                  end
+                {% else %}
                   inst._godot_call_virtual(m, delta)
-                ensure
-                  ::Godot::DispatchProfiler.record(inst.class.name, m, (::Time.monotonic - t0).total_nanoseconds)
-                end
-              {% else %}
-                inst._godot_call_virtual(m, delta)
-              {% end %}
+                {% end %}
+              end
             end
+          rescue ex : Exception
+            m_err = method_name.null? ? "<null>" : String.new(method_name)
+            Bridge.report_callback_exception("virtual method '#{m_err}'", ex)
           end
-        rescue ex : Exception
-          m_err = method_name.null? ? "<null>" : String.new(method_name)
-          Bridge.report_callback_exception("virtual method '#{m_err}'", ex)
+          nil
         end
       }
 
@@ -552,51 +591,57 @@ module Godot
       }
 
       virtual_with_data_fn = ->(crystal_inst : Void*, method_name : LibC::Char*, args : Void**, ret : Void*) {
-        m_name = method_name.null? ? "<null>" : String.new(method_name)
-        begin
-          inst : Godot::Object? = nil
-          if !crystal_inst.null?
-            inst = @@alive_mutex.synchronize { @@alive_instances[crystal_inst]? }
-          end
-          {% if flag?(:editor) || (!flag?(:release) && !flag?(:libgodot_addon) && !flag?(:no_editor)) %}
-            if !inst || !inst.is_a?(Godot::CrystalLanguage)
-              if m_name == "_complete_code" || m_name == "complete_code" ||
-                 m_name == "_lookup_code" || m_name == "lookup_code" ||
-                 m_name == "_make_template" || m_name == "make_template" ||
-                 m_name == "_create_script" || m_name == "create_script" ||
-                 m_name == "_auto_indent_code" || m_name == "auto_indent_code"
-                inst = Godot::CrystalLanguage.singleton_instance
-              end
+        Bridge.with_wasm_fiber_boundary do
+          m_name = method_name.null? ? "<null>" : String.new(method_name)
+          begin
+            inst : Godot::Object? = nil
+            if !crystal_inst.null?
+              inst = @@alive_mutex.synchronize { @@alive_instances[crystal_inst]? }
             end
-          {% end %}
-          if inst && inst.alive?
-            {% if flag?(:profile_dispatches) %}
-              t0 = ::Time.monotonic
-              begin
-                inst._godot_call_virtual_with_data(m_name, args, ret)
-              ensure
-                ::Godot::DispatchProfiler.record(inst.class.name, m_name, (::Time.monotonic - t0).total_nanoseconds)
+            {% if !flag?(:wasm) && !flag?(:web) && (flag?(:editor) || (!flag?(:release) && !flag?(:libgodot_addon) && !flag?(:no_editor))) %}
+              if !inst || !inst.is_a?(Godot::CrystalLanguage)
+                if m_name == "_complete_code" || m_name == "complete_code" ||
+                   m_name == "_lookup_code" || m_name == "lookup_code" ||
+                   m_name == "_make_template" || m_name == "make_template" ||
+                   m_name == "_create_script" || m_name == "create_script" ||
+                   m_name == "_auto_indent_code" || m_name == "auto_indent_code"
+                  inst = Godot::CrystalLanguage.singleton_instance
+                end
               end
-            {% else %}
-              inst._godot_call_virtual_with_data(m_name, args, ret)
             {% end %}
+            if inst && inst.alive?
+              {% if flag?(:profile_dispatches) %}
+                t0 = ::Time.monotonic
+                begin
+                  inst._godot_call_virtual_with_data(m_name, args, ret)
+                ensure
+                  ::Godot::DispatchProfiler.record(inst.class.name, m_name, (::Time.monotonic - t0).total_nanoseconds)
+                end
+              {% else %}
+                inst._godot_call_virtual_with_data(m_name, args, ret)
+              {% end %}
+            end
+          rescue ex : Exception
+            Bridge.report_callback_exception("virtual method '#{m_name}'", ex)
           end
-        rescue ex : Exception
-          Bridge.report_callback_exception("virtual method '#{m_name}'", ex)
+          nil
         end
       }
 
       call_tool_button_fn = ->(crystal_inst : Void*, btn_name : LibC::Char*) {
-        b_name = btn_name.null? ? "<null>" : String.new(btn_name)
-        begin
-          if !crystal_inst.null?
-            inst = @@alive_mutex.synchronize { @@alive_instances[crystal_inst]? }
-            if inst && inst.alive?
-              inst._godot_call_tool_button(b_name)
+        Bridge.with_wasm_fiber_boundary do
+          b_name = btn_name.null? ? "<null>" : String.new(btn_name)
+          begin
+            if !crystal_inst.null?
+              inst = @@alive_mutex.synchronize { @@alive_instances[crystal_inst]? }
+              if inst && inst.alive?
+                inst._godot_call_tool_button(b_name)
+              end
             end
+          rescue ex : Exception
+            Bridge.report_callback_exception("tool button '#{b_name}'", ex)
           end
-        rescue ex : Exception
-          Bridge.report_callback_exception("tool button '#{b_name}'", ex)
+          nil
         end
       }
 
@@ -716,48 +761,58 @@ module Godot
       # Register native signal callback from C++ bridge into Crystal signal dispatcher
       if !api.value.register_signal_callback.pointer.null?
         cb = ->(target_id : UInt64, sig_ptr : LibC::Char*, args_ptr : LibBridge::VariantArg*, count : Int32) {
-          begin
-            return if Godot.in_typed_emit?
-            sig_name = String.new(sig_ptr)
-            arr = Array(Godot::Variant).new(count)
-            if !args_ptr.null? && count > 0
-              count.times do |i|
-                arr << Godot::Variant.from_arg(args_ptr[i])
+          Bridge.with_wasm_fiber_boundary do
+            begin
+              unless Godot.in_typed_emit?
+                sig_name = String.new(sig_ptr)
+                arr = Array(Godot::Variant).new(count)
+                if !args_ptr.null? && count > 0
+                  count.times do |i|
+                    arr << Godot::Variant.from_arg(args_ptr[i])
+                  end
+                end
+                Godot.notify_signal(target_id, sig_name, arr)
               end
+            rescue ex : Exception
+              sig_err = sig_ptr.null? ? "<null>" : String.new(sig_ptr)
+              Bridge.report_callback_exception("signal callback '#{sig_err}'", ex)
             end
-            Godot.notify_signal(target_id, sig_name, arr)
-          rescue ex : Exception
-            sig_err = sig_ptr.null? ? "<null>" : String.new(sig_ptr)
-            Bridge.report_callback_exception("signal callback '#{sig_err}'", ex)
+            nil
           end
         }
         @@native_signal_cb = cb
-        api.value.register_signal_callback.call(cb)
+        api.value.register_signal_callback.call(cb.pointer)
       end
 
       # Register deinitialization callback so Godot cleanly unregisters language, loader, and saver
       if !api.value.register_deinit_callback.pointer.null?
         deinit_cb = -> {
-          begin
-            Bridge.deinit
-          rescue ex : Exception
-            Bridge.report_callback_exception("deinit", ex)
+          Bridge.with_wasm_fiber_boundary do
+            begin
+              Bridge.deinit
+            rescue ex : Exception
+              Bridge.report_callback_exception("deinit", ex)
+            end
+            nil
           end
         }
         @@native_deinit_cb = deinit_cb
-        api.value.register_deinit_callback.call(deinit_cb)
+        api.value.register_deinit_callback.call(deinit_cb.pointer)
       end
 
       if !api.value.register_frame_callback.pointer.null?
         frame_cb = -> {
-          begin
-            Bridge.on_main_loop_frame
-          rescue ex : Exception
-            Bridge.report_callback_exception("main_loop_frame", ex)
+          Bridge.with_wasm_fiber_boundary do
+            begin
+              Bridge.on_main_loop_frame
+            rescue ex : Exception
+              Bridge.report_callback_exception("main_loop_frame", ex)
+            end
+            nil
           end
         }
         @@native_frame_cb = frame_cb
-        api.value.register_frame_callback.call(frame_cb)
+        api.value.register_frame_callback.call(frame_cb.pointer)
       end
 
       if !api.value.register_main_loop_shutdown_callback.pointer.null?
@@ -769,7 +824,7 @@ module Godot
           end
         }
         @@native_ml_shutdown_cb = ml_shutdown_cb
-        api.value.register_main_loop_shutdown_callback.call(ml_shutdown_cb)
+        api.value.register_main_loop_shutdown_callback.call(ml_shutdown_cb.pointer)
       end
 
       # Early-register language, loader, and saver so Godot can load .cr files during editor layout restore
@@ -957,6 +1012,13 @@ module Godot
 
     def self.on_main_loop_frame : Void
       return if @@deinitialized || @@deinit_completed
+      {% if flag?(:wasm) && !flag?(:no_wasm_fibers) %}
+        Crystal::EventLoop.current.run(blocking: false) rescue nil
+        Godot::ThreadSafety.flush_main_thread_queue!
+        Fiber.yield
+      {% elsif flag?(:wasm) %}
+        Godot::ThreadSafety.flush_main_thread_queue!
+      {% end %}
       drain_deferred_unrefs!(force: true)
       @@frame_prune_counter &+= 1_u32
       if (@@frame_prune_counter & 63_u32) == 0_u32
@@ -1108,28 +1170,28 @@ module Godot
     end
 
     private def self.safe_puts(msg : String) : Void
-      if Fiber.current.execution_context?
+      if ThreadSafety.has_scheduler_context?
         puts msg
       else
         str = msg + "\n"
         {% if flag?(:windows) %}
           LibC._write(1, str.to_unsafe, str.bytesize.to_u32)
         {% else %}
-          LibC.write(1, str.to_unsafe.as(Void*), str.bytesize.to_u64)
+          LibC.write(1, str.to_unsafe.as(Void*), LibC::SizeT.new(str.bytesize))
         {% end %}
       end
     rescue
     end
 
     private def self.safe_printerr(msg : String) : Void
-      if Fiber.current.execution_context?
+      if ThreadSafety.has_scheduler_context?
         STDERR.puts msg
       else
         str = msg + "\n"
         {% if flag?(:windows) %}
           LibC._write(2, str.to_unsafe, str.bytesize.to_u32)
         {% else %}
-          LibC.write(2, str.to_unsafe.as(Void*), str.bytesize.to_u64)
+          LibC.write(2, str.to_unsafe.as(Void*), LibC::SizeT.new(str.bytesize))
         {% end %}
       end
     rescue
@@ -1774,8 +1836,10 @@ module Godot
       arr.each do |item|
         elem_args << Variant.value_to_arg(item, @@_array_arena)
       end
-      ret_ptr.as(Void**).value = @@_array_arena.store_args(elem_args)
-      (ret_ptr.as(UInt8*) + 8).as(Int64*).value = arr.size.to_i64
+      ret_ptr.as(LibBridge::BridgeBufferPayload*).value = LibBridge::BridgeBufferPayload.new(
+        data: @@_array_arena.store_args(elem_args),
+        count: arr.size.to_i64
+      )
     end
 
     @@_unpack_variant_cb : Proc(LibBridge::VariantArg*, Void*, Nil) = ->(arg_ptr : LibBridge::VariantArg*, ud : Void*) : Nil {
@@ -2296,8 +2360,9 @@ module Godot
     end
 
     def self.set_debugger_cleanup(callback : -> Void) : Void
+      @@native_debugger_cleanup_cb = callback
       return if @@api.null? || @@api.value.set_debugger_cleanup.pointer.null?
-      @@api.value.set_debugger_cleanup.call(callback)
+      @@api.value.set_debugger_cleanup.call(callback.pointer)
     end
 
     def self.trigger_debugger_cleanup : Void
@@ -2368,12 +2433,14 @@ end
 
 lib LibGCBridge
   fun init = GC_init : Void
-  fun allow_register_threads = GC_allow_register_threads : Void
-  fun register_my_thread = GC_register_my_thread(sb : Void*) : LibC::Int
-  fun unregister_my_thread = GC_unregister_my_thread : Void
+  {% unless flag?(:wasm) && flag?(:without_mt) %}
+    fun allow_register_threads = GC_allow_register_threads : Void
+    fun register_my_thread = GC_register_my_thread(sb : Void*) : LibC::Int
+    fun unregister_my_thread = GC_unregister_my_thread : Void
+    fun thread_is_registered = GC_thread_is_registered : LibC::Int
+  {% end %}
   fun get_stack_base = GC_get_stack_base(sb : Void*) : LibC::Int
-  fun thread_is_registered = GC_thread_is_registered : LibC::Int
-  {% unless flag?(:win32) %}
+  {% unless flag?(:win32) || flag?(:wasm) %}
     fun get_suspend_signal = GC_get_suspend_signal : LibC::Int
     fun get_thr_restart_signal = GC_get_thr_restart_signal : LibC::Int
     fun set_suspend_signal = GC_set_suspend_signal(sig : LibC::Int) : Void
@@ -2381,20 +2448,29 @@ lib LibGCBridge
   {% end %}
 end
 
+{% if flag?(:wasm) && flag?(:wasm_side_module) %}
+  lib LibWasmBridge
+    fun lapis_wasm_register_dso_roots : Void
+  end
+{% end %}
+
 # C ABI Entry point called by crystal_bridge when game library is loaded
 fun crystal_godot_init(api : Godot::LibBridge::BridgeAPI*) : Void
   if Godot::Bridge.init_done?
-    Godot::Bridge.init(api)
-    Godot::ThreadSafety.record_main_thread!
-    {% if flag?(:editor) || (!flag?(:release) && !flag?(:libgodot_addon) && !flag?(:no_editor)) %}
-      Godot::CrystalLanguage.ensure_registered rescue nil
-      Godot::ResourceFormatLoaderCrystal.ensure_registered rescue nil
-      Godot::ResourceFormatSaverCrystal.ensure_registered rescue nil
-    {% end %}
+    Godot::Bridge.with_wasm_fiber_boundary do
+      Godot::Bridge.init(api)
+      Godot::ThreadSafety.record_main_thread!
+      {% if !flag?(:wasm) && !flag?(:web) && (flag?(:editor) || (!flag?(:release) && !flag?(:libgodot_addon) && !flag?(:no_editor))) %}
+        Godot::CrystalLanguage.ensure_registered rescue nil
+        Godot::ResourceFormatLoaderCrystal.ensure_registered rescue nil
+        Godot::ResourceFormatSaverCrystal.ensure_registered rescue nil
+      {% end %}
+      nil
+    end
     return
   end
   Godot::Bridge.init_done = true
-  {% unless flag?(:win32) %}
+  {% unless flag?(:win32) || flag?(:wasm) %}
     if !api.null? && !api.value.get_gc_signals.pointer.null?
       sus_sig = 0
       res_sig = 0
@@ -2405,40 +2481,47 @@ fun crystal_godot_init(api : Godot::LibBridge::BridgeAPI*) : Void
       end
     end
   {% end %}
-  if !api.null? && !api.value.register_gc_functions.pointer.null?
-    gc_funcs = Godot::LibBridge::BridgeGCFunctions.new
-    gc_funcs.gc_init = ->LibGCBridge.init
-    gc_funcs.register_my_thread = ->LibGCBridge.register_my_thread(Void*)
-    gc_funcs.unregister_my_thread = ->LibGCBridge.unregister_my_thread
-    gc_funcs.thread_is_registered = ->LibGCBridge.thread_is_registered
-    gc_funcs.allow_register_threads = ->LibGCBridge.allow_register_threads
-    gc_funcs.get_stack_base = ->LibGCBridge.get_stack_base(Void*)
-    {% unless flag?(:win32) %}
-      gc_funcs.get_suspend_signal = ->LibGCBridge.get_suspend_signal
-      gc_funcs.get_thr_restart_signal = ->LibGCBridge.get_thr_restart_signal
-    {% end %}
-    api.value.register_gc_functions.call(pointerof(gc_funcs))
-  end
-  GC.init
-  Crystal.init_runtime
-  dummy_arg = "game".to_unsafe
-  dummy_argv = pointerof(dummy_arg)
-  LibCrystalMain.__crystal_main(1, dummy_argv)
-  Godot::Bridge.init(api)
-  Godot::ThreadSafety.record_main_thread!
-  {% unless flag?(:release) %}
-    Godot::Debugger::Agent.initialize_agent rescue nil
-  {% end %}
-  {% if flag?(:editor) || (!flag?(:release) && !flag?(:libgodot_addon) && !flag?(:no_editor)) %}
-    Godot::CrystalLanguage.ensure_registered rescue nil
-    Godot::ResourceFormatLoaderCrystal.ensure_registered rescue nil
-    Godot::ResourceFormatSaverCrystal.ensure_registered rescue nil
-  {% end %}
-  # Auto-initialize registered loaders or components from addons or games
-  Godot::ClassRegistry.entries.each do |entry|
-    if proc = entry.init_proc
-      proc.call rescue nil
+  {% unless flag?(:wasm) && flag?(:without_mt) %}
+    if !api.null? && !api.value.register_gc_functions.pointer.null?
+      gc_funcs = Godot::LibBridge::BridgeGCFunctions.new
+      gc_funcs.gc_init = ->LibGCBridge.init
+      gc_funcs.register_my_thread = ->LibGCBridge.register_my_thread(Void*)
+      gc_funcs.unregister_my_thread = ->LibGCBridge.unregister_my_thread
+      gc_funcs.thread_is_registered = ->LibGCBridge.thread_is_registered
+      gc_funcs.allow_register_threads = ->LibGCBridge.allow_register_threads
+      gc_funcs.get_stack_base = ->LibGCBridge.get_stack_base(Void*)
+      {% unless flag?(:win32) || flag?(:wasm) %}
+        gc_funcs.get_suspend_signal = ->LibGCBridge.get_suspend_signal
+        gc_funcs.get_thr_restart_signal = ->LibGCBridge.get_thr_restart_signal
+      {% end %}
+      api.value.register_gc_functions.call(pointerof(gc_funcs))
     end
+  {% end %}
+  Crystal.init_runtime
+  {% if flag?(:wasm) && flag?(:wasm_side_module) %}
+    LibWasmBridge.lapis_wasm_register_dso_roots
+  {% end %}
+  Godot::Bridge.with_wasm_fiber_boundary do
+    dummy_arg = "game".to_unsafe
+    dummy_argv = pointerof(dummy_arg)
+    LibCrystalMain.__crystal_main(1, dummy_argv)
+    Godot::Bridge.init(api)
+    Godot::ThreadSafety.record_main_thread!
+    {% unless flag?(:release) || flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+      Godot::Debugger::Agent.initialize_agent rescue nil
+    {% end %}
+    {% if !flag?(:wasm) && !flag?(:web) && (flag?(:editor) || (!flag?(:release) && !flag?(:libgodot_addon) && !flag?(:no_editor))) %}
+      Godot::CrystalLanguage.ensure_registered rescue nil
+      Godot::ResourceFormatLoaderCrystal.ensure_registered rescue nil
+      Godot::ResourceFormatSaverCrystal.ensure_registered rescue nil
+    {% end %}
+    # Auto-initialize registered loaders or components from addons or games
+    Godot::ClassRegistry.entries.each do |entry|
+      if proc = entry.init_proc
+        proc.call rescue nil
+      end
+    end
+    nil
   end
 end
 

@@ -206,6 +206,7 @@ module Lapis
       def self.is_native_binary?(filename : Path | String) : Bool
         fn = filename.is_a?(Path) ? filename.basename : Path.new(filename).basename
         ext = Path.new(fn).extension.downcase
+        return true if ext == ".wasm"
 
         if windows?
           [".dll", ".exe", ".lib", ".pdb"].includes?(ext)
@@ -221,6 +222,7 @@ module Lapis
       def self.is_foreign_binary?(filename : Path | String) : Bool
         fn = filename.is_a?(Path) ? filename.basename : Path.new(filename).basename
         ext = Path.new(fn).extension.downcase
+        return false if ext == ".wasm"
 
         if windows?
           ext == ".so" || fn.includes?(".so.") || ext == ".dylib" || ext == ".deb" || fn.ends_with?(".tar.gz") ||

@@ -14046,9 +14046,10 @@ module Godot
       val_1 = idx.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      ret_buf = StaticArray(UInt64, 2).new(0_u64)
       godot_ptrcall(@@mb_global_menu_get_item_callback, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      addr = ret_buf[0] != 0_u64 ? ret_buf[0] : ret_buf[1]
+      Pointer(Void).new(addr)
     ensure
       Bridge.free_string(str_0)
     end
@@ -14064,9 +14065,10 @@ module Godot
       val_1 = idx.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      ret_buf = StaticArray(UInt64, 2).new(0_u64)
       godot_ptrcall(@@mb_global_menu_get_item_key_callback, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      addr = ret_buf[0] != 0_u64 ? ret_buf[0] : ret_buf[1]
+      Pointer(Void).new(addr)
     ensure
       Bridge.free_string(str_0)
     end

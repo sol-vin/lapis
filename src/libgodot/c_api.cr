@@ -1,5 +1,6 @@
 require "./gdextension_interface"
 
+{% unless flag?(:wasm) || flag?(:web) %}
 module LibGodot
   @[Link("libgodot")]
   lib C
@@ -121,3 +122,4 @@ module LibGodot
     end
   end
 end
+{% end %}

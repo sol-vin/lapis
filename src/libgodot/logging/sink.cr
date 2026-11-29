@@ -83,7 +83,7 @@ module Godot
         ensure_open
         unless @fp.null?
           full_line = "#{record.to_formatted_string(include_location: true)}\n"
-          LibSystemIO.fwrite(full_line.to_unsafe.as(Void*), 1_u64, full_line.bytesize.to_u64, @fp)
+          LibSystemIO.fwrite(full_line.to_unsafe.as(Void*), LibC::SizeT.new(1), LibC::SizeT.new(full_line.bytesize), @fp)
           LibSystemIO.fflush(@fp)
           @bytes_written += full_line.bytesize
 
@@ -132,14 +132,14 @@ module Godot
     end
 
     private def safe_puts_stdout(str : String) : Void
-      if Fiber.current.execution_context?
+      if ThreadSafety.has_scheduler_context?
         puts str
       else
         msg = str + "\n"
         {% if flag?(:windows) %}
           LibC._write(1, msg.to_unsafe, msg.bytesize.to_u32)
         {% else %}
-          LibC.write(1, msg.to_unsafe.as(Void*), msg.bytesize.to_u64)
+          LibC.write(1, msg.to_unsafe.as(Void*), LibC::SizeT.new(msg.bytesize))
         {% end %}
       end
     rescue
@@ -147,14 +147,14 @@ module Godot
     end
 
     private def safe_puts_stderr(str : String) : Void
-      if Fiber.current.execution_context?
+      if ThreadSafety.has_scheduler_context?
         STDERR.puts str
       else
         msg = str + "\n"
         {% if flag?(:windows) %}
           LibC._write(2, msg.to_unsafe, msg.bytesize.to_u32)
         {% else %}
-          LibC.write(2, msg.to_unsafe.as(Void*), msg.bytesize.to_u64)
+          LibC.write(2, msg.to_unsafe.as(Void*), LibC::SizeT.new(msg.bytesize))
         {% end %}
       end
     rescue

@@ -8,6 +8,7 @@ require "../core/archive_security"
 require "./bind/project"
 require "./sync"
 require "./shard_manager"
+require "./web_audit"
 require "file_utils"
 require "option_parser"
 require "digest/sha256"
@@ -996,17 +997,453 @@ module Lapis
         0
       end
 
+      # Ensures crystal.gdextension in the target project includes WebAssembly library entries
+      def self.ensure_web_gdextension(proj_dir : Path) : Nil
+        root = Core::Env::ROOT_DIR
+        gdext = proj_dir.join("addons/crystal_integration/crystal.gdextension")
+        if !File.exists?(gdext)
+          src_gdext = root.join("addons/crystal_integration/crystal.gdextension")
+          if File.exists?(src_gdext)
+            FileUtils.mkdir_p(gdext.parent) unless Dir.exists?(gdext.parent)
+            FileUtils.cp(src_gdext.to_s, gdext.to_s)
+          else
+            return
+          end
+        end
+
+        content = File.read(gdext)
+        web_entries = [
+          "web.debug.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
+          "web.release.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
+          "web.debug.threads.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
+          "web.release.threads.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
+        ]
+        # Upgrade any legacy res://bin/web/game.wasm paths (hidden by bin/.gdignore)
+        updated = content.gsub("\"res://bin/web/game.wasm\"", "\"res://addons/crystal_integration/bin/web/game.wasm\"")
+        missing = web_entries.reject { |line| updated.includes?(line.split('=').first.strip) }
+        if !missing.empty?
+          if updated.includes?("[dependencies]")
+            updated = updated.sub("[dependencies]", missing.join("\n") + "\n\n[dependencies]")
+          elsif updated.includes?("[libraries]")
+            updated = updated.rstrip + "\n" + missing.join("\n") + "\n"
+          end
+        end
+        File.write(gdext, updated) if updated != content
+      rescue
+      end
+
+      # Detects whether the target project's Crystal gameplay/addon sources spawn or yield
+      # Crystal Fibers (`godot_spawn`, `spawn`, `Fiber.yield`, `Signal#await`, `Coroutine`).
+      # Frame-driven Godot games that do not switch fibers only need Asyncify import lowering,
+      # cutting Binaryen post-link optimization from minutes down to a few seconds.
+      def self.project_uses_wasm_fibers?(proj_dir : Path) : Bool
+        fiber_re = /\bgodot_spawn\b|\bspawn\s*(?:\(|do\b|\{)|::spawn\b|\bFiber\.(?:yield|new)\b|\bCoroutine\b|\.await\b/
+        roots = [proj_dir.join("src"), proj_dir.join("addons")]
+        roots.each do |r|
+          next unless Dir.exists?(r)
+          Dir.glob(r.join("**/*.cr").to_s.gsub('\\', '/')).each do |file|
+            norm = file.gsub('\\', '/')
+            next if norm.includes?("/addons/crystal_integration/")
+            next if norm.matches?(/\/addons\/[^\/]+\/(?:lib|spec)\//)
+            content = File.read(file) rescue ""
+            content.each_line do |line|
+              stripped = line.lstrip
+              next if stripped.starts_with?("#")
+              return true if stripped.matches?(fiber_re)
+            end
+          end
+        end
+        false
+      end
+
+      # Cross-compiles and links the project + Lapis C++ static bridge into a Godot 4.8 SIDE_MODULE=2 .wasm
+      def self.build_web(args : Array(String)) : Int32
+        release = false
+        force = false
+        threads = false
+        fibers_override : Bool? = nil
+        without_benchmarks = true
+        proj_path : String? = nil
+        output_arg : String? = nil
+        source_path : String? = nil
+        flags : String? = nil
+
+        parser = OptionParser.new do |opts|
+          opts.banner = "Usage: lapis build web [options]"
+          opts.on("-p PATH", "--path=PATH", "Game project directory (default: current project)") { |v| proj_path = v }
+          opts.on("-o PATH", "--output=PATH", "Explicit output .wasm path") { |v| output_arg = v }
+          opts.on("-r", "--release", "Compile in release mode with LLVM -O3 & Binaryen DCE") { release = true }
+          opts.on("-F", "--force", "Force rebuild even if sources are unchanged") { force = true }
+          opts.on("--threads", "Compile for SharedArrayBuffer pthreads (-Dexecution_context -Dgc_none)") { threads = true }
+          opts.on("--fibers", "Force full Binaryen Asyncify fiber instrumentation") { fibers_override = true }
+          opts.on("--no-fibers", "Skip full Asyncify call-graph transform (frame-driven mode)") { fibers_override = false }
+          opts.on("-s PATH", "--source-path=PATH", "Source path for CRYSTAL_PATH") { |v| source_path = v }
+          opts.on("-f FLAGS", "--flags=FLAGS", "Extra Crystal compiler flags") { |v| flags = "#{flags} #{v}".strip }
+          opts.on("--with-benchmarks", "Include benchmark definitions in compiled binary") { without_benchmarks = false }
+          opts.on("--without-benchmarks", "Exclude benchmark definitions from compiled binary") { without_benchmarks = true }
+          opts.on("--no-log", "Strip logging statements at compile-time (-Dno_log)") { flags = "#{flags} -Dno_log".strip }
+          opts.on("--log=LEVEL", "--log-level=LEVEL", "Set compile-time log severity threshold") { |v| flags = "#{flags} -Dlog=#{v}".strip }
+          opts.on("--strip-docs", "--no-doc", "Strip XML documentation (-Dno_doc)") { flags = "#{flags} -Dno_doc".strip }
+          opts.on("--no-thread-safety", "--fast-dispatch", "Bypass main thread checks (-Dno_thread_safety)") { flags = "#{flags} -Dno_thread_safety".strip }
+          opts.on("-h", "--help", "Show help") do
+            puts opts
+            exit 0
+          end
+        end
+        parser.parse(args)
+
+        root = Core::Env::ROOT_DIR
+        curr = Path.new(Dir.current).expand
+        proj_dir = if (pp = proj_path) && !pp.empty?
+                     Path.new(pp).expand
+                   elsif (nearest = Core::Env.find_project_dir(curr)) && File.exists?(nearest.join("src/main.cr"))
+                     nearest
+                   elsif File.exists?(curr.join("project.godot")) || File.exists?(curr.join("src/main.cr"))
+                     curr
+                   elsif File.exists?(root.join("project.godot")) || File.exists?(root.join("src/main.cr"))
+                     root
+                   elsif File.exists?(root.join("template/project.godot"))
+                     root.join("template")
+                   else
+                     curr
+                   end
+
+        main_cr = proj_dir.join("src/main.cr")
+        unless File.exists?(main_cr)
+          Core::Logger.error("Game entry point not found: #{main_cr}")
+          return 1
+        end
+
+        findings = WebAudit.audit_project(proj_dir)
+        blocking = findings.select { |f| f.severity == :error }
+        if !blocking.empty?
+          Core::Logger.error("Web compatibility check detected #{blocking.size} blocking native dependency error(s):")
+          blocking.each do |f|
+            puts "  \e[1;31m[ERROR]\e[0m #{f.file}:#{f.line} — #{f.pattern}"
+            puts "          Hint: #{f.hint}"
+          end
+          return 1
+        end
+
+        tc = WebToolchain.resolve(proj_dir)
+        crystal_bin = tc.crystal_bin
+        unless crystal_bin
+          Core::Logger.error("WASM-capable Crystal compiler (LLVM >= 24 + WebAssembly) not found.")
+          Core::Logger.info("Set CRYSTAL_WASM_BIN to your sol-vin/crystal wasm32-emscripten compiler binary.")
+          return 1
+        end
+
+        empp_bin = tc.empp_bin
+        wasm_opt_bin = tc.wasm_opt_bin
+        unless empp_bin && wasm_opt_bin
+          Core::Logger.error("Emscripten toolchain (em++ / wasm-opt) not found.")
+          Core::Logger.info("Set EMSDK or run 'lapis setup web' to configure Emscripten.")
+          return 1
+        end
+
+        deps_dir = threads ? tc.threads_deps_dir : tc.nothreads_deps_dir
+        unless deps_dir
+          Core::Logger.error("WebAssembly static runtime libraries (#{threads ? "threads" : "nothreads"}) not found in rsrc/web/.")
+          Core::Logger.info("Run 'lapis setup web' or 'scripts/build_wasm_deps.ps1' to build libgc.a & libpcre2-8.a.")
+          return 1
+        end
+
+        if !Core::Env.is_libgodot_repo?(root) && !Core::Env.is_libgodot_repo?(proj_dir) && File.exists?(proj_dir.join("shard.yml"))
+          Commands::ShardManager.ensure_dependencies(proj_dir)
+        end
+        Commands::Sync.purge_recursive_shard_symlinks(proj_dir)
+        check_and_generate_project_bindings(main_cr, root)
+
+        lapis_src = if sp = source_path
+                      Path.new(sp).expand
+                    elsif Core::Env.is_libgodot_repo?(root) && Dir.exists?(root.join("src"))
+                      root.join("src")
+                    elsif Dir.exists?(proj_dir.join("lib/lapis/src"))
+                      proj_dir.join("lib/lapis/src")
+                    elsif Dir.exists?(proj_dir.join("lib/libgodot/src"))
+                      proj_dir.join("lib/libgodot/src")
+                    elsif Dir.exists?(root.join("src")) && (File.exists?(root.join("src/lapis.cr")) || File.exists?(root.join("src/libgodot.cr")))
+                      root.join("src")
+                    elsif (global_lp = Core::Env.global_libgodot_path) && Dir.exists?(global_lp.join("src"))
+                      global_lp.join("src")
+                    else
+                      root.join("src")
+                    end
+
+        bridge_cpp_candidates = [
+          lapis_src.join("bridge/crystal_bridge.cpp"),
+          root.join("src/bridge/crystal_bridge.cpp"),
+          proj_dir.join("lib/lapis/src/bridge/crystal_bridge.cpp"),
+        ]
+        if global_lp = Core::Env.global_libgodot_path
+          bridge_cpp_candidates << global_lp.join("src/bridge/crystal_bridge.cpp")
+        end
+        bridge_cpp = bridge_cpp_candidates.find { |p| File.exists?(p) }
+        unless bridge_cpp
+          Core::Logger.error("Static WebAssembly bridge source (src/bridge/crystal_bridge.cpp) not found.")
+          return 1
+        end
+        rsrc_dirs = [
+          bridge_cpp.parent.parent.parent.join("rsrc"),
+          proj_dir.join("lib/lapis/rsrc"),
+          root.join("rsrc"),
+          bridge_cpp.parent,
+        ].select { |d| Dir.exists?(d) }.uniq
+
+        cpath_parts = [lapis_src.to_s]
+        cpath_parts << proj_dir.join("src").to_s if Dir.exists?(proj_dir.join("src"))
+        cpath_parts << proj_dir.join("addons").to_s if Dir.exists?(proj_dir.join("addons"))
+        cpath_parts << proj_dir.join("lib").to_s if Dir.exists?(proj_dir.join("lib"))
+        cpath_parts << root.join("lib").to_s if Dir.exists?(root.join("lib")) && root.join("lib") != proj_dir.join("lib")
+        cpath_parts << root.join("addons").to_s if Dir.exists?(root.join("addons")) && root.join("addons") != proj_dir.join("addons")
+        if std_wasm = tc.crystal_stdlib_path
+          cpath_parts << std_wasm
+        else
+          std_host = base_crystal_path
+          cpath_parts << std_host unless std_host.empty?
+        end
+        full_crystal_path = cpath_parts.uniq.join(Core::Env.path_sep)
+
+        work_dir = proj_dir.join(".godot/lapis_web")
+        FileUtils.mkdir_p(work_dir) unless Dir.exists?(work_dir)
+
+        # Unify any standalone Crystal GDExtension addons not already required by src/main.cr
+        main_src_text = File.read(main_cr) rescue ""
+        extra_addon_requires = [] of String
+        addons_dir = proj_dir.join("addons")
+        if Dir.exists?(addons_dir)
+          Dir.children(addons_dir).sort.each do |addon_name|
+            next if addon_name == "crystal_integration"
+            addon_dir = addons_dir.join(addon_name)
+            next unless Dir.exists?(addon_dir)
+            if entry_cr = resolve_addon_entrypoint(addon_dir)
+              ensure_addon_library_entrypoint(addon_dir, addon_name)
+              already_required = main_src_text.includes?(addon_name) || main_src_text.includes?(addon_name.tr("-", "_"))
+              unless already_required
+                rel_req = entry_cr.expand.relative_to(work_dir.expand).to_s.gsub('\\', '/').sub(/\.cr$/, "")
+                extra_addon_requires << rel_req
+              end
+            end
+          end
+        end
+
+        effective_entry = if extra_addon_requires.empty?
+                            main_cr
+                          else
+                            synth = work_dir.join("web_entry.cr")
+                            rel_main = main_cr.expand.relative_to(work_dir.expand).to_s.gsub('\\', '/').sub(/\.cr$/, "")
+                            lines = extra_addon_requires.map { |r| "require \"#{r}\"" } + ["require \"#{rel_main}\""]
+                            File.write(synth, lines.join("\n") + "\n")
+                            synth
+                          end
+
+        addon_wasm_out = proj_dir.join("addons/crystal_integration/bin/web/game.wasm")
+        bin_wasm_out = proj_dir.join("bin/web/game.wasm")
+        primary_out = (oa = output_arg) ? Path.new(oa).expand : addon_wasm_out
+
+        obj_base = work_dir.join("game")
+        obj_file = work_dir.join("game.o")
+        bridge_obj = work_dir.join("crystal_bridge.o")
+        raw_wasm = work_dir.join("game.raw.wasm")
+
+        use_fibers = !threads && (fibers_override.nil? ? project_uses_wasm_fibers?(proj_dir) : fibers_override.not_nil!)
+
+        cr_args = [
+          "build",
+          effective_entry.to_s,
+          "--cross-compile",
+          "--target", "wasm32-unknown-emscripten",
+          "--mattr=+mutable-globals,+bulk-memory,+sign-ext,+nontrapping-fptoint",
+          "-Dweb",
+          "-Dwasm_side_module",
+          "-Dno_editor",
+          "-Dno_debugger",
+          "-Dno_crash_handler",
+          "-Dno_testing",
+          "-Dwithout_iconv",
+          "-Dwithout_openssl",
+          "-Dwithout_zlib",
+          "-o", obj_base.to_s,
+        ]
+        cr_args << "-Dno_wasm_fibers" if !threads && !use_fibers
+        cr_args << (release ? "--release" : "--debug")
+        cr_args << "-Dno_benchmarks" if without_benchmarks
+        if threads
+          cr_args << "-Dexecution_context"
+          cr_args << "-Dgc_none"
+        end
+        if (fl = flags) && !fl.empty?
+          fl.split(' ').each do |f|
+            cleaned = f.strip
+            cr_args << cleaned unless cleaned.empty? || cr_args.includes?(cleaned)
+          end
+        end
+
+        effective_force = force || ENV["FORCE"]? == "1" || ENV["LAPIS_FORCE_BUILD"]? == "1"
+        digest = compute_source_digest(proj_dir.expand, main_cr.expand, lapis_src.expand, cr_args, full_crystal_path)
+        if !effective_force && binary_up_to_date?(primary_out.expand, digest)
+          ensure_web_gdextension(proj_dir)
+          Sync.ensure_extension_list(proj_dir) if File.exists?(proj_dir.join("project.godot"))
+          if primary_out.expand != addon_wasm_out.expand
+            FileUtils.mkdir_p(addon_wasm_out.parent) unless Dir.exists?(addon_wasm_out.parent)
+            FileUtils.cp(primary_out.to_s, addon_wasm_out.to_s)
+          end
+          if primary_out.expand != bin_wasm_out.expand
+            FileUtils.mkdir_p(bin_wasm_out.parent) unless Dir.exists?(bin_wasm_out.parent)
+            FileUtils.cp(primary_out.to_s, bin_wasm_out.to_s)
+          end
+          Core::Logger.success("#{primary_out.basename} (wasm32) is up to date (0.0s — no source changes).")
+          return 0
+        end
+
+        child_env = {
+          "CRYSTAL_PATH" => full_crystal_path,
+          "PATH"         => tc.emsdk_env_path,
+        }
+        if py = tc.python_bin
+          child_env["EMSDK_PYTHON"] = py
+        end
+
+        t0 = Time.instant
+        Core::Logger.step("WebBuild", "Cross-compiling #{proj_dir.basename} -> wasm32-unknown-emscripten (#{threads ? "threads" : "nothreads"}#{release ? ", release" : ""})...")
+        File.delete(obj_file) if File.exists?(obj_file)
+        cr_status = Core::ProcessRunner.run(crystal_bin, cr_args, env: child_env, chdir: proj_dir.to_s)
+        unless cr_status.success? && File.exists?(obj_file)
+          Core::Logger.error("Crystal wasm32 cross-compilation failed.")
+          return cr_status.exit_code? || 1
+        end
+
+        Core::Logger.step("WebBuild", "Compiling static C++ GDExtension bridge (crystal_bridge.cpp)...")
+        empp_compile_args = [
+          "-c", bridge_cpp.to_s,
+          "-std=c++17",
+          release ? "-O3" : "-O2",
+          "-fPIC",
+          "-fvisibility=hidden",
+          "-fvisibility-inlines-hidden",
+          "-fwasm-exceptions",
+          "-DLAPIS_STATIC_BRIDGE=1",
+        ] + rsrc_dirs.map { |d| "-I#{d}" } + [
+          "-o", bridge_obj.to_s,
+        ]
+        empp_compile_args << "-pthread" if threads
+        bridge_status = Core::ProcessRunner.run(empp_bin, empp_compile_args, env: child_env, chdir: proj_dir.to_s)
+        unless bridge_status.success? && File.exists?(bridge_obj)
+          Core::Logger.error("Failed to compile static C++ bridge for WebAssembly.")
+          return bridge_status.exit_code? || 1
+        end
+
+        Core::Logger.step("WebBuild", "Linking Godot 4.8 SIDE_MODULE=2 WebAssembly module...")
+        link_args = [
+          "-sSIDE_MODULE=2",
+          "--profiling-funcs",
+          "-fwasm-exceptions",
+          "-fvisibility=hidden",
+          "-sEXPORTED_FUNCTIONS=_crystal_library_init",
+        ]
+        link_args << "-pthread" if threads
+        link_args << bridge_obj.to_s
+        link_args << obj_file.to_s
+        if !threads
+          link_args << deps_dir.join("libgc.a").to_s
+        end
+        link_args << deps_dir.join("libpcre2-8.a").to_s
+        if File.exists?(deps_dir.join("libz.a"))
+          link_args << deps_dir.join("libz.a").to_s
+        end
+        link_args << "-o"
+        link_args << raw_wasm.to_s
+
+        link_status = Core::ProcessRunner.run(empp_bin, link_args, env: child_env, chdir: proj_dir.to_s)
+        unless link_status.success? && File.exists?(raw_wasm)
+          Core::Logger.error("Emscripten SIDE_MODULE=2 link failed.")
+          return link_status.exit_code? || 1
+        end
+
+        FileUtils.mkdir_p(primary_out.parent) unless Dir.exists?(primary_out.parent)
+        Core::Logger.step("WebBuild", "Running Binaryen wasm-opt #{threads ? "optimization" : (use_fibers ? "pointer-spilling + full Asyncify fiber" : "pointer-spilling + fast DCE")} pass...")
+        opt_args = [
+          raw_wasm.to_s,
+          "--no-validation",
+          "--enable-exception-handling",
+          "--enable-bulk-memory",
+          "--enable-sign-ext",
+          "--enable-mutable-globals",
+          "--enable-nontrapping-float-to-int",
+          "--enable-reference-types",
+          "--enable-multivalue",
+        ]
+        if !threads
+          opt_args += [
+            "--spill-pointers",
+            "--asyncify",
+            "--pass-arg=asyncify-ignore-imports",
+          ]
+          if use_fibers
+            rm_file = work_dir.join("asyncify_remove.txt")
+            File.write(rm_file, [
+              "*__crystal_wasm_fiber_trampoline*",
+              "GC_*",
+              "~*",
+              "*CrShader*",
+              "*Diorite*",
+              "pcre2_*",
+            ].join("\n") + "\n")
+            opt_args << "--pass-arg=asyncify-removelist@@#{rm_file}"
+          else
+            opt_args << "--pass-arg=asyncify-onlylist@*__crystal_wasm_fiber_swap*"
+          end
+          opt_args += [
+            "--dce",
+            "--remove-unused-brs",
+            "--vacuum",
+            "--remove-unused-module-elements",
+          ]
+          opt_args << "--strip-debug" if release
+        else
+          opt_args << (release ? "-O2" : "-O1")
+        end
+        opt_args << "-o"
+        opt_args << primary_out.to_s
+
+        opt_status = Core::ProcessRunner.run(wasm_opt_bin, opt_args, env: child_env, chdir: proj_dir.to_s)
+        unless opt_status.success? && File.exists?(primary_out)
+          Core::Logger.error("Binaryen wasm-opt post-processing failed.")
+          return opt_status.exit_code? || 1
+        end
+
+        if primary_out.expand != addon_wasm_out.expand
+          FileUtils.mkdir_p(addon_wasm_out.parent) unless Dir.exists?(addon_wasm_out.parent)
+          FileUtils.cp(primary_out.to_s, addon_wasm_out.to_s)
+        end
+        if primary_out.expand != bin_wasm_out.expand
+          FileUtils.mkdir_p(bin_wasm_out.parent) unless Dir.exists?(bin_wasm_out.parent)
+          FileUtils.cp(primary_out.to_s, bin_wasm_out.to_s)
+        end
+
+        ensure_web_gdextension(proj_dir)
+        Sync.ensure_extension_list(proj_dir) if File.exists?(proj_dir.join("project.godot"))
+        save_build_manifest(primary_out.expand, digest)
+
+        elapsed = (Time.instant - t0).total_seconds
+        sz_mb = (File.size(primary_out).to_f64 / (1024.0 * 1024.0)).round(2)
+        Core::Logger.success("Built WebAssembly side module: #{primary_out.basename} (#{sz_mb} MB in #{elapsed.round(2)}s)")
+        0
+      end
+
       def self.print_help
         puts <<-HELP
 \e[35m=== Lapis: Crystal Game & Plugin Compiler ===\e[0m
 
 Usage:
   lapis build [game] [options]
+  lapis build web [options]
   lapis build addons [options]
   lapis build examples [options]
 
 Subcommands:
   game                  Build game library for current or specified project (default)
+  web                   Cross-compile & link Godot 4.8 WebAssembly SIDE_MODULE (game.wasm)
   addons                Build all test/dummy addons in addons/
   examples              Build all showcase examples in examples/
 
@@ -1065,8 +1502,10 @@ HELP
             return build_examples(args[1..])
           elsif args[0] == "game"
             return build_game(args[1..])
+          elsif ["web", "wasm", "html5"].includes?(args[0])
+            return build_web(args[1..])
           elsif !args[0].starts_with?("-") && !args[0].ends_with?(".cr")
-            targets = ["game", "addons", "examples"]
+            targets = ["game", "web", "addons", "examples"]
             if suggestion = Core::Text.suggest(args[0], targets)
               Core::Logger.error("Unknown build target: '#{args[0]}'")
               puts "  \e[33mDid you mean 'lapis build #{suggestion}'?\e[0m\n\n"

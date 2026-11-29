@@ -21,6 +21,7 @@ require "./extensions/timer"
 require "./extensions/tween"
 require "./extensions/viewport"
 require "./extensions/audio_server"
+require "./extensions/web"
 
 
 module Godot
@@ -48,6 +49,12 @@ module Godot
         Bridge.unref_raw_once(ptr)
       end
       !ptr.null? ? ptr : fallback
+    end
+  end
+
+  class RenderingDevice
+    def compute_pipeline_create(shader : Int64, _null_specialization_constants : Pointer(Void)) : Int64
+      compute_pipeline_create(shader)
     end
   end
 end

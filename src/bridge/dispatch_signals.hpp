@@ -171,7 +171,7 @@ inline bool string_name_to_cstr(GDExtensionConstStringNamePtr sn, char *out, siz
         gd_string_from_string_name = gd_variant_get_ptr_constructor(GDEXTENSION_VARIANT_TYPE_STRING, 2);
     }
     if (gd_string_from_string_name && gd_string_to_utf8_chars) {
-        alignas(void*) char gd_str[8] = {};
+        alignas(void*) char gd_str[sizeof(void*)] = {};
         const GDExtensionConstTypePtr args[1] = { sn };
         gd_string_from_string_name(gd_str, args);
 
@@ -269,7 +269,7 @@ inline void bridge_type_from_variant(int variant_type, void *dst, const void *va
         s_type_str.clear();
 
         if (gd_string_to_utf8_chars && gd_get_variant_to_type_constructor) {
-            alignas(void*) char gd_str[8] = {0};
+            alignas(void*) char gd_str[sizeof(void*)] = {0};
             GDExtensionTypeFromVariantConstructorFunc conv = gd_get_variant_to_type_constructor(GDEXTENSION_VARIANT_TYPE_STRING);
             if (conv) {
                 conv(gd_str, (GDExtensionVariantPtr)variant);
@@ -643,6 +643,9 @@ inline void bridge_object_destroy(GDExtensionObjectPtr p_o) {
 
 inline bool is_readable_pointer(const void *p) {
     if (!p) return false;
+#if defined(__EMSCRIPTEN__)
+    return true;
+#else
     uintptr_t addr = (uintptr_t)p;
     if (addr < 0x10000 || addr > 0x7FFFFFFFFFFFULL) return false;
 #ifdef _WIN32
@@ -653,6 +656,7 @@ inline bool is_readable_pointer(const void *p) {
     return true;
 #else
     return true;
+#endif
 #endif
 }
 

@@ -47,21 +47,26 @@ module Godot
     # Reads the entire content of a file from disk into a Crystal String safely on any thread.
     def self.read_file(path : String) : String
       return "" if path.empty?
+      {% if flag?(:wasm) || flag?(:web) %}
+        if (path.starts_with?("res://") || path.starts_with?("user://")) && Bridge.init_done? && FileAccess.file_exists(path)
+          return FileAccess.get_file_as_string(path)
+        end
+      {% end %}
       fp = LibSystemIO.fopen(path.to_unsafe, "rb".to_unsafe)
       return "" if fp.null?
 
-      LibSystemIO.fseek(fp, 0_i32, SEEK_END)
+      LibSystemIO.fseek(fp, LibC::Long.new(0), SEEK_END)
       size = LibSystemIO.ftell(fp)
-      LibSystemIO.fseek(fp, 0_i32, SEEK_SET)
+      LibSystemIO.fseek(fp, LibC::Long.new(0), SEEK_SET)
       if size <= 0
         LibSystemIO.fclose(fp)
         return ""
       end
 
-      buf = Pointer(UInt8).malloc(size + 1)
-      read_bytes = LibSystemIO.fread(buf.as(Void*), 1_u64, size.to_u64, fp)
+      buf = Pointer(UInt8).malloc(size.to_i64 + 1)
+      read_bytes = LibSystemIO.fread(buf.as(Void*), LibC::SizeT.new(1), LibC::SizeT.new(size), fp)
       LibSystemIO.fclose(fp)
-      buf[read_bytes] = 0_u8
+      buf[read_bytes.to_i64] = 0_u8
       String.new(buf, read_bytes.to_i32)
     end
 
@@ -75,12 +80,25 @@ module Godot
     # Writes the entire content string to a file on disk, overwriting existing files.
     def self.write_file(path : String, content : String) : Bool
       return false if path.empty?
+      {% if flag?(:wasm) || flag?(:web) %}
+        if path.starts_with?("user://") && Bridge.init_done?
+          if fa = FileAccess.open(path, FileAccess::ModeFlags::Write)
+            if fa.alive?
+              fa.store_string(content)
+              fa.close
+              Web.sync_userfs!
+              return true
+            end
+          end
+        end
+      {% end %}
       fp = LibSystemIO.fopen(path.to_unsafe, "wb".to_unsafe)
       return false if fp.null?
 
-      written = LibSystemIO.fwrite(content.to_unsafe.as(Void*), 1_u64, content.bytesize.to_u64, fp)
+      expected = LibC::SizeT.new(content.bytesize)
+      written = LibSystemIO.fwrite(content.to_unsafe.as(Void*), LibC::SizeT.new(1), expected, fp)
       LibSystemIO.fclose(fp)
-      written == content.bytesize.to_u64
+      written == expected
     end
 
     # Appends the content string to the end of a file on disk.
@@ -89,9 +107,10 @@ module Godot
       fp = LibSystemIO.fopen(path.to_unsafe, "ab".to_unsafe)
       return false if fp.null?
 
-      written = LibSystemIO.fwrite(content.to_unsafe.as(Void*), 1_u64, content.bytesize.to_u64, fp)
+      expected = LibC::SizeT.new(content.bytesize)
+      written = LibSystemIO.fwrite(content.to_unsafe.as(Void*), LibC::SizeT.new(1), expected, fp)
       LibSystemIO.fclose(fp)
-      written == content.bytesize.to_u64
+      written == expected
     end
 
     # Copies a file from `src` to `dst`.
@@ -105,6 +124,11 @@ module Godot
     # Returns true if the file exists on disk and can be opened for reading.
     def self.file_exists?(path : String) : Bool
       return false if path.empty?
+      {% if flag?(:wasm) || flag?(:web) %}
+        if (path.starts_with?("res://") || path.starts_with?("user://")) && Bridge.init_done?
+          return true if FileAccess.file_exists(path)
+        end
+      {% end %}
       fp = LibSystemIO.fopen(path.to_unsafe, "rb".to_unsafe)
       if !fp.null?
         LibSystemIO.fclose(fp)
@@ -120,7 +144,7 @@ module Godot
       fp = LibSystemIO.fopen(path.to_unsafe, "rb".to_unsafe)
       return -1_i64 if fp.null?
 
-      LibSystemIO.fseek(fp, 0_i32, SEEK_END)
+      LibSystemIO.fseek(fp, LibC::Long.new(0), SEEK_END)
       size = LibSystemIO.ftell(fp).to_i64
       LibSystemIO.fclose(fp)
       size

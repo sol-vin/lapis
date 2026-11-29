@@ -3,6 +3,7 @@ require "../core/logger"
 require "../core/process_runner"
 require "../core/archive_security"
 require "./bind/engine"
+require "./web_audit"
 require "file_utils"
 require "option_parser"
 require "compress/zip"
@@ -16,11 +17,12 @@ module Lapis
         puts <<-HELP
 \e[35m=== Lapis: Godot Engine Development Setup ===\e[0m
 
-Usage: lapis setup [templates] [version] [options]
+Usage: lapis setup [templates|web] [version] [options]
 
 Options:
   -v, --version=TAG     Target Godot version (e.g. 4.8-rc1, default from godot-version.yml)
   -t, --templates       Download and install Godot export templates
+  --web                 Verify Emscripten SDK, Web dlink templates, and build rsrc/web/*.a archives
   -o, --output=PATH     Package export templates into specified zip
   -f, --force           Force download even if godot executable exists
   --skip-dump           Skip dumping extension_api.json after setup
@@ -526,14 +528,16 @@ CPP
         skip_dump = false
         skip_build = false
         templates_mode = false
+        web_mode = false
         lsp_mode = false
         innosetup_mode = false
         zip_output : Path? = nil
 
         parser = OptionParser.new do |opts|
-          opts.banner = "Usage: lapis setup [templates] [version] [options]"
+          opts.banner = "Usage: lapis setup [templates|web] [version] [options]"
           opts.on("-v VER", "--version=VER", "Target Godot version") { |v| cli_ver = v }
           opts.on("-t", "--templates", "Download and install export templates") { templates_mode = true }
+          opts.on("--web", "Verify Emscripten toolchain and build WebAssembly static runtime archives") { web_mode = true }
           opts.on("-o PATH", "--output=PATH", "Package export templates zip") { |p| zip_output = Path.new(p) }
           opts.on("-f", "--force", "Force re-download") { force = true }
           opts.on("-y", "--yes", "Automatically accept setup prompts") { }
@@ -552,9 +556,46 @@ CPP
           templates_mode = true
           remaining.delete("templates")
         end
+        if remaining.includes?("web")
+          web_mode = true
+          remaining.delete("web")
+        end
 
         root = Core::Env::ROOT_DIR
         target_version = resolve_version(root, cli_ver || (remaining.empty? ? nil : remaining[0]))
+
+        if web_mode
+          tc = Commands::WebToolchain.resolve(root)
+          unless tc.empp_bin && tc.wasm_opt_bin
+            Core::Logger.error("Emscripten SDK (em++ / wasm-opt) not found. Install emsdk and set EMSDK before running 'lapis setup web'.")
+            return 1
+          end
+          tpl_res = install_templates(root, target_version, nil, force)
+          return tpl_res if tpl_res != 0
+
+          if force || tc.nothreads_deps_dir.nil? || tc.threads_deps_dir.nil?
+            if Core::Env.windows?
+              ps_script = root.join("scripts/build_wasm_deps.ps1")
+              if File.exists?(ps_script)
+                Core::Logger.step("SetupWeb", "Building WebAssembly static runtime archives (libgc.a & libpcre2-8.a)...")
+                status = Core::ProcessRunner.run("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_script.to_s])
+                return status.exit_code? || 1 unless status.success?
+              end
+            else
+              sh_script = root.join("scripts/build_wasm_deps.sh")
+              if File.exists?(sh_script)
+                Core::Logger.step("SetupWeb", "Building WebAssembly static runtime archives (libgc.a & libpcre2-8.a)...")
+                status = Core::ProcessRunner.run("bash", [sh_script.to_s])
+                return status.exit_code? || 1 unless status.success?
+              end
+            end
+          else
+            Core::Logger.info("WebAssembly static runtime archives already present in #{tc.nothreads_deps_dir.not_nil!.parent}. Use --force to rebuild.")
+          end
+
+          Core::Logger.success("WebAssembly toolchain and Godot #{target_version} web_dlink templates are ready!")
+          return 0
+        end
 
         if lsp_mode
           return setup_crystalline(root, force)

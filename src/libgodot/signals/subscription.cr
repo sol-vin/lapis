@@ -146,7 +146,7 @@ module Godot
   def self.wake_freed_awaiters! : Void
     return if @@in_typed_emit
     cur_fiber = Fiber.current
-    return unless Godot::ThreadSafety.main_thread? && cur_fiber.execution_context?
+    return unless Godot::ThreadSafety.main_thread? && Godot::ThreadSafety.has_scheduler_context?(cur_fiber)
     wait_subs : ::Array(SignalSubscription)? = nil
     signal_subs_mutex.synchronize do
       unless @@pending_freed_wait_subs.empty?
@@ -167,7 +167,7 @@ module Godot
   def self.pump_awaiting_fibers_once_per_frame! : Void
     return if @@awaiting_fiber_count <= 0 && @@pending_freed_wait_subs.empty?
     return if @@in_typed_emit
-    return unless Godot::ThreadSafety.main_thread? && Fiber.current.execution_context?
+    return unless Godot::ThreadSafety.main_thread? && Godot::ThreadSafety.has_scheduler_context?
     unless @@pending_freed_wait_subs.empty?
       wake_freed_awaiters!
       return

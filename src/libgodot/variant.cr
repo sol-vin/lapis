@@ -774,10 +774,10 @@ module Godot
           new(Godot::Object.new(ptr))
         end
       when 27 # Dictionary
-        payload = Tuple(Void*, Int64).new(arg.ptr_val, arg.int_val)
+        payload = LibBridge::BridgeBufferPayload.new(data: arg.ptr_val, count: arg.int_val)
         new(Godot::Dictionary.from_bridge_payload(pointerof(payload).as(Void*)))
       when 28 # Array
-        payload = Tuple(Void*, Int64).new(arg.ptr_val, arg.int_val)
+        payload = LibBridge::BridgeBufferPayload.new(data: arg.ptr_val, count: arg.int_val)
         new(Godot::GodotArray(Variant).from_bridge_payload(pointerof(payload).as(Void*)))
       when 29
         new(PackedByteArray.from_raw(arg.ptr_val, arg.int_val))
