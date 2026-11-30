@@ -191,7 +191,9 @@ module Lapis
         {regex: /^\s*require\s+"emerald(?:"|\/)/, severity: :error, label: "Desktop LibVLC (`emerald`) import", hint: "Wrap `require \"emerald\"` in `{% unless flag?(:wasm) || flag?(:web) %}` and use Godot `VideoStreamTheora` / `AudioStreamOggVorbis` on Web."},
         {regex: /^\s*require\s+"cradare2(?:"|\/)/, severity: :error, label: "Native radare2 (`cradare2`) import", hint: "Wrap debugger imports in `{% unless flag?(:wasm) || flag?(:web) %}`."},
         {regex: /^\s*require\s+"(?:socket|http\/client|http\/server|openssl)(?:"|\/)/, severity: :warn, label: "POSIX socket / OpenSSL stdlib import", hint: "Browsers forbid raw TCP/UDP sockets; use Godot `HTTPRequest`, `WebSocketPeer`, or `WebRTCPeerConnection` on Web."},
+        {regex: /\b(?:TCPSocket|UDPSocket|TCPServer|UNIXSocket|UNIXServer|HTTP::Client)\.(?:new|open|get|post|put|delete|exec)\b/, severity: :warn, label: "Direct POSIX socket / HTTP::Client call", hint: "Browsers block raw sockets and synchronous HTTP; use Godot `HTTPRequest`, `WebSocketPeer`, or `WebRTCPeerConnection` on Web."},
         {regex: /\bProcess\.(?:run|new|fork|exec)\b/, severity: :warn, label: "OS subprocess spawn (`Process.*`)", hint: "Browsers cannot spawn OS child processes; guard behind `unless Lapis.web?`."},
+        {regex: /\bcreate_local_rendering_device\b|\b<\s*(?:Godot::)?CompositorEffect\b/, severity: :warn, label: "RenderingDevice / CompositorEffect usage on Web", hint: "Godot Web exports run on WebGL 2.0 (`gl_compatibility`) where `RenderingDevice` is unavailable; provide a `ScreenQuad` or spatial shader fallback when `Lapis.web?`."},
       ]
 
       def self.audit_project(project_dir : Path) : Array(Finding)
@@ -206,31 +208,41 @@ module Lapis
           end
         end
 
+        wasm_flag_re = /\bflag\?\(:(?:wasm|web|emscripten|wasm_side_module)\)/
         scan_roots.each do |sroot|
           next unless Dir.exists?(sroot)
           Dir.glob(sroot.to_s.gsub('\\', '/') + "/**/*.cr").sort.each do |file_str|
             rel = Path.new(file_str).relative_to(project_dir).to_s.gsub('\\', '/') rescue file_str
             lines = File.read_lines(file_str) rescue next
-            web_excluded_depth = 0
-            macro_depth = 0
+            macro_stack = [] of Tuple(Bool, Bool)
             lines.each_with_index do |line, idx|
               stripped = line.strip
               next if stripped.starts_with?("#")
 
-              if stripped =~ /\{%\s*(?:unless|if)\b/
-                macro_depth += 1
-                if stripped =~ /\{%\s*unless\b.*\bflag\?\(:(?:wasm|web|emscripten)\)/ ||
-                   stripped =~ /\{%\s*if\b.*!flag\?\(:(?:wasm|web|emscripten)\)/
-                  web_excluded_depth = macro_depth if web_excluded_depth == 0
+              if stripped.starts_with?("{%")
+                if m = stripped.match(/^\{\%-?\s*(if|unless)\b(.*?)\%\}/)
+                  kw = m[1]
+                  cond = m[2]
+                  if cond.matches?(wasm_flag_re)
+                    negated = cond.includes?("!flag?")
+                    active_on_web = (kw == "if") ? !negated : negated
+                    macro_stack << {true, active_on_web}
+                  else
+                    macro_stack << {false, true}
+                  end
+                elsif stripped.matches?(/^\{\%-?\s*else\b/)
+                  if !macro_stack.empty?
+                    is_wc, act = macro_stack.pop
+                    macro_stack << (is_wc ? {true, !act} : {false, true})
+                  end
+                elsif stripped.matches?(/^\{\%-?\s*(?:for|begin)\b/)
+                  macro_stack << {false, true}
+                elsif stripped.matches?(/^\{\%-?\s*end\b/)
+                  macro_stack.pop unless macro_stack.empty?
                 end
-              elsif stripped =~ /\{%\s*end\s*%\}/
-                if macro_depth == web_excluded_depth
-                  web_excluded_depth = 0
-                end
-                macro_depth = Math.max(0, macro_depth - 1)
               end
 
-              next if web_excluded_depth > 0
+              next unless macro_stack.all?(&.[1])
               next if stripped.includes?("wasm_import_module")
 
               RULES.each do |rule|

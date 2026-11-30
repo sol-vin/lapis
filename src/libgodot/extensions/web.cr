@@ -29,23 +29,60 @@ module Godot
 
     # Flushes Godot's Emscripten `user://` (`IDBFS`) virtual filesystem into browser `IndexedDB`
     # so saves and settings persist immediately across tab reloads.
+    # Uses `window.__lapisSyncUserFs` (hooked into `engine.rtenv.GodotFS.sync()`) with an in-flight
+    # queue lock so rapid consecutive saves never race or warn `"Already syncing!"`.
     def sync_userfs! : Bool
       {% if flag?(:wasm) || flag?(:web) || flag?(:emscripten) %}
         return false unless Bridge.init_done?
-        eval(<<-JS, true)
+        eval(<<-JS, true).as_bool(false)
           (function() {
             try {
+              if (typeof window !== 'undefined' && typeof window.__lapisSyncUserFs === 'function') {
+                return !!window.__lapisSyncUserFs();
+              }
               if (typeof FS !== 'undefined' && typeof FS.syncfs === 'function') {
-                FS.syncfs(false, function(_err) {});
+                if (window.__lapisFsSyncInFlight) {
+                  window.__lapisPendingFsSync = true;
+                  return true;
+                }
+                window.__lapisFsSyncInFlight = true;
+                FS.syncfs(false, function(_err) {
+                  window.__lapisFsSyncInFlight = false;
+                  if (window.__lapisPendingFsSync) {
+                    window.__lapisPendingFsSync = false;
+                    if (typeof FS.syncfs === 'function') FS.syncfs(false, function() {});
+                  }
+                });
                 return true;
               }
             } catch (_e) {}
             return false;
           })()
         JS
-        true
       {% else %}
         false
+      {% end %}
+    end
+
+    # Captures the current browser JS / WebAssembly call stack at the call site (demangled when
+    # linked with `--profiling-funcs` in debug builds). Returns `""` off-Web.
+    def js_stack_trace : String
+      {% if flag?(:wasm) || flag?(:web) || flag?(:emscripten) %}
+        return "" unless Bridge.init_done?
+        eval_str("(function(){ try { return String((new Error()).stack || ''); } catch (_e) { return ''; } })()", "", true)
+      {% else %}
+        ""
+      {% end %}
+    end
+
+    # Returns true when the browser page is cross-origin isolated (`COOP` + `COEP` headers active,
+    # required for `SharedArrayBuffer` / `--threads`). Always returns `true` on native platforms.
+    def cross_origin_isolated? : Bool
+      {% if flag?(:wasm) || flag?(:web) || flag?(:emscripten) %}
+        return false unless Bridge.init_done?
+        eval("typeof window !== 'undefined' && window.crossOriginIsolated === true", true).as_bool(false)
+      {% else %}
+        true
       {% end %}
     end
 

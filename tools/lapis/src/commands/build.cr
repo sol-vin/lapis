@@ -1093,6 +1093,9 @@ module Lapis
         force = false
         threads = false
         fibers_override : Bool? = nil
+        profiling_funcs : Bool? = nil
+        optimize_size = false
+        with_thread_safety = false
         without_benchmarks = true
         proj_path : String? = nil
         output_arg : String? = nil
@@ -1103,11 +1106,14 @@ module Lapis
           opts.banner = "Usage: lapis build web [options]"
           opts.on("-p PATH", "--path=PATH", "Game project directory (default: current project)") { |v| proj_path = v }
           opts.on("-o PATH", "--output=PATH", "Explicit output .wasm path") { |v| output_arg = v }
-          opts.on("-r", "--release", "Compile in release mode with LLVM -O3 & Binaryen DCE") { release = true }
+          opts.on("-r", "--release", "Compile in release mode with LLVM -O3 & Binaryen -O2/DCE") { release = true }
+          opts.on("-Oz", "--optimize-size", "Aggressively optimize WebAssembly output size (-Oz)") { optimize_size = true }
           opts.on("-F", "--force", "Force rebuild even if sources are unchanged") { force = true }
           opts.on("--threads", "Compile for SharedArrayBuffer pthreads (-Dexecution_context -Dgc_none)") { threads = true }
           opts.on("--fibers", "Force full Binaryen Asyncify fiber instrumentation") { fibers_override = true }
           opts.on("--no-fibers", "Skip full Asyncify call-graph transform (frame-driven mode)") { fibers_override = false }
+          opts.on("--profiling-funcs", "Retain WASM function name section even in release builds") { profiling_funcs = true }
+          opts.on("--no-profiling-funcs", "Strip WASM function name section even in debug builds") { profiling_funcs = false }
           opts.on("-s PATH", "--source-path=PATH", "Source path for CRYSTAL_PATH") { |v| source_path = v }
           opts.on("-f FLAGS", "--flags=FLAGS", "Extra Crystal compiler flags") { |v| flags = "#{flags} #{v}".strip }
           opts.on("--with-benchmarks", "Include benchmark definitions in compiled binary") { without_benchmarks = false }
@@ -1116,6 +1122,7 @@ module Lapis
           opts.on("--log=LEVEL", "--log-level=LEVEL", "Set compile-time log severity threshold") { |v| flags = "#{flags} -Dlog=#{v}".strip }
           opts.on("--strip-docs", "--no-doc", "Strip XML documentation (-Dno_doc)") { flags = "#{flags} -Dno_doc".strip }
           opts.on("--no-thread-safety", "--fast-dispatch", "Bypass main thread checks (-Dno_thread_safety)") { flags = "#{flags} -Dno_thread_safety".strip }
+          opts.on("--with-thread-safety", "Retain main-thread affinity checks on single-threaded Web") { with_thread_safety = true }
           opts.on("-h", "--help", "Show help") do
             puts opts
             exit 0
@@ -1278,6 +1285,11 @@ module Lapis
         raw_wasm = work_dir.join("game.raw.wasm")
 
         use_fibers = !threads && (fibers_override.nil? ? project_uses_wasm_fibers?(proj_dir) : fibers_override.not_nil!)
+        keep_names = profiling_funcs.nil? ? !release : profiling_funcs.not_nil!
+
+        if threads
+          Core::Logger.warn("Web '--threads' mode is experimental: uses -Dgc_none (uncollected heap) and requires COOP/COEP HTTP headers (Cross-Origin-Opener-Policy: same-origin, Cross-Origin-Embedder-Policy: require-corp).")
+        end
 
         cr_args = [
           "build",
@@ -1291,11 +1303,13 @@ module Lapis
           "-Dno_debugger",
           "-Dno_crash_handler",
           "-Dno_testing",
+          "-Dno_doc",
           "-Dwithout_iconv",
           "-Dwithout_openssl",
           "-Dwithout_zlib",
           "-o", obj_base.to_s,
         ]
+        cr_args << "-Dno_thread_safety" if !threads && !with_thread_safety
         cr_args << "-Dno_wasm_fibers" if !threads && !use_fibers
         cr_args << (release ? "--release" : "--debug")
         cr_args << "-Dno_benchmarks" if without_benchmarks
@@ -1310,8 +1324,9 @@ module Lapis
           end
         end
 
+        digest_key_args = cr_args + ["keep_names=#{keep_names}", "opt_size=#{optimize_size}"]
         effective_force = force || ENV["FORCE"]? == "1" || ENV["LAPIS_FORCE_BUILD"]? == "1"
-        digest = compute_source_digest(proj_dir.expand, main_cr.expand, lapis_src.expand, cr_args, full_crystal_path)
+        digest = compute_source_digest(proj_dir.expand, main_cr.expand, lapis_src.expand, digest_key_args, full_crystal_path)
         if !effective_force && binary_up_to_date?(primary_out.expand, digest)
           ensure_web_gdextension(proj_dir)
           Sync.ensure_extension_list(proj_dir) if File.exists?(proj_dir.join("project.godot"))
@@ -1367,11 +1382,12 @@ module Lapis
         Core::Logger.step("WebBuild", "Linking Godot 4.8 SIDE_MODULE=2 WebAssembly module...")
         link_args = [
           "-sSIDE_MODULE=2",
-          "--profiling-funcs",
           "-fwasm-exceptions",
           "-fvisibility=hidden",
+          "-Wl,--gc-sections",
           "-sEXPORTED_FUNCTIONS=_crystal_library_init",
         ]
+        link_args << "--profiling-funcs" if keep_names
         link_args << "-pthread" if threads
         link_args << bridge_obj.to_s
         link_args << obj_file.to_s
@@ -1430,9 +1446,21 @@ module Lapis
             "--vacuum",
             "--remove-unused-module-elements",
           ]
-          opt_args << "--strip-debug" if release
+          if optimize_size
+            opt_args << "-Oz"
+          elsif release
+            opt_args << "-O2"
+          end
+          if release && !keep_names
+            opt_args << "--strip-debug"
+            opt_args << "--strip-producers"
+          end
         else
-          opt_args << (release ? "-O2" : "-O1")
+          opt_args << (optimize_size ? "-Oz" : (release ? "-O2" : "-O1"))
+          if release && !keep_names
+            opt_args << "--strip-debug"
+            opt_args << "--strip-producers"
+          end
         end
         opt_args << "-o"
         opt_args << primary_out.to_s

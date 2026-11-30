@@ -29,7 +29,9 @@ require "./libgodot/autoload"
 require "./libgodot/thread_safety"
 require "./libgodot/extensions"
 require "./libgodot/timer"
-require "./libgodot/docs"
+{% unless flag?(:release) || flag?(:no_doc) || flag?(:wasm) || flag?(:web) %}
+  require "./libgodot/docs"
+{% end %}
 require "./libgodot/multiplayer/harness"
 require "./lapis/color"
 require "./lapis/math"

@@ -1908,6 +1908,27 @@ CFG
         end
       end
 
+      # Injects lightweight HTML5 browser lifecycle shims into Godot's exported index.html:
+      # 1. Guards HTMLCanvasElement.prototype.requestPointerLock against unhandled Promise rejections on unfocused tabs.
+      # 2. Tracks WebAudio AudioContext instances and automatically calls .resume() on first user gesture.
+      # 3. Hooks Engine(config) to capture rtenv.GodotFS and flushes IDBFS (user://) to IndexedDB on visibilitychange/pagehide.
+      def self.inject_web_browser_shims(html_src : String) : String
+        return html_src if html_src.includes?("__lapisBrowserShimsInstalled")
+
+        pre_shim = <<-HTML
+<script>(function(){if(window.__lapisBrowserShimsInstalled)return;window.__lapisBrowserShimsInstalled=true;window.__lapisPointerLockGuarded=true;if(typeof HTMLCanvasElement!=='undefined'){var origPL=HTMLCanvasElement.prototype.requestPointerLock;if(typeof origPL==='function'){HTMLCanvasElement.prototype.requestPointerLock=function(){try{var p=origPL.apply(this,arguments);if(p&&typeof p.catch==='function')p.catch(function(){});return p;}catch(_e){}};}}var audioCtxs=[];function wrapAC(k){var Orig=window[k];if(typeof Orig!=='function'||Orig.__lapisWrapped)return;var W=function(){var ctx=Reflect.construct(Orig,arguments);if(audioCtxs.indexOf(ctx)===-1)audioCtxs.push(ctx);return ctx;};W.prototype=Orig.prototype;Object.setPrototypeOf(W,Orig);W.__lapisWrapped=true;window[k]=W;}wrapAC('AudioContext');wrapAC('webkitAudioContext');function unlockAudio(){for(var i=audioCtxs.length-1;i>=0;i--){var c=audioCtxs[i];if(!c||c.state==='closed'){audioCtxs.splice(i,1);continue;}if(c.state==='suspended'&&typeof c.resume==='function'){try{var r=c.resume();if(r&&typeof r.catch==='function')r.catch(function(){});}catch(_e){}}}var eng=window.__lapisGodotEngine;if(eng&&eng.rtenv&&eng.rtenv.GodotAudio&&eng.rtenv.GodotAudio.ctx&&eng.rtenv.GodotAudio.ctx.state==='suspended'){try{var gr=eng.rtenv.GodotAudio.ctx.resume();if(gr&&typeof gr.catch==='function')gr.catch(function(){});}catch(_e){}}}['pointerdown','keydown','touchend'].forEach(function(ev){window.addEventListener(ev,unlockAudio,{capture:true,passive:true});});window.__lapisSyncUserFs=function(){try{var eng=window.__lapisGodotEngine;var rt=eng&&eng.rtenv;if(rt&&rt.GodotFS&&typeof rt.GodotFS.sync==='function'){if(!rt.GodotFS.is_persistent||!rt.GodotFS.is_persistent())return false;if(rt.GodotFS._syncing){window.__lapisPendingFsSync=true;return true;}var p=rt.GodotFS.sync();if(p&&typeof p.then==='function'){p.then(function(){if(window.__lapisPendingFsSync){window.__lapisPendingFsSync=false;window.__lapisSyncUserFs();}},function(){window.__lapisPendingFsSync=false;});}return true;}if(typeof FS!=='undefined'&&typeof FS.syncfs==='function'){if(window.__lapisFsSyncInFlight){window.__lapisPendingFsSync=true;return true;}window.__lapisFsSyncInFlight=true;FS.syncfs(false,function(){window.__lapisFsSyncInFlight=false;if(window.__lapisPendingFsSync){window.__lapisPendingFsSync=false;window.__lapisSyncUserFs();}});return true;}}catch(_e){}return false;};if(typeof document!=='undefined'){document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')window.__lapisSyncUserFs();});}window.addEventListener('pagehide',function(){window.__lapisSyncUserFs();});})();</script>
+HTML
+        post_shim = "\n<script>(function(){if(typeof window.Engine==='function'&&!window.Engine.__lapisWrapped){var OrigE=window.Engine;var WE=function(cfg){var inst=new OrigE(cfg);window.__lapisGodotEngine=inst;return inst;};Object.assign(WE,OrigE);WE.prototype=OrigE.prototype;WE.__lapisWrapped=true;window.Engine=WE;}})();</script>"
+
+        if html_src.includes?("<script src=\"index.js\"></script>")
+          html_src.sub("<script src=\"index.js\"></script>", "#{pre_shim}\n<script src=\"index.js\"></script>#{post_shim}")
+        elsif html_src.includes?("<script src=\"index.js\">")
+          html_src.sub("<script src=\"index.js\">", "#{pre_shim}\n<script src=\"index.js\">")
+        else
+          "#{pre_shim}\n#{html_src}#{post_shim}"
+        end
+      end
+
       def self.package_web(
         project_path : Path,
         name : String? = nil,
@@ -1919,6 +1940,7 @@ CFG
         monolithic : Bool = false,
         fibers : Bool? = nil,
         without_benchmarks : Bool = true,
+        browser_shims : Bool = true,
       ) : Int32
         root = Core::Env::ROOT_DIR
         proj_dir = project_path.expand
@@ -2034,15 +2056,10 @@ CFG
           return 1
         end
 
-        # Guard HTMLCanvasElement.prototype.requestPointerLock against unhandled Promise rejections
-        # when Godot requests MOUSE_MODE_CAPTURED across deferred scene transitions or unfocused tabs.
-        if File.exists?(index_html)
+        if browser_shims && File.exists?(index_html)
           html_src = File.read(index_html)
-          unless html_src.includes?("__lapisPointerLockGuarded")
-            pl_guard = "<script>(function(){if(window.__lapisPointerLockGuarded||typeof HTMLCanvasElement==='undefined')return;window.__lapisPointerLockGuarded=true;var orig=HTMLCanvasElement.prototype.requestPointerLock;if(typeof orig==='function'){HTMLCanvasElement.prototype.requestPointerLock=function(){try{var p=orig.apply(this,arguments);if(p&&typeof p.catch==='function')p.catch(function(){});return p;}catch(_e){}};}})();</script>\n"
-            patched_html = html_src.includes?("<script src=\"index.js\">") ? html_src.sub("<script src=\"index.js\">", "#{pl_guard}<script src=\"index.js\">") : (pl_guard + html_src)
-            File.write(index_html, patched_html)
-          end
+          patched_html = inject_web_browser_shims(html_src)
+          File.write(index_html, patched_html) if patched_html != html_src
         end
 
         # Verify side module game.wasm was exported alongside index.wasm
@@ -2150,6 +2167,7 @@ HELP
         web_threads = false
         web_monolithic = false
         web_fibers : Bool? = nil
+        web_browser_shims = true
 
         parser = OptionParser.new do |opts|
           opts.banner = "Usage: lapis package #{target} [options]"
@@ -2166,6 +2184,7 @@ HELP
           opts.on("--monolithic", "Link monolithic WebAssembly template via Godot SCons") { web_monolithic = true }
           opts.on("--fibers", "Force full Binaryen Asyncify fiber instrumentation for Web") { web_fibers = true }
           opts.on("--no-fibers", "Skip full Asyncify call-graph transform for Web") { web_fibers = false }
+          opts.on("--no-browser-shims", "Skip injecting Lapis WebAudio/PointerLock/IDBFS shims into index.html") { web_browser_shims = false }
           opts.on("--debug", "Package game with diagnostic crash reporter and portable radare2 harness") { debug_diagnostics = true }
           opts.on("--diagnostics", "Alias for --debug") { debug_diagnostics = true }
           opts.on("--pck", "Package project into a standalone Godot PCK (.pck)") { target = "pck" }
@@ -2258,7 +2277,7 @@ HELP
           if platform_arg.try(&.downcase) == "web"
             proj_str = (pp = project_path) && !["windows", "linux", "macos", "android", "web"].includes?(pp.downcase) ? pp : "."
             proj = Path.new(proj_str).expand
-            package_web(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, threads: web_threads, monolithic: web_monolithic, fibers: web_fibers, without_benchmarks: without_benchmarks)
+            package_web(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, threads: web_threads, monolithic: web_monolithic, fibers: web_fibers, without_benchmarks: without_benchmarks, browser_shims: web_browser_shims)
           else
             proj_str = (pp = project_path) && !["windows", "linux", "macos", "android"].includes?(pp.downcase) ? pp : "."
             proj = Path.new(proj_str).expand
@@ -2267,7 +2286,7 @@ HELP
         when "web", "html5", "wasm"
           proj_str = (pp = project_path) && !["windows", "linux", "macos", "android", "web"].includes?(pp.downcase) ? pp : "."
           proj = Path.new(proj_str).expand
-          package_web(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, threads: web_threads, monolithic: web_monolithic, fibers: web_fibers, without_benchmarks: without_benchmarks)
+          package_web(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, threads: web_threads, monolithic: web_monolithic, fibers: web_fibers, without_benchmarks: without_benchmarks, browser_shims: web_browser_shims)
         when "debug"
           proj_str = (pp = project_path) && !["windows", "linux", "macos", "android"].includes?(pp.downcase) ? pp : "."
           proj = Path.new(proj_str).expand
