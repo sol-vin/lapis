@@ -226,7 +226,7 @@ jobs:
 
   wasm-build:
     name: Lapis Game WebAssembly Build (wasm32)
-    if: inputs.enable-wasm != false
+    if: github.event_name != 'workflow_call' || inputs.enable-wasm == true
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -298,7 +298,7 @@ jobs:
           echo "$(pwd)/bin" >> "$GITHUB_PATH"
 
       - name: Setup Godot Engine (for HTML5 PCK Export)
-        if: inputs.package-web != false
+        if: github.event_name != 'workflow_call' || inputs.package-web == true
         continue-on-error: true
         uses: appsinacup/action_setup_godot@main
         with:
@@ -307,7 +307,7 @@ jobs:
           enable_cache: true
 
       - name: Stage Headless Godot Binary
-        if: inputs.package-web != false
+        if: github.event_name != 'workflow_call' || inputs.package-web == true
         shell: bash
         run: |
           GODOT_VER="${{ steps.resolve.outputs.godot_version }}"
@@ -335,7 +335,7 @@ jobs:
           working-directory: ${{ steps.resolve.outputs.work_dir }}
           crystal-version: ${{ inputs.crystal-version || '1.22.3' }}
           godot-version: ${{ steps.resolve.outputs.godot_version }}
-          setup-templates: ${{ (inputs.package-web == false) && 'false' || 'true' }}
+          setup-templates: ${{ (github.event_name != 'workflow_call' || inputs.package-web == true) && 'true' || 'false' }}
 
       - name: Audit, Cross-Compile & Validate WebAssembly Target
         shell: bash
@@ -343,10 +343,10 @@ jobs:
           set -euo pipefail
           WORK_DIR="${{ steps.resolve.outputs.work_dir }}"
           GAME_NAME="${{ inputs.game-name }}"
-          REL_FLAG="${{ inputs.release && '-r' || '-r' }}"
+          REL_FLAG="-r"
 
           ./bin/lapis analyze --web-check -p "$WORK_DIR"
-          if [ "${{ (inputs.package-web == false) && 'false' || 'true' }}" = "true" ]; then
+          if [ "${{ (github.event_name != 'workflow_call' || inputs.package-web == true) && 'true' || 'false' }}" = "true" ]; then
             if [ -n "$GAME_NAME" ]; then
               ./bin/lapis package web -p "$WORK_DIR" -n "$GAME_NAME" $REL_FLAG
             else

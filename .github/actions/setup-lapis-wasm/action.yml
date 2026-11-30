@@ -155,11 +155,15 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-        em++ --version | head -n 2
-        wasm-opt --version
         if [ -n "${EMSDK:-}" ]; then
           echo "EMSDK=$EMSDK" >> "$GITHUB_ENV"
+          if [ -d "$EMSDK/upstream/bin" ]; then
+            export PATH="$EMSDK/upstream/bin:$PATH"
+            echo "$EMSDK/upstream/bin" >> "$GITHUB_PATH"
+          fi
         fi
+        em++ --version | head -n 2
+        wasm-opt --version
 
     - name: Cache Godot Export Templates & WASM Runtime Libraries
       uses: actions/cache@v4
