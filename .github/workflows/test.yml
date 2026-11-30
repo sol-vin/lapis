@@ -511,7 +511,7 @@ jobs:
     name: Build Core Engine (macOS)
     needs: [fast-specs-macos]
     runs-on: macos-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     env:
       LIBGODOT_VERBOSE: 1
       GODOT_VERBOSE: 1
@@ -1615,7 +1615,7 @@ jobs:
     name: Build Consumers & Templates (macOS)
     needs: [build-core-macos]
     runs-on: macos-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     env:
       LIBGODOT_VERBOSE: 1
       GODOT_VERBOSE: 1
@@ -1754,8 +1754,11 @@ jobs:
         run: |
           bin/lapis setup templates
 
+      - name: Install Shards Dependencies
+        run: shards install --skip-postinstall
+
       - name: Build Templates, Examples & Benchmarks
-        timeout-minutes: 10
+        timeout-minutes: 20
         shell: bash
         run: |
           make template template_addon examples perf perf_standalone

@@ -348,6 +348,21 @@ module Lapis
                                  nil
                                end
 
+        # On macOS, Crystal's release tarball embeds static libgc.a in embedded/lib.
+        # Linking multiple GDExtension .dylibs (game.dylib + addon .dylibs) with separate
+        # static copies of Boehm GC causes Mach thread_suspend collisions and GC_mark_local
+        # segfaults inside a single Godot process. Prefer Homebrew's shared libgc.dylib
+        # for shared libraries so all loaded Crystal .dylibs share one GC instance.
+        if Core::Env.macos? && is_shared_lib
+          brew_gc_dirs = ["/opt/homebrew/opt/bdw-gc/lib", "/opt/homebrew/lib", "/usr/local/opt/bdw-gc/lib", "/usr/local/lib"]
+          if gc_dir = brew_gc_dirs.find { |d| File.exists?("#{d}/libgc.dylib") }
+            unless effective_link_flags.try(&.includes?(gc_dir))
+              gc_flags = "-L#{gc_dir} -Wl,-rpath,@loader_path -Wl,-rpath,#{gc_dir}"
+              effective_link_flags = effective_link_flags ? "#{effective_link_flags} #{gc_flags}" : "-dynamiclib #{gc_flags}"
+            end
+          end
+        end
+
         if (lf = effective_link_flags) && !lf.empty?
           cleaned_lf = lf.strip.sub(/^['"]+/, "").sub(/['"]+$/, "")
           unless cleaned_lf.empty?
