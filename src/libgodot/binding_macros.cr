@@ -2,10 +2,34 @@
 # Method Binding Cache
 # ===========================================================================
 
-# Lazily retrieves and caches a GDExtension method bind handle from ClassDB
+# Lazily retrieves and caches a GDExtension method bind handle from ClassDB.
+# Automatically routes undeclared `@@mb_*` references from downstream addons through
+# `::Godot::MethodBinds::<ClassName>` so zero class variables are cloned onto subclasses.
 macro godot_bind(var_name, class_name, method_name, hash)
-  if {{var_name.id}}.null?
-    {{var_name.id}} = ::Godot::Bridge.get_method_bind({{class_name}}, {{method_name}}, {{hash}}.to_i64)
+  {% v_str = var_name.stringify %}
+  {% if v_str.starts_with?("@@") && !@type.class_vars.any? { |cv| cv.name.stringify == v_str.gsub(/^@@/, "") } %}
+    {% local_name = "__lapis_mb_#{v_str.gsub(/^@@/, "").id}".id %}
+    {% slot_name = "mb_#{method_name.id.stringify.gsub(/[^a-zA-Z0-9_]/, "_").id}".id %}
+    {{local_name}} = ::Godot::MethodBinds::{{class_name.id}}.{{slot_name}}
+  {% else %}
+    if {{var_name.id}}.null?
+      {{var_name.id}} = ::Godot::Bridge.get_method_bind({{class_name}}, {{method_name}}, {{hash}}.to_i64)
+    end
+  {% end %}
+end
+
+# Declares a zero-overhead, non-inherited method-bind cache slot backed by a simple UInt64 literal
+# (avoids Crystal `__crystal_once` init/read functions and subclass class-variable cloning).
+macro godot_mb_slot(slot_name, class_name, method_name, hash)
+  @@{{slot_name.id}} : UInt64 = 0_u64
+
+  @[AlwaysInline]
+  def self.{{slot_name.id}} : Void*
+    addr = @@{{slot_name.id}}
+    return Pointer(Void).new(addr) if addr != 0_u64
+    ptr = ::Godot::Bridge.get_method_bind({{class_name}}, {{method_name}}, {{hash}}.to_i64)
+    @@{{slot_name.id}} = ptr.address.to_u64 unless ptr.null?
+    ptr
   end
 end
 
@@ -55,10 +79,16 @@ end
 
 # Executes a low-overhead GDExtension ptrcall
 macro godot_ptrcall(mb, target_ptr, args_slice, ret_ptr)
-  {% if target_ptr.stringify == "Pointer(Void).null" %}
-    ::Godot::Bridge.static_ptrcall({{mb}}, {{args_slice}}, {{ret_ptr}})
+  {% mb_str = mb.stringify %}
+  {% if mb_str.starts_with?("@@") && !@type.class_vars.any? { |cv| cv.name.stringify == mb_str.gsub(/^@@/, "") } %}
+    {% resolved_mb = "__lapis_mb_#{mb_str.gsub(/^@@/, "").id}".id %}
   {% else %}
-    ::Godot::Bridge.ptrcall({{mb}}, {{target_ptr}}, {{args_slice}}, {{ret_ptr}})
+    {% resolved_mb = mb %}
+  {% end %}
+  {% if target_ptr.stringify == "Pointer(Void).null" %}
+    ::Godot::Bridge.static_ptrcall({{resolved_mb}}, {{args_slice}}, {{ret_ptr}})
+  {% else %}
+    ::Godot::Bridge.ptrcall({{resolved_mb}}, {{target_ptr}}, {{args_slice}}, {{ret_ptr}})
   {% end %}
 end
 
@@ -339,14 +369,15 @@ end
 # Defines a Godot singleton accessor and pointer caching
 macro godot_singleton(cls_name, godot_name, parent_type = Godot::Object)
   class {{cls_name.id}} < {{parent_type.id}}
-    @@instance_ptr : Void* = Pointer(Void).null
+    @@instance_ptr_addr : UInt64 = 0_u64
     @@typed_instance : {{cls_name.id}}? = nil
 
     def self.singleton_ptr : Void*
-      if @@instance_ptr.null?
-        @@instance_ptr = ::Godot::Bridge.get_singleton({{godot_name}})
-      end
-      @@instance_ptr
+      addr = @@instance_ptr_addr
+      return Pointer(Void).new(addr) if addr != 0_u64
+      ptr = ::Godot::Bridge.get_singleton({{godot_name}})
+      @@instance_ptr_addr = ptr.address.to_u64 unless ptr.null?
+      ptr
     end
 
     def self.instance : {{cls_name.id}}

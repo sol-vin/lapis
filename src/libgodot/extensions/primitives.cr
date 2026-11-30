@@ -74,6 +74,7 @@ module Godot
       ::Time.instant
     end
 
+    @[Deprecated("Use Time.instant instead.")]
     def self.monotonic : ::Time::Span
       ::Time.monotonic
     end

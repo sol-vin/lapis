@@ -543,6 +543,41 @@ def generate_class_code(io : IO, c : JSON::Any, keywords : Hash(String, String),
   defined_class_methods = Set(String).new
   is_singleton_class = singleton_classes.includes?(name)
 
+  # Emit non-inherited MethodBinds module so subclasses never clone @@mb_* class variables
+  # and Crystal compiles slots as zero-initialized UInt64 literals without __crystal_once wrappers.
+  if methods_for_mb = c["methods"]?
+    mb_entries = [] of NamedTuple(var: String, m_name: String, hash: Int64)
+    seen_mb_vars = Set(String).new
+    methods_for_mb.as_a.each do |m|
+      m_name = m["name"].as_s
+      next if m["is_virtual"]?.try(&.as_bool)
+      next if m["is_vararg"]?.try(&.as_bool)
+      next if name == "RefCounted" && ["init_ref", "reference", "unreference", "get_reference_count"].includes?(m_name)
+      clean_var_name = m_name.gsub(/[^a-zA-Z0-9_]/, "_")
+      next unless seen_mb_vars.add?(clean_var_name)
+      hash_val = m["hash"]?.try(&.as_i64) || 0_i64
+      mb_entries << {var: clean_var_name, m_name: m_name, hash: hash_val}
+    end
+    if !mb_entries.empty?
+      io.puts "  module MethodBinds"
+      io.puts "    module #{name}"
+      mb_entries.each do |entry|
+        slot = "mb_#{entry[:var]}"
+        io.puts "      @@#{slot} : UInt64 = 0_u64"
+        io.puts "      @[AlwaysInline]"
+        io.puts "      def self.#{slot} : Void*"
+        io.puts "        addr = @@#{slot}"
+        io.puts "        return Pointer(Void).new(addr) if addr != 0_u64"
+        io.puts "        ptr = ::Godot::Bridge.get_method_bind(\"#{name}\", \"#{entry[:m_name]}\", #{entry[:hash]}_i64)"
+        io.puts "        @@#{slot} = ptr.address.to_u64 unless ptr.null?"
+        io.puts "        ptr"
+        io.puts "      end"
+      end
+      io.puts "    end"
+      io.puts "  end\n"
+    end
+  end
+
   # Class documentation
   class_doc_parts = [] of String
   if brief = c["brief_description"]?.try(&.as_s.strip)
@@ -685,14 +720,16 @@ def generate_class_code(io : IO, c : JSON::Any, keywords : Hash(String, String),
       ret_type_crystal = ret_info[:crystal_type]
       is_ret_enum = ret_info[:is_enum]
 
-      # Lazy method bind variable
+      # Lazy method bind lookup via non-inherited MethodBinds module
       clean_var_name = m_name.gsub(/[^a-zA-Z0-9_]/, "_")
-      io.puts "    @@mb_#{clean_var_name} : Void* = Pointer(Void).null"
+      uses_ptrcall_mb = ret_type_crystal != "String" && ret_type_crystal != "NodePath"
       if m_doc = m["description"]?.try(&.as_s.strip)
         io.print format_doc_comment(m_doc, indent: "    ")
       end
       io.puts "    #{method_prefix}#{sanitized_m_name}(#{arg_defs.join(", ")}) : #{ret_type_crystal}"
-      io.puts "      godot_bind(@@mb_#{clean_var_name}, \"#{name}\", \"#{m_name}\", #{hash_val}_i64)"
+      if uses_ptrcall_mb
+        io.puts "      mb = ::Godot::MethodBinds::#{name}.mb_#{clean_var_name}"
+      end
 
       # Prepare arguments using macros
       cleanups = [] of String
@@ -755,47 +792,47 @@ def generate_class_code(io : IO, c : JSON::Any, keywords : Hash(String, String),
 
       # Marshalling return value using ptrcall macros
       if is_ret_enum
-        io.puts "      godot_ptrcall_enum(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr}, #{ret_type_crystal})"
+        io.puts "      godot_ptrcall_enum(mb, #{target_ptr}, #{args_expr}, #{ret_type_crystal})"
       elsif ret_type_crystal == "Void"
-        io.puts "      godot_ptrcall_void(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr})"
+        io.puts "      godot_ptrcall_void(mb, #{target_ptr}, #{args_expr})"
       elsif ret_type_crystal == "Bool"
-        io.puts "      godot_ptrcall_bool(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr})"
+        io.puts "      godot_ptrcall_bool(mb, #{target_ptr}, #{args_expr})"
       elsif ret_type_crystal == "Int64" || ret_type_crystal == "Int32"
-        io.puts "      godot_ptrcall_int(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr})"
+        io.puts "      godot_ptrcall_int(mb, #{target_ptr}, #{args_expr})"
       elsif ret_type_crystal == "Float64" || ret_type_crystal == "Float32"
-        io.puts "      godot_ptrcall_float(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr})"
+        io.puts "      godot_ptrcall_float(mb, #{target_ptr}, #{args_expr})"
       elsif ["Vector2", "Vector2i", "Vector3", "Vector3i", "Vector4", "Vector4i", "Color", "Rect2", "Rect2i", "Transform2D", "Transform3D", "Basis", "Quaternion", "Plane", "AABB", "Projection"].includes?(ret_type_crystal)
-        io.puts "      godot_ptrcall_val(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr}, #{ret_type_crystal})"
+        io.puts "      godot_ptrcall_val(mb, #{target_ptr}, #{args_expr}, #{ret_type_crystal})"
       elsif ret_type_godot == "Array"
         io.puts "      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)"
-        io.puts "      godot_ptrcall(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr}, ret_buf.to_unsafe.as(Void*))"
+        io.puts "      godot_ptrcall(mb, #{target_ptr}, #{args_expr}, ret_buf.to_unsafe.as(Void*))"
         io.puts "      Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Variant, destroy: true)"
       elsif ret_type_godot.starts_with?("typedarray::")
         ta_info = resolve_typed_array_info(ret_type_godot)
         io.puts "      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)"
-        io.puts "      godot_ptrcall(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr}, ret_buf.to_unsafe.as(Void*))"
+        io.puts "      godot_ptrcall(mb, #{target_ptr}, #{args_expr}, ret_buf.to_unsafe.as(Void*))"
         io.puts "      Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), #{ta_info[:elem_crystal]}, destroy: true)"
       elsif ret_type_godot == "Dictionary"
         io.puts "      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)"
-        io.puts "      godot_ptrcall(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr}, ret_buf.to_unsafe.as(Void*))"
+        io.puts "      godot_ptrcall(mb, #{target_ptr}, #{args_expr}, ret_buf.to_unsafe.as(Void*))"
         io.puts "      Bridge.unpack_godot_dictionary(ret_buf.to_unsafe.as(Void*), destroy: true)"
       elsif p_ret = PACKED_ARRAY_TYPES[ret_type_godot]?
         io.puts "      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)"
-        io.puts "      godot_ptrcall(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr}, ret_buf.to_unsafe.as(Void*))"
+        io.puts "      godot_ptrcall(mb, #{target_ptr}, #{args_expr}, ret_buf.to_unsafe.as(Void*))"
         io.puts "      Bridge.unpack_packed_array(#{p_ret[:vtype]}, ret_buf.to_unsafe.as(Void*), #{p_ret[:ret_type]}, destroy: true)"
       elsif ret_type_crystal == "Void*" || ret_type_crystal == "Pointer(Void)"
         if ret_type_godot == "Variant"
           io.puts "      ret_var = StaticArray(UInt8, 24).new(0_u8)"
-          io.puts "      godot_ptrcall(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr}, ret_var.to_unsafe.as(Void*))"
+          io.puts "      godot_ptrcall(mb, #{target_ptr}, #{args_expr}, ret_var.to_unsafe.as(Void*))"
           io.puts "      Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))"
         elsif ["Callable", "Signal"].includes?(ret_type_godot)
           io.puts "      ret_buf = StaticArray(UInt64, 2).new(0_u64)"
-          io.puts "      godot_ptrcall(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr}, ret_buf.to_unsafe.as(Void*))"
+          io.puts "      godot_ptrcall(mb, #{target_ptr}, #{args_expr}, ret_buf.to_unsafe.as(Void*))"
           io.puts "      addr = ret_buf[0] != 0_u64 ? ret_buf[0] : ret_buf[1]"
           io.puts "      Pointer(Void).new(addr)"
         else
           io.puts "      ret_ptr = Pointer(Void).null"
-          io.puts "      godot_ptrcall(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr}, pointerof(ret_ptr).as(Void*))"
+          io.puts "      godot_ptrcall(mb, #{target_ptr}, #{args_expr}, pointerof(ret_ptr).as(Void*))"
           io.puts "      ret_ptr"
         end
       elsif ret_type_crystal == "String"
@@ -813,7 +850,7 @@ def generate_class_code(io : IO, c : JSON::Any, keywords : Hash(String, String),
           io.puts "      NodePath.new(godot_call_str(\"#{m_name}\"#{args_str}))"
         end
       else
-        io.puts "      godot_ptrcall_obj(@@mb_#{clean_var_name}, #{target_ptr}, #{args_expr}, #{ret_type_crystal})"
+        io.puts "      godot_ptrcall_obj(mb, #{target_ptr}, #{args_expr}, #{ret_type_crystal})"
       end
 
       if !cleanups.empty?

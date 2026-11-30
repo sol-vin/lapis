@@ -1,4 +1,17 @@
 module Godot
+  module ObjectHandcraftedBinds
+    @@mb_get_meta : UInt64 = 0_u64
+
+    @[AlwaysInline]
+    def self.mb_get_meta : Void*
+      addr = @@mb_get_meta
+      return Pointer(Void).new(addr) if addr != 0_u64
+      ptr = ::Godot::Bridge.get_method_bind("Object", "get_meta", 3990617847_i64)
+      @@mb_get_meta = ptr.address.to_u64 unless ptr.null?
+      ptr
+    end
+  end
+
   # Base class for all Godot engine objects and extension classes.
   # Provides identity, lifecycle dispatch hooks, and signal emission functionality.
   class Object
@@ -1173,13 +1186,13 @@ module Godot
       return default if @pointer.null? || !Bridge.init_done?
       check_alive!
       return default unless has_meta(key)
-      godot_bind(@@mb_get_meta, "Object", "get_meta", 3990617847_i64)
+      mb = ObjectHandcraftedBinds.mb_get_meta
       sn_0 = Bridge.make_string_name(key.to_s)
       def_var = StaticArray(UInt8, 24).new(0_u8)
       arg_1 = def_var.to_unsafe.as(Void*)
       args = StaticArray[sn_0, arg_1]
       ret_var = StaticArray(UInt8, 24).new(0_u8)
-      godot_ptrcall(@@mb_get_meta, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       v2 = default
       Bridge.type_from_variant(5, pointerof(v2).as(Void*), ret_var.to_unsafe.as(Void*))
       v2
@@ -1192,13 +1205,13 @@ module Godot
       return default if @pointer.null? || !Bridge.init_done?
       check_alive!
       return default unless has_meta(key)
-      godot_bind(@@mb_get_meta, "Object", "get_meta", 3990617847_i64)
+      mb = ObjectHandcraftedBinds.mb_get_meta
       sn_0 = Bridge.make_string_name(key.to_s)
       def_var = StaticArray(UInt8, 24).new(0_u8)
       arg_1 = def_var.to_unsafe.as(Void*)
       args = StaticArray[sn_0, arg_1]
       ret_var = StaticArray(UInt8, 24).new(0_u8)
-      godot_ptrcall(@@mb_get_meta, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       v3 = default
       Bridge.type_from_variant(9, pointerof(v3).as(Void*), ret_var.to_unsafe.as(Void*))
       v3
@@ -1211,13 +1224,13 @@ module Godot
       return default if @pointer.null? || !Bridge.init_done?
       check_alive!
       return default unless has_meta(key)
-      godot_bind(@@mb_get_meta, "Object", "get_meta", 3990617847_i64)
+      mb = ObjectHandcraftedBinds.mb_get_meta
       sn_0 = Bridge.make_string_name(key.to_s)
       def_var = StaticArray(UInt8, 24).new(0_u8)
       arg_1 = def_var.to_unsafe.as(Void*)
       args = StaticArray[sn_0, arg_1]
       ret_var = StaticArray(UInt8, 24).new(0_u8)
-      godot_ptrcall(@@mb_get_meta, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       xf = default
       Bridge.type_from_variant(18, pointerof(xf).as(Void*), ret_var.to_unsafe.as(Void*))
       xf
@@ -1230,13 +1243,13 @@ module Godot
       return default if @pointer.null? || !Bridge.init_done?
       check_alive!
       return default unless has_meta(key)
-      godot_bind(@@mb_get_meta, "Object", "get_meta", 3990617847_i64)
+      mb = ObjectHandcraftedBinds.mb_get_meta
       sn_0 = Bridge.make_string_name(key.to_s)
       def_var = StaticArray(UInt8, 24).new(0_u8)
       arg_1 = def_var.to_unsafe.as(Void*)
       args = StaticArray[sn_0, arg_1]
       ret_var = StaticArray(UInt8, 24).new(0_u8)
-      godot_ptrcall(@@mb_get_meta, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       col = default
       Bridge.type_from_variant(20, pointerof(col).as(Void*), ret_var.to_unsafe.as(Void*))
       col

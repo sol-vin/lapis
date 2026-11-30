@@ -1,4 +1,47 @@
 module Godot
+  module CharacterBody2DHandcraftedBinds
+    @@mb_is_on_floor : UInt64 = 0_u64
+    @@mb_is_on_wall : UInt64 = 0_u64
+    @@mb_is_on_ceiling : UInt64 = 0_u64
+    @@mb_move_and_slide : UInt64 = 0_u64
+
+    @[AlwaysInline]
+    def self.mb_is_on_floor : Void*
+      addr = @@mb_is_on_floor
+      return Pointer(Void).new(addr) if addr != 0_u64
+      ptr = ::Godot::Bridge.get_method_bind("CharacterBody2D", "is_on_floor", 36873697_i64)
+      @@mb_is_on_floor = ptr.address.to_u64 unless ptr.null?
+      ptr
+    end
+
+    @[AlwaysInline]
+    def self.mb_is_on_wall : Void*
+      addr = @@mb_is_on_wall
+      return Pointer(Void).new(addr) if addr != 0_u64
+      ptr = ::Godot::Bridge.get_method_bind("CharacterBody2D", "is_on_wall", 36873697_i64)
+      @@mb_is_on_wall = ptr.address.to_u64 unless ptr.null?
+      ptr
+    end
+
+    @[AlwaysInline]
+    def self.mb_is_on_ceiling : Void*
+      addr = @@mb_is_on_ceiling
+      return Pointer(Void).new(addr) if addr != 0_u64
+      ptr = ::Godot::Bridge.get_method_bind("CharacterBody2D", "is_on_ceiling", 36873697_i64)
+      @@mb_is_on_ceiling = ptr.address.to_u64 unless ptr.null?
+      ptr
+    end
+
+    @[AlwaysInline]
+    def self.mb_move_and_slide : Void*
+      addr = @@mb_move_and_slide
+      return Pointer(Void).new(addr) if addr != 0_u64
+      ptr = ::Godot::Bridge.get_method_bind("CharacterBody2D", "move_and_slide", 2240911060_i64)
+      @@mb_move_and_slide = ptr.address.to_u64 unless ptr.null?
+      ptr
+    end
+  end
+
   class CharacterBody2D < PhysicsBody2D
     @velocity : Vector2 = Vector2.new
     @up_direction : Vector2 = Vector2.new(0.0_f32, -1.0_f32)
@@ -54,19 +97,11 @@ module Godot
       end
     end
 
-    @@mb_is_on_floor : Void* = Pointer(Void).null
-    @@mb_is_on_wall : Void* = Pointer(Void).null
-    @@mb_is_on_ceiling : Void* = Pointer(Void).null
-    @@mb_move_and_slide : Void* = Pointer(Void).null
-
     def is_on_floor : Bool
       if !@pointer.null?
         begin
-          if @@mb_is_on_floor.null?
-            @@mb_is_on_floor = Bridge.get_method_bind("CharacterBody2D", "is_on_floor", 36873697_i64)
-          end
           res = 0_u8
-          Bridge.ptrcall(@@mb_is_on_floor, @pointer, Pointer(Pointer(Void)).null, pointerof(res).as(Void*))
+          Bridge.ptrcall(CharacterBody2DHandcraftedBinds.mb_is_on_floor, @pointer, Pointer(Pointer(Void)).null, pointerof(res).as(Void*))
           res != 0_u8
         rescue
           true
@@ -87,11 +122,8 @@ module Godot
     def is_on_wall : Bool
       if !@pointer.null?
         begin
-          if @@mb_is_on_wall.null?
-            @@mb_is_on_wall = Bridge.get_method_bind("CharacterBody2D", "is_on_wall", 36873697_i64)
-          end
           res = 0_u8
-          Bridge.ptrcall(@@mb_is_on_wall, @pointer, Pointer(Pointer(Void)).null, pointerof(res).as(Void*))
+          Bridge.ptrcall(CharacterBody2DHandcraftedBinds.mb_is_on_wall, @pointer, Pointer(Pointer(Void)).null, pointerof(res).as(Void*))
           res != 0_u8
         rescue
           false
@@ -112,11 +144,8 @@ module Godot
     def is_on_ceiling : Bool
       if !@pointer.null?
         begin
-          if @@mb_is_on_ceiling.null?
-            @@mb_is_on_ceiling = Bridge.get_method_bind("CharacterBody2D", "is_on_ceiling", 36873697_i64)
-          end
           res = 0_u8
-          Bridge.ptrcall(@@mb_is_on_ceiling, @pointer, Pointer(Pointer(Void)).null, pointerof(res).as(Void*))
+          Bridge.ptrcall(CharacterBody2DHandcraftedBinds.mb_is_on_ceiling, @pointer, Pointer(Pointer(Void)).null, pointerof(res).as(Void*))
           res != 0_u8
         rescue
           false
@@ -137,11 +166,8 @@ module Godot
     def move_and_slide : Bool
       if !@pointer.null?
         begin
-          if @@mb_move_and_slide.null?
-            @@mb_move_and_slide = Bridge.get_method_bind("CharacterBody2D", "move_and_slide", 2240911060_i64)
-          end
           res = 0_u8
-          Bridge.ptrcall(@@mb_move_and_slide, @pointer, Pointer(Pointer(Void)).null, pointerof(res).as(Void*))
+          Bridge.ptrcall(CharacterBody2DHandcraftedBinds.mb_move_and_slide, @pointer, Pointer(Pointer(Void)).null, pointerof(res).as(Void*))
           res != 0_u8
         rescue
           true

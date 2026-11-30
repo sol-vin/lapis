@@ -751,18 +751,23 @@ module Godot
     end
   end
 
-  @@mb_engine_get_process_frames : Void* = Pointer(Void).null
-  @@mb_engine_get_physics_frames : Void* = Pointer(Void).null
+  @@mb_engine_get_process_frames : UInt64 = 0_u64
+  @@mb_engine_get_physics_frames : UInt64 = 0_u64
 
   # Returns the total number of frames rendered since the engine started.
   def self.process_frame_count : Int64
     engine = Bridge.get_singleton("Engine")
     return 0_i64 if engine.null?
-    if @@mb_engine_get_process_frames.null?
-      @@mb_engine_get_process_frames = Bridge.get_method_bind("Engine", "get_process_frames", 3905245786_i64)
-    end
+    addr = @@mb_engine_get_process_frames
+    mb = if addr != 0_u64
+           Pointer(Void).new(addr)
+         else
+           ptr = Bridge.get_method_bind("Engine", "get_process_frames", 3905245786_i64)
+           @@mb_engine_get_process_frames = ptr.address.to_u64 unless ptr.null?
+           ptr
+         end
     ret = 0_i64
-    Bridge.ptrcall(@@mb_engine_get_process_frames, engine, Pointer(Pointer(Void)).null, pointerof(ret).as(Void*))
+    Bridge.ptrcall(mb, engine, Pointer(Pointer(Void)).null, pointerof(ret).as(Void*))
     ret
   end
 
@@ -770,11 +775,16 @@ module Godot
   def self.physics_frame_count : Int64
     engine = Bridge.get_singleton("Engine")
     return 0_i64 if engine.null?
-    if @@mb_engine_get_physics_frames.null?
-      @@mb_engine_get_physics_frames = Bridge.get_method_bind("Engine", "get_physics_frames", 3905245786_i64)
-    end
+    addr = @@mb_engine_get_physics_frames
+    mb = if addr != 0_u64
+           Pointer(Void).new(addr)
+         else
+           ptr = Bridge.get_method_bind("Engine", "get_physics_frames", 3905245786_i64)
+           @@mb_engine_get_physics_frames = ptr.address.to_u64 unless ptr.null?
+           ptr
+         end
     ret = 0_i64
-    Bridge.ptrcall(@@mb_engine_get_physics_frames, engine, Pointer(Pointer(Void)).null, pointerof(ret).as(Void*))
+    Bridge.ptrcall(mb, engine, Pointer(Pointer(Void)).null, pointerof(ret).as(Void*))
     ret
   end
 

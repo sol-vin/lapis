@@ -1,8 +1,28 @@
 module Godot
-  class CharacterBody3D < PhysicsBody3D
-    @@mb_cb3d_is_on_wall : Void* = Pointer(Void).null
-    @@mb_cb3d_is_on_ceiling : Void* = Pointer(Void).null
+  module CharacterBody3DHandcraftedBinds
+    @@mb_cb3d_is_on_wall : UInt64 = 0_u64
+    @@mb_cb3d_is_on_ceiling : UInt64 = 0_u64
 
+    @[AlwaysInline]
+    def self.mb_cb3d_is_on_wall : Void*
+      addr = @@mb_cb3d_is_on_wall
+      return Pointer(Void).new(addr) if addr != 0_u64
+      ptr = ::Godot::Bridge.get_method_bind("CharacterBody3D", "is_on_wall", 36873697_i64)
+      @@mb_cb3d_is_on_wall = ptr.address.to_u64 unless ptr.null?
+      ptr
+    end
+
+    @[AlwaysInline]
+    def self.mb_cb3d_is_on_ceiling : Void*
+      addr = @@mb_cb3d_is_on_ceiling
+      return Pointer(Void).new(addr) if addr != 0_u64
+      ptr = ::Godot::Bridge.get_method_bind("CharacterBody3D", "is_on_ceiling", 36873697_i64)
+      @@mb_cb3d_is_on_ceiling = ptr.address.to_u64 unless ptr.null?
+      ptr
+    end
+  end
+
+  class CharacterBody3D < PhysicsBody3D
     @velocity : Vector3 = Vector3.new
     @up_direction : Vector3 = Vector3.new(0.0_f32, 1.0_f32, 0.0_f32)
     @floor_snap_length : Float64 = 0.1
@@ -31,11 +51,8 @@ module Godot
     def is_on_wall : Bool
       if !@pointer.null?
         begin
-          if @@mb_cb3d_is_on_wall.null?
-            @@mb_cb3d_is_on_wall = Bridge.get_method_bind("CharacterBody3D", "is_on_wall", 36873697_i64)
-          end
           res = 0_u8
-          Bridge.ptrcall(@@mb_cb3d_is_on_wall, @pointer, Pointer(Pointer(Void)).null, pointerof(res).as(Void*))
+          Bridge.ptrcall(CharacterBody3DHandcraftedBinds.mb_cb3d_is_on_wall, @pointer, Pointer(Pointer(Void)).null, pointerof(res).as(Void*))
           res != 0_u8
         rescue
           false
@@ -56,11 +73,8 @@ module Godot
     def is_on_ceiling : Bool
       if !@pointer.null?
         begin
-          if @@mb_cb3d_is_on_ceiling.null?
-            @@mb_cb3d_is_on_ceiling = Bridge.get_method_bind("CharacterBody3D", "is_on_ceiling", 36873697_i64)
-          end
           res = 0_u8
-          Bridge.ptrcall(@@mb_cb3d_is_on_ceiling, @pointer, Pointer(Pointer(Void)).null, pointerof(res).as(Void*))
+          Bridge.ptrcall(CharacterBody3DHandcraftedBinds.mb_cb3d_is_on_ceiling, @pointer, Pointer(Pointer(Void)).null, pointerof(res).as(Void*))
           res != 0_u8
         rescue
           false

@@ -8,19 +8,60 @@ module Godot
 
     @[ThreadLocal]
     class_property constructed_ptr : Void* = Pointer(Void).null
+
+    @@no_order_finalizer : LibGC::Finalizer? = nil
+
+    @[AlwaysInline]
+    def self.no_order_finalizer : LibGC::Finalizer
+      @@no_order_finalizer ||= ->(obj : Void*, _cd : Void*) : Nil {
+        obj.as(::Godot::RefCounted)._finalize_unrefs_no_order!
+        nil
+      }
+    end
+
+    @@mb_ref_init_ref : UInt64 = 0_u64
+    @@mb_ref_reference : UInt64 = 0_u64
+    @@mb_ref_unreference : UInt64 = 0_u64
+    @@mb_ref_get_reference_count : UInt64 = 0_u64
+
+    @[AlwaysInline]
+    def self.mb_ref_init_ref : Void*
+      addr = @@mb_ref_init_ref
+      return Pointer(Void).new(addr) if addr != 0_u64
+      ptr = ::Godot::Bridge.get_method_bind("RefCounted", "init_ref", 2240911060_i64)
+      @@mb_ref_init_ref = ptr.address.to_u64 unless ptr.null?
+      ptr
+    end
+
+    @[AlwaysInline]
+    def self.mb_ref_reference : Void*
+      addr = @@mb_ref_reference
+      return Pointer(Void).new(addr) if addr != 0_u64
+      ptr = ::Godot::Bridge.get_method_bind("RefCounted", "reference", 2240911060_i64)
+      @@mb_ref_reference = ptr.address.to_u64 unless ptr.null?
+      ptr
+    end
+
+    @[AlwaysInline]
+    def self.mb_ref_unreference : Void*
+      addr = @@mb_ref_unreference
+      return Pointer(Void).new(addr) if addr != 0_u64
+      ptr = ::Godot::Bridge.get_method_bind("RefCounted", "unreference", 2240911060_i64)
+      @@mb_ref_unreference = ptr.address.to_u64 unless ptr.null?
+      ptr
+    end
+
+    @[AlwaysInline]
+    def self.mb_ref_get_reference_count : Void*
+      addr = @@mb_ref_get_reference_count
+      return Pointer(Void).new(addr) if addr != 0_u64
+      ptr = ::Godot::Bridge.get_method_bind("RefCounted", "get_reference_count", 3905245786_i64)
+      @@mb_ref_get_reference_count = ptr.address.to_u64 unless ptr.null?
+      ptr
+    end
   end
 
   class RefCounted < Object
-    @@mb_ref_init_ref : Void* = Pointer(Void).null
-    @@mb_ref_reference : Void* = Pointer(Void).null
-    @@mb_ref_unreference : Void* = Pointer(Void).null
-    @@mb_ref_get_reference_count : Void* = Pointer(Void).null
-
-    @@_no_order_finalizer : LibGC::Finalizer = ->(obj : Void*, _cd : Void*) {
-      obj.as(::Godot::RefCounted)._finalize_unrefs_no_order!
-      nil
-    }
-
     @_ref_initialized : Bool = false
     @_owned_refs : Int32 = 0
     @_is_extension_self : Bool = false
@@ -39,7 +80,7 @@ module Godot
     private def _ensure_no_order_finalizer! : Void
       return if @_finalizer_registered || @_is_extension_self
       @_finalizer_registered = true
-      LibGC.register_finalizer_no_order(self.as(Void*), @@_no_order_finalizer, Pointer(Void).null, Pointer(LibGC::Finalizer).null, Pointer(Void*).null)
+      LibGC.register_finalizer_no_order(self.as(Void*), RefCountedTLS.no_order_finalizer, Pointer(Void).null, Pointer(LibGC::Finalizer).null, Pointer(Void*).null)
     end
 
     protected def _after_object_init! : Void
@@ -188,9 +229,9 @@ module Godot
     end
 
     protected def _raw_init_ref : Bool
-      godot_bind(@@mb_ref_init_ref, "RefCounted", "init_ref", 2240911060_i64)
-      return false if @@mb_ref_init_ref.null?
-      godot_ptrcall_bool(@@mb_ref_init_ref, @pointer, Pointer(Pointer(Void)).null)
+      mb = RefCountedTLS.mb_ref_init_ref
+      return false if mb.null?
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
 
     # Returns true for RefCounted subclasses whose raw ClassDB construction should
@@ -226,8 +267,8 @@ module Godot
 
     def reference : Bool
       check_alive!
-      godot_bind(@@mb_ref_reference, "RefCounted", "reference", 2240911060_i64)
-      res = godot_ptrcall_bool(@@mb_ref_reference, @pointer, Pointer(Pointer(Void)).null)
+      mb = RefCountedTLS.mb_ref_reference
+      res = godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
       if res
         @_owned_refs += 1
         _ensure_no_order_finalizer!
@@ -242,11 +283,11 @@ module Godot
 
     def unreference : Bool
       return false if !alive?
-      godot_bind(@@mb_ref_unreference, "RefCounted", "unreference", 2240911060_i64)
+      mb = RefCountedTLS.mb_ref_unreference
       target_ptr = @pointer
       target_id = signal_target_id
       @_owned_refs -= 1 if @_owned_refs > 0
-      should_free = godot_ptrcall_bool(@@mb_ref_unreference, target_ptr, Pointer(Pointer(Void)).null)
+      should_free = godot_ptrcall_bool(mb, target_ptr, Pointer(Pointer(Void)).null)
       if should_free
         inst_id = @instance_id
         @_owned_refs = 0
@@ -270,8 +311,8 @@ module Godot
 
     def get_reference_count : Int64
       check_alive!
-      godot_bind(@@mb_ref_get_reference_count, "RefCounted", "get_reference_count", 3905245786_i64)
-      godot_ptrcall_int(@@mb_ref_get_reference_count, @pointer, Pointer(Pointer(Void)).null)
+      mb = RefCountedTLS.mb_ref_get_reference_count
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
 
     # Safely releases references owned by this RefCounted wrapper, destroying the native
