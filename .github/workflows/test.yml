@@ -2147,6 +2147,11 @@ jobs:
           godot-version: ${{ env.GODOT_VERSION }}
           setup-templates: "true"
 
+      - name: Install Shards Dependencies (for crshader_demo & examples)
+        shell: bash
+        run: |
+          shards install --skip-postinstall
+
       - name: Run Web Compatibility Audits Across All Projects
         shell: bash
         run: |
