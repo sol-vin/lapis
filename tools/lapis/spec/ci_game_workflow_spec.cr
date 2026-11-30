@@ -10,7 +10,7 @@ describe "Lapis Game Composite Action & Reusable Packaging Workflow (WO-040)" do
         ci.working_directory "template"
         ci.entry "src/main.cr"
         ci.godot_version "4.8-rc1"
-        ci.crystal_version "1.21.0"
+        ci.crystal_version "1.22.3"
         ci.lapis_ref "4.8-rc1"
         ci.release true
         ci.package_game true
@@ -27,7 +27,7 @@ describe "Lapis Game Composite Action & Reusable Packaging Workflow (WO-040)" do
       config.working_directory.should eq("template")
       config.entry_point.should eq("src/main.cr")
       config.godot_version.should eq("4.8-rc1")
-      config.crystal_version.should eq("1.21.0")
+      config.crystal_version.should eq("1.22.3")
       config.lapis_ref.should eq("4.8-rc1")
       config.release.should be_true
       config.package_game.should be_true
@@ -144,7 +144,7 @@ describe "Lapis Game Composite Action & Reusable Packaging Workflow (WO-040)" do
 
       wf_inputs = on_node.not_nil!["workflow_call"]["inputs"].as_h
       wf_inputs["lapis-ref"]["default"].as_s.should eq("4.8-rc1")
-      wf_inputs["crystal-version"]["default"].as_s.should eq("1.21.0")
+      wf_inputs["crystal-version"]["default"].as_s.should eq("1.22.3")
 
       jobs = doc["jobs"].as_h
       jobs.has_key?("game-ci").should be_true

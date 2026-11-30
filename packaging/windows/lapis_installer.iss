@@ -279,11 +279,11 @@ begin
 
   // 0: Crystal Compiler & CRYSTAL_ENV
   if HasCrystal and HasCrystalEnv then
-    Desc := 'Crystal Compiler 1.20+ & CRYSTAL_ENV (Verified in PATH)'
+    Desc := 'Crystal Compiler 1.22.3+ & CRYSTAL_ENV (Verified in PATH)'
   else if HasCrystal then
     Desc := 'Configure Crystal Environment & CRYSTAL_ENV (Crystal found; env vars missing)'
   else
-    Desc := 'Install Crystal 1.21 & Configure CRYSTAL_ENV (Required for compiling game libraries)';
+    Desc := 'Install Crystal 1.22.3 & Configure CRYSTAL_ENV (Required for compiling game libraries)';
   PrereqPage.Add(Desc);
   PrereqPage.Values[0] := (not HasCrystal) or (not HasCrystalEnv);
 

@@ -14,11 +14,11 @@ puts "[Spec 1] Verifying compile-time crystal version macros..."
 target_ver = Lapis::Core::ToolChecker::TARGET_CRYSTAL_VERSION
 min_ver = Lapis::Core::ToolChecker::MIN_CRYSTAL_VERSION
 
-if target_ver.empty?
-  abort "ERROR: TARGET_CRYSTAL_VERSION is empty!"
+if target_ver != "1.22.3"
+  abort "ERROR: Expected TARGET_CRYSTAL_VERSION '1.22.3', got '#{target_ver}'"
 end
-if min_ver.empty?
-  abort "ERROR: MIN_CRYSTAL_VERSION is empty!"
+if min_ver != "1.22.3"
+  abort "ERROR: Expected MIN_CRYSTAL_VERSION '1.22.3', got '#{min_ver}'"
 end
 
 puts "  ✓ TARGET_CRYSTAL_VERSION: '#{target_ver}'"
@@ -29,9 +29,9 @@ puts "  ✓ MIN_CRYSTAL_VERSION: '#{min_ver}'"
 # -------------------------------------------------------------
 puts "[Spec 2] Verifying parse_semver..."
 test_cases = [
-  {"1.21.0", {1, 21, 0}},
-  {"1.20.1", {1, 20, 1}},
-  {"Crystal 1.20.0 [57cf7da] (2026-03-01)", {1, 20, 0}},
+  {"1.22.3", {1, 22, 3}},
+  {"1.23.0-dev", {1, 23, 0}},
+  {"Crystal 1.22.3 [3462c07] (2026-11-13)", {1, 22, 3}},
   {"2.0", {2, 0, 0}},
   {"invalid", {0, 0, 0}},
 ]
@@ -66,14 +66,14 @@ puts "  ✓ compare_semver correctly orders versions"
 # [Spec 4] Crystal Version Support Checking
 # -------------------------------------------------------------
 puts "[Spec 4] Verifying crystal_version_supported?..."
-unless Lapis::Core::ToolChecker.crystal_version_supported?("1.20.0", "1.20.0")
-  abort "ERROR: Expected 1.20.0 to be supported against min 1.20.0"
+unless Lapis::Core::ToolChecker.crystal_version_supported?("1.22.3", "1.22.3")
+  abort "ERROR: Expected 1.22.3 to be supported against min 1.22.3"
 end
-unless Lapis::Core::ToolChecker.crystal_version_supported?("1.21.0", "1.20.0")
-  abort "ERROR: Expected 1.21.0 to be supported against min 1.20.0"
+unless Lapis::Core::ToolChecker.crystal_version_supported?("1.23.0-dev", "1.22.3")
+  abort "ERROR: Expected 1.23.0-dev to be supported against min 1.22.3"
 end
-if Lapis::Core::ToolChecker.crystal_version_supported?("1.19.5", "1.20.0")
-  abort "ERROR: Expected 1.19.5 NOT to be supported against min 1.20.0"
+if Lapis::Core::ToolChecker.crystal_version_supported?("1.21.1", "1.22.3")
+  abort "ERROR: Expected 1.21.1 NOT to be supported against min 1.22.3"
 end
 puts "  ✓ crystal_version_supported? enforces minimum thresholds"
 

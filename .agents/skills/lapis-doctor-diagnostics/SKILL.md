@@ -81,7 +81,7 @@ lapis doctor --path examples/basic_demo
     <tr>
       <td>1</td>
       <td><strong>Crystal Compiler</strong></td>
-      <td>Crystal 1.10.0+ (1.20+ recommended)</td>
+      <td>Crystal 1.22.3+</td>
       <td>Executes <code>crystal --version</code>; checks <code>CRYSTAL_PATH</code>. Fix: Install via Scoop/system package manager.</td>
     </tr>
     <tr>

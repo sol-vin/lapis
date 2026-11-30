@@ -9,7 +9,7 @@ describe "Lapis GDExtension Addon Composite Action & Reusable CI Workflow (WO-03
         ci.addon_name "diorite"
         ci.entry "src/diorite/diorite.cr"
         ci.godot_version "4.8-rc1"
-        ci.crystal_version "1.21.0"
+        ci.crystal_version "1.22.3"
         ci.lapis_ref "4.8-rc1"
         ci.platforms "ubuntu-latest", "windows-latest"
         ci.run_specs true
@@ -21,7 +21,7 @@ describe "Lapis GDExtension Addon Composite Action & Reusable CI Workflow (WO-03
       config.addon_name.should eq("diorite")
       config.entry_point.should eq("src/diorite/diorite.cr")
       config.godot_version.should eq("4.8-rc1")
-      config.crystal_version.should eq("1.21.0")
+      config.crystal_version.should eq("1.22.3")
       config.lapis_ref.should eq("4.8-rc1")
       config.os_matrix.should eq(["ubuntu-latest", "windows-latest"])
       config.extra_apt_packages.should eq(["xvfb"])
@@ -119,7 +119,7 @@ describe "Lapis GDExtension Addon Composite Action & Reusable CI Workflow (WO-03
 
       wf_inputs = on_node.not_nil!["workflow_call"]["inputs"].as_h
       wf_inputs["lapis-ref"]["default"].as_s.should eq("4.8-rc1")
-      wf_inputs["crystal-version"]["default"].as_s.should eq("1.21.0")
+      wf_inputs["crystal-version"]["default"].as_s.should eq("1.22.3")
 
       jobs = doc["jobs"].as_h
       jobs.has_key?("addon-ci").should be_true

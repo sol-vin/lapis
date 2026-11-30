@@ -7,7 +7,7 @@ settings:
 badges:
   - type: custom
     label: "Crystal"
-    message: "1.20+"
+    message: "1.22.3+"
     color: "black"
     logo: "crystal"
     url: "https://crystal-lang.org"

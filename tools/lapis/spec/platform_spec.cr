@@ -97,7 +97,7 @@ describe "Lapis Platform-Specific Operations" do
       File.exists?(deps_ps1).should be_true
       content = File.read(deps_ps1)
       content.should contain("$ProgressPreference = \"SilentlyContinue\"")
-      content.should contain("$TargetCrystalVersion = \"1.21.1\"")
+      content.should contain("$TargetCrystalVersion = \"1.22.3\"")
       content.should contain("crystal-$TargetCrystalVersion-windows-x86_64-msvc-unsupported.zip")
       content.should contain("make-4.4.1-without-guile-w32-bin.zip")
       content.should contain("Install-PortableMake")

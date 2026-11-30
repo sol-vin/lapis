@@ -2,7 +2,7 @@
 # Lapis Toolchain - Windows Dependency & Crystal Environment Installer
 # =============================================================================
 # Detects, installs, and registers required dependencies for Lapis on Windows:
-#   - Crystal compiler 1.21.x (crystal.exe + CRYSTAL_ENV & crystal env vars)
+#   - Crystal compiler 1.22.3 (crystal.exe + CRYSTAL_ENV & crystal env vars)
 #   - GNU Make 4.4.1 (make.exe — bundled offline + portable zip fallback)
 #   - MSVC C++ Build Tools & vswhere.exe (vctools — winget + vs_buildtools.exe)
 #   - Git for Windows (git.exe — winget + scoop + portable MinGit zip)
@@ -28,9 +28,9 @@ try {
 } catch {
 }
 
-$TargetCrystalVersion = "1.21.1"
-$FallbackCrystalVersion = "1.21.0"
-$MinCrystalVersion = [version]"1.20.0"
+$TargetCrystalVersion = "1.22.3"
+$FallbackCrystalVersion = "1.22.2"
+$MinCrystalVersion = [version]"1.22.3"
 $CrystalZipUrl = "https://github.com/crystal-lang/crystal/releases/download/$TargetCrystalVersion/crystal-$TargetCrystalVersion-windows-x86_64-msvc-unsupported.zip"
 $CrystalFallbackZipUrl = "https://github.com/crystal-lang/crystal/releases/download/$FallbackCrystalVersion/crystal-$FallbackCrystalVersion-windows-x86_64-msvc-unsupported.zip"
 $CrystalExeUrl = "https://github.com/crystal-lang/crystal/releases/download/$FallbackCrystalVersion/crystal-$FallbackCrystalVersion-windows-x86_64-msvc-unsupported.exe"

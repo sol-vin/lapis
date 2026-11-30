@@ -116,7 +116,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
         with:
@@ -157,7 +157,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
         with:
@@ -197,7 +197,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
         with:
@@ -277,7 +277,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Install Build Dependencies
         run: |
           sudo apt-get update && sudo apt-get install -y lld libgc-dev wget unzip curl
@@ -374,7 +374,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Setup Godot Engine
         continue-on-error: true
         uses: appsinacup/action_setup_godot@main
@@ -483,7 +483,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Setup Godot Engine
         continue-on-error: true
         uses: appsinacup/action_setup_godot@main
@@ -619,7 +619,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Run Test Suites
         shell: bash
         run: |
@@ -656,7 +656,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Run Test Suites
         shell: bash
         run: |
@@ -693,7 +693,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Stage Lapis Engine (Windows)
         shell: bash
         run: |
@@ -1167,7 +1167,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Setup Godot Engine
         continue-on-error: true
         uses: appsinacup/action_setup_godot@main

@@ -56,7 +56,7 @@ module Lapis
         #
         # #### Key Topics & Information
         #
-        # - 1. Crystal Compiler: Version >= 1.20.0
+        # - 1. Crystal Compiler: Version >= 1.22.3
         # - 2. Godot Engine Executable: Target version 4.8-rc1
         # - 3. C++ Bridge Compiler: MinGW-w64 g++, MSVC cl, or clang
         # - 4. Native Debugger: radare2 executable

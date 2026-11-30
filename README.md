@@ -5,8 +5,8 @@
 # Lapis for Crystal
 
 <!-- carbon:badges -->
-[![Crystal](https://img.shields.io/badge/Crystal-1.20+-black.svg?logo=crystal)](https://crystal-lang.org)
-[![Lapis](https://img.shields.io/badge/Lapis-0.6.8-blueviolet.svg)](https://github.com/sol-vin/lapis/releases)
+[![Crystal](https://img.shields.io/badge/Crystal-1.22.3+-black.svg?logo=crystal)](https://crystal-lang.org)
+[![Lapis](https://img.shields.io/badge/Lapis-0.6.9-blueviolet.svg)](https://github.com/sol-vin/lapis/releases)
 [![Godot](https://img.shields.io/badge/Godot-4.8--rc1-blue.svg?logo=godotengine)](https://godotengine.org)
 [![Tests](https://github.com/sol-vin/lapis/actions/workflows/test.yml/badge.svg)](https://github.com/sol-vin/lapis/actions/workflows/test.yml)
 [![Release](https://github.com/sol-vin/lapis/actions/workflows/release.yml/badge.svg)](https://github.com/sol-vin/lapis/actions/workflows/release.yml)
@@ -847,7 +847,7 @@ make docs
 ## Prerequisites & Installation
 
 ### System Dependencies
-- **Crystal Compiler**: 1.20+
+- **Crystal Compiler**: 1.22.3+
 - **radare2**: 5.8+ (native debugger, disassembler, and decompiler)
 - **Godot Engine**: 4.8-rc1+ (Standard build, 64-bit)
 - **C++ Compiler**: GCC (`g++`) or Clang (for compiling the GDExtension loader bridge)

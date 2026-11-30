@@ -10,7 +10,7 @@ inputs:
   crystal-version:
     description: "Crystal compiler version to install"
     required: false
-    default: "1.21.0"
+    default: "1.22.3"
   godot-version:
     description: "Target Godot Engine version (resolved from godot-version.yml or defaults to 4.8-rc1)"
     required: false

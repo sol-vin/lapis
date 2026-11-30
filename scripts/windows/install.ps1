@@ -42,7 +42,7 @@ Write-LapisHeader
 
 # 1. Dependency Resolution & Crystal Environment Configuration
 if (-not $SkipDeps) {
-    Write-LapisLog "INFO" "Verifying prerequisite tools (Crystal 1.21.0, CRYSTAL_ENV, radare2, Make, Git)..."
+    Write-LapisLog "INFO" "Verifying prerequisite tools (Crystal 1.22.3, CRYSTAL_ENV, radare2, Make, Git)..."
     $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path -ErrorAction SilentlyContinue
     $depsScript = if ($scriptDir) { Join-Path $scriptDir "install_deps.ps1" } else { $null }
 

@@ -90,7 +90,7 @@ module Lapis
         #   <tbody>
         #     <tr>
         #       <td><strong>Crystal</strong></td>
-        #       <td>1.20.0 to 1.21.0</td>
+        #       <td>1.22.3+</td>
         #       <td>Primary compiled gameplay language</td>
         #       <td><a href="https://crystal-lang.org/install/">crystal-lang.org/install</a></td>
         #     </tr>
@@ -193,7 +193,7 @@ module Lapis
         # ```text
         # [Doctor] Diagnosing Lapis development environment...
         # Diagnostic Results:
-        #   [✓] Crystal Compiler: Crystal 1.21.0 (2026-07-16)
+        #   [✓] Crystal Compiler: Crystal 1.22.3 (2026-11-13)
         #   [✓] Godot Engine: C:\Users\Dev\Documents\libgodot\godot.exe (v4.8.beta1.official)
         #   [✓] C++ Bridge Compiler: g++ (g++ (GCC) 15.2.0)
         #   [✓] Native Debugger (radare2): radare2 6.2.2 [native decompiler: pdc]
@@ -214,7 +214,7 @@ module Lapis
         #
         # #### Common Pitfalls & Safety Caveats
         #
-        # - **Warning**: Running with Crystal < 1.20.0 will cause compilation errors due to missing ExecutionContext APIs.
+        # - **Warning**: Running with Crystal < 1.22.3 is unsupported by Lapis doctor and shard constraints.
         # - **Warning**: Missing g++ on Windows: ensure MinGW-w64 is in your system PATH (test with `g++ --version`).
         # - **Warning**: Godot binary mismatch: Lapis targets Godot 4.8-rc1; using 4.2 or 4.3 will trigger GDExtension ABI incompatibilities.
         #

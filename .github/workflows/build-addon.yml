@@ -22,7 +22,7 @@ on:
         description: "Crystal compiler version to install"
         required: false
         type: string
-        default: "1.21.0"
+        default: "1.22.3"
       godot-version:
         description: "Target Godot Engine version (resolved from godot-version.yml or defaults to 4.8-rc1)"
         required: false
@@ -123,7 +123,7 @@ jobs:
           working-directory: ${{ inputs.working-directory || '.' }}
           addon-name: ${{ inputs.addon-name || '' }}
           entry-point: ${{ inputs.entry-point || '' }}
-          crystal-version: ${{ inputs.crystal-version || '1.21.0' }}
+          crystal-version: ${{ inputs.crystal-version || '1.22.3' }}
           godot-version: ${{ inputs.godot-version || '' }}
           release: ${{ inputs.release && 'true' || 'false' }}
           run-specs: ${{ (inputs.run-specs == false) && 'false' || 'true' }}
