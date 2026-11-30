@@ -14,6 +14,7 @@ module Lapis
       @run_specs : Bool = true
       @run_headless : Bool = true
       @run_benchmarks : Bool = true
+      @enable_wasm : Bool = true
       @install_libvlc : String = "auto"
       @os_matrix : Array(String) = ["ubuntu-latest", "windows-latest", "macos-latest"]
       @extra_apt_packages : Array(String) = [] of String
@@ -69,6 +70,11 @@ module Lapis
         self
       end
 
+      def enable_wasm(value : Bool = true) : self
+        @enable_wasm = value
+        self
+      end
+
       def install_libvlc(value : String | Bool) : self
         @install_libvlc = value.is_a?(Bool) ? (value ? "true" : "false") : value
         self
@@ -106,6 +112,7 @@ module Lapis
           run_specs: @run_specs,
           run_headless: @run_headless,
           run_benchmarks: @run_benchmarks,
+          enable_wasm: @enable_wasm,
           install_libvlc: @install_libvlc,
           os_matrix: @os_matrix,
           extra_apt_packages: @extra_apt_packages,
@@ -137,6 +144,8 @@ module Lapis
       @package_game : Bool = true
       @embed_pck : Bool = true
       @portable : Bool = false
+      @enable_wasm : Bool = true
+      @package_web : Bool = true
       @run_specs : Bool = true
       @run_headless : Bool = true
       @run_benchmarks : Bool = true
@@ -195,6 +204,16 @@ module Lapis
         self
       end
 
+      def enable_wasm(value : Bool = true) : self
+        @enable_wasm = value
+        self
+      end
+
+      def package_web(value : Bool = true) : self
+        @package_web = value
+        self
+      end
+
       def run_specs(value : Bool = true) : self
         @run_specs = value
         self
@@ -247,6 +266,8 @@ module Lapis
           package_game: @package_game,
           embed_pck: @embed_pck,
           portable: @portable,
+          enable_wasm: @enable_wasm,
+          package_web: @package_web,
           run_specs: @run_specs,
           run_headless: @run_headless,
           run_benchmarks: @run_benchmarks,

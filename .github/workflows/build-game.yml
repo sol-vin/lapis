@@ -58,6 +58,16 @@ on:
         required: false
         type: boolean
         default: false
+      enable-wasm:
+        description: "Cross-compile WebAssembly (wasm32) side module and verify V8 validation"
+        required: false
+        type: boolean
+        default: true
+      package-web:
+        description: "Export playable HTML5 / WebGL distribution bundle (.zip)"
+        required: false
+        type: boolean
+        default: true
       run-specs:
         description: "Run crystal spec unit test suite"
         required: false
@@ -96,6 +106,7 @@ on:
     paths:
       - ".github/actions/build-lapis-game/**"
       - ".github/actions/setup-lapis/**"
+      - ".github/actions/setup-lapis-wasm/**"
       - ".github/workflows/build-game.yml"
       - "template/**"
       - "tools/lapis/src/ci/**"
@@ -212,3 +223,174 @@ jobs:
             echo "| Target Engine | Passed | \`$GODOT_VER\` |" >> "$GITHUB_STEP_SUMMARY"
             echo "| Export Presets | Passed | \`export_presets.cfg\` validated |" >> "$GITHUB_STEP_SUMMARY"
           fi
+
+  wasm-build:
+    name: Lapis Game WebAssembly Build (wasm32)
+    if: inputs.enable-wasm != false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Game Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve Project & Stage Lapis Actions
+        id: resolve
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK_DIR="${{ inputs.working-directory || '.' }}"
+          if [ "$WORK_DIR" = "." ] && [ -f "src/libgodot.cr" ] && [ -d "template" ] && [ -f "template/project.godot" ]; then
+            WORK_DIR="template"
+          fi
+          GODOT_VER="${{ inputs.godot-version }}"
+          if [ -z "$GODOT_VER" ] && [ -f "$WORK_DIR/godot-version.yml" ]; then
+            GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' "$WORK_DIR/godot-version.yml" | tr -d '\r\n[:space:]')
+          fi
+          if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
+            GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' "godot-version.yml" | tr -d '\r\n[:space:]')
+          fi
+          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-rc1"
+
+          echo "work_dir=$WORK_DIR" >> "$GITHUB_OUTPUT"
+          echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
+
+          if [ ! -f ".github/actions/setup-lapis-wasm/action.yml" ]; then
+            LAPIS_REF="${{ inputs.lapis-ref || '4.8-rc1' }}"
+            STAGE_TMP="$RUNNER_TEMP/lapis-wasm-actions"
+            rm -rf "$STAGE_TMP"
+            git clone --depth 1 --branch "$LAPIS_REF" https://github.com/sol-vin/lapis.git "$STAGE_TMP" 2>/dev/null || \
+              git clone --depth 1 --branch "${GODOT_VER}_wasm" https://github.com/sol-vin/lapis.git "$STAGE_TMP" 2>/dev/null || \
+              git clone --depth 1 --branch "4.8-rc1_wasm" https://github.com/sol-vin/lapis.git "$STAGE_TMP" 2>/dev/null || \
+              git clone --depth 1 https://github.com/sol-vin/lapis.git "$STAGE_TMP"
+            mkdir -p .github/actions
+            cp -r "$STAGE_TMP/.github/actions/setup-lapis-wasm" .github/actions/setup-lapis-wasm
+            if [ ! -f "$WORK_DIR/lib/lapis/src/lapis.cr" ] && [ ! -f "src/lapis.cr" ]; then
+              mkdir -p "$WORK_DIR/lib"
+              cp -r "$STAGE_TMP" "$WORK_DIR/lib/lapis"
+            fi
+            echo "staged=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Host Crystal Compiler
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: ${{ inputs.crystal-version || '1.22.3' }}
+
+      - name: Build Lapis CLI Toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK_DIR="${{ steps.resolve.outputs.work_dir }}"
+          sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
+          sudo apt-get update -qq
+          sudo apt-get install -qy libgc-dev build-essential zip unzip
+          mkdir -p bin
+          if [ -f "tools/lapis/src/lapis.cr" ]; then
+            shards install --skip-postinstall || true
+            crystal build tools/lapis/src/lapis.cr -o bin/lapis --no-debug
+          elif [ -f "$WORK_DIR/lib/lapis/tools/lapis/src/lapis.cr" ]; then
+            (cd "$WORK_DIR/lib/lapis" && (shards install --skip-postinstall || true))
+            crystal build "$WORK_DIR/lib/lapis/tools/lapis/src/lapis.cr" -o bin/lapis --no-debug
+          fi
+          chmod +x bin/lapis
+          echo "$(pwd)/bin" >> "$GITHUB_PATH"
+
+      - name: Setup Godot Engine (for HTML5 PCK Export)
+        if: inputs.package-web != false
+        continue-on-error: true
+        uses: appsinacup/action_setup_godot@main
+        with:
+          repo: godotengine/godot-builds
+          version: ${{ steps.resolve.outputs.godot_version }}
+          enable_cache: true
+
+      - name: Stage Headless Godot Binary
+        if: inputs.package-web != false
+        shell: bash
+        run: |
+          GODOT_VER="${{ steps.resolve.outputs.godot_version }}"
+          if [ -n "${GODOT4:-}" ] && [ -f "$GODOT4" ]; then
+            cp "$GODOT4" ./godot
+          elif [ -n "${GODOT4_BIN:-}" ] && [ -f "$GODOT4_BIN" ]; then
+            cp "$GODOT4_BIN" ./godot
+          elif command -v godot >/dev/null 2>&1; then
+            cp "$(command -v godot)" ./godot
+          else
+            if ! wget -q "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -O godot.zip; then
+              wget -q "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -O godot.zip
+            fi
+            unzip -q godot.zip
+            found_bin=$(find . -maxdepth 2 -name "Godot_v*linux.x86_64*" -o -name "godot.linuxbsd.*" | head -n 1)
+            mv "$found_bin" ./godot
+            rm -f godot.zip
+          fi
+          chmod +x ./godot
+          echo "$(pwd)" >> "$GITHUB_PATH"
+
+      - name: Setup Lapis WebAssembly Toolchain
+        uses: ./.github/actions/setup-lapis-wasm
+        with:
+          working-directory: ${{ steps.resolve.outputs.work_dir }}
+          crystal-version: ${{ inputs.crystal-version || '1.22.3' }}
+          godot-version: ${{ steps.resolve.outputs.godot_version }}
+          setup-templates: ${{ (inputs.package-web == false) && 'false' || 'true' }}
+
+      - name: Audit, Cross-Compile & Validate WebAssembly Target
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK_DIR="${{ steps.resolve.outputs.work_dir }}"
+          GAME_NAME="${{ inputs.game-name }}"
+          REL_FLAG="${{ inputs.release && '-r' || '-r' }}"
+
+          ./bin/lapis analyze --web-check -p "$WORK_DIR"
+          if [ "${{ (inputs.package-web == false) && 'false' || 'true' }}" = "true" ]; then
+            if [ -n "$GAME_NAME" ]; then
+              ./bin/lapis package web -p "$WORK_DIR" -n "$GAME_NAME" $REL_FLAG
+            else
+              ./bin/lapis package web -p "$WORK_DIR" $REL_FLAG
+            fi
+            test -f "$WORK_DIR/dist/web/index.html"
+            grep -q "__lapisBrowserShimsInstalled" "$WORK_DIR/dist/web/index.html"
+          else
+            ./bin/lapis build web -p "$WORK_DIR" $REL_FLAG
+          fi
+
+          WASM_FILE="$WORK_DIR/addons/crystal_integration/bin/web/game.wasm"
+          node -e "
+            const fs = require('fs');
+            const buf = fs.readFileSync('$WASM_FILE');
+            if (!WebAssembly.validate(buf)) throw new Error('Invalid WebAssembly module: $WASM_FILE');
+            const mod = new WebAssembly.Module(buf);
+            const exps = WebAssembly.Module.exports(mod).map(e => e.name);
+            if (!exps.includes('crystal_library_init') && !exps.includes('_crystal_library_init')) {
+              throw new Error('Missing crystal_library_init export');
+            }
+            const mb = (buf.length / (1024 * 1024)).toFixed(2);
+            console.log('Validated ' + '$WASM_FILE' + ' (' + mb + ' MB)');
+            if (process.env.GITHUB_STEP_SUMMARY) {
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+                '### WebAssembly (wasm32) Game CI Summary\n\n' +
+                '| Check | Status | Details |\n| :--- | :---: | :--- |\n' +
+                '| Target | Passed | \`wasm32-unknown-emscripten\` (\`SIDE_MODULE=2\`) |\n' +
+                '| Binary Size | Passed | \`' + mb + ' MB\` |\n' +
+                '| V8 Validation | Passed | \`WebAssembly.validate\` + \`crystal_library_init\` verified |\n');
+            }
+          "
+
+      - name: Upload HTML5 / WebAssembly Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lapis-game-web
+          path: |
+            ${{ steps.resolve.outputs.work_dir }}/dist/*.zip
+            ${{ steps.resolve.outputs.work_dir }}/addons/crystal_integration/bin/web/game.wasm
+          if-no-files-found: warn
+
+      - name: Cleanup Staged Composite Action
+        if: always() && steps.resolve.outputs.staged == 'true'
+        shell: bash
+        run: |
+          rm -rf .github/actions/setup-lapis-wasm

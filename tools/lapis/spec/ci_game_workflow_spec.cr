@@ -68,6 +68,21 @@ describe "Lapis Game Composite Action & Reusable Packaging Workflow (WO-040)" do
       report.project_audit.export_platforms.should contain("Linux")
       report.project_audit.export_platforms.should contain("macOS")
       report.project_audit.export_platforms.should contain("Android")
+      report.project_audit.export_platforms.should contain("Web")
+    end
+
+    it "supports WebAssembly enable_wasm and package_web options in GamePipelineBuilder" do
+      cfg = Lapis::CI.game_pipeline do |ci|
+        ci.lapis_ref "4.8-rc1_wasm"
+        ci.enable_wasm false
+        ci.package_web false
+      end
+      cfg.enable_wasm.should be_false
+      cfg.package_web.should be_false
+      yaml_str = Lapis::CI::ActionGenerator.render_game_caller_workflow(cfg)
+      parsed = YAML.parse(yaml_str)
+      parsed["jobs"]["lapis-game-ci"]["with"]["enable-wasm"].as_bool.should be_false
+      parsed["jobs"]["lapis-game-ci"]["with"]["package-web"].as_bool.should be_false
     end
 
     it "renders valid caller workflow YAML for downstream Lapis games" do

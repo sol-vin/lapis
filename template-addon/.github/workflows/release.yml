@@ -1210,14 +1210,84 @@ jobs:
           name: release-windows-artifacts
           path: bin/windows/
 
+  package-web-release:
+    name: Package Addon WebAssembly Release
+    needs: [init-release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Stage Lapis Engine & WASM Action
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}"
+          if [ ! -f "lib/lapis/src/lapis.cr" ]; then
+            mkdir -p lib
+            git clone --depth 1 --branch "${GODOT_VER}_wasm" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+              git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+              git clone --depth 1 --branch "4.8-rc1_wasm" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+              git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
+          fi
+          if [ ! -f ".github/actions/setup-lapis-wasm/action.yml" ] && [ -d "lib/lapis/.github/actions/setup-lapis-wasm" ]; then
+            mkdir -p .github/actions
+            cp -r lib/lapis/.github/actions/setup-lapis-wasm .github/actions/setup-lapis-wasm
+          fi
+
+      - name: Install Host Crystal & Build Lapis CLI
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: 1.22.3
+
+      - name: Compile Lapis CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
+          sudo apt-get update -qq
+          sudo apt-get install -qy libgc-dev build-essential zip unzip
+          mkdir -p bin
+          (cd lib/lapis && (shards install --skip-postinstall || true))
+          crystal build --release lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis
+          chmod +x bin/lapis
+
+      - name: Setup Lapis WebAssembly Toolchain
+        uses: ./.github/actions/setup-lapis-wasm
+        with:
+          godot-version: ${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}
+          setup-templates: "false"
+
+      - name: Build & Package Addon WebAssembly Release Zip
+        shell: bash
+        run: |
+          set -euo pipefail
+          ADDON_NAME="${{ needs.init-release.outputs.addon_name }}"
+          mkdir -p bin/web_release
+          ./bin/lapis build web -p . -r -s lib/lapis/src
+          ./bin/lapis package addon -p . -n "$ADDON_NAME" --platform web -o "bin/web_release/${ADDON_NAME}-web.zip"
+          WASM_FILE=$(find addons bin -name "game.wasm" 2>/dev/null | head -n 1)
+          node -e "
+            const fs = require('fs');
+            const buf = fs.readFileSync('$WASM_FILE');
+            if (!WebAssembly.validate(buf)) throw new Error('Invalid addon game.wasm');
+          "
+
+      - name: Upload Addon WebAssembly Release Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-web-artifacts
+          path: bin/web_release/
+
   # =========================================================================
   # COLUMN 5: UNIFIED RELEASE FINALIZATION & PUBLICATION
   # =========================================================================
 
   finalize-release:
     name: Finalize & Publish Unified Release
-    needs: [init-release, package-windows-release, package-linux-release, package-macos-release, build-android]
-    if: always() && !cancelled() && (needs.package-windows-release.result == 'success' || needs.package-linux-release.result == 'success' || needs.package-macos-release.result == 'success')
+    needs: [init-release, package-windows-release, package-linux-release, package-macos-release, build-android, package-web-release]
+    if: always() && !cancelled() && (needs.package-windows-release.result == 'success' || needs.package-linux-release.result == 'success' || needs.package-macos-release.result == 'success' || needs.package-web-release.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -1247,6 +1317,13 @@ jobs:
           name: release-macos-artifacts
           path: staging/macos
 
+      - name: Download WebAssembly Artifacts
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: release-web-artifacts
+          path: staging/web
+
       - name: Collect & Stage All Release Files
         shell: bash
         run: |
@@ -1255,11 +1332,12 @@ jobs:
           [ -d "staging/windows" ] && cp -r staging/windows/* "$DIST_DIR/" 2>/dev/null || true
           [ -d "staging/linux" ] && cp -r staging/linux/* "$DIST_DIR/" 2>/dev/null || true
           [ -d "staging/macos" ] && cp -r staging/macos/* "$DIST_DIR/" 2>/dev/null || true
+          [ -d "staging/web" ] && cp -r staging/web/* "$DIST_DIR/" 2>/dev/null || true
 
           # Create Universal Addon Archive merging all platform binaries
           ADDON_NAME="${{ needs.init-release.outputs.addon_name }}"
           if [ -d "addons" ]; then
-            for pzip in "$DIST_DIR/${ADDON_NAME}-windows.zip" "$DIST_DIR/${ADDON_NAME}-linux.zip" "$DIST_DIR/${ADDON_NAME}-macos.zip"; do
+            for pzip in "$DIST_DIR/${ADDON_NAME}-windows.zip" "$DIST_DIR/${ADDON_NAME}-linux.zip" "$DIST_DIR/${ADDON_NAME}-macos.zip" "$DIST_DIR/${ADDON_NAME}-web.zip"; do
               [ -f "$pzip" ] && unzip -q -o "$pzip" 2>/dev/null || true
             done
             zip -r "$DIST_DIR/${ADDON_NAME}-universal.zip" addons 2>/dev/null || true
@@ -1299,6 +1377,7 @@ jobs:
           - **`${ADDON_NAME}-windows.zip`**: Optimized GDExtension bundle for **Windows (x86_64)**.
           - **`${ADDON_NAME}-linux.zip`**: Optimized GDExtension bundle for **Linux (x86_64)**.
           - **`${ADDON_NAME}-macos.zip`**: Optimized GDExtension bundle for **macOS**.
+          - **`${ADDON_NAME}-web.zip`**: WebAssembly (`wasm32` `SIDE_MODULE=2`) GDExtension bundle for HTML5 / WebGL 2.0 exports.
 
           ### 🔧 Engine Compatibility
           - **Target Godot Engine**: `${GODOT_VER}`

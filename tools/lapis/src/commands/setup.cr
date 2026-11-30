@@ -517,6 +517,41 @@ CPP
         end
       end
 
+      def self.ensure_wasm_deps_cached(target_version : String = Core::GodotFinder::EMBEDDED_GODOT_VERSION, force : Bool = false) : Bool
+        cache_base = Core::Env.windows? ? Path.new(ENV["LOCALAPPDATA"]? || Path.home.join("AppData/Local").to_s) : Path.home.join(".cache")
+        dest_root = cache_base.join("lapis", "wasm-deps")
+        required = [
+          "nothreads/libgc.a",
+          "nothreads/libpcre2-8.a",
+          "nothreads/libz.a",
+          "threads/libpcre2-8.a",
+          "threads/libz.a",
+        ]
+        if !force && required.all? { |rel| File.exists?(dest_root.join(rel)) && File.size(dest_root.join(rel)) > 64 }
+          return true
+        end
+
+        refs = [
+          ENV["LAPIS_REF"]?,
+          "#{target_version}_wasm",
+          target_version,
+          "4.8-rc1_wasm",
+          "4.8-rc1",
+        ].compact.map(&.strip).reject(&.empty?).uniq
+
+        Core::Logger.step("SetupWeb", "Fetching prebuilt WebAssembly runtime archives into #{dest_root}...")
+        required.each do |rel|
+          dest_file = dest_root.join(rel)
+          FileUtils.mkdir_p(dest_file.parent) unless Dir.exists?(dest_file.parent)
+          fetched = refs.any? do |ref|
+            url = "https://raw.githubusercontent.com/sol-vin/lapis/#{ref}/rsrc/web/#{rel}"
+            download_to_file(url, dest_file) && File.exists?(dest_file) && File.size(dest_file) > 64
+          end
+          return false unless fetched
+        end
+        true
+      end
+
       def self.run(args : Array(String)) : Int32
         if args.includes?("-h") || args.includes?("--help")
           print_help
@@ -574,20 +609,19 @@ CPP
           return tpl_res if tpl_res != 0
 
           if force || tc.nothreads_deps_dir.nil? || tc.threads_deps_dir.nil?
-            if Core::Env.windows?
+            if Core::Env.windows? && File.exists?(root.join("scripts/build_wasm_deps.ps1"))
               ps_script = root.join("scripts/build_wasm_deps.ps1")
-              if File.exists?(ps_script)
-                Core::Logger.step("SetupWeb", "Building WebAssembly static runtime archives (libgc.a & libpcre2-8.a)...")
-                status = Core::ProcessRunner.run("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_script.to_s])
-                return status.exit_code? || 1 unless status.success?
-              end
-            else
+              Core::Logger.step("SetupWeb", "Building WebAssembly static runtime archives (libgc.a & libpcre2-8.a)...")
+              status = Core::ProcessRunner.run("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_script.to_s])
+              return status.exit_code? || 1 unless status.success?
+            elsif !Core::Env.windows? && File.exists?(root.join("scripts/build_wasm_deps.sh"))
               sh_script = root.join("scripts/build_wasm_deps.sh")
-              if File.exists?(sh_script)
-                Core::Logger.step("SetupWeb", "Building WebAssembly static runtime archives (libgc.a & libpcre2-8.a)...")
-                status = Core::ProcessRunner.run("bash", [sh_script.to_s])
-                return status.exit_code? || 1 unless status.success?
-              end
+              Core::Logger.step("SetupWeb", "Building WebAssembly static runtime archives (libgc.a & libpcre2-8.a)...")
+              status = Core::ProcessRunner.run("bash", [sh_script.to_s])
+              return status.exit_code? || 1 unless status.success?
+            elsif !ensure_wasm_deps_cached(target_version, force)
+              Core::Logger.error("Failed to provision WebAssembly static runtime archives (libgc.a & libpcre2-8.a).")
+              return 1
             end
           else
             Core::Logger.info("WebAssembly static runtime archives already present in #{tc.nothreads_deps_dir.not_nil!.parent}. Use --force to rebuild.")

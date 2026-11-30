@@ -781,6 +781,10 @@ macos.debug.arm64 = "res://addons/#{slug}/bin/crystal_bridge.dylib"
 macos.release.arm64 = "res://addons/#{slug}/bin/crystal_bridge.dylib"
 macos.debug.x86_64 = "res://addons/#{slug}/bin/crystal_bridge.dylib"
 macos.release.x86_64 = "res://addons/#{slug}/bin/crystal_bridge.dylib"
+web.debug.wasm32 = "res://addons/#{slug}/bin/web/game.wasm"
+web.release.wasm32 = "res://addons/#{slug}/bin/web/game.wasm"
+web.debug.threads.wasm32 = "res://addons/#{slug}/bin/web/game.wasm"
+web.release.threads.wasm32 = "res://addons/#{slug}/bin/web/game.wasm"
 
 [dependencies]
 macos.debug = { "res://addons/#{slug}/bin/game.dylib": "" }
@@ -835,7 +839,7 @@ YAML
           File.write(addon_dir.join("src/main.cr"), <<-CR
 require "lapis"
 
-{% unless flag?(:release) %}
+{% unless flag?(:release) || flag?(:no_testing) || flag?(:wasm) || flag?(:web) %}
   require "../spec/editor/**"
 {% end %}
 

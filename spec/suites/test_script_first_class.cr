@@ -5,7 +5,7 @@
 include Lapis::Test
 
 
-{% if flag?(:release) %}
+{% if flag?(:release) || flag?(:no_editor) || flag?(:wasm) || flag?(:web) %}
 test_suite "ScriptFirstClass" do
   test "Editor script integration cleanly stripped in release mode" do
     class_db = Godot::ClassDB.new(Godot::ClassDB.singleton_ptr)

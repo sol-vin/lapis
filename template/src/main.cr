@@ -3,9 +3,9 @@ require "./**"
 
 include Godot
 
-# In non-release builds, load in-editor test suites so they register with Lapis::Test
+# In non-release desktop/editor builds, load in-editor test suites so they register with Lapis::Test
 # and appear in the Crystal Editor Hub (Unit Test Runner tab)
-{% unless flag?(:release) %}
+{% unless flag?(:release) || flag?(:no_testing) || flag?(:wasm) || flag?(:web) %}
   require "../spec/editor/**"
 {% end %}
 

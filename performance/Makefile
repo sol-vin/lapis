@@ -37,7 +37,7 @@ ifeq ($(RELEASE), 1)
 	CRYSTAL_FLAGS += --release
 endif
 
-.PHONY: all game_dll game-dll game_exe game-exe package package_perf package-perf package_game package-game standalone deps bridge extension_list addons run editor run_editor run-editor clean help
+.PHONY: all game_dll game-dll game_exe game-exe web wasm package_web package-web package package_perf package-perf package_game package-game standalone deps bridge extension_list addons run editor run_editor run-editor clean help
 
 all: dirs deps bridge extension_list addons game_dll
 	@echo ===================================================================
@@ -76,6 +76,14 @@ package_game package-game: dirs deps bridge extension_list addons game_dll
 	@echo [Performance] Packaging standalone benchmark game...
 	@$(LAPIS) package game -p . -n "perf" $(if $(filter 1,$(RELEASE)),-r,) $(if $(or $(TARGET_DIR),$(EXPORT_DIR)),-t "$(or $(TARGET_DIR),$(EXPORT_DIR))",) -f
 
+web wasm:
+	@echo [Performance] Cross-compiling performance benchmark to WebAssembly...
+	@$(LAPIS) build web -p . $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-F,) $(if $(filter 1,$(THREADS)),--threads,) -s ../src
+
+package_web package-web:
+	@echo [Performance] Packaging HTML5 / WebAssembly benchmark bundle...
+	@$(LAPIS) package web -p . -n "perf" $(if $(filter 0,$(RELEASE)),,-r) $(if $(or $(TARGET_DIR),$(EXPORT_DIR)),-t "$(or $(TARGET_DIR),$(EXPORT_DIR))",) $(if $(filter 1,$(FORCE)),-f,)
+
 run: all
 	@echo [Performance] Running Performance Stress Benchmark...
 	$(GODOT) --path . $(ARGS)
@@ -99,6 +107,8 @@ help:
 	@echo   make standalone     Package standalone benchmark executable
 	@echo   make package-perf   Package benchmark archive into perf-^<platform^>.zip
 	@echo   make package-game   Package standalone playable game
+	@echo   make web            Cross-compile WebAssembly benchmark module (game.wasm)
+	@echo   make package-web    Package HTML5 / WebGL benchmark bundle
 	@echo   make run            Launch performance benchmark in Godot
 	@echo   make editor         Open performance project in Godot Editor
 	@echo   make run-editor     Launch editor [LOG=...] [QUIT=...] [DEBUG=1]

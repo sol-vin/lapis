@@ -267,6 +267,14 @@ module Lapis
               FileUtils.mkdir_p(dest_bin.join("android/arm64-v8a"))
               FileUtils.cp_r(android_arm.to_s, dest_bin.join("android").to_s)
             end
+          when "web", "wasm"
+            web_candidates = [addon_dir.join("bin/web"), base.join("bin/web"), root.join("bin/web")]
+            if web_src = web_candidates.find { |d| Dir.exists?(d) && !Dir.glob(d.join("*.wasm").to_s.gsub('\\', '/')).empty? }
+              FileUtils.mkdir_p(dest_bin.join("web"))
+              Dir.each_child(web_src) do |wf|
+                safe_copy(web_src.join(wf), dest_bin.join("web", wf)) if wf.ends_with?(".wasm")
+              end
+            end
           end
 
           # Defensively ensure no libgodot engine binaries ever slip into addon archives

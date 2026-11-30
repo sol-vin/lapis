@@ -102,7 +102,7 @@ PLUGIN_DLL       = $(PLUGIN_LIB)
 GAME_DLL         = $(GAME_LIB)
 LIBGODOT_DLL     = $(LIBGODOT_LIB)
 
-.PHONY: all lapis install uninstall bridge plugin test_project test_standalone package_installer package-installer windows_installer windows-installer installer package_tests package-tests package_lapis package-lapis package_deb package-deb package_template package-template package_template_addon package-template-addon package_examples package-examples package_addon package-addon package_all package-all package_release package-release package_perf package-perf package_benchmarks package-benchmarks benchmarks benchmarks_run benchmarks-run package_game package-game package_source package-source new_addon new-addon new_example new-example setup_dev setup-dev run_editor run-editor run_test run-test run_ci_local run-ci-local ci-local ci export_templates export-templates recompile_addons recompile-addons verify_editor verify-editor test_wsl test-wsl report_android report-android examples examples_exe template template_addon perf perf_standalone perf_run perf_editor game_dll game_exe android package_android generate dump_api project_bindings deps addons sync engine spec spec_cli spec-cli test_cli test-cli test tests debug debug_editor debug-editor decompile analyze audit docs run editor clean help
+.PHONY: all lapis install uninstall bridge plugin test_project test_standalone package_installer package-installer windows_installer windows-installer installer package_tests package-tests package_lapis package-lapis package_deb package-deb package_template package-template package_template_addon package-template-addon package_examples package-examples package_addon package-addon package_all package-all package_release package-release package_perf package-perf package_benchmarks package-benchmarks benchmarks benchmarks_run benchmarks-run package_game package-game package_web package-web package_source package-source new_addon new-addon new_example new-example setup_dev setup-dev setup_web setup-web run_editor run-editor run_test run-test run_ci_local run-ci-local ci-local ci ci_wasm ci-wasm test_web test-web wasm web game_web game-web template_web template-web template_addon_web template-addon-web examples_web examples-web perf_web perf-web export_templates export-templates recompile_addons recompile-addons verify_editor verify-editor test_wsl test-wsl report_android report-android examples examples_exe template template_addon perf perf_standalone perf_run perf_editor game_dll game_exe android package_android generate dump_api project_bindings deps addons sync engine spec spec_cli spec-cli test_cli test-cli test tests debug debug_editor debug-editor decompile analyze audit docs run editor clean help
 
 # Compile Lapis CLI toolchain if not present or source changed
 $(LAPIS): $(wildcard tools/lapis/src/**/*.cr) $(wildcard tools/lapis/src/*.cr) $(wildcard tools/lapis/*.yml) $(wildcard src/*.cr) $(wildcard src/lapis/*.cr) $(wildcard src/lapis/**/*.cr) $(wildcard src/libgodot/*.cr) $(wildcard src/libgodot/**/*.cr) $(wildcard src/editor/*.cr) $(wildcard src/editor/**/*.cr) $(wildcard src/bridge/*) $(wildcard template/*) $(wildcard template/**/*) $(wildcard template-addon/*) $(wildcard template-addon/**/*) $(wildcard addons/crystal_integration/*) $(wildcard addons/crystal_integration/*/*) shard.yml godot-version.yml
@@ -207,6 +207,57 @@ perf: dirs deps bridge addons
 perf_standalone: dirs deps bridge addons
 	@echo [Performance] Building standalone performance benchmark executable...
 	$(MAKE) -C performance standalone RELEASE=$(RELEASE)
+
+# Provision WebAssembly toolchain & Godot web_dlink export templates
+setup_web setup-web: $(LAPIS)
+	@echo [SetupWeb] Provisioning WebAssembly runtime archives and Godot web_dlink templates...
+	@$(LAPIS) setup web $(if $(VERSION),-v "$(VERSION)",) $(if $(filter 1,$(FORCE)),-f,)
+
+# Cross-compile root Lapis project into a Godot 4.8 SIDE_MODULE=2 game.wasm
+game_web game-web: $(LAPIS)
+	@echo [Web] Cross-compiling root Lapis project to WebAssembly...
+	@$(LAPIS) build web -p . $(if $(filter 1,$(RELEASE)),-r,) $(if $(filter 1,$(FORCE)),-F,) $(if $(filter 1,$(THREADS)),--threads,)
+
+# Cross-compile starter game template to WebAssembly
+template_web template-web: $(LAPIS)
+	@echo [Template:Web] Cross-compiling template project to WebAssembly...
+	$(MAKE) -C template web RELEASE=$(or $(RELEASE),1) FORCE=$(FORCE)
+
+# Cross-compile standalone addon template to WebAssembly
+template_addon_web template-addon-web: $(LAPIS)
+	@echo [TemplateAddon:Web] Cross-compiling template-addon project to WebAssembly...
+	$(MAKE) -C template-addon web RELEASE=$(or $(RELEASE),1) FORCE=$(FORCE)
+
+# Cross-compile all showcase examples in examples/ to WebAssembly
+examples_web examples-web: $(LAPIS)
+	@echo [Examples:Web] Cross-compiling all projects in $(EXAMPLES_DIR) to WebAssembly...
+	@$(LAPIS) build examples --web $(if $(filter 1,$(RELEASE)),-r,-r) $(if $(filter 1,$(FORCE)),-F,)
+
+# Cross-compile performance stress suite to WebAssembly
+perf_web perf-web: $(LAPIS)
+	@echo [Performance:Web] Cross-compiling performance suite to WebAssembly...
+	$(MAKE) -C performance web RELEASE=$(or $(RELEASE),1) FORCE=$(FORCE)
+
+# Build WebAssembly side modules across Lapis, template, template-addon, examples, and performance
+wasm web: game_web template_web template_addon_web examples_web perf_web
+	@echo [Web] All Lapis WebAssembly (wasm32) targets compiled successfully!
+
+# Package playable HTML5 / WebAssembly distribution bundle
+package_web package-web: $(LAPIS)
+	@echo [Package:Web] Packaging HTML5 / WebAssembly distribution...
+	@$(LAPIS) package web -p "$(or $(PROJECT),template)" $(if $(NAME),-n "$(NAME)",) $(if $(filter 0,$(RELEASE)),,-r) $(if $(or $(TARGET_DIR),$(EXPORT_DIR)),-t "$(or $(TARGET_DIR),$(EXPORT_DIR))",) $(if $(or $(OUTPUT),$(ZIP_NAME)),-o "$(or $(OUTPUT),$(ZIP_NAME))",) $(if $(filter 1,$(FORCE)),-f,) $(if $(filter 1,$(THREADS)),--threads,)
+
+# Run end-to-end WebAssembly compatibility audit, builds, and binary verification
+ci_wasm ci-wasm test_web test-web: $(LAPIS)
+	@echo [CI:WASM] Auditing Web compatibility across templates, examples, and performance...
+	@$(LAPIS) analyze --web-check -p template
+	@$(LAPIS) analyze --web-check -p template-addon
+	@$(LAPIS) analyze --web-check -p examples/basic_demo
+	@$(LAPIS) analyze --web-check -p examples/crshader_demo
+	@$(LAPIS) analyze --web-check -p examples/multiplayer_demo
+	@$(LAPIS) analyze --web-check -p performance
+	@$(MAKE) wasm RELEASE=$(or $(RELEASE),1) FORCE=$(FORCE)
+	@echo [CI:WASM] All WebAssembly audits and SIDE_MODULE=2 builds passed!
 
 # Package standalone test suite into tests-<platform>.zip
 package_tests package-tests: test_standalone
@@ -472,6 +523,9 @@ help:
 	@echo     make template_addon         Compile addon starter template: template-addon/
 	@echo     make perf                   Compile performance stress benchmark: performance/
 	@echo     make game_dll               Compile and synchronize game.dll across all targets
+	@echo     make wasm                   Cross-compile WASM side modules across Lapis, templates, examples, perf
+	@echo     make package-web            Package playable HTML5 / WebAssembly bundle [PROJECT=template]
+	@echo     make ci-wasm                Run Web compatibility audit and build all WASM targets
 	@echo     make deps                   Verify and copy runtime DLLs: gc, iconv, pcre2, libgodot
 	@echo     make sync                   Synchronize binaries and addons across consumer projects
 	@echo     make clean                  Remove compiled game and bridge binaries

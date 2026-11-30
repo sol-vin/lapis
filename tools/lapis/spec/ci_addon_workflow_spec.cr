@@ -54,6 +54,23 @@ describe "Lapis GDExtension Addon Composite Action & Reusable CI Workflow (WO-03
       report.manifest_audit.platforms.should contain("windows")
       report.manifest_audit.platforms.should contain("linux")
       report.manifest_audit.platforms.should contain("macos")
+      report.manifest_audit.platforms.should contain("web")
+    end
+
+    it "supports WebAssembly enable_wasm option in AddonPipelineBuilder and validates setup-lapis-wasm action" do
+      cfg = Lapis::CI.addon_pipeline do |ci|
+        ci.lapis_ref "4.8-rc1_wasm"
+        ci.enable_wasm false
+      end
+      cfg.enable_wasm.should be_false
+      yaml_str = Lapis::CI::ActionGenerator.render_caller_workflow(cfg)
+      parsed = YAML.parse(yaml_str)
+      parsed["jobs"]["lapis-addon-ci"]["with"]["enable-wasm"].as_bool.should be_false
+
+      wasm_action = LapisSpecHelper.repo_root.join(".github/actions/setup-lapis-wasm/action.yml")
+      File.exists?(wasm_action).should be_true
+      wasm_doc = YAML.parse(File.read(wasm_action))
+      wasm_doc["runs"]["using"].as_s.should eq("composite")
     end
 
     it "renders valid 5-line caller workflow YAML for downstream addons" do

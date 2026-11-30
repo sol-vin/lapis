@@ -14,6 +14,10 @@ macos.debug.arm64 = "res://addons/crystal_addon/bin/crystal_bridge.dylib"
 macos.release.arm64 = "res://addons/crystal_addon/bin/crystal_bridge.dylib"
 macos.debug.x86_64 = "res://addons/crystal_addon/bin/crystal_bridge.dylib"
 macos.release.x86_64 = "res://addons/crystal_addon/bin/crystal_bridge.dylib"
+web.debug.wasm32 = "res://addons/crystal_addon/bin/web/game.wasm"
+web.release.wasm32 = "res://addons/crystal_addon/bin/web/game.wasm"
+web.debug.threads.wasm32 = "res://addons/crystal_addon/bin/web/game.wasm"
+web.release.threads.wasm32 = "res://addons/crystal_addon/bin/web/game.wasm"
 
 [dependencies]
 macos.debug = { "res://addons/crystal_addon/bin/game.dylib": "" }

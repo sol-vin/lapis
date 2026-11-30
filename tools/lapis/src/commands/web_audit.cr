@@ -146,7 +146,11 @@ module Lapis
         dep_roots = [
           project_dir.join("lib/lapis/rsrc/web"),
           root.join("rsrc/web"),
+          cache_base.join("lapis", "wasm-deps"),
         ]
+        if (env_deps = ENV["LAPIS_WASM_DEPS_DIR"]?) && !env_deps.empty?
+          dep_roots.unshift(Path.new(env_deps).expand)
+        end
         if (global_lp = Core::Env.global_libgodot_path)
           dep_roots << global_lp.join("rsrc/web")
         end
@@ -209,10 +213,35 @@ module Lapis
         end
 
         wasm_flag_re = /\bflag\?\(:(?:wasm|web|emscripten|wasm_side_module)\)/
+        desktop_os_flag_re = /\bflag\?\(:(?:windows|win32|darwin|macos|linux|bsd|android|ios)\)/
+        eval_macro_cond = ->(kw : String, cond : String) : Tuple(Bool, Bool) do
+          if cond.matches?(wasm_flag_re)
+            negated = cond.includes?("!flag?")
+            active_on_web = (kw == "if" || kw == "elsif") ? !negated : negated
+            {true, active_on_web}
+          elsif cond.matches?(desktop_os_flag_re)
+            negated = cond.includes?("!flag?")
+            # Desktop OS flags (:windows, :darwin, :linux, etc.) evaluate to false on wasm32-emscripten
+            active_on_web = (kw == "if" || kw == "elsif") ? negated : !negated
+            {true, active_on_web}
+          else
+            {false, true}
+          end
+        end
+
+        is_engine_repo = Core::Env.is_libgodot_repo?(project_dir)
         scan_roots.each do |sroot|
           next unless Dir.exists?(sroot)
           Dir.glob(sroot.to_s.gsub('\\', '/') + "/**/*.cr").sort.each do |file_str|
             rel = Path.new(file_str).relative_to(project_dir).to_s.gsub('\\', '/') rescue file_str
+            if is_engine_repo
+              next if rel.starts_with?("src/libgodot/debugger/") ||
+                      rel.starts_with?("src/libgodot/editor/") ||
+                      rel.starts_with?("src/editor/") ||
+                      rel == "src/libgodot/c_api.cr" ||
+                      rel == "src/libgodot/instance.cr" ||
+                      rel == "src/libgodot/crash_handler.cr"
+            end
             lines = File.read_lines(file_str) rescue next
             macro_stack = [] of Tuple(Bool, Bool)
             lines.each_with_index do |line, idx|
@@ -221,15 +250,10 @@ module Lapis
 
               if stripped.starts_with?("{%")
                 if m = stripped.match(/^\{\%-?\s*(if|unless)\b(.*?)\%\}/)
-                  kw = m[1]
-                  cond = m[2]
-                  if cond.matches?(wasm_flag_re)
-                    negated = cond.includes?("!flag?")
-                    active_on_web = (kw == "if") ? !negated : negated
-                    macro_stack << {true, active_on_web}
-                  else
-                    macro_stack << {false, true}
-                  end
+                  macro_stack << eval_macro_cond.call(m[1], m[2])
+                elsif m = stripped.match(/^\{\%-?\s*(elsif)\b(.*?)\%\}/)
+                  macro_stack.pop unless macro_stack.empty?
+                  macro_stack << eval_macro_cond.call("elsif", m[2])
                 elsif stripped.matches?(/^\{\%-?\s*else\b/)
                   if !macro_stack.empty?
                     is_wc, act = macro_stack.pop

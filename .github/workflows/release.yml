@@ -2610,14 +2610,119 @@ jobs:
           name: release-macos-artifacts
           path: bin/macos/
 
+  build-wasm:
+    name: Build & Package WebAssembly (wasm32) Release
+    needs: [init-release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Crystal
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: 1.22.3
+
+      - name: Install Shards & Build Lapis CLI
+        shell: bash
+        run: |
+          sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
+          sudo apt-get update -qq
+          sudo apt-get install -qy libgc-dev build-essential zip unzip
+          shards install --skip-postinstall
+          mkdir -p bin
+          crystal build --release tools/lapis/src/lapis.cr -o bin/lapis
+          chmod +x bin/lapis
+
+      - name: Setup Godot Engine (for HTML5 Export)
+        continue-on-error: true
+        uses: appsinacup/action_setup_godot@main
+        with:
+          repo: godotengine/godot-builds
+          version: ${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}
+          enable_cache: true
+
+      - name: Stage Headless Godot Binary
+        shell: bash
+        run: |
+          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}"
+          if [ -n "${GODOT4:-}" ] && [ -f "$GODOT4" ]; then
+            cp "$GODOT4" ./godot
+          elif [ -n "${GODOT4_BIN:-}" ] && [ -f "$GODOT4_BIN" ]; then
+            cp "$GODOT4_BIN" ./godot
+          elif command -v godot >/dev/null 2>&1; then
+            cp "$(command -v godot)" ./godot
+          else
+            if ! wget -q "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -O godot.zip; then
+              wget -q "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -O godot.zip
+            fi
+            unzip -q godot.zip
+            found_bin=$(find . -maxdepth 2 -name "Godot_v*linux.x86_64*" -o -name "godot.linuxbsd.*" | head -n 1)
+            mv "$found_bin" ./godot
+            rm -f godot.zip
+          fi
+          chmod +x ./godot
+
+      - name: Setup Lapis WebAssembly Toolchain
+        uses: ./.github/actions/setup-lapis-wasm
+        with:
+          godot-version: ${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}
+          setup-templates: "true"
+
+      - name: Build & Package Release WebAssembly Deliverables
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p bin/wasm
+
+          ./bin/lapis build web -p template -r
+          ./bin/lapis build web -p template-addon -r
+          ./bin/lapis build examples --web -r
+          ./bin/lapis build web -p performance -r
+
+          ./bin/lapis package web -p template -n template -r -o bin/wasm/template-web.zip
+          ./bin/lapis package web -p performance -n perf -r -o bin/wasm/perf-web.zip
+          ./bin/lapis package web -p examples/basic_demo -n basic-demo -r
+          ./bin/lapis package web -p examples/crshader_demo -n crshader-demo -r
+          ./bin/lapis package web -p examples/multiplayer_demo -n multiplayer-demo -r
+
+          mkdir -p scratch/examples_web_stage
+          for ex in basic_demo crshader_demo multiplayer_demo; do
+            if [ -d "examples/$ex/dist/web" ]; then
+              mkdir -p "scratch/examples_web_stage/$ex"
+              cp -r "examples/$ex/dist/web/." "scratch/examples_web_stage/$ex/"
+            fi
+          done
+          (cd scratch/examples_web_stage && zip -qr "../../bin/wasm/examples-web.zip" .)
+          rm -rf scratch/examples_web_stage
+
+          cp template/addons/crystal_integration/bin/web/game.wasm bin/wasm/template_game.wasm
+          cp template-addon/addons/crystal_addon/bin/web/game.wasm bin/wasm/template_addon_game.wasm
+
+          node - <<'EOF'
+          const fs = require('fs');
+          for (const p of ['bin/wasm/template_game.wasm', 'bin/wasm/template_addon_game.wasm']) {
+            const buf = fs.readFileSync(p);
+            if (!WebAssembly.validate(buf)) throw new Error(`Invalid WASM module: ${p}`);
+          }
+          EOF
+
+      - name: Upload WebAssembly Staging Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-wasm-artifacts
+          path: bin/wasm/
+
   # =========================================================================
   # STAGE 6: FINALIZE RELEASE & DEPLOY DOCS
   # =========================================================================
 
   finalize-release:
     name: Finalize & Publish Unified Release
-    needs: [init-release, package-windows-release, package-linux-release, package-macos-release, build-android]
-    if: always() && !cancelled() && needs.package-windows-release.result == 'success' && needs.package-linux-release.result == 'success' && needs.package-macos-release.result == 'success'
+    needs: [init-release, package-windows-release, package-linux-release, package-macos-release, build-android, build-wasm]
+    if: always() && !cancelled() && needs.package-windows-release.result == 'success' && needs.package-linux-release.result == 'success' && needs.package-macos-release.result == 'success' && needs.build-wasm.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -2654,6 +2759,13 @@ jobs:
         with:
           name: release-macos-artifacts
           path: staging/macos
+
+      - name: Download WebAssembly Artifacts
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: release-wasm-artifacts
+          path: staging/wasm
 
       - name: Package Universal Addon (godot-crystal-addon.zip)
         shell: bash
@@ -2765,6 +2877,12 @@ jobs:
             cp -r "$ANDROID_ARM"/* "$TEMPLATE_DIST/bin/android/arm64-v8a/"
           fi
 
+          # Bundle WebAssembly side module if available
+          if [ -f "staging/wasm/template_game.wasm" ]; then
+            mkdir -p "$TEMPLATE_DIST/addons/crystal_integration/bin/web"
+            cp "staging/wasm/template_game.wasm" "$TEMPLATE_DIST/addons/crystal_integration/bin/web/game.wasm"
+          fi
+
           # Swap shard.release.yml to shard.yml for GitHub release
           if [ -f "$TEMPLATE_DIST/shard.release.yml" ]; then
             cp "$TEMPLATE_DIST/shard.release.yml" "$TEMPLATE_DIST/shard.yml"
@@ -2833,6 +2951,10 @@ jobs:
           fi
 
           # Swap shard.release.yml to shard.yml for GitHub release
+          if [ -f "staging/wasm/template_addon_game.wasm" ]; then
+            mkdir -p "$ADDON_BIN/web"
+            cp "staging/wasm/template_addon_game.wasm" "$ADDON_BIN/web/game.wasm"
+          fi
           if [ -f "$TEMPLATE_ADDON_DIST/shard.release.yml" ]; then
             cp "$TEMPLATE_ADDON_DIST/shard.release.yml" "$TEMPLATE_ADDON_DIST/shard.yml"
             rm -f "$TEMPLATE_ADDON_DIST/shard.release.yml"
@@ -2887,6 +3009,11 @@ jobs:
             [ -f "staging/android/template.apk" ] && cp "staging/android/template.apk" "$DIST_DIR/"
             [ -f "staging/android/test-suite-android.apk" ] && cp "staging/android/test-suite-android.apk" "$DIST_DIR/"
             [ -f "staging/android/perf-android.apk" ] && cp "staging/android/perf-android.apk" "$DIST_DIR/"
+          fi
+
+          # 5b. WebAssembly / HTML5 distribution archives
+          if [ -d "staging/wasm" ]; then
+            find staging/wasm -maxdepth 1 -name "*.zip" -exec cp {} "$DIST_DIR/" \;
           fi
 
           # 6. Generate cryptographic checksums

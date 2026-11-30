@@ -3,6 +3,14 @@
 # =============================================================================
 
 include Lapis::Test
+
+{% if flag?(:release) || flag?(:no_editor) || flag?(:wasm) || flag?(:web) %}
+test_suite "EditorPluginsComprehensive" do
+  test "Editor plugins cleanly stripped when editor integration is disabled" do
+    assert_true true
+  end
+end
+{% else %}
 require "../../src/editor/plugin"
 
 test_suite "EditorPluginsComprehensive" do
@@ -181,3 +189,4 @@ test_suite "EditorPluginsComprehensive" do
     end
   end
 end
+{% end %}

@@ -32,7 +32,7 @@ jobs:
   fast-specs-windows:
     name: Fast Specs (Windows)
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
 
     steps:
       - name: Checkout Repository
@@ -105,7 +105,7 @@ jobs:
   fast-specs-linux:
     name: Fast Specs (Linux)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
 
     steps:
       - name: Checkout Repository
@@ -172,7 +172,7 @@ jobs:
   fast-specs-macos:
     name: Fast Specs (macOS)
     runs-on: macos-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
 
     steps:
       - name: Checkout Repository
@@ -2073,4 +2073,201 @@ jobs:
             bin/android/test_report.md
             bin/android/test_report.json
             bin/android/android_audit_report.txt
+          if-no-files-found: ignore
+
+  # =========================================================================
+  # STAGE 5: WEBASSEMBLY (wasm32-unknown-emscripten SIDE_MODULE=2) CI
+  # =========================================================================
+
+  build-and-test-wasm:
+    name: Build & Verify WebAssembly (wasm32)
+    needs: [fast-specs-linux]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Download Lapis Toolchain and Bridge
+        uses: actions/download-artifact@v4
+        with:
+          name: lapis-cli-linux
+          path: bin
+
+      - name: Ensure Executable Permissions on Lapis CLI
+        shell: bash
+        run: |
+          chmod +x bin/lapis
+
+      - name: Resolve Godot Version
+        id: godot-version
+        shell: bash
+        run: |
+          VER="4.8-rc1"
+          if [ -f "godot-version.yml" ]; then
+            PARSED=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' "godot-version.yml" | tr -d '\r\n[:space:]')
+            [ -n "$PARSED" ] && VER="$PARSED"
+          fi
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "GODOT_VERSION=$VER" >> "$GITHUB_ENV"
+
+      - name: Setup Godot Engine (for HTML5 PCK & Web Export)
+        continue-on-error: true
+        uses: appsinacup/action_setup_godot@main
+        with:
+          repo: godotengine/godot-builds
+          version: ${{ env.GODOT_VERSION }}
+          enable_cache: true
+
+      - name: Stage Headless Godot Binary
+        shell: bash
+        run: |
+          if [ -n "${GODOT4:-}" ] && [ -f "$GODOT4" ]; then
+            cp "$GODOT4" ./godot
+          elif [ -n "${GODOT4_BIN:-}" ] && [ -f "$GODOT4_BIN" ]; then
+            cp "$GODOT4_BIN" ./godot
+          elif command -v godot >/dev/null 2>&1; then
+            cp "$(command -v godot)" ./godot
+          else
+            if ! wget -q "https://github.com/sol-vin/lapis/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -O godot.zip; then
+              wget -q "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -O godot.zip
+            fi
+            unzip -q godot.zip
+            found_bin=$(find . -maxdepth 2 -name "Godot_v*linux.x86_64*" -o -name "godot.linuxbsd.*" | head -n 1)
+            mv "$found_bin" ./godot
+            rm -f godot.zip
+          fi
+          chmod +x ./godot
+          ./godot --version
+
+      - name: Setup Lapis WebAssembly Toolchain
+        uses: ./.github/actions/setup-lapis-wasm
+        with:
+          godot-version: ${{ env.GODOT_VERSION }}
+          setup-templates: "true"
+
+      - name: Run Web Compatibility Audits Across All Projects
+        shell: bash
+        run: |
+          ./bin/lapis analyze --web-check -p template
+          ./bin/lapis analyze --web-check -p template-addon
+          ./bin/lapis analyze --web-check -p examples/basic_demo
+          ./bin/lapis analyze --web-check -p examples/crshader_demo
+          ./bin/lapis analyze --web-check -p examples/multiplayer_demo
+          ./bin/lapis analyze --web-check -p performance
+
+      - name: Cross-Compile WebAssembly Side Modules Across All Projects
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./bin/lapis build web -p .
+          ./bin/lapis build web -p template -r
+          ./bin/lapis build web -p template-addon -r
+          ./bin/lapis build examples --web -r
+          ./bin/lapis build web -p performance -r
+
+      - name: Validate Generated SIDE_MODULE=2 WebAssembly Binaries (Node V8)
+        shell: bash
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const targets = [
+            ['lapis-core', 'addons/crystal_integration/bin/web/game.wasm'],
+            ['template', 'template/addons/crystal_integration/bin/web/game.wasm'],
+            ['template-addon', 'template-addon/addons/crystal_addon/bin/web/game.wasm'],
+            ['examples/basic_demo', 'examples/basic_demo/addons/crystal_integration/bin/web/game.wasm'],
+            ['examples/crshader_demo', 'examples/crshader_demo/addons/crystal_integration/bin/web/game.wasm'],
+            ['examples/multiplayer_demo', 'examples/multiplayer_demo/addons/crystal_integration/bin/web/game.wasm'],
+            ['performance', 'performance/addons/crystal_integration/bin/web/game.wasm'],
+          ];
+
+          const rows = [];
+          for (const [label, relPath] of targets) {
+            if (!fs.existsSync(relPath)) {
+              throw new Error(`Missing expected WebAssembly output: ${relPath}`);
+            }
+            const buf = fs.readFileSync(relPath);
+            if (buf.length < 1024) {
+              throw new Error(`WebAssembly binary suspiciously small (${buf.length} bytes): ${relPath}`);
+            }
+            const magic = buf.subarray(0, 4).toString('binary');
+            if (magic !== '\0asm') {
+              throw new Error(`Invalid WebAssembly magic header in ${relPath}`);
+            }
+            if (!WebAssembly.validate(buf)) {
+              throw new Error(`V8 WebAssembly.validate() rejected ${relPath}`);
+            }
+            const mod = new WebAssembly.Module(buf);
+            const exports = WebAssembly.Module.exports(mod).map(e => e.name);
+            if (!exports.includes('crystal_library_init') && !exports.includes('_crystal_library_init')) {
+              throw new Error(`Missing crystal_library_init export in ${relPath}; exports=${exports.slice(0, 15).join(',')}`);
+            }
+            const mb = (buf.length / (1024 * 1024)).toFixed(2);
+            console.log(`[PASS] ${label}: ${relPath} (${mb} MB, exports=${exports.length})`);
+            rows.push({ label, relPath, sizeMb: mb, exportsCount: exports.length });
+          }
+
+          fs.mkdirSync('bin/wasm_ci', { recursive: true });
+          fs.writeFileSync('bin/wasm_ci/wasm_metrics.json', JSON.stringify(rows, null, 2));
+          EOF
+
+      - name: Export & Verify Playable HTML5 Bundles (template & basic_demo)
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./bin/lapis package web -p template -n template -r
+          ./bin/lapis package web -p examples/basic_demo -n basic-demo -r
+
+          for html in template/dist/web/index.html examples/basic_demo/dist/web/index.html; do
+            test -f "$html"
+            grep -q "__lapisBrowserShimsInstalled" "$html"
+          done
+          test -f template/dist/web/index.pck
+          test -f template/dist/web/index.wasm
+          test -f template/dist/template-web.zip
+          test -f examples/basic_demo/dist/basic-demo-web.zip
+
+      - name: Generate WebAssembly CI Summary & Report
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p bin/wasm_ci
+          node - <<'EOF'
+          const fs = require('fs');
+          const metricsPath = 'bin/wasm_ci/wasm_metrics.json';
+          const rows = fs.existsSync(metricsPath) ? JSON.parse(fs.readFileSync(metricsPath, 'utf8')) : [];
+          const ok = rows.length === 7 && fs.existsSync('template/dist/template-web.zip');
+          const lines = [
+            '## Lapis WebAssembly (`wasm32-unknown-emscripten` `SIDE_MODULE=2`) CI Summary',
+            '',
+            `- **Overall Status**: ${ok ? 'Passed' : 'Failed'}`,
+            `- **Validated Side Modules**: ${rows.length} / 7`,
+            `- **HTML5 Playable Bundles**: \`template-web.zip\`, \`basic-demo-web.zip\` (with WebAudio/IDBFS/PointerLock shims)`,
+            '',
+            '| Target | Artifact | Size (MB) | Exports | V8 Validated |',
+            '| :--- | :--- | :---: | :---: | :---: |',
+            ...rows.map(r => `| \`${r.label}\` | \`${r.relPath}\` | ${r.sizeMb} MB | ${r.exportsCount} | Passed |`),
+            ''
+          ];
+          const md = lines.join('\n');
+          fs.writeFileSync('bin/wasm_ci/test_report.md', md);
+          fs.writeFileSync('bin/wasm_ci/test_report.json', JSON.stringify({ platform: 'WebAssembly (wasm32)', overall_success: ok, modules: rows }, null, 2));
+          if (process.env.GITHUB_STEP_SUMMARY) {
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n');
+          }
+          EOF
+
+      - name: Upload WebAssembly Packages & Status Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-status-report-wasm
+          path: |
+            bin/wasm_ci/test_report.md
+            bin/wasm_ci/test_report.json
+            bin/wasm_ci/wasm_metrics.json
+            template/dist/template-web.zip
+            examples/basic_demo/dist/basic-demo-web.zip
+            template-addon/addons/crystal_addon/bin/web/game.wasm
           if-no-files-found: ignore

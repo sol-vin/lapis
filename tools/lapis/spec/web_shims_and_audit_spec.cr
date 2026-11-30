@@ -46,6 +46,15 @@ describe "Lapis Web Browser Shims & WebAudit" do
             HTTP::Client.get("https://example.com")
           {% end %}
 
+          {% if flag?(:windows) %}
+            @[Link("kernel32")]
+            @[Link("psapi")]
+            lib LibPsapi; end
+          {% elsif flag?(:linux) %}
+            @[Link("dl")]
+            lib LibDl; end
+          {% end %}
+
           bad_sock = UDPSocket.new
           rd = RenderingServer.create_local_rendering_device
           @[Link("unguarded_native")]

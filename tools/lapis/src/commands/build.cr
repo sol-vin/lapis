@@ -748,12 +748,15 @@ module Lapis
       def self.build_examples(args : Array(String)) : Int32
         release = false
         exe = false
+        web = false
         force = false
 
         parser = OptionParser.new do |opts|
           opts.banner = "Usage: lapis build examples [options]"
           opts.on("-r", "--release", "Compile in release mode with optimizations") { release = true }
           opts.on("-x", "--exe", "Compile standalone executable target (game_exe)") { exe = true }
+          opts.on("-w", "--web", "Cross-compile WebAssembly target (game.wasm)") { web = true }
+          opts.on("--wasm", "Alias for --web") { web = true }
           opts.on("-F", "--force", "Force rebuild even if sources are unchanged") { force = true }
           opts.on("-h", "--help", "Show help") do
             puts opts
@@ -767,9 +770,20 @@ module Lapis
         return 0 unless Dir.exists?(examples_dir)
 
         failed = 0
-        Dir.each_child(examples_dir) do |name|
+        Dir.children(examples_dir).sort.each do |name|
           ex_dir = examples_dir.join(name)
           next unless Dir.exists?(ex_dir)
+
+          if web
+            next unless File.exists?(ex_dir.join("src/main.cr"))
+            Core::Logger.step("Examples", "Building WebAssembly side module (game.wasm) for #{name}...")
+            web_args = ["-p", ex_dir.to_s]
+            web_args << "-r" if release
+            web_args << "-F" if force
+            code = build_web(web_args)
+            failed += 1 if code != 0
+            next
+          end
 
           makefile = ex_dir.join("Makefile")
           if File.exists?(makefile)
@@ -997,15 +1011,33 @@ module Lapis
         0
       end
 
-      # Ensures crystal.gdextension in the target project includes WebAssembly library entries
-      def self.ensure_web_gdextension(proj_dir : Path) : Nil
+      # Ensures crystal.gdextension (or standalone addon .gdextension) includes WebAssembly library entries
+      def self.ensure_web_gdextension(
+        proj_dir : Path,
+        addon_subfolder : Path? = nil,
+        standalone_gdext : Path? = nil,
+      ) : Nil
         root = Core::Env::ROOT_DIR
-        gdext = proj_dir.join("addons/crystal_integration/crystal.gdextension")
+        gdext, res_wasm_path = if sg = standalone_gdext
+                                 slug = sg.basename(".gdextension")
+                                 {sg, "res://addons/#{slug}/bin/web/game.wasm"}
+                               elsif asf = addon_subfolder
+                                 slug = asf.basename
+                                 found = Dir.glob(asf.join("*.gdextension").to_s.gsub('\\', '/')).first?.try { |p| Path.new(p) } || asf.join("#{slug}.gdextension")
+                                 {found, "res://addons/#{slug}/bin/web/game.wasm"}
+                               else
+                                 {proj_dir.join("addons/crystal_integration/crystal.gdextension"), "res://addons/crystal_integration/bin/web/game.wasm"}
+                               end
+
         if !File.exists?(gdext)
-          src_gdext = root.join("addons/crystal_integration/crystal.gdextension")
-          if File.exists?(src_gdext)
-            FileUtils.mkdir_p(gdext.parent) unless Dir.exists?(gdext.parent)
-            FileUtils.cp(src_gdext.to_s, gdext.to_s)
+          if standalone_gdext.nil? && addon_subfolder.nil?
+            src_gdext = root.join("addons/crystal_integration/crystal.gdextension")
+            if File.exists?(src_gdext)
+              FileUtils.mkdir_p(gdext.parent) unless Dir.exists?(gdext.parent)
+              FileUtils.cp(src_gdext.to_s, gdext.to_s)
+            else
+              return
+            end
           else
             return
           end
@@ -1013,13 +1045,13 @@ module Lapis
 
         content = File.read(gdext)
         web_entries = [
-          "web.debug.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
-          "web.release.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
-          "web.debug.threads.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
-          "web.release.threads.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
+          "web.debug.wasm32 = \"#{res_wasm_path}\"",
+          "web.release.wasm32 = \"#{res_wasm_path}\"",
+          "web.debug.threads.wasm32 = \"#{res_wasm_path}\"",
+          "web.release.threads.wasm32 = \"#{res_wasm_path}\"",
         ]
         # Upgrade any legacy res://bin/web/game.wasm paths (hidden by bin/.gdignore)
-        updated = content.gsub("\"res://bin/web/game.wasm\"", "\"res://addons/crystal_integration/bin/web/game.wasm\"")
+        updated = content.gsub("\"res://bin/web/game.wasm\"", "\"#{res_wasm_path}\"")
         missing = web_entries.reject { |line| updated.includes?(line.split('=').first.strip) }
         if !missing.empty?
           if updated.includes?("[dependencies]")
@@ -1180,14 +1212,53 @@ module Lapis
         end
 
         deps_dir = threads ? tc.threads_deps_dir : tc.nothreads_deps_dir
+        if deps_dir.nil?
+          target_ver = Core::GodotFinder.expected_version(proj_dir.to_s)
+          if Setup.ensure_wasm_deps_cached(target_ver)
+            tc = WebToolchain.resolve(proj_dir)
+            deps_dir = threads ? tc.threads_deps_dir : tc.nothreads_deps_dir
+          end
+        end
         unless deps_dir
           Core::Logger.error("WebAssembly static runtime libraries (#{threads ? "threads" : "nothreads"}) not found in rsrc/web/.")
           Core::Logger.info("Run 'lapis setup web' or 'scripts/build_wasm_deps.ps1' to build libgc.a & libpcre2-8.a.")
           return 1
         end
 
-        if !Core::Env.is_libgodot_repo?(root) && !Core::Env.is_libgodot_repo?(proj_dir) && File.exists?(proj_dir.join("shard.yml"))
-          Commands::ShardManager.ensure_dependencies(proj_dir)
+        is_addon_project = false
+        addon_subfolder : Path? = nil
+        if File.exists?(proj_dir.join("shard.yml"))
+          shard_txt = File.read(proj_dir.join("shard.yml")) rescue ""
+          if shard_txt =~ /targets:\s*\n\s*addon:/
+            is_addon_project = true
+            if Dir.exists?(proj_dir.join("addons"))
+              Dir.children(proj_dir.join("addons")).sort.each do |child|
+                next if child == "crystal_integration"
+                if File.exists?(proj_dir.join("addons", child, "plugin.cfg")) || !Dir.glob(proj_dir.join("addons", child, "*.gdextension").to_s.gsub('\\', '/')).empty?
+                  addon_subfolder = proj_dir.join("addons", child)
+                  break
+                end
+              end
+            end
+          end
+        end
+        standalone_gdext = if !File.exists?(proj_dir.join("project.godot"))
+                             Dir.glob(proj_dir.join("*.gdextension").to_s.gsub('\\', '/')).first?.try { |p| Path.new(p) }
+                           else
+                             nil
+                           end
+        if standalone_gdext
+          is_addon_project = true
+        end
+
+        if !Core::Env.is_libgodot_repo?(root) && !Core::Env.is_libgodot_repo?(proj_dir)
+          if File.exists?(proj_dir.join("shard.yml"))
+            Commands::ShardManager.ensure_dependencies(proj_dir)
+          end
+          if !Core::BakedFileSystem.engine_libs_present?(proj_dir) && Core::BakedFileSystem.files_with_prefix("src").size > 0
+            Core::Logger.step("Deps", "Extracting embedded Lapis engine library into lib/lapis...")
+            Core::BakedFileSystem.extract_engine_lib(proj_dir.join("lib/lapis"), overwrite: true)
+          end
         end
         Commands::Sync.purge_recursive_shard_symlinks(proj_dir)
         check_and_generate_project_bindings(main_cr, root)
@@ -1249,7 +1320,7 @@ module Lapis
         main_src_text = File.read(main_cr) rescue ""
         extra_addon_requires = [] of String
         addons_dir = proj_dir.join("addons")
-        if Dir.exists?(addons_dir)
+        if !is_addon_project && Dir.exists?(addons_dir)
           Dir.children(addons_dir).sort.each do |addon_name|
             next if addon_name == "crystal_integration"
             addon_dir = addons_dir.join(addon_name)
@@ -1275,7 +1346,13 @@ module Lapis
                             synth
                           end
 
-        addon_wasm_out = proj_dir.join("addons/crystal_integration/bin/web/game.wasm")
+        addon_wasm_out = if standalone_gdext
+                           proj_dir.join("bin/web/game.wasm")
+                         elsif asf = addon_subfolder
+                           asf.join("bin/web/game.wasm")
+                         else
+                           proj_dir.join("addons/crystal_integration/bin/web/game.wasm")
+                         end
         bin_wasm_out = proj_dir.join("bin/web/game.wasm")
         primary_out = (oa = output_arg) ? Path.new(oa).expand : addon_wasm_out
 
@@ -1309,6 +1386,7 @@ module Lapis
           "-Dwithout_zlib",
           "-o", obj_base.to_s,
         ]
+        cr_args << "-Dlibgodot_addon" if is_addon_project
         cr_args << "-Dno_thread_safety" if !threads && !with_thread_safety
         cr_args << "-Dno_wasm_fibers" if !threads && !use_fibers
         cr_args << (release ? "--release" : "--debug")
@@ -1328,7 +1406,7 @@ module Lapis
         effective_force = force || ENV["FORCE"]? == "1" || ENV["LAPIS_FORCE_BUILD"]? == "1"
         digest = compute_source_digest(proj_dir.expand, main_cr.expand, lapis_src.expand, digest_key_args, full_crystal_path)
         if !effective_force && binary_up_to_date?(primary_out.expand, digest)
-          ensure_web_gdextension(proj_dir)
+          ensure_web_gdextension(proj_dir, addon_subfolder, standalone_gdext)
           Sync.ensure_extension_list(proj_dir) if File.exists?(proj_dir.join("project.godot"))
           if primary_out.expand != addon_wasm_out.expand
             FileUtils.mkdir_p(addon_wasm_out.parent) unless Dir.exists?(addon_wasm_out.parent)
@@ -1430,6 +1508,7 @@ module Lapis
             rm_file = work_dir.join("asyncify_remove.txt")
             File.write(rm_file, [
               "*__crystal_wasm_fiber_trampoline*",
+              "*__crystal_main*",
               "GC_*",
               "~*",
               "*CrShader*",
@@ -1480,7 +1559,7 @@ module Lapis
           FileUtils.cp(primary_out.to_s, bin_wasm_out.to_s)
         end
 
-        ensure_web_gdextension(proj_dir)
+        ensure_web_gdextension(proj_dir, addon_subfolder, standalone_gdext)
         Sync.ensure_extension_list(proj_dir) if File.exists?(proj_dir.join("project.godot"))
         save_build_manifest(primary_out.expand, digest)
 
