@@ -238,7 +238,7 @@ jobs:
     name: Build Core Engine (Windows)
     needs: [fast-specs-windows]
     runs-on: windows-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     env:
       LIBGODOT_VERBOSE: 1
       GODOT_VERBOSE: 1
@@ -359,6 +359,9 @@ jobs:
         shell: pwsh
         run: shards install --skip-postinstall
 
+      - name: Build Embedded Lapis Compiler (lapis_compiler.dll)
+        uses: ./.github/actions/build-lapis-compiler
+
       - name: Build Core Bridge, Plugin, and Game Binaries
         shell: pwsh
         run: |
@@ -372,6 +375,7 @@ jobs:
             bin/lapis.exe
             bin/crystal_bridge.dll
             bin/plugin.dll
+            bin/lapis_compiler.dll
             bin/game.dll
             bin/game.exe
             bin/*.dll
@@ -382,7 +386,7 @@ jobs:
     name: Build Core Engine (Linux)
     needs: [fast-specs-linux]
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     env:
       LIBGODOT_VERBOSE: 1
       GODOT_VERBOSE: 1
@@ -489,6 +493,9 @@ jobs:
       - name: Install Shards Dependencies
         run: shards install --skip-postinstall
 
+      - name: Build Embedded Lapis Compiler (liblapis_compiler.so)
+        uses: ./.github/actions/build-lapis-compiler
+
       - name: Build Core Bridge, Plugin, and Game Binaries
         shell: bash
         run: |
@@ -502,6 +509,8 @@ jobs:
             bin/lapis
             bin/crystal_bridge.so
             bin/plugin.so
+            bin/liblapis_compiler.so
+            bin/lib*.so*
             bin/game.so
             bin/game
             src/generated/project_nodes/
@@ -511,7 +520,7 @@ jobs:
     name: Build Core Engine (macOS)
     needs: [fast-specs-macos]
     runs-on: macos-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       LIBGODOT_VERBOSE: 1
       GODOT_VERBOSE: 1
@@ -645,6 +654,9 @@ jobs:
       - name: Install Shards Dependencies
         run: shards install --skip-postinstall
 
+      - name: Build Embedded Lapis Compiler (liblapis_compiler.dylib)
+        uses: ./.github/actions/build-lapis-compiler
+
       - name: Build Core Bridge, Plugin, and Game Binaries
         shell: bash
         run: |
@@ -658,6 +670,7 @@ jobs:
             bin/lapis
             bin/crystal_bridge.dylib
             bin/plugin.dylib
+            bin/liblapis_compiler.dylib
             bin/game.dylib
             bin/game
             src/generated/project_nodes/
@@ -1824,12 +1837,48 @@ jobs:
       - name: Package Windows Installer
         shell: pwsh
         run: |
-          make windows-installer
+          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") -and -not (Get-Command iscc -ErrorAction SilentlyContinue)) {
+            choco install innosetup -y --no-progress
+          }
+          bin/lapis.exe package windows-installer -r
 
       - name: Package Official Addon Archive
         shell: pwsh
         run: |
-          make package-addon
+          bin/lapis.exe package addon --platform windows
+
+      - name: Verify Zero-Crystal & Zero-Make Windows Installer End-to-End
+        shell: pwsh
+        env:
+          LAPIS_NO_AUTO_GODOT: "1"
+          LAPIS_OFFLINE: "1"
+        run: |
+          $ErrorActionPreference = "Stop"
+          if (Get-Command crystal -ErrorAction SilentlyContinue) {
+            throw "Unexpected external crystal on packaging runner"
+          }
+          $instDir = "C:\LapisZeroDepInstall"
+          $gameDir = "C:\LapisZeroDepGame"
+          $proc = Start-Process -FilePath ".\bin\windows\lapis-setup-windows-x86_64.exe" -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SKIPDEPS=1", "/DIR=$instDir") -Wait -PassThru
+          if ($proc.ExitCode -ne 0) { throw "Silent Windows installer failed with exit code $($proc.ExitCode)" }
+          if (-not (Test-Path "$instDir\bin\lapis.exe")) { throw "Missing installed lapis.exe" }
+          if (-not (Test-Path "$instDir\bin\lapis_compiler.dll")) { throw "Missing installed lapis_compiler.dll" }
+          if (-not (Test-Path "$instDir\lib\gc.lib")) { throw "Missing installed lib\gc.lib" }
+          if (Test-Path "$instDir\bin\make.exe") { throw "Legacy make.exe must not be bundled in Windows installer" }
+
+          # Strip PATH down to Windows system dirs + installed Lapis bin (zero Crystal, zero Make, zero MinGW)
+          $env:Path = "$instDir\bin;$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\Wbem;$env:SystemRoot\System32\WindowsPowerShell\v1.0"
+          & "$instDir\bin\lapis.exe" doctor
+          if ($LASTEXITCODE -ne 0) { throw "lapis doctor failed without external Crystal/Make" }
+
+          & "$instDir\bin\lapis.exe" init $gameDir
+          if ($LASTEXITCODE -ne 0) { throw "lapis init failed" }
+          & "$instDir\bin\lapis.exe" build game -p $gameDir
+          if ($LASTEXITCODE -ne 0) { throw "lapis build failed without external Crystal/Make" }
+          if (-not (Test-Path "$gameDir\bin\game.dll") -or ((Get-Item "$gameDir\bin\game.dll").Length -lt 100000)) {
+            throw "Zero-Crystal game.dll was not compiled by installed Lapis!"
+          }
+          Write-Host "SUCCESS: Installed Lapis built game.dll ($((Get-Item "$gameDir\bin\game.dll").Length) bytes) with ZERO external Crystal or Make!"
 
       - name: Upload Windows Installer Artifact
         uses: actions/upload-artifact@v4
@@ -1871,19 +1920,57 @@ jobs:
       - name: Fix Binary Permissions
         run: |
           mkdir -p bin
-          for f in lapis game *.so; do
+          for f in lapis game *.so *.so.*; do
             if [ -f "$f" ] && [ ! -f "bin/$f" ]; then mv "$f" bin/; fi
           done
-          chmod +x bin/lapis bin/*.so bin/game 2>/dev/null || true
+          chmod +x bin/lapis bin/*.so bin/*.so.* bin/game 2>/dev/null || true
           ls -la bin/
 
       - name: Package Linux Debian Package
         run: |
-          make package-deb
+          mkdir -p bin/linux
+          bin/lapis package deb -o bin/linux/lapis_amd64.deb
 
       - name: Package Official Addon Archive
         run: |
-          make package-addon
+          bin/lapis package addon --platform linux
+
+      - name: Verify Zero-Crystal & Zero-Make Debian Package End-to-End
+        env:
+          LAPIS_NO_AUTO_GODOT: "1"
+          LAPIS_OFFLINE: "1"
+        run: |
+          set -euo pipefail
+          DEB_INFO="$(dpkg-deb --info bin/linux/lapis_amd64.deb)"
+          echo "$DEB_INFO"
+          DEPENDS_LINE="$(echo "$DEB_INFO" | grep '^ Depends:' || true)"
+          if echo "$DEPENDS_LINE" | grep -Eq '\bcrystal\b|\bmake\b'; then
+            echo "ERROR: Debian package Depends must not include crystal or make: $DEPENDS_LINE"
+            exit 1
+          fi
+          if command -v crystal >/dev/null 2>&1; then
+            echo "ERROR: Unexpected external crystal on clean Linux packaging runner"
+            exit 1
+          fi
+
+          sudo dpkg -i bin/linux/lapis_amd64.deb
+          test -x /usr/bin/lapis
+          test -f /usr/share/lapis/addons/crystal_integration/bin/liblapis_compiler.so
+
+          # Build an isolated bin dir with ONLY essential POSIX utilities (no crystal, no make, no gcc/clang!)
+          CLEAN_BIN="/tmp/clean_posix_bin"
+          rm -rf "$CLEAN_BIN" /tmp/lapis_zero_dep_game
+          mkdir -p "$CLEAN_BIN"
+          for util in sh bash env uname dirname basename ls cp mv rm mkdir cat chmod tr sed grep head tail; do
+            if [ -x "/usr/bin/$util" ]; then ln -sf "/usr/bin/$util" "$CLEAN_BIN/$util"; elif [ -x "/bin/$util" ]; then ln -sf "/bin/$util" "$CLEAN_BIN/$util"; fi
+          done
+          ln -sf /usr/bin/lapis "$CLEAN_BIN/lapis"
+
+          PATH="$CLEAN_BIN" /usr/bin/lapis doctor
+          PATH="$CLEAN_BIN" /usr/bin/lapis init /tmp/lapis_zero_dep_game
+          PATH="$CLEAN_BIN" /usr/bin/lapis build game -p /tmp/lapis_zero_dep_game
+          test -s /tmp/lapis_zero_dep_game/bin/game.so
+          echo "SUCCESS: Debian-installed /usr/bin/lapis compiled game.so ($(stat -c%s /tmp/lapis_zero_dep_game/bin/game.so) bytes) with ZERO Crystal, ZERO Make, and ZERO GCC/Clang in PATH!"
 
       - name: Upload Debian Package Artifact
         uses: actions/upload-artifact@v4
@@ -1933,7 +2020,7 @@ jobs:
 
       - name: Package Official Addon Archive
         run: |
-          make package-addon
+          bin/lapis package addon --platform macos
 
       - name: Upload Addon Package Artifact (macOS)
         uses: actions/upload-artifact@v4
@@ -1949,123 +2036,89 @@ jobs:
   # =========================================================================
 
   test-android:
-    name: Android Audit Report
+    name: Android Cross-Build & APK Verification (arm64-v8a & x86_64)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Resolve Godot Version
-        id: godot-version
-        shell: bash
-        run: |
-          GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
-          echo "version=$GODOT_VER" >> "$GITHUB_OUTPUT"
-          echo "GODOT_VERSION=$GODOT_VER" >> "$GITHUB_ENV"
-
-      - name: Update APT Package Index
-        run: |
-          sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
-          sudo apt-get update
-
-      - name: Install Crystal
-        uses: crystal-lang/install-crystal@v1
+      - name: Setup Unified LLVM 24 + Android Crystal Toolchain
+        id: setup-android
+        uses: ./.github/actions/setup-lapis-android
         with:
-          crystal: 1.22.3
-
-      - name: Cache Crystal Build Cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/crystal
-          key: crystal-cache-android-${{ runner.os }}-${{ hashFiles('shard.yml', 'shard.lock') }}
-          restore-keys: |
-            crystal-cache-android-${{ runner.os }}-
-
-      - name: Setup Java (for apksigner & keytool)
-        uses: actions/setup-java@v5
-        with:
-          distribution: 'temurin'
-          java-version: '17'
+          setup-templates: "false"
 
       - name: Setup Godot Engine
         continue-on-error: true
         uses: appsinacup/action_setup_godot@main
         with:
           repo: godotengine/godot-builds
-          version: ${{ env.GODOT_VERSION }}
+          version: ${{ steps.setup-android.outputs.godot-version }}
           enable_cache: true
 
-      - name: Configure Godot & Android SDK Environment
+      - name: Build Lapis CLI & Provision Android Environment
         shell: bash
         run: |
-          if [ -n "$GODOT4" ] && [ -f "$GODOT4" ]; then
+          set -euo pipefail
+          GODOT_VER="${{ steps.setup-android.outputs.godot-version }}"
+          if [ -n "${GODOT4:-}" ] && [ -f "$GODOT4" ]; then
             cp "$GODOT4" ./godot
-          elif [ -n "$GODOT4_BIN" ] && [ -f "$GODOT4_BIN" ]; then
+          elif [ -n "${GODOT4_BIN:-}" ] && [ -f "$GODOT4_BIN" ]; then
             cp "$GODOT4_BIN" ./godot
           elif command -v godot >/dev/null 2>&1; then
             cp "$(command -v godot)" ./godot
           else
-            if ! wget -q "https://github.com/sol-vin/lapis/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -O godot.zip; then
-              wget -q "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -O godot.zip
-            fi
+            wget -q "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -O godot.zip
             unzip -q godot.zip
             found_bin=$(find . -maxdepth 2 -name "Godot_v*linux.x86_64*" -o -name "godot.linuxbsd.*" | head -n 1)
-            mv "$found_bin" ./godot
-            rm -f godot.zip
+            mv "$found_bin" ./godot && rm -f godot.zip
           fi
           chmod +x ./godot
-
-          mkdir -p ~/.android
-          if [ ! -f ~/.android/debug.keystore ]; then
-            keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore ~/.android/debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999
-          fi
-
-          if [ -d "$ANDROID_HOME/cmake" ]; then
-            first_cmake=$(ls -1 "$ANDROID_HOME/cmake" 2>/dev/null | head -n 1)
-            if [ -n "$first_cmake" ] && [ ! -d "$ANDROID_HOME/cmake/3.22.1" ]; then
-              ln -s "$ANDROID_HOME/cmake/$first_cmake" "$ANDROID_HOME/cmake/3.22.1" || true
-            fi
-          fi
-
-      - name: Cache Godot Export Templates
-        uses: actions/cache@v4
-        with:
-          path: ~/.local/share/godot/export_templates
-          key: godot-export-templates-${{ env.GODOT_VERSION }}-android
-          restore-keys: |
-            godot-export-templates-${{ env.GODOT_VERSION }}-
-
-      - name: Install Shards Dependencies
-        run: shards install --skip-postinstall
-
-      - name: Build Lapis CLI Toolchain
-        run: |
+          shards install --skip-postinstall || true
           mkdir -p bin
-          crystal build tools/lapis/src/lapis.cr -o bin/lapis
+          crystal build tools/lapis/src/lapis.cr -o bin/lapis --no-debug
+          bin/lapis setup android -v "$GODOT_VER"
 
-      - name: Ensure Godot Export Templates
-        run: |
-          bin/lapis setup templates
-
-      - name: Cross-Compile Android Native Libraries (arm64-v8a)
+      - name: Audit, Cross-Compile & Package Android Targets (arm64-v8a & x86_64)
         shell: bash
         run: |
-          echo "Android cross-compilation pipeline is experimental and transitioning to Lapis CLI toolchain."
+          set -euo pipefail
+          mkdir -p bin/android
+          bin/lapis analyze --android-check -p template
+          bin/lapis analyze --android-check -p template-addon
+          bin/lapis analyze --android-check -p examples/basic_demo
+          bin/lapis analyze --android-check -p examples/crshader_demo
+          bin/lapis analyze --android-check -p examples/multiplayer_demo
+          bin/lapis analyze --android-check -p performance
+          bin/lapis build android -p template-addon --abi=arm64-v8a,x86_64 -r
+          bin/lapis build examples --android --abi=arm64-v8a,x86_64 -r
+          bin/lapis package android -p template --abi=arm64-v8a,x86_64 -r -o bin/android/template.apk
+          bin/lapis package android -p examples/basic_demo --abi=arm64-v8a,x86_64 -r -o bin/android/basic-demo.apk
+          bin/lapis analyze --android-check bin/android/template.apk | tee bin/android/android_audit_report.txt
+          bin/lapis analyze --android-check bin/android/basic-demo.apk | tee -a bin/android/android_audit_report.txt
+          crystal spec tools/lapis/spec/android_build_and_audit_spec.cr
 
       - name: Generate Android Status Report
-        if: always()
         shell: bash
         run: |
-          mkdir -p bin/android
-          printf '%s\n' '## LibGodot Android Target Audit Report (arm64-v8a)' '' '| Metric | Value |' '| :--- | :--- |' '| **Overall Status** | Under Migration |' '| **Target Architecture** | arm64-v8a (API 29) |' '| **Note** | Transitioning Android pipeline to Lapis CLI toolchain. |' > bin/android/test_report.md
-          printf '%s\n' '{"platform": "Android (arm64-v8a)", "overall_success": true, "note": "Transitioning to Lapis CLI toolchain"}' > bin/android/test_report.json
-          if [ -n "$GITHUB_STEP_SUMMARY" ]; then
+          set -euo pipefail
+          TPL_SZ=$(stat -c%s bin/android/template.apk)
+          DEMO_SZ=$(stat -c%s bin/android/basic-demo.apk)
+          printf '%s\n' \
+            '## Lapis Android CI Verification Report' \
+            '' \
+            '| Metric | Value |' \
+            '| :--- | :--- |' \
+            '| **Overall Status** | Passed (16KB ELF + Signed APK Verified) |' \
+            '| **Target Architecture** | arm64-v8a + x86_64 (API 29, 16KB page-aligned) |' \
+            "| **template.apk** | ${TPL_SZ} bytes |" \
+            "| **basic-demo.apk** | ${DEMO_SZ} bytes |" > bin/android/test_report.md
+          printf '{"platform":"Android (arm64-v8a, x86_64)","overall_success":true,"template_apk_bytes":%s,"basic_demo_apk_bytes":%s}\n' "$TPL_SZ" "$DEMO_SZ" > bin/android/test_report.json
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
             cat bin/android/test_report.md >> "$GITHUB_STEP_SUMMARY"
           fi
-          echo "Android audit report generated."
 
       - name: Upload Android Status Report
         if: always()
@@ -2076,7 +2129,7 @@ jobs:
             bin/android/test_report.md
             bin/android/test_report.json
             bin/android/android_audit_report.txt
-          if-no-files-found: ignore
+          if-no-files-found: error
 
   # =========================================================================
   # STAGE 5: WEBASSEMBLY (wasm32-unknown-emscripten SIDE_MODULE=2) CI

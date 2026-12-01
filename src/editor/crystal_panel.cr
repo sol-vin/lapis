@@ -69,6 +69,17 @@ module Lapis
     @log_public_only : Bool = false
     @btn_public_only : Button? = nil
 
+    # Embedded Compiler Live Telemetry UI
+    @build_progress_bar : ProgressBar? = nil
+    @build_stage_label : Label? = nil
+    @embedded_building : Bool = false
+    @embedded_ui_mutex : ::Thread::Mutex = ::Thread::Mutex.new
+    @pending_progress_pct : Float64? = nil
+    @pending_stage_text : String? = nil
+    @pending_embedded_logs : Array(Tuple(Symbol, String)) = [] of Tuple(Symbol, String)
+    @pending_diag_highlights : Array(Tuple(String, Int32)) = [] of Tuple(String, Int32)
+    @pending_build_done : Tuple(Bool, String, String, Int32, Float64)? = nil
+
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
       @@instance = self
@@ -97,6 +108,83 @@ module Lapis
 
     def _physics_process(delta : Float64) : Void
       AsyncCommandRunner.instance.poll
+      poll_embedded_compiler_ui
+    end
+
+    private def poll_embedded_compiler_ui : Void
+      pct : Float64? = nil
+      st_txt : String? = nil
+      logs = [] of Tuple(Symbol, String)
+      highlights = [] of Tuple(String, Int32)
+      done_tuple : Tuple(Bool, String, String, Int32, Float64)? = nil
+
+      @embedded_ui_mutex.synchronize do
+        pct = @pending_progress_pct
+        @pending_progress_pct = nil
+        st_txt = @pending_stage_text
+        @pending_stage_text = nil
+        unless @pending_embedded_logs.empty?
+          logs.concat(@pending_embedded_logs)
+          @pending_embedded_logs.clear
+        end
+        unless @pending_diag_highlights.empty?
+          highlights.concat(@pending_diag_highlights)
+          @pending_diag_highlights.clear
+        end
+        done_tuple = @pending_build_done
+        @pending_build_done = nil
+      end
+
+      if p = pct
+        if bar = @build_progress_bar
+          bar.call("set_value", p) rescue nil
+        end
+      end
+      if txt = st_txt
+        if lbl = @build_stage_label
+          lbl.call("set_text", txt) rescue nil
+        end
+      end
+      logs.each do |kind, msg|
+        case kind
+        when :error then log_error(msg)
+        when :warn  then log_warn(msg)
+        else             append_log(msg)
+        end
+      end
+      highlights.each do |fpath, lnum|
+        CrystalIntegrationPlugin.highlight_diagnostic_in_script_editor(fpath, lnum)
+      end
+
+      if dt = done_tuple
+        @embedded_building = false
+        ok, out_lib, err_summary, code, elapsed_s = dt
+        if ok
+          if bar = @build_progress_bar
+            bar.call("set_value", 100.0) rescue nil
+          end
+          if lbl = @build_stage_label
+            lbl.call("set_text", "Idle — Last build succeeded in #{elapsed_s.round(2)}s") rescue nil
+          end
+          log_success("Embedded compiler built #{out_lib} in #{elapsed_s.round(2)}s!")
+          {% unless flag?(:android) %}
+            if File.directory?("../bin")
+              File.copy(out_lib, "../bin/#{File.basename(out_lib)}") rescue nil
+            end
+            addon_bin_target = "addons/crystal_integration/bin/#{File.basename(out_lib)}"
+            if File.directory?("addons/crystal_integration/bin") && out_lib != addon_bin_target
+              File.copy(out_lib, addon_bin_target) rescue nil
+            end
+          {% end %}
+          on_reload_extensions
+        else
+          if lbl = @build_stage_label
+            lbl.call("set_text", "Build failed (exit #{code}) after #{elapsed_s.round(2)}s") rescue nil
+          end
+          log_error("Embedded compiler failed after #{elapsed_s.round(2)}s.")
+          CrystalIntegrationPlugin.report_build_failure("Embedded Crystal build", "", err_summary, code)
+        end
+      end
     end
 
     # =========================================================================
@@ -274,6 +362,20 @@ module Lapis
           btn_row.call("add_child", btn_pkg)
         end
 
+        btn_android = Godot.create(Godot::Button)
+        if btn_android
+          btn_android.call("set_text", "Export Android APK")
+          btn_android.connect("pressed", flags: ::Godot::ConnectFlags::Deferred) { on_package_android }
+          btn_row.call("add_child", btn_android)
+        end
+
+        btn_web = Godot.create(Godot::Button)
+        if btn_web
+          btn_web.call("set_text", "Export Web (HTML5)")
+          btn_web.connect("pressed", flags: ::Godot::ConnectFlags::Deferred) { on_package_web }
+          btn_row.call("add_child", btn_web)
+        end
+
         btn_clean = Godot.create(Godot::Button)
         if btn_clean
           btn_clean.call("set_text", "Clean Artifacts")
@@ -288,7 +390,7 @@ module Lapis
           btn_row.call("add_child", btn_reload)
         end
 
-        [btn_build_debug, btn_build_rel, btn_pkg, btn_clean, btn_reload].each do |btn|
+        [btn_build_debug, btn_build_rel, btn_pkg, btn_android, btn_web, btn_clean, btn_reload].each do |btn|
           next unless btn
           btn.call("add_theme_color_override", "font_color", Color.new(1.0_f32, 1.0_f32, 1.0_f32, 1.0_f32))
           btn.call("add_theme_color_override", "font_hover_color", Color.new(1.0_f32, 1.0_f32, 1.0_f32, 1.0_f32))
@@ -312,6 +414,31 @@ module Lapis
           @auto_recompile_addons = chk_auto.call_bool("is_pressed")
         end
         vbox.call("add_child", chk_auto)
+      end
+
+      # Embedded Compiler Live Stage Progress Bar & Telemetry
+      prog_group = Godot.create(Godot::VBoxContainer)
+      if prog_group
+        prog_group.call("add_theme_constant_override", "separation", 4)
+        st_lbl = Godot.create(Godot::Label)
+        if st_lbl
+          backend_label = Lapis::EmbeddedCompiler.available? ? "Embedded liblapis_compiler (LLVM 24 + LLD)" : "External Crystal CLI"
+          st_lbl.call("set_text", "Compiler Backend: #{backend_label} — Ready")
+          st_lbl.call("add_theme_color_override", "font_color", Color.new(0.75_f32, 0.85_f32, 0.98_f32, 1.0_f32))
+          @build_stage_label = st_lbl
+          prog_group.call("add_child", st_lbl)
+        end
+
+        pbar = Godot.create(Godot::ProgressBar)
+        if pbar
+          pbar.call("set_min", 0.0)
+          pbar.call("set_max", 100.0)
+          pbar.call("set_value", 0.0)
+          pbar.call("set_custom_minimum_size", Vector2.new(0_f32, 18_f32))
+          @build_progress_bar = pbar
+          prog_group.call("add_child", pbar)
+        end
+        vbox.call("add_child", prog_group)
       end
 
       tabs.call("add_child", vbox)
@@ -1255,8 +1382,8 @@ module Lapis
     # =========================================================================
 
     def on_build_game(is_release : Bool) : Void
-      if AsyncCommandRunner.instance.running?
-        log_warn("A command (#{AsyncCommandRunner.instance.active_command_name}) is already running!")
+      if @embedded_building || AsyncCommandRunner.instance.running?
+        log_warn("A Crystal build or command is already running!")
         return
       end
 
@@ -1264,10 +1391,183 @@ module Lapis
 
       # Recompile any modified addons first if option enabled
       if @auto_recompile_addons
-        recompile_modified_addons_silent
+        {% unless flag?(:android) %}
+          recompile_modified_addons_silent
+        {% end %}
       end
 
       entry = detect_project_entry
+      proj_root = Dir.current
+      if !Godot::ProjectSettings.singleton_ptr.null?
+        ps = Godot::ProjectSettings.new(Godot::ProjectSettings.singleton_ptr)
+        g_root = ps.call_str("globalize_path", "res://").gsub('\\', '/').chomp('/')
+        proj_root = g_root unless g_root.empty?
+      end
+
+      if ::ENV["LAPIS_DISABLE_EMBEDDED_COMPILER"]? != "1" && Lapis::EmbeddedCompiler.available?(proj_root)
+        out_lib = {% if flag?(:android) %}
+                    cache_dir = if !Godot::OS.singleton_ptr.null?
+                                  os_inst = Godot::OS.new(Godot::OS.singleton_ptr)
+                                  c = os_inst.call_str("get_cache_dir").gsub('\\', '/').chomp('/')
+                                  c.empty? ? Dir.tempdir : c
+                                else
+                                  Dir.tempdir
+                                end
+                    hot_dir = "#{cache_dir}/lapis_hot_reload"
+                    Dir.mkdir_p(hot_dir) unless Dir.exists?(hot_dir)
+                    "#{hot_dir}/libgame_#{::Time.utc.to_unix_ms}.so"
+                  {% else %}
+                    "bin/game.#{library_extension}"
+                  {% end %}
+
+        out_dir = File.dirname(out_lib)
+        Dir.mkdir_p(out_dir) unless Dir.exists?(out_dir)
+
+        cpaths = [] of String
+        ["../src", "../../src", "../../../src", "lib", "src", "#{proj_root}/lib", "#{proj_root}/src"].each do |cand|
+          if Dir.exists?(cand)
+            full_c = File.expand_path(cand)
+            cpaths << full_c unless cpaths.includes?(full_c)
+          end
+        end
+        lib_dirs = [
+          "bin",
+          "../bin",
+          "../lib",
+          "addons/crystal_integration/bin",
+          "addons/crystal_integration/lib/windows",
+          "rsrc/windows/libs",
+          "#{proj_root}/bin",
+          "#{proj_root}/addons/crystal_integration/bin",
+          "#{proj_root}/addons/crystal_integration/lib/windows",
+          "#{proj_root}/rsrc/windows/libs",
+          "/usr/share/lapis/addons/crystal_integration/bin",
+        ].select { |d| Dir.exists?(d) }.map { |d| File.expand_path(d) }
+        {% if flag?(:windows) %}
+          [
+            ::ENV["LOCALAPPDATA"]?.try { |la| File.join(la, "Programs", "Lapis", "lib") },
+            ::ENV["ProgramFiles"]?.try { |pf| File.join(pf, "Lapis", "lib") },
+            "C:/SolVinCache/tools/llvm-24-wasm/libs",
+            "C:/SolVinCache/tools/crystal/lib",
+          ].compact.each do |ld|
+            lib_dirs << ld if Dir.exists?(ld)
+          end
+        {% end %}
+
+        d_flags = [] of String
+        {% if flag?(:android) %}
+          d_flags += ["android", "android_gdextension", "no_crash_handler", "without_iconv", "without_openssl", "without_zlib"]
+        {% elsif !flag?(:windows) %}
+          d_flags << "without_mt"
+        {% end %}
+
+        target_triple = {% if flag?(:android) && flag?(:aarch64) %}
+                          "aarch64-linux-android29"
+                        {% elsif flag?(:android) && flag?(:x86_64) %}
+                          "x86_64-linux-android29"
+                        {% else %}
+                          nil
+                        {% end %}
+
+        android_link_args : Array(String)? = nil
+        {% if flag?(:android) %}
+          elf_emul = {% if flag?(:aarch64) %}"aarch64linux"{% else %}"elf_x86_64"{% end %}
+          abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
+          deps_cand = ["#{proj_root}/rsrc/android/#{abi_sub}", "#{proj_root}/addons/crystal_integration/rsrc/android/#{abi_sub}"].find { |d| Dir.exists?(d) }
+          if deps_cand
+            sysroot = "#{deps_cand}/sysroot"
+            android_link_args = [
+              "ld.lld", "-m", elf_emul, "-shared", "-Bsymbolic",
+              "-z", "max-page-size=16384", "-z", "common-page-size=16384",
+              "-z", "relro", "-z", "now", "-z", "noexecstack",
+              "#{sysroot}/crtbegin_so.o", "@OBJECTS",
+              "#{deps_cand}/libgc.a", "#{deps_cand}/libpcre2-8.a",
+              "#{sysroot}/libunwind.a", "#{sysroot}/libclang_rt.builtins.a",
+              "-L#{sysroot}", "-llog", "-ldl", "-lm", "-lc",
+              "#{sysroot}/crtend_so.o", "-o", "@OUTPUT",
+            ]
+          end
+        {% end %}
+
+        emb_spec = Lapis::EmbeddedCompiler::BuildSpec.new(
+          entry: entry,
+          output: out_lib,
+          working_dir: proj_root,
+          crystal_paths: cpaths,
+          library_paths: lib_dirs.uniq,
+          target_triple: target_triple,
+          flags: d_flags,
+          link_flags: library_link_flags,
+          link_args: android_link_args,
+          release: is_release,
+          single_module: is_release || {% if flag?(:linux) || flag?(:android) %}true{% else %}false{% end %},
+          debug: !is_release
+        )
+
+        @embedded_building = true
+        if bar = @build_progress_bar
+          bar.call("set_value", 3.0) rescue nil
+        end
+        if lbl = @build_stage_label
+          lbl.call("set_text", "Starting embedded Crystal compiler...") rescue nil
+        end
+        log_info("Executing in-process via embedded liblapis_compiler -> #{out_lib}")
+
+        launched = Lapis::EmbeddedCompiler.build_async(
+          emb_spec,
+          search_hint: proj_root,
+          on_progress: ->(ev : Lapis::EmbeddedCompiler::StageEvent) {
+            total = ev.total_stages > 0 ? ev.total_stages : 12
+            pct = ((ev.stage_index.to_f64 / total.to_f64) * 95.0).clamp(5.0, 96.0)
+            label = if ev.elapsed_ms >= 0
+                      "[#{ev.stage_index}/#{total}] #{ev.stage_name} (#{ev.elapsed_ms.round(0).to_i} ms, #{ev.heap_mb.round(1)} MB)"
+                    else
+                      "[#{ev.stage_index}/#{total}] #{ev.stage_name}..."
+                    end
+            @embedded_ui_mutex.synchronize do
+              @pending_progress_pct = pct
+              @pending_stage_text = label
+            end
+            nil
+          },
+          on_diagnostic: ->(diag : Lapis::EmbeddedCompiler::Diagnostic) {
+            msg = diag.formatted.empty? ? diag.message : diag.formatted
+            kind = diag.severity == "warning" ? :warn : :error
+            @embedded_ui_mutex.synchronize do
+              @pending_embedded_logs << {kind, msg}
+              if diag.severity != "warning" && !diag.file.empty? && diag.line > 0
+                @pending_diag_highlights << {diag.file, diag.line}
+              end
+            end
+            nil
+          },
+          on_complete: ->(res : Lapis::EmbeddedCompiler::CompileResult) {
+            ok = res.success && File.exists?(out_lib)
+            {% if flag?(:android) %}
+              if ok
+                File.chmod(out_lib, 0o400) rescue nil
+                ::ENV["LAPIS_ANDROID_HOT_RELOAD_SO"] = out_lib
+              end
+            {% end %}
+            err_summary = res.diagnostics.map { |d| d.formatted.empty? ? d.message : d.formatted }.join("\n\n")
+            @embedded_ui_mutex.synchronize do
+              @pending_build_done = {ok, out_lib, err_summary, res.exit_code, res.elapsed_sec}
+            end
+            nil
+          }
+        )
+        unless launched
+          @embedded_building = false
+          log_error("Failed to launch embedded compiler worker thread.")
+        end
+        return
+      end
+
+      {% if flag?(:android) %}
+        log_error("Embedded liblapis_compiler.so is required on Android Editor.")
+        return
+      {% end %}
+
       out_lib = "bin/game.#{library_extension}"
       link_flags = library_link_flags
 
@@ -1366,6 +1666,74 @@ module Lapis
       end
     rescue ex
       log_error("Failed to package game: #{ex.message}")
+    end
+
+    def on_package_android : Void
+      if AsyncCommandRunner.instance.running?
+        log_warn("A command (#{AsyncCommandRunner.instance.active_command_name}) is already running!")
+        return
+      end
+
+      lapis_bin = find_lapis_executable
+      if !lapis_bin
+        log_error("lapis toolchain not found.")
+        return
+      end
+
+      log_info("Exporting signed Android APK (arm64-v8a, x86_64)...")
+      args = Lapis::Toolchain.package_android_args(".", true)
+      AsyncCommandRunner.instance.run(
+        name: "Export Android APK",
+        command: File.expand_path(lapis_bin),
+        args: args,
+        env: CrystalIntegrationPlugin.build_compiler_env,
+        on_line: ->(line : String) {
+          append_log("  #{line}")
+          nil
+        }
+      ) do |exit_code, elapsed_sec, _output_str|
+        if exit_code == 0
+          log_success("Android APK exported & verified in #{elapsed_sec.round(2)}s!")
+        else
+          log_error("Android APK export exited with code #{exit_code}.")
+        end
+      end
+    rescue ex
+      log_error("Failed to export Android APK: #{ex.message}")
+    end
+
+    def on_package_web : Void
+      if AsyncCommandRunner.instance.running?
+        log_warn("A command (#{AsyncCommandRunner.instance.active_command_name}) is already running!")
+        return
+      end
+
+      lapis_bin = find_lapis_executable
+      if !lapis_bin
+        log_error("lapis toolchain not found.")
+        return
+      end
+
+      log_info("Exporting Web (HTML5 / WASM) package...")
+      args = Lapis::Toolchain.package_web_args(".", true)
+      AsyncCommandRunner.instance.run(
+        name: "Export Web (HTML5)",
+        command: File.expand_path(lapis_bin),
+        args: args,
+        env: CrystalIntegrationPlugin.build_compiler_env,
+        on_line: ->(line : String) {
+          append_log("  #{line}")
+          nil
+        }
+      ) do |exit_code, elapsed_sec, _output_str|
+        if exit_code == 0
+          log_success("Web (HTML5) package exported in #{elapsed_sec.round(2)}s!")
+        else
+          log_error("Web export exited with code #{exit_code}.")
+        end
+      end
+    rescue ex
+      log_error("Failed to export Web package: #{ex.message}")
     end
 
     def on_clean_build : Void
@@ -2497,14 +2865,17 @@ module Lapis
 
       checks = [] of Tuple(String, Symbol, String)
 
-      # 1. Crystal Compiler
-      if cr_exe = Process.find_executable("crystal")
+      # 1. Crystal Compiler (Embedded liblapis_compiler or External CLI)
+      if Lapis::EmbeddedCompiler.available?
+        emb_ver = Lapis::EmbeddedCompiler.version || "LLVM 24 + In-Process LLD"
+        checks << {"Crystal Compiler", :pass, "Embedded (#{emb_ver})"}
+      elsif cr_exe = Process.find_executable("crystal")
         ver_io = IO::Memory.new
         Process.run(cr_exe, ["--version"], output: ver_io, error: ver_io) rescue nil
         ver_str = ver_io.to_s.lines.first?.try(&.strip) || "Installed"
         checks << {"Crystal Compiler", :pass, "#{cr_exe} (#{ver_str})"}
       else
-        checks << {"Crystal Compiler", :fail, "Not found in PATH. Install Crystal 1.20+"}
+        checks << {"Crystal Compiler", :fail, "Embedded liblapis_compiler and external crystal CLI not found."}
       end
 
       # 2. Godot Engine Binary
@@ -2526,18 +2897,18 @@ module Lapis
       if found_cxx
         checks << {"C++ Compiler (#{found_cxx})", :pass, "Available for compiling crystal_bridge and C++ extensions."}
       else
-        checks << {"C++ Compiler", :warn, "No C++ compiler found (g++/clang++/cl). Needed if rebuilding bridge DLL."}
+        checks << {"C++ Compiler (Optional)", :pass, "Precompiled crystal_bridge active; C++ compiler only needed to rebuild bridge."}
       end
 
-      # 4. GNU Make
-      if Process.find_executable("make")
-        checks << {"GNU Make", :pass, "make tool found in PATH for 'make all' orchestration."}
+      # 4. GNU Make (Optional)
+      if Process.find_executable("make") || Process.find_executable("mingw32-make")
+        checks << {"GNU Make (Optional)", :pass, "make tool found in PATH."}
       else
-        checks << {"GNU Make", :warn, "make not found in PATH. Use 'lapis build' or install make."}
+        checks << {"GNU Make (Optional)", :pass, "Not required — Lapis builds natively via embedded Crystal & LLD."}
       end
 
       # 5. Radare2 Debugger
-      if Process.find_executable("r2")
+      if Process.find_executable("r2") || Process.find_executable("radare2")
         checks << {"Radare2 Debugger (r2)", :pass, "Installed for native crash forensics and debugging."}
       else
         checks << {"Radare2 Debugger (r2)", :warn, "Optional: 'r2' not in PATH. Install radare2 for native crash forensics."}
@@ -2545,29 +2916,38 @@ module Lapis
 
       # 6. Shards Package Manager
       if Process.find_executable("shards")
-        checks << {"Shards Package Manager", :pass, "shards CLI ready for shard.yml dependency resolution."}
+        checks << {"Shards Package Manager", :pass, "shards CLI + Lapis native ShardManager ready."}
       else
-        checks << {"Shards Package Manager", :fail, "shards CLI not found in PATH."}
+        checks << {"Shards Package Manager", :pass, "Lapis native ShardManager ready (external 'shards' CLI optional)."}
       end
 
       # 7. Runtime DLLs / Shared Libraries
       required_libs = {% if flag?(:windows) %}
-                        ["gc.dll", "libgodot.dll", "crystal_bridge.dll"]
+                        ["gc.dll", "crystal_bridge.dll"]
+                      {% elsif flag?(:darwin) %}
+                        ["crystal_bridge.dylib"]
+                      {% elsif flag?(:android) %}
+                        ["libcrystal_bridge.so"]
                       {% else %}
-                        ["libgodot.so", "crystal_bridge.so"]
+                        ["crystal_bridge.so"]
                       {% end %}
-      missing_libs = required_libs.reject { |lib_name| File.exists?("bin/#{lib_name}") || File.exists?("../bin/#{lib_name}") || File.exists?("addons/crystal_integration/bin/#{lib_name}") }
+      missing_libs = required_libs.reject do |lib_name|
+        File.exists?("bin/#{lib_name}") ||
+          File.exists?("../bin/#{lib_name}") ||
+          File.exists?("addons/crystal_integration/bin/#{lib_name}") ||
+          File.exists?("/usr/share/lapis/addons/crystal_integration/bin/#{lib_name}")
+      end
       if missing_libs.empty?
-        checks << {"Runtime Shared Libraries", :pass, "All essential runtime DLLs/libraries present."}
+        checks << {"Runtime Shared Libraries", :pass, "All essential runtime libraries present."}
       else
-        checks << {"Runtime Shared Libraries", :fail, "Missing runtime libraries in bin/: #{missing_libs.join(", ")}"}
+        checks << {"Runtime Shared Libraries", :fail, "Missing runtime libraries: #{missing_libs.join(", ")}"}
       end
 
       # 8. Lapis CLI Toolchain
       if lapis_path = find_lapis_executable
         checks << {"Lapis CLI Toolchain", :pass, "Resolved at #{lapis_path}"}
       else
-        checks << {"Lapis CLI Toolchain", :warn, "lapis binary not found. Build via 'make lapis' or run 'crystal src/main.cr'."}
+        checks << {"Lapis CLI Toolchain", :warn, "lapis binary not found in PATH (in-editor embedded compiler remains active)."}
       end
 
       pass_count = 0
@@ -2842,7 +3222,7 @@ module Lapis
 
       known_crystal_classes = [
         "CrystalPanel", "CrystalConsoleDock", "BenchmarkGraphControl",
-        "CrystalIntegrationPlugin", "CrystalDebuggerPlugin", "CrystalLanguage", "CrystalScript",
+        "CrystalIntegrationPlugin", "CrystalDebuggerPlugin", "CrystalExportPlugin", "CrystalLanguage", "CrystalScript",
         "ToolTester2D", "ToolTester3D", "RunTesterPanel",
         "DummyDialoguePlugin", "DummyInventoryPlugin", "DummyAudioPlugin",
       ]

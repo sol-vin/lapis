@@ -1,6 +1,18 @@
 require "./record"
 require "./level"
 
+{% if flag?(:android) %}
+  @[Link("log")]
+  lib LibAndroidLog
+    ANDROID_LOG_DEBUG = 3
+    ANDROID_LOG_INFO  = 4
+    ANDROID_LOG_WARN  = 5
+    ANDROID_LOG_ERROR = 6
+
+    fun __android_log_write(prio : LibC::Int, tag : LibC::Char*, text : LibC::Char*) : LibC::Int
+  end
+{% end %}
+
 module Godot
   alias LogFilterProc = Proc(LogRecord, Bool)
 
@@ -132,31 +144,39 @@ module Godot
     end
 
     private def safe_puts_stdout(str : String) : Void
-      if ThreadSafety.has_scheduler_context?
-        puts str
-      else
-        msg = str + "\n"
-        {% if flag?(:windows) %}
-          LibC._write(1, msg.to_unsafe, msg.bytesize.to_u32)
-        {% else %}
-          LibC.write(1, msg.to_unsafe.as(Void*), LibC::SizeT.new(msg.bytesize))
-        {% end %}
-      end
+      {% if flag?(:android) %}
+        LibAndroidLog.__android_log_write(LibAndroidLog::ANDROID_LOG_INFO, "LapisCrystal", str.to_unsafe)
+      {% else %}
+        if ThreadSafety.has_scheduler_context?
+          puts str
+        else
+          msg = str + "\n"
+          {% if flag?(:windows) %}
+            LibC._write(1, msg.to_unsafe, msg.bytesize.to_u32)
+          {% else %}
+            LibC.write(1, msg.to_unsafe.as(Void*), LibC::SizeT.new(msg.bytesize))
+          {% end %}
+        end
+      {% end %}
     rescue
       # Ignore I/O errors on unmanaged threads
     end
 
     private def safe_puts_stderr(str : String) : Void
-      if ThreadSafety.has_scheduler_context?
-        STDERR.puts str
-      else
-        msg = str + "\n"
-        {% if flag?(:windows) %}
-          LibC._write(2, msg.to_unsafe, msg.bytesize.to_u32)
-        {% else %}
-          LibC.write(2, msg.to_unsafe.as(Void*), LibC::SizeT.new(msg.bytesize))
-        {% end %}
-      end
+      {% if flag?(:android) %}
+        LibAndroidLog.__android_log_write(LibAndroidLog::ANDROID_LOG_ERROR, "LapisCrystal", str.to_unsafe)
+      {% else %}
+        if ThreadSafety.has_scheduler_context?
+          STDERR.puts str
+        else
+          msg = str + "\n"
+          {% if flag?(:windows) %}
+            LibC._write(2, msg.to_unsafe, msg.bytesize.to_u32)
+          {% else %}
+            LibC.write(2, msg.to_unsafe.as(Void*), LibC::SizeT.new(msg.bytesize))
+          {% end %}
+        end
+      {% end %}
     rescue
       # Ignore I/O errors on unmanaged threads
     end

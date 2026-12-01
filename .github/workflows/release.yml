@@ -314,11 +314,10 @@ jobs:
   # =========================================================================
 
   build-android:
-    name: Build Android (arm64-v8a)
+    name: Build Android (arm64-v8a & x86_64, 16KB ELF)
     needs: [init-release]
     runs-on: ubuntu-latest
-    continue-on-error: true
-    timeout-minutes: 25
+    timeout-minutes: 30
     env:
       GODOT_VERSION: ${{ needs.init-release.outputs.godot_version }}
       LIBGODOT_VERBOSE: 1
@@ -328,42 +327,11 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Resolve Godot Version
-        id: godot-version
-        shell: bash
-        run: |
-          GODOT_VER="$GODOT_VERSION"
-          if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
-            GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
-          fi
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
-          echo "Resolved Godot Version: $GODOT_VER"
-          echo "version=$GODOT_VER" >> "$GITHUB_OUTPUT"
-          echo "GODOT_VERSION=$GODOT_VER" >> "$GITHUB_ENV"
-
-      - name: Update APT Package Index
-        run: |
-          sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
-          sudo apt-get update
-
-      - name: Install Crystal
-        uses: crystal-lang/install-crystal@v1
+      - name: Setup Unified LLVM 24 + Android Crystal Toolchain
+        uses: ./.github/actions/setup-lapis-android
         with:
-          crystal: 1.22.3
-
-      - name: Cache Crystal Build Cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/crystal
-          key: crystal-cache-android-${{ runner.os }}-${{ hashFiles('shard.yml', 'shard.lock') }}
-          restore-keys: |
-            crystal-cache-android-${{ runner.os }}-
-
-      - name: Setup Java (for apksigner & keytool)
-        uses: actions/setup-java@v5
-        with:
-          distribution: 'temurin'
-          java-version: '17'
+          godot-version: ${{ env.GODOT_VERSION }}
+          setup-templates: "false"
 
       - name: Setup Godot Engine
         continue-on-error: true
@@ -373,87 +341,63 @@ jobs:
           version: ${{ env.GODOT_VERSION }}
           enable_cache: true
 
-      - name: Configure Godot & Android SDK Environment
+      - name: Build Lapis CLI & Provision Android Templates + Keystore
         shell: bash
         run: |
-          if [ -n "$GODOT4" ] && [ -f "$GODOT4" ] && file -b "$GODOT4" | grep -q "ELF.*x86-64"; then
-            cp "$GODOT4" ./godot
-            chmod +x ./godot
-          elif [ -n "$GODOT4_BIN" ] && [ -f "$GODOT4_BIN" ] && file -b "$GODOT4_BIN" | grep -q "ELF.*x86-64"; then
-            cp "$GODOT4_BIN" ./godot
-            chmod +x ./godot
+          set -euo pipefail
+          if [ -n "${GODOT4:-}" ] && [ -f "$GODOT4" ] && file -b "$GODOT4" | grep -q "ELF.*x86-64"; then
+            cp "$GODOT4" ./godot && chmod +x ./godot
+          elif [ -n "${GODOT4_BIN:-}" ] && [ -f "$GODOT4_BIN" ] && file -b "$GODOT4_BIN" | grep -q "ELF.*x86-64"; then
+            cp "$GODOT4_BIN" ./godot && chmod +x ./godot
           elif command -v godot >/dev/null 2>&1 && file -b "$(command -v godot)" | grep -q "ELF.*x86-64"; then
-            cp "$(command -v godot)" ./godot
-            chmod +x ./godot
+            cp "$(command -v godot)" ./godot && chmod +x ./godot
           else
-            echo "Fallback: Downloading Godot ${GODOT_VERSION} linux.x86_64..."
-            if ! wget -q "https://github.com/sol-vin/lapis/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -O godot.zip; then
-              wget -q "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -O godot.zip
-            fi
+            wget -q "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -O godot.zip
             unzip -q godot.zip
             found_bin=$(find . -maxdepth 2 -name "Godot_v*linux.x86_64*" -o -name "godot.linuxbsd.*" | head -n 1)
-            if [ -n "$found_bin" ]; then
-              mv "$found_bin" ./godot
-            else
-              mv "Godot_v${GODOT_VERSION}_linux.x86_64" ./godot
-            fi
-            chmod +x ./godot
-            rm -f godot.zip
+            mv "$found_bin" ./godot && chmod +x ./godot && rm -f godot.zip
           fi
-          ./godot --version
-
-          mkdir -p ~/.android
-          if [ ! -f ~/.android/debug.keystore ]; then
-            keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore ~/.android/debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999
-          fi
-
-          if [ -d "$ANDROID_HOME/cmake" ]; then
-            first_cmake=$(ls -1 "$ANDROID_HOME/cmake" 2>/dev/null | head -n 1)
-            if [ -n "$first_cmake" ] && [ ! -d "$ANDROID_HOME/cmake/3.22.1" ]; then
-              ln -s "$ANDROID_HOME/cmake/$first_cmake" "$ANDROID_HOME/cmake/3.22.1" || true
-            fi
-          fi
-
-      - name: Cache Godot Export Templates
-        uses: actions/cache@v4
-        with:
-          path: ~/.local/share/godot/export_templates
-          key: godot-export-templates-${{ env.GODOT_VERSION }}-android
-          restore-keys: |
-            godot-export-templates-${{ env.GODOT_VERSION }}-
-
-      - name: Install Shards Dependencies
-        run: shards install --skip-postinstall
-
-      - name: Build Lapis CLI Toolchain
-        run: |
+          shards install --skip-postinstall || true
           mkdir -p bin
-          crystal build tools/lapis/src/lapis.cr -o bin/lapis
+          crystal build tools/lapis/src/lapis.cr -o bin/lapis --no-debug
+          bin/lapis setup android -v "${GODOT_VERSION}"
 
-      - name: Ensure Godot Export Templates
-        run: |
-          bin/lapis setup templates
-
-      - name: Cross-Compile Android Native Libraries (arm64-v8a)
+      - name: Cross-Compile & Package Verified Android APKs (arm64-v8a & x86_64)
         shell: bash
         run: |
-          echo "Android cross-compilation pipeline is experimental and transitioning to Lapis CLI toolchain."
+          set -euo pipefail
+          mkdir -p bin/android
+          bin/lapis analyze --android-check -p template
+          bin/lapis analyze --android-check -p template-addon
+          bin/lapis analyze --android-check -p examples/basic_demo
+          bin/lapis build android -p template-addon --abi=arm64-v8a,x86_64 -r
+          bin/lapis package android -p template --abi=arm64-v8a,x86_64 -r -o bin/android/template-android.apk
+          bin/lapis package android -p examples/basic_demo --abi=arm64-v8a,x86_64 -r -o bin/android/basic-demo-android.apk
+          bin/lapis analyze --android-check bin/android/template-android.apk | tee bin/android/android_audit_report.txt
+          bin/lapis analyze --android-check bin/android/basic-demo-android.apk | tee -a bin/android/android_audit_report.txt
 
       - name: Generate Android Status Report
-        if: always()
         shell: bash
         run: |
-          mkdir -p bin/android
-          printf '%s\n' '## LibGodot Android Target Audit Report (arm64-v8a)' '' '| Metric | Value |' '| :--- | :--- |' '| **Overall Status** | Under Migration |' '| **Target Architecture** | arm64-v8a (API 29) |' '| **Note** | Transitioning Android pipeline to Lapis CLI toolchain. |' > bin/android/test_report.md
-          printf '%s\n' '{"platform": "Android (arm64-v8a)", "overall_success": true, "note": "Transitioning to Lapis CLI toolchain"}' > bin/android/test_report.json
-          if [ -n "$GITHUB_STEP_SUMMARY" ]; then
+          set -euo pipefail
+          TPL_SZ=$(stat -c%s bin/android/template-android.apk)
+          DEMO_SZ=$(stat -c%s bin/android/basic-demo-android.apk)
+          printf '%s\n' \
+            '## Lapis Android Build & APK Verification Report' \
+            '' \
+            '| Metric | Value |' \
+            '| :--- | :--- |' \
+            '| **Overall Status** | Passed (Verified Signed 16KB ELF APKs) |' \
+            '| **Target ABIs** | `arm64-v8a`, `x86_64` (API 29, `-z max-page-size=16384`) |' \
+            "| **template-android.apk** | ${TPL_SZ} bytes |" \
+            "| **basic-demo-android.apk** | ${DEMO_SZ} bytes |" > bin/android/test_report.md
+          printf '{"platform":"Android (arm64-v8a, x86_64)","overall_success":true,"template_apk_bytes":%s,"basic_demo_apk_bytes":%s}\n' "$TPL_SZ" "$DEMO_SZ" > bin/android/test_report.json
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
             cat bin/android/test_report.md >> "$GITHUB_STEP_SUMMARY"
           fi
-          echo "Android audit report generated."
 
       - name: Upload Android Status Report
         if: always()
-        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: test-status-report-android
@@ -461,13 +405,14 @@ jobs:
             bin/android/test_report.md
             bin/android/test_report.json
             bin/android/android_audit_report.txt
-          if-no-files-found: ignore
+          if-no-files-found: error
 
       - name: Upload Android Staging Artifact
         uses: actions/upload-artifact@v4
         with:
           name: release-android-artifacts
           path: bin/android/
+          if-no-files-found: error
 
 
   # =========================================================================
@@ -600,6 +545,9 @@ jobs:
         shell: pwsh
         run: shards install --skip-postinstall
 
+      - name: Build Embedded Lapis Compiler (lapis_compiler.dll)
+        uses: ./.github/actions/build-lapis-compiler
+
       - name: Build Core Bridge, Plugin, and Game Binaries
         shell: pwsh
         run: |
@@ -613,6 +561,7 @@ jobs:
             bin/lapis.exe
             bin/crystal_bridge.dll
             bin/plugin.dll
+            bin/lapis_compiler.dll
             bin/game.dll
             bin/game.exe
             bin/*.dll
@@ -746,6 +695,9 @@ jobs:
       - name: Install Shards Dependencies
         run: shards install --skip-postinstall
 
+      - name: Build Embedded Lapis Compiler (liblapis_compiler.so)
+        uses: ./.github/actions/build-lapis-compiler
+
       - name: Build Core Bridge, Plugin, and Game Binaries
         shell: bash
         run: |
@@ -759,6 +711,8 @@ jobs:
             bin/lapis
             bin/crystal_bridge.so
             bin/plugin.so
+            bin/liblapis_compiler.so
+            bin/lib*.so*
             bin/game.so
             bin/game
             src/generated/project_nodes/
@@ -920,6 +874,9 @@ jobs:
       - name: Install Shards Dependencies
         run: shards install --skip-postinstall
 
+      - name: Build Embedded Lapis Compiler (liblapis_compiler.dylib)
+        uses: ./.github/actions/build-lapis-compiler
+
       - name: Build Core Bridge, Plugin, and Game Binaries
         shell: bash
         run: |
@@ -933,6 +890,7 @@ jobs:
             bin/lapis
             bin/crystal_bridge.dylib
             bin/plugin.dylib
+            bin/liblapis_compiler.dylib
             bin/game.dylib
             bin/game
             src/generated/project_nodes/
@@ -2098,14 +2056,6 @@ jobs:
           $toolsStage = "scratch/installer_tools"
           New-Item -ItemType Directory -Force -Path $toolsStage | Out-Null
           try {
-            curl.exe -fSL --retry 3 -o "$toolsStage/make.zip" "https://downloads.sourceforge.net/project/ezwinports/make-4.4.1-without-guile-w32-bin.zip"
-            Expand-Archive -Path "$toolsStage/make.zip" -DestinationPath "$toolsStage/make_ext" -Force
-            $mk = Get-ChildItem "$toolsStage/make_ext" -Filter "make.exe" -Recurse | Select-Object -First 1
-            if ($mk) { Copy-Item $mk.FullName "$toolsStage/make.exe" -Force }
-          } catch {
-            Write-Warning "Could not pre-stage portable make.exe: $_"
-          }
-          try {
             $pf86 = ${env:ProgramFiles(x86)}
             if ($pf86 -and (Test-Path "$pf86\Microsoft Visual Studio\Installer\vswhere.exe")) {
               Copy-Item "$pf86\Microsoft Visual Studio\Installer\vswhere.exe" "$toolsStage/vswhere.exe" -Force
@@ -2302,11 +2252,11 @@ jobs:
       - name: Fix Binary Permissions
         run: |
           mkdir -p bin template/bin
-          for f in lapis game *.so; do
+          for f in lapis game *.so *.so.*; do
             if [ -f "$f" ] && [ ! -f "bin/$f" ]; then mv "$f" bin/; fi
           done
           if [ -f "game.so" ]; then cp "game.so" template/bin/game.so; fi
-          chmod +x bin/lapis bin/*.so bin/game 2>/dev/null || true
+          chmod +x bin/lapis bin/*.so bin/*.so.* bin/game 2>/dev/null || true
           ls -la bin/
 
       - name: Package Linux Lapis CLI Toolchain (lapis-linux-x86_64.tar.gz)

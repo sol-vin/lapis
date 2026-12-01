@@ -3,6 +3,8 @@ require "json"
 require "opal"
 require "../core/logger"
 require "../core/env"
+require "./web_audit"
+require "./android_audit"
 require "../../../../src/libgodot/debugger/binary_analyzer"
 
 module Lapis
@@ -14,13 +16,15 @@ module Lapis
 
 Usage: lapis analyze <binary> [options]
        lapis analyze --web-check [-p <project_dir>] [--json]
+       lapis analyze --android-check [<apk_or_so> | -p <project_dir>] [--json]
 
 Arguments:
-  <binary>                   Path to binary (.dll, .so, .exe, .dylib, or .wasm)
+  <binary>                   Path to binary (.dll, .so, .exe, .dylib, .wasm, or .apk)
 
 Options:
   --web-check                Statically audit Crystal project & addons for HTML5/WebAssembly compatibility
-  -p, --path=DIR             Project directory for --web-check (default: current project)
+  --android-check            Audit project sources or verify Android .apk/.so (16KB page size, symbols, signing)
+  -p, --path=DIR             Project directory for --web-check / --android-check (default: current project)
   --chart, --tui             Display visual radare2 binary metrics chart dashboard
   --json                     Output structured machine-readable JSON report
   --budget-check             Enforce section size budgets (exits with code 1 on violation)
@@ -51,11 +55,13 @@ HELP
         budget_check = false
         quick_mode = false
         web_check = false
+        android_check = false
 
         parser = OptionParser.new do |opts|
           opts.banner = "Usage: lapis analyze <binary> [options]"
           opts.on("--web-check", "Audit project sources for WebAssembly/HTML5 compatibility") { web_check = true }
-          opts.on("-p DIR", "--path=DIR", "Project directory for --web-check") { |d| project_path = d }
+          opts.on("--android-check", "Audit project sources or verify Android .apk/.so integrity") { android_check = true }
+          opts.on("-p DIR", "--path=DIR", "Project directory for --web-check / --android-check") { |d| project_path = d }
           opts.on("--chart", "Display visual binary metrics chart") { mode_chart = true }
           opts.on("--tui", "Display visual binary metrics chart") { mode_chart = true }
           opts.on("--json", "Output structured JSON report") { mode_json = true }
@@ -80,6 +86,17 @@ HELP
                        Core::Env.find_project_dir(Path.new(Dir.current).expand) || Path.new(Dir.current).expand
                      end
           return WebAudit.run_cli(proj_dir, json_mode: mode_json)
+        end
+
+        if android_check
+          target_p = if pp = project_path
+                       Path.new(pp).expand
+                     elsif bp = binary_path
+                       Path.new(bp).expand
+                     else
+                       Core::Env.find_project_dir(Path.new(Dir.current).expand) || Path.new(Dir.current).expand
+                     end
+          return AndroidAudit.run_cli(target_p, json_mode: mode_json)
         end
 
         target_file = binary_path

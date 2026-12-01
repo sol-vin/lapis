@@ -43,7 +43,7 @@ ifeq ($(strip $(RELEASE)),1)
 	CRYSTAL_FLAGS += --release
 endif
 
-.PHONY: all build game_dll game-dll game_exe game-exe web wasm package_web package-web run_web run-web package_game package-game package_source package-source deps bridge extension_list addons project_bindings project-bindings bindings rebuild export export_release export-release run editor run_editor run-editor test spec docs setup_dev setup-dev setup_web setup-web clean help
+.PHONY: all build game_dll game-dll game_exe game-exe web wasm package_web package-web run_web run-web android package_android package-android run_android run-android setup_android setup-android package_game package-game package_source package-source deps bridge extension_list addons project_bindings project-bindings bindings rebuild export export_release export-release run editor run_editor run-editor test spec docs setup_dev setup-dev setup_web setup-web clean help
 
 all: dirs deps bridge extension_list addons project_bindings game_dll game_exe
 	@echo ===================================================================
@@ -104,6 +104,21 @@ run_web run-web:
 
 setup_web setup-web:
 	@$(LAPIS) setup web $(if $(VERSION),-v "$(VERSION)",) $(if $(filter 1,$(FORCE)),-f,)
+
+android:
+	@echo [Template] Cross-compiling Android libgame.so (16KB page-aligned)...
+	@$(LAPIS) build android -p . --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-F,) -s $(SOURCE_DIR)
+
+package_android package-android:
+	@echo [Template] Packaging signed Android APK...
+	@$(LAPIS) package android -p . --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(NAME),-n "$(NAME)",) $(if $(filter 0,$(RELEASE)),,-r) $(if $(or $(TARGET_DIR),$(EXPORT_DIR)),-t "$(or $(TARGET_DIR),$(EXPORT_DIR))",) $(if $(or $(OUTPUT),$(APK_NAME)),-o "$(or $(OUTPUT),$(APK_NAME))",) $(if $(filter 1,$(FORCE)),-f,) $(if $(filter 1,$(AAB)),--aab,)
+
+run_android run-android:
+	@echo [Template] Installing and launching APK on connected Android device/emulator...
+	@$(LAPIS) run --android -p . $(if $(DEVICE),--device "$(DEVICE)",) $(if $(ABI),--abi "$(ABI)",)
+
+setup_android setup-android:
+	@$(LAPIS) setup android $(if $(VERSION),-v "$(VERSION)",) $(if $(filter 1,$(FORCE)),-f,)
 
 run: all
 	@echo [Template] Running project with Godot...

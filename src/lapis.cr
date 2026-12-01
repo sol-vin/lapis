@@ -18,7 +18,7 @@ require "./libgodot/bridge"
 require "./libgodot/channel"
 require "./libgodot/collections"
 require "./libgodot/gdextension_interface"
-{% unless flag?(:wasm) || flag?(:web) %}
+{% unless flag?(:wasm) || flag?(:web) || flag?(:android) %}
   require "./libgodot/c_api"
   require "./libgodot/instance"
 {% end %}
@@ -47,12 +47,14 @@ require "./lapis/cs_extras"
 {% if flag?(:profiler) || (!flag?(:wasm) && !flag?(:web) && (flag?(:testing) || flag?(:benchmarks) || flag?(:editor) || (!flag?(:release) && !flag?(:no_profiler)))) %}
   require "./libgodot/profiler"
 {% end %}
-{% unless flag?(:release) || flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+{% unless flag?(:release) || flag?(:wasm) || flag?(:web) || flag?(:android_export) || flag?(:no_debugger) %}
   require "./libgodot/debugger/agent"
 {% end %}
-{% unless flag?(:release) || flag?(:libgodot_addon) || flag?(:no_editor) || flag?(:wasm) || flag?(:web) %}
+{% unless flag?(:release) || flag?(:libgodot_addon) || flag?(:no_editor) || flag?(:wasm) || flag?(:web) || flag?(:android_export) %}
   require "./libgodot/script"
-  require "./libgodot/debugger/radare_driver"
+  {% unless flag?(:android) %}
+    require "./libgodot/debugger/radare_driver"
+  {% end %}
   require "./libgodot/editor"
 {% end %}
 

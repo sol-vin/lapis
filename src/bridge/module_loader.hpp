@@ -393,6 +393,7 @@ inline bool is_runtime_dependency_library(const char *name) {
 
     const char *ignored_patterns[] = {
         "crystal_bridge",
+        "lapis_compiler",
         "libgodot",
         "gc.dll",
         "libgc",
@@ -662,6 +663,17 @@ inline void load_crystal_game_library(GDExtensionClassLibraryPtr p_library = nul
             if (is_plugin && !is_crystal_integration) {
                 continue; // Non-crystal_integration addons never load editor plugin
             }
+#if defined(__ANDROID__) || defined(ANDROID)
+            if (!is_plugin && is_crystal_integration && !loaded_game_or_addon) {
+                const char *hot_so = getenv("LAPIS_ANDROID_HOT_RELOAD_SO");
+                if (hot_so && hot_so[0] != '\0' && bridge_file_exists(hot_so)) {
+                    chmod(hot_so, 0400);
+                    to_load.push_back(std::string(hot_so));
+                    loaded_game_or_addon = true;
+                    continue;
+                }
+            }
+#endif
             if (loaded_game_or_addon && !is_plugin) {
                 continue;
             }

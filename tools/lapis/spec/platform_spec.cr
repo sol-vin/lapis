@@ -91,53 +91,50 @@ describe "Lapis Platform-Specific Operations" do
     end
   end
 
-  describe "Windows installer and Crystal environment registration definitions" do
-    it "verifies install_deps.ps1 installs Crystal, Make, Git, radare2, and MSVC BuildTools with portable fallbacks and registers CRYSTAL_ENV" do
+  describe "Windows & Linux zero-Crystal-dep installer and packaging definitions" do
+    it "verifies install_deps.ps1 defaults to companion tools (vctools, radare2, git) without Make or mandatory Crystal" do
       deps_ps1 = LapisSpecHelper.repo_root.join("scripts/windows/install_deps.ps1")
       File.exists?(deps_ps1).should be_true
       content = File.read(deps_ps1)
       content.should contain("$ProgressPreference = \"SilentlyContinue\"")
-      content.should contain("$TargetCrystalVersion = \"1.22.3\"")
-      content.should contain("crystal-$TargetCrystalVersion-windows-x86_64-msvc-unsupported.zip")
-      content.should contain("make-4.4.1-without-guile-w32-bin.zip")
-      content.should contain("Install-PortableMake")
+      content.should contain("$Tools = @(\"vctools\", \"radare2\", \"git\")")
+      content.should_not contain("make-4.4.1-without-guile-w32-bin.zip")
+      content.should_not contain("Install-PortableMake")
       content.should contain("Install-PortableGit")
       content.should contain("Install-PortableRadare2")
       content.should contain("vs_buildtools.exe")
       content.should_not contain("1.15.1")
       content.should_not contain("CrystalLang.Crystal")
       content.should_not contain("crystalline_x86_64-windows.zip")
-      content.should contain("Programs\\Crystal\\crystal.exe")
-      content.should contain("scoop\\apps\\crystal\\current\\crystal.exe")
       content.should contain("Register-CrystalEnvironment")
-      content.should contain("CRYSTAL_ENV")
-      content.should contain("CRYSTAL_PATH")
-      content.should contain("CRYSTAL_LIBRARY_PATH")
-      content.should contain("CRYSTAL_CACHE_DIR")
-      content.should contain("CRYSTAL_EXEC_PATH")
       content.should contain("SendMessageTimeout")
     end
 
-    it "verifies lapis_installer.iss bundles make.exe and vswhere.exe and dispatches all checked tools with logging" do
+    it "verifies lapis_installer.iss and package.cr bundle embedded compiler & runtime libs without make.exe or mandatory Crystal" do
       iss_path = LapisSpecHelper.repo_root.join("packaging/windows/lapis_installer.iss")
       iss_content = File.read(iss_path)
-      iss_content.should contain("{#SourceDir}\\make.exe")
+      iss_content.should_not contain("{#SourceDir}\\make.exe")
+      iss_content.should_not contain("CheckMakeInstalled")
       iss_content.should contain("{#SourceDir}\\vswhere.exe")
-      iss_content.should contain("HasCrystalEnv")
-      iss_content.should contain("CheckCrystalEnvConfigured")
+      iss_content.should contain("{#SourceDir}\\lib\\*.lib")
+      iss_content.should contain("{#SourceDir}\\addons\\crystal_integration\\*")
       iss_content.should contain("CheckMSVCInstalled")
       iss_content.should contain("CanRunExecutable")
-      iss_content.should contain("\\Programs\\Crystal\\crystal.exe")
-      iss_content.should contain("\\scoop\\apps\\crystal\\current\\crystal.exe")
-      iss_content.should contain("-ConfigureCrystalEnv")
+      iss_content.should contain("PrereqPage.Values[3] := False;")
       iss_content.should contain("install_deps.log")
-      iss_content.should_not contain("if (not HasMake) and PrereqPage.Values[3]")
 
       install_ps1 = LapisSpecHelper.repo_root.join("scripts/windows/install.ps1")
       install_content = File.read(install_ps1)
       install_content.should contain("raw.githubusercontent.com/sol-vin/lapis/master/scripts/windows/install_deps.ps1")
       install_content.should_not contain("raw.githubusercontent.com/sol-vin/lapis/main/")
-      install_content.should contain("-ConfigureCrystalEnv")
+      install_content.should contain("@(\"vctools\", \"radare2\", \"git\")")
+      install_content.should_not contain("\"make\"")
+
+      pkg_cr = File.read(LapisSpecHelper.repo_root.join("tools/lapis/src/commands/package.cr"))
+      pkg_cr.should contain("Depends: libc6, libstdc++6, zlib1g")
+      pkg_cr.should_not contain("Depends: crystal")
+      pkg_cr.should contain("liblapis_compiler.so")
+      pkg_cr.should contain("lapis_compiler.dll")
     end
   end
 

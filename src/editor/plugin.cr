@@ -7,9 +7,12 @@ require "../libgodot/editor/async_command_runner"
 require "./benchmark_graph_control"
 require "./crystal_console_dock"
 require "./crystal_panel"
-require "./debugger/debugger_session_tab"
-require "./debugger/session_controller"
-require "./debugger/crystal_debugger_plugin"
+require "../libgodot/editor/apk_signer"
+{% unless flag?(:android) || flag?(:no_debugger) %}
+  require "./debugger/debugger_session_tab"
+  require "./debugger/session_controller"
+  require "./debugger/crystal_debugger_plugin"
+{% end %}
 require "./script_create_dialog"
 
 # Entry point for the Crystal Integration GDExtension editor plugin module.

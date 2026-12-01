@@ -254,7 +254,7 @@ module Lapis
                 Logger.debug("Failed to purge #{full_path}: #{ex.message}")
               end
             end
-          elsif Dir.exists?(full_path) && (child == "bin" || child == "addons" || child == "android")
+          elsif Dir.exists?(full_path) && (child == "bin" || child == "addons")
             purged_count += purge_foreign_binaries(full_path)
           end
         end

@@ -4,6 +4,7 @@ require "../core/process_runner"
 require "../core/archive_security"
 require "./bind/engine"
 require "./web_audit"
+require "./android_audit"
 require "file_utils"
 require "option_parser"
 require "compress/zip"
@@ -17,12 +18,13 @@ module Lapis
         puts <<-HELP
 \e[35m=== Lapis: Godot Engine Development Setup ===\e[0m
 
-Usage: lapis setup [templates|web] [version] [options]
+Usage: lapis setup [templates|web|android] [version] [options]
 
 Options:
   -v, --version=TAG     Target Godot version (e.g. 4.8-rc1, default from godot-version.yml)
   -t, --templates       Download and install Godot export templates
   --web                 Verify Emscripten SDK, Web dlink templates, and build rsrc/web/*.a archives
+  --android             Provision Android SDK/NDK, debug keystore, Godot EditorSettings, and rsrc/android/* archives
   -o, --output=PATH     Package export templates into specified zip
   -f, --force           Force download even if godot executable exists
   --skip-dump           Skip dumping extension_api.json after setup
@@ -246,7 +248,7 @@ CPP
           attempts += 1
           begin
             success = HTTP::Client.get(url) do |response|
-              if response.status_code == 301 || response.status_code == 302
+              if {301, 302, 303, 307, 308}.includes?(response.status_code)
                 redirect_url = response.headers["Location"]?
                 if redirect_url
                   return download_to_file(redirect_url, dest_file, max_retries - attempts + 1)
@@ -259,7 +261,7 @@ CPP
               end
 
               FileUtils.mkdir_p(dest_file.parent)
-              File.open(dest_file, "w") do |f|
+              File.open(dest_file, "wb") do |f|
                 IO.copy(response.body_io, f)
               end
               true
@@ -267,6 +269,12 @@ CPP
 
             return true if success
           rescue ex
+            if curl_bin = (Core::Env.windows? ? Process.find_executable("curl.exe") : Process.find_executable("curl"))
+              FileUtils.mkdir_p(dest_file.parent)
+              if Core::ProcessRunner.run(curl_bin, ["-fsSL", "-L", "-o", dest_file.to_s, url]).success? && File.exists?(dest_file) && File.size(dest_file) > 0
+                return true
+              end
+            end
             Core::Logger.warn("Network error downloading #{url}: #{ex.message} (attempt #{attempts}/#{max_retries})")
           end
 
@@ -552,6 +560,169 @@ CPP
         true
       end
 
+      def self.ensure_android_deps_cached(target_version : String = Core::GodotFinder::EMBEDDED_GODOT_VERSION, force : Bool = false) : Bool
+        cache_base = Core::Env.windows? ? Path.new(ENV["LOCALAPPDATA"]? || Path.home.join("AppData/Local").to_s) : Path.home.join(".cache")
+        dest_root = cache_base.join("lapis", "android-deps")
+        required = [
+          "arm64-v8a/libgc.a",
+          "arm64-v8a/libpcre2-8.a",
+          "arm64-v8a/crystal_bridge.o",
+          "x86_64/libgc.a",
+          "x86_64/libpcre2-8.a",
+          "x86_64/crystal_bridge.o",
+        ]
+        if !force && required.all? { |rel| File.exists?(dest_root.join(rel)) && File.size(dest_root.join(rel)) > 64 }
+          return true
+        end
+
+        refs = [
+          ENV["LAPIS_REF"]?,
+          "#{target_version}_wasm",
+          target_version,
+          "4.8-rc1_wasm",
+          "4.8-rc1",
+        ].compact.map(&.strip).reject(&.empty?).uniq
+
+        Core::Logger.step("SetupAndroid", "Fetching prebuilt Android runtime archives into #{dest_root}...")
+        required.each do |rel|
+          dest_file = dest_root.join(rel)
+          FileUtils.mkdir_p(dest_file.parent) unless Dir.exists?(dest_file.parent)
+          fetched = refs.any? do |ref|
+            url = "https://raw.githubusercontent.com/sol-vin/lapis/#{ref}/rsrc/android/#{rel}"
+            download_to_file(url, dest_file) && File.exists?(dest_file) && File.size(dest_file) > 64
+          end
+          return false unless fetched
+        end
+        true
+      end
+
+      def self.ensure_portable_jdk(force : Bool = false) : Bool
+        if !force && Process.find_executable("java") && Process.find_executable("keytool")
+          return true
+        end
+
+        cache_base = Core::Env.windows? ? Path.new(ENV["LOCALAPPDATA"]? || Path.home.join("AppData/Local").to_s) : Path.home.join(".cache")
+        jdk_dir = cache_base.join("lapis/jdk")
+        exe_ext = Core::Env.exe_ext
+        if !force && File.exists?(jdk_dir.join("bin", "java#{exe_ext}")) && File.exists?(jdk_dir.join("bin", "keytool#{exe_ext}"))
+          return true
+        end
+
+        os_slug = Core::Env.windows? ? "windows" : (Core::Env.macos? ? "mac" : "linux")
+        arch_slug = {% if flag?(:aarch64) %}"aarch64"{% else %}"x64"{% end %}
+        ext = Core::Env.windows? ? "zip" : "tar.gz"
+        url = "https://api.adoptium.net/v3/binary/latest/17/ga/#{os_slug}/#{arch_slug}/jdk/hotspot/normal/eclipse"
+        tmp_archive = cache_base.join("lapis", "temurin17_#{Time.utc.to_unix_ms}.#{ext}")
+        FileUtils.mkdir_p(tmp_archive.parent) unless Dir.exists?(tmp_archive.parent)
+
+        Core::Logger.step("SetupAndroid", "Downloading portable Eclipse Temurin OpenJDK 17 (#{os_slug}-#{arch_slug})...")
+        begin
+          unless download_to_file(url, tmp_archive) && File.exists?(tmp_archive) && File.size(tmp_archive) > 10_000_000
+            Core::Logger.warn("Could not download portable OpenJDK 17 from Adoptium.")
+            return false
+          end
+
+          FileUtils.rm_rf(jdk_dir) if Dir.exists?(jdk_dir)
+          FileUtils.mkdir_p(jdk_dir)
+
+          if Core::Env.windows?
+            File.open(tmp_archive, "rb") do |f|
+              Compress::Zip::Reader.open(f) do |zip|
+                zip.each_entry do |entry|
+                  val = Core::ArchiveSecurity.validate_entry_path(entry.filename, entry.dir?)
+                  next unless val.valid?
+                  next if val.skip? || val.is_dir?
+                  parts = val.clean_path.split('/', 2)
+                  rel = parts.size == 2 ? parts[1] : parts[0]
+                  next if rel.empty?
+                  dest = Core::ArchiveSecurity.resolve_safe_destination(jdk_dir.expand.normalize, rel)
+                  next unless dest
+                  FileUtils.mkdir_p(dest.parent)
+                  File.open(dest, "wb") { |out_io| IO.copy(entry.io, out_io) }
+                end
+              end
+            end
+          else
+            Core::ProcessRunner.run("tar", ["-xzf", tmp_archive.to_s, "--strip-components=1", "-C", jdk_dir.to_s])
+          end
+        ensure
+          File.delete(tmp_archive) if File.exists?(tmp_archive)
+        end
+
+        ok = File.exists?(jdk_dir.join("bin", "java#{exe_ext}")) && File.exists?(jdk_dir.join("bin", "keytool#{exe_ext}"))
+        Core::Logger.success("Portable OpenJDK 17 ready at #{jdk_dir}") if ok
+        ok
+      end
+
+      def self.ensure_debug_keystore(tc : Commands::AndroidToolchain::ToolchainInfo) : Bool
+        ks = tc.debug_keystore
+        return true if File.exists?(ks) && File.size(ks) > 100
+        kt = tc.keytool_bin
+        unless kt
+          Core::Logger.warn("Java 'keytool' not found; cannot auto-generate #{ks}. Install OpenJDK 17+ or run 'lapis setup android'.")
+          return false
+        end
+        FileUtils.mkdir_p(ks.parent) unless Dir.exists?(ks.parent)
+        Core::Logger.step("SetupAndroid", "Generating Android debug keystore at #{ks}...")
+        status = Core::ProcessRunner.run(kt, [
+          "-keyalg", "RSA",
+          "-genkeypair",
+          "-alias", "androiddebugkey",
+          "-keypass", "android",
+          "-keystore", ks.to_s,
+          "-storepass", "android",
+          "-dname", "CN=Android Debug,O=Android,C=US",
+          "-validity", "9999",
+          "-noprompt",
+        ])
+        status.success? && File.exists?(ks)
+      end
+
+      def self.configure_godot_android_settings(tc : Commands::AndroidToolchain::ToolchainInfo) : Void
+        godot_cfg_dir = if Core::Env.windows?
+                          Path.new(ENV["APPDATA"]? || Path.home.join("AppData/Roaming").to_s).join("Godot")
+                        elsif Core::Env.macos?
+                          Path.home.join("Library/Application Support/Godot")
+                        else
+                          Path.new(ENV["XDG_CONFIG_HOME"]? || Path.home.join(".config").to_s).join("godot")
+                        end
+        FileUtils.mkdir_p(godot_cfg_dir) unless Dir.exists?(godot_cfg_dir)
+
+        sdk_str = tc.sdk_dir.try { |p| p.to_s.gsub('\\', '/') } || ""
+        ks_str = File.exists?(tc.debug_keystore) ? tc.debug_keystore.to_s.gsub('\\', '/') : ""
+        java_home_str = tc.java_bin.try { |jb| Path.new(jb).parent.parent.to_s.gsub('\\', '/') } || ""
+
+        settings_files = ["editor_settings-4.8.tres", "editor_settings-4.tres"]
+        settings_files.each do |fname|
+          fpath = godot_cfg_dir.join(fname)
+          content = File.exists?(fpath) ? File.read(fpath) : "[gd_resource type=\"EditorSettings\" format=3]\n\n[resource]\n"
+          unless content.includes?("[resource]")
+            content = content.rstrip + "\n\n[resource]\n"
+          end
+          pairs = [] of Tuple(String, String)
+          pairs << {"export/android/android_sdk_path", sdk_str} unless sdk_str.empty?
+          pairs << {"export/android/java_sdk_path", java_home_str} unless java_home_str.empty?
+          if !ks_str.empty?
+            pairs << {"export/android/debug_keystore", ks_str}
+            pairs << {"export/android/debug_keystore_user", "androiddebugkey"}
+            pairs << {"export/android/debug_keystore_pass", "android"}
+          end
+
+          updated = content
+          pairs.each do |key, val|
+            escaped_key = Regex.escape(key)
+            line_str = "#{key} = \"#{val}\""
+            if updated =~ /^#{escaped_key}\s*=/m
+              updated = updated.gsub(/^#{escaped_key}\s*=\s*.*$/m, line_str)
+            else
+              updated = updated.rstrip + "\n" + line_str + "\n"
+            end
+          end
+          File.write(fpath, updated) if updated != content
+        end
+      rescue
+      end
+
       def self.run(args : Array(String)) : Int32
         if args.includes?("-h") || args.includes?("--help")
           print_help
@@ -564,15 +735,17 @@ CPP
         skip_build = false
         templates_mode = false
         web_mode = false
+        android_mode = false
         lsp_mode = false
         innosetup_mode = false
         zip_output : Path? = nil
 
         parser = OptionParser.new do |opts|
-          opts.banner = "Usage: lapis setup [templates|web] [version] [options]"
+          opts.banner = "Usage: lapis setup [templates|web|android] [version] [options]"
           opts.on("-v VER", "--version=VER", "Target Godot version") { |v| cli_ver = v }
           opts.on("-t", "--templates", "Download and install export templates") { templates_mode = true }
           opts.on("--web", "Verify Emscripten toolchain and build WebAssembly static runtime archives") { web_mode = true }
+          opts.on("--android", "Provision Android SDK/NDK, debug keystore, and runtime archives") { android_mode = true }
           opts.on("-o PATH", "--output=PATH", "Package export templates zip") { |p| zip_output = Path.new(p) }
           opts.on("-f", "--force", "Force re-download") { force = true }
           opts.on("-y", "--yes", "Automatically accept setup prompts") { }
@@ -595,9 +768,53 @@ CPP
           web_mode = true
           remaining.delete("web")
         end
+        if remaining.includes?("android")
+          android_mode = true
+          remaining.delete("android")
+        end
 
         root = Core::Env::ROOT_DIR
         target_version = resolve_version(root, cli_ver || (remaining.empty? ? nil : remaining[0]))
+
+        if android_mode
+          tc = Commands::AndroidToolchain.resolve(root)
+          if (acli = tc.android_cli_bin) && (tc.ndk_dir.nil? || tc.apksigner_bin.nil? || force)
+            Core::Logger.step("SetupAndroid", "Installing Android build-tools 36.1.0, cmdline-tools, NDK r27c, and platform-tools via Android CLI...")
+            Core::ProcessRunner.run(acli, ["sdk", "install", "cmdline-tools/latest", "platform-tools", "build-tools/36.1.0", "ndk/27.2.12479018", "platforms/android-36"])
+            tc = Commands::AndroidToolchain.resolve(root)
+          end
+
+          tpl_res = install_templates(root, target_version, nil, force)
+          return tpl_res if tpl_res != 0
+
+          if force || tc.arm64_deps_dir.nil? || tc.x86_64_deps_dir.nil?
+            if tc.ndk_dir && Core::Env.windows? && File.exists?(root.join("scripts/build_android_deps.ps1"))
+              ps_script = root.join("scripts/build_android_deps.ps1")
+              Core::Logger.step("SetupAndroid", "Building Android static runtime archives (arm64-v8a & x86_64)...")
+              status = Core::ProcessRunner.run("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_script.to_s])
+              return status.exit_code? || 1 unless status.success?
+            elsif tc.ndk_dir && !Core::Env.windows? && File.exists?(root.join("scripts/build_android_deps.sh"))
+              sh_script = root.join("scripts/build_android_deps.sh")
+              Core::Logger.step("SetupAndroid", "Building Android static runtime archives (arm64-v8a & x86_64)...")
+              status = Core::ProcessRunner.run("bash", [sh_script.to_s])
+              return status.exit_code? || 1 unless status.success?
+            elsif !ensure_android_deps_cached(target_version, force)
+              Core::Logger.error("Failed to provision Android static runtime archives (libgc.a & libpcre2-8.a).")
+              return 1
+            end
+            tc = Commands::AndroidToolchain.resolve(root)
+          end
+
+          if tc.java_bin.nil? || tc.keytool_bin.nil?
+            ensure_portable_jdk(force)
+            tc = Commands::AndroidToolchain.resolve(root)
+          end
+
+          ensure_debug_keystore(tc)
+          configure_godot_android_settings(tc)
+          Core::Logger.success("Android toolchain, Bionic link archives, debug keystore, and Godot #{target_version} Android templates are ready!")
+          return 0
+        end
 
         if web_mode
           tc = Commands::WebToolchain.resolve(root)

@@ -40,24 +40,23 @@ function Write-LapisLog {
 
 Write-LapisHeader
 
-# 1. Dependency Resolution & Crystal Environment Configuration
+# 1. Companion Tool Verification (Crystal compiler & LLD are already embedded inside lapis_compiler.dll)
 if (-not $SkipDeps) {
-    Write-LapisLog "INFO" "Verifying prerequisite tools (Crystal 1.22.3, CRYSTAL_ENV, radare2, Make, Git)..."
+    Write-LapisLog "INFO" "Verifying companion tools (MSVC Build Tools, radare2, Git)..."
     $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path -ErrorAction SilentlyContinue
     $depsScript = if ($scriptDir) { Join-Path $scriptDir "install_deps.ps1" } else { $null }
 
     if ($depsScript -and (Test-Path $depsScript)) {
-        & $depsScript -Tools @("crystal", "radare2", "make", "git") -ConfigureCrystalEnv
+        & $depsScript -Tools @("vctools", "radare2", "git")
     } else {
-        # Remote execution or standalone: download install_deps.ps1 from master
         $tempDeps = Join-Path $env:TEMP "lapis_install_deps_$(Get-Random).ps1"
         $depsUrl = "https://raw.githubusercontent.com/sol-vin/lapis/master/scripts/windows/install_deps.ps1"
         try {
             [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
             Invoke-WebRequest -Uri $depsUrl -OutFile $tempDeps -UseBasicParsing
-            & $tempDeps -Tools @("crystal", "radare2", "make", "git") -ConfigureCrystalEnv
+            & $tempDeps -Tools @("vctools", "radare2", "git")
         } catch {
-            Write-LapisLog "WARN" "Could not execute automated dependency installer. Proceeding with Lapis installation..."
+            Write-LapisLog "WARN" "Could not execute companion dependency installer. Proceeding with Lapis installation..."
         } finally {
             Remove-Item $tempDeps -Force -ErrorAction SilentlyContinue
         }
@@ -69,14 +68,19 @@ if (-not $InstallDir) {
     $InstallDir = Join-Path $env:LOCALAPPDATA "Programs\Lapis\bin"
 }
 $targetDir = [System.IO.Path]::GetFullPath($InstallDir)
+$targetRoot = Split-Path -Parent $targetDir
+$targetLibDir = Join-Path $targetRoot "lib"
 $destExe = Join-Path $targetDir "lapis.exe"
 
 Write-LapisLog "INFO" "Target installation path: $destExe"
 if (-not (Test-Path $targetDir)) {
     New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
 }
+if (-not (Test-Path $targetLibDir)) {
+    New-Item -ItemType Directory -Path $targetLibDir -Force | Out-Null
+}
 
-# 3. Locate or Download lapis.exe and companion GDExtension/CRT DLLs
+# 3. Locate or Download lapis.exe, embedded compiler lapis_compiler.dll, and companion GDExtension/CRT DLLs & .lib files
 $foundSource = $null
 $repoRoot = $PSScriptRoot
 if ($repoRoot) {
@@ -91,6 +95,7 @@ if ($foundSource) {
     Copy-Item $foundSource $destExe -Force
     $localBinDir = Split-Path -Parent $foundSource
     $addonBinDir = [System.IO.Path]::GetFullPath((Join-Path $repoRoot "..\..\addons\crystal_integration\bin"))
+    $winLibsDir = [System.IO.Path]::GetFullPath((Join-Path $repoRoot "..\..\rsrc\windows\libs"))
     foreach ($dir in @($localBinDir, $addonBinDir)) {
         if ($dir -and (Test-Path $dir)) {
             Get-ChildItem -Path $dir -Filter "*.dll" -ErrorAction SilentlyContinue | Where-Object {
@@ -98,6 +103,11 @@ if ($foundSource) {
             } | ForEach-Object {
                 Copy-Item $_.FullName (Join-Path $targetDir $_.Name) -Force
             }
+        }
+    }
+    if ($winLibsDir -and (Test-Path $winLibsDir)) {
+        Get-ChildItem -Path $winLibsDir -Filter "*.lib" -ErrorAction SilentlyContinue | ForEach-Object {
+            Copy-Item $_.FullName (Join-Path $targetLibDir $_.Name) -Force
         }
     }
 } else {
@@ -114,9 +124,11 @@ if ($foundSource) {
         $sourceExe = (Get-ChildItem -Path $stageDir -Filter "lapis.exe" -Recurse | Select-Object -First 1).FullName
         if ($sourceExe -and (Test-Path $sourceExe)) {
             Copy-Item $sourceExe $destExe -Force
-            # Also stage bundled crystal_bridge.dll, plugin.dll, and CRT DLLs alongside lapis.exe
             Get-ChildItem -Path $stageDir -Filter "*.dll" -Recurse -ErrorAction SilentlyContinue | ForEach-Object {
                 Copy-Item $_.FullName (Join-Path $targetDir $_.Name) -Force
+            }
+            Get-ChildItem -Path $stageDir -Filter "*.lib" -Recurse -ErrorAction SilentlyContinue | ForEach-Object {
+                Copy-Item $_.FullName (Join-Path $targetLibDir $_.Name) -Force
             }
         } else {
             throw "lapis.exe was not found inside downloaded archive."

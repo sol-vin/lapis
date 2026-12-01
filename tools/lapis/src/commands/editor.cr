@@ -9,6 +9,7 @@ require "./package"
 require "./setup"
 require "./shard_manager"
 require "./web_audit"
+require "./android_audit"
 require "../tui/debugger_view"
 require "../tui/run_monitor"
 require "option_parser"
@@ -27,6 +28,9 @@ Usage: lapis editor [options] [path]
 Options:
   -p, --path=PATH            Godot project path (default: current directory or workspace root)
   -r, --run                  Run standalone project directly instead of opening editor
+  --android                  Build/package APK, install via adb, launch, and stream logcat
+  --device=SERIAL            Target adb device/emulator serial for --android
+  --abi=ABIS                 Target Android ABI(s) for --android (default: auto-detected from device)
   --web                      Package (if needed) and serve HTML5 / WebAssembly build via HTTP
   --host=HOST                Bind address for --web HTTP server (default: 0.0.0.0)
   --port=PORT                Bind port for --web HTTP server (default: 8090)
@@ -124,16 +128,22 @@ HELP
         web_rebuild = false
         web_host = "0.0.0.0"
         web_port = 8090
+        android_mode = false
+        android_device : String? = nil
+        android_abi : String? = nil
 
         parser = OptionParser.new do |opts|
           opts.banner = "Usage: lapis editor [options] [path]"
           opts.on("-p PATH", "--path=PATH", "Godot project path (default: current project or test)") { |p| proj_path = p }
           opts.on("-r", "--run", "Run standalone project directly") { run_standalone = true }
+          opts.on("--android", "Package APK (if needed), install via adb, launch, and stream logcat") { android_mode = true }
+          opts.on("--device=SERIAL", "Target adb device/emulator serial for --android") { |s| android_device = s }
+          opts.on("--abi=ABIS", "Target Android ABI(s) for --android") { |ab| android_abi = ab }
           opts.on("--web", "Serve HTML5 / WebAssembly build over local HTTP") { web_mode = true }
           opts.on("--host=HOST", "Bind host for --web server (default: 0.0.0.0)") { |h| web_host = h }
           opts.on("--port=PORT", "Bind port for --web server (default: 8090)") { |pt| web_port = pt.to_i? || 8090 }
           opts.on("--threads", "Enable COOP/COEP headers & pthreads for --web") { web_threads = true }
-          opts.on("-F", "--force", "Force Web rebuild before serving") { web_rebuild = true }
+          opts.on("-F", "--force", "Force Web/Android rebuild before running") { web_rebuild = true }
           opts.on("-m", "--monitor", "Run with real-time TUI performance charts (FPS & RAM)") { monitor_mode = true }
           opts.on("-q SEC", "--quit-after=SEC", "Auto-quit after N seconds") { |s| quit_after = s.to_i? }
           opts.on("-l FILE", "--log-file=FILE", "Save editor log output to file") { |f| log_file = f }
@@ -156,6 +166,10 @@ HELP
         unless Dir.exists?(target_dir)
           Core::Logger.error("Target project directory does not exist: #{target_dir}")
           return 1
+        end
+
+        if android_mode
+          return run_android_device(target_dir, device: android_device, abi_override: android_abi, force_rebuild: web_rebuild, quit_after: quit_after)
         end
 
         if web_mode
@@ -359,6 +373,98 @@ HELP
         end
 
         status.success? ? 0 : ret_code
+      end
+
+      def self.detect_android_package_id(proj_dir : Path) : String
+        presets = proj_dir.join("export_presets.cfg")
+        if File.exists?(presets)
+          content = File.read(presets)
+          if m = content.match(/package\/unique_name="([^"]+)"/)
+            pkg = m[1].strip
+            return pkg unless pkg.empty?
+          end
+        end
+        slug = Package.detect_project_name(proj_dir).gsub(/[^a-zA-Z0-9]/, "").downcase
+        slug = "game" if slug.empty?
+        "org.lapis.#{slug}"
+      end
+
+      def self.run_android_device(
+        target_dir : Path,
+        device : String? = nil,
+        abi_override : String? = nil,
+        force_rebuild : Bool = false,
+        quit_after : Int32? = nil,
+      ) : Int32
+        tc = AndroidToolchain.resolve(target_dir)
+        adb = tc.adb_bin
+        unless adb
+          Core::Logger.error("Android Debug Bridge ('adb') not found. Run 'lapis setup android' first.")
+          return 1
+        end
+
+        devs_out = Core::ProcessRunner.capture(adb, ["devices"])[:output]
+        online_serials = [] of String
+        devs_out.each_line do |line|
+          stripped = line.strip
+          next if stripped.empty? || stripped.starts_with?("List of devices")
+          parts = stripped.split(/\s+/)
+          if parts.size >= 2 && parts[1] == "device"
+            online_serials << parts[0]
+          end
+        end
+
+        serial = device || online_serials.first?
+        unless serial
+          Core::Logger.error("No connected Android device or running emulator found via 'adb devices'.")
+          Core::Logger.info("Tip: Start an AVD via Android Device Hub or 'android emulator start <avd>' and retry.")
+          return 1
+        end
+
+        adb_prefix = ["-s", serial]
+        detected_abi = abi_override
+        if detected_abi.nil? || detected_abi.empty?
+          abi_prop = Core::ProcessRunner.capture(adb, adb_prefix + ["shell", "getprop", "ro.product.cpu.abi"])[:output].strip
+          detected_abi = abi_prop.empty? ? "arm64-v8a" : abi_prop
+        end
+
+        game_name = Package.detect_project_name(target_dir)
+        clean_name = game_name.gsub(/[^a-zA-Z0-9_\-]/, "-").downcase
+        apk_path = target_dir.join("dist", "#{clean_name}.apk")
+
+        if force_rebuild || !File.exists?(apk_path)
+          pkg_code = Package.package_android(target_dir, release: true, force_compile: force_rebuild, abi_arg: detected_abi.not_nil!)
+          return pkg_code if pkg_code != 0
+        end
+
+        pkg_id = detect_android_package_id(target_dir)
+        Core::Logger.step("RunAndroid", "Installing #{apk_path.basename} onto #{serial} (#{detected_abi})...")
+        Core::ProcessRunner.run(adb, adb_prefix + ["logcat", "-c"])
+        inst_status = Core::ProcessRunner.run(adb, adb_prefix + ["install", "-r", apk_path.to_s])
+        unless inst_status.success?
+          Core::Logger.error("adb install failed on #{serial}.")
+          return inst_status.exit_code? || 1
+        end
+
+        Core::Logger.step("RunAndroid", "Launching #{pkg_id}/com.godot.game.GodotAppLauncher on #{serial}...")
+        launch_res = Core::ProcessRunner.capture(adb, adb_prefix + ["shell", "am", "start", "-n", "#{pkg_id}/com.godot.game.GodotAppLauncher"])
+        unless launch_res[:status].success?
+          Core::ProcessRunner.run(adb, adb_prefix + ["shell", "monkey", "-p", pkg_id, "-c", "android.intent.category.LAUNCHER", "1"])
+        end
+
+        logcat_args = adb_prefix + ["logcat", "-v", "brief", "godot:V", "LapisCrystal:V", "AndroidRuntime:E", "DEBUG:V", "*:S"]
+        if qa = quit_after
+          Core::Logger.info("Streaming logcat for #{qa}s...")
+          proc = Process.new(adb, logcat_args, output: STDOUT, error: STDERR)
+          sleep qa.seconds
+          proc.terminate rescue nil
+          Core::ProcessRunner.capture(adb, adb_prefix + ["shell", "am", "force-stop", pkg_id])
+          return 0
+        else
+          Core::Logger.info("Streaming logcat (Ctrl+C to stop)...")
+          status = Core::ProcessRunner.run(adb, logcat_args)
+          return status.exit_code? || 0
+        end
       end
     end
   end

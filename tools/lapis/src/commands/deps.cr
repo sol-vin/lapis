@@ -291,6 +291,20 @@ module Lapis
           copy_versioned_binary(ps, proj_bin.join(plugin_file), expected_ver, force: purged_stale)
         end
 
+        # Also stage embedded compiler & companion runtime shared libs when present in candidate_runtime_dirs
+        emb_name = Core::ToolChecker.embedded_compiler_filename
+        companion_names = [emb_name] + (Core::Env.linux? ? ["libgc.so", "libgc.so.1", "libpcre2-8.so", "libpcre2-8.so.0"] : (Core::Env.windows? ? ["gc.dll", "pcre2-8.dll", "iconv-2.dll", "libz.dll", "yaml.dll", "libffi-8.dll", "libcrypto-4-x64.dll", "libssl-4-x64.dll"] : [] of String))
+        companion_names.each do |cname|
+          if csrc = cand_dirs.compact_map { |d| p = d.join(cname); p if File.exists?(p) }.first?
+            safe_copy(csrc, proj_bin.join(cname)) if cname != emb_name
+            if has_ci_addon
+              ci_bin = proj.join("addons/crystal_integration/bin")
+              FileUtils.mkdir_p(ci_bin) unless Dir.exists?(ci_bin)
+              safe_copy(csrc, ci_bin.join(cname))
+            end
+          end
+        end
+
         purged_stale
       end
 
@@ -391,13 +405,25 @@ HELP
         end
 
         if Core::Env.windows?
-          # 1. Locate Crystal runtime DLLs (gc.dll, iconv-2.dll, pcre2-8.dll) & companion stdlib DLLs (zlib, OpenSSL)
-          runtime_dlls = ["gc.dll", "iconv-2.dll", "pcre2-8.dll", "zlib1.dll", "libcrypto-3-x64.dll", "libssl-3-x64.dll"]
+          # 1. Locate Crystal runtime DLLs (gc.dll, iconv-2.dll, pcre2-8.dll) & companion stdlib DLLs (libz, yaml, libffi, OpenSSL)
+          runtime_dlls = [
+            "gc.dll",
+            "iconv-2.dll",
+            "pcre2-8.dll",
+            "libz.dll",
+            "zlib1.dll",
+            "yaml.dll",
+            "libffi-8.dll",
+            "libcrypto-4-x64.dll",
+            "libssl-4-x64.dll",
+            "libcrypto-3-x64.dll",
+            "libssl-3-x64.dll",
+          ]
           candidate_dirs.each do |c_dir|
             next unless Dir.exists?(c_dir)
             Dir.each_child(c_dir) do |fn|
               lc = fn.downcase
-              if (lc.starts_with?("libcrypto-") || lc.starts_with?("libssl-") || lc.starts_with?("zlib")) && lc.ends_with?(".dll")
+              if (lc.starts_with?("libcrypto-") || lc.starts_with?("libssl-") || lc.starts_with?("zlib") || lc == "libz.dll") && lc.ends_with?(".dll")
                 runtime_dlls << fn unless runtime_dlls.includes?(fn)
               end
             end
@@ -407,7 +433,7 @@ HELP
             src = candidate_dirs.compact_map { |d| d.join(dll) if File.exists?(d.join(dll)) }.first?
 
             if src
-              if target_bin.nil? && is_repo && ["gc.dll", "iconv-2.dll", "pcre2-8.dll"].includes?(dll)
+              if target_bin.nil? && is_repo
                 safe_copy(src, root_bin.join(dll))
               end
 

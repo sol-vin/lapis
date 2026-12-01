@@ -169,8 +169,17 @@ CR
         # 4. Copy crystal_integration addon
         addons_dir = target_dir.join("addons/crystal_integration")
         FileUtils.mkdir_p(addons_dir) unless Dir.exists?(addons_dir)
-        src_addon = root.join("addons/crystal_integration")
-        if Dir.exists?(src_addon)
+        src_addon_candidates = [
+          root.join("addons/crystal_integration"),
+          root.join("share/lapis/addons/crystal_integration"),
+          Path.new("/usr/share/lapis/addons/crystal_integration"),
+        ]
+        if exe_p = Process.executable_path
+          ep = Path.new(exe_p)
+          src_addon_candidates << ep.parent.parent.join("addons/crystal_integration")
+          src_addon_candidates << ep.parent.parent.join("share/lapis/addons/crystal_integration")
+        end
+        if src_addon = src_addon_candidates.find { |p| Dir.exists?(p) }
           Sync.sync_addon_directory(src_addon, addons_dir)
         else
           # Fallback to baked filesystem assets

@@ -29,8 +29,9 @@ DefaultDirName={autopf}\Lapis
 DefaultGroupName=Lapis Toolchain
 OutputDir={#OutputDir}
 OutputBaseFilename={#OutputBaseFilename}
-Compression=lzma2/ultra64
-SolidCompression=yes
+Compression=lzma2/normal
+LZMANumBlockThreads=4
+SolidCompression=no
 WizardStyle=modern
 ChangesEnvironment=yes
 PrivilegesRequired=lowest
@@ -45,12 +46,13 @@ Name: "envPath"; Description: "Add Lapis to PATH environment variable"; GroupDes
 
 [Files]
 Source: "{#SourceDir}\lapis.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: "{#SourceDir}\make.exe"; DestDir: "{app}\bin"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#SourceDir}\vswhere.exe"; DestDir: "{app}\bin"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#SourceDir}\crystalline.exe"; DestDir: "{app}\bin"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#SourceDir}\radare2.exe"; DestDir: "{app}\bin"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#SourceDir}\r2.exe"; DestDir: "{app}\bin"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#SourceDir}\*.dll"; DestDir: "{app}\bin"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "{#SourceDir}\lib\*.lib"; DestDir: "{app}\lib"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "{#SourceDir}\addons\crystal_integration\*"; DestDir: "{app}\addons\crystal_integration"; Flags: ignoreversion recursesubdirs createallsubdirs skipifsourcedoesntexist
 Source: "{#SourceDir}\README.md"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#SourceDir}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#SourceDir}\install_deps.ps1"; DestDir: "{tmp}"; Flags: deleteafterinstall
@@ -67,7 +69,6 @@ var
   HasCrystalEnv: Boolean;
   HasMSVC: Boolean;
   HasRadare2: Boolean;
-  HasMake: Boolean;
   HasGit: Boolean;
   HasCrystalline: Boolean;
   HasInnoSetup: Boolean;
@@ -212,12 +213,6 @@ begin
   Result := IsCommandInPath('radare2.exe') and CanRunExecutable('radare2.exe', '-v');
 end;
 
-function CheckMakeInstalled(): Boolean;
-begin
-  Result := (IsCommandInPath('make.exe') and CanRunExecutable('make.exe', '--version')) or
-            (IsCommandInPath('mingw32-make.exe') and CanRunExecutable('mingw32-make.exe', '--version'));
-end;
-
 function CheckGitInstalled(): Boolean;
 begin
   Result := IsCommandInPath('git.exe') and CanRunExecutable('git.exe', '--version');
@@ -263,83 +258,72 @@ begin
   HasCrystalEnv := CheckCrystalEnvConfigured();
   HasMSVC := CheckMSVCInstalled();
   HasRadare2 := CheckRadare2Installed();
-  HasMake := CheckMakeInstalled();
   HasGit := CheckGitInstalled();
   HasCrystalline := CheckCrystallineInstalled();
   HasInnoSetup := CheckInnoSetupInstalled();
 
   PrereqPage := CreateInputOptionPage(
     wpSelectDir,
-    'Prerequisite Development Tools',
-    'Detect and install essential toolchain dependencies',
-    'Lapis relies on external command-line tools to build, debug, and provide editor intelligence for Godot Crystal games.' + #13#10 +
-    'Select any missing tools below to have the installer automatically install and register them in PATH.',
+    'Companion Development Tools',
+    'Detect and install optional & companion development tools',
+    'Lapis embeds the LLVM 24 Crystal compiler, stdlib VFS, and in-process LLD linker directly inside lapis_compiler.dll — no external Crystal or Make installation is required.' + #13#10 +
+    'Select any companion tools below to have the installer configure them automatically.',
     False, False
   );
 
-  // 0: Crystal Compiler & CRYSTAL_ENV
-  if HasCrystal and HasCrystalEnv then
-    Desc := 'Crystal Compiler 1.22.3+ & CRYSTAL_ENV (Verified in PATH)'
-  else if HasCrystal then
-    Desc := 'Configure Crystal Environment & CRYSTAL_ENV (Crystal found; env vars missing)'
-  else
-    Desc := 'Install Crystal 1.22.3 & Configure CRYSTAL_ENV (Required for compiling game libraries)';
-  PrereqPage.Add(Desc);
-  PrereqPage.Values[0] := (not HasCrystal) or (not HasCrystalEnv);
-
-  // 1: MSVC C++ Build Tools & Linker
+  // 0: MSVC C++ Build Tools & Windows SDK (provides Windows system .lib files for in-process lld-link)
   if HasMSVC then
-    Desc := 'MSVC C++ Build Tools & Linker (Found on system)'
+    Desc := 'MSVC C++ Build Tools & Windows SDK (Found on system)'
   else
-    Desc := 'Install MSVC C++ Build Tools (Required by Crystal on Windows to link DLLs)';
+    Desc := 'Install MSVC C++ Build Tools & Windows SDK (Needed for Windows system .lib linking)';
   PrereqPage.Add(Desc);
-  PrereqPage.Values[1] := not HasMSVC;
+  PrereqPage.Values[0] := not HasMSVC;
 
-  // 2: radare2 Debugger
+  // 1: radare2 Debugger
   if HasRadare2 then
     Desc := 'radare2 Native Debugger & Decompiler (Verified in PATH)'
   else
-    Desc := 'Install radare2 Native Debugger (Required for in-editor debugging & decompilation)';
+    Desc := 'Install radare2 Native Debugger (Recommended for in-editor debugging & decompilation)';
   PrereqPage.Add(Desc);
-  PrereqPage.Values[2] := not HasRadare2;
+  PrereqPage.Values[1] := not HasRadare2;
 
-  // 3: GNU Make
-  if HasMake then
-    Desc := 'GNU Make (Verified in PATH)'
-  else
-    Desc := 'Install & Register GNU Make (Bundled + portable fallback for project builds)';
-  PrereqPage.Add(Desc);
-  PrereqPage.Values[3] := not HasMake;
-
-  // 4: Git
+  // 2: Git
   if HasGit then
     Desc := 'Git for Windows (Verified in PATH)'
   else
-    Desc := 'Install & Register Git (Required for shards dependency resolution)';
+    Desc := 'Install & Register Git (Recommended for shard repository fetching)';
   PrereqPage.Add(Desc);
-  PrereqPage.Values[4] := not HasGit;
+  PrereqPage.Values[2] := not HasGit;
 
-  // 5: Crystalline LSP
+  // 3: Optional Standalone Crystal CLI
+  if HasCrystal and HasCrystalEnv then
+    Desc := 'Standalone Crystal CLI (Verified in PATH — optional; compiler is already embedded)'
+  else
+    Desc := 'Standalone Crystal CLI & Shards (Optional — Crystal compiler is already embedded in Lapis)';
+  PrereqPage.Add(Desc);
+  PrereqPage.Values[3] := False;
+
+  // 4: Crystalline LSP
   if HasCrystalline then
     Desc := 'Crystalline Language Server (Found on system)'
   else
     Desc := 'Crystalline LSP (Optional - requires custom Windows build or WSL)';
   PrereqPage.Add(Desc);
-  PrereqPage.Values[5] := False;
+  PrereqPage.Values[4] := False;
 
-  // 6: Inno Setup Compiler
+  // 5: Inno Setup Compiler
   if HasInnoSetup then
     Desc := 'Inno Setup Compiler (Verified in PATH)'
   else
     Desc := 'Install Inno Setup Compiler (Optional - for packaging Windows game installers)';
   PrereqPage.Add(Desc);
-  PrereqPage.Values[6] := not HasInnoSetup;
+  PrereqPage.Values[5] := False;
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   DepsToInstall: string;
-  ToolsArg: string;
+  PsArgs: string;
   ResultCode: Integer;
   ScriptPath: string;
   LogPath: string;
@@ -352,7 +336,7 @@ begin
   begin
     AppBinDir := ExpandConstant('{app}\bin');
 
-    // 1. PATH Registration (before dependency script so {app}\bin\make.exe & vswhere.exe are discoverable)
+    // 1. PATH Registration
     if WizardIsTaskSelected('envPath') then
     begin
       if IsAdminInstallMode then
@@ -389,40 +373,37 @@ begin
       end;
     end;
 
-    // 2. Dependency Auto-Installation & Crystal Environment Registration
-    // Dispatch EVERY checked item on PrereqPage so manual re-checks and non-PATH disk installs are always configured
+    // 2. Companion Dependency Auto-Installation (skipped when /SKIPDEPS=1 or no items selected)
+    if ExpandConstant('{param:SKIPDEPS|0}') = '1' then
+      Exit;
+
     DepsToInstall := '';
     if PrereqPage.Values[0] then
     begin
       if Length(DepsToInstall) > 0 then DepsToInstall := DepsToInstall + ',';
-      DepsToInstall := DepsToInstall + 'crystal';
+      DepsToInstall := DepsToInstall + 'vctools';
     end;
     if PrereqPage.Values[1] then
     begin
       if Length(DepsToInstall) > 0 then DepsToInstall := DepsToInstall + ',';
-      DepsToInstall := DepsToInstall + 'vctools';
+      DepsToInstall := DepsToInstall + 'radare2';
     end;
     if PrereqPage.Values[2] then
     begin
       if Length(DepsToInstall) > 0 then DepsToInstall := DepsToInstall + ',';
-      DepsToInstall := DepsToInstall + 'radare2';
+      DepsToInstall := DepsToInstall + 'git';
     end;
     if PrereqPage.Values[3] then
     begin
       if Length(DepsToInstall) > 0 then DepsToInstall := DepsToInstall + ',';
-      DepsToInstall := DepsToInstall + 'make';
+      DepsToInstall := DepsToInstall + 'crystal';
     end;
     if PrereqPage.Values[4] then
     begin
       if Length(DepsToInstall) > 0 then DepsToInstall := DepsToInstall + ',';
-      DepsToInstall := DepsToInstall + 'git';
-    end;
-    if PrereqPage.Values[5] then
-    begin
-      if Length(DepsToInstall) > 0 then DepsToInstall := DepsToInstall + ',';
       DepsToInstall := DepsToInstall + 'crystalline';
     end;
-    if PrereqPage.Values[6] then
+    if PrereqPage.Values[5] then
     begin
       if Length(DepsToInstall) > 0 then DepsToInstall := DepsToInstall + ',';
       DepsToInstall := DepsToInstall + 'innosetup';
@@ -430,26 +411,20 @@ begin
 
     ScriptPath := ExpandConstant('{tmp}\install_deps.ps1');
     LogPath := ExpandConstant('{app}\install_deps.log');
-    if FileExists(ScriptPath) then
+    if (Length(DepsToInstall) > 0) and FileExists(ScriptPath) then
     begin
       PowerShellExe := ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe');
       if not FileExists(PowerShellExe) then
         PowerShellExe := 'powershell.exe';
 
-      if Length(DepsToInstall) > 0 then
-      begin
-        ToolsArg := DepsToInstall;
-        WizardForm.StatusLabel.Caption := 'Installing prerequisite development tools & configuring CRYSTAL_ENV...';
-      end
-      else
-      begin
-        ToolsArg := 'none';
-        WizardForm.StatusLabel.Caption := 'Configuring Crystal environment variables (CRYSTAL_ENV)...';
-      end;
+      WizardForm.StatusLabel.Caption := 'Installing selected companion development tools...';
+      PsArgs := '-NoProfile -ExecutionPolicy Bypass -File "' + ScriptPath + '" -Tools "' + DepsToInstall + '" -InstallBinDir "' + AppBinDir + '" -LogPath "' + LogPath + '" -Silent';
+      if PrereqPage.Values[3] then
+        PsArgs := PsArgs + ' -ConfigureCrystalEnv';
 
       Exec(
         PowerShellExe,
-        '-NoProfile -ExecutionPolicy Bypass -File "' + ScriptPath + '" -Tools "' + ToolsArg + '" -InstallBinDir "' + AppBinDir + '" -LogPath "' + LogPath + '" -ConfigureCrystalEnv -Silent',
+        PsArgs,
         '',
         SW_SHOW,
         ewWaitUntilTerminated,
@@ -459,7 +434,7 @@ begin
       if (ResultCode <> 0) and (not WizardSilent) then
       begin
         MsgBox(
-          'One or more development tools could not be verified automatically.' + #13#10 + #13#10 +
+          'One or more companion tools could not be verified automatically.' + #13#10 + #13#10 +
           'Review the detailed installation log at:' + #13#10 +
           LogPath + #13#10 + #13#10 +
           'You can also run "lapis doctor autofix" from a terminal at any time.',

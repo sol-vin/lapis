@@ -139,16 +139,20 @@ jobs:
           extra-brew-packages: ${{ inputs.extra-brew-packages || '' }}
 
   android-verify:
-    name: Lapis Addon Android Verification (arm64-v8a)
+    name: Lapis Addon Android Build & Verification (arm64-v8a & x86_64)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - name: Checkout Addon Repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Audit Android Multiplatform Configuration
+      - name: Resolve Addon Project & Stage Lapis Android Action
+        id: resolve
         shell: bash
         run: |
+          set -euo pipefail
           WORK_DIR="${{ inputs.working-directory || '.' }}"
           if [ "$WORK_DIR" = "." ] && [ ! -d "addons/crystal_addon" ] && [ -d "template-addon/addons/crystal_addon" ] && [ -f "src/libgodot.cr" ]; then
             WORK_DIR="template-addon"
@@ -162,22 +166,47 @@ jobs:
           fi
           [ -z "$GODOT_VER" ] && GODOT_VER="4.8-rc1"
 
-          cd "$WORK_DIR"
-          manifest=$(find addons -name "*.gdextension" ! -path "*/crystal_integration/*" 2>/dev/null | head -n 1)
-          if [ -z "$manifest" ]; then
-            echo "::error::No .gdextension manifest found in $WORK_DIR/addons"
-            exit 1
+          echo "work_dir=$WORK_DIR" >> "$GITHUB_OUTPUT"
+          echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
+
+          if [ ! -f ".github/actions/setup-lapis-android/action.yml" ]; then
+            LAPIS_REF="${{ inputs.lapis-ref || '4.8-rc1' }}"
+            STAGE_TMP="$RUNNER_TEMP/lapis-android-actions"
+            rm -rf "$STAGE_TMP"
+            git clone --depth 1 --branch "$LAPIS_REF" https://github.com/sol-vin/lapis.git "$STAGE_TMP" 2>/dev/null || \
+              git clone --depth 1 --branch "4.8-rc1_wasm" https://github.com/sol-vin/lapis.git "$STAGE_TMP" 2>/dev/null || \
+              git clone --depth 1 https://github.com/sol-vin/lapis.git "$STAGE_TMP"
+            mkdir -p .github/actions
+            cp -r "$STAGE_TMP/.github/actions/setup-lapis-android" .github/actions/setup-lapis-android
+            if [ ! -f "$WORK_DIR/lib/lapis/src/lapis.cr" ] && [ ! -f "src/lapis.cr" ]; then
+              mkdir -p "$WORK_DIR/lib"
+              cp -r "$STAGE_TMP" "$WORK_DIR/lib/lapis"
+            fi
           fi
-          echo "Audited GDExtension manifest $manifest for target Godot $GODOT_VER (arm64-v8a ready)"
-          if [ -n "$GITHUB_STEP_SUMMARY" ]; then
-            echo "### Android Multiplatform CI Summary" >> "$GITHUB_STEP_SUMMARY"
-            echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo "| Check | Status | Details |" >> "$GITHUB_STEP_SUMMARY"
-            echo "| :--- | :---: | :--- |" >> "$GITHUB_STEP_SUMMARY"
-            echo "| Architecture | Passed | \`arm64-v8a\` ABI target verified |" >> "$GITHUB_STEP_SUMMARY"
-            echo "| Target Engine | Passed | \`$GODOT_VER\` |" >> "$GITHUB_STEP_SUMMARY"
-            echo "| GDExtension Manifest | Passed | \`$manifest\` validated |" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Setup Unified LLVM 24 + Android Crystal Toolchain
+        uses: ./.github/actions/setup-lapis-android
+        with:
+          working-directory: ${{ steps.resolve.outputs.work_dir }}
+          crystal-version: ${{ inputs.crystal-version || '1.22.3' }}
+          godot-version: ${{ steps.resolve.outputs.godot_version }}
+          setup-templates: "false"
+
+      - name: Build Lapis CLI & Cross-Compile Addon 16KB ELF (arm64-v8a & x86_64)
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK_DIR="${{ steps.resolve.outputs.work_dir }}"
+          mkdir -p bin
+          if [ -f "tools/lapis/src/lapis.cr" ]; then
+            shards install --skip-postinstall || true
+            crystal build tools/lapis/src/lapis.cr -o bin/lapis --no-debug
+          elif [ -f "$WORK_DIR/lib/lapis/tools/lapis/src/lapis.cr" ]; then
+            (cd "$WORK_DIR/lib/lapis" && (shards install --skip-postinstall || true))
+            crystal build "$WORK_DIR/lib/lapis/tools/lapis/src/lapis.cr" -o bin/lapis --no-debug
           fi
+          ./bin/lapis analyze --android-check -p "$WORK_DIR"
+          ./bin/lapis build android -p "$WORK_DIR" --abi=arm64-v8a,x86_64 -r
 
   wasm-build:
     name: Lapis Addon WebAssembly Build (wasm32)

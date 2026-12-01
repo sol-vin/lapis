@@ -167,7 +167,7 @@ module Godot
 
     private def setup_file_sink : Void
       log_file_env = ENV["LAPIS_LOG_FILE"]?
-      {% if flag?(:wasm) || flag?(:web) %}
+      {% if flag?(:wasm) || flag?(:web) || flag?(:android) %}
         return unless log_file_env && !log_file_env.empty?
       {% end %}
       target_path = if log_file_env && !log_file_env.empty?

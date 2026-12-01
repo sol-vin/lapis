@@ -1,0 +1,593 @@
+# =============================================================================
+# Lapis Embedded Crystal Compiler + In-Process LLD Shared Library
+# =============================================================================
+# Compiles into `lapis_compiler.dll` / `liblapis_compiler.so` / `liblapis_compiler.dylib`.
+# Runs exclusively on its own persistent 32 MB stack OS thread spawned by
+# `lld_bridge.cpp` (`lapis_compiler_engine_loop`), communicating with callers
+# over the C++ IPC event queue (`lapis_ipc_*`) so Crystal TLS & BoehmGC state
+# stay 100% isolated from `plugin.dll` / `libplugin.so` / `lapis.exe`.
+# =============================================================================
+
+require "log"
+require "json"
+require "file_utils"
+require "compiler/requires"
+
+{% if flag?(:win32) %}
+  struct Exception::CallStack
+    # Never install a duplicate process-wide Vectored Exception Handler from the embedded compiler DLL
+    def self.setup_crash_handler : Nil
+    end
+
+    # Never collide on process-wide DbgHelp SymInitializeW(GetCurrentProcess) with the host EXE/DLLs
+    private def self.load_debug_info_impl : Nil
+    end
+  end
+{% end %}
+
+lib LibCrystalCompilerMain
+  @[Raises]
+  fun __crystal_main(argc : Int32, argv : UInt8**) : Void
+end
+
+{% unless flag?(:win32) || flag?(:wasm) %}
+  lib LibGCCompilerSignals
+    fun set_suspend_signal = GC_set_suspend_signal(sig : LibC::Int) : Void
+    fun set_thr_restart_signal = GC_set_thr_restart_signal(sig : LibC::Int) : Void
+  end
+{% end %}
+
+lib LibLapisCompilerExt
+  fun lapis_lld_link(argc : LibC::Int, argv : LibC::Char**, diag_buf : LibC::Char*, diag_cap : LibC::Int) : LibC::Int
+  fun lapis_stdlib_vfs_data(out_len : LibC::SizeT*) : UInt8*
+  fun lapis_stdlib_vfs_sha256 : LibC::Char*
+
+  fun lapis_ipc_signal_ready(version_banner : LibC::Char*) : Void
+  fun lapis_ipc_wait_command(out_payload : LibC::Char**) : LibC::Int
+  fun lapis_ipc_push_progress(stage_idx : LibC::Int, total_stages : LibC::Int, stage_name : LibC::Char*, elapsed_ms : Float64, heap_mb : Float64) : Void
+  fun lapis_ipc_push_diag(diag_json : LibC::Char*) : Void
+  fun lapis_ipc_complete_command(exit_code : LibC::Int) : Void
+end
+
+module LapisEmbeddedCompiler
+  VERSION_BANNER = "Lapis Embedded Crystal #{Crystal::Config.version} (LLVM #{LLVM.version} + In-Process LLD)"
+
+  @@default_cache_dir : String = ""
+  @@stdlib_src_dir : String? = nil
+
+  struct BuildRequest
+    include JSON::Serializable
+
+    property entry : String
+    property output : String = ""
+    property cache_dir : String? = nil
+    property working_dir : String? = nil
+    property crystal_paths : Array(String) = [] of String
+    property library_paths : Array(String) = [] of String
+    property target_triple : String? = nil
+    property flags : Array(String) = [] of String
+    property link_flags : String? = nil
+    property link_args : Array(String)? = nil
+    property mcpu : String? = nil
+    property mattr : String? = nil
+    property release : Bool = false
+    property single_module : Bool = false
+    property no_codegen : Bool = false
+    property emit_obj_only : Bool = false
+    property debug : Bool = true
+    property n_threads : Int32 = 1
+  end
+
+  def self.ensure_vfs!(cache_dir : String? = nil) : Nil
+    if (existing = @@stdlib_src_dir) && Dir.exists?(existing)
+      return
+    end
+
+    resolved_cache = if !@@default_cache_dir.empty?
+                       @@default_cache_dir
+                     elsif cd = cache_dir.presence
+                       cd
+                     else
+                       File.join(Dir.tempdir, "lapis_compiler_cache")
+                     end
+    @@default_cache_dir = resolved_cache
+    FileUtils.mkdir_p(resolved_cache)
+
+    len = LibC::SizeT.new(0)
+    data_ptr = LibLapisCompilerExt.lapis_stdlib_vfs_data(pointerof(len))
+    sha_ptr = LibLapisCompilerExt.lapis_stdlib_vfs_sha256
+    if !data_ptr.null? && len > 0
+      sha_str = sha_ptr.null? ? "embedded" : String.new(sha_ptr)
+      Crystal::VirtualFS.register_embedded_stdlib(Slice.new(data_ptr, len.to_i), sha_str)
+      @@stdlib_src_dir = Crystal::VirtualFS.ensure_stdlib_dir(resolved_cache)
+    end
+  end
+
+  def self.invoke_lld(args : Array(String)) : Tuple(Int32, String)
+    c_ptrs = Pointer(LibC::Char*).malloc(args.size)
+    args.each_with_index do |s, idx|
+      c_ptrs[idx] = s.to_unsafe
+    end
+    diag_buf = Bytes.new(65536)
+    rc = LibLapisCompilerExt.lapis_lld_link(
+      args.size.to_i32,
+      c_ptrs,
+      diag_buf.to_unsafe.as(LibC::Char*),
+      diag_buf.size.to_i32
+    )
+    msg_len = diag_buf.index(0_u8) || diag_buf.size
+    msg = msg_len > 0 ? String.new(diag_buf[0, msg_len]).strip : ""
+    {rc.to_i32, msg}
+  end
+
+  private def self.emit_diagnostic(payload : String) : Nil
+    LibLapisCompilerExt.lapis_ipc_push_diag(payload.to_unsafe)
+  end
+
+  private def self.emit_code_error(err : Crystal::CodeError, severity : String = "error") : Nil
+    err.color = false
+    err.error_trace = true
+    frames_json = err.to_json
+    frames = JSON.parse(frames_json).as_a? || [] of JSON::Any
+    primary = frames.last? || frames.first?
+
+    file_str = primary.try(&.["file"]?.try(&.as_s?)) || err.true_filename
+    line_num = primary.try(&.["line"]?.try(&.as_i?)) || 1
+    col_num = primary.try(&.["column"]?.try(&.as_i?)) || 1
+    span_sz = primary.try(&.["size"]?.try(&.as_i?)) || 0
+    msg_str = primary.try(&.["message"]?.try(&.as_s?)) || err.message || "Compilation error"
+    formatted_str = err.to_s
+
+    json_str = JSON.build do |jb|
+      jb.object do
+        jb.field "severity", severity
+        jb.field "file", file_str
+        jb.field "line", line_num
+        jb.field "column", col_num
+        jb.field "size", span_sz
+        jb.field "message", msg_str
+        jb.field "formatted", formatted_str
+        jb.field "frames" do
+          jb.raw(frames_json)
+        end
+      end
+    end
+    emit_diagnostic(json_str)
+  end
+
+  private def self.emit_plain_error(message : String, file : String = "", line : Int32 = 0, severity : String = "error") : Nil
+    json_str = JSON.build do |jb|
+      jb.object do
+        jb.field "severity", severity
+        jb.field "file", file
+        jb.field "line", line
+        jb.field "column", 1
+        jb.field "size", 0
+        jb.field "message", message
+        jb.field "formatted", message
+        jb.field "frames" do
+          jb.array { }
+        end
+      end
+    end
+    emit_diagnostic(json_str)
+  end
+
+  private def self.expand_posix_driver_flags_for_lld(tokens : Array(String), macos : Bool = false) : Tuple(Array(String), Bool)
+    expanded = [] of String
+    is_shared = false
+    i = 0
+    while i < tokens.size
+      tok = tokens[i]
+      case tok
+      when "-shared"
+        is_shared = true
+        expanded << (macos ? "-dylib" : "-shared")
+      when "-dynamiclib", "-dylib"
+        is_shared = true
+        expanded << (macos ? "-dylib" : "-shared")
+      when "-rdynamic"
+        expanded << "--export-dynamic" unless macos
+      when "-fPIC", "-fpic", "-pthread"
+        if tok == "-pthread" && !macos
+          expanded << "-lpthread"
+        end
+      else
+        if tok.starts_with?("-Wl,")
+          tok[4..].split(',').each do |sub|
+            expanded << sub unless sub.empty?
+          end
+        elsif tok == "-Xlinker" && (i + 1) < tokens.size
+          expanded << tokens[i + 1]
+          i += 1
+        else
+          expanded << tok
+        end
+      end
+      i += 1
+    end
+    {expanded, is_shared}
+  end
+
+  private def self.link_in_process(
+    program : Crystal::Program,
+    object_names : Array(String),
+    output_filename : String,
+    req : BuildRequest,
+  ) : Nil
+    FileUtils.mkdir_p(File.dirname(output_filename))
+
+    if explicit = req.link_args
+      lld_argv = [] of String
+      explicit.each do |tok|
+        case tok
+        when "@OBJECTS"
+          object_names.each { |o| lld_argv << o }
+        when "@OUTPUT"
+          lld_argv << output_filename
+        else
+          lld_argv << tok
+        end
+      end
+      rc, diag = invoke_lld(lld_argv)
+      unless rc == 0
+        raise Crystal::CompilerError.new("In-process LLD link failed (exit #{rc}):\n#{diag}", :FAILURE)
+      end
+      return
+    end
+
+    target = program.codegen_target
+    if target.msvc?
+      {% if flag?(:msvc) %}
+        _, msvc_sys_args = program.msvc_compiler_and_flags
+        raw_flags = msvc_sys_args.dup
+        req.library_paths.each { |lp| raw_flags << "/LIBPATH:#{lp}" }
+        if env_lp = ENV["CRYSTAL_LIBRARY_PATH"]?.presence
+          env_lp.split(';', remove_empty: true).each { |lp| raw_flags << "/LIBPATH:#{lp}" }
+        end
+        raw_flags.concat Process.parse_arguments_windows(program.lib_flags(false).gsub('\n', ' '))
+        if lf = req.link_flags.presence
+          raw_flags.concat Process.parse_arguments_windows(lf.gsub('\n', ' '))
+        end
+
+        extra_suffix = program.has_flag?("static") ? "-static" : "-dynamic"
+        search_res = Crystal::Loader.search_libraries(raw_flags, extra_suffix: extra_suffix)
+        if missing = search_res.not_found?
+          raise Crystal::CompilerError.new("Cannot locate .lib files for: #{missing.join(", ")}", :FAILURE)
+        end
+
+        lld_argv = [
+          "lld-link",
+          "/NOLOGO",
+          "/INCREMENTAL:NO",
+          "/STACK:0x800000",
+          "/OUT:#{output_filename}",
+        ]
+        lld_argv << "/DEBUG:FULL" if req.debug && !req.release
+        lld_argv.concat(object_names)
+        lld_argv.concat(search_res.remaining_args)
+        lld_argv.concat(search_res.library_paths)
+
+        rc, diag = invoke_lld(lld_argv)
+        unless rc == 0
+          raise Crystal::CompilerError.new("lld-link failed (exit #{rc}):\n#{diag}", :FAILURE)
+        end
+      {% else %}
+        raise Crystal::CompilerError.new("MSVC COFF target linking requires explicit link_args when hosted on non-MSVC OS", :FAILURE)
+      {% end %}
+    elsif target.macos?
+      raw_tokens = [] of String
+      if lf = req.link_flags.presence
+        raw_tokens.concat(Process.parse_arguments(lf))
+      end
+      raw_tokens.concat(Process.parse_arguments(program.lib_flags(true)))
+      lld_tokens, _is_shared = expand_posix_driver_flags_for_lld(raw_tokens, macos: true)
+
+      arch_name = target.aarch64? ? "arm64" : "x86_64"
+      sdk_root = ENV["SDKROOT"]?.presence
+      if sdk_root.nil? || !Dir.exists?(sdk_root)
+        [
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        ].each do |cand|
+          if Dir.exists?(cand)
+            sdk_root = cand
+            break
+          end
+        end
+      end
+      if (sdk_root.nil? || !Dir.exists?(sdk_root.not_nil!)) && (xcrun = Process.find_executable("xcrun"))
+        io = IO::Memory.new
+        if Process.run(xcrun, ["--show-sdk-path"], output: io, error: Process::Redirect::Close).success?
+          detected = io.to_s.strip
+          sdk_root = detected if !detected.empty? && Dir.exists?(detected)
+        end
+      end
+
+      lld_argv = [
+        "ld64.lld",
+        "-arch", arch_name,
+        "-platform_version", "macos", "13.0.0", "14.0.0",
+        "-o", output_filename,
+      ]
+      if sdk = sdk_root
+        lld_argv << "-syslibroot" << sdk
+        lld_argv << "-L#{sdk}/usr/lib"
+        lld_argv << "-F#{sdk}/System/Library/Frameworks"
+      end
+      req.library_paths.each { |lp| lld_argv << "-L#{lp}" }
+      [
+        "/opt/homebrew/lib",
+        "/opt/homebrew/opt/bdw-gc/lib",
+        "/opt/homebrew/opt/pcre2/lib",
+        "/usr/local/lib",
+        "/usr/lib",
+      ].each { |lp| lld_argv << "-L#{lp}" if Dir.exists?(lp) }
+      lld_argv.concat(object_names)
+      lld_argv.concat(lld_tokens)
+      lld_argv << "-lSystem" unless lld_argv.includes?("-lSystem")
+
+      rc, diag = invoke_lld(lld_argv)
+      unless rc == 0
+        if cc_bin = Process.find_executable(ENV["CC"]?.presence || "cc")
+          cc_args = ["-o", output_filename] + object_names + raw_tokens
+          req.library_paths.each { |lp| cc_args << "-L#{lp}" }
+          err_cc = IO::Memory.new
+          return if Process.run(cc_bin, cc_args, output: err_cc, error: err_cc).success?
+        end
+        raise Crystal::CompilerError.new("ld64.lld failed (exit #{rc}):\n#{diag}", :FAILURE)
+      end
+    elsif target.wasm?
+      lld_argv = ["wasm-ld", "-o", output_filename] + object_names
+      if lf = req.link_flags.presence
+        lld_argv.concat(Process.parse_arguments(lf))
+      end
+      req.library_paths.each { |lp| lld_argv << "-L#{lp}" }
+      rc, diag = invoke_lld(lld_argv)
+      unless rc == 0
+        raise Crystal::CompilerError.new("wasm-ld failed (exit #{rc}):\n#{diag}", :FAILURE)
+      end
+    else
+      raw_tokens = [] of String
+      if lf = req.link_flags.presence
+        raw_tokens.concat(Process.parse_arguments(lf))
+      end
+      raw_tokens.concat(Process.parse_arguments(program.lib_flags(true)))
+      lld_tokens, is_shared = expand_posix_driver_flags_for_lld(raw_tokens, macos: false)
+
+      sys_lib_dirs = [
+        "/usr/lib/x86_64-linux-gnu",
+        "/lib/x86_64-linux-gnu",
+        "/usr/lib/aarch64-linux-gnu",
+        "/lib/aarch64-linux-gnu",
+        "/usr/lib64",
+        "/lib64",
+        "/usr/lib",
+        "/lib",
+        "/usr/local/lib",
+      ].select { |d| Dir.exists?(d) }
+
+      Dir.glob("/usr/lib/gcc/*/*").each do |gcc_dir|
+        sys_lib_dirs << gcc_dir if File.directory?(gcc_dir)
+      end
+
+      lld_argv = ["ld.lld", "-o", output_filename]
+      unless is_shared
+        dyn_linker = ["/lib64/ld-linux-x86-64.so.2", "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2", "/lib/ld-linux-aarch64.so.1"].find { |p| File.exists?(p) }
+        lld_argv << "-dynamic-linker" << dyn_linker if dyn_linker
+        crt1 = sys_lib_dirs.compact_map { |d| p = File.join(d, "Scrt1.o"); File.exists?(p) ? p : (p2 = File.join(d, "crt1.o"); File.exists?(p2) ? p2 : nil) }.first?
+        crti = sys_lib_dirs.compact_map { |d| p = File.join(d, "crti.o"); File.exists?(p) ? p : nil }.first?
+        lld_argv << crt1 if crt1
+        lld_argv << crti if crti
+        lld_argv << "-pie" if crt1 && crt1.ends_with?("Scrt1.o")
+      end
+
+      lld_argv.concat(object_names)
+      req.library_paths.each { |lp| lld_argv << "-L#{lp}" }
+      if env_lp = ENV["CRYSTAL_LIBRARY_PATH"]?.presence
+        env_lp.split(':', remove_empty: true).each { |lp| lld_argv << "-L#{lp}" if Dir.exists?(lp) }
+      end
+      sys_lib_dirs.each { |lp| lld_argv << "-L#{lp}" }
+      lld_argv.concat(lld_tokens)
+      lld_argv << "-lm" unless lld_argv.includes?("-lm")
+      lld_argv << "-lc" unless lld_argv.includes?("-lc")
+
+      if !is_shared
+        crtn = sys_lib_dirs.compact_map { |d| p = File.join(d, "crtn.o"); File.exists?(p) ? p : nil }.first?
+        lld_argv << crtn if crtn
+      end
+
+      rc, diag = invoke_lld(lld_argv)
+      unless rc == 0
+        if cc_bin = Process.find_executable(ENV["CC"]?.presence || "cc")
+          cc_args = ["-o", output_filename] + object_names + raw_tokens
+          req.library_paths.each { |lp| cc_args << "-L#{lp}" }
+          err_cc = IO::Memory.new
+          return if Process.run(cc_bin, cc_args, output: err_cc, error: err_cc).success?
+        end
+        raise Crystal::CompilerError.new("ld.lld failed (exit #{rc}):\n#{diag}", :FAILURE)
+      end
+    end
+  end
+
+  def self.execute_build(req_json : String) : Int32
+    req = BuildRequest.from_json(req_json)
+    ensure_vfs!(req.cache_dir)
+
+    prev_cpath = ENV["CRYSTAL_PATH"]?
+    prev_ccache = ENV["CRYSTAL_CACHE_DIR"]?
+    prev_cwd = Dir.current
+
+    begin
+      if wd = req.working_dir.presence
+        Dir.cd(wd) if Dir.exists?(wd)
+      end
+
+      active_cache = req.cache_dir.presence || @@default_cache_dir
+      ENV["CRYSTAL_CACHE_DIR"] = active_cache
+      Crystal::CacheDir.instance.reset_for_lapis! if Crystal::CacheDir.instance.responds_to?(:reset_for_lapis!)
+
+      cpaths = req.crystal_paths.dup
+      cpaths << "lib" if cpaths.empty? && Dir.exists?("lib")
+      cpaths << "src" if Dir.exists?("src") && !cpaths.includes?("src")
+      if vfs_src = @@stdlib_src_dir
+        cpaths << vfs_src unless cpaths.includes?(vfs_src)
+      end
+      ENV["CRYSTAL_PATH"] = cpaths.join(Process::PATH_DELIMITER)
+
+      entry_abs = File.expand_path(req.entry)
+      unless File.file?(entry_abs)
+        emit_plain_error("Entry file not found: #{entry_abs}", req.entry, 1)
+        return 1
+      end
+
+      compiler = Crystal::Compiler.new
+      compiler.color = false
+      compiler.show_error_trace = true
+      compiler.cleanup = false
+      compiler.n_threads = req.n_threads.clamp(1, 8)
+      compiler.no_codegen = req.no_codegen
+      compiler.flags.concat(req.flags)
+      compiler.link_flags = req.link_flags
+      compiler.mcpu = req.mcpu
+      compiler.mattr = req.mattr
+      compiler.debug = req.debug ? Crystal::Debug::Default : Crystal::Debug::None
+
+      if req.release
+        compiler.release!
+      elsif req.single_module
+        compiler.single_module = true
+      end
+
+      if triple = req.target_triple.presence
+        target = Crystal::Codegen::Target.new(triple)
+        compiler.codegen_target = target
+        if target != Crystal::Config.host_target
+          compiler.cross_compile = true
+          compiler.single_module = true
+        end
+      end
+
+      out_io = IO::Memory.new
+      err_io = IO::Memory.new
+      compiler.stdout = out_io
+      compiler.stderr = err_io
+
+      compiler.progress_tracker.on_stage = ->(idx : Int32, total : Int32, name : String, elapsed_ms : Float64, heap_mb : Float64) {
+        LibLapisCompilerExt.lapis_ipc_push_progress(idx, total, name.to_unsafe, elapsed_ms, heap_mb)
+        nil
+      }
+
+      if req.emit_obj_only
+        compiler.cross_compile = true
+        compiler.single_module = true
+        compiler.custom_linker = ->(_prog : Crystal::Program, _objs : Array(String), _out_f : String, _out_d : String) {
+          nil
+        }
+      elsif !req.no_codegen
+        final_out = File.expand_path(req.output)
+        compiler.custom_linker = ->(prog : Crystal::Program, objs : Array(String), _out_f : String, out_d : String) {
+          obj_ext = prog.codegen_target.object_extension
+          resolved_objs = objs.map do |o|
+            cand = (Path.new(o).absolute? || out_d.empty?) ? o : File.join(out_d, o)
+            if File.file?(cand)
+              cand
+            elsif File.file?("#{cand}#{obj_ext}")
+              "#{cand}#{obj_ext}"
+            else
+              cand
+            end
+          end
+          link_in_process(prog, resolved_objs, final_out, req)
+          if compiler.cross_compile?
+            resolved_objs.each { |ro| File.delete(ro) if File.file?(ro) && ro != final_out }
+          end
+          nil
+        }
+      end
+
+      source = Crystal::Compiler::Source.new(entry_abs, File.read(entry_abs))
+      target_out = if req.no_codegen
+                     ""
+                   elsif req.emit_obj_only
+                     File.expand_path(req.output).rchop(".o").rchop(".obj")
+                   else
+                     File.expand_path(req.output)
+                   end
+
+      compiler.compile(source, target_out)
+
+      compiler.warnings.infos.each do |warn_msg|
+        emit_plain_error(warn_msg, req.entry, 1, "warning")
+      end
+
+      0
+    rescue ex : Crystal::CodeError
+      emit_code_error(ex, "error")
+      1
+    rescue ex : Crystal::CompilerError
+      emit_plain_error(ex.message || "Compiler error", req.entry, 1)
+      1
+    rescue ex : Exception
+      emit_plain_error("#{ex.class.name}: #{ex.message}", req.entry, 1)
+      1
+    ensure
+      Dir.cd(prev_cwd) rescue nil
+      if prev_cpath
+        ENV["CRYSTAL_PATH"] = prev_cpath
+      else
+        ENV.delete("CRYSTAL_PATH")
+      end
+      if prev_ccache
+        ENV["CRYSTAL_CACHE_DIR"] = prev_ccache
+      else
+        ENV.delete("CRYSTAL_CACHE_DIR")
+      end
+    end
+  rescue ex
+    emit_plain_error("Fatal compiler exception: #{ex.message}")
+    1
+  end
+
+  def self.run_engine_loop : Nil
+    {% unless flag?(:win32) || flag?(:wasm) %}
+      # Dedicated real-time signals (40, 41) so liblapis_compiler's BoehmGC never collides
+      # with host plugin.so/game.so BoehmGC signals or Android ART's libsigchain.
+      LibGCCompilerSignals.set_suspend_signal(40)
+      LibGCCompilerSignals.set_thr_restart_signal(41)
+    {% end %}
+    Crystal.init_runtime
+    dummy = "lapis_compiler".to_unsafe
+    argv = pointerof(dummy)
+    LibCrystalCompilerMain.__crystal_main(1, argv)
+    LLVM.init_all_targets
+
+    LibLapisCompilerExt.lapis_ipc_signal_ready(VERSION_BANNER.to_unsafe)
+
+    loop do
+      payload_ptr = Pointer(LibC::Char).null
+      cmd = LibLapisCompilerExt.lapis_ipc_wait_command(pointerof(payload_ptr))
+      payload = payload_ptr.null? ? "" : String.new(payload_ptr)
+
+      rc = case cmd
+           when 1 # kCmdInit
+             begin
+               ensure_vfs!(payload)
+               0
+             rescue
+               1
+             end
+           when 2 # kCmdBuild
+             execute_build(payload)
+           else
+             1
+           end
+
+      LibLapisCompilerExt.lapis_ipc_complete_command(rc)
+    end
+  end
+end
+
+fun lapis_compiler_engine_loop : Void
+  LapisEmbeddedCompiler.run_engine_loop
+end

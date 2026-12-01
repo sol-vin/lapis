@@ -6,7 +6,7 @@
 # =============================================================================
 
 require "../object"
-{% unless flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+{% unless flag?(:wasm) || flag?(:web) || flag?(:android) || flag?(:no_debugger) %}
   require "../debugger/plugin_forensics"
 {% end %}
 
@@ -56,7 +56,7 @@ module Lapis
       property packet_loss : Float64 = 0.0
       property? r2_pipeline_enabled : Bool = false
       getter packets : Array(PacketInfo) = [] of PacketInfo
-      {% unless flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+      {% unless flag?(:wasm) || flag?(:web) || flag?(:android) || flag?(:no_debugger) %}
         getter forensics_snapshots : Array(Lapis::Debugger::CrashReport) = [] of Lapis::Debugger::CrashReport
       {% else %}
         getter forensics_snapshots : Array(String) = [] of String
@@ -73,7 +73,7 @@ module Lapis
       end
 
       # Captures a radare2 forensic memory snapshot when an anomaly or assertion failure occurs
-      {% unless flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+      {% unless flag?(:wasm) || flag?(:web) || flag?(:android) || flag?(:no_debugger) %}
         def capture_r2_forensics!(reason : String, fault_address : UInt64 = 0_u64) : Lapis::Debugger::CrashReport?
           return nil unless @r2_pipeline_enabled
           report = Lapis::Debugger::PluginForensics.inspect_fault(fault_address, reason)

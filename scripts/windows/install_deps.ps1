@@ -1,19 +1,18 @@
 ﻿# =============================================================================
-# Lapis Toolchain - Windows Dependency & Crystal Environment Installer
+# Lapis Toolchain - Windows Companion Dependency Installer
 # =============================================================================
-# Detects, installs, and registers required dependencies for Lapis on Windows:
-#   - Crystal compiler 1.22.3 (crystal.exe + CRYSTAL_ENV & crystal env vars)
-#   - GNU Make 4.4.1 (make.exe — bundled offline + portable zip fallback)
+# Detects, installs, and registers companion tools for Lapis on Windows:
 #   - MSVC C++ Build Tools & vswhere.exe (vctools — winget + vs_buildtools.exe)
 #   - Git for Windows (git.exe — winget + scoop + portable MinGit zip)
 #   - radare2 native debugger (radare2.exe — scoop + winget + GitHub zip)
+#   - Standalone Crystal CLI 1.22.3 (optional — compiler is already embedded in lapis_compiler.dll)
 #   - Crystalline LSP (crystalline.exe — optional)
 #   - Inno Setup Compiler (iscc.exe — optional)
 # =============================================================================
 
 [CmdletBinding()]
 param (
-    [string[]]$Tools = @("crystal", "vctools", "radare2", "make", "git", "innosetup"),
+    [string[]]$Tools = @("vctools", "radare2", "git"),
     [string]$InstallBinDir = "",
     [string]$LogPath = "",
     [switch]$ConfigureCrystalEnv,
@@ -34,7 +33,6 @@ $MinCrystalVersion = [version]"1.22.3"
 $CrystalZipUrl = "https://github.com/crystal-lang/crystal/releases/download/$TargetCrystalVersion/crystal-$TargetCrystalVersion-windows-x86_64-msvc-unsupported.zip"
 $CrystalFallbackZipUrl = "https://github.com/crystal-lang/crystal/releases/download/$FallbackCrystalVersion/crystal-$FallbackCrystalVersion-windows-x86_64-msvc-unsupported.zip"
 $CrystalExeUrl = "https://github.com/crystal-lang/crystal/releases/download/$FallbackCrystalVersion/crystal-$FallbackCrystalVersion-windows-x86_64-msvc-unsupported.exe"
-$MakeZipUrl = "https://downloads.sourceforge.net/project/ezwinports/make-4.4.1-without-guile-w32-bin.zip"
 $MinGitFallbackUrl = "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip"
 $Radare2FallbackUrl = "https://github.com/radareorg/radare2/releases/download/6.2.6/radare2-6.2.6-w64.zip"
 $VsBuildToolsUrl = "https://aka.ms/vs/17/release/vs_buildtools.exe"
@@ -517,38 +515,6 @@ function Install-PortableCrystal {
     return $false
 }
 
-function Install-PortableMake {
-    $targetDir = $EffectiveLapisBin
-    if (-not (Test-Path $targetDir)) {
-        New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
-    }
-    $destExe = Join-Path $targetDir "make.exe"
-    $tmpZip = Join-Path $env:TEMP "make-portable-$(Get-Random).zip"
-    $stageDir = Join-Path $env:TEMP "make-stage-$(Get-Random)"
-
-    try {
-        Write-LapisLog "INFO" "Downloading standalone GNU Make 4.4.1 portable archive..."
-        if (-not (Download-ArchiveFast -Url $MakeZipUrl -DestFile $tmpZip)) {
-            return $false
-        }
-        if (-not (Extract-ZipFast -ZipPath $tmpZip -DestDir $stageDir)) {
-            return $false
-        }
-        $foundMake = Get-ChildItem -Path $stageDir -Filter "make.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-        if ($foundMake -and (Test-Path $foundMake.FullName)) {
-            Copy-Item $foundMake.FullName $destExe -Force
-            Add-UserPathEntry -Entry $targetDir
-            return (Test-ToolRuns -ExePath $destExe -CheckArgs @("--version"))
-        }
-    } catch {
-        Write-LapisLog "WARN" "Portable GNU Make setup failed: $_"
-    } finally {
-        Remove-Item $tmpZip -Force -ErrorAction SilentlyContinue
-        Remove-Item $stageDir -Recurse -Force -ErrorAction SilentlyContinue
-    }
-    return $false
-}
-
 function Install-PortableGit {
     $destRoot = Join-Path $env:LOCALAPPDATA "Programs\Git"
     $tmpZip = Join-Path $env:TEMP "mingit-portable-$(Get-Random).zip"
@@ -651,36 +617,6 @@ function Find-Radare2 {
         "C:\radare2\bin\radare2.exe"
     )
     return Test-ExecutableExists -CommandName "radare2.exe" -ExtraPaths $candidates -VerifyArgs @("-v")
-}
-
-function Find-Make {
-    $userProfile = $env:USERPROFILE
-    $localApp = $env:LOCALAPPDATA
-    $wingetLinks = "$localApp\Microsoft\WinGet\Links\make.exe"
-    $wingetPkgExe = $null
-    $wingetPkgsDir = "$localApp\Microsoft\WinGet\Packages"
-    if (Test-Path $wingetPkgsDir) {
-        $foundPkg = Get-ChildItem -Path $wingetPkgsDir -Filter "make.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-        if ($foundPkg) { $wingetPkgExe = $foundPkg.FullName }
-    }
-
-    $candidates = @(
-        (Join-Path $EffectiveLapisBin "make.exe"),
-        "$localApp\Programs\Lapis\bin\make.exe",
-        $wingetLinks,
-        $wingetPkgExe,
-        "$userProfile\scoop\apps\make\current\bin\make.exe",
-        "$userProfile\scoop\apps\make\current\make.exe",
-        "C:\Program Files (x86)\GnuWin32\bin\make.exe",
-        "C:\Program Files\Git\usr\bin\make.exe",
-        "C:\msys64\usr\bin\make.exe",
-        "C:\msys64\mingw64\bin\mingw32-make.exe"
-    )
-    $found = Test-ExecutableExists -CommandName "make.exe" -ExtraPaths $candidates -VerifyArgs @("--version")
-    if (-not $found) {
-        $found = Test-ExecutableExists -CommandName "mingw32-make.exe" -VerifyArgs @("--version")
-    }
-    return $found
 }
 
 function Find-Git {
@@ -900,39 +836,6 @@ foreach ($toolLower in $NormalizedTools) {
             }
         }
 
-        "make" {
-            $existing = Find-Make
-            if ($existing -and -not $Force) {
-                Add-UserPathEntry -Entry (Split-Path -Parent $existing)
-                Write-LapisLog "SUCCESS" "GNU Make verified and registered in PATH: $existing"
-                $results["make"] = $true
-            } else {
-                Write-LapisLog "WARN" "GNU Make not found in PATH. Installing GNU Make..."
-                $installed = $false
-                if ($hasScoop) {
-                    $installed = Install-WithScoop -PackageName "make" -DisplayName "GNU Make"
-                }
-                if (-not $installed -and $hasWinget) {
-                    $installed = Install-WithWinget -PackageId "ezwinports.make" -DisplayName "GNU Make"
-                }
-                Refresh-EnvironmentPath
-                $verified = Find-Make
-                if (-not $verified) {
-                    [void](Install-PortableMake)
-                    Refresh-EnvironmentPath
-                    $verified = Find-Make
-                }
-                if ($verified) {
-                    Add-UserPathEntry -Entry (Split-Path -Parent $verified)
-                    Write-LapisLog "SUCCESS" "GNU Make successfully verified at: $verified"
-                    $results["make"] = $true
-                } else {
-                    Write-LapisLog "ERROR" "GNU Make installation could not be verified."
-                    $results["make"] = $false
-                }
-            }
-        }
-
         "git" {
             $existing = Find-Git
             if ($existing -and -not $Force) {
@@ -1118,14 +1021,12 @@ Refresh-EnvironmentPath
 Broadcast-EnvironmentChange
 
 $criticalFailed = $false
-foreach ($crit in @("crystal", "make")) {
-    if (($NormalizedTools -contains $crit) -and ($results[$crit] -eq $false)) {
-        $criticalFailed = $true
-    }
+if (($NormalizedTools -contains "crystal") -and ($results["crystal"] -eq $false)) {
+    $criticalFailed = $true
 }
 
 if ($criticalFailed) {
-    Write-LapisLog "ERROR" "One or more required tools (Crystal / Make) failed verification."
+    Write-LapisLog "ERROR" "Explicitly requested standalone Crystal CLI failed verification."
     exit 1
 }
 

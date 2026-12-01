@@ -1,0 +1,352 @@
+// =============================================================================
+// Lapis In-Process LLVM LLD Bridge & 32 MB Isolated Compiler Engine Thread IPC
+// =============================================================================
+// 1. Wraps LLVM 24 LLD (`lld-link`, `ld.lld`, `ld64.lld`, `wasm-ld`) in a
+//    re-entrant in-process C ABI (`lapis_lld_link` / `lapis_compiler_lld`).
+// 2. Hosts the Crystal compiler runtime on a dedicated persistent 32 MB stack
+//    OS thread (`lapis_compiler_engine_loop`) and bridges `lapis_compiler_init`
+//    and `lapis_compiler_build` across a pure C++ mutex/condvar event queue.
+//    This guarantees:
+//      - Caller threads (`plugin.dll`, `libplugin.so`, `lapis.exe`) NEVER run
+//        compiler-DLL Crystal code (zero TLS `Thread.current` or BoehmGC clash).
+//      - Progress & diagnostic callbacks execute directly on the caller's own
+//        Crystal thread!
+//      - Deep recursive AST / LLVM passes always have a full 32 MB stack.
+// =============================================================================
+
+#include "lld/Common/Driver.h"
+#include "llvm/ADT/ArrayRef.h"
+#include "llvm/Support/CrashRecoveryContext.h"
+#include "llvm/Support/raw_ostream.h"
+
+#include <condition_variable>
+#include <cstring>
+#include <deque>
+#include <mutex>
+#include <string>
+#include <vector>
+
+#if defined(_WIN32)
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#else
+#include <pthread.h>
+#endif
+
+LLD_HAS_DRIVER(coff)
+LLD_HAS_DRIVER(elf)
+LLD_HAS_DRIVER(mingw)
+LLD_HAS_DRIVER(macho)
+LLD_HAS_DRIVER(wasm)
+
+namespace lld {
+int unsafeLldMain(llvm::ArrayRef<const char *> args,
+                  llvm::raw_ostream &stdoutOS, llvm::raw_ostream &stderrOS,
+                  llvm::ArrayRef<DriverDef> drivers, bool exitEarly);
+} // namespace lld
+
+#if defined(_WIN32)
+#define LAPIS_EXPORT extern "C" __declspec(dllexport)
+#else
+#define LAPIS_EXPORT extern "C" __attribute__((visibility("default")))
+#endif
+
+extern "C" void lapis_compiler_engine_loop();
+
+typedef void (*LapisProgressCbFn)(int stage_idx, int total_stages,
+                                  const char *stage_name, double elapsed_ms,
+                                  double heap_mb, void *user_data);
+typedef void (*LapisDiagCbFn)(const char *diag_json, void *user_data);
+
+namespace {
+
+constexpr size_t kEngineStackBytes = 32ULL * 1024ULL * 1024ULL; // 32 MB
+
+enum EngineCmd : int {
+  kCmdNone = 0,
+  kCmdInit = 1,
+  kCmdBuild = 2,
+};
+
+struct EngineEvent {
+  bool is_diag = false;
+  int stage_idx = 0;
+  int total_stages = 0;
+  double elapsed_ms = 0.0;
+  double heap_mb = 0.0;
+  std::string text;
+};
+
+std::mutex g_lld_mutex;
+std::mutex g_caller_mutex;
+std::mutex g_ipc_mutex;
+std::condition_variable g_ipc_cv_engine;
+std::condition_variable g_ipc_cv_caller;
+
+bool g_engine_thread_started = false;
+bool g_engine_ready = false;
+std::string g_version_banner =
+    "Lapis Embedded Crystal (LLVM 24 + In-Process LLD)";
+
+EngineCmd g_pending_cmd = kCmdNone;
+std::string g_pending_payload;
+bool g_cmd_done = false;
+int g_cmd_exit_code = 0;
+std::deque<EngineEvent> g_events;
+
+#if defined(_WIN32)
+DWORD WINAPI engine_thread_proc(LPVOID) {
+  lapis_compiler_engine_loop();
+  return 0;
+}
+#else
+void *engine_thread_proc(void *) {
+  lapis_compiler_engine_loop();
+  return nullptr;
+}
+#endif
+
+bool ensure_engine_started() {
+  std::unique_lock<std::mutex> lk(g_ipc_mutex);
+  if (g_engine_ready) {
+    return true;
+  }
+  if (!g_engine_thread_started) {
+    g_engine_thread_started = true;
+#if defined(_WIN32)
+    DWORD tid = 0;
+    HANDLE h = CreateThread(nullptr, kEngineStackBytes, engine_thread_proc,
+                            nullptr, 0, &tid);
+    if (!h) {
+      g_engine_thread_started = false;
+      return false;
+    }
+    CloseHandle(h);
+#else
+    pthread_attr_t attr;
+    pthread_attr_init(&attr);
+    pthread_attr_setstacksize(&attr, kEngineStackBytes);
+    pthread_t thr;
+    int rc = pthread_create(&thr, &attr, engine_thread_proc, nullptr);
+    pthread_attr_destroy(&attr);
+    if (rc != 0) {
+      g_engine_thread_started = false;
+      return false;
+    }
+    pthread_detach(thr);
+#endif
+  }
+  g_ipc_cv_caller.wait(lk, [] { return g_engine_ready; });
+  return g_engine_ready;
+}
+
+int dispatch_engine_cmd(EngineCmd cmd, const char *payload,
+                        LapisProgressCbFn progress_cb, LapisDiagCbFn diag_cb,
+                        void *user_data) {
+  std::lock_guard<std::mutex> caller_lk(g_caller_mutex);
+  if (!ensure_engine_started()) {
+    return 1;
+  }
+
+  {
+    std::lock_guard<std::mutex> lk(g_ipc_mutex);
+    g_events.clear();
+    g_cmd_done = false;
+    g_cmd_exit_code = 1;
+    g_pending_payload = payload ? payload : "";
+    g_pending_cmd = cmd;
+  }
+  g_ipc_cv_engine.notify_one();
+
+  std::vector<EngineEvent> batch;
+  while (true) {
+    batch.clear();
+    bool finished = false;
+    int exit_code = 1;
+    {
+      std::unique_lock<std::mutex> lk(g_ipc_mutex);
+      g_ipc_cv_caller.wait(lk,
+                           [] { return !g_events.empty() || g_cmd_done; });
+      while (!g_events.empty()) {
+        batch.push_back(std::move(g_events.front()));
+        g_events.pop_front();
+      }
+      finished = g_cmd_done;
+      exit_code = g_cmd_exit_code;
+    }
+
+    for (const auto &ev : batch) {
+      if (ev.is_diag) {
+        if (diag_cb) {
+          diag_cb(ev.text.c_str(), user_data);
+        }
+      } else {
+        if (progress_cb) {
+          progress_cb(ev.stage_idx, ev.total_stages, ev.text.c_str(),
+                      ev.elapsed_ms, ev.heap_mb, user_data);
+        }
+      }
+    }
+
+    if (finished) {
+      return exit_code;
+    }
+  }
+}
+
+} // namespace
+
+// =============================================================================
+// Engine-Side IPC Hooks (invoked exclusively by `lapis_compiler_engine_loop`)
+// =============================================================================
+
+extern "C" void lapis_ipc_signal_ready(const char *version_banner) {
+  {
+    std::lock_guard<std::mutex> lk(g_ipc_mutex);
+    if (version_banner && version_banner[0]) {
+      g_version_banner = version_banner;
+    }
+    g_engine_ready = true;
+  }
+  g_ipc_cv_caller.notify_all();
+}
+
+extern "C" int lapis_ipc_wait_command(const char **out_payload) {
+  std::unique_lock<std::mutex> lk(g_ipc_mutex);
+  g_ipc_cv_engine.wait(lk, [] { return g_pending_cmd != kCmdNone; });
+  int cmd = static_cast<int>(g_pending_cmd);
+  g_pending_cmd = kCmdNone;
+  if (out_payload) {
+    *out_payload = g_pending_payload.c_str();
+  }
+  return cmd;
+}
+
+extern "C" void lapis_ipc_push_progress(int stage_idx, int total_stages,
+                                        const char *stage_name,
+                                        double elapsed_ms, double heap_mb) {
+  {
+    std::lock_guard<std::mutex> lk(g_ipc_mutex);
+    EngineEvent ev;
+    ev.is_diag = false;
+    ev.stage_idx = stage_idx;
+    ev.total_stages = total_stages;
+    ev.elapsed_ms = elapsed_ms;
+    ev.heap_mb = heap_mb;
+    ev.text = stage_name ? stage_name : "";
+    g_events.push_back(std::move(ev));
+  }
+  g_ipc_cv_caller.notify_one();
+}
+
+extern "C" void lapis_ipc_push_diag(const char *diag_json) {
+  {
+    std::lock_guard<std::mutex> lk(g_ipc_mutex);
+    EngineEvent ev;
+    ev.is_diag = true;
+    ev.text = diag_json ? diag_json : "";
+    g_events.push_back(std::move(ev));
+  }
+  g_ipc_cv_caller.notify_one();
+}
+
+extern "C" void lapis_ipc_complete_command(int exit_code) {
+  {
+    std::lock_guard<std::mutex> lk(g_ipc_mutex);
+    g_cmd_exit_code = exit_code;
+    g_cmd_done = true;
+  }
+  g_ipc_cv_caller.notify_all();
+}
+
+// =============================================================================
+// Public C ABI Exports (`lapis_compiler_*` & `lapis_lld_link`)
+// =============================================================================
+
+LAPIS_EXPORT int lapis_lld_link(int argc, const char **argv, char *diag_buf,
+                                int diag_buf_cap) {
+  if (argc <= 0 || !argv) {
+    if (diag_buf && diag_buf_cap > 0) {
+      diag_buf[0] = '\0';
+    }
+    return 1;
+  }
+
+  std::lock_guard<std::mutex> lock(g_lld_mutex);
+
+  std::string out_str;
+  std::string err_str;
+  llvm::raw_string_ostream out_os(out_str);
+  llvm::raw_string_ostream err_os(err_str);
+
+  llvm::ArrayRef<const char *> args(argv, argv + argc);
+  const lld::DriverDef drivers[] = LLD_ALL_DRIVERS;
+
+  int ret_code = 1;
+#if defined(_WIN32)
+  static bool s_crc_init = false;
+  if (!s_crc_init) {
+    llvm::CrashRecoveryContext::Enable();
+    s_crc_init = true;
+  }
+  lld::Result res = lld::lldMain(args, out_os, err_os, drivers);
+  ret_code = res.retCode;
+#else
+  // On POSIX (Linux, macOS, Android ART), never install CrashRecoveryContext
+  // signal handlers over BoehmGC / libsigchain SIGSEGV/SIGBUS handlers.
+  ret_code =
+      lld::unsafeLldMain(args, out_os, err_os, drivers, /*exitEarly=*/false);
+#endif
+
+  out_os.flush();
+  err_os.flush();
+
+  if (diag_buf && diag_buf_cap > 0) {
+    std::string combined = err_str;
+    if (!out_str.empty()) {
+      if (!combined.empty() && combined.back() != '\n') {
+        combined.push_back('\n');
+      }
+      combined += out_str;
+    }
+    size_t copy_len = combined.size();
+    if (copy_len >= static_cast<size_t>(diag_buf_cap)) {
+      copy_len = static_cast<size_t>(diag_buf_cap - 1);
+    }
+    if (copy_len > 0) {
+      std::memcpy(diag_buf, combined.data(), copy_len);
+    }
+    diag_buf[copy_len] = '\0';
+  }
+
+  return ret_code;
+}
+
+LAPIS_EXPORT const char *lapis_compiler_version() {
+  ensure_engine_started();
+  return g_version_banner.c_str();
+}
+
+LAPIS_EXPORT int lapis_compiler_init(const char *cache_dir) {
+  return dispatch_engine_cmd(kCmdInit, cache_dir ? cache_dir : "", nullptr,
+                             nullptr, nullptr);
+}
+
+LAPIS_EXPORT int lapis_compiler_build(const char *request_json,
+                                      void *progress_cb, void *diag_cb,
+                                      void *user_data) {
+  if (!request_json) {
+    return 1;
+  }
+  return dispatch_engine_cmd(kCmdBuild, request_json,
+                             reinterpret_cast<LapisProgressCbFn>(progress_cb),
+                             reinterpret_cast<LapisDiagCbFn>(diag_cb),
+                             user_data);
+}
+
+LAPIS_EXPORT int lapis_compiler_lld(int argc, const char **argv, char *diag_buf,
+                                    int diag_cap) {
+  return lapis_lld_link(argc, argv, diag_buf, diag_cap);
+}

@@ -5,6 +5,8 @@
 # and prepares command arguments for builds, tests, benchmarks, and doctor diagnostics.
 # =============================================================================
 
+require "./embedded_compiler_client"
+
 module Lapis
   module Toolchain
     # Resolves the path to the 'lapis' CLI executable
@@ -34,9 +36,96 @@ module Lapis
       nil
     end
 
+    # Checks if the embedded liblapis_compiler shared library is available
+    def self.resolve_embedded_compiler_lib : String?
+      if env_lib = ::ENV["LAPIS_COMPILER_LIB"]?
+        return File.expand_path(env_lib) if File.exists?(env_lib)
+      end
+
+      ext = {% if flag?(:win32) %}
+              ".dll"
+            {% elsif flag?(:darwin) %}
+              ".dylib"
+            {% else %}
+              ".so"
+            {% end %}
+      prefix = {% if flag?(:win32) %}""{% else %}"lib"{% end %}
+      lib_name = "#{prefix}lapis_compiler#{ext}"
+
+      candidates = [
+        "addons/crystal_integration/bin/#{lib_name}",
+        "../addons/crystal_integration/bin/#{lib_name}",
+        "bin/#{lib_name}",
+        "../bin/#{lib_name}",
+      ]
+      if found = candidates.find { |p| File.exists?(p) }
+        return File.expand_path(found)
+      end
+      nil
+    end
+
+    def self.has_embedded_compiler? : Bool
+      !resolve_embedded_compiler_lib.nil?
+    end
+
     # Checks if the lapis CLI toolchain is available on disk or PATH
     def self.has_lapis? : Bool
       !resolve_lapis_bin.nil?
+    end
+
+    # Formats command arguments for cross-compiling Android or Web exports
+    def self.export_build_args(platform : String, project_dir : String, is_release : Bool, abis : Array(String) = ["arm64-v8a"]) : Array(String)
+      case platform
+      when "android"
+        args = ["build", "android", "-p", project_dir, "--abi=#{abis.join(",")}"]
+        args << "-r" if is_release
+        args
+      when "web", "wasm"
+        args = ["build", "web", "-p", project_dir]
+        args << "-r" if is_release
+        args
+      else
+        args = ["build", "-p", project_dir]
+        args << "-r" if is_release
+        args
+      end
+    end
+
+    # Runs an export build synchronously (invoked by CrystalExportPlugin._export_begin)
+    def self.run_export_build(platform : String, project_dir : String, is_release : Bool, abis : Array(String) = ["arm64-v8a"]) : Bool
+      {% if flag?(:android) %}
+        false
+      {% else %}
+        bin = resolve_lapis_bin
+        return false unless bin
+        args = export_build_args(platform, project_dir, is_release, abis)
+        out_io = IO::Memory.new
+        err_io = IO::Memory.new
+        status = Process.run(bin, args, chdir: project_dir, output: out_io, error: err_io)
+        unless status.success?
+          msg = err_io.to_s.strip
+          msg = out_io.to_s.strip if msg.empty?
+          Godot.printerr("[Toolchain] Export build failed (#{platform}): #{msg}")
+        end
+        status.success?
+      {% end %}
+    rescue ex
+      Godot.printerr("[Toolchain] Export build exception (#{platform}): #{ex.message}")
+      false
+    end
+
+    # Formats command arguments for packaging Android APK/AAB
+    def self.package_android_args(project_dir : String = ".", release : Bool = true, abis : String = "arm64-v8a,x86_64") : Array(String)
+      args = ["package", "android", "-p", project_dir, "--abi=#{abis}"]
+      args << "-r" if release
+      args
+    end
+
+    # Formats command arguments for packaging Web HTML5
+    def self.package_web_args(project_dir : String = ".", release : Bool = true) : Array(String)
+      args = ["package", "web", "-p", project_dir]
+      args << "-r" if release
+      args
     end
 
     # Returns the detected lapis toolchain version string

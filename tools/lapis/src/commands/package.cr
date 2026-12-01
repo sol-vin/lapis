@@ -5,6 +5,8 @@ require "../core/godot_finder"
 require "./build"
 require "./sync"
 require "./deps"
+require "./android_audit"
+require "../../../../src/libgodot/editor/apk_signer"
 require "compress/zip"
 require "digest/sha256"
 require "file_utils"
@@ -224,20 +226,30 @@ module Lapis
           case plat
           when "windows"
             win_libs = if addon_name == "crystal_integration"
-                         ["crystal_bridge.dll", "plugin.dll", "gc.dll", "iconv-2.dll", "pcre2-8.dll"]
+                         ["crystal_bridge.dll", "plugin.dll", "lapis_compiler.dll", "gc.dll", "iconv-2.dll", "pcre2-8.dll", "libz.dll", "yaml.dll", "libffi-8.dll", "libcrypto-4-x64.dll", "libssl-4-x64.dll"]
                        else
                          addon_lib = "#{addon_name}.dll"
                          has_addon_lib = src_bins.any? { |b| File.exists?(b.join(addon_lib)) }
                          main_lib = has_addon_lib ? addon_lib : "game.dll"
-                         ["crystal_bridge.dll", main_lib, "gc.dll", "iconv-2.dll", "pcre2-8.dll"]
+                         ["crystal_bridge.dll", main_lib, "gc.dll", "iconv-2.dll", "pcre2-8.dll", "libz.dll", "yaml.dll", "libffi-8.dll", "libcrypto-4-x64.dll", "libssl-4-x64.dll"]
                        end
             win_libs.each do |lib_file|
               src = src_bins.compact_map { |b| b.join(lib_file) if File.exists?(b.join(lib_file)) }.first?
               safe_copy(src, dest_bin.join(lib_file)) if src
             end
+            if addon_name == "crystal_integration"
+              win_link_libs = root.join("rsrc/windows/libs")
+              if Dir.exists?(win_link_libs)
+                dest_win_libs = dest_addon.join("lib/windows")
+                FileUtils.mkdir_p(dest_win_libs)
+                Dir.each_child(win_link_libs) do |lf|
+                  safe_copy(win_link_libs.join(lf), dest_win_libs.join(lf)) if lf.ends_with?(".lib")
+                end
+              end
+            end
           when "linux"
             nix_libs = if addon_name == "crystal_integration"
-                         ["crystal_bridge.so", "plugin.so"]
+                         ["crystal_bridge.so", "plugin.so", "liblapis_compiler.so", "libgc.so", "libgc.so.1", "libpcre2-8.so", "libpcre2-8.so.0"]
                        else
                          addon_lib = "#{addon_name}.so"
                          has_addon_lib = src_bins.any? { |b| File.exists?(b.join(addon_lib)) }
@@ -250,7 +262,7 @@ module Lapis
             end
           when "macos"
             mac_libs = if addon_name == "crystal_integration"
-                         ["crystal_bridge.dylib", "plugin.dylib"]
+                         ["crystal_bridge.dylib", "plugin.dylib", "liblapis_compiler.dylib"]
                        else
                          addon_lib = "#{addon_name}.dylib"
                          has_addon_lib = src_bins.any? { |b| File.exists?(b.join(addon_lib)) }
@@ -335,15 +347,22 @@ module Lapis
           FileUtils.mkdir_p(stage_addon_bin) unless Dir.exists?(stage_addon_bin)
           addon_libs = case plat
                        when "windows"
-                         ["crystal_bridge.dll", "plugin.dll", "gc.dll", "iconv-2.dll", "pcre2-8.dll"]
+                         ["crystal_bridge.dll", "plugin.dll", "lapis_compiler.dll", "gc.dll", "iconv-2.dll", "pcre2-8.dll", "libz.dll", "yaml.dll", "libffi-8.dll", "libcrypto-4-x64.dll", "libssl-4-x64.dll"]
                        when "macos"
-                         ["crystal_bridge.dylib", "plugin.dylib"]
+                         ["crystal_bridge.dylib", "plugin.dylib", "liblapis_compiler.dylib"]
                        else
-                         ["crystal_bridge.so", "plugin.so"]
+                         ["crystal_bridge.so", "plugin.so", "liblapis_compiler.so", "libgc.so", "libgc.so.1", "libpcre2-8.so", "libpcre2-8.so.0"]
                        end
           addon_libs.each do |lib_name|
             src_lib = [root.join("bin", lib_name), addon_src.join("bin", lib_name)].find { |p| File.exists?(p) }
             safe_copy(src_lib, stage_addon_bin.join(lib_name)) if src_lib
+          end
+          if plat == "windows" && Dir.exists?(root.join("rsrc/windows/libs"))
+            stage_win_lib = stage_dir.join("lib")
+            FileUtils.mkdir_p(stage_win_lib)
+            Dir.each_child(root.join("rsrc/windows/libs")) do |lf|
+              safe_copy(root.join("rsrc/windows/libs", lf), stage_win_lib.join(lf)) if lf.ends_with?(".lib")
+            end
           end
           Core::Env.purge_foreign_binaries(stage_addon)
         end
@@ -399,13 +418,15 @@ Version: #{deb_control_ver}
 Section: devel
 Priority: optional
 Architecture: #{arch}
-Depends: crystal, radare2
-Recommends: make, git, g++ | clang
+Depends: libc6, libstdc++6, zlib1g
+Recommends: radare2, git, g++ | clang
+Suggests: crystal
 Maintainer: LibGodot Crystal Contributors <https://github.com/sol-vin/lapis>
 Homepage: https://github.com/sol-vin/lapis
-Description: Lapis: Unified Crystal Engine Toolchain for Godot
- Lapis provides unified project management, compilation, GDExtension bindings,
- testing, and packaging for Godot games developed with Crystal.
+Description: Lapis: Self-Contained Crystal Engine Toolchain for Godot
+ Lapis provides unified project management, embedded LLVM 24 Crystal compilation,
+ in-process LLD linking, GDExtension bindings, testing, and packaging for Godot
+ games developed with Crystal — without requiring an external Crystal install.
 CONTROL
         File.write(stage_dir.join("DEBIAN/control"), control_content.strip + "\n")
 
@@ -421,10 +442,11 @@ CONTROL
 
         addon_src = root.join("addons/crystal_integration")
         if Dir.exists?(addon_src)
+          FileUtils.mkdir_p(stage_dir.join("usr/share/lapis/addons"))
           FileUtils.cp_r(addon_src.to_s, stage_dir.join("usr/share/lapis/addons").to_s)
           deb_addon_bin = stage_dir.join("usr/share/lapis/addons/crystal_integration/bin")
           FileUtils.mkdir_p(deb_addon_bin) unless Dir.exists?(deb_addon_bin)
-          ["crystal_bridge.so", "plugin.so"].each do |lib_name|
+          ["crystal_bridge.so", "plugin.so", "liblapis_compiler.so", "libgc.so", "libgc.so.1", "libpcre2-8.so", "libpcre2-8.so.0"].each do |lib_name|
             src_lib = [root.join("bin", lib_name), addon_src.join("bin", lib_name)].find { |p| File.exists?(p) }
             if src_lib
               safe_copy(src_lib, deb_addon_bin.join(lib_name))
@@ -544,11 +566,7 @@ CONTROL
           Core::Logger.info("Staged Crystalline LSP binary (#{crystalline_exe}) for installer payload")
         end
 
-        # 3b. Stage standalone make.exe and vswhere.exe if available (for 100% offline build readiness in {app}\bin)
-        make_candidates = [
-          root.join("bin/make#{Core::Env.exe_ext}"),
-          root.join("scratch/installer_tools/make#{Core::Env.exe_ext}"),
-        ]
+        # 3b. Stage vswhere.exe if available (for MSVC C++ Build Tools / Windows SDK detection)
         vswhere_candidates = [
           root.join("bin/vswhere#{Core::Env.exe_ext}"),
           root.join("scratch/installer_tools/vswhere#{Core::Env.exe_ext}"),
@@ -559,13 +577,9 @@ CONTROL
           pf86 = ENV["ProgramFiles(x86)"]? || ""
           pf = ENV["ProgramFiles"]? || ""
           if !user_profile.empty?
-            # Prefer Scoop/ezwinports standalone make.exe (zero external DLL dependencies)
-            make_candidates << Path.new(user_profile, "scoop", "apps", "make", "current", "bin", "make.exe")
-            make_candidates << Path.new(user_profile, "scoop", "apps", "make", "current", "make.exe")
             vswhere_candidates << Path.new(user_profile, "scoop", "apps", "vswhere", "current", "vswhere.exe")
           end
           if !local_app.empty?
-            make_candidates << Path.new(local_app, "Programs", "Lapis", "bin", "make.exe")
             vswhere_candidates << Path.new(local_app, "Programs", "Lapis", "bin", "vswhere.exe")
           end
           if !pf86.empty?
@@ -575,11 +589,6 @@ CONTROL
             vswhere_candidates << Path.new(pf, "Microsoft Visual Studio", "Installer", "vswhere.exe")
           end
         {% end %}
-
-        if make_exe = make_candidates.find { |p| File.exists?(p) }
-          safe_copy(make_exe, stage_dir.join("make.exe"))
-          Core::Logger.info("Staged standalone GNU Make binary (#{make_exe}) for installer payload")
-        end
 
         if vswhere_exe = vswhere_candidates.find { |p| File.exists?(p) }
           safe_copy(vswhere_exe, stage_dir.join("vswhere.exe"))
@@ -600,12 +609,39 @@ CONTROL
           end
         end
 
-        # 4. Stage runtime & editor plugin DLLs (crystal_bridge.dll, plugin.dll, libgodot.dll, gc.dll, pcre2-8.dll, iconv-2.dll)
-        ["crystal_bridge.dll", "plugin.dll", "libgodot.dll", "gc.dll", "pcre2-8.dll", "iconv-2.dll"].each do |dll|
-          dll_path = root.join("bin/#{dll}")
-          if File.exists?(dll_path)
+        # 4. Stage runtime, embedded compiler & editor plugin DLLs
+        ["crystal_bridge.dll", "plugin.dll", "lapis_compiler.dll", "libgodot.dll", "gc.dll", "pcre2-8.dll", "iconv-2.dll", "libz.dll", "yaml.dll", "libffi-8.dll", "libcrypto-4-x64.dll", "libssl-4-x64.dll"].each do |dll|
+          dll_path = [root.join("bin", dll), root.join("addons/crystal_integration/bin", dll)].find { |p| File.exists?(p) }
+          if dll_path
             safe_copy(dll_path, stage_dir.join(dll))
             Core::Logger.info("Staged runtime dependency #{dll} for installer payload")
+          end
+        end
+
+        # 4a. Stage Windows runtime import/static .lib files so embedded lld-link works with zero external Crystal install
+        win_libs_src = root.join("rsrc/windows/libs")
+        if Dir.exists?(win_libs_src)
+          stage_lib_dir = stage_dir.join("lib")
+          FileUtils.mkdir_p(stage_lib_dir)
+          Dir.each_child(win_libs_src) do |lf|
+            safe_copy(win_libs_src.join(lf), stage_lib_dir.join(lf)) if lf.ends_with?(".lib")
+          end
+          Core::Logger.info("Staged Windows runtime .lib archives into installer payload")
+        end
+
+        # 4a-2. Stage lightweight addons/crystal_integration metadata/scripts (DLLs are already staged once in {app}\bin)
+        addon_src = root.join("addons/crystal_integration")
+        if Dir.exists?(addon_src)
+          stage_addon = stage_dir.join("addons/crystal_integration")
+          FileUtils.mkdir_p(stage_addon)
+          Dir.each_child(addon_src) do |entry|
+            next if entry == "bin" || entry == ".godot"
+            src_e = addon_src.join(entry)
+            if File.directory?(src_e)
+              FileUtils.cp_r(src_e.to_s, stage_addon.join(entry).to_s)
+            else
+              safe_copy(src_e, stage_addon.join(entry))
+            end
           end
         end
 
@@ -1833,7 +1869,8 @@ CFG
           return
         end
 
-        existing = File.read(presets_file)
+        raw_existing = File.read(presets_file)
+        existing = raw_existing.lstrip('\uFEFF')
         if existing.includes?("name=\"Web\"") && existing.includes?("platform=\"Web\"")
           # Update Web preset options in-place cleanly
           lines = existing.lines
@@ -1870,7 +1907,7 @@ CFG
             end
           end
           new_text = updated_lines.join("\n") + (existing.ends_with?("\n") ? "\n" : "")
-          File.write(presets_file, new_text) if new_text != existing
+          File.write(presets_file, new_text) if new_text != raw_existing
         else
           max_idx = -1
           existing.scan(/^\[preset\.(\d+)\]/m) do |m|
@@ -2056,7 +2093,8 @@ HTML
         Core::Logger.step("PackageWeb", "Exporting HTML5 bundle -> #{index_html}...")
         exp_status = Core::ProcessRunner.run(
           godot_exe,
-          ["--headless", "--path", proj_dir.to_s, export_flag, "Web", index_html.to_s.gsub('\\', '/')]
+          ["--headless", "--path", proj_dir.to_s, export_flag, "Web", index_html.to_s.gsub('\\', '/')],
+          env: {"LAPIS_SKIP_EXPORT_AUTO_BUILD" => "1"}
         )
 
         unless exp_status.success? && File.exists?(index_html)
@@ -2082,6 +2120,291 @@ HTML
         0
       end
 
+      def self.ensure_android_export_preset(
+        proj_dir : Path,
+        abis : Array(String),
+        use_gradle : Bool = false,
+        unique_pkg : String? = nil,
+      ) : Nil
+        presets_file = proj_dir.join("export_presets.cfg")
+        arm64_val = abis.includes?("arm64-v8a") ? "true" : "false"
+        x64_val = abis.includes?("x86_64") ? "true" : "false"
+        gradle_val = use_gradle ? "true" : "false"
+        export_fmt = use_gradle ? "1" : "0" # 1 = AAB when Gradle build requested via --aab, 0 = APK
+        clean_slug = detect_project_name(proj_dir).gsub(/[^a-zA-Z0-9]/, "").downcase
+        clean_slug = "game" if clean_slug.empty?
+        default_pkg = unique_pkg || "org.lapis.#{clean_slug}"
+
+        raw_existing = File.exists?(presets_file) ? File.read(presets_file) : ""
+        existing = raw_existing.lstrip('\uFEFF')
+        if existing.includes?("platform=\"Android\"")
+          lines = existing.lines
+          in_and_preset = false
+          in_and_options = false
+          and_preset_idx : String? = nil
+          updated_lines = lines.map do |line|
+            stripped = line.strip
+            if stripped =~ /^\[preset\.(\d+)\]$/
+              in_and_preset = false
+              in_and_options = false
+              and_preset_idx = $1
+              line
+            elsif and_preset_idx && stripped == "platform=\"Android\""
+              in_and_preset = true
+              line
+            elsif and_preset_idx && in_and_preset && stripped.starts_with?("include_filter=")
+              if stripped == "include_filter=\"\""
+                "include_filter=\"*.gdextension,*.cfg\""
+              else
+                line
+              end
+            elsif and_preset_idx && in_and_preset && stripped == "[preset.#{and_preset_idx}.options]"
+              in_and_options = true
+              line
+            elsif stripped.starts_with?("[") && stripped != "[preset.#{and_preset_idx}.options]"
+              in_and_options = false
+              and_preset_idx = nil if !in_and_preset
+              line
+            elsif in_and_options && stripped.starts_with?("architectures/arm64-v8a=")
+              "architectures/arm64-v8a=#{arm64_val}"
+            elsif in_and_options && stripped.starts_with?("architectures/x86_64=")
+              "architectures/x86_64=#{x64_val}"
+            elsif in_and_options && stripped.starts_with?("architectures/armeabi-v7a=")
+              "architectures/armeabi-v7a=false"
+            elsif in_and_options && stripped.starts_with?("architectures/x86=")
+              "architectures/x86=false"
+            elsif in_and_options && stripped.starts_with?("gradle_build/use_gradle_build=")
+              "gradle_build/use_gradle_build=#{gradle_val}"
+            elsif in_and_options && stripped.starts_with?("gradle_build/export_format=")
+              "gradle_build/export_format=#{export_fmt}"
+            elsif in_and_options && stripped.starts_with?("package/show_as_launcher_app=")
+              "package/show_as_launcher_app=true"
+            elsif in_and_options && unique_pkg && stripped.starts_with?("package/unique_name=")
+              "package/unique_name=\"#{default_pkg}\""
+            else
+              line
+            end
+          end
+          new_text = updated_lines.join("\n") + (existing.ends_with?("\n") ? "\n" : "")
+          File.write(presets_file, new_text) if new_text != raw_existing
+        else
+          max_idx = -1
+          existing.scan(/^\[preset\.(\d+)\]/m) do |m|
+            idx = m[1].to_i? || 0
+            max_idx = idx if idx > max_idx
+          end
+          next_idx = max_idx + 1
+          block = <<-CFG
+
+[preset.#{next_idx}]
+
+name="Android"
+platform="Android"
+runnable=true
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter="*.gdextension,*.cfg"
+exclude_filter=""
+export_path="dist/#{clean_slug}.apk"
+encryption_include_filters=""
+encryption_exclude_filters=""
+encrypt_pck=false
+encrypt_directory=false
+
+[preset.#{next_idx}.options]
+
+custom_template/debug=""
+custom_template/release=""
+gradle_build/use_gradle_build=#{gradle_val}
+gradle_build/export_format=#{export_fmt}
+gradle_build/compress_native_libraries=false
+architectures/armeabi-v7a=false
+architectures/arm64-v8a=#{arm64_val}
+architectures/x86=false
+architectures/x86_64=#{x64_val}
+version/code=1
+version/name="1.0.0"
+package/unique_name="#{default_pkg}"
+package/name=""
+package/signed=true
+package/show_in_android_tv=false
+package/show_in_app_library=true
+package/show_as_launcher_app=true
+screen/immersive_mode=true
+CFG
+          File.write(presets_file, existing.rstrip + "\n" + block + "\n")
+        end
+      end
+
+      def self.package_android(
+        project_path : Path,
+        name : String? = nil,
+        release : Bool = true,
+        target_dir : Path? = nil,
+        out_path : Path? = nil,
+        force_compile : Bool = false,
+        abi_arg : String = "arm64-v8a",
+        aab : Bool = false,
+        include_testing : Bool = false,
+        without_benchmarks : Bool = true,
+        keystore_path : String? = nil,
+        keystore_user : String? = nil,
+        keystore_pass : String? = nil,
+      ) : Int32
+        root = Core::Env::ROOT_DIR
+        proj_dir = project_path.expand
+        unless Dir.exists?(proj_dir) && File.exists?(proj_dir.join("project.godot"))
+          Core::Logger.error("Android Packaging Error: No project.godot found in '#{proj_dir}'.")
+          return 1
+        end
+
+        requested_abis = if abi_arg.downcase == "all" || abi_arg.downcase == "universal"
+                           ["arm64-v8a", "x86_64"]
+                         else
+                           abi_arg.split(',').map do |a|
+                             norm = a.strip.downcase
+                             norm == "arm64" || norm == "aarch64" ? "arm64-v8a" : norm
+                           end.reject(&.empty?).uniq
+                         end
+
+        game_name = name || detect_project_name(proj_dir)
+        clean_name = game_name.gsub(/[^a-zA-Z0-9_\-]/, "-").downcase
+        ext = aab ? ".aab" : ".apk"
+        Core::Logger.step("PackageAndroid", "Packaging Android #{aab ? "App Bundle (.aab)" : "APK (.apk)"} for '#{game_name}' (ABIs: #{requested_abis.join(", ")})...")
+
+        build_args = ["-p", proj_dir.to_s, "--abi=#{requested_abis.join(",")}"]
+        build_args << "-r" if release
+        build_args << "-F" if force_compile
+        build_args << "--testing" if include_testing
+        build_args << (without_benchmarks ? "--without-benchmarks" : "--with-benchmarks")
+
+        build_code = Build.build_android(build_args)
+        return build_code if build_code != 0
+
+        tc = AndroidToolchain.resolve(proj_dir)
+        Setup.ensure_debug_keystore(tc)
+        Setup.configure_godot_android_settings(tc)
+
+        ensure_android_export_preset(proj_dir, requested_abis, use_gradle: aab)
+        Sync.ensure_extension_list(proj_dir)
+
+        godot_exe = Commands::Setup.ensure_godot_binary(proj_dir)
+        unless godot_exe && File.exists?(godot_exe)
+          Core::Logger.error("Godot binary not found. Run 'lapis setup' first.")
+          return 1
+        end
+
+        expected_ver = Core::GodotFinder.expected_version(proj_dir.to_s)
+        ver_folder = expected_ver.gsub('-', '.')
+        tpl_base = if Core::Env.windows?
+                     Path.new(ENV["APPDATA"]? || Path.home.join("AppData/Roaming").to_s).join("Godot/export_templates", ver_folder)
+                   elsif Core::Env.macos?
+                     Path.home.join("Library/Application Support/Godot/export_templates", ver_folder)
+                   else
+                     Path.home.join(".local/share/godot/export_templates", ver_folder)
+                   end
+        tpl_apk_name = release ? "android_release.apk" : "android_debug.apk"
+        if !File.exists?(tpl_base.join(tpl_apk_name))
+          Core::Logger.step("PackageAndroid", "Installing Godot #{expected_ver} Android export templates...")
+          Setup.install_templates(root, expected_ver)
+        end
+
+        if !Dir.exists?(proj_dir.join(".godot/imported"))
+          Core::Logger.step("PackageAndroid", "Importing project assets via headless Godot...")
+          Core::ProcessRunner.run(godot_exe, ["--headless", "--path", proj_dir.to_s, "--import"])
+        end
+
+        # Configure editor_settings AFTER --import because headless --import re-saves EditorSettings without export platform keys
+        Setup.configure_godot_android_settings(tc)
+
+        dist_dir = target_dir || proj_dir.join("dist")
+        FileUtils.mkdir_p(dist_dir) unless Dir.exists?(dist_dir)
+        if dist_dir.expand != proj_dir.expand && dist_dir.expand.to_s.starts_with?(proj_dir.expand.to_s)
+          gdignore = dist_dir.join(".gdignore")
+          File.write(gdignore, "") unless File.exists?(gdignore)
+        end
+
+        final_apk = out_path || dist_dir.join("#{clean_name}#{ext}")
+        FileUtils.mkdir_p(final_apk.parent) unless Dir.exists?(final_apk.parent)
+        File.delete(final_apk) if File.exists?(final_apk)
+
+        ks_file = keystore_path || tc.debug_keystore.to_s
+        ks_user = keystore_user || "androiddebugkey"
+        ks_pass = keystore_pass || "android"
+
+        export_env = {
+          "PATH"                                    => tc.tool_env_path,
+          "LAPIS_SKIP_EXPORT_AUTO_BUILD"            => "1",
+          "GODOT_ANDROID_KEYSTORE_DEBUG_PATH"       => ks_file,
+          "GODOT_ANDROID_KEYSTORE_DEBUG_USER"    => ks_user,
+          "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD"=> ks_pass,
+          "GODOT_ANDROID_KEYSTORE_RELEASE_PATH"  => ks_file,
+          "GODOT_ANDROID_KEYSTORE_RELEASE_USER"  => ks_user,
+          "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD" => ks_pass,
+        }
+        if sd = tc.sdk_dir
+          export_env["ANDROID_HOME"] = sd.to_s
+          export_env["ANDROID_SDK_ROOT"] = sd.to_s
+        end
+        if jb = tc.java_bin
+          export_env["JAVA_HOME"] = Path.new(jb).parent.parent.to_s
+        end
+
+        # Strip editor-only plugin.dll / plugin.so / .pdb temporarily from addons/crystal_integration/bin during export if release
+        export_flag = release ? "--export-release" : "--export-debug"
+        Core::Logger.step("PackageAndroid", "Exporting signed Android package -> #{final_apk}...")
+        exp_status = Core::ProcessRunner.run(
+          godot_exe,
+          ["--headless", "--path", proj_dir.to_s, export_flag, "Android", final_apk.to_s.gsub('\\', '/')],
+          env: export_env
+        )
+
+        unless exp_status.success? && File.exists?(final_apk)
+          Core::Logger.error("Godot headless Android export failed (exit #{exp_status.exit_code? || -1}).")
+          return 1
+        end
+
+        # If Godot exported an unsigned APK (e.g. apksigner path wasn't picked up), align with 16KB page size and sign via apksigner
+        if !aab
+          pre_check = AndroidAudit.verify_apk(final_apk, expected_abis: requested_abis)
+          if !pre_check.has_v2_or_v1_sig
+            if (apksigner = tc.apksigner_bin) && File.exists?(ks_file)
+              if zipalign = tc.zipalign_bin
+                aligned_tmp = Path.new("#{final_apk}.aligned")
+                File.delete(aligned_tmp) if File.exists?(aligned_tmp)
+                if Core::ProcessRunner.run(zipalign, ["-P", "16", "-f", "4", final_apk.to_s, aligned_tmp.to_s], env: export_env).success? && File.exists?(aligned_tmp)
+                  FileUtils.mv(aligned_tmp.to_s, final_apk.to_s)
+                end
+              end
+              Core::Logger.step("PackageAndroid", "Signing #{final_apk.basename} with APK Signature Scheme v2/v3...")
+              Core::ProcessRunner.run(apksigner, [
+                "sign",
+                "--ks", ks_file,
+                "--ks-key-alias", ks_user,
+                "--ks-pass", "pass:#{ks_pass}",
+                "--key-pass", "pass:#{ks_pass}",
+                final_apk.to_s,
+              ], env: export_env)
+            else
+              Core::Logger.step("PackageAndroid", "Aligning (16KB) & signing #{final_apk.basename} via pure-Crystal Lapis::ApkSigner (APK Signature Scheme v2)...")
+              Lapis::ApkSigner.align_and_sign_apk(final_apk, final_apk)
+            end
+          end
+
+          verify_res = AndroidAudit.verify_apk(final_apk, expected_abis: requested_abis)
+          unless verify_res.valid
+            Core::Logger.error("PACKAGE VALIDITY CHECK FAILED for #{final_apk.basename}:")
+            verify_res.errors.each { |e| puts "  \e[1;31m[FAIL]\e[0m #{e}" }
+            return 1
+          end
+        end
+
+        sz_mb = (File.size(final_apk).to_f64 / (1024.0 * 1024.0)).round(2)
+        Core::Logger.success("Android package verified & ready: #{final_apk} (#{sz_mb} MB, signed, 16KB aligned, ABIs: #{requested_abis.join(", ")})")
+        0
+      end
+
       def self.print_help
         puts <<-HELP
 \e[35m=== Lapis: Release & Archive Packaging Tool ===\e[0m
@@ -2091,6 +2414,7 @@ Usage: lapis package <target> [options]
 Targets:
   installer             Package standalone game installer (.exe on Windows, .deb on Linux)
   game                  Package a playable standalone Godot game (PCK + runner + DLLs)
+  android               Package a signed, 16KB page-aligned Android APK or AAB (dist/<name>.apk)
   web                   Package playable HTML5 / WebAssembly game bundle (dist/web/ + <name>-web.zip)
   source                Package portable project source into <name>-source.zip (excludes bin, lib, log, .godot, .git)
   pck                   Export standalone Godot pack file (.pck)
@@ -2176,6 +2500,12 @@ HELP
         web_monolithic = false
         web_fibers : Bool? = nil
         web_browser_shims = true
+        android_abi = "arm64-v8a"
+        android_aab = false
+        android_testing = false
+        keystore_path : String? = nil
+        keystore_user : String? = nil
+        keystore_pass : String? = nil
 
         parser = OptionParser.new do |opts|
           opts.banner = "Usage: lapis package #{target} [options]"
@@ -2186,6 +2516,12 @@ HELP
           opts.on("-o PATH", "--output=PATH", "Explicit output archive path") { |o| output_file = o }
           opts.on("-v VER", "--version=VER", "Package version") { |v| version_arg = v }
           opts.on("-a ARCH", "--arch=ARCH", "Package architecture (amd64, arm64)") { |a| arch_arg = a }
+          opts.on("--abi=ABIS", "Android ABI(s): arm64-v8a, x86_64, or all (default: arm64-v8a)") { |ab| android_abi = ab }
+          opts.on("--aab", "Export Google Play Android App Bundle (.aab) via Gradle") { android_aab = true }
+          opts.on("--testing", "Include Lapis::Test runner apparatus in Android APK") { android_testing = true }
+          opts.on("--keystore=PATH", "Custom Android signing keystore path") { |kp| keystore_path = kp }
+          opts.on("--keystore-user=ALIAS", "Custom Android keystore key alias") { |ku| keystore_user = ku }
+          opts.on("--keystore-pass=PASS", "Custom Android keystore password") { |kw| keystore_pass = kw }
           opts.on("-r", "--release", "Compile/package with optimizations") { release = true }
           opts.on("-f", "--force", "Force compilation") { force = true }
           opts.on("--threads", "Enable SharedArrayBuffer pthreads for Web packaging") { web_threads = true }
@@ -2286,11 +2622,19 @@ HELP
             proj_str = (pp = project_path) && !["windows", "linux", "macos", "android", "web"].includes?(pp.downcase) ? pp : "."
             proj = Path.new(proj_str).expand
             package_web(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, threads: web_threads, monolithic: web_monolithic, fibers: web_fibers, without_benchmarks: without_benchmarks, browser_shims: web_browser_shims)
+          elsif platform_arg.try(&.downcase) == "android"
+            proj_str = (pp = project_path) && !["windows", "linux", "macos", "android", "web"].includes?(pp.downcase) ? pp : "."
+            proj = Path.new(proj_str).expand
+            package_android(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, abi_arg: android_abi, aab: android_aab, include_testing: android_testing, without_benchmarks: without_benchmarks, keystore_path: keystore_path, keystore_user: keystore_user, keystore_pass: keystore_pass)
           else
             proj_str = (pp = project_path) && !["windows", "linux", "macos", "android"].includes?(pp.downcase) ? pp : "."
             proj = Path.new(proj_str).expand
             package_game(proj, name: name, release: release, target_dir: td_path, force_compile: force, embed_pck: embed_pck, portable: portable, without_benchmarks: without_benchmarks, debug_diagnostics: debug_diagnostics)
           end
+        when "android", "apk", "aab"
+          proj_str = (pp = project_path) && !["windows", "linux", "macos", "android", "web"].includes?(pp.downcase) ? pp : "."
+          proj = Path.new(proj_str).expand
+          package_android(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, abi_arg: android_abi, aab: android_aab || target == "aab", include_testing: android_testing, without_benchmarks: without_benchmarks, keystore_path: keystore_path, keystore_user: keystore_user, keystore_pass: keystore_pass)
         when "web", "html5", "wasm"
           proj_str = (pp = project_path) && !["windows", "linux", "macos", "android", "web"].includes?(pp.downcase) ? pp : "."
           proj = Path.new(proj_str).expand

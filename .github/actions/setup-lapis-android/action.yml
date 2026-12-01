@@ -1,0 +1,195 @@
+name: "Setup Lapis Android Toolchain"
+description: "Composite GitHub Action to provision LLVM 24 + LLD, cached sol-vin/crystal (AArch64 + X86_64 Android), OpenJDK 17, Android build-tools/NDK, Bionic runtime archives, and Godot 4.8 Android export templates."
+author: "Sol-Vin AI Organization (Gamma)"
+
+inputs:
+  working-directory:
+    description: "Working directory of the target Lapis project"
+    required: false
+    default: "."
+  crystal-version:
+    description: "Host Crystal compiler version used to bootstrap the unified LLVM 24 compiler"
+    required: false
+    default: "1.22.3"
+  crystal-repo:
+    description: "GitHub repository providing the unified LLVM 24 Crystal compiler"
+    required: false
+    default: "sol-vin/crystal"
+  crystal-ref:
+    description: "Branch, tag, or commit ref of crystal-repo"
+    required: false
+    default: "wasm32-emscripten"
+  godot-version:
+    description: "Target Godot Engine version (resolved from godot-version.yml or defaults to 4.8-rc1)"
+    required: false
+    default: ""
+  setup-templates:
+    description: "Whether to invoke 'lapis setup android' to install Godot Android export templates & keystore"
+    required: false
+    default: "true"
+
+outputs:
+  godot-version:
+    description: "Resolved target Godot Engine version"
+    value: ${{ steps.meta.outputs.godot_version }}
+  crystal-android-bin:
+    description: "Path to the compiled LLVM 24 Crystal compiler binary"
+    value: ${{ steps.crystal-android.outputs.crystal_android_bin }}
+  crystal-android-path:
+    description: "CRYSTAL_PATH pointing to the Android-capable Crystal stdlib"
+    value: ${{ steps.crystal-android.outputs.crystal_android_path }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Resolve Versions & Install LLVM 24 + LLD Toolchain
+      id: meta
+      shell: bash
+      run: |
+        set -euo pipefail
+        WORK_DIR="${{ inputs.working-directory }}"
+        [ -z "$WORK_DIR" ] && WORK_DIR="."
+
+        GODOT_VER="${{ inputs.godot-version }}"
+        if [ -z "$GODOT_VER" ] && [ -f "$WORK_DIR/godot-version.yml" ]; then
+          GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' "$WORK_DIR/godot-version.yml" | tr -d '\r\n[:space:]')
+        fi
+        if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
+          GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' "godot-version.yml" | tr -d '\r\n[:space:]')
+        fi
+        [ -z "$GODOT_VER" ] && GODOT_VER="4.8-rc1"
+        echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
+        echo "GODOT_VERSION=$GODOT_VER" >> "$GITHUB_ENV"
+
+        if command -v crystal >/dev/null 2>&1; then
+          echo "has_host_crystal=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "has_host_crystal=false" >> "$GITHUB_OUTPUT"
+        fi
+
+        sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
+        CODENAME=$(lsb_release -cs 2>/dev/null || echo "noble")
+        if ! command -v llvm-config-24 >/dev/null 2>&1 || ! command -v ld.lld-24 >/dev/null 2>&1; then
+          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc >/dev/null
+          echo "deb [signed-by=/etc/apt/trusted.gpg.d/apt.llvm.org.asc] http://apt.llvm.org/${CODENAME}/ llvm-toolchain-${CODENAME} main" | sudo tee /etc/apt/sources.list.d/llvm-24.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -qy llvm-24-dev lld-24 libgc-dev libpcre2-dev libevent-dev libssl-dev libxml2-dev libyaml-dev zlib1g-dev build-essential unzip
+        else
+          sudo apt-get update -qq
+          sudo apt-get install -qy libgc-dev libpcre2-dev libevent-dev libssl-dev libxml2-dev libyaml-dev zlib1g-dev build-essential unzip
+        fi
+
+        if command -v ld.lld-24 >/dev/null 2>&1 && ! command -v ld.lld >/dev/null 2>&1; then
+          sudo ln -sf "$(command -v ld.lld-24)" /usr/local/bin/ld.lld
+        fi
+
+        LLVM_VER=$(llvm-config-24 --version | tr -d '\r\n[:space:]')
+        CRYSTAL_SHA=$(git ls-remote "https://github.com/${{ inputs.crystal-repo }}.git" "refs/heads/${{ inputs.crystal-ref }}" | awk '{print $1}' | head -n 1)
+        if [ -z "$CRYSTAL_SHA" ]; then
+          CRYSTAL_SHA=$(git ls-remote "https://github.com/${{ inputs.crystal-repo }}.git" "${{ inputs.crystal-ref }}" | awk '{print $1}' | head -n 1)
+        fi
+        [ -z "$CRYSTAL_SHA" ] && CRYSTAL_SHA="${{ inputs.crystal-ref }}"
+        echo "llvm_ver=$LLVM_VER" >> "$GITHUB_OUTPUT"
+        echo "crystal_sha=$CRYSTAL_SHA" >> "$GITHUB_OUTPUT"
+
+    - name: Setup Java 17 (apksigner & keytool)
+      uses: actions/setup-java@v5
+      with:
+        distribution: "temurin"
+        java-version: "17"
+
+    - name: Ensure Android SDK Build-Tools 36.1.0 & Platform 36
+      shell: bash
+      run: |
+        set -euo pipefail
+        SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+        if [ -d "$SDK_ROOT" ] && [ ! -d "$SDK_ROOT/build-tools/36.1.0" ]; then
+          SDKMGR=$(find "$SDK_ROOT/cmdline-tools" -name "sdkmanager" 2>/dev/null | head -n 1)
+          if [ -n "$SDKMGR" ]; then
+            yes | "$SDKMGR" --sdk_root="$SDK_ROOT" "build-tools;36.1.0" "platforms;android-36" "platform-tools" >/dev/null || true
+          fi
+        fi
+
+    - name: Install Host Crystal Compiler
+      if: steps.meta.outputs.has_host_crystal != 'true'
+      uses: crystal-lang/install-crystal@v1
+      with:
+        crystal: ${{ inputs.crystal-version }}
+
+    - name: Cache Unified LLVM 24 Crystal Compiler
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/lapis/crystal-wasm
+        key: lapis-crystal-wasm-${{ runner.os }}-llvm-${{ steps.meta.outputs.llvm_ver }}-${{ steps.meta.outputs.crystal_sha }}
+        restore-keys: |
+          lapis-crystal-wasm-${{ runner.os }}-llvm-${{ steps.meta.outputs.llvm_ver }}-
+
+    - name: Build or Verify Unified LLVM 24 Crystal Compiler
+      id: crystal-android
+      shell: bash
+      run: |
+        set -euo pipefail
+        CACHE_DIR="$HOME/.cache/lapis/crystal-wasm"
+        mkdir -p "$CACHE_DIR"
+
+        NEED_BUILD="true"
+        if [ -x "$CACHE_DIR/crystal" ] && [ -d "$CACHE_DIR/src/lib_c/x86_64-android" ]; then
+          if "$CACHE_DIR/crystal" --version 2>/dev/null | grep -q "LLVM: 24"; then
+            if [ -f "$CACHE_DIR/.commit_sha" ] && [ "$(cat "$CACHE_DIR/.commit_sha")" = "${{ steps.meta.outputs.crystal_sha }}" ]; then
+              NEED_BUILD="false"
+              echo "Restored cached unified LLVM 24 Crystal compiler ($CACHE_DIR/crystal)"
+            fi
+          fi
+        fi
+
+        if [ "$NEED_BUILD" = "true" ]; then
+          SRC_TMP="$RUNNER_TEMP/crystal-android-src"
+          rm -rf "$SRC_TMP"
+          git clone --depth 1 --branch "${{ inputs.crystal-ref }}" "https://github.com/${{ inputs.crystal-repo }}.git" "$SRC_TMP"
+          make -C "$SRC_TMP" crystal LLVM_CONFIG=llvm-config-24 -j"$(nproc)"
+          rm -rf "$CACHE_DIR/src" "$CACHE_DIR/crystal"
+          cp "$SRC_TMP/.build/crystal" "$CACHE_DIR/crystal"
+          chmod +x "$CACHE_DIR/crystal"
+          cp -r "$SRC_TMP/src" "$CACHE_DIR/src"
+          echo "${{ steps.meta.outputs.crystal_sha }}" > "$CACHE_DIR/.commit_sha"
+          rm -rf "$SRC_TMP"
+        fi
+
+        "$CACHE_DIR/crystal" --version
+        echo "CRYSTAL_ANDROID_BIN=$CACHE_DIR/crystal" >> "$GITHUB_ENV"
+        echo "CRYSTAL_ANDROID_PATH=$CACHE_DIR/src" >> "$GITHUB_ENV"
+        echo "crystal_android_bin=$CACHE_DIR/crystal" >> "$GITHUB_OUTPUT"
+        echo "crystal_android_path=$CACHE_DIR/src" >> "$GITHUB_OUTPUT"
+
+    - name: Cache Godot Export Templates & Android Runtime Libraries
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.local/share/godot/export_templates
+          ~/.cache/lapis/android-deps
+        key: lapis-android-templates-${{ runner.os }}-${{ steps.meta.outputs.godot_version }}
+        restore-keys: |
+          lapis-android-templates-${{ runner.os }}-
+
+    - name: Provision Godot Android Export Templates, Keystore & Runtime Archives
+      if: inputs.setup-templates == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        WORK_DIR="${{ inputs.working-directory }}"
+        [ -z "$WORK_DIR" ] && WORK_DIR="."
+
+        LAPIS_BIN=""
+        if [ -x "./bin/lapis" ]; then
+          LAPIS_BIN="$(pwd)/bin/lapis"
+        elif [ -x "$WORK_DIR/bin/lapis" ]; then
+          LAPIS_BIN="$(cd "$WORK_DIR" && pwd)/bin/lapis"
+        elif command -v lapis >/dev/null 2>&1; then
+          LAPIS_BIN="$(command -v lapis)"
+        fi
+
+        if [ -n "$LAPIS_BIN" ]; then
+          "$LAPIS_BIN" setup android -v "${{ steps.meta.outputs.godot_version }}"
+        else
+          echo "Note: lapis binary not built yet; skipping 'lapis setup android' until lapis CLI is staged."
+        fi

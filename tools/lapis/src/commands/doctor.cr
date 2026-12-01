@@ -6,6 +6,7 @@ require "../core/tool_checker"
 require "./shard_manager"
 require "./sync"
 require "./web_audit"
+require "./android_audit"
 require "option_parser"
 require "opal"
 
@@ -49,9 +50,20 @@ HELP
         items = [] of CheckItem
         has_critical_failure = false
 
-        # 1. Crystal Compiler & CRYSTAL_ENV
+        # 1. Crystal Compiler (Embedded liblapis_compiler + optional external crystal CLI)
+        emb_compiler = Core::ToolChecker.find_embedded_compiler
         crystal_exe = Process.find_executable("crystal")
-        if crystal_exe
+        if emb_compiler
+          ext_note = if crystal_exe
+                       c_ver_out = Core::ProcessRunner.capture("crystal", ["--version"])[:output]
+                       first_line = c_ver_out.lines.first?.try(&.strip) || "installed"
+                       " + external CLI (#{first_line})"
+                     else
+                       ""
+                     end
+          items << CheckItem.new("Crystal Compiler", :pass, "Embedded liblapis_compiler (#{emb_compiler})#{ext_note}")
+          items << CheckItem.new("Crystal Environment", :pass, "Embedded stdlib VFS + In-Process LLD (no external Crystal required)")
+        elsif crystal_exe
           c_ver_out = Core::ProcessRunner.capture("crystal", ["--version"])[:output]
           first_line = c_ver_out.lines.first?.try(&.strip) || "Unknown version"
           detected_ver = first_line[/Crystal\s+(\d+\.\d+\.\d+)/i, 1]?
@@ -61,7 +73,7 @@ HELP
               "Crystal Compiler",
               :fail,
               "#{first_line} (requires >= #{Core::ToolChecker::MIN_CRYSTAL_VERSION})",
-              "Upgrade Crystal to #{Core::ToolChecker::TARGET_CRYSTAL_VERSION} via 'lapis update crystal' or the Lapis installer."
+              "Upgrade Crystal to #{Core::ToolChecker::TARGET_CRYSTAL_VERSION} via 'lapis update crystal' or reinstall Lapis with embedded liblapis_compiler."
             )
           else
             items << CheckItem.new("Crystal Compiler", :pass, first_line)
@@ -120,7 +132,7 @@ HELP
               "Crystal Environment",
               :warn,
               "CRYSTAL_ENV is not registered (CRYSTAL_PATH=#{cpath_val})",
-              "Run 'lapis doctor autofix' or re-run the Lapis installer to register CRYSTAL_ENV and Crystal paths."
+              "Run 'lapis doctor autofix' or install bundled liblapis_compiler."
             )
           elsif !stdlib_ok || !lib_ok
             items << CheckItem.new(
@@ -138,8 +150,8 @@ HELP
           items << CheckItem.new(
             "Crystal Compiler",
             :fail,
-            "Crystal compiler not found in PATH",
-            "Install Crystal #{Core::ToolChecker::TARGET_CRYSTAL_VERSION} from https://crystal-lang.org/install/ or run 'lapis update crystal'."
+            "Neither embedded liblapis_compiler nor external crystal CLI found",
+            "Reinstall Lapis (embedded compiler) or install Crystal #{Core::ToolChecker::TARGET_CRYSTAL_VERSION}."
           )
         end
 
@@ -185,11 +197,14 @@ HELP
           end
         end
 
+        precompiled_bridge = Core::Env.candidate_runtime_dirs(target_dir).any? { |d| File.exists?(d.join(Core::Env.bridge_file)) }
         if found_cxx
           items << CheckItem.new("C++ Bridge Compiler", :pass, "#{found_cxx} (#{cxx_version})")
+        elsif precompiled_bridge
+          items << CheckItem.new("C++ Bridge Compiler (Optional)", :info, "Precompiled #{Core::Env.bridge_file} present; C++ compiler only needed to rebuild bridge")
         else
           has_critical_failure = true
-          tip_msg = Core::Env.windows? ? "Install MinGW-w64 (via MSYS2 or winlibs.com) or Clang (via 'scoop install llvm')." : "Install build tools: 'sudo apt install build-essential' (Ubuntu) or 'xcode-select --install' (macOS)."
+          tip_msg = Core::Env.windows? ? "Install MSVC C++ Build Tools or Clang." : "Install build tools: 'sudo apt install build-essential' (Ubuntu) or 'xcode-select --install' (macOS)."
           items << CheckItem.new("C++ Bridge Compiler", :fail, "No C++ compiler (g++/clang++) found in PATH", tip_msg)
         end
 
@@ -207,12 +222,12 @@ HELP
           )
         end
 
-        # 5. Build Utilities (make, git, shards)
+        # 5. Build Utilities (make [optional], git, shards)
         make_exe = Process.find_executable("make") || Process.find_executable("mingw32-make")
         if make_exe
-          items << CheckItem.new("GNU Make", :pass, "Found at #{make_exe}")
+          items << CheckItem.new("GNU Make (Optional)", :pass, "Found at #{make_exe}")
         else
-          items << CheckItem.new("GNU Make", :warn, "make utility not found in PATH", "Install make or run tasks directly via 'lapis <command>'.")
+          items << CheckItem.new("GNU Make (Optional)", :info, "Not installed — 'lapis' CLI builds natively without Make")
         end
 
         git_exe = Process.find_executable("git")
@@ -226,7 +241,7 @@ HELP
         if shards_exe
           items << CheckItem.new("Crystal Shards Manager", :pass, "Found at #{shards_exe}")
         else
-          items << CheckItem.new("Crystal Shards Manager", :warn, "shards not found in PATH", "Shards package manager enables external Crystal dependencies.")
+          items << CheckItem.new("Crystal Shards Manager", :info, "Lapis native ShardManager active (external 'shards' CLI optional)")
         end
 
         # 6. Language Server (Crystalline LSP)
@@ -270,19 +285,19 @@ HELP
 
         # 7. Core Runtime Libraries Check
         bin_dir = root.join("bin")
-        required_libs = Core::Env.platform_bin_files(include_static_libs: false)
+        runtime_search_dirs = Core::Env.candidate_runtime_dirs(target_dir)
+        runtime_search_dirs << Path.new("/usr/share/lapis/addons/crystal_integration/bin") if Dir.exists?("/usr/share/lapis/addons/crystal_integration/bin")
+        required_libs = Core::Env.is_libgodot_repo?(target_dir) ? Core::Env.platform_bin_files(include_static_libs: false) : (Core::Env.windows? ? ["crystal_bridge.dll", "gc.dll", "iconv-2.dll", "pcre2-8.dll"] : [Core::Env.bridge_file])
         missing_libs = [] of String
         required_libs.each do |lib_name|
-          found = false
-          # Check root bin and addons/crystal_integration/bin
-          if File.exists?(bin_dir.join(lib_name)) || File.exists?(root.join("addons/crystal_integration/bin", lib_name))
-            found = true
-          end
+          found = File.exists?(bin_dir.join(lib_name)) ||
+                  File.exists?(root.join("addons/crystal_integration/bin", lib_name)) ||
+                  runtime_search_dirs.any? { |d| File.exists?(d.join(lib_name)) }
           missing_libs << lib_name unless found
         end
 
         if missing_libs.empty?
-          items << CheckItem.new("Runtime Libraries", :pass, "All #{required_libs.size} platform libraries verified in bin/")
+          items << CheckItem.new("Runtime Libraries", :pass, "All #{required_libs.size} platform libraries verified")
         else
           items << CheckItem.new(
             "Runtime Libraries",
@@ -294,7 +309,9 @@ HELP
 
         # 7b. WebAssembly / HTML5 Toolchain Readiness
         web_tc = Commands::WebToolchain.resolve(target_dir)
-        if w_cr = web_tc.crystal_bin
+        if emb_compiler
+          items << CheckItem.new("WASM Crystal Compiler", :pass, "Embedded liblapis_compiler (LLVM 24 WebAssembly + wasm-ld)")
+        elsif w_cr = web_tc.crystal_bin
           items << CheckItem.new("WASM Crystal Compiler", :pass, "#{w_cr} (LLVM >= 24 WebAssembly)")
         else
           items << CheckItem.new(
@@ -325,6 +342,47 @@ HELP
             :info,
             "rsrc/web/ static archives not built (optional — needed for Web exports)",
             "Run 'lapis setup web' to build libgc.a and libpcre2-8.a."
+          )
+        end
+
+        # 7c. Android Toolchain Readiness
+        android_tc = Commands::AndroidToolchain.resolve(target_dir)
+        if emb_compiler
+          items << CheckItem.new("Android Crystal Compiler", :pass, "Embedded liblapis_compiler (LLVM 24 AArch64 + X86_64)")
+          items << CheckItem.new("Android ELF Linker (LLD)", :pass, "Embedded in-process ld.lld (16KB page-aligned)")
+        else
+          if a_cr = android_tc.crystal_bin
+            items << CheckItem.new("Android Crystal Compiler", :pass, "#{a_cr} (AArch64 + X86_64)")
+          else
+            items << CheckItem.new(
+              "Android Crystal Compiler",
+              :info,
+              "Not configured (optional — needed for 'lapis build android')",
+              "Run 'lapis setup android' or build unified LLVM 24 Crystal toolchain."
+            )
+          end
+
+          if a_ld = android_tc.lld_bin
+            ndk_label = android_tc.ndk_dir ? "NDK: #{android_tc.ndk_dir}" : "zero-NDK link kit"
+            items << CheckItem.new("Android ELF Linker (LLD)", :pass, "#{a_ld} (#{ndk_label})")
+          else
+            items << CheckItem.new(
+              "Android ELF Linker (LLD)",
+              :info,
+              "ld.lld / NDK clang++ not detected (optional — needed for Android exports)",
+              "Run 'lapis setup android' to provision LLD / Android NDK."
+            )
+          end
+        end
+
+        if android_tc.deps_ready?("arm64-v8a") && android_tc.deps_ready?("x86_64")
+          items << CheckItem.new("Android Link Kit", :pass, "arm64-v8a + x86_64 (libgc.a, libpcre2-8.a, crystal_bridge.o, Bionic stubs)")
+        else
+          items << CheckItem.new(
+            "Android Link Kit",
+            :info,
+            "rsrc/android/ link kit incomplete (optional — needed for Android exports)",
+            "Run 'lapis setup android' or 'scripts/build_android_deps.ps1'."
           )
         end
 
@@ -439,13 +497,8 @@ HELP
             remediations << "Restored missing runtime dependencies into bin/"
           end
 
-          # 3. Missing build/debugger tools on Windows auto-triage
+          # 3. Missing debugger tools on Windows auto-triage
           if Core::Env.windows?
-            if !Process.find_executable("make") && (choco = Process.find_executable("choco"))
-              Core::Logger.step("Doctor:Autofix", "Installing 'make' via Chocolatey...")
-              Core::ProcessRunner.run(choco, ["install", "make", "-y"])
-              remediations << "Installed make build tool"
-            end
             if !Process.find_executable("radare2") && !Process.find_executable("r2") && (choco = Process.find_executable("choco"))
               Core::Logger.step("Doctor:Autofix", "Installing 'radare2' via Chocolatey...")
               Core::ProcessRunner.run(choco, ["install", "radare2", "-y"])

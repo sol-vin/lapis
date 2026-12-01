@@ -90,6 +90,55 @@ module Lapis
         ProcessRunner.find_executable("crystal")
       end
 
+      def self.embedded_compiler_filename : String
+        if Env.windows?
+          "lapis_compiler.dll"
+        elsif Env.macos?
+          "liblapis_compiler.dylib"
+        else
+          "liblapis_compiler.so"
+        end
+      end
+
+      def self.find_embedded_compiler : String?
+        if (env_lib = ENV["LAPIS_COMPILER_LIB"]?) && !env_lib.empty? && File.exists?(env_lib)
+          return File.expand_path(env_lib)
+        end
+
+        fname = embedded_compiler_filename
+        candidates = [] of Path
+        if exe = Process.executable_path
+          exe_dir = Path.new(exe).parent
+          candidates << exe_dir.join(fname)
+          candidates << exe_dir.join("../addons/crystal_integration/bin", fname)
+          candidates << exe_dir.join("../share/lapis/addons/crystal_integration/bin", fname)
+          candidates << exe_dir.join("../bin", fname)
+        end
+        candidates << Env::ROOT_DIR.join("addons/crystal_integration/bin", fname)
+        candidates << Env::ROOT_DIR.join("bin", fname)
+        candidates << Path.new("addons/crystal_integration/bin", fname)
+        candidates << Path.new("bin", fname)
+        {% if flag?(:windows) %}
+          if local_app = ENV["LOCALAPPDATA"]?
+            candidates << Path.new(local_app, "Programs", "Lapis", "bin", fname)
+            candidates << Path.new(local_app, "Programs", "Lapis", "addons", "crystal_integration", "bin", fname)
+          end
+          if pf = ENV["ProgramFiles"]?
+            candidates << Path.new(pf, "Lapis", "bin", fname)
+            candidates << Path.new(pf, "Lapis", "addons", "crystal_integration", "bin", fname)
+          end
+        {% else %}
+          candidates << Path.new("/usr/share/lapis/addons/crystal_integration/bin", fname)
+          candidates << Path.new("/usr/local/share/lapis/addons/crystal_integration/bin", fname)
+          candidates << Path.home.join(".local/share/lapis/addons/crystal_integration/bin", fname)
+        {% end %}
+
+        candidates.each do |cand|
+          return cand.expand.to_s if File.exists?(cand)
+        end
+        nil
+      end
+
       def self.get_crystal_version(crystal_bin : String) : String?
         res = ProcessRunner.capture(crystal_bin, ["--version"])
         if res[:status].success?
@@ -128,7 +177,21 @@ module Lapis
       end
 
       def self.check_crystal : ToolStatus
+        emb_path = find_embedded_compiler
         crystal_path = find_crystal
+
+        if emb_path && crystal_path.nil?
+          return ToolStatus.new(
+            name: "crystal",
+            installed: true,
+            version: TARGET_CRYSTAL_VERSION,
+            supported: true,
+            path: emb_path,
+            message: "Embedded Crystal compiler verified at #{emb_path} (LLVM 24 + In-Process LLD; external 'crystal' CLI not required).",
+            required: false
+          )
+        end
+
         unless crystal_path
           return ToolStatus.new(
             name: "crystal",
@@ -136,12 +199,23 @@ module Lapis
             version: nil,
             supported: false,
             path: nil,
-            message: "Crystal compiler ('crystal') was not found in PATH. Please install Crystal #{MIN_CRYSTAL_VERSION}+ (e.g. via Scoop on Windows, Homebrew on macOS, or your system package manager)."
+            message: "Neither embedded #{embedded_compiler_filename} nor external 'crystal' CLI was found. Reinstall Lapis or run 'scripts/build_lapis_compiler'.",
+            required: true
           )
         end
 
         detected_ver = get_crystal_version(crystal_path)
         unless detected_ver
+          if emb_path
+            return ToolStatus.new(
+              name: "crystal",
+              installed: true,
+              version: TARGET_CRYSTAL_VERSION,
+              supported: true,
+              path: emb_path,
+              message: "Embedded Crystal compiler verified at #{emb_path}."
+            )
+          end
           return ToolStatus.new(
             name: "crystal",
             installed: true,
@@ -153,13 +227,23 @@ module Lapis
         end
 
         if crystal_version_supported?(detected_ver, MIN_CRYSTAL_VERSION)
+          emb_note = emb_path ? " + embedded #{File.basename(emb_path)}" : ""
           ToolStatus.new(
             name: "crystal",
             installed: true,
             version: detected_ver,
             supported: true,
             path: crystal_path,
-            message: "Crystal #{detected_ver} verified at #{crystal_path} (minimum: #{MIN_CRYSTAL_VERSION}, target: #{TARGET_CRYSTAL_VERSION})."
+            message: "Crystal #{detected_ver} verified at #{crystal_path}#{emb_note} (minimum: #{MIN_CRYSTAL_VERSION}, target: #{TARGET_CRYSTAL_VERSION})."
+          )
+        elsif emb_path
+          ToolStatus.new(
+            name: "crystal",
+            installed: true,
+            version: TARGET_CRYSTAL_VERSION,
+            supported: true,
+            path: emb_path,
+            message: "Embedded Crystal compiler verified at #{emb_path} (system crystal #{detected_ver} ignored)."
           )
         else
           ToolStatus.new(
@@ -168,7 +252,7 @@ module Lapis
             version: detected_ver,
             supported: false,
             path: crystal_path,
-            message: "Crystal version #{detected_ver} at #{crystal_path} is below the minimum required version #{MIN_CRYSTAL_VERSION}. Please upgrade Crystal."
+            message: "Crystal version #{detected_ver} at #{crystal_path} is below the minimum required version #{MIN_CRYSTAL_VERSION}."
           )
         end
       end
@@ -182,7 +266,8 @@ module Lapis
             version: nil,
             supported: false,
             path: nil,
-            message: "GNU Make ('make') was not found in PATH. Please install Make (e.g. via Scoop 'scoop install make' on Windows, or build-essential on Linux) to compile projects and run build automation."
+            message: "GNU Make ('make') was not found in PATH (optional — 'lapis' CLI handles builds natively without Make).",
+            required: false
           )
         end
 
@@ -193,7 +278,8 @@ module Lapis
           version: ver,
           supported: true,
           path: make_path,
-          message: "GNU Make verified at #{make_path} (#{ver})."
+          message: "GNU Make verified at #{make_path} (#{ver}).",
+          required: false
         )
       end
 

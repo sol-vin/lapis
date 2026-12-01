@@ -259,6 +259,37 @@ ci_wasm ci-wasm test_web test-web: $(LAPIS)
 	@$(MAKE) wasm RELEASE=$(or $(RELEASE),1) FORCE=$(FORCE)
 	@echo [CI:WASM] All WebAssembly audits and SIDE_MODULE=2 builds passed!
 
+# Provision Android SDK/NDK, Bionic static archives, debug keystore, and Godot Android templates
+setup_android setup-android: $(LAPIS)
+	@echo [SetupAndroid] Provisioning Android toolchain, runtime archives, and Godot Android templates...
+	@$(LAPIS) setup android $(if $(VERSION),-v "$(VERSION)",) $(if $(filter 1,$(FORCE)),-f,)
+
+# Cross-compile Android ELF shared libraries (arm64-v8a & x86_64, 16KB page-aligned) across templates & examples
+android game_android game-android: $(LAPIS)
+	@echo [Android] Cross-compiling Lapis projects to Android ELF (16KB page-aligned)...
+	@$(LAPIS) build android -p template --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-F,)
+	@$(LAPIS) build android -p template-addon --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-F,)
+	@$(LAPIS) build examples --android --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-F,)
+	@$(LAPIS) build android -p performance --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-F,)
+	@echo [Android] All Lapis Android ELF targets compiled & verified!
+
+# Package signed, 16KB page-aligned Android APK or AAB
+package_android package-android: $(LAPIS)
+	@echo [Package:Android] Packaging signed Android distribution...
+	@$(LAPIS) package android -p "$(or $(PROJECT),template)" --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(NAME),-n "$(NAME)",) $(if $(filter 0,$(RELEASE)),,-r) $(if $(or $(TARGET_DIR),$(EXPORT_DIR)),-t "$(or $(TARGET_DIR),$(EXPORT_DIR))",) $(if $(or $(OUTPUT),$(APK_NAME)),-o "$(or $(OUTPUT),$(APK_NAME))",) $(if $(filter 1,$(FORCE)),-f,) $(if $(filter 1,$(AAB)),--aab,)
+
+# Run end-to-end Android compatibility audit, ELF builds, APK packaging, and verification
+ci_android ci-android report_android report-android: $(LAPIS)
+	@echo [CI:Android] Auditing Android compatibility across templates, examples, and performance...
+	@$(LAPIS) analyze --android-check -p template
+	@$(LAPIS) analyze --android-check -p template-addon
+	@$(LAPIS) analyze --android-check -p examples/basic_demo
+	@$(LAPIS) analyze --android-check -p examples/crshader_demo
+	@$(LAPIS) analyze --android-check -p examples/multiplayer_demo
+	@$(LAPIS) analyze --android-check -p performance
+	@$(MAKE) android RELEASE=$(or $(RELEASE),1) FORCE=$(FORCE)
+	@echo [CI:Android] All Android audits and 16KB ELF builds passed!
+
 # Package standalone test suite into tests-<platform>.zip
 package_tests package-tests: test_standalone
 	@echo [Package] Packaging standalone test suite...

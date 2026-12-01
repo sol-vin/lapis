@@ -124,7 +124,7 @@ module Godot
       {% elsif flag?(:darwin) || flag?(:freebsd) || flag?(:openbsd) || flag?(:wasm) %}
         LibC.pthread_self.address.to_u64
       {% else %}
-        LibC.pthread_self.to_u64
+        LibC.pthread_self.to_u64!
       {% end %}
     end
 

@@ -342,7 +342,15 @@ HELP
           cache_dir = Core::Env.user_runtime_cache_dir(Core::Env::EMBEDDED_REPO_GODOT_VERSION)
           FileUtils.mkdir_p(cache_dir) unless Dir.exists?(cache_dir)
           runtime_sources = [root.join("bin"), root.join("addons/crystal_integration/bin"), src_bin.parent]
-          ([Core::Env.bridge_file, Core::Env.plugin_file] + (Core::Env.windows? ? ["gc.dll", "iconv-2.dll", "pcre2-8.dll"] : [] of String)).each do |fn|
+          emb_name = Core::ToolChecker.embedded_compiler_filename
+          extra_platform_libs = if Core::Env.windows?
+                                  ["gc.dll", "iconv-2.dll", "pcre2-8.dll"]
+                                elsif Core::Env.linux?
+                                  ["libgc.so", "libgc.so.1", "libpcre2-8.so", "libpcre2-8.so.0"]
+                                else
+                                  [] of String
+                                end
+          ([Core::Env.bridge_file, Core::Env.plugin_file, emb_name] + extra_platform_libs).each do |fn|
             if src_lib = runtime_sources.compact_map { |d| d.join(fn) if File.exists?(d.join(fn)) }.first?
               FileUtils.cp(src_lib.to_s, cache_dir.join(fn).to_s) rescue nil
               {% if flag?(:windows) %}
@@ -353,6 +361,17 @@ HELP
               {% end %}
             end
           end
+          {% if flag?(:windows) %}
+            win_libs_src = root.join("rsrc/windows/libs")
+            if Dir.exists?(win_libs_src) && (local_app_data = ENV["LOCALAPPDATA"]?) && !local_app_data.empty?
+              prog_lib = Path.new(local_app_data).join("Programs", "Lapis", "lib")
+              FileUtils.mkdir_p(prog_lib) rescue nil
+              Dir.each_child(win_libs_src) do |lf|
+                next unless lf.ends_with?(".lib")
+                FileUtils.cp(win_libs_src.join(lf).to_s, prog_lib.join(lf).to_s) rescue nil
+              end
+            end
+          {% end %}
         end
 
         Core::Logger.success("Lapis CLI (v#{Lapis::VERSION}) installed successfully!")

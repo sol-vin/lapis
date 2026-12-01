@@ -47,7 +47,7 @@ module Godot
     # Reads the entire content of a file from disk into a Crystal String safely on any thread.
     def self.read_file(path : String) : String
       return "" if path.empty?
-      {% if flag?(:wasm) || flag?(:web) %}
+      {% if flag?(:wasm) || flag?(:web) || flag?(:android) %}
         if (path.starts_with?("res://") || path.starts_with?("user://")) && Bridge.init_done? && FileAccess.file_exists(path)
           return FileAccess.get_file_as_string(path)
         end
@@ -80,13 +80,15 @@ module Godot
     # Writes the entire content string to a file on disk, overwriting existing files.
     def self.write_file(path : String, content : String) : Bool
       return false if path.empty?
-      {% if flag?(:wasm) || flag?(:web) %}
+      {% if flag?(:wasm) || flag?(:web) || flag?(:android) %}
         if path.starts_with?("user://") && Bridge.init_done?
           if fa = FileAccess.open(path, FileAccess::ModeFlags::Write)
             if fa.alive?
               fa.store_string(content)
               fa.close
-              Web.sync_userfs!
+              {% if flag?(:wasm) || flag?(:web) %}
+                Web.sync_userfs!
+              {% end %}
               return true
             end
           end
@@ -124,7 +126,7 @@ module Godot
     # Returns true if the file exists on disk and can be opened for reading.
     def self.file_exists?(path : String) : Bool
       return false if path.empty?
-      {% if flag?(:wasm) || flag?(:web) %}
+      {% if flag?(:wasm) || flag?(:web) || flag?(:android) %}
         if (path.starts_with?("res://") || path.starts_with?("user://")) && Bridge.init_done?
           return true if FileAccess.file_exists(path)
         end
