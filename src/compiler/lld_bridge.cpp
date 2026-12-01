@@ -35,9 +35,11 @@
 #include <pthread.h>
 #endif
 
+#if defined(_WIN32)
 LLD_HAS_DRIVER(coff)
-LLD_HAS_DRIVER(elf)
 LLD_HAS_DRIVER(mingw)
+#endif
+LLD_HAS_DRIVER(elf)
 LLD_HAS_DRIVER(macho)
 LLD_HAS_DRIVER(wasm)
 
@@ -291,7 +293,21 @@ LAPIS_EXPORT int lapis_lld_link(int argc, const char **argv, char *diag_buf,
   llvm::raw_string_ostream err_os(err_str);
 
   llvm::ArrayRef<const char *> args(argv, argv + argc);
-  const lld::DriverDef drivers[] = LLD_ALL_DRIVERS;
+#if defined(_WIN32)
+  const lld::DriverDef drivers[] = {
+      {lld::WinLink, &lld::coff::link},
+      {lld::Gnu, &lld::elf::link},
+      {lld::MinGW, &lld::mingw::link},
+      {lld::Darwin, &lld::macho::link},
+      {lld::Wasm, &lld::wasm::link},
+  };
+#else
+  const lld::DriverDef drivers[] = {
+      {lld::Gnu, &lld::elf::link},
+      {lld::Darwin, &lld::macho::link},
+      {lld::Wasm, &lld::wasm::link},
+  };
+#endif
 
   int ret_code = 1;
 #if defined(_WIN32)

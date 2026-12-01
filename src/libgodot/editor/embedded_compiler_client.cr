@@ -227,8 +227,15 @@ module Lapis
           b_ptr = LibKernel32DynCompiler.get_proc_address(h, "lapis_compiler_build")
           l_ptr = LibKernel32DynCompiler.get_proc_address(h, "lapis_compiler_lld")
         {% else %}
+          # Clear any stale dlerror state first
+          LibPosixDynCompiler.dlerror
           h = LibPosixDynCompiler.dlopen(lib_path.to_unsafe, LibPosixDynCompiler::RTLD_NOW | LibPosixDynCompiler::RTLD_LOCAL)
-          return false if h.null?
+          if h.null?
+            err_ptr = LibPosixDynCompiler.dlerror
+            err_msg = err_ptr.null? ? "unknown dlopen error" : String.new(err_ptr)
+            STDERR.puts "[EmbeddedCompiler] dlopen(#{lib_path}) failed: #{err_msg}"
+            return false
+          end
           v_ptr = LibPosixDynCompiler.dlsym(h, "lapis_compiler_version")
           i_ptr = LibPosixDynCompiler.dlsym(h, "lapis_compiler_init")
           b_ptr = LibPosixDynCompiler.dlsym(h, "lapis_compiler_build")

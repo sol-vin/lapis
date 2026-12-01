@@ -344,7 +344,7 @@ HELP
           runtime_sources = [root.join("bin"), root.join("addons/crystal_integration/bin"), src_bin.parent]
           emb_name = Core::ToolChecker.embedded_compiler_filename
           extra_platform_libs = if Core::Env.windows?
-                                  ["gc.dll", "iconv-2.dll", "pcre2-8.dll"]
+                                  ["gc.dll", "iconv-2.dll", "pcre2-8.dll", "libz.dll", "yaml.dll", "libffi-8.dll", "libcrypto-4-x64.dll", "libssl-4-x64.dll"]
                                 elsif Core::Env.linux?
                                   ["libgc.so", "libgc.so.1", "libpcre2-8.so", "libpcre2-8.so.0"]
                                 else
@@ -353,6 +353,11 @@ HELP
           ([Core::Env.bridge_file, Core::Env.plugin_file, emb_name] + extra_platform_libs).each do |fn|
             if src_lib = runtime_sources.compact_map { |d| d.join(fn) if File.exists?(d.join(fn)) }.first?
               FileUtils.cp(src_lib.to_s, cache_dir.join(fn).to_s) rescue nil
+              {% if flag?(:linux) %}
+                rel_lib_dir = install_dir.parent.join("lib", "lapis")
+                FileUtils.mkdir_p(rel_lib_dir) rescue nil
+                FileUtils.cp(src_lib.to_s, rel_lib_dir.join(fn).to_s) if Dir.exists?(rel_lib_dir) rescue nil
+              {% end %}
               {% if flag?(:windows) %}
                 if (local_app_data = ENV["LOCALAPPDATA"]?) && !local_app_data.empty?
                   prog_bin = Path.new(local_app_data).join("Programs", "Lapis", "bin")

@@ -82,7 +82,7 @@ CRYSTAL_HAS_WRAPPER=true \
 CRYSTAL_PATH="$CRYSTAL_PATH_VAL" \
 LLVM_CONFIG="$LLVM_CONFIG_BIN" \
 LLVM_TARGETS="X86 AArch64 WebAssembly" \
-"$CRYSTAL_BIN" build --cross-compile --release --no-debug \
+"$CRYSTAL_BIN" build --cross-compile --no-debug \
   -D strict_multi_assign -D preview_overload_order -D i_know_what_im_doing \
   -Dwithout_interpreter -Dwithout_libxml2 -Dwithout_openssl -Dwithout_zlib \
   -o "$BUILD_DIR/lapis_compiler_lib.o" "$REPO_ROOT/src/compiler/lapis_compiler_lib.cr"
@@ -91,7 +91,7 @@ RAW_LLVM_LIBS="$("$LLVM_CONFIG_BIN" --link-static --libs all 2>/dev/null || "$LL
 LLVM_STATIC_LIBS=()
 for tok in $RAW_LLVM_LIBS; do
   case "$tok" in
-    -lPolly|-lPollyISL)
+    -lPolly|-lPollyISL|-lLLVMWindowsManifest)
       continue
       ;;
     -l*)
@@ -105,7 +105,18 @@ for tok in $RAW_LLVM_LIBS; do
       ;;
   esac
 done
-LLVM_SYS_LIBS="$("$LLVM_CONFIG_BIN" --link-static --system-libs 2>/dev/null || "$LLVM_CONFIG_BIN" --system-libs)"
+LLVM_SYS_LIBS_RAW="$("$LLVM_CONFIG_BIN" --link-static --system-libs 2>/dev/null || "$LLVM_CONFIG_BIN" --system-libs)"
+LLVM_SYS_LIBS=()
+for tok in $LLVM_SYS_LIBS_RAW; do
+  case "$tok" in
+    -lxml2*|-lzstd*)
+      continue
+      ;;
+    *)
+      LLVM_SYS_LIBS+=("$tok")
+      ;;
+  esac
+done
 
 echo "[LapisCompiler] Linking self-contained $OUT_LIB..."
 if [ "$UNAME_S" = "Darwin" ]; then
@@ -119,22 +130,32 @@ EOF
   # modules in one Mach task share a single BoehmGC world-stopper without thread_suspend deadlocks.
   GC_BREW_PFX="$(brew --prefix bdw-gc 2>/dev/null || true)"
   GC_RPATH_FLAGS="-Wl,-rpath,@loader_path"
+  GC_LIB_ARG="-lgc"
   if [ -n "$GC_BREW_PFX" ] && [ -d "$GC_BREW_PFX/lib" ]; then
     GC_RPATH_FLAGS="$GC_RPATH_FLAGS -L$GC_BREW_PFX/lib -Wl,-rpath,$GC_BREW_PFX/lib"
+    if [ -f "$GC_BREW_PFX/lib/libgc.dylib" ]; then
+      GC_LIB_ARG="$GC_BREW_PFX/lib/libgc.dylib"
+    fi
   fi
   PCRE_DEP="-lpcre2-8"
   PCRE_PFX="$(brew --prefix pcre2 2>/dev/null || true)"
   if [ -n "$PCRE_PFX" ] && [ -f "$PCRE_PFX/lib/libpcre2-8.a" ]; then
     PCRE_DEP="$PCRE_PFX/lib/libpcre2-8.a"
   fi
+  ZSTD_DEP="-lzstd"
+  ZSTD_PFX="$(brew --prefix zstd 2>/dev/null || true)"
+  if [ -n "$ZSTD_PFX" ] && [ -f "$ZSTD_PFX/lib/libzstd.a" ]; then
+    ZSTD_DEP="$ZSTD_PFX/lib/libzstd.a"
+  fi
   c++ -dynamiclib -Wl,-exported_symbols_list,"$BUILD_DIR/exports.sym" $GC_RPATH_FLAGS -o "$OUT_LIB" \
     "$BUILD_DIR/lapis_compiler_lib.o" \
     "$BUILD_DIR/lld_bridge.o" \
     "$BUILD_DIR/stdlib_vfs_blob.o" \
     $EXTRA_LIB_DIRS \
-    -llldCOFF -llldELF -llldMachO -llldMinGW -llldWasm -llldCommon \
-    "${LLVM_STATIC_LIBS[@]}" $LLVM_SYS_LIBS \
-    -lgc "$PCRE_DEP" -liconv -lz -lpthread -ldl -lm
+    -llldELF -llldMachO -llldWasm -llldCommon \
+    "${LLVM_STATIC_LIBS[@]}" "${LLVM_SYS_LIBS[@]}" \
+    "$ZSTD_DEP" "$GC_LIB_ARG" "$PCRE_DEP" -liconv -lz -lpthread -ldl -lm
+  otool -L "$OUT_LIB"
 else
   cat > "$BUILD_DIR/exports.map" <<'EOF'
 {
@@ -152,18 +173,26 @@ EOF
     FUSE_LD_FLAG="-fuse-ld=lld"
   fi
 
-  c++ -shared $FUSE_LD_FLAG -Wl,--version-script="$BUILD_DIR/exports.map" -Wl,-Bsymbolic -Wl,--exclude-libs,ALL -Wl,-rpath,'$ORIGIN' \
+  ZSTD_STATIC_ARG="-lzstd"
+  for zdir in /usr/lib/x86_64-linux-gnu /usr/lib/aarch64-linux-gnu /usr/lib64 /usr/lib; do
+    if [ -f "$zdir/libzstd.a" ]; then
+      ZSTD_STATIC_ARG="$zdir/libzstd.a"
+      break
+    fi
+  done
+
+  c++ -shared $FUSE_LD_FLAG -Wl,--no-undefined -Wl,--version-script="$BUILD_DIR/exports.map" -Wl,-Bsymbolic -Wl,--exclude-libs,ALL -Wl,-rpath,'$ORIGIN' \
     -o "$OUT_LIB" \
     "$BUILD_DIR/lapis_compiler_lib.o" \
     "$BUILD_DIR/lld_bridge.o" \
     "$BUILD_DIR/stdlib_vfs_blob.o" \
     $EXTRA_LIB_DIRS \
     -Wl,--start-group \
-    -llldCOFF -llldELF -llldMachO -llldMinGW -llldWasm -llldCommon \
+    -llldELF -llldMachO -llldWasm -llldCommon \
     "${LLVM_STATIC_LIBS[@]}" \
     -Wl,--end-group \
-    $LLVM_SYS_LIBS \
-    -lgc -lpcre2-8 -lz -lpthread -ldl -lm
+    "${LLVM_SYS_LIBS[@]}" \
+    "$ZSTD_STATIC_ARG" -lgc -lpcre2-8 -lz -lpthread -ldl -lm
 
   # Stage libgc.so* and libpcre2-8.so* alongside liblapis_compiler.so so clean Linux installs
   # neither require libgc-dev/libpcre2-dev nor external Crystal to run or link user GDExtensions.
@@ -181,6 +210,12 @@ EOF
       cp -L "$sys_dir/libpcre2-8.so.0" "$REPO_ROOT/bin/libpcre2-8.so"
     fi
   done
+
+  ldd "$OUT_LIB"
+  if ldd "$OUT_LIB" | grep -q "not found"; then
+    echo "ERROR: Unresolved dynamic library in $OUT_LIB!" >&2
+    exit 1
+  fi
 fi
 
 cp "$OUT_LIB" "$REPO_ROOT/bin/liblapis_compiler${EXT}"

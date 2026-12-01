@@ -115,7 +115,7 @@ ifeq ($(PLATFORM),windows)
 else ifeq ($(PLATFORM),macos)
 	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --link-flags "-L$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib -Wl,-rpath,$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib" tools/lapis/src/lapis.cr -o $(LAPIS)
 else
-	@$(CRYSTAL) build $(CRYSTAL_FLAGS) tools/lapis/src/lapis.cr -o $(LAPIS)
+	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --link-flags "-Wl,-rpath,\$$ORIGIN -Wl,-rpath,\$$ORIGIN/../share/lapis/addons/crystal_integration/bin -Wl,-rpath,\$$ORIGIN/../lib/lapis" tools/lapis/src/lapis.cr -o $(LAPIS)
 endif
 
 lapis: $(LAPIS)

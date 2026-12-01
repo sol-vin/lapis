@@ -25,6 +25,112 @@ struct Exception::CallStack
   {% end %}
 end
 
+{% if flag?(:win32) %}
+  struct Crystal::System::Process
+    # Never install a duplicate ConsoleCtrlHandler inside a host process
+    def self.start_interrupt_loop : Nil
+    end
+  end
+{% else %}
+  module Crystal::System::Signal
+    # Never overwrite the host process's SIGCHLD/SIGPIPE handlers or spawn a dead signal-loop fiber
+    def self.setup_default_handlers : Nil
+    end
+  end
+
+  lib LibPosixPopen
+    fun popen(command : LibC::Char*, mode : LibC::Char*) : Void*
+    fun fread(ptr : Void*, size : LibC::SizeT, nmemb : LibC::SizeT, stream : Void*) : LibC::SizeT
+    fun pclose(stream : Void*) : LibC::Int
+  end
+{% end %}
+
+module Crystal::Config
+  # Resolve libc flavor at compile time without spawning external `ldd --version`
+  def self.linux_runtime_libc : String
+    {% if flag?(:musl) %}
+      "musl"
+    {% else %}
+      "gnu"
+    {% end %}
+  end
+end
+
+module Crystal::CrystalLibraryPath
+  # Resolve CRYSTAL_LIBRARY_PATH dynamically per build without baking CI host paths
+  def self.default_paths : Array(String)
+    paths = ENV.fetch("CRYSTAL_LIBRARY_PATH", "").split(Process::PATH_DELIMITER, remove_empty: true)
+    CrystalPath.expand_paths(paths)
+    paths
+  end
+
+  def self.paths : Array(String)
+    default_paths
+  end
+end
+
+class Crystal::Compiler
+  # Never spawn external `dsymutil` on macOS debug builds
+  private def run_dsymutil(filename) : Nil
+  end
+end
+
+class Crystal::Program
+  # Never spawn external `pkg-config` on POSIX; link flags are resolved directly in-process
+  private def pkg_config(mod, static = false) : String?
+    nil
+  end
+end
+
+{% unless flag?(:win32) %}
+  class Crystal::MacroInterpreter
+    # Execute macro backticks / `system(...)` without non-blocking EventLoop or SIGCHLD channels
+    def interpret_system(node)
+      cmd = node.args.map do |arg|
+        arg.accept self
+        @last.to_macro_id
+      end.join(" ")
+
+      # Zero-subprocess fast-paths for Crystal stdlib OpenSSL pkg-config probes (`openssl/lib_crypto.cr`)
+      if cmd.includes?("pkg-config") && cmd.includes?("libcrypto")
+        if cmd.includes?("--modversion")
+          @last = MacroId.new("3.0.0\n")
+          return
+        elsif cmd.includes?("LIBRESSL_VERSION_NUMBER")
+          @last = MacroId.new("LIBRESSL_VERSION_NUMBER\n")
+          return
+        elsif cmd.includes?("--variable=includedir") || cmd.includes?("hash pkg-config")
+          @last = MacroId.new("false")
+          return
+        end
+      end
+
+      fp = LibPosixPopen.popen(cmd.to_unsafe, "r")
+      if fp.null?
+        node.raise "error executing command: #{cmd}: popen failed"
+      end
+
+      out_str = String.build do |io|
+        buf = uninitialized UInt8[4096]
+        loop do
+          n = LibPosixPopen.fread(buf.to_unsafe.as(Void*), 1, buf.size, fp)
+          break if n == 0
+          io.write(Slice.new(buf.to_unsafe, n))
+        end
+      end
+      raw_status = LibPosixPopen.pclose(fp)
+      exit_ok = (raw_status == 0) || (raw_status == -1 && Errno.value == Errno::ECHILD)
+      if exit_ok
+        @last = MacroId.new(out_str)
+      elsif out_str.empty?
+        node.raise "error executing command: #{cmd}, got exit status #{raw_status}"
+      else
+        node.raise "error executing command: #{cmd}, got exit status #{raw_status}:\n\n#{out_str}\n"
+      end
+    end
+  end
+{% end %}
+
 class Fiber
   def self.unsafe_each(&)
     ptr = pointerof(@@fibers).as(Pointer(Void*)).value
@@ -334,7 +440,17 @@ module LapisEmbeddedCompiler
       if lf = req.link_flags.presence
         raw_tokens.concat(Process.parse_arguments(lf))
       end
-      raw_tokens.concat(Process.parse_arguments(program.lib_flags(true)))
+      sanitized_lib_flags = program.lib_flags(true).gsub(/`([^`]*)`/) do
+        subcmd = $1
+        if subcmd.includes?("libssl")
+          "-lssl"
+        elsif subcmd.includes?("libcrypto")
+          "-lcrypto"
+        else
+          ""
+        end
+      end
+      raw_tokens.concat(Process.parse_arguments(sanitized_lib_flags))
       lld_tokens, _is_shared = expand_posix_driver_flags_for_lld(raw_tokens, macos: true)
 
       arch_name = target.aarch64? ? "arm64" : "x86_64"
@@ -350,11 +466,15 @@ module LapisEmbeddedCompiler
           end
         end
       end
-      if (sdk_root.nil? || !Dir.exists?(sdk_root.not_nil!)) && (xcrun = Process.find_executable("xcrun"))
-        io = IO::Memory.new
-        if Process.run(xcrun, ["--show-sdk-path"], output: io, error: Process::Redirect::Close).success?
-          detected = io.to_s.strip
-          sdk_root = detected if !detected.empty? && Dir.exists?(detected)
+      if sdk_root.nil? || !Dir.exists?(sdk_root.not_nil!)
+        (
+          Dir.glob("/Library/Developer/CommandLineTools/SDKs/MacOSX*.sdk") +
+          Dir.glob("/Applications/Xcode*.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX*.sdk")
+        ).sort.reverse_each do |cand|
+          if Dir.exists?(cand)
+            sdk_root = cand
+            break
+          end
         end
       end
 
@@ -364,16 +484,39 @@ module LapisEmbeddedCompiler
         "-platform_version", "macos", "13.0.0", "14.0.0",
         "-o", output_filename,
       ]
+      lld_argv << "-adhoc_codesign" if target.aarch64?
+      lld_argv << "-rpath" << "@loader_path"
       if sdk = sdk_root
         lld_argv << "-syslibroot" << sdk
         lld_argv << "-L#{sdk}/usr/lib"
         lld_argv << "-F#{sdk}/System/Library/Frameworks"
       end
-      req.library_paths.each { |lp| lld_argv << "-L#{lp}" }
       [
-        "/opt/homebrew/lib",
         "/opt/homebrew/opt/bdw-gc/lib",
+        "/usr/local/opt/bdw-gc/lib",
+      ].each do |gc_dir|
+        if Dir.exists?(gc_dir)
+          lld_argv << "-L#{gc_dir}"
+          lld_argv << "-rpath" << gc_dir
+        end
+      end
+      req.library_paths.each { |lp| lld_argv << "-L#{lp}" if Dir.exists?(lp) }
+      if env_lp = ENV["CRYSTAL_LIBRARY_PATH"]?.presence
+        env_lp.split(':', remove_empty: true).each do |lp|
+          next unless Dir.exists?(lp)
+          # Never allow Crystal's embedded/lib static libgc.a to shadow shared libgc.dylib on macOS
+          next if File.exists?(File.join(lp, "libgc.a")) && !File.exists?(File.join(lp, "libgc.dylib"))
+          lld_argv << "-L#{lp}"
+        end
+      end
+      [
         "/opt/homebrew/opt/pcre2/lib",
+        "/opt/homebrew/opt/openssl@3/lib",
+        "/opt/homebrew/opt/libyaml/lib",
+        "/opt/homebrew/opt/libiconv/lib",
+        "/opt/homebrew/lib",
+        "/usr/local/opt/pcre2/lib",
+        "/usr/local/opt/openssl@3/lib",
         "/usr/local/lib",
         "/usr/lib",
       ].each { |lp| lld_argv << "-L#{lp}" if Dir.exists?(lp) }
@@ -383,12 +526,6 @@ module LapisEmbeddedCompiler
 
       rc, diag = invoke_lld(lld_argv)
       unless rc == 0
-        if cc_bin = Process.find_executable(ENV["CC"]?.presence || "cc")
-          cc_args = ["-o", output_filename] + object_names + raw_tokens
-          req.library_paths.each { |lp| cc_args << "-L#{lp}" }
-          err_cc = IO::Memory.new
-          return if Process.run(cc_bin, cc_args, output: err_cc, error: err_cc).success?
-        end
         raise Crystal::CompilerError.new("ld64.lld failed (exit #{rc}):\n#{diag}", :FAILURE)
       end
     elsif target.wasm?
@@ -406,7 +543,17 @@ module LapisEmbeddedCompiler
       if lf = req.link_flags.presence
         raw_tokens.concat(Process.parse_arguments(lf))
       end
-      raw_tokens.concat(Process.parse_arguments(program.lib_flags(true)))
+      sanitized_lib_flags = program.lib_flags(true).gsub(/`([^`]*)`/) do
+        subcmd = $1
+        if subcmd.includes?("libssl")
+          "-lssl"
+        elsif subcmd.includes?("libcrypto")
+          "-lcrypto"
+        else
+          ""
+        end
+      end
+      raw_tokens.concat(Process.parse_arguments(sanitized_lib_flags))
       lld_tokens, is_shared = expand_posix_driver_flags_for_lld(raw_tokens, macos: false)
 
       sys_lib_dirs = [
@@ -425,7 +572,27 @@ module LapisEmbeddedCompiler
         sys_lib_dirs << gcc_dir if File.directory?(gcc_dir)
       end
 
-      lld_argv = ["ld.lld", "-o", output_filename]
+      all_search_dirs = [] of String
+      req.library_paths.each { |lp| all_search_dirs << lp if Dir.exists?(lp) }
+      if env_lp = ENV["CRYSTAL_LIBRARY_PATH"]?.presence
+        env_lp.split(':', remove_empty: true).each { |lp| all_search_dirs << lp if Dir.exists?(lp) }
+      end
+      if Dir.exists?("/usr/share/lapis/addons/crystal_integration/bin")
+        all_search_dirs << "/usr/share/lapis/addons/crystal_integration/bin"
+      end
+      all_search_dirs.concat(sys_lib_dirs)
+      all_search_dirs.uniq!
+
+      lld_argv = [
+        "ld.lld",
+        "-o", output_filename,
+        "-rpath", "$ORIGIN",
+        "-rpath", "$ORIGIN/../addons/crystal_integration/bin",
+      ]
+      if Dir.exists?("/usr/share/lapis/addons/crystal_integration/bin")
+        lld_argv << "-rpath" << "/usr/share/lapis/addons/crystal_integration/bin"
+      end
+
       unless is_shared
         dyn_linker = ["/lib64/ld-linux-x86-64.so.2", "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2", "/lib/ld-linux-aarch64.so.1"].find { |p| File.exists?(p) }
         lld_argv << "-dynamic-linker" << dyn_linker if dyn_linker
@@ -437,14 +604,34 @@ module LapisEmbeddedCompiler
       end
 
       lld_argv.concat(object_names)
-      req.library_paths.each { |lp| lld_argv << "-L#{lp}" }
-      if env_lp = ENV["CRYSTAL_LIBRARY_PATH"]?.presence
-        env_lp.split(':', remove_empty: true).each { |lp| lld_argv << "-L#{lp}" if Dir.exists?(lp) }
+      all_search_dirs.each { |lp| lld_argv << "-L#{lp}" }
+
+      # Ensure -lm and -lc are present, then resolve any -l<name> lacking -dev symlinks to versioned .so.*
+      merged_tokens = lld_tokens.dup
+      merged_tokens << "-lm" unless merged_tokens.includes?("-lm")
+      merged_tokens << "-lc" unless merged_tokens.includes?("-lc")
+
+      merged_tokens.each do |tok|
+        if tok.starts_with?("-l") && tok.size > 2 && !tok.starts_with?("-l:")
+          lib_base = tok[2..]
+          has_unversioned = all_search_dirs.any? do |d|
+            File.exists?(File.join(d, "lib#{lib_base}.so")) || File.exists?(File.join(d, "lib#{lib_base}.a"))
+          end
+          if has_unversioned
+            lld_argv << tok
+          elsif lib_base.in?("pthread", "dl", "rt")
+            # Integrated directly into glibc 2.34+ libc.so.6 when standalone .so/.a stubs are absent
+            next
+          else
+            versioned = all_search_dirs.compact_map do |d|
+              Dir.glob(File.join(d, "lib#{lib_base}.so.*")).sort.first?
+            end.first?
+            lld_argv << (versioned || tok)
+          end
+        else
+          lld_argv << tok
+        end
       end
-      sys_lib_dirs.each { |lp| lld_argv << "-L#{lp}" }
-      lld_argv.concat(lld_tokens)
-      lld_argv << "-lm" unless lld_argv.includes?("-lm")
-      lld_argv << "-lc" unless lld_argv.includes?("-lc")
 
       if !is_shared
         crtn = sys_lib_dirs.compact_map { |d| p = File.join(d, "crtn.o"); File.exists?(p) ? p : nil }.first?
@@ -453,12 +640,6 @@ module LapisEmbeddedCompiler
 
       rc, diag = invoke_lld(lld_argv)
       unless rc == 0
-        if cc_bin = Process.find_executable(ENV["CC"]?.presence || "cc")
-          cc_args = ["-o", output_filename] + object_names + raw_tokens
-          req.library_paths.each { |lp| cc_args << "-L#{lp}" }
-          err_cc = IO::Memory.new
-          return if Process.run(cc_bin, cc_args, output: err_cc, error: err_cc).success?
-        end
         raise Crystal::CompilerError.new("ld.lld failed (exit #{rc}):\n#{diag}", :FAILURE)
       end
     end
