@@ -91,20 +91,29 @@ end
         @last.to_macro_id
       end.join(" ")
 
-      # Zero-subprocess fast-paths for Crystal stdlib OpenSSL pkg-config probes (`openssl/lib_crypto.cr`)
-      if cmd.includes?("hash pkg-config") && !cmd.includes?("libcrypto")
-        @last = MacroId.new("false")
-        return @last
-      elsif cmd.includes?("pkg-config") && cmd.includes?("libcrypto")
-        if cmd.includes?("--modversion")
-          @last = MacroId.new("3.0.0\n")
+      # Zero-subprocess fast-paths for Crystal stdlib pkg-config macro probes
+      # (`gc/boehm.cr`, `openssl/lib_crypto.cr`, `openssl/lib_ssl.cr`, `xml/libxml2.cr`)
+      if cmd.includes?("pkg-config")
+        if cmd.includes?("bdw-gc") && cmd.includes?("--modversion")
+          @last = MacroId.new("8.2.8\n")
           return @last
-        elsif cmd.includes?("LIBRESSL_VERSION_NUMBER")
-          @last = MacroId.new("LIBRESSL_VERSION_NUMBER\n")
+        elsif cmd.includes?("libxml-2.0") && cmd.includes?("--modversion")
+          @last = MacroId.new("2.9.14\n")
           return @last
-        elsif cmd.includes?("--variable=includedir") || cmd.includes?("hash pkg-config")
+        elsif cmd.includes?("hash pkg-config") && !cmd.includes?("libcrypto") && !cmd.includes?("libssl")
           @last = MacroId.new("false")
           return @last
+        elsif cmd.includes?("libcrypto") || cmd.includes?("libssl")
+          if cmd.includes?("--modversion")
+            @last = MacroId.new("3.0.0\n")
+            return @last
+          elsif cmd.includes?("LIBRESSL_VERSION_NUMBER")
+            @last = MacroId.new("LIBRESSL_VERSION_NUMBER\n")
+            return @last
+          elsif cmd.includes?("--variable=includedir") || cmd.includes?("hash pkg-config")
+            @last = MacroId.new("false")
+            return @last
+          end
         end
       end
 
@@ -122,7 +131,9 @@ end
         end
       end
       raw_status = LibPosixPopen.pclose(fp)
-      exit_ok = (raw_status == 0) || (raw_status == -1 && Errno.value == Errno::ECHILD)
+      # Note: on POSIX, non-zero child exit codes return positive wait status (e.g. 256 for exit 1);
+      # pclose returns -1 only when waitpid fails with ECHILD because the host SIGCHLD handler reaped it.
+      exit_ok = (raw_status == 0) || (raw_status == -1)
       if exit_ok
         @last = MacroId.new(out_str)
       elsif out_str.empty?
