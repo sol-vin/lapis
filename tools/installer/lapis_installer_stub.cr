@@ -3,6 +3,10 @@ require "./win32_bindings"
 require "./engine"
 
 {% if flag?(:win32) %}
+  @[Link(ldflags: "/SUBSYSTEM:WINDOWS /ENTRY:wmainCRTStartup \"#{__DIR__}\\..\\..\\rsrc\\windows\\installer_manifest.res\"")]
+  lib LibWin32Installer
+  end
+
   module Lapis::Installer
     struct CliArgs
       property silent : Bool = false

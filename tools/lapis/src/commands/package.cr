@@ -585,11 +585,7 @@ CONTROL
                          Path.new(Dir.tempdir, "lapis_installer_stub_#{Process.pid}.exe")
                        end
 
-            res_file = work_root.join("rsrc/windows/installer_manifest.res")
             link_flags = "/SUBSYSTEM:WINDOWS /ENTRY:wmainCRTStartup"
-            if File.exists?(res_file)
-              link_flags += " \"#{res_file.to_s.gsub('/', '\\')}\""
-            end
 
             lib_dirs = [] of String
             [
