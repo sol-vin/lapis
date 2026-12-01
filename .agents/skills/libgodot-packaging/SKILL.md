@@ -24,12 +24,12 @@ This skill outlines how to build installers, redistributable archives, standalon
   <tbody>
     <tr>
       <td><a href="#1-cardinal-rule-always-use-make-package-target-or-lapis-package"><strong>1. Cardinal Rule: Always Use `make <package-target>` or `lapis package`</strong></a></td>
-      <td>NEVER manually locate compiler utilities (like iscc.exe), execute recursive filesystem searches, or craft a...</td>
+      <td>NEVER manually craft ad-hoc archive or installer assembly scripts outside lapis package...</td>
       <td align="center"><code>L70–L77</code></td>
     </tr>
     <tr>
       <td><a href="#2-windows-installer-exe"><strong>2. Windows Installer (`.exe`)</strong></a></td>
-      <td>To compile the Windows Inno Setup installer executable:</td>
+      <td>To assemble the native Lapis Windows GUI installer executable:</td>
       <td align="center"><code>L78–L110</code></td>
     </tr>
     <tr>
@@ -69,7 +69,7 @@ This skill outlines how to build installers, redistributable archives, standalon
 
 ## 1. Cardinal Rule: Always Use `make <package-target>` or `lapis package`
 
-**NEVER manually locate compiler utilities (like `iscc.exe`), execute recursive filesystem searches, or craft ad-hoc packaging scripts.**
+**NEVER manually locate external packaging utilities, execute recursive filesystem searches, or craft ad-hoc packaging scripts.**
 
 The build system (`Makefile`) and the Lapis toolchain (`tools/lapis/src/commands/package.cr`) handle all prerequisite discovery, staging directory management (`scratch/installer_stage`), binary collection, symbol stripping, and output synchronization automatically.
 
@@ -77,7 +77,7 @@ The build system (`Makefile`) and the Lapis toolchain (`tools/lapis/src/commands
 
 ## 2. Windows Installer (`.exe`)
 
-To compile the Windows Inno Setup installer executable:
+To assemble the standalone native Windows GUI installer executable:
 
 ```bash
 make windows-installer
@@ -100,11 +100,10 @@ make windows-installer RELEASE=1
 ```
 
 ### What `make windows-installer` does automatically:
-1. Recompiles `bin/lapis.exe` if sources changed.
-2. Stages `lapis.exe`, `crystalline.exe` (LSP server), and runtime DLLs (`gc.dll`, `pcre2-8.dll`, `iconv-2.dll`) into `scratch/installer_stage/`.
-3. Discovers Inno Setup Compiler (`ISCC.exe`) via standard installation directories (`%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe`, `C:\Program Files (x86)\Inno Setup 6\`, Scoop, Chocolatey, or PATH).
-4. Compiles `packaging/windows/lapis_installer.iss` into `bin/windows/lapis-setup-windows-x86_64.exe`.
-5. Synchronizes the generated installer into `bin/release_dist/`.
+1. Recompiles `bin/lapis_installer_stub.exe` and `bin/lapis.exe` if sources changed.
+2. Stages `lapis.exe`, `lapis_installer_stub.exe`, `lapis_compiler.dll`, `crystalline.exe`, static `.lib` archives, and runtime DLLs into `scratch/installer_stage/`.
+3. Packs the compressed payload, manifest JSON, and 32-byte `LPSI` trailer onto `lapis_installer_stub.exe` to produce `bin/windows/lapis-setup-windows-x86_64.exe` (including built-in `uninstall.exe` generation and Windows `Uninstall` registry setup).
+4. Synchronizes the generated installer into `bin/release_dist/`.
 
 ---
 
@@ -238,7 +237,7 @@ lapis package source -t dist/
       <td><strong>Windows Installer</strong></td>
       <td><code>make windows-installer</code></td>
       <td>Windows</td>
-      <td>Compiles Inno Setup installer executable with PATH and file associations.</td>
+      <td>Assembles native Lapis Windows GUI installer executable with uninstaller, shortcuts, and PATH setup.</td>
     </tr>
     <tr>
       <td><strong>Debian Package</strong></td>

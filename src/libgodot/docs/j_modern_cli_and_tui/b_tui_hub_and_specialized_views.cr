@@ -128,7 +128,7 @@ module Lapis
         #     <tr>
         #       <td><strong>Windows</strong></td>
         #       <td><code>flag?(:windows)</code></td>
-        #       <td>Windows Installer (<code>.exe</code> via NSIS / InnoSetup)</td>
+        #       <td>Native Windows GUI Installer (<code>.exe</code> with built-in uninstaller)</td>
         #     </tr>
         #     <tr>
         #       <td><strong>Linux</strong></td>

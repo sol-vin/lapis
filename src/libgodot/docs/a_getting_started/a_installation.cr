@@ -201,7 +201,7 @@ module Lapis
         #   [✓] Git Version Control: Found at C:\Program Files\Git\cmd\git.exe
         #   [✓] Crystal Shards Manager: Found at C:\Users\Dev\scoop\apps\crystal\current\shards.exe
         #   [✓] Crystalline LSP: C:\Users\Dev\AppData\Local\Programs\Lapis\bin\crystalline.exe (0.20.0)
-        #   [✓] Inno Setup Compiler: Found at C:\Users\Dev\AppData\Local\Programs\Inno Setup 6\ISCC.exe
+        #   [✓] Windows GUI Packager: Built-in Lapis installer stub ready (bin\lapis_installer_stub.exe)
         #   [✓] Runtime Libraries: All 5 platform libraries verified in bin/
         #   [✓] Project Configuration: Godot project (libgodot) is fully configured for Crystal!
         #

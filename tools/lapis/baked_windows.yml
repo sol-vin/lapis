@@ -141,4 +141,5 @@ volumes:
     mount: ""
     files:
       - scripts/windows/install_deps.ps1
-      - packaging/windows/lapis_installer.iss
+      - tools/installer/*.cr
+      - rsrc/windows/installer_manifest.res

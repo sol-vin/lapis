@@ -140,9 +140,9 @@ lapis doctor --path examples/basic_demo
     </tr>
     <tr>
       <td>11</td>
-      <td><strong>Inno Setup Compiler</strong></td>
-      <td>Inno Setup 6 (<code>ISCC.exe</code>)</td>
-      <td>Searches Program Files, LocalAppData, and PATH for Windows installer creation.</td>
+      <td><strong>Windows GUI Packager</strong></td>
+      <td><code>lapis_installer_stub.exe</code></td>
+      <td>Verifies built-in Lapis native Win32 GUI installer stub &amp; embedded sources.</td>
     </tr>
     <tr>
       <td>12</td>
@@ -186,7 +186,3 @@ When invoked with `--fix`, `lapis doctor` executes safe, non-destructive automat
 ### Scenario B: "Missing runtime DLL (0xC0000005 on game launch)"
 - **Symptom**: Game or editor crashes immediately on startup without log output.
 - **Solution**: Run `lapis deps` or `lapis doctor --fix` to stage all required DLLs into the same folder as `godot.exe` and `game.dll`.
-
-### Scenario C: "Inno Setup Compiler (ISCC.exe) not found"
-- **Symptom**: `make windows-installer` fails because `ISCC.exe` is absent.
-- **Solution**: Install Inno Setup via Scoop (`scoop install inno-setup`) or Winget (`winget install JRSoftware.InnoSetup`).

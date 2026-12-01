@@ -24,7 +24,7 @@ sections:
       - "6. Version Control: Git executable"
       - "7. Crystal Shards: Package manager"
       - "8. Language Server: Crystalline LSP daemon"
-      - "9. Windows Packaging: Inno Setup compiler (ISCC.exe on Windows)"
+      - "9. Windows Packaging: Built-in Lapis native Windows GUI installer stub"
       - "10. Runtime Libraries: gc.dll, pcre2-8.dll, iconv-2.dll, libgodot.dll"
       - "11. Project Configuration: project.godot GDExtension integration"
 
@@ -67,7 +67,7 @@ sections:
             <td><code>[!]</code></td>
             <td><strong>Warning</strong></td>
             <td>Optional component missing or outdated</td>
-            <td>Install for enhanced features (e.g. Inno Setup)</td>
+            <td>Install for enhanced features (e.g. Crystalline LSP)</td>
           </tr>
           <tr>
             <td><code>[✗]</code></td>
@@ -89,7 +89,3 @@ sections:
       #### 2. Failure: Missing Native Debugger (radare2)
       - **Cause**: radare2 is missing from PATH.
       - **Solution**: Install radare2 (`scoop install radare2` or `winget install radare2.radare2`).
-
-      #### 3. Warning: Inno Setup Compiler Missing
-      - **Cause**: `ISCC.exe` not found.
-      - **Note**: Only required if building the Windows standalone installer (`lapis package installer`). Standard game exports (`lapis package game`) do not require Inno Setup.

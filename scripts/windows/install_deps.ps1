@@ -7,7 +7,6 @@
 #   - radare2 native debugger (radare2.exe — scoop + winget + GitHub zip)
 #   - Standalone Crystal CLI 1.22.3 (optional — compiler is already embedded in lapis_compiler.dll)
 #   - Crystalline LSP (crystalline.exe — optional)
-#   - Inno Setup Compiler (iscc.exe — optional)
 # =============================================================================
 
 [CmdletBinding()]
@@ -52,7 +51,7 @@ if (-not [string]::IsNullOrWhiteSpace($LogPath)) {
     Set-Content -Path $LogPath -Value "=== Lapis Dependency Installer Log ($(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')) ===" -Encoding UTF8 -ErrorAction SilentlyContinue
 }
 
-# Normalize comma-separated tool strings (e.g. -Tools "crystal,make,git")
+# Normalize comma-separated tool strings (e.g. -Tools "vctools,radare2,git")
 $NormalizedTools = @()
 foreach ($entry in $Tools) {
     if (-not [string]::IsNullOrWhiteSpace($entry)) {
@@ -645,26 +644,6 @@ function Find-Crystalline {
     return Test-ExecutableExists -CommandName "crystalline.exe" -ExtraPaths $candidates
 }
 
-function Find-InnoSetup {
-    $userProfile = $env:USERPROFILE
-    $localAppData = $env:LOCALAPPDATA
-    $candidates = @(
-        "C:\Program Files (x86)\Inno Setup 6\ISCC.exe",
-        "C:\Program Files\Inno Setup 6\ISCC.exe",
-        "C:\Program Files (x86)\Inno Setup 7\ISCC.exe",
-        "C:\Program Files\Inno Setup 7\ISCC.exe",
-        "$localAppData\Programs\Inno Setup 6\ISCC.exe",
-        "$localAppData\Programs\Inno Setup 7\ISCC.exe",
-        "$userProfile\scoop\apps\innosetup\current\ISCC.exe",
-        "C:\ProgramData\chocolatey\bin\iscc.exe"
-    )
-    $found = Test-ExecutableExists -CommandName "iscc.exe" -ExtraPaths $candidates
-    if (-not $found) {
-        $found = Test-ExecutableExists -CommandName "iscc" -ExtraPaths $candidates
-    }
-    return $found
-}
-
 # --- Package Manager Helpers ---
 
 $hasWinget = (Get-Command winget.exe -ErrorAction SilentlyContinue) -ne $null
@@ -941,68 +920,6 @@ foreach ($toolLower in $NormalizedTools) {
                 } else {
                     Write-LapisLog "INFO" "Crystalline LSP prebuilt binaries are optional on Windows (upstream publishes Linux/macOS releases)."
                     $results["crystalline"] = $false
-                }
-            }
-        }
-
-        "innosetup" {
-            $existing = Find-InnoSetup
-            if ($existing -and -not $Force) {
-                Add-UserPathEntry -Entry (Split-Path -Parent $existing)
-                Write-LapisLog "SUCCESS" "Inno Setup Compiler verified at: $existing"
-                $results["innosetup"] = $true
-            } else {
-                Write-LapisLog "WARN" "Inno Setup Compiler not found. Initiating automated installation..."
-                $installed = $false
-
-                $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path -ErrorAction SilentlyContinue
-                $bundledCandidates = @(
-                    (if ($scriptDir) { Join-Path $scriptDir "innosetup-installer.exe" } else { $null }),
-                    (if ($scriptDir) { Join-Path $scriptDir "innosetup-setup.exe" } else { $null }),
-                    (Join-Path $env:TEMP "innosetup-installer.exe")
-                )
-                foreach ($cand in $bundledCandidates) {
-                    if ($cand -and (Test-Path $cand)) {
-                        Write-LapisLog "INFO" "Running staged Inno Setup installer from $cand..."
-                        $proc = Start-Process -FilePath $cand -ArgumentList @("/VERYSILENT", "/NORESTART", "/SUPPRESSMSGBOXES", "/CURRENTUSER") -Wait -PassThru
-                        $installed = ($proc.ExitCode -eq 0)
-                        if ($installed) { break }
-                    }
-                }
-
-                if (-not $installed -and $hasWinget) {
-                    $installed = Install-WithWinget -PackageId "JRSoftware.InnoSetup" -DisplayName "Inno Setup Compiler"
-                }
-
-                if (-not $installed -and $hasScoop) {
-                    $installed = Install-WithScoop -PackageName "innosetup" -DisplayName "Inno Setup Compiler"
-                }
-
-                if (-not $installed) {
-                    Write-LapisLog "INFO" "Downloading official Inno Setup installer from jrsoftware.org..."
-                    $tmpExe = Join-Path $env:TEMP "innosetup-installer.exe"
-                    $url = "https://files.jrsoftware.org/is/6/innosetup-6.3.3.exe"
-                    try {
-                        if (Download-ArchiveFast -Url $url -DestFile $tmpExe) {
-                            $proc = Start-Process -FilePath $tmpExe -ArgumentList @("/VERYSILENT", "/NORESTART", "/SUPPRESSMSGBOXES", "/CURRENTUSER") -Wait -PassThru
-                            $installed = ($proc.ExitCode -eq 0)
-                        }
-                    } catch {
-                        Write-LapisLog "ERROR" "Failed to run Inno Setup installer: $_"
-                    } finally {
-                        Remove-Item $tmpExe -Force -ErrorAction SilentlyContinue
-                    }
-                }
-
-                Refresh-EnvironmentPath
-                $verified = Find-InnoSetup
-                if ($verified) {
-                    Add-UserPathEntry -Entry (Split-Path -Parent $verified)
-                    Write-LapisLog "SUCCESS" "Inno Setup Compiler successfully installed at: $verified"
-                    $results["innosetup"] = $true
-                } else {
-                    Write-LapisLog "WARN" "Inno Setup Compiler installation could not be verified."
-                    $results["innosetup"] = $false
                 }
             }
         }

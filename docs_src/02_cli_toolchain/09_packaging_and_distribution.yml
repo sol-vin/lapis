@@ -7,8 +7,8 @@ overview: |
   with `lapis package`.
 related_sources:
   - "**Package Command**: `tools/lapis/src/commands/package.cr`"
-  - "**Installer Script**: `rsrc/installer/lapis_installer.iss`"
-  - "**Live Spec**: `tools/lapis/spec/commands/package_spec.cr`"
+  - "**Windows GUI Installer Stub**: `tools/installer/lapis_installer_stub.cr`"
+  - "**Live Spec**: `spec/windows_installer_spec.cr`"
 
 sections:
   - id: "topic_00_package_formats"
@@ -18,7 +18,7 @@ sections:
     return_value:
       - "Playable Game: lapis package game (self-contained executable + embedded PCK)"
       - "Addon Zip: lapis package addon (clean redistributable archive for AssetLib)"
-      - "Windows Installer: lapis package installer (Inno Setup executable)"
+      - "Windows Installer: lapis package installer (native Lapis Win32 GUI setup & uninstaller)"
       - "Debian Package: lapis package deb (.deb for Ubuntu/Debian)"
       - "Release Distribution: lapis package release (full distribution archives + SHA256)"
 
@@ -67,15 +67,15 @@ sections:
 
   - id: "topic_02_windows_installer"
     title: "lapis package installer: Windows Setup"
-    summary: "Compiling an Inno Setup installer executable with Crystalline and desktop shortcuts."
+    summary: "Assembling a native Windows GUI installer executable with uninstaller, registry entry, and shortcuts."
     content: |
-      If you are distributing tooling or a complete development suite on Windows:
+      To package a standalone Windows GUI Setup wizard for your game or for the Lapis toolchain:
 
       ```bash
       lapis package installer
       ```
 
-      Compiles `lapis-setup-windows-x86_64.exe` using Inno Setup (`ISCC.exe`), bundling the `lapis` executable, Crystalline LSP, runtime dependencies (`gc.dll`, `pcre2-8.dll`, `iconv-2.dll`), and configuring user `PATH`.
+      Assembles a self-contained High-DPI Win32 Setup `.exe` using Lapis's built-in `lapis_installer_stub.exe` with folder selection, preselected `%LOCALAPPDATA%\Programs\<AppName>` path, `uninstall.exe` generation, Start Menu/Desktop shortcuts, and Windows Installed Apps registration — with zero external packaging tools required.
 
   - id: "topic_03_debian_package"
     title: "lapis package deb: Linux Distribution"

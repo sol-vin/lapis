@@ -91,7 +91,7 @@ jobs:
       - name: Run Architectural Specifications
         shell: pwsh
         run: |
-          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr
+          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr spec/windows_installer_spec.cr
 
       - name: Upload Lapis Toolchain and Bridge
         uses: actions/upload-artifact@v4
@@ -99,6 +99,7 @@ jobs:
           name: lapis-cli-windows
           path: |
             bin/lapis.exe
+            bin/lapis_installer_stub.exe
             bin/crystal_bridge.dll
           if-no-files-found: error
 
@@ -158,7 +159,7 @@ jobs:
 
       - name: Run Architectural Specifications
         run: |
-          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr
+          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr spec/windows_installer_spec.cr
 
       - name: Upload Lapis Toolchain and Bridge
         uses: actions/upload-artifact@v4
@@ -219,7 +220,7 @@ jobs:
 
       - name: Run Architectural Specifications
         run: |
-          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr
+          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr spec/windows_installer_spec.cr
 
       - name: Upload Lapis Toolchain and Bridge
         uses: actions/upload-artifact@v4
@@ -373,6 +374,7 @@ jobs:
           name: core-binaries-windows
           path: |
             bin/lapis.exe
+            bin/lapis_installer_stub.exe
             bin/crystal_bridge.dll
             bin/plugin.dll
             bin/lapis_compiler.dll
@@ -1839,17 +1841,29 @@ jobs:
       - name: Package Windows Installer
         shell: pwsh
         run: |
-          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") -and -not (Get-Command iscc -ErrorAction SilentlyContinue)) {
-            choco install innosetup -y --no-progress
-          }
           bin/lapis.exe package windows-installer -r
+          $instExe = "bin/windows/lapis-setup-windows-x86_64.exe"
+          if (-not (Test-Path $instExe)) { throw "Missing $instExe" }
+          $len = (Get-Item $instExe).Length
+          if ($len -lt 5000000) { throw "Unexpectedly small Windows installer ($len bytes)" }
+          $fs = [IO.File]::OpenRead((Resolve-Path $instExe))
+          try {
+            $fs.Seek(-4, [IO.SeekOrigin]::End) | Out-Null
+            $magicBytes = New-Object byte[] 4
+            [void]$fs.Read($magicBytes, 0, 4)
+            $magicStr = [Text.Encoding]::ASCII.GetString($magicBytes)
+            if ($magicStr -ne "LPSI") { throw "Installer trailer magic mismatch: expected 'LPSI', got '$magicStr'" }
+          } finally {
+            $fs.Dispose()
+          }
+          Write-Host "Verified native Lapis LPSI Windows GUI installer ($len bytes, magic='LPSI') ready for upload!"
 
       - name: Package Official Addon Archive
         shell: pwsh
         run: |
           bin/lapis.exe package addon --platform windows
 
-      - name: Verify Zero-Crystal & Zero-Make Windows Installer End-to-End
+      - name: Verify Zero-Crystal & Zero-Make Native Windows Installer & Uninstaller End-to-End
         shell: pwsh
         env:
           LAPIS_NO_AUTO_GODOT: "1"
@@ -1861,14 +1875,32 @@ jobs:
           }
           $instDir = "C:\LapisZeroDepInstall"
           $gameDir = "C:\LapisZeroDepGame"
-          $proc = Start-Process -FilePath ".\bin\windows\lapis-setup-windows-x86_64.exe" -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SKIPDEPS=1", "/DIR=$instDir") -Wait -PassThru
+          $appId = "{D1A2E3B4-5C6D-7E8F-9A0B-1C2D3E4F5A6B}"
+
+          $proc = Start-Process -FilePath ".\bin\windows\lapis-setup-windows-x86_64.exe" -ArgumentList @("--silent", "--skip-deps", "--dir", $instDir) -Wait -PassThru
           if ($proc.ExitCode -ne 0) { throw "Silent Windows installer failed with exit code $($proc.ExitCode)" }
           if (-not (Test-Path "$instDir\bin\lapis.exe")) { throw "Missing installed lapis.exe" }
+          if (-not (Test-Path "$instDir\bin\lapis_installer_stub.exe")) { throw "Missing installed lapis_installer_stub.exe" }
           if (-not (Test-Path "$instDir\bin\lapis_compiler.dll")) { throw "Missing installed lapis_compiler.dll" }
           if (-not (Test-Path "$instDir\lib\gc.lib")) { throw "Missing installed lib\gc.lib" }
+          if (-not (Test-Path "$instDir\uninstall.exe")) { throw "Missing generated standalone uninstall.exe" }
+          if (-not (Test-Path "$instDir\.lapis_uninstall.json")) { throw "Missing .lapis_uninstall.json receipt" }
           if (Test-Path "$instDir\bin\make.exe") { throw "Legacy make.exe must not be bundled in Windows installer" }
 
-          # Strip PATH down to Windows system dirs + installed Lapis bin (zero Crystal, zero Make, zero MinGW)
+          # Verify Windows Installed Apps (Uninstall registry key) registration
+          $regPaths = @(
+            "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$appId",
+            "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$appId"
+          )
+          $regKey = $regPaths | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $regKey) { throw "Windows Uninstall registry key was not registered for $appId" }
+          $regProps = Get-ItemProperty -Path $regKey
+          if ($regProps.DisplayName -ne "Lapis") { throw "Unexpected DisplayName: $($regProps.DisplayName)" }
+          if ($regProps.InstallLocation -ne $instDir) { throw "Unexpected InstallLocation: $($regProps.InstallLocation)" }
+          if (-not $regProps.UninstallString.Contains("uninstall.exe")) { throw "Missing uninstall.exe in UninstallString: $($regProps.UninstallString)" }
+          Write-Host "Verified Windows Registry registration at $regKey (EstimatedSize=$($regProps.EstimatedSize) KB)"
+
+          # Strip PATH down to Windows system dirs + installed Lapis bin (zero Crystal, zero Make, zero Inno Setup)
           $env:Path = "$instDir\bin;$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\Wbem;$env:SystemRoot\System32\WindowsPowerShell\v1.0"
           & "$instDir\bin\lapis.exe" doctor
           if ($LASTEXITCODE -ne 0) { throw "lapis doctor failed without external Crystal/Make" }
@@ -1880,7 +1912,14 @@ jobs:
           if (-not (Test-Path "$gameDir\bin\game.dll") -or ((Get-Item "$gameDir\bin\game.dll").Length -lt 100000)) {
             throw "Zero-Crystal game.dll was not compiled by installed Lapis!"
           }
-          Write-Host "SUCCESS: Installed Lapis built game.dll ($((Get-Item "$gameDir\bin\game.dll").Length) bytes) with ZERO external Crystal or Make!"
+          Write-Host "SUCCESS: Installed Lapis built game.dll ($((Get-Item "$gameDir\bin\game.dll").Length) bytes) with ZERO external Crystal, Make, or Inno Setup!"
+
+          # Verify standalone uninstaller cleanly removes files and Windows registry entry
+          $uninstProc = Start-Process -FilePath "$instDir\uninstall.exe" -ArgumentList @("--silent") -Wait -PassThru
+          if ($uninstProc.ExitCode -ne 0) { throw "Silent uninstaller failed with exit code $($uninstProc.ExitCode)" }
+          if (Test-Path $regKey) { throw "Windows Uninstall registry key was not removed by uninstall.exe!" }
+          if (Test-Path "$instDir\bin\lapis.exe") { throw "Installed lapis.exe was not removed by uninstall.exe!" }
+          Write-Host "SUCCESS: Standalone uninstall.exe cleanly unregistered Lapis and removed installed files!"
 
       - name: Upload Windows Installer Artifact
         uses: actions/upload-artifact@v4

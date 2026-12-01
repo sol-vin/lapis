@@ -170,7 +170,7 @@ jobs:
       - name: Run Architectural Specifications
         shell: pwsh
         run: |
-          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr
+          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr spec/windows_installer_spec.cr
 
       - name: Upload Lapis Toolchain and Bridge
         uses: actions/upload-artifact@v4
@@ -178,6 +178,7 @@ jobs:
           name: lapis-cli-windows
           path: |
             bin/lapis.exe
+            bin/lapis_installer_stub.exe
             bin/crystal_bridge.dll
           if-no-files-found: error
 
@@ -237,7 +238,7 @@ jobs:
 
       - name: Run Architectural Specifications
         run: |
-          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr
+          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr spec/windows_installer_spec.cr
 
       - name: Upload Lapis Toolchain and Bridge
         uses: actions/upload-artifact@v4
@@ -298,7 +299,7 @@ jobs:
 
       - name: Run Architectural Specifications
         run: |
-          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr
+          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr spec/windows_installer_spec.cr
 
       - name: Upload Lapis Toolchain and Bridge
         uses: actions/upload-artifact@v4
@@ -559,6 +560,7 @@ jobs:
           name: core-binaries-windows
           path: |
             bin/lapis.exe
+            bin/lapis_installer_stub.exe
             bin/crystal_bridge.dll
             bin/plugin.dll
             bin/lapis_compiler.dll
@@ -2034,24 +2036,6 @@ jobs:
         run: |
           bin/lapis package lapis -p windows -o bin/windows/lapis-windows-x86_64.zip -r
 
-      - name: Install Inno Setup
-        shell: pwsh
-        run: |
-          choco install innosetup -y --no-progress
-          $isccDir = "C:\Program Files (x86)\Inno Setup 6"
-          if (-not (Test-Path "$isccDir\ISCC.exe")) {
-            $found = Get-ChildItem "C:\Program Files*" -Filter "ISCC.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-            if ($found) { $isccDir = $found.DirectoryName }
-          }
-          if (Test-Path $isccDir) {
-            "$isccDir" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-            $env:Path = "$isccDir;$env:Path"
-          }
-          if (Test-Path "C:\ProgramData\chocolatey\bin") {
-            "C:\ProgramData\chocolatey\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-            $env:Path = "C:\ProgramData\chocolatey\bin;$env:Path"
-          }
-
       - name: Package Windows Installer (lapis-setup-windows-x86_64.exe)
         shell: pwsh
         run: |
@@ -2146,6 +2130,7 @@ jobs:
           if (Test-Path "bin/crystal_bridge.dll") { Copy-Item "bin/crystal_bridge.dll" "$winBin/" -Force }
           if (Test-Path "bin/plugin.dll") { Copy-Item "bin/plugin.dll" "$winBin/" -Force }
           if (Test-Path "bin/lapis.exe") { Copy-Item "bin/lapis.exe" "$winBin/" -Force }
+          if (Test-Path "bin/lapis_installer_stub.exe") { Copy-Item "bin/lapis_installer_stub.exe" "$winBin/" -Force }
           if (Test-Path "template/bin/game.dll") { Copy-Item "template/bin/game.dll" "$winBin/" -Force }
           foreach ($dll in @('gc.dll', 'iconv-2.dll', 'pcre2-8.dll', 'libgodot.dll')) {
             if (Test-Path "bin/$dll") { Copy-Item "bin/$dll" "$winBin/" -Force }
@@ -2179,7 +2164,7 @@ jobs:
               "| ✅ | ``[BUILD:PLUGIN]`` | Crystal Editor Plugin (plugin.dll) | Build |",
               "| ✅ | ``[BUILD:LAPIS]`` | Lapis Toolchain Executable (lapis.exe) | Build |",
               "| ✅ | ``[BUILD:TEMPLATES]`` | Starter Game Template (template/bin/game.dll) | Build |",
-              "| ✅ | ``[PACKAGE:INSTALLER]`` | Windows Inno Setup Installer | Package |",
+              "| ✅ | ``[PACKAGE:INSTALLER]`` | Native Lapis Windows GUI Installer | Package |",
               "| ✅ | ``[PACKAGE:ADDON]`` | Godot Crystal Integration Addon | Package |",
               "| ✅ | ``[PACKAGE:EXAMPLES]`` | Showcase Examples Archive | Package |",
               "| ✅ | ``[PACKAGE:CORE]`` | Core LibGodot Distribution Archive | Package |",

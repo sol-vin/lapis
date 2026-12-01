@@ -7,6 +7,7 @@ require "./sync"
 require "./deps"
 require "./android_audit"
 require "../../../../src/libgodot/editor/apk_signer"
+require "../../../installer/manifest"
 require "compress/zip"
 require "digest/sha256"
 require "file_utils"
@@ -347,6 +348,12 @@ module Lapis
           Core::Logger.warn("Lapis executable not found at #{lapis_exe}")
         end
 
+        if plat == "windows"
+          if stub_exe = find_prebuilt_installer_stub(root)
+            safe_copy(stub_exe, stage_dir.join("lapis_installer_stub.exe"))
+          end
+        end
+
         # Include bundled addon if available, including prebuilt bridge & editor plugin binaries
         addon_src = root.join("addons/crystal_integration")
         if Dir.exists?(addon_src)
@@ -507,29 +514,169 @@ CONTROL
         0
       end
 
-      def self.find_iscc : String?
-        if path = Process.find_executable("iscc") || Process.find_executable("iscc.exe")
-          return path
+      def self.find_prebuilt_installer_stub(root : Path? = nil) : Path?
+        candidates = [] of Path
+        if r = root
+          candidates << r.join("bin/lapis_installer_stub.exe")
+          candidates << r.join("addons/crystal_integration/bin/lapis_installer_stub.exe")
         end
+        if exe_p = Process.executable_path
+          exe_dir = Path.new(exe_p).parent
+          candidates << exe_dir.join("lapis_installer_stub.exe")
+          candidates << exe_dir.parent.join("bin/lapis_installer_stub.exe")
+        end
+        candidates.find { |c| File.exists?(c) }
+      end
 
+      private def self.installer_stub_stale?(stub_exe : Path, root : Path) : Bool
+        return true unless File.exists?(stub_exe)
+        src_dir = root.join("tools/installer")
+        return false unless Dir.exists?(src_dir)
+        stub_mtime = File.info(stub_exe).modification_time
+        ["manifest.cr", "win32_bindings.cr", "engine.cr", "lapis_installer_stub.cr"].each do |f|
+          p = src_dir.join(f)
+          return true if File.exists?(p) && File.info(p).modification_time > stub_mtime
+        end
+        res_p = root.join("rsrc/windows/installer_manifest.res")
+        return true if File.exists?(res_p) && File.info(res_p).modification_time > stub_mtime
+        false
+      rescue
+        false
+      end
+
+      def self.ensure_windows_installer_stub(root : Path, release : Bool = true) : Path?
         {% if flag?(:windows) %}
-          user_profile = ENV["USERPROFILE"]? || ""
-          local_app_data = ENV["LOCALAPPDATA"]? || ""
-          candidates = [
-            "C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe",
-            "C:\\Program Files\\Inno Setup 6\\ISCC.exe",
-            "C:\\Program Files (x86)\\Inno Setup 7\\ISCC.exe",
-            "C:\\Program Files\\Inno Setup 7\\ISCC.exe",
-            "C:\\ProgramData\\chocolatey\\bin\\iscc.exe",
-            File.join(local_app_data, "Programs", "Inno Setup 6", "ISCC.exe"),
-            File.join(local_app_data, "Programs", "Inno Setup 7", "ISCC.exe"),
-            File.join(user_profile, "scoop", "apps", "innosetup", "current", "ISCC.exe"),
-          ]
-          candidates.each do |cand|
-            return cand if File.exists?(cand)
+          prebuilt = find_prebuilt_installer_stub(root)
+          if prebuilt && !installer_stub_stale?(prebuilt, root)
+            return prebuilt
           end
+
+          # Prepare source directory (either in repo or extracted from BakedFileSystem)
+          repo_stub_src = root.join("tools/installer/lapis_installer_stub.cr")
+          temp_src_root : Path? = nil
+          work_root = if File.exists?(repo_stub_src)
+                        root
+                      else
+                        tmp = Path.new(Dir.tempdir, "lapis_stub_build_#{Process.pid}")
+                        FileUtils.rm_rf(tmp) if Dir.exists?(tmp)
+                        FileUtils.mkdir_p(tmp.join("tools/installer"))
+                        FileUtils.mkdir_p(tmp.join("rsrc/windows"))
+                        [
+                          "tools/installer/manifest.cr",
+                          "tools/installer/win32_bindings.cr",
+                          "tools/installer/engine.cr",
+                          "tools/installer/lapis_installer_stub.cr",
+                          "rsrc/windows/installer_manifest.res",
+                        ].each do |rel|
+                          Core::BakedFileSystem.extract_file(rel, tmp.join(rel))
+                        end
+                        temp_src_root = tmp
+                        tmp
+                      end
+
+          begin
+            entry_cr = work_root.join("tools/installer/lapis_installer_stub.cr")
+            return prebuilt unless File.exists?(entry_cr)
+
+            out_stub = if Dir.exists?(root.join("bin")) || File.exists?(repo_stub_src)
+                         FileUtils.mkdir_p(root.join("bin"))
+                         root.join("bin/lapis_installer_stub.exe")
+                       else
+                         Path.new(Dir.tempdir, "lapis_installer_stub_#{Process.pid}.exe")
+                       end
+
+            res_file = work_root.join("rsrc/windows/installer_manifest.res")
+            link_flags = "/SUBSYSTEM:WINDOWS /ENTRY:wmainCRTStartup"
+            if File.exists?(res_file)
+              link_flags += " \"#{res_file.to_s.gsub('/', '\\')}\""
+            end
+
+            lib_dirs = [] of String
+            [
+              root.join("rsrc/windows/libs"),
+              root.join("lib"),
+              (Process.executable_path ? Path.new(Process.executable_path.not_nil!).parent.parent.join("lib") : nil),
+            ].compact.each do |ld|
+              lib_dirs << ld.to_s if Dir.exists?(ld)
+            end
+
+            Core::Logger.step("Package", "Compiling native Windows GUI installer stub...")
+            if Lapis::EmbeddedCompiler.available?(root.to_s)
+              spec = Lapis::EmbeddedCompiler::BuildSpec.new(
+                entry: entry_cr.to_s,
+                output: out_stub.to_s,
+                working_dir: work_root.to_s,
+                library_paths: lib_dirs,
+                flags: ["static"],
+                link_flags: link_flags,
+                release: release,
+                debug: false
+              )
+              res = Lapis::EmbeddedCompiler.build(spec, search_hint: root.to_s)
+              return out_stub if res.success && File.exists?(out_stub)
+            end
+
+            if crystal_exe = Process.find_executable("crystal")
+              c_args = ["build"]
+              c_args << "--release" if release
+              c_args << "--static"
+              c_args << "--link-flags" << link_flags
+              c_args << entry_cr.to_s << "-o" << out_stub.to_s
+              status = Core::ProcessRunner.run(crystal_exe, c_args)
+              return out_stub if status.success? && File.exists?(out_stub)
+            end
+
+            prebuilt
+          ensure
+            if t = temp_src_root
+              FileUtils.rm_rf(t) if Dir.exists?(t)
+            end
+          end
+        {% else %}
+          nil
         {% end %}
-        nil
+      end
+
+      def self.lapis_toolchain_companion_tasks : Array(Lapis::Installer::CompanionTask)
+        [
+          Lapis::Installer::CompanionTask.new(
+            id: "vctools",
+            title_missing: "Install MSVC C++ Build Tools & Windows SDK (Needed for Windows system .lib linking)",
+            title_present: "MSVC C++ Build Tools & Windows SDK (Found on system)",
+            probe_kind: "msvc",
+            default_when_missing: true
+          ),
+          Lapis::Installer::CompanionTask.new(
+            id: "radare2",
+            title_missing: "Install radare2 Native Debugger (Recommended for in-editor debugging & decompilation)",
+            title_present: "radare2 Native Debugger & Decompiler (Verified in PATH)",
+            probe_kind: "exe_in_path",
+            probe_arg: "radare2.exe|-v",
+            default_when_missing: true
+          ),
+          Lapis::Installer::CompanionTask.new(
+            id: "git",
+            title_missing: "Install & Register Git (Recommended for shard repository fetching)",
+            title_present: "Git for Windows (Verified in PATH)",
+            probe_kind: "exe_in_path",
+            probe_arg: "git.exe|--version",
+            default_when_missing: true
+          ),
+          Lapis::Installer::CompanionTask.new(
+            id: "crystal",
+            title_missing: "Standalone Crystal CLI & Shards (Optional — Crystal compiler is already embedded in Lapis)",
+            title_present: "Standalone Crystal CLI (Verified in PATH — optional; compiler is already embedded)",
+            probe_kind: "crystal",
+            default_when_missing: false
+          ),
+          Lapis::Installer::CompanionTask.new(
+            id: "crystalline",
+            title_missing: "Crystalline LSP (Optional — Crystal language server)",
+            title_present: "Crystalline Language Server (Found on system)",
+            probe_kind: "crystalline",
+            default_when_missing: false
+          ),
+        ]
       end
 
       def self.package_windows_installer(
@@ -543,31 +690,44 @@ CONTROL
           return 1
         end
 
-        pkg_ver = version || Lapis::VERSION
-        pkg_ver = pkg_ver.lstrip('v')
+        pkg_ver = (version || Lapis::VERSION).lstrip('v')
         dest_exe = out_path || root.join("bin/windows/lapis-setup-windows-x86_64.exe")
+
+        stub_exe = ensure_windows_installer_stub(root, release: true)
+        unless stub_exe && File.exists?(stub_exe)
+          Core::Logger.error("Unable to locate or compile lapis_installer_stub.exe for Windows installer packaging.")
+          return 1
+        end
 
         Core::Logger.step("Package", "Packaging Windows Installer for Lapis v#{pkg_ver}...")
         stage_dir = root.join("scratch/installer_stage")
         FileUtils.rm_rf(stage_dir) if Dir.exists?(stage_dir)
-        FileUtils.mkdir_p(stage_dir)
+        stage_bin = stage_dir.join("bin")
+        FileUtils.mkdir_p(stage_bin)
 
-        # 1. Stage standalone lapis.exe
+        # 1. Stage standalone lapis.exe + lapis_installer_stub.exe into {app}\bin
         lapis_exe = root.join("bin/lapis#{Core::Env.exe_ext}")
         lapis_exe = Path.new(Process.executable_path.not_nil!) if !File.exists?(lapis_exe) && Process.executable_path
         if File.exists?(lapis_exe)
-          safe_copy(lapis_exe, stage_dir.join("lapis.exe"))
+          safe_copy(lapis_exe, stage_bin.join("lapis.exe"))
         else
           Core::Logger.warn("Lapis executable not found at #{lapis_exe}")
         end
+        safe_copy(stub_exe, stage_bin.join("lapis_installer_stub.exe"))
 
-        # 2. Stage temporary install_deps.ps1 (used by installer in {tmp} then deleted)
+        # 2. Stage temporary install_deps.ps1 into _installer_temp/ (extracted only to %TEMP% during post-install)
         deps_script = root.join("scripts/windows/install_deps.ps1")
         if File.exists?(deps_script)
-          safe_copy(deps_script, stage_dir.join("install_deps.ps1"))
+          stage_tmp = stage_dir.join("_installer_temp")
+          FileUtils.mkdir_p(stage_tmp)
+          safe_copy(deps_script, stage_tmp.join("install_deps.ps1"))
+        elsif Core::BakedFileSystem.has_file?("scripts/windows/install_deps.ps1")
+          stage_tmp = stage_dir.join("_installer_temp")
+          FileUtils.mkdir_p(stage_tmp)
+          Core::BakedFileSystem.extract_file("scripts/windows/install_deps.ps1", stage_tmp.join("install_deps.ps1"))
         end
 
-        # 3. Stage crystalline.exe if present (for bundling into {app}\bin)
+        # 3. Stage crystalline.exe if present (into {app}\bin)
         crystalline_candidates = [
           root.join("bin/crystalline#{Core::Env.exe_ext}"),
           root.join("scratch/crystalline/bin/crystalline#{Core::Env.exe_ext}"),
@@ -582,11 +742,11 @@ CONTROL
         end
 
         if crystalline_exe = crystalline_candidates.find { |p| File.exists?(p) }
-          safe_copy(crystalline_exe, stage_dir.join("crystalline.exe"))
+          safe_copy(crystalline_exe, stage_bin.join("crystalline.exe"))
           Core::Logger.info("Staged Crystalline LSP binary (#{crystalline_exe}) for installer payload")
         end
 
-        # 3b. Stage vswhere.exe if available (for MSVC C++ Build Tools / Windows SDK detection)
+        # 3b. Stage vswhere.exe if available (into {app}\bin)
         vswhere_candidates = [
           root.join("bin/vswhere#{Core::Env.exe_ext}"),
           root.join("scratch/installer_tools/vswhere#{Core::Env.exe_ext}"),
@@ -596,49 +756,39 @@ CONTROL
           local_app = ENV["LOCALAPPDATA"]? || ""
           pf86 = ENV["ProgramFiles(x86)"]? || ""
           pf = ENV["ProgramFiles"]? || ""
-          if !user_profile.empty?
-            vswhere_candidates << Path.new(user_profile, "scoop", "apps", "vswhere", "current", "vswhere.exe")
-          end
-          if !local_app.empty?
-            vswhere_candidates << Path.new(local_app, "Programs", "Lapis", "bin", "vswhere.exe")
-          end
-          if !pf86.empty?
-            vswhere_candidates << Path.new(pf86, "Microsoft Visual Studio", "Installer", "vswhere.exe")
-          end
-          if !pf.empty?
-            vswhere_candidates << Path.new(pf, "Microsoft Visual Studio", "Installer", "vswhere.exe")
-          end
+          vswhere_candidates << Path.new(user_profile, "scoop", "apps", "vswhere", "current", "vswhere.exe") unless user_profile.empty?
+          vswhere_candidates << Path.new(local_app, "Programs", "Lapis", "bin", "vswhere.exe") unless local_app.empty?
+          vswhere_candidates << Path.new(pf86, "Microsoft Visual Studio", "Installer", "vswhere.exe") unless pf86.empty?
+          vswhere_candidates << Path.new(pf, "Microsoft Visual Studio", "Installer", "vswhere.exe") unless pf.empty?
         {% end %}
 
         if vswhere_exe = vswhere_candidates.find { |p| File.exists?(p) }
-          safe_copy(vswhere_exe, stage_dir.join("vswhere.exe"))
+          safe_copy(vswhere_exe, stage_bin.join("vswhere.exe"))
           Core::Logger.info("Staged vswhere.exe binary (#{vswhere_exe}) for installer payload")
         end
 
-        # 3c. Stage radare2.exe only from self-contained local bundles (never stage Chocolatey/Scoop wrapper shims without libr_*.dll)
+        # 3c. Stage radare2.exe only from self-contained local bundles
         radare2_candidates = [
           root.join("bin/radare2#{Core::Env.exe_ext}"),
           root.join("scratch/radare2/bin/radare2#{Core::Env.exe_ext}"),
         ]
         if radare2_exe = radare2_candidates.find { |p| File.exists?(p) }
-          safe_copy(radare2_exe, stage_dir.join("radare2.exe"))
+          safe_copy(radare2_exe, stage_bin.join("radare2.exe"))
           Core::Logger.info("Staged radare2 debugger binary (#{radare2_exe}) for installer payload")
           r2_companion = radare2_exe.parent.join("r2#{Core::Env.exe_ext}")
-          if File.exists?(r2_companion)
-            safe_copy(r2_companion, stage_dir.join("r2.exe"))
-          end
+          safe_copy(r2_companion, stage_bin.join("r2.exe")) if File.exists?(r2_companion)
         end
 
-        # 4. Stage runtime, embedded compiler & editor plugin DLLs
+        # 4. Stage runtime, embedded compiler & editor plugin DLLs into {app}\bin
         ["crystal_bridge.dll", "plugin.dll", "lapis_compiler.dll", "libgodot.dll", "gc.dll", "pcre2-8.dll", "iconv-2.dll", "libz.dll", "yaml.dll", "libffi-8.dll", "libcrypto-4-x64.dll", "libssl-4-x64.dll"].each do |dll|
           dll_path = [root.join("bin", dll), root.join("addons/crystal_integration/bin", dll)].find { |p| File.exists?(p) }
           if dll_path
-            safe_copy(dll_path, stage_dir.join(dll))
+            safe_copy(dll_path, stage_bin.join(dll))
             Core::Logger.info("Staged runtime dependency #{dll} for installer payload")
           end
         end
 
-        # 4a. Stage Windows runtime import/static .lib files so embedded lld-link works with zero external Crystal install
+        # 4a. Stage Windows runtime import/static .lib files into {app}\lib
         win_libs_src = root.join("rsrc/windows/libs")
         if Dir.exists?(win_libs_src)
           stage_lib_dir = stage_dir.join("lib")
@@ -649,7 +799,7 @@ CONTROL
           Core::Logger.info("Staged Windows runtime .lib archives into installer payload")
         end
 
-        # 4a-2. Stage lightweight addons/crystal_integration metadata/scripts (DLLs are already staged once in {app}\bin)
+        # 4b. Stage lightweight addons/crystal_integration metadata/scripts
         addon_src = root.join("addons/crystal_integration")
         if Dir.exists?(addon_src)
           stage_addon = stage_dir.join("addons/crystal_integration")
@@ -665,68 +815,57 @@ CONTROL
           end
         end
 
-        # 4b. Stage Inno Setup installer if available in scratch/ or bin/ (for offline installation)
-        inno_candidates = [
-          root.join("scratch/innosetup-installer.exe"),
-          root.join("scratch/innosetup-setup.exe"),
-          root.join("bin/innosetup-installer.exe"),
-        ]
-        if inno_exe = inno_candidates.find { |p| File.exists?(p) }
-          safe_copy(inno_exe, stage_dir.join("innosetup-installer.exe"))
-          Core::Logger.info("Staged Inno Setup installer (#{inno_exe}) for offline installer payload")
-        end
-
-        # Stage docs and license
+        # Stage docs and license into {app}
         ["README.md", "LICENSE"].each do |doc|
           doc_path = root.join(doc)
           safe_copy(doc_path, stage_dir.join(doc)) if File.exists?(doc_path)
         end
 
-        # 5. Compile with Inno Setup Compiler (ISCC)
-        iss_path = root.join("packaging/windows/lapis_installer.iss")
-        unless File.exists?(iss_path)
-          Core::Logger.error("Inno Setup script not found at #{iss_path}")
-          return 1
-        end
+        # 5. Assemble self-contained Lapis Windows Setup GUI executable (stub + DEFLATE ZIP + Manifest + LPSI trailer)
+        manifest = Lapis::Installer::Manifest.new(
+          app_id: "{D1A2E3B4-5C6D-7E8F-9A0B-1C2D3E4F5A6B}",
+          app_name: "Lapis",
+          app_version: pkg_ver,
+          default_dir_name: "Lapis",
+          publisher: "LibGodot Crystal Contributors",
+          publisher_url: "https://github.com/sol-vin/lapis",
+          support_url: "https://github.com/sol-vin/lapis/issues",
+          updates_url: "https://github.com/sol-vin/lapis/releases",
+          start_menu_group: "Lapis Toolchain",
+          main_exe_rel: nil,
+          display_icon_rel: "bin\\lapis.exe",
+          add_to_path_rel: "bin",
+          add_to_path_default: true,
+          start_menu_default: true,
+          desktop_shortcut_default: false,
+          launch_after_install_default: false,
+          shortcuts: [
+            Lapis::Installer::ShortcutSpec.new(
+              name: "Lapis Command Prompt",
+              target_rel: "{cmd}",
+              arguments: "/k \"\"{install_dir}\\bin\\lapis.exe\" --help\"",
+              working_dir_rel: "{userprofile}",
+              icon_rel: "bin\\lapis.exe",
+              description: "Open Lapis Toolchain Command Prompt",
+              location: "start_menu"
+            ),
+          ],
+          companion_tasks: lapis_toolchain_companion_tasks,
+          post_install_ps1_rel: "_installer_temp/install_deps.ps1"
+        )
 
-        FileUtils.mkdir_p(dest_exe.parent) unless Dir.exists?(dest_exe.parent)
-        File.delete(dest_exe) if File.exists?(dest_exe)
-
-        iscc = find_iscc
-        if iscc
-          Core::Logger.step("Package", "Compiling Inno Setup installer via #{iscc}...")
-          out_dir = dest_exe.parent.to_s.gsub('/', '\\')
-          base_name = dest_exe.basename(".exe")
-          args = [
-            "/DAppVersion=#{pkg_ver}",
-            "/DSourceDir=#{stage_dir.to_s.gsub('/', '\\')}",
-            "/DOutputDir=#{out_dir}",
-            "/DOutputBaseFilename=#{base_name}",
-            "/Q",
-            iss_path.to_s.gsub('/', '\\'),
-          ]
-          status = Core::ProcessRunner.run(iscc, args)
-          if status.success? && File.exists?(dest_exe)
-            Core::Logger.success("Successfully generated Windows installer: #{dest_exe.basename} (#{File.size(dest_exe)} bytes)")
-            rel_dist = root.join("bin/release_dist")
-            if Dir.exists?(rel_dist) && dest_exe.parent != rel_dist
-              safe_copy(dest_exe, rel_dist.join(dest_exe.basename))
-            end
-            FileUtils.rm_rf(stage_dir) if Dir.exists?(stage_dir)
-            return 0
-          else
-            Core::Logger.error("Inno Setup compiler failed to build #{dest_exe.basename}")
-            return 1
+        begin
+          total_size = Lapis::Installer::Trailer.pack_installer(stub_exe, stage_dir, manifest, dest_exe)
+          Core::Logger.success("Successfully generated native Lapis Windows installer: #{dest_exe.basename} (#{total_size} bytes)")
+          rel_dist = root.join("bin/release_dist")
+          if Dir.exists?(rel_dist) && dest_exe.parent != rel_dist
+            safe_copy(dest_exe, rel_dist.join(dest_exe.basename))
           end
-        else
-          if ENV["CI"]? == "true"
-            Core::Logger.error("Inno Setup compiler ('iscc') was not found on CI runner. Cannot build #{dest_exe.basename}.")
-            return 1
-          end
-          Core::Logger.warn("Inno Setup compiler ('iscc') was not found in PATH or standard directories.")
-          Core::Logger.info("Tip: Install Inno Setup via 'choco install innosetup -y' or 'winget install JRSoftware.InnoSetup' to compile.")
-          Core::Logger.info("Staged installer files preserved at #{stage_dir}")
-          return 0
+          FileUtils.rm_rf(stage_dir) if Dir.exists?(stage_dir)
+          0
+        rescue ex
+          Core::Logger.error("Failed to pack Windows installer #{dest_exe.basename}: #{ex.message}")
+          1
         end
       end
 
@@ -1628,11 +1767,11 @@ CONTROL
         FileUtils.mkdir_p(dist_dir) unless Dir.exists?(dist_dir)
 
         if Core::Env.windows?
-          iscc = find_iscc
-          unless iscc
-            Core::Logger.warn("Inno Setup compiler ('iscc') was not found in PATH or standard directories.")
-            Core::Logger.info("Tip: Install Inno Setup via 'scoop install innosetup' or 'winget install JRSoftware.InnoSetup'.")
-            return 0
+          repo_or_proj_root = Core::Env.is_libgodot_repo?(Core::Env::ROOT_DIR) ? Core::Env::ROOT_DIR : proj_dir
+          stub_exe = ensure_windows_installer_stub(repo_or_proj_root, release: true)
+          unless stub_exe && File.exists?(stub_exe)
+            Core::Logger.error("Unable to locate or compile lapis_installer_stub.exe for Windows game installer packaging.")
+            return 1
           end
 
           stage_dir = proj_dir.join("scratch/game_installer_stage")
@@ -1651,54 +1790,48 @@ CONTROL
           end
 
           dest_exe = out_path || dist_dir.join("#{clean_name}-setup-windows-x86_64.exe")
-          out_dir = dest_exe.parent.to_s.gsub('/', '\\')
-          base_filename = dest_exe.basename(".exe")
-          iss_file = stage_dir.join("game_installer.iss")
-
           main_exe_name = if File.exists?(stage_dir.join("#{game_name}.exe"))
                             "#{game_name}.exe"
+                          elsif File.exists?(stage_dir.join("#{clean_name}.exe"))
+                            "#{clean_name}.exe"
                           else
-                            Dir.children(stage_dir).find { |f| f.ends_with?(".exe") } || "game.exe"
+                            Dir.children(stage_dir).find { |f| f.ends_with?(".exe") && f != "uninstall.exe" } || "game.exe"
                           end
 
-          iss_content = <<-ISS
-[Setup]
-AppId={{#{clean_name}-Game-Installer}}
-AppName=#{game_name}
-AppVersion=#{game_version}
-AppPublisher=#{game_name}
-DefaultDirName={autopf}\\#{game_name}
-DefaultGroupName=#{game_name}
-OutputDir=#{out_dir}
-OutputBaseFilename=#{base_filename}
-Compression=lzma2/ultra64
-SolidCompression=yes
-WizardStyle=modern
+          manifest = Lapis::Installer::Manifest.new(
+            app_id: "LapisGame.#{clean_name}",
+            app_name: game_name,
+            app_version: game_version.lstrip('v'),
+            default_dir_name: game_name,
+            publisher: game_name,
+            start_menu_group: game_name,
+            main_exe_rel: main_exe_name,
+            display_icon_rel: main_exe_name,
+            add_to_path_rel: nil,
+            add_to_path_default: false,
+            start_menu_default: true,
+            desktop_shortcut_default: false,
+            launch_after_install_default: true,
+            shortcuts: [
+              Lapis::Installer::ShortcutSpec.new(
+                name: game_name,
+                target_rel: main_exe_name,
+                working_dir_rel: "",
+                icon_rel: main_exe_name,
+                description: "Play #{game_name}",
+                location: "start_menu"
+              ),
+            ]
+          )
 
-[Tasks]
-Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-
-[Files]
-Source: "#{stage_dir.to_s.gsub('/', '\\')}\\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-
-[Icons]
-Name: "{group}\\#{game_name}"; Filename: "{app}\\#{main_exe_name}"
-Name: "{group}\\{cm:UninstallProgram,#{game_name}}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\\#{game_name}"; Filename: "{app}\\#{main_exe_name}"; Tasks: desktopicon
-
-[Run]
-Filename: "{app}\\#{main_exe_name}"; Description: "{cm:LaunchProgram,#{game_name}}"; Flags: nowait postinstall skipifsilent
-ISS
-          File.write(iss_file, iss_content)
-
-          Core::Logger.step("PackageInstaller", "Compiling Windows installer via Inno Setup...")
-          status = Core::ProcessRunner.run(iscc, ["/Q", iss_file.to_s.gsub('/', '\\')])
-          if status.success? && File.exists?(dest_exe)
-            Core::Logger.success("Successfully generated game installer: #{dest_exe} (#{File.size(dest_exe)} bytes)!")
+          Core::Logger.step("PackageInstaller", "Assembling native Windows GUI installer for '#{game_name}'...")
+          begin
+            total_size = Lapis::Installer::Trailer.pack_installer(stub_exe, stage_dir, manifest, dest_exe)
+            Core::Logger.success("Successfully generated game installer: #{dest_exe} (#{total_size} bytes)!")
             FileUtils.rm_rf(stage_dir) if Dir.exists?(stage_dir)
             return 0
-          else
-            Core::Logger.error("Failed to compile installer with Inno Setup.")
+          rescue ex
+            Core::Logger.error("Failed to assemble Windows game installer: #{ex.message}")
             return 1
           end
         elsif Core::Env.linux?
@@ -1810,7 +1943,7 @@ CONTROL
           package_deb(root, out_dir.join("lapis_#{Lapis::VERSION}_amd64.deb"))
         end
 
-        if Core::Env.windows? && File.exists?(root.join("packaging/windows/lapis_installer.iss"))
+        if Core::Env.windows?
           package_windows_installer(root, out_dir.join("lapis-setup-windows-x86_64.exe"), version: Lapis::VERSION, release: release)
         end
 
@@ -2443,7 +2576,7 @@ Targets:
   addon                 Package the official crystal_integration addon into godot-crystal-addon.zip
   lapis                 Package standalone Lapis CLI toolchain archive (zip or tar.gz)
   deb                   Package Lapis Debian (.deb) package [Linux only]
-  windows-installer     Package Windows Inno Setup installer executable (.exe) [Windows only]
+  windows-installer     Package standalone Windows GUI installer executable (.exe) [Windows only]
   examples              Package standalone examples into examples-<platform>.zip
   tests                 Package standalone test runner into tests-<platform>.zip
   perf                  Package performance benchmark into perf-<platform>.zip

@@ -257,17 +257,18 @@ HELP
           )
         end
 
-        # 7. Packaging Tools (Inno Setup / dpkg-deb)
+        # 7. Platform Packaging Tools (Native Windows GUI Stub / dpkg-deb)
         if Core::Env.windows?
-          iscc = Commands::Package.find_iscc
-          if iscc
-            items << CheckItem.new("Inno Setup Compiler", :pass, "Found at #{iscc}")
+          if stub_p = Commands::Package.find_prebuilt_installer_stub(root)
+            items << CheckItem.new("Windows GUI Packager", :pass, "Built-in Lapis installer stub ready (#{stub_p})")
+          elsif Core::BakedFileSystem.has_file?("tools/installer/lapis_installer_stub.cr") || File.exists?(root.join("tools/installer/lapis_installer_stub.cr"))
+            items << CheckItem.new("Windows GUI Packager", :pass, "Built-in Lapis installer sources embedded (on-demand compilation ready)")
           else
             items << CheckItem.new(
-              "Inno Setup Compiler",
-              :info,
-              "ISCC not detected (Windows installer packaging unavailable)",
-              "Install Inno Setup via 'winget install JRSoftware.InnoSetup' or 'choco install innosetup'."
+              "Windows GUI Packager",
+              :warn,
+              "Lapis Windows installer stub not found",
+              "Rebuild Lapis to restore native Windows GUI installer packaging."
             )
           end
         elsif Core::Env.linux?

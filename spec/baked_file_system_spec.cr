@@ -139,16 +139,19 @@ puts "[Spec 5] Verifying platform-specific asset isolation..."
   unless Lapis::Core::BakedFileSystem.has_file?("scripts/windows/install_deps.ps1")
     abort "ERROR: Windows platform asset 'scripts/windows/install_deps.ps1' missing on Windows!"
   end
-  unless Lapis::Core::BakedFileSystem.has_file?("packaging/windows/lapis_installer.iss")
-    abort "ERROR: Windows platform asset 'packaging/windows/lapis_installer.iss' missing on Windows!"
+  unless Lapis::Core::BakedFileSystem.has_file?("tools/installer/lapis_installer_stub.cr")
+    abort "ERROR: Windows platform asset 'tools/installer/lapis_installer_stub.cr' missing on Windows!"
   end
-  puts "  ✓ Windows-specific scripts verified present in Windows binary"
+  unless Lapis::Core::BakedFileSystem.has_file?("rsrc/windows/installer_manifest.res")
+    abort "ERROR: Windows platform asset 'rsrc/windows/installer_manifest.res' missing on Windows!"
+  end
+  puts "  ✓ Windows-specific scripts and native installer stub assets verified present in Windows binary"
 {% else %}
   if Lapis::Core::BakedFileSystem.has_file?("scripts/windows/install_deps.ps1")
     abort "ERROR: Windows asset 'scripts/windows/install_deps.ps1' leaked into non-Windows binary!"
   end
-  if Lapis::Core::BakedFileSystem.has_file?("packaging/windows/lapis_installer.iss")
-    abort "ERROR: Windows asset 'packaging/windows/lapis_installer.iss' leaked into non-Windows binary!"
+  if Lapis::Core::BakedFileSystem.has_file?("tools/installer/lapis_installer_stub.cr")
+    abort "ERROR: Windows asset 'tools/installer/lapis_installer_stub.cr' leaked into non-Windows binary!"
   end
   puts "  ✓ Non-Windows binary verified clean of Windows scripts and installers"
 {% end %}

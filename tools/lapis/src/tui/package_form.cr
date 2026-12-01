@@ -193,7 +193,7 @@ module Lapis
                     else
                       {% if flag?(:windows) %}
                         if @target == Target::WindowsInstaller
-                          "Compiles NSIS / InnoSetup single-file installer .exe for Windows desktop distribution."
+                          "Assembles self-contained native Lapis Windows GUI installer (.exe) with uninstaller & registry setup."
                         else
                           "Configured export package."
                         end

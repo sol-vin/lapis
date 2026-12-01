@@ -87,10 +87,8 @@ describe "Lapis CLI" do
           res_win.success?.should be_true, "package windows-installer -v failed:\n#{res_win.all_output}"
           res_win.all_output.should contain("Packaging Windows Installer for Lapis v4.8-rc1")
           res_win.output.strip.should_not eq("lapis v#{Lapis::VERSION}")
-          if Lapis::Commands::Package.find_iscc
-            File.exists?(out_exe).should be_true
-            File.size(out_exe).should be > 100_000
-          end
+          File.exists?(out_exe).should be_true
+          File.size(out_exe).should be > 500_000
 
           res_deb = LapisSpecHelper.run_lapis(["package", "deb", "-v", "4.8-rc1", "-o", tmp_dir.join("lapis.deb").to_s])
           res_deb.success?.should be_false

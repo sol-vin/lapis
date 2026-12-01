@@ -105,12 +105,13 @@ LIBGODOT_DLL     = $(LIBGODOT_LIB)
 .PHONY: all lapis install uninstall bridge plugin test_project test_standalone package_installer package-installer windows_installer windows-installer installer package_tests package-tests package_lapis package-lapis package_deb package-deb package_template package-template package_template_addon package-template-addon package_examples package-examples package_addon package-addon package_all package-all package_release package-release package_perf package-perf package_benchmarks package-benchmarks benchmarks benchmarks_run benchmarks-run package_game package-game package_web package-web package_source package-source new_addon new-addon new_example new-example setup_dev setup-dev setup_web setup-web run_editor run-editor run_test run-test run_ci_local run-ci-local ci-local ci ci_wasm ci-wasm test_web test-web wasm web game_web game-web template_web template-web template_addon_web template-addon-web examples_web examples-web perf_web perf-web export_templates export-templates recompile_addons recompile-addons verify_editor verify-editor test_wsl test-wsl report_android report-android examples examples_exe template template_addon perf perf_standalone perf_run perf_editor game_dll game_exe android package_android generate dump_api project_bindings deps addons sync engine spec spec_cli spec-cli test_cli test-cli test tests debug debug_editor debug-editor decompile analyze audit docs run editor clean help
 
 # Compile Lapis CLI toolchain if not present or source changed
-$(LAPIS): $(wildcard tools/lapis/src/**/*.cr) $(wildcard tools/lapis/src/*.cr) $(wildcard tools/lapis/*.yml) $(wildcard src/*.cr) $(wildcard src/lapis/*.cr) $(wildcard src/lapis/**/*.cr) $(wildcard src/libgodot/*.cr) $(wildcard src/libgodot/**/*.cr) $(wildcard src/editor/*.cr) $(wildcard src/editor/**/*.cr) $(wildcard src/bridge/*) $(wildcard template/*) $(wildcard template/**/*) $(wildcard template-addon/*) $(wildcard template-addon/**/*) $(wildcard addons/crystal_integration/*) $(wildcard addons/crystal_integration/*/*) shard.yml godot-version.yml
+$(LAPIS): $(wildcard tools/lapis/src/**/*.cr) $(wildcard tools/lapis/src/*.cr) $(wildcard tools/lapis/*.yml) $(wildcard tools/installer/*.cr) $(wildcard src/*.cr) $(wildcard src/lapis/*.cr) $(wildcard src/lapis/**/*.cr) $(wildcard src/libgodot/*.cr) $(wildcard src/libgodot/**/*.cr) $(wildcard src/editor/*.cr) $(wildcard src/editor/**/*.cr) $(wildcard src/bridge/*) $(wildcard template/*) $(wildcard template/**/*) $(wildcard template-addon/*) $(wildcard template-addon/**/*) $(wildcard addons/crystal_integration/*) $(wildcard addons/crystal_integration/*/*) shard.yml godot-version.yml
 	@echo "[Lapis] Compiling Lapis toolchain $(LAPIS)..."
 	@git config core.hooksPath .githooks || true
 	@shards update --skip-postinstall || shards install --skip-postinstall || true
 	@(cd tools/lapis && (shards update --skip-postinstall || shards install --skip-postinstall)) || true
 ifeq ($(PLATFORM),windows)
+	@$(CRYSTAL) build --release --static --link-flags "/SUBSYSTEM:WINDOWS /ENTRY:wmainCRTStartup rsrc/windows/installer_manifest.res" tools/installer/lapis_installer_stub.cr -o $(BIN_DIR)/lapis_installer_stub.exe
 	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --static tools/lapis/src/lapis.cr -o $(LAPIS)
 else ifeq ($(PLATFORM),macos)
 	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --link-flags "-L$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib -Wl,-rpath,@executable_path -Wl,-rpath,@executable_path/../addons/crystal_integration/bin -Wl,-rpath,$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib" tools/lapis/src/lapis.cr -o $(LAPIS)
@@ -339,7 +340,7 @@ else
 	@$(LAPIS) package deb $(if $(TARGET_DIR),-t "$(TARGET_DIR)",) $(if $(or $(DEB_NAME),$(OUTPUT)),-o "$(or $(DEB_NAME),$(OUTPUT))",) $(if $(VERSION),-v "$(VERSION)",) $(if $(ARCH),-a "$(ARCH)",)
 endif
 
-# Package Windows Inno Setup installer executable (.exe)
+# Package standalone Windows GUI installer executable (.exe)
 package_installer package-installer windows_installer windows-installer installer: $(LAPIS)
 ifneq ($(PLATFORM),windows)
 	@echo "Error: Windows installer (.exe) can only be built on Windows (current platform: $(PLATFORM))."
@@ -575,7 +576,7 @@ help:
 	@echo     make package-game           Package playable game [PROJECT=.] [RELEASE=1] [FORCE=1]
 	@echo     make package-source         Package portable source zip [PROJECT=.] [OUTPUT=...] [TARGET_DIR=...]
 	@echo     make package-release        Package all release archives into bin/release_dist/
-	@echo     make package-installer      Package Windows Inno Setup installer executable .exe
+	@echo     make package-installer      Package standalone Windows GUI installer executable .exe
 	@echo     make package-deb            Package Lapis Debian package .deb
 	@echo     make package-tests          Package standalone test runner into tests-^<platform^>.zip
 	@echo     make package-template       Package starter template into template-project.zip
