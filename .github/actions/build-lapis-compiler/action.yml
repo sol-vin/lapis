@@ -34,12 +34,12 @@ runs:
         path: |
           addons/crystal_integration/bin/lapis_compiler.dll
           addons/crystal_integration/bin/liblapis_compiler.so
-          addons/crystal_integration/bin/liblapis_compiler.dylib
+          addons/crystal_integration/bin/lib*.dylib
           addons/crystal_integration/bin/libgc.so*
           addons/crystal_integration/bin/libpcre2-8.so*
           bin/lapis_compiler.dll
           bin/liblapis_compiler.so
-          bin/liblapis_compiler.dylib
+          bin/lib*.dylib
           bin/libgc.so*
           bin/libpcre2-8.so*
         key: lapis-embedded-compiler-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.meta.outputs.crystal_sha }}-${{ hashFiles('src/compiler/**', 'scripts/build_lapis_compiler.*', 'scripts/pack_stdlib_vfs.cr') }}

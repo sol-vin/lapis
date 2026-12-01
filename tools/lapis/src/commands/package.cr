@@ -273,6 +273,16 @@ module Lapis
               src = src_bins.compact_map { |b| b.join(lib_file) if File.exists?(b.join(lib_file)) }.first?
               safe_copy(src, dest_bin.join(lib_file)) if src
             end
+            if addon_name == "crystal_integration"
+              src_bins.each do |bdir|
+                next unless Dir.exists?(bdir)
+                Dir.each_child(bdir) do |fn|
+                  next unless fn.starts_with?("lib") && fn.ends_with?(".dylib")
+                  next if fn == "libgodot.dylib"
+                  safe_copy(bdir.join(fn), dest_bin.join(fn)) unless File.exists?(dest_bin.join(fn))
+                end
+              end
+            end
           when "android"
             android_arm = addon_dir.join("bin/android/arm64-v8a")
             if Dir.exists?(android_arm)
@@ -356,6 +366,16 @@ module Lapis
           addon_libs.each do |lib_name|
             src_lib = [root.join("bin", lib_name), addon_src.join("bin", lib_name)].find { |p| File.exists?(p) }
             safe_copy(src_lib, stage_addon_bin.join(lib_name)) if src_lib
+          end
+          if plat == "macos"
+            [root.join("bin"), addon_src.join("bin")].each do |bdir|
+              next unless Dir.exists?(bdir)
+              Dir.each_child(bdir) do |fn|
+                next unless fn.starts_with?("lib") && fn.ends_with?(".dylib")
+                next if fn == "libgodot.dylib"
+                safe_copy(bdir.join(fn), stage_addon_bin.join(fn)) unless File.exists?(stage_addon_bin.join(fn))
+              end
+            end
           end
           if plat == "windows" && Dir.exists?(root.join("rsrc/windows/libs"))
             stage_win_lib = stage_dir.join("lib")

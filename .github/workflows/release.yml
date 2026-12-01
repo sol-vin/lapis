@@ -891,6 +891,7 @@ jobs:
             bin/crystal_bridge.dylib
             bin/plugin.dylib
             bin/liblapis_compiler.dylib
+            bin/lib*.dylib
             bin/game.dylib
             bin/game
             src/generated/project_nodes/

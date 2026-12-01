@@ -186,6 +186,81 @@ EOF
     "${LLD_DARWIN_LIBS[@]}" \
     "${MACOS_LLVM_LIBS[@]}" "${LLVM_SYS_LIBS[@]}" \
     "$ZSTD_DEP" "$GC_LIB_ARG" "$PCRE_DEP" -liconv -lz -lpthread -ldl -lm
+
+  # Bundle all non-system Homebrew .dylib dependencies alongside liblapis_compiler.dylib
+  # and rewrite Mach-O load paths to @loader_path/<name> so downstream runners & clean
+  # user Macs run 100% self-contained without Homebrew llvm/lld/bdw-gc installed.
+  ADDON_BIN_DIR="$(dirname "$OUT_LIB")"
+  cp -f "$OUT_LIB" "$REPO_ROOT/bin/liblapis_compiler${EXT}"
+
+  PASS=0
+  while [ "$PASS" -lt 5 ]; do
+    PASS=$((PASS + 1))
+    NEW_COPIED=0
+    for target_dylib in "$ADDON_BIN_DIR"/*.dylib; do
+      [ -f "$target_dylib" ] || continue
+      install_name_tool -add_rpath "@loader_path" "$target_dylib" 2>/dev/null || true
+      while IFS= read -r dep_path; do
+        [ -n "$dep_path" ] || continue
+        case "$dep_path" in
+          /usr/lib/*|/System/*)
+            continue
+            ;;
+          @rpath/*)
+            rname="${dep_path#@rpath/}"
+            if [ ! -f "$ADDON_BIN_DIR/$rname" ]; then
+              for sdir in "$LLVM_LIBDIR" "$BREW_LLD_DIR/lib" "${GC_BREW_PFX:-}/lib" "${PCRE_PFX:-}/lib" "${ZSTD_PFX:-}/lib" "/opt/homebrew/lib" "/usr/local/lib"; do
+                if [ -n "$sdir" ] && [ -f "$sdir/$rname" ]; then
+                  cp -L "$sdir/$rname" "$ADDON_BIN_DIR/$rname"
+                  chmod 755 "$ADDON_BIN_DIR/$rname"
+                  install_name_tool -id "@rpath/$rname" "$ADDON_BIN_DIR/$rname" 2>/dev/null || true
+                  NEW_COPIED=1
+                  break
+                fi
+              done
+            fi
+            if [ -f "$ADDON_BIN_DIR/$rname" ]; then
+              install_name_tool -change "$dep_path" "@loader_path/$rname" "$target_dylib" 2>/dev/null || true
+            fi
+            ;;
+          @*)
+            continue
+            ;;
+          *)
+            if [ -f "$dep_path" ]; then
+              dep_base="$(basename "$dep_path")"
+              if [ ! -f "$ADDON_BIN_DIR/$dep_base" ]; then
+                cp -L "$dep_path" "$ADDON_BIN_DIR/$dep_base"
+                chmod 755 "$ADDON_BIN_DIR/$dep_base"
+                install_name_tool -id "@rpath/$dep_base" "$ADDON_BIN_DIR/$dep_base" 2>/dev/null || true
+                NEW_COPIED=1
+              fi
+              install_name_tool -change "$dep_path" "@loader_path/$dep_base" "$target_dylib" 2>/dev/null || true
+            fi
+            ;;
+        esac
+      done < <(otool -L "$target_dylib" | tail -n +2 | awk '{print $1}')
+    done
+    [ "$NEW_COPIED" -eq 0 ] && break
+  done
+
+  # Also stage unversioned libgc.dylib and libpcre2-8.dylib for user GDExtension linking on clean Macs
+  if [ -n "$GC_BREW_PFX" ] && [ -f "$GC_BREW_PFX/lib/libgc.dylib" ] && [ ! -f "$ADDON_BIN_DIR/libgc.dylib" ]; then
+    cp -L "$GC_BREW_PFX/lib/libgc.dylib" "$ADDON_BIN_DIR/libgc.dylib"
+    chmod 755 "$ADDON_BIN_DIR/libgc.dylib"
+    install_name_tool -id "@rpath/libgc.1.dylib" "$ADDON_BIN_DIR/libgc.dylib" 2>/dev/null || true
+  fi
+  if [ -n "$PCRE_PFX" ] && [ -f "$PCRE_PFX/lib/libpcre2-8.dylib" ] && [ ! -f "$ADDON_BIN_DIR/libpcre2-8.dylib" ]; then
+    cp -L "$PCRE_PFX/lib/libpcre2-8.dylib" "$ADDON_BIN_DIR/libpcre2-8.dylib"
+    chmod 755 "$ADDON_BIN_DIR/libpcre2-8.dylib"
+    install_name_tool -id "@rpath/libpcre2-8.0.dylib" "$ADDON_BIN_DIR/libpcre2-8.dylib" 2>/dev/null || true
+  fi
+
+  for target_dylib in "$ADDON_BIN_DIR"/*.dylib; do
+    [ -f "$target_dylib" ] || continue
+    codesign --force --sign - "$target_dylib"
+    cp -f "$target_dylib" "$REPO_ROOT/bin/$(basename "$target_dylib")"
+  done
   otool -L "$OUT_LIB"
 else
   cat > "$BUILD_DIR/exports.map" <<'EOF'

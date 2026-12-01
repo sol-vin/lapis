@@ -625,9 +625,10 @@ module LapisEmbeddedCompiler
       lld_argv.concat(object_names)
       all_search_dirs.each { |lp| lld_argv << "-L#{lp}" }
 
-      # Ensure -lm and -lc are present, then resolve any -l<name> lacking -dev symlinks to versioned .so.*
+      # Ensure -lm, -lgcc_s, and -lc are present, then resolve any -l<name> lacking -dev symlinks to versioned .so.*
       merged_tokens = lld_tokens.dup
       merged_tokens << "-lm" unless merged_tokens.includes?("-lm")
+      merged_tokens << "-lgcc_s" unless merged_tokens.includes?("-lgcc_s")
       merged_tokens << "-lc" unless merged_tokens.includes?("-lc")
 
       merged_tokens.each do |tok|
