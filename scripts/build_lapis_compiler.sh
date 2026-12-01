@@ -220,7 +220,7 @@ EOF
               done
             fi
             if [ -f "$ADDON_BIN_DIR/$rname" ]; then
-              install_name_tool -change "$dep_path" "@loader_path/$rname" "$target_dylib" 2>/dev/null || true
+              install_name_tool -change "$dep_path" "@rpath/$rname" "$target_dylib" 2>/dev/null || true
             fi
             ;;
           @*)
@@ -235,7 +235,7 @@ EOF
                 install_name_tool -id "@rpath/$dep_base" "$ADDON_BIN_DIR/$dep_base" 2>/dev/null || true
                 NEW_COPIED=1
               fi
-              install_name_tool -change "$dep_path" "@loader_path/$dep_base" "$target_dylib" 2>/dev/null || true
+              install_name_tool -change "$dep_path" "@rpath/$dep_base" "$target_dylib" 2>/dev/null || true
             fi
             ;;
         esac

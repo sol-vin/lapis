@@ -2093,6 +2093,8 @@ module Lapis
             core_lld_args = [
               "-m", elf_emulation,
               "-shared",
+              "--eh-frame-hdr",
+              "--build-id=sha1",
               "-Bsymbolic",
               "-soname", "libgame.so",
               "-z", "max-page-size=16384",

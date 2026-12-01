@@ -160,6 +160,10 @@ module Lapis
 
       fname = library_filename
       candidates = [] of String
+      if exe_p = Process.executable_path
+        exe_dir = File.dirname(exe_p)
+        candidates << File.join(exe_dir, fname)
+      end
       if hint = search_hint
         candidates << File.join(hint, "addons/crystal_integration/bin", fname)
         candidates << File.join(hint, "bin", fname)
@@ -169,7 +173,6 @@ module Lapis
       end
       if exe_p = Process.executable_path
         exe_dir = File.dirname(exe_p)
-        candidates << File.join(exe_dir, fname)
         candidates << File.join(exe_dir, "../addons/crystal_integration/bin", fname)
         candidates << File.join(exe_dir, "../share/lapis/addons/crystal_integration/bin", fname)
         candidates << File.join(exe_dir, "../bin", fname)

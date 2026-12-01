@@ -125,7 +125,7 @@ runs:
         if [ "${{ runner.os }}" = "macOS" ]; then
           GC_PFX="$(brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)"
           PKG_CONFIG_PATH="${GC_PFX}/lib/pkgconfig:${PKG_CONFIG_PATH:-}" \
-          crystal spec --link-flags "-L${GC_PFX}/lib -Wl,-rpath,${GC_PFX}/lib" spec/embedded_compiler_spec.cr
+          crystal spec --link-flags "-L$(pwd)/bin -Wl,-rpath,$(pwd)/bin -L${GC_PFX}/lib -Wl,-rpath,${GC_PFX}/lib" spec/embedded_compiler_spec.cr
         else
           crystal spec spec/embedded_compiler_spec.cr
         fi

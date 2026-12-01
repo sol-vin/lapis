@@ -505,11 +505,15 @@ module LapisEmbeddedCompiler
       ]
       lld_argv << "-adhoc_codesign" if target.aarch64?
       lld_argv << "-rpath" << "@loader_path"
+      lld_argv << "-rpath" << "@loader_path/../addons/crystal_integration/bin"
       if sdk = sdk_root
         lld_argv << "-syslibroot" << sdk
         lld_argv << "-L#{sdk}/usr/lib"
         lld_argv << "-F#{sdk}/System/Library/Frameworks"
       end
+      # Search caller/bundle library_paths first so staged @rpath/libgc.1.dylib is recorded
+      # consistently with bin/lapis & liblapis_compiler.dylib (avoiding dual-inode libgc loads).
+      req.library_paths.each { |lp| lld_argv << "-L#{lp}" if Dir.exists?(lp) }
       [
         "/opt/homebrew/opt/bdw-gc/lib",
         "/usr/local/opt/bdw-gc/lib",
@@ -519,7 +523,6 @@ module LapisEmbeddedCompiler
           lld_argv << "-rpath" << gc_dir
         end
       end
-      req.library_paths.each { |lp| lld_argv << "-L#{lp}" if Dir.exists?(lp) }
       if env_lp = ENV["CRYSTAL_LIBRARY_PATH"]?.presence
         env_lp.split(':', remove_empty: true).each do |lp|
           next unless Dir.exists?(lp)
@@ -604,6 +607,8 @@ module LapisEmbeddedCompiler
 
       lld_argv = [
         "ld.lld",
+        "--eh-frame-hdr",
+        "--build-id",
         "-o", output_filename,
         "-rpath", "$ORIGIN",
         "-rpath", "$ORIGIN/../addons/crystal_integration/bin",
