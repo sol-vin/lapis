@@ -82,7 +82,7 @@ CRYSTAL_HAS_WRAPPER=true \
 CRYSTAL_PATH="$CRYSTAL_PATH_VAL" \
 LLVM_CONFIG="$LLVM_CONFIG_BIN" \
 LLVM_TARGETS="X86 AArch64 WebAssembly" \
-"$CRYSTAL_BIN" build --cross-compile --no-debug \
+"$CRYSTAL_BIN" build --cross-compile --release --no-debug \
   -D strict_multi_assign -D preview_overload_order -D i_know_what_im_doing \
   -Dwithout_interpreter -Dwithout_libxml2 -Dwithout_openssl -Dwithout_zlib \
   -o "$BUILD_DIR/lapis_compiler_lib.o" "$REPO_ROOT/src/compiler/lapis_compiler_lib.cr"
@@ -115,27 +115,26 @@ _lapis_compiler_init
 _lapis_compiler_build
 _lapis_compiler_lld
 EOF
-  RUNTIME_DEPS=()
-  for archive_pair in "bdw-gc:libgc.a:-lgc" "pcre2:libpcre2-8.a:-lpcre2-8"; do
-    pkg="${archive_pair%%:*}"
-    rest="${archive_pair#*:}"
-    arc="${rest%%:*}"
-    fallback="${rest#*:}"
-    pfx="$(brew --prefix "$pkg" 2>/dev/null || true)"
-    if [ -n "$pfx" ] && [ -f "$pfx/lib/$arc" ]; then
-      RUNTIME_DEPS+=("$pfx/lib/$arc")
-    else
-      RUNTIME_DEPS+=("$fallback")
-    fi
-  done
-  c++ -dynamiclib -Wl,-exported_symbols_list,"$BUILD_DIR/exports.sym" -o "$OUT_LIB" \
+  # On macOS, MUST link shared libgc.dylib (never static libgc.a) so all Crystal
+  # modules in one Mach task share a single BoehmGC world-stopper without thread_suspend deadlocks.
+  GC_BREW_PFX="$(brew --prefix bdw-gc 2>/dev/null || true)"
+  GC_RPATH_FLAGS="-Wl,-rpath,@loader_path"
+  if [ -n "$GC_BREW_PFX" ] && [ -d "$GC_BREW_PFX/lib" ]; then
+    GC_RPATH_FLAGS="$GC_RPATH_FLAGS -L$GC_BREW_PFX/lib -Wl,-rpath,$GC_BREW_PFX/lib"
+  fi
+  PCRE_DEP="-lpcre2-8"
+  PCRE_PFX="$(brew --prefix pcre2 2>/dev/null || true)"
+  if [ -n "$PCRE_PFX" ] && [ -f "$PCRE_PFX/lib/libpcre2-8.a" ]; then
+    PCRE_DEP="$PCRE_PFX/lib/libpcre2-8.a"
+  fi
+  c++ -dynamiclib -Wl,-exported_symbols_list,"$BUILD_DIR/exports.sym" $GC_RPATH_FLAGS -o "$OUT_LIB" \
     "$BUILD_DIR/lapis_compiler_lib.o" \
     "$BUILD_DIR/lld_bridge.o" \
     "$BUILD_DIR/stdlib_vfs_blob.o" \
     $EXTRA_LIB_DIRS \
     -llldCOFF -llldELF -llldMachO -llldMinGW -llldWasm -llldCommon \
     "${LLVM_STATIC_LIBS[@]}" $LLVM_SYS_LIBS \
-    "${RUNTIME_DEPS[@]}" -liconv -lz -lpthread -ldl -lm
+    -lgc "$PCRE_DEP" -liconv -lz -lpthread -ldl -lm
 else
   cat > "$BUILD_DIR/exports.map" <<'EOF'
 {
@@ -149,9 +148,7 @@ else
 };
 EOF
   FUSE_LD_FLAG=""
-  if command -v ld.lld-24 >/dev/null 2>&1; then
-    FUSE_LD_FLAG="-fuse-ld=lld-24"
-  elif command -v ld.lld >/dev/null 2>&1; then
+  if command -v ld.lld >/dev/null 2>&1; then
     FUSE_LD_FLAG="-fuse-ld=lld"
   fi
 

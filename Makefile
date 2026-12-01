@@ -112,6 +112,8 @@ $(LAPIS): $(wildcard tools/lapis/src/**/*.cr) $(wildcard tools/lapis/src/*.cr) $
 	@(cd tools/lapis && (shards update --skip-postinstall || shards install --skip-postinstall)) || true
 ifeq ($(PLATFORM),windows)
 	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --static tools/lapis/src/lapis.cr -o $(LAPIS)
+else ifeq ($(PLATFORM),macos)
+	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --link-flags "-L$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib -Wl,-rpath,$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib" tools/lapis/src/lapis.cr -o $(LAPIS)
 else
 	@$(CRYSTAL) build $(CRYSTAL_FLAGS) tools/lapis/src/lapis.cr -o $(LAPIS)
 endif

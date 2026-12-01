@@ -53,6 +53,14 @@ int unsafeLldMain(llvm::ArrayRef<const char *> args,
 #define LAPIS_EXPORT extern "C" __attribute__((visibility("default")))
 #endif
 
+#if !defined(_WIN32)
+extern "C" void GC_init();
+extern "C" int GC_pthread_create(pthread_t *new_thread,
+                                 const pthread_attr_t *attr,
+                                 void *(*start_routine)(void *), void *arg);
+extern "C" int GC_pthread_detach(pthread_t thread);
+#endif
+
 extern "C" void lapis_compiler_engine_loop();
 
 typedef void (*LapisProgressCbFn)(int stage_idx, int total_stages,
@@ -125,17 +133,18 @@ bool ensure_engine_started() {
     }
     CloseHandle(h);
 #else
+    GC_init();
     pthread_attr_t attr;
     pthread_attr_init(&attr);
     pthread_attr_setstacksize(&attr, kEngineStackBytes);
     pthread_t thr;
-    int rc = pthread_create(&thr, &attr, engine_thread_proc, nullptr);
+    int rc = GC_pthread_create(&thr, &attr, engine_thread_proc, nullptr);
     pthread_attr_destroy(&attr);
     if (rc != 0) {
       g_engine_thread_started = false;
       return false;
     }
-    pthread_detach(thr);
+    GC_pthread_detach(thr);
 #endif
   }
   g_ipc_cv_caller.wait(lk, [] { return g_engine_ready; });

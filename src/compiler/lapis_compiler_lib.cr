@@ -13,14 +13,75 @@ require "json"
 require "file_utils"
 require "compiler/requires"
 
-{% if flag?(:win32) %}
-  struct Exception::CallStack
-    # Never install a duplicate process-wide Vectored Exception Handler from the embedded compiler DLL
-    def self.setup_crash_handler : Nil
-    end
+struct Exception::CallStack
+  # Never install duplicate process-wide crash/signal handlers (Win32 VEH or POSIX SIGSEGV altstack)
+  def self.setup_crash_handler : Nil
+  end
 
+  {% if flag?(:win32) %}
     # Never collide on process-wide DbgHelp SymInitializeW(GetCurrentProcess) with the host EXE/DLLs
     private def self.load_debug_info_impl : Nil
+    end
+  {% end %}
+end
+
+class Fiber
+  def self.unsafe_each(&)
+    ptr = pointerof(@@fibers).as(Pointer(Void*)).value
+    return if ptr.null?
+    previous_def { |f| yield f }
+  end
+end
+
+class Thread
+  def self.unsafe_each(&)
+    ptr = pointerof(@@threads).as(Pointer(Void*)).value
+    return if ptr.null?
+    previous_def { |t| yield t }
+  end
+end
+
+{% if !flag?(:win32) && !flag?(:wasm) && !flag?(:wasm32) && !flag?(:without_mt) && !flag?(:gc_none) && !flag?(:interpreted) %}
+  module GC
+    @@lapis_compiler_prev_start_cb : Void* = Pointer(Void).null
+
+    # Chain LibGC.set_start_callback when sharing libgc.so.1 / libgc.dylib with host Crystal processes
+    def self.init : Nil
+      prev_cb = LibGC.get_start_callback
+      previous_def
+      prev_ptr = prev_cb.is_a?(Proc) ? prev_cb.pointer : prev_cb
+      if !prev_ptr.null?
+        @@lapis_compiler_prev_start_cb = prev_ptr
+        LibGC.set_start_callback -> : Nil do
+          GC.lock_write
+          cb_ptr = @@lapis_compiler_prev_start_cb
+          Proc(Nil).new(cb_ptr, Pointer(Void).null).call unless cb_ptr.null?
+          nil
+        end
+      end
+    end
+
+    def self.set_stackbottom(thread_handle : Void*, stack_bottom : Void*)
+      cur = Thread.current?
+      if cur && cur.gc_thread_handler == thread_handle
+        if cf = cur.current_fiber?
+          local_probe = 0_u64
+          sp = pointerof(local_probe).as(Void*)
+          return if sp < cf.@stack.pointer || sp > cf.@stack.bottom
+        end
+      else
+        owns_child_fiber = false
+        Thread.unsafe_each do |th|
+          if th.gc_thread_handler == thread_handle
+            if (cf = th.current_fiber?) && cf != th.main_fiber?
+              owns_child_fiber = true
+            end
+            break
+          end
+        end
+        return unless owns_child_fiber
+      end
+      previous_def(thread_handle, stack_bottom)
     end
   end
 {% end %}
@@ -29,13 +90,6 @@ lib LibCrystalCompilerMain
   @[Raises]
   fun __crystal_main(argc : Int32, argv : UInt8**) : Void
 end
-
-{% unless flag?(:win32) || flag?(:wasm) %}
-  lib LibGCCompilerSignals
-    fun set_suspend_signal = GC_set_suspend_signal(sig : LibC::Int) : Void
-    fun set_thr_restart_signal = GC_set_thr_restart_signal(sig : LibC::Int) : Void
-  end
-{% end %}
 
 lib LibLapisCompilerExt
   fun lapis_lld_link(argc : LibC::Int, argv : LibC::Char**, diag_buf : LibC::Char*, diag_cap : LibC::Int) : LibC::Int
@@ -550,12 +604,6 @@ module LapisEmbeddedCompiler
   end
 
   def self.run_engine_loop : Nil
-    {% unless flag?(:win32) || flag?(:wasm) %}
-      # Dedicated real-time signals (40, 41) so liblapis_compiler's BoehmGC never collides
-      # with host plugin.so/game.so BoehmGC signals or Android ART's libsigchain.
-      LibGCCompilerSignals.set_suspend_signal(40)
-      LibGCCompilerSignals.set_thr_restart_signal(41)
-    {% end %}
     Crystal.init_runtime
     dummy = "lapis_compiler".to_unsafe
     argv = pointerof(dummy)

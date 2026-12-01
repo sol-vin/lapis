@@ -75,7 +75,7 @@ runs:
         $env:LAPIS_CRYSTAL_SRC_REPO = $crSrc
         $env:LAPIS_LLVM24_SRC = $sdkDir
         $env:LAPIS_LLVM24_BUILD = "$sdkDir\build"
-        pwsh -NoProfile -File scripts/build_lapis_compiler.ps1 -Force
+        pwsh -NoProfile -File scripts/build_lapis_compiler.ps1 -Force -Release
         Remove-Item -Recurse -Force $crSrc -ErrorAction SilentlyContinue
 
     - name: Build Embedded Compiler (Linux x86_64)
@@ -121,4 +121,10 @@ runs:
       env:
         LAPIS_REQUIRE_EMBEDDED_COMPILER: "1"
       run: |
-        crystal spec spec/embedded_compiler_spec.cr
+        set -euo pipefail
+        if [ "${{ runner.os }}" = "macOS" ]; then
+          GC_PFX="$(brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)"
+          crystal spec --link-flags "-L${GC_PFX}/lib -Wl,-rpath,${GC_PFX}/lib" spec/embedded_compiler_spec.cr
+        else
+          crystal spec spec/embedded_compiler_spec.cr
+        fi
