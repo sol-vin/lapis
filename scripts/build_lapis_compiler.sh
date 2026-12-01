@@ -244,16 +244,16 @@ EOF
     [ "$NEW_COPIED" -eq 0 ] && break
   done
 
-  # Also stage unversioned libgc.dylib and libpcre2-8.dylib for user GDExtension linking on clean Macs
+  # Stage unversioned libgc.dylib (matching @rpath/libgc.1.dylib) and static libpcre2-8.a
+  # so user GDExtensions & specs share one libgc.1.dylib and statically bake pcre2 with zero extra dylibs.
   if [ -n "$GC_BREW_PFX" ] && [ -f "$GC_BREW_PFX/lib/libgc.dylib" ] && [ ! -f "$ADDON_BIN_DIR/libgc.dylib" ]; then
     cp -L "$GC_BREW_PFX/lib/libgc.dylib" "$ADDON_BIN_DIR/libgc.dylib"
     chmod 755 "$ADDON_BIN_DIR/libgc.dylib"
     install_name_tool -id "@rpath/libgc.1.dylib" "$ADDON_BIN_DIR/libgc.dylib" 2>/dev/null || true
   fi
-  if [ -n "$PCRE_PFX" ] && [ -f "$PCRE_PFX/lib/libpcre2-8.dylib" ] && [ ! -f "$ADDON_BIN_DIR/libpcre2-8.dylib" ]; then
-    cp -L "$PCRE_PFX/lib/libpcre2-8.dylib" "$ADDON_BIN_DIR/libpcre2-8.dylib"
-    chmod 755 "$ADDON_BIN_DIR/libpcre2-8.dylib"
-    install_name_tool -id "@rpath/libpcre2-8.0.dylib" "$ADDON_BIN_DIR/libpcre2-8.dylib" 2>/dev/null || true
+  if [ -n "$PCRE_PFX" ] && [ -f "$PCRE_PFX/lib/libpcre2-8.a" ]; then
+    cp -f "$PCRE_PFX/lib/libpcre2-8.a" "$ADDON_BIN_DIR/libpcre2-8.a"
+    cp -f "$PCRE_PFX/lib/libpcre2-8.a" "$REPO_ROOT/bin/libpcre2-8.a"
   fi
 
   for target_dylib in "$ADDON_BIN_DIR"/*.dylib; do

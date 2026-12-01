@@ -277,7 +277,7 @@ module Lapis
               src_bins.each do |bdir|
                 next unless Dir.exists?(bdir)
                 Dir.each_child(bdir) do |fn|
-                  next unless fn.starts_with?("lib") && fn.ends_with?(".dylib")
+                  next unless fn.starts_with?("lib") && (fn.ends_with?(".dylib") || fn.ends_with?(".a"))
                   next if fn == "libgodot.dylib"
                   safe_copy(bdir.join(fn), dest_bin.join(fn)) unless File.exists?(dest_bin.join(fn))
                 end
@@ -371,7 +371,7 @@ module Lapis
             [root.join("bin"), addon_src.join("bin")].each do |bdir|
               next unless Dir.exists?(bdir)
               Dir.each_child(bdir) do |fn|
-                next unless fn.starts_with?("lib") && fn.ends_with?(".dylib")
+                next unless fn.starts_with?("lib") && (fn.ends_with?(".dylib") || fn.ends_with?(".a"))
                 next if fn == "libgodot.dylib"
                 safe_copy(bdir.join(fn), stage_addon_bin.join(fn)) unless File.exists?(stage_addon_bin.join(fn))
               end

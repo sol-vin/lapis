@@ -35,11 +35,13 @@ runs:
           addons/crystal_integration/bin/lapis_compiler.dll
           addons/crystal_integration/bin/liblapis_compiler.so
           addons/crystal_integration/bin/lib*.dylib
+          addons/crystal_integration/bin/lib*.a
           addons/crystal_integration/bin/libgc.so*
           addons/crystal_integration/bin/libpcre2-8.so*
           bin/lapis_compiler.dll
           bin/liblapis_compiler.so
           bin/lib*.dylib
+          bin/lib*.a
           bin/libgc.so*
           bin/libpcre2-8.so*
         key: lapis-embedded-compiler-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.meta.outputs.crystal_sha }}-${{ hashFiles('src/compiler/**', 'scripts/build_lapis_compiler.*', 'scripts/pack_stdlib_vfs.cr') }}
@@ -124,8 +126,9 @@ runs:
         set -euo pipefail
         if [ "${{ runner.os }}" = "macOS" ]; then
           GC_PFX="$(brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)"
+          PCRE_PFX="$(brew --prefix pcre2 2>/dev/null || echo /opt/homebrew/opt/pcre2)"
           PKG_CONFIG_PATH="${GC_PFX}/lib/pkgconfig:${PKG_CONFIG_PATH:-}" \
-          crystal spec --link-flags "-L$(pwd)/bin -Wl,-rpath,$(pwd)/bin -L${GC_PFX}/lib -Wl,-rpath,${GC_PFX}/lib" spec/embedded_compiler_spec.cr
+          crystal spec --link-flags "-L$(pwd)/bin -Wl,-rpath,$(pwd)/bin -L${GC_PFX}/lib -Wl,-rpath,${GC_PFX}/lib -Wl,-rpath,${PCRE_PFX}/lib" spec/embedded_compiler_spec.cr
         else
           crystal spec spec/embedded_compiler_spec.cr
         fi
