@@ -92,16 +92,19 @@ end
       end.join(" ")
 
       # Zero-subprocess fast-paths for Crystal stdlib OpenSSL pkg-config probes (`openssl/lib_crypto.cr`)
-      if cmd.includes?("pkg-config") && cmd.includes?("libcrypto")
+      if cmd.includes?("hash pkg-config") && !cmd.includes?("libcrypto")
+        @last = MacroId.new("false")
+        return @last
+      elsif cmd.includes?("pkg-config") && cmd.includes?("libcrypto")
         if cmd.includes?("--modversion")
           @last = MacroId.new("3.0.0\n")
-          return
+          return @last
         elsif cmd.includes?("LIBRESSL_VERSION_NUMBER")
           @last = MacroId.new("LIBRESSL_VERSION_NUMBER\n")
-          return
+          return @last
         elsif cmd.includes?("--variable=includedir") || cmd.includes?("hash pkg-config")
           @last = MacroId.new("false")
-          return
+          return @last
         end
       end
 
@@ -127,6 +130,7 @@ end
       else
         node.raise "error executing command: #{cmd}, got exit status #{raw_status}:\n\n#{out_str}\n"
       end
+      @last
     end
   end
 {% end %}

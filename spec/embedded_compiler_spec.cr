@@ -234,9 +234,11 @@ describe "Lapis::EmbeddedCompiler (liblapis_compiler + VFS + In-Process LLD)" do
       syn_diags.first.file.gsub('\\', '/').should end_with("bad_syntax.cr")
       syn_diags.first.line.should be >= 2
 
-      # 2. Multi-frame type mismatch error
+      # 2. Multi-frame type mismatch error (also exercises stdlib `require "http/client"` OpenSSL macro probes)
       bad_type = tmp_dir.join("bad_type.cr")
       File.write(bad_type, <<-CR)
+        require "http/client"
+
         def inner_math(n : Int32) : Int32
           n * 2
         end

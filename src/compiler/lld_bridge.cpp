@@ -89,22 +89,32 @@ struct EngineEvent {
   std::string text;
 };
 
-std::mutex g_lld_mutex;
-std::mutex g_caller_mutex;
-std::mutex g_ipc_mutex;
-std::condition_variable g_ipc_cv_engine;
-std::condition_variable g_ipc_cv_caller;
+struct EngineState {
+  std::mutex lld_mutex;
+  std::mutex caller_mutex;
+  std::mutex ipc_mutex;
+  std::condition_variable ipc_cv_engine;
+  std::condition_variable ipc_cv_caller;
 
-bool g_engine_thread_started = false;
-bool g_engine_ready = false;
-std::string g_version_banner =
-    "Lapis Embedded Crystal (LLVM 24 + In-Process LLD)";
+  bool engine_thread_started = false;
+  bool engine_ready = false;
+  std::string version_banner =
+      "Lapis Embedded Crystal (LLVM 24 + In-Process LLD)";
 
-EngineCmd g_pending_cmd = kCmdNone;
-std::string g_pending_payload;
-bool g_cmd_done = false;
-int g_cmd_exit_code = 0;
-std::deque<EngineEvent> g_events;
+  EngineCmd pending_cmd = kCmdNone;
+  std::string pending_payload;
+  bool cmd_done = false;
+  int cmd_exit_code = 0;
+  std::deque<EngineEvent> events;
+};
+
+// Heap-allocated immortal singleton: prevents glibc `__cxa_finalize` at process
+// exit from invoking `pthread_cond_destroy` on `ipc_cv_engine` while the
+// detached persistent compiler thread is parked in `pthread_cond_wait`.
+EngineState &state() {
+  static EngineState *s = new EngineState();
+  return *s;
+}
 
 #if defined(_WIN32)
 DWORD WINAPI engine_thread_proc(LPVOID) {
@@ -119,18 +129,19 @@ void *engine_thread_proc(void *) {
 #endif
 
 bool ensure_engine_started() {
-  std::unique_lock<std::mutex> lk(g_ipc_mutex);
-  if (g_engine_ready) {
+  EngineState &st = state();
+  std::unique_lock<std::mutex> lk(st.ipc_mutex);
+  if (st.engine_ready) {
     return true;
   }
-  if (!g_engine_thread_started) {
-    g_engine_thread_started = true;
+  if (!st.engine_thread_started) {
+    st.engine_thread_started = true;
 #if defined(_WIN32)
     DWORD tid = 0;
     HANDLE h = CreateThread(nullptr, kEngineStackBytes, engine_thread_proc,
                             nullptr, 0, &tid);
     if (!h) {
-      g_engine_thread_started = false;
+      st.engine_thread_started = false;
       return false;
     }
     CloseHandle(h);
@@ -143,33 +154,34 @@ bool ensure_engine_started() {
     int rc = GC_pthread_create(&thr, &attr, engine_thread_proc, nullptr);
     pthread_attr_destroy(&attr);
     if (rc != 0) {
-      g_engine_thread_started = false;
+      st.engine_thread_started = false;
       return false;
     }
     GC_pthread_detach(thr);
 #endif
   }
-  g_ipc_cv_caller.wait(lk, [] { return g_engine_ready; });
-  return g_engine_ready;
+  st.ipc_cv_caller.wait(lk, [&st] { return st.engine_ready; });
+  return st.engine_ready;
 }
 
 int dispatch_engine_cmd(EngineCmd cmd, const char *payload,
                         LapisProgressCbFn progress_cb, LapisDiagCbFn diag_cb,
                         void *user_data) {
-  std::lock_guard<std::mutex> caller_lk(g_caller_mutex);
+  EngineState &st = state();
+  std::lock_guard<std::mutex> caller_lk(st.caller_mutex);
   if (!ensure_engine_started()) {
     return 1;
   }
 
   {
-    std::lock_guard<std::mutex> lk(g_ipc_mutex);
-    g_events.clear();
-    g_cmd_done = false;
-    g_cmd_exit_code = 1;
-    g_pending_payload = payload ? payload : "";
-    g_pending_cmd = cmd;
+    std::lock_guard<std::mutex> lk(st.ipc_mutex);
+    st.events.clear();
+    st.cmd_done = false;
+    st.cmd_exit_code = 1;
+    st.pending_payload = payload ? payload : "";
+    st.pending_cmd = cmd;
   }
-  g_ipc_cv_engine.notify_one();
+  st.ipc_cv_engine.notify_one();
 
   std::vector<EngineEvent> batch;
   while (true) {
@@ -177,15 +189,15 @@ int dispatch_engine_cmd(EngineCmd cmd, const char *payload,
     bool finished = false;
     int exit_code = 1;
     {
-      std::unique_lock<std::mutex> lk(g_ipc_mutex);
-      g_ipc_cv_caller.wait(lk,
-                           [] { return !g_events.empty() || g_cmd_done; });
-      while (!g_events.empty()) {
-        batch.push_back(std::move(g_events.front()));
-        g_events.pop_front();
+      std::unique_lock<std::mutex> lk(st.ipc_mutex);
+      st.ipc_cv_caller.wait(
+          lk, [&st] { return !st.events.empty() || st.cmd_done; });
+      while (!st.events.empty()) {
+        batch.push_back(std::move(st.events.front()));
+        st.events.pop_front();
       }
-      finished = g_cmd_done;
-      exit_code = g_cmd_exit_code;
+      finished = st.cmd_done;
+      exit_code = st.cmd_exit_code;
     }
 
     for (const auto &ev : batch) {
@@ -214,23 +226,25 @@ int dispatch_engine_cmd(EngineCmd cmd, const char *payload,
 // =============================================================================
 
 extern "C" void lapis_ipc_signal_ready(const char *version_banner) {
+  EngineState &st = state();
   {
-    std::lock_guard<std::mutex> lk(g_ipc_mutex);
+    std::lock_guard<std::mutex> lk(st.ipc_mutex);
     if (version_banner && version_banner[0]) {
-      g_version_banner = version_banner;
+      st.version_banner = version_banner;
     }
-    g_engine_ready = true;
+    st.engine_ready = true;
   }
-  g_ipc_cv_caller.notify_all();
+  st.ipc_cv_caller.notify_all();
 }
 
 extern "C" int lapis_ipc_wait_command(const char **out_payload) {
-  std::unique_lock<std::mutex> lk(g_ipc_mutex);
-  g_ipc_cv_engine.wait(lk, [] { return g_pending_cmd != kCmdNone; });
-  int cmd = static_cast<int>(g_pending_cmd);
-  g_pending_cmd = kCmdNone;
+  EngineState &st = state();
+  std::unique_lock<std::mutex> lk(st.ipc_mutex);
+  st.ipc_cv_engine.wait(lk, [&st] { return st.pending_cmd != kCmdNone; });
+  int cmd = static_cast<int>(st.pending_cmd);
+  st.pending_cmd = kCmdNone;
   if (out_payload) {
-    *out_payload = g_pending_payload.c_str();
+    *out_payload = st.pending_payload.c_str();
   }
   return cmd;
 }
@@ -238,8 +252,9 @@ extern "C" int lapis_ipc_wait_command(const char **out_payload) {
 extern "C" void lapis_ipc_push_progress(int stage_idx, int total_stages,
                                         const char *stage_name,
                                         double elapsed_ms, double heap_mb) {
+  EngineState &st = state();
   {
-    std::lock_guard<std::mutex> lk(g_ipc_mutex);
+    std::lock_guard<std::mutex> lk(st.ipc_mutex);
     EngineEvent ev;
     ev.is_diag = false;
     ev.stage_idx = stage_idx;
@@ -247,29 +262,31 @@ extern "C" void lapis_ipc_push_progress(int stage_idx, int total_stages,
     ev.elapsed_ms = elapsed_ms;
     ev.heap_mb = heap_mb;
     ev.text = stage_name ? stage_name : "";
-    g_events.push_back(std::move(ev));
+    st.events.push_back(std::move(ev));
   }
-  g_ipc_cv_caller.notify_one();
+  st.ipc_cv_caller.notify_one();
 }
 
 extern "C" void lapis_ipc_push_diag(const char *diag_json) {
+  EngineState &st = state();
   {
-    std::lock_guard<std::mutex> lk(g_ipc_mutex);
+    std::lock_guard<std::mutex> lk(st.ipc_mutex);
     EngineEvent ev;
     ev.is_diag = true;
     ev.text = diag_json ? diag_json : "";
-    g_events.push_back(std::move(ev));
+    st.events.push_back(std::move(ev));
   }
-  g_ipc_cv_caller.notify_one();
+  st.ipc_cv_caller.notify_one();
 }
 
 extern "C" void lapis_ipc_complete_command(int exit_code) {
+  EngineState &st = state();
   {
-    std::lock_guard<std::mutex> lk(g_ipc_mutex);
-    g_cmd_exit_code = exit_code;
-    g_cmd_done = true;
+    std::lock_guard<std::mutex> lk(st.ipc_mutex);
+    st.cmd_exit_code = exit_code;
+    st.cmd_done = true;
   }
-  g_ipc_cv_caller.notify_all();
+  st.ipc_cv_caller.notify_all();
 }
 
 // =============================================================================
@@ -285,7 +302,7 @@ LAPIS_EXPORT int lapis_lld_link(int argc, const char **argv, char *diag_buf,
     return 1;
   }
 
-  std::lock_guard<std::mutex> lock(g_lld_mutex);
+  std::lock_guard<std::mutex> lock(state().lld_mutex);
 
   std::string out_str;
   std::string err_str;
@@ -351,7 +368,7 @@ LAPIS_EXPORT int lapis_lld_link(int argc, const char **argv, char *diag_buf,
 
 LAPIS_EXPORT const char *lapis_compiler_version() {
   ensure_engine_started();
-  return g_version_banner.c_str();
+  return state().version_banner.c_str();
 }
 
 LAPIS_EXPORT int lapis_compiler_init(const char *cache_dir) {
