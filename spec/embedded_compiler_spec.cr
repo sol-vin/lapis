@@ -10,15 +10,18 @@ describe "Lapis::EmbeddedCompiler (liblapis_compiler + VFS + In-Process LLD)" do
     if ENV["LAPIS_REQUIRE_EMBEDDED_COMPILER"]? != "1" && !Lapis::EmbeddedCompiler.available?(repo_root.to_s)
       next
     end
+    STDERR.puts "[EmbeddedCompilerSpec] [1/4] Loading liblapis_compiler & querying version banner..."
     Lapis::EmbeddedCompiler.available?(repo_root.to_s).should be_true
     banner = Lapis::EmbeddedCompiler.version(repo_root.to_s)
     banner.should_not be_nil
     banner.not_nil!.should contain("Lapis Embedded Crystal")
     banner.not_nil!.should contain("In-Process LLD")
+    STDERR.puts "[EmbeddedCompilerSpec] [1/4] Banner OK: #{banner}"
   end
 
   it "compiles and links a real native shared library with PATH stripped of crystal, make, and cl.exe" do
     next unless Lapis::EmbeddedCompiler.available?(repo_root.to_s)
+    STDERR.puts "[EmbeddedCompilerSpec] [2/4] Compiling & linking native shared library with stripped PATH..."
     tmp_dir = Path.new(Dir.tempdir, "lapis_emb_native_#{Time.utc.to_unix_ms}")
     FileUtils.mkdir_p(tmp_dir)
     begin
@@ -133,6 +136,7 @@ describe "Lapis::EmbeddedCompiler (liblapis_compiler + VFS + In-Process LLD)" do
     next unless Lapis::EmbeddedCompiler.available?(repo_root.to_s)
     deps_dir = repo_root.join("rsrc/android/arm64-v8a")
     next unless Dir.exists?(deps_dir)
+    STDERR.puts "[EmbeddedCompilerSpec] [3/4] Cross-compiling & linking 16KB-aligned Android arm64-v8a ELF64..."
 
     tmp_dir = Path.new(Dir.tempdir, "lapis_emb_android_#{Time.utc.to_unix_ms}")
     FileUtils.mkdir_p(tmp_dir)
@@ -203,6 +207,7 @@ describe "Lapis::EmbeddedCompiler (liblapis_compiler + VFS + In-Process LLD)" do
 
   it "streams structured JSON diagnostics with file, line, column, and multi-frame type traces on errors" do
     next unless Lapis::EmbeddedCompiler.available?(repo_root.to_s)
+    STDERR.puts "[EmbeddedCompilerSpec] [4/4] Verifying structured JSON syntax & type-trace diagnostics..."
     tmp_dir = Path.new(Dir.tempdir, "lapis_emb_diag_#{Time.utc.to_unix_ms}")
     FileUtils.mkdir_p(tmp_dir)
     begin

@@ -85,13 +85,13 @@ runs:
         set -euo pipefail
         sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
         CODENAME=$(lsb_release -cs 2>/dev/null || echo "noble")
-        if ! dpkg -s llvm-24-dev liblld-24-dev >/dev/null 2>&1; then
+        if ! dpkg -s llvm-24-dev libpolly-24-dev liblld-24-dev >/dev/null 2>&1; then
           curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc >/dev/null
           echo "deb [signed-by=/etc/apt/trusted.gpg.d/apt.llvm.org.asc] http://apt.llvm.org/${CODENAME}/ llvm-toolchain-${CODENAME} main" | sudo tee /etc/apt/sources.list.d/llvm-24.list >/dev/null
           sudo apt-get update -qq
-          sudo apt-get install -qy llvm-24-dev liblld-24-dev lld-24 libgc-dev libpcre2-dev zlib1g-dev libzstd-dev build-essential
+          sudo apt-get install -qy llvm-24-dev libpolly-24-dev liblld-24-dev lld-24 libgc-dev libpcre2-dev zlib1g-dev libzstd-dev build-essential
         else
-          sudo apt-get install -qy libgc-dev libpcre2-dev zlib1g-dev libzstd-dev build-essential
+          sudo apt-get install -qy libpolly-24-dev libgc-dev libpcre2-dev zlib1g-dev libzstd-dev build-essential
         fi
         CR_SRC="$RUNNER_TEMP/crystal-compiler-src"
         rm -rf "$CR_SRC"

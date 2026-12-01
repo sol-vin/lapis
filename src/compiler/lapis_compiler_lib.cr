@@ -147,11 +147,11 @@ class Thread
   end
 end
 
-{% if !flag?(:win32) && !flag?(:wasm) && !flag?(:wasm32) && !flag?(:without_mt) && !flag?(:gc_none) && !flag?(:interpreted) %}
+{% if !flag?(:win32) && !flag?(:wasm) && !flag?(:wasm32) && !flag?(:gc_none) && !flag?(:interpreted) %}
   module GC
     @@lapis_compiler_prev_start_cb : Void* = Pointer(Void).null
 
-    # Chain LibGC.set_start_callback when sharing libgc.so.1 / libgc.dylib with host Crystal processes
+    # Preserve/chain host LibGC.set_start_callback when sharing libgc.so.1 / libgc.dylib
     def self.init : Nil
       prev_cb = LibGC.get_start_callback
       previous_def
@@ -159,7 +159,9 @@ end
       if !prev_ptr.null?
         @@lapis_compiler_prev_start_cb = prev_ptr
         LibGC.set_start_callback -> : Nil do
-          GC.lock_write
+          {% unless flag?(:without_mt) %}
+            GC.lock_write
+          {% end %}
           cb_ptr = @@lapis_compiler_prev_start_cb
           Proc(Nil).new(cb_ptr, Pointer(Void).null).call unless cb_ptr.null?
           nil
@@ -167,28 +169,30 @@ end
       end
     end
 
-    def self.set_stackbottom(thread_handle : Void*, stack_bottom : Void*)
-      cur = Thread.current?
-      if cur && cur.gc_thread_handler == thread_handle
-        if cf = cur.current_fiber?
-          local_probe = 0_u64
-          sp = pointerof(local_probe).as(Void*)
-          return if sp < cf.@stack.pointer || sp > cf.@stack.bottom
-        end
-      else
-        owns_child_fiber = false
-        Thread.unsafe_each do |th|
-          if th.gc_thread_handler == thread_handle
-            if (cf = th.current_fiber?) && cf != th.main_fiber?
-              owns_child_fiber = true
-            end
-            break
+    {% unless flag?(:without_mt) %}
+      def self.set_stackbottom(thread_handle : Void*, stack_bottom : Void*)
+        cur = Thread.current?
+        if cur && cur.gc_thread_handler == thread_handle
+          if cf = cur.current_fiber?
+            local_probe = 0_u64
+            sp = pointerof(local_probe).as(Void*)
+            return if sp < cf.@stack.pointer || sp > cf.@stack.bottom
           end
+        else
+          owns_child_fiber = false
+          Thread.unsafe_each do |th|
+            if th.gc_thread_handler == thread_handle
+              if (cf = th.current_fiber?) && cf != th.main_fiber?
+                owns_child_fiber = true
+              end
+              break
+            end
+          end
+          return unless owns_child_fiber
         end
-        return unless owns_child_fiber
+        previous_def(thread_handle, stack_bottom)
       end
-      previous_def(thread_handle, stack_bottom)
-    end
+    {% end %}
   end
 {% end %}
 

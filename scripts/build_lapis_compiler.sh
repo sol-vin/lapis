@@ -83,7 +83,7 @@ CRYSTAL_PATH="$CRYSTAL_PATH_VAL" \
 LLVM_CONFIG="$LLVM_CONFIG_BIN" \
 LLVM_TARGETS="X86 AArch64 WebAssembly" \
 "$CRYSTAL_BIN" build --cross-compile --no-debug \
-  -D strict_multi_assign -D preview_overload_order -D i_know_what_im_doing \
+  -Dwithout_mt -D strict_multi_assign -D preview_overload_order -D i_know_what_im_doing \
   -Dwithout_interpreter -Dwithout_libxml2 -Dwithout_openssl -Dwithout_zlib \
   -o "$BUILD_DIR/lapis_compiler_lib.o" "$REPO_ROOT/src/compiler/lapis_compiler_lib.cr"
 
@@ -91,12 +91,14 @@ RAW_LLVM_LIBS="$("$LLVM_CONFIG_BIN" --link-static --libs all 2>/dev/null || "$LL
 LLVM_STATIC_LIBS=()
 for tok in $RAW_LLVM_LIBS; do
   case "$tok" in
-    -lPolly|-lPollyISL|-lLLVMWindowsManifest)
+    -lLLVMWindowsManifest)
       continue
       ;;
     -l*)
       libname="${tok#-l}"
-      if [ -f "$LLVM_LIBDIR/lib${libname}.a" ] || [ -f "$LLVM_LIBDIR/lib${libname}${EXT}" ]; then
+      if [ "$UNAME_S" = "Darwin" ] && [ -f "$LLVM_LIBDIR/lib${libname}.a" ]; then
+        LLVM_STATIC_LIBS+=("$LLVM_LIBDIR/lib${libname}.a")
+      elif [ -f "$LLVM_LIBDIR/lib${libname}.a" ] || [ -f "$LLVM_LIBDIR/lib${libname}${EXT}" ]; then
         LLVM_STATIC_LIBS+=("$tok")
       fi
       ;;
@@ -112,6 +114,16 @@ for tok in $LLVM_SYS_LIBS_RAW; do
     -lxml2*|-lzstd*)
       continue
       ;;
+    -lz3*)
+      if [ "$UNAME_S" = "Darwin" ] && command -v brew >/dev/null 2>&1; then
+        Z3_PFX="$(brew --prefix z3 2>/dev/null || true)"
+        if [ -n "$Z3_PFX" ] && [ -f "$Z3_PFX/lib/libz3.a" ]; then
+          LLVM_SYS_LIBS+=("$Z3_PFX/lib/libz3.a")
+          continue
+        fi
+      fi
+      LLVM_SYS_LIBS+=("$tok")
+      ;;
     *)
       LLVM_SYS_LIBS+=("$tok")
       ;;
@@ -126,8 +138,27 @@ _lapis_compiler_init
 _lapis_compiler_build
 _lapis_compiler_lld
 EOF
-  # On macOS, MUST link shared libgc.dylib (never static libgc.a) so all Crystal
-  # modules in one Mach task share a single BoehmGC world-stopper without thread_suspend deadlocks.
+  # On macOS:
+  # 1. MUST link static .a archives for BOTH LLVM and LLD (never mixing static libLLVM*.a with
+  #    shared liblld*.dylib -> libLLVM.dylib, which causes fatal duplicate LLVM global registries!).
+  # 2. MUST link shared libgc.dylib (never static libgc.a) so all Crystal modules in one Mach task
+  #    share a single BoehmGC world-stopper without thread_suspend deadlocks.
+  LLD_DARWIN_LIBS=()
+  BREW_LLD_DIR="$(brew --prefix lld 2>/dev/null || echo /opt/homebrew/opt/lld)"
+  if [ -f "$BREW_LLD_DIR/lib/liblldCommon.a" ]; then
+    LLD_DARWIN_LIBS=(
+      "$BREW_LLD_DIR/lib/liblldELF.a"
+      "$BREW_LLD_DIR/lib/liblldMachO.a"
+      "$BREW_LLD_DIR/lib/liblldWasm.a"
+      "$BREW_LLD_DIR/lib/liblldCommon.a"
+    )
+    MACOS_LLVM_LIBS=("${LLVM_STATIC_LIBS[@]}")
+  else
+    # Fallback if Homebrew only provides shared liblld*.dylib: MUST use shared libLLVM.dylib to match!
+    LLD_DARWIN_LIBS=(-llldELF -llldMachO -llldWasm -llldCommon)
+    MACOS_LLVM_LIBS=("-L$LLVM_LIBDIR" "-Wl,-rpath,$LLVM_LIBDIR" "-lLLVM")
+  fi
+
   GC_BREW_PFX="$(brew --prefix bdw-gc 2>/dev/null || true)"
   GC_RPATH_FLAGS="-Wl,-rpath,@loader_path"
   GC_LIB_ARG="-lgc"
@@ -152,8 +183,8 @@ EOF
     "$BUILD_DIR/lld_bridge.o" \
     "$BUILD_DIR/stdlib_vfs_blob.o" \
     $EXTRA_LIB_DIRS \
-    -llldELF -llldMachO -llldWasm -llldCommon \
-    "${LLVM_STATIC_LIBS[@]}" "${LLVM_SYS_LIBS[@]}" \
+    "${LLD_DARWIN_LIBS[@]}" \
+    "${MACOS_LLVM_LIBS[@]}" "${LLVM_SYS_LIBS[@]}" \
     "$ZSTD_DEP" "$GC_LIB_ARG" "$PCRE_DEP" -liconv -lz -lpthread -ldl -lm
   otool -L "$OUT_LIB"
 else
