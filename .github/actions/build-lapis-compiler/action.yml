@@ -69,6 +69,9 @@ runs:
         $crSrc = Join-Path $env:RUNNER_TEMP "crystal-compiler-src"
         if (Test-Path $crSrc) { Remove-Item -Recurse -Force $crSrc }
         git clone --depth 1 --branch "${{ inputs.crystal-ref }}" "https://github.com/${{ inputs.crystal-repo }}.git" $crSrc
+        Push-Location $crSrc
+        shards install --skip-postinstall
+        Pop-Location
         $env:LAPIS_CRYSTAL_SRC_REPO = $crSrc
         $env:LAPIS_LLVM24_SRC = $sdkDir
         $env:LAPIS_LLVM24_BUILD = "$sdkDir\build"
@@ -93,6 +96,7 @@ runs:
         CR_SRC="$RUNNER_TEMP/crystal-compiler-src"
         rm -rf "$CR_SRC"
         git clone --depth 1 --branch "${{ inputs.crystal-ref }}" "https://github.com/${{ inputs.crystal-repo }}.git" "$CR_SRC"
+        (cd "$CR_SRC" && shards install --skip-postinstall)
         LAPIS_CRYSTAL_SRC_REPO="$CR_SRC" LLVM_CONFIG=llvm-config-24 bash scripts/build_lapis_compiler.sh
         rm -rf "$CR_SRC"
 
@@ -108,6 +112,7 @@ runs:
         CR_SRC="$RUNNER_TEMP/crystal-compiler-src"
         rm -rf "$CR_SRC"
         git clone --depth 1 --branch "${{ inputs.crystal-ref }}" "https://github.com/${{ inputs.crystal-repo }}.git" "$CR_SRC"
+        (cd "$CR_SRC" && shards install --skip-postinstall)
         LAPIS_CRYSTAL_SRC_REPO="$CR_SRC" bash scripts/build_lapis_compiler.sh
         rm -rf "$CR_SRC"
 

@@ -98,8 +98,10 @@ set PATH=$ExtraPath%PATH%
 set CRYSTAL_HAS_WRAPPER=true
 set CRYSTAL_PATH=$CrystalPathVal
 set CRYSTAL_LIBRARY_PATH=$HostRuntimeLibs
+set LLVM_CONFIG=llvm-config-static
 set LLVM_VERSION=24.0.0git
 set LLVM_TARGETS=X86 AArch64 WebAssembly
+set LLVM_LDFLAGS=psapi.lib shell32.lib ole32.lib uuid.lib advapi32.lib ws2_32.lib ntdll.lib
 "$CrystalExe" build --cross-compile --target=x86_64-pc-windows-msvc $OptFlag -D strict_multi_assign -D preview_overload_order -D i_know_what_im_doing -Dwithout_interpreter -Dwithout_libxml2 -Dwithout_openssl -Dwithout_zlib -Dstatic -o "$BuildDir\lapis_compiler_lib.obj" "$RepoRoot\src\compiler\lapis_compiler_lib.cr"
 if errorlevel 1 exit /b 1
 "@ | Set-Content -Path $EmitCrystalBat -Encoding ASCII

@@ -76,16 +76,35 @@ if [ -d "$CRYSTAL_REPO/lib" ]; then
   CRYSTAL_PATH_VAL="$CRYSTAL_REPO/lib:$CRYSTAL_REPO/src"
 fi
 
-echo "[LapisCompiler] Compiling Crystal compiler library object ($("$LLVM_CONFIG_BIN" --version))..."
+LLVM_VER_STR="$("$LLVM_CONFIG_BIN" --version)"
+echo "[LapisCompiler] Compiling Crystal compiler library object (LLVM ${LLVM_VER_STR}: X86, AArch64, WebAssembly)..."
 CRYSTAL_HAS_WRAPPER=true \
 CRYSTAL_PATH="$CRYSTAL_PATH_VAL" \
 LLVM_CONFIG="$LLVM_CONFIG_BIN" \
+LLVM_TARGETS="X86 AArch64 WebAssembly" \
 "$CRYSTAL_BIN" build --cross-compile --no-debug \
   -D strict_multi_assign -D preview_overload_order -D i_know_what_im_doing \
   -Dwithout_interpreter -Dwithout_libxml2 -Dwithout_openssl -Dwithout_zlib \
   -o "$BUILD_DIR/lapis_compiler_lib.o" "$REPO_ROOT/src/compiler/lapis_compiler_lib.cr"
 
-LLVM_STATIC_LIBS="$("$LLVM_CONFIG_BIN" --link-static --libs all 2>/dev/null || "$LLVM_CONFIG_BIN" --libs all)"
+RAW_LLVM_LIBS="$("$LLVM_CONFIG_BIN" --link-static --libs all 2>/dev/null || "$LLVM_CONFIG_BIN" --libs all)"
+LLVM_STATIC_LIBS=()
+for tok in $RAW_LLVM_LIBS; do
+  case "$tok" in
+    -lPolly|-lPollyISL)
+      continue
+      ;;
+    -l*)
+      libname="${tok#-l}"
+      if [ -f "$LLVM_LIBDIR/lib${libname}.a" ] || [ -f "$LLVM_LIBDIR/lib${libname}${EXT}" ]; then
+        LLVM_STATIC_LIBS+=("$tok")
+      fi
+      ;;
+    *)
+      LLVM_STATIC_LIBS+=("$tok")
+      ;;
+  esac
+done
 LLVM_SYS_LIBS="$("$LLVM_CONFIG_BIN" --link-static --system-libs 2>/dev/null || "$LLVM_CONFIG_BIN" --system-libs)"
 
 echo "[LapisCompiler] Linking self-contained $OUT_LIB..."
@@ -115,7 +134,7 @@ EOF
     "$BUILD_DIR/stdlib_vfs_blob.o" \
     $EXTRA_LIB_DIRS \
     -llldCOFF -llldELF -llldMachO -llldMinGW -llldWasm -llldCommon \
-    $LLVM_STATIC_LIBS $LLVM_SYS_LIBS \
+    "${LLVM_STATIC_LIBS[@]}" $LLVM_SYS_LIBS \
     "${RUNTIME_DEPS[@]}" -liconv -lz -lpthread -ldl -lm
 else
   cat > "$BUILD_DIR/exports.map" <<'EOF'
@@ -129,18 +148,25 @@ else
     *;
 };
 EOF
-  # Prefer static PIC archives if available, otherwise link shared and stage runtime .so alongside plugin
-  GC_LINK="-lgc"
-  PCRE_LINK="-lpcre2-8"
-  c++ -shared -Wl,--version-script="$BUILD_DIR/exports.map" -Wl,-Bsymbolic -Wl,--exclude-libs,ALL -Wl,-rpath,'$ORIGIN' \
+  FUSE_LD_FLAG=""
+  if command -v ld.lld-24 >/dev/null 2>&1; then
+    FUSE_LD_FLAG="-fuse-ld=lld-24"
+  elif command -v ld.lld >/dev/null 2>&1; then
+    FUSE_LD_FLAG="-fuse-ld=lld"
+  fi
+
+  c++ -shared $FUSE_LD_FLAG -Wl,--version-script="$BUILD_DIR/exports.map" -Wl,-Bsymbolic -Wl,--exclude-libs,ALL -Wl,-rpath,'$ORIGIN' \
     -o "$OUT_LIB" \
     "$BUILD_DIR/lapis_compiler_lib.o" \
     "$BUILD_DIR/lld_bridge.o" \
     "$BUILD_DIR/stdlib_vfs_blob.o" \
     $EXTRA_LIB_DIRS \
+    -Wl,--start-group \
     -llldCOFF -llldELF -llldMachO -llldMinGW -llldWasm -llldCommon \
-    $LLVM_STATIC_LIBS $LLVM_SYS_LIBS \
-    $GC_LINK $PCRE_LINK -lz -lpthread -ldl -lm
+    "${LLVM_STATIC_LIBS[@]}" \
+    -Wl,--end-group \
+    $LLVM_SYS_LIBS \
+    -lgc -lpcre2-8 -lz -lpthread -ldl -lm
 
   # Stage libgc.so* and libpcre2-8.so* alongside liblapis_compiler.so so clean Linux installs
   # neither require libgc-dev/libpcre2-dev nor external Crystal to run or link user GDExtensions.
