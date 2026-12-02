@@ -304,7 +304,33 @@ MAKE
       def self.detect_standalone_addon(target_dir : Path) : String?
         addons_dir = target_dir.join("addons")
         return nil unless Dir.exists?(addons_dir)
-        return nil if Dir.exists?(addons_dir.join("crystal_integration")) && !File.exists?(target_dir.join("#{target_dir.basename}.gdextension"))
+
+        # 1. Match shard.yml `name:` or folder basename (`succ-cr` -> `succ_cr`) against `addons/<slug>/*.gdextension`
+        candidate_slugs = [target_dir.basename, target_dir.basename.tr("-", "_")]
+        shard_p = target_dir.join("shard.yml")
+        is_explicit_addon_target = false
+        if File.exists?(shard_p)
+          shard_txt = File.read(shard_p) rescue ""
+          if m = shard_txt.match(/^\s*name:\s*["']?([A-Za-z0-9_-]+)["']?/m)
+            candidate_slugs.unshift(m[1].tr("-", "_"))
+            candidate_slugs.unshift(m[1])
+          end
+          is_explicit_addon_target = !!(shard_txt =~ /targets:\s*\r?\n\s*addon:/)
+        end
+        Dir.glob(target_dir.join("*.gdextension").to_s.gsub('\\', '/')).each do |gf|
+          candidate_slugs << Path.new(gf).stem
+        end
+
+        candidate_slugs.uniq.each do |slug|
+          next if slug == "crystal_integration" || slug.empty?
+          sub_dir = addons_dir.join(slug)
+          if Dir.exists?(sub_dir) && !Dir.glob(sub_dir.join("*.gdextension").to_s.gsub('\\', '/')).empty?
+            return slug
+          end
+        end
+
+        # 2. Fallback: if no `addons/crystal_integration` (or `targets: addon:` is set), pick first non-integration addon
+        return nil if Dir.exists?(addons_dir.join("crystal_integration")) && !is_explicit_addon_target
 
         Dir.children(addons_dir).sort.each do |sub|
           next if sub == "crystal_integration"

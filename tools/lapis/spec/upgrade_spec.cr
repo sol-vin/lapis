@@ -83,6 +83,7 @@ CR
     LapisSpecHelper.with_temp_dir("upgrade_addon_test") do |dir|
       addon_proj = dir.join("sample_fx")
       FileUtils.mkdir_p(addon_proj.join("addons/sample_fx"))
+      FileUtils.mkdir_p(addon_proj.join("addons/crystal_integration"))
       FileUtils.mkdir_p(addon_proj.join("src"))
 
       File.write(addon_proj.join("project.godot"), "config_version=5\n[application]\nconfig/name=\"SampleFX\"\n")
