@@ -426,7 +426,10 @@ module Lapis
         end
 
         env = {"CRYSTAL_PATH" => full_crystal_path}
-        use_embedded = ENV["LAPIS_DISABLE_EMBEDDED_COMPILER"]? != "1" && Lapis::EmbeddedCompiler.available?(root.to_s)
+        hint_dir = (host_proj_dir || working_dir).to_s
+        use_embedded = ENV["LAPIS_DISABLE_EMBEDDED_COMPILER"]? != "1" &&
+                       (Lapis::EmbeddedCompiler.available?(hint_dir) || Lapis::EmbeddedCompiler.available?(root.to_s)) &&
+                       (Lapis::EmbeddedCompiler.ensure_loaded!(search_hint: hint_dir) || Lapis::EmbeddedCompiler.ensure_loaded!(search_hint: root.to_s) || !Process.find_executable("crystal"))
 
         Core::Logger.step("Build", "Compiling #{output_path.basename}#{use_embedded ? " (embedded liblapis_compiler)" : ""}...")
         t0 = Time.instant
@@ -459,6 +462,13 @@ module Lapis
             Core::Env::ROOT_DIR.join("lib").to_s,
             "/usr/share/lapis/addons/crystal_integration/bin",
           ]
+          if hp = host_proj_dir
+            lib_dirs << hp.join("bin").to_s
+            lib_dirs << hp.join("bin/lib").to_s
+            lib_dirs << hp.join("addons/crystal_integration/bin").to_s
+            lib_dirs << hp.join("addons/crystal_integration/lib/windows").to_s
+            lib_dirs << hp.join("lib/lapis/rsrc/windows/libs").to_s
+          end
           Core::Env.candidate_runtime_dirs(working_dir).each do |cand_rt|
             lib_dirs << cand_rt.to_s
             lib_dirs << cand_rt.join("lib/windows").to_s
@@ -711,6 +721,10 @@ module Lapis
         FileUtils.mkdir_p(bin_dir) unless Dir.exists?(bin_dir)
         out_lib = bin_dir.join("#{name}.#{ext}")
 
+        if !Core::Env.is_libgodot_repo?(effective_proj)
+          Deps.ensure_bridge_and_plugin(effective_proj, need_plugin: false)
+        end
+
         Core::Logger.step("Addon", "Compiling #{name} -> #{out_lib.basename}...")
         code = compile_binary(
           entry_path: entry_cr,
@@ -745,9 +759,6 @@ module Lapis
         end
 
         # Stage crystal_bridge (when used by .gdextension) and platform CRT/companion DLLs into addon bin/
-        if !Core::Env.is_libgodot_repo?(effective_proj)
-          Deps.ensure_bridge_and_plugin(effective_proj, need_plugin: false)
-        end
         uses_bridge = gdexts.empty? || gdext_text.includes?("crystal_bridge") || gdext_text.includes?("crystal_library_init")
         Deps.run(["-t", bin_dir.to_s, "--addon"])
         if !uses_bridge && !gdexts.empty?

@@ -348,11 +348,16 @@ HELP
                                 elsif Core::Env.linux?
                                   ["libgc.so", "libgc.so.1", "libpcre2-8.so", "libpcre2-8.so.0"]
                                 else
-                                  [] of String
+                                  ["libgc.1.dylib", "libgc.dylib", "libpcre2-8.a"]
                                 end
           ([Core::Env.bridge_file, Core::Env.plugin_file, emb_name] + extra_platform_libs).each do |fn|
             if src_lib = runtime_sources.compact_map { |d| d.join(fn) if File.exists?(d.join(fn)) }.first?
               FileUtils.cp(src_lib.to_s, cache_dir.join(fn).to_s) rescue nil
+              {% if flag?(:darwin) %}
+                if fn != emb_name && fn.ends_with?(".dylib")
+                  FileUtils.cp(src_lib.to_s, install_dir.join(fn).to_s) rescue nil
+                end
+              {% end %}
               {% if flag?(:linux) %}
                 rel_lib_dir = install_dir.parent.join("lib", "lapis")
                 FileUtils.mkdir_p(rel_lib_dir) rescue nil
@@ -366,6 +371,16 @@ HELP
               {% end %}
             end
           end
+          {% if flag?(:darwin) %}
+            runtime_sources.each do |rdir|
+              next unless Dir.exists?(rdir)
+              Dir.each_child(rdir) do |fn|
+                next unless fn.starts_with?("lib") && (fn.ends_with?(".dylib") || fn.ends_with?(".a"))
+                next if fn.in?("libgodot.dylib", "libgame.dylib", "game.dylib")
+                FileUtils.cp(rdir.join(fn).to_s, cache_dir.join(fn).to_s) rescue nil
+              end
+            end
+          {% end %}
           {% if flag?(:windows) %}
             win_libs_src = root.join("rsrc/windows/libs")
             if Dir.exists?(win_libs_src) && (local_app_data = ENV["LOCALAPPDATA"]?) && !local_app_data.empty?

@@ -2422,7 +2422,7 @@ jobs:
       - name: Fix Binary Permissions
         run: |
           mkdir -p bin template/bin
-          for f in lapis game *.dylib; do
+          for f in lapis game *.dylib *.a; do
             if [ -f "$f" ] && [ ! -f "bin/$f" ]; then mv "$f" bin/; fi
           done
           if [ -f "game.dylib" ]; then cp "game.dylib" template/bin/game.dylib; fi

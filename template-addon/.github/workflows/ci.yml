@@ -61,10 +61,11 @@ jobs:
             NEEDS_VLC="true"
           fi
           if [ "${{ runner.os }}" = "Linux" ]; then
-            sudo apt-get update
+            sudo sed -i -E 's|(http://azure\.archive\.ubuntu\.com/ubuntu/?|mirror\+file:/etc/apt/apt-mirrors\.txt)|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
+            sudo apt-get update -qq
             PKGS="lld make g++ libgc-dev wget unzip curl"
-            [ "$NEEDS_VLC" = "true" ] && PKGS="$PKGS libvlc-dev vlc"
-            sudo apt-get install -y $PKGS
+            [ "$NEEDS_VLC" = "true" ] && PKGS="$PKGS libvlc-dev vlc-plugin-base"
+            sudo apt-get install -y --no-install-recommends $PKGS
           elif [ "${{ runner.os }}" = "macOS" ] && [ "$NEEDS_VLC" = "true" ]; then
             brew install --cask vlc || true
             VLC_LIB=$(find /Applications/VLC.app -name "libvlc*.dylib" 2>/dev/null | head -n 1)

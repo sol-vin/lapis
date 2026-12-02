@@ -302,16 +302,72 @@ module Lapis
           copy_versioned_binary(ps, proj_bin.join(plugin_file), expected_ver, force: purged_stale)
         end
 
-        # Also stage embedded compiler & companion runtime shared libs when present in candidate_runtime_dirs
+        # Also stage embedded compiler & companion runtime shared/static libs when present in candidate_runtime_dirs
         emb_name = Core::ToolChecker.embedded_compiler_filename
-        companion_names = [emb_name] + (Core::Env.linux? ? ["libgc.so", "libgc.so.1", "libpcre2-8.so", "libpcre2-8.so.0"] : (Core::Env.windows? ? ["gc.dll", "pcre2-8.dll", "iconv-2.dll", "libz.dll", "yaml.dll", "libffi-8.dll", "libcrypto-4-x64.dll", "libssl-4-x64.dll"] : [] of String))
+        companion_names = [emb_name] + if Core::Env.linux?
+          ["libgc.so", "libgc.so.1", "libpcre2-8.so", "libpcre2-8.so.0"]
+        elsif Core::Env.windows?
+          ["gc.dll", "pcre2-8.dll", "iconv-2.dll", "libz.dll", "yaml.dll", "libffi-8.dll", "libcrypto-4-x64.dll", "libssl-4-x64.dll"]
+        else
+          ["libgc.1.dylib", "libgc.dylib", "libpcre2-8.a"]
+        end
+
+        emb_src_dir : Path? = nil
         companion_names.each do |cname|
           if csrc = cand_dirs.compact_map { |d| p = d.join(cname); p if File.exists?(p) }.first?
+            emb_src_dir = csrc.parent if cname == emb_name
             safe_copy(csrc, proj_bin.join(cname)) if cname != emb_name
             if has_ci_addon
               ci_bin = proj.join("addons/crystal_integration/bin")
               FileUtils.mkdir_p(ci_bin) unless Dir.exists?(ci_bin)
               safe_copy(csrc, ci_bin.join(cname))
+            end
+          end
+        end
+
+        # Copy all companion LLVM/LLD/GC/PCRE2 libraries bundled alongside liblapis_compiler
+        # (such as liblld*.dylib, libLLVM*.dylib, libzstd*.dylib, libz3*.dylib on macOS) so
+        # @rpath / @loader_path dlopen succeeds in isolated standalone projects.
+        if (esrc_dir = emb_src_dir) && Dir.exists?(esrc_dir)
+          if Core::Env.macos?
+            Dir.each_child(esrc_dir) do |fn|
+              next unless fn.starts_with?("lib") && (fn.ends_with?(".dylib") || fn.ends_with?(".a"))
+              next if fn.in?("libgodot.dylib", "libgame.dylib", "game.dylib", "crystal_bridge.dylib", "plugin.dylib")
+              src_f = esrc_dir.join(fn)
+              next unless File.file?(src_f)
+              if has_ci_addon
+                ci_bin = proj.join("addons/crystal_integration/bin")
+                FileUtils.mkdir_p(ci_bin) unless Dir.exists?(ci_bin)
+                safe_copy(src_f, ci_bin.join(fn))
+              else
+                safe_copy(src_f, proj_bin.join(fn))
+              end
+            end
+          elsif Core::Env.linux?
+            Dir.each_child(esrc_dir) do |fn|
+              next unless fn.starts_with?("lib") && (fn.ends_with?(".so") || fn.includes?(".so.") || fn.ends_with?(".a"))
+              next if fn.in?("libgodot.so", "libgame.so", "game.so", "crystal_bridge.so", "plugin.so")
+              src_f = esrc_dir.join(fn)
+              next unless File.file?(src_f)
+              if has_ci_addon
+                ci_bin = proj.join("addons/crystal_integration/bin")
+                FileUtils.mkdir_p(ci_bin) unless Dir.exists?(ci_bin)
+                safe_copy(src_f, ci_bin.join(fn))
+              else
+                safe_copy(src_f, proj_bin.join(fn))
+              end
+            end
+          elsif Core::Env.windows?
+            win_libs_src = [esrc_dir.join("lib/windows"), esrc_dir.parent.join("lib/windows"), esrc_dir.join("lib"), esrc_dir.parent.join("lib")].find do |d|
+              Dir.exists?(d) && File.exists?(d.join("gc.lib"))
+            end
+            if wsrc = win_libs_src
+              target_wlib = has_ci_addon ? proj.join("addons/crystal_integration/lib/windows") : proj_bin.join("lib")
+              FileUtils.mkdir_p(target_wlib) unless Dir.exists?(target_wlib)
+              Dir.each_child(wsrc) do |lf|
+                next unless lf.ends_with?(".lib")
+                safe_copy(wsrc.join(lf), target_wlib.join(lf))
+              end
             end
           end
         end
@@ -531,6 +587,19 @@ HELP
           end
         else
           # Linux / macOS
+          posix_runtime_libs = Core::Env.macos? ? ["libgc.1.dylib", "libgc.dylib", "libpcre2-8.a"] : ["libgc.so", "libgc.so.1", "libpcre2-8.so", "libpcre2-8.so.0"]
+          posix_runtime_libs.each do |rlib|
+            if rsrc = candidate_dirs.compact_map { |d| d.join(rlib) if File.exists?(d.join(rlib)) }.first?
+              if target_bin.nil? && is_repo
+                safe_copy(rsrc, root_bin.join(rlib))
+              end
+              bin_dirs.each do |d|
+                FileUtils.mkdir_p(d) unless Dir.exists?(d)
+                safe_copy(rsrc, d.join(rlib))
+              end
+            end
+          end
+
           unless addon_only
             lib_file = "libgodot.#{Core::Env.dll_ext}"
             libgodot_src = candidate_dirs.compact_map { |d| d.join(lib_file) if File.exists?(d.join(lib_file)) }.first?

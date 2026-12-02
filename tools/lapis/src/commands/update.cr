@@ -154,11 +154,11 @@ HELP
 
           cache_dir = Core::Env.user_runtime_cache_dir(detected_godot_ver || Core::Env::EMBEDDED_REPO_GODOT_VERSION)
           FileUtils.mkdir_p(cache_dir) unless Dir.exists?(cache_dir)
-          Dir.glob(temp_extracted_dir.to_s.gsub('\\', '/') + "/**/*.{dll,so,dylib}").each do |lib_path|
+          Dir.glob(temp_extracted_dir.to_s.gsub('\\', '/') + "/**/*.{dll,so,dylib,a}").each do |lib_path|
             fn = File.basename(lib_path)
             next if fn.starts_with?("game.")
             FileUtils.cp(lib_path, cache_dir.join(fn).to_s) rescue nil
-            File.chmod(cache_dir.join(fn), 0o755) unless Core::Env.windows?
+            File.chmod(cache_dir.join(fn), 0o755) if !Core::Env.windows? && !fn.ends_with?(".a")
             {% if flag?(:windows) %}
               if (local_app_data = ENV["LOCALAPPDATA"]?) && !local_app_data.empty?
                 prog_bin = Path.new(local_app_data).join("Programs", "Lapis", "bin")
@@ -166,6 +166,16 @@ HELP
               end
             {% end %}
           end
+          {% if flag?(:windows) %}
+            win_libs_glob = Dir.glob(temp_extracted_dir.to_s.gsub('\\', '/') + "/**/*.lib")
+            unless win_libs_glob.empty?
+              cache_wlib = cache_dir.join("lib/windows")
+              FileUtils.mkdir_p(cache_wlib) rescue nil
+              win_libs_glob.each do |lp|
+                FileUtils.cp(lp, cache_wlib.join(File.basename(lp)).to_s) rescue nil
+              end
+            end
+          {% end %}
 
           # Clean stale global config.json if its libgodot_path points to an older Godot checkout
           if (cfg = Commands::Install.read_config) && (lp = cfg["libgodot_path"]?) && !lp.empty?
