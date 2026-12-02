@@ -2925,9 +2925,9 @@ jobs:
             curl -fSL --retry 3 "https://github.com/godotengine/godot/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_export_templates.tpz" -o "$EXPORT_TPL_ZIP"
           fi
 
-          # 2. Windows artifacts (zip and exe files)
+          # 2. Windows artifacts (zip and exe files, excluding internal installer stub)
           if [ -d "staging/windows" ]; then
-            find staging/windows -maxdepth 1 \( -name "*.zip" -o -name "*.exe" \) -exec cp {} "$DIST_DIR/" \;
+            find staging/windows -maxdepth 1 \( -name "*.zip" -o -name "*.exe" \) ! -name "lapis_installer_stub.exe" -exec cp {} "$DIST_DIR/" \;
           fi
 
           # 3. Linux artifacts (zip, tar.gz, and deb files)
@@ -2940,45 +2940,27 @@ jobs:
             find staging/macos -maxdepth 1 -name "*.zip" -exec cp {} "$DIST_DIR/" \;
           fi
 
-          # 5. Android artifacts: examples stay a zip, single APKs remain raw APKs!
-          if [ -d "staging/android" ]; then
-            [ -f "staging/android/examples-android-arm64.zip" ] && cp "staging/android/examples-android-arm64.zip" "$DIST_DIR/"
-            [ -f "staging/android/template.apk" ] && cp "staging/android/template.apk" "$DIST_DIR/"
-            [ -f "staging/android/test-suite-android.apk" ] && cp "staging/android/test-suite-android.apk" "$DIST_DIR/"
-            [ -f "staging/android/perf-android.apk" ] && cp "staging/android/perf-android.apk" "$DIST_DIR/"
-          fi
+          # 5. Android verified 16KB ELF APKs (arm64-v8a & x86_64)
+          for apk_name in template-android.apk basic-demo-android.apk; do
+            if [ -f "staging/android/$apk_name" ]; then
+              cp "staging/android/$apk_name" "$DIST_DIR/"
+            elif [ -f "staging/android/bin/android/$apk_name" ]; then
+              cp "staging/android/bin/android/$apk_name" "$DIST_DIR/"
+            fi
+          done
 
-          # 5b. WebAssembly / HTML5 distribution archives
-          if [ -d "staging/wasm" ]; then
-            find staging/wasm -maxdepth 1 -name "*.zip" -exec cp {} "$DIST_DIR/" \;
-          fi
+          # 5b. WebAssembly / HTML5 distribution archives (wasm32)
+          for wasm_zip in template-web.zip perf-web.zip examples-web.zip; do
+            if [ -f "staging/wasm/$wasm_zip" ]; then
+              cp "staging/wasm/$wasm_zip" "$DIST_DIR/"
+            fi
+          done
 
           # 6. Generate cryptographic checksums
           echo "Release Files Prepared:"
           ls -la "$DIST_DIR"
           (cd "$DIST_DIR" && sha256sum * > checksums.txt)
           cat "$DIST_DIR/checksums.txt"
-
-      - name: Sync Release Tags & Manage Release Lifecycle
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG="${{ needs.init-release.outputs.tag_name }}"
-          SERIES="${{ needs.init-release.outputs.series }}"
-          RELEASE_TYPE="${{ needs.init-release.outputs.release_type }}"
-
-          echo "Finalizing release for Tag: $TAG (Type: $RELEASE_TYPE, Series: $SERIES)"
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          # Clobber any existing GitHub Release for this tag (retaining the Git tag) so it is cleanly remade
-          gh release delete "$TAG" --yes 2>/dev/null || true
-
-          # Always ensure the release tag points to the verified commit
-          git tag -f "$TAG" "${{ github.sha }}"
-          git push origin "refs/tags/$TAG" --force
 
       - name: Generate Descriptive Release Notes
         id: notes
@@ -3055,28 +3037,51 @@ jobs:
 
           ### 🌐 Universal & Starter Templates
           - **`godot-crystal-addon.zip`**:
-            Universal Godot editor addon (`addons/crystal_integration`) containing pre-compiled GDExtension loader bridge binaries across Windows, macOS, Linux, and Android.
+            Universal Godot editor addon (`addons/crystal_integration`) containing pre-compiled GDExtension loader bridge binaries across Windows, macOS, Linux, Android, and WebAssembly.
           - **`template-project.zip`**:
-            A clean, ready-to-use Godot project skeleton powered by Crystal. Contains pre-configured scenes, sample nodes (`src/main.cr`), automated specifications (`spec/main_spec.cr`), GDExtension configuration, multi-platform export presets (Windows, macOS, Linux, Android), and pre-wired **GitHub Actions CI/CD workflows** (`.github/workflows/`) for automated testing and multi-platform release deployment.
+            A clean, ready-to-use Godot project skeleton powered by Crystal. Contains pre-configured scenes, sample nodes (`src/main.cr`), automated specifications (`spec/main_spec.cr`), GDExtension configuration, multi-platform export presets (Windows, macOS, Linux, Android, Web), and pre-wired **GitHub Actions CI/CD workflows** (`.github/workflows/`) for automated testing and multi-platform release deployment.
           - **`template-addon-project.zip`**:
             A complete starter template for building and packaging redistributable GDExtension addons and editor plugins in Crystal (`template-addon`). Pre-configured with dual-plugin architecture (`crystal_addon` and embedded `crystal_integration`), pre-compiled bridge binaries, and packaging scripts.
           - **`godot-crystal-export-templates-${GODOT_VER}.zip`**:
-            Official Godot ${GODOT_VER} export templates package ready for Crystal standalone game project distribution across Windows, macOS, and Linux.
+            Official Godot ${GODOT_VER} export templates package ready for Crystal standalone game project distribution across Windows, macOS, Linux, Android, and WebAssembly.
           EOF
 
-          if [ -f "bin/release_dist/template.apk" ]; then
-            cat << 'EOF' >> release_body.md
-
-          ### 📱 Android APKs (arm64-v8a)
-          - **`template.apk`**:
-            Single standalone APK for the starter template project, signed with debug keystore. Install directly via `adb install -r template.apk`.
-          - **`test-suite-android.apk`**:
-            Single standalone APK for the complete LibGodot test suite. Install directly via `adb install -r test-suite-android.apk`.
-          - **`perf-android.apk`**:
-            Single standalone APK for the performance stress benchmark. Install directly via `adb install -r perf-android.apk`.
-          - **`examples-android-arm64.zip`**:
-            Archive of all pre-compiled example showcase game APKs packaged for Android (`arm64-v8a`), including `basic_demo.apk`.
+          if [ -f "bin/release_dist/template-android.apk" ] || [ -f "bin/release_dist/basic-demo-android.apk" ]; then
+            printf '\n          ### 📱 Android APKs (arm64-v8a & x86_64, 16KB ELF)\n' >> release_body.md
+            if [ -f "bin/release_dist/template-android.apk" ]; then
+              cat << 'EOF' >> release_body.md
+          - **`template-android.apk`**:
+            Signed, 16KB page-aligned universal Android APK (`arm64-v8a` & `x86_64`) for the starter template project. Install directly via `adb install -r template-android.apk`.
           EOF
+            fi
+            if [ -f "bin/release_dist/basic-demo-android.apk" ]; then
+              cat << 'EOF' >> release_body.md
+          - **`basic-demo-android.apk`**:
+            Signed, 16KB page-aligned universal Android APK (`arm64-v8a` & `x86_64`) for the Crystal Basic Demo showcase. Install directly via `adb install -r basic-demo-android.apk`.
+          EOF
+            fi
+          fi
+
+          if [ -f "bin/release_dist/template-web.zip" ] || [ -f "bin/release_dist/perf-web.zip" ] || [ -f "bin/release_dist/examples-web.zip" ]; then
+            printf '\n          ### 🕸️ WebAssembly / HTML5 (wasm32)\n' >> release_body.md
+            if [ -f "bin/release_dist/template-web.zip" ]; then
+              cat << 'EOF' >> release_body.md
+          - **`template-web.zip`**:
+            Playable HTML5 / WebGL2 + WebAssembly (`wasm32-unknown-emscripten` `SIDE_MODULE=2`) bundle for the starter template project.
+          EOF
+            fi
+            if [ -f "bin/release_dist/perf-web.zip" ]; then
+              cat << 'EOF' >> release_body.md
+          - **`perf-web.zip`**:
+            Playable HTML5 / WebAssembly performance stress benchmark bundle (`wasm32`).
+          EOF
+            fi
+            if [ -f "bin/release_dist/examples-web.zip" ]; then
+              cat << 'EOF' >> release_body.md
+          - **`examples-web.zip`**:
+            Archive of compiled HTML5 / WebAssembly (`wasm32`) showcase game bundles for all examples.
+          EOF
+            fi
           fi
 
           cat << 'EOF' >> release_body.md
@@ -3152,6 +3157,27 @@ jobs:
             exit 1
           fi
           echo "All release assets and release_body.md entries verified 1-to-1!"
+
+      - name: Sync Release Tags & Manage Release Lifecycle
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ needs.init-release.outputs.tag_name }}"
+          SERIES="${{ needs.init-release.outputs.series }}"
+          RELEASE_TYPE="${{ needs.init-release.outputs.release_type }}"
+
+          echo "Finalizing release for Tag: $TAG (Type: $RELEASE_TYPE, Series: $SERIES)"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Clobber any existing GitHub Release for this tag (retaining the Git tag) so it is cleanly remade
+          gh release delete "$TAG" --yes 2>/dev/null || true
+
+          # Always ensure the release tag points to the verified commit
+          git tag -f "$TAG" "${{ github.sha }}"
+          git push origin "refs/tags/$TAG" --force
 
       - name: Publish All Release Assets Once
         uses: softprops/action-gh-release@v2
