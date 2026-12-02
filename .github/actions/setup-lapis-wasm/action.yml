@@ -120,9 +120,9 @@ runs:
       uses: actions/cache@v4
       with:
         path: ~/.cache/lapis/crystal-wasm
-        key: lapis-crystal-wasm-${{ runner.os }}-llvm-${{ steps.meta.outputs.llvm_ver }}-${{ steps.meta.outputs.crystal_sha }}
+        key: lapis-crystal-wasm-${{ runner.os }}-llvm-${{ steps.meta.outputs.llvm_ver }}-rel-${{ steps.meta.outputs.crystal_sha }}
         restore-keys: |
-          lapis-crystal-wasm-${{ runner.os }}-llvm-${{ steps.meta.outputs.llvm_ver }}-
+          lapis-crystal-wasm-${{ runner.os }}-llvm-${{ steps.meta.outputs.llvm_ver }}-rel-
 
     - name: Build or Verify WASM-Capable Crystal Compiler
       id: crystal-wasm
@@ -134,10 +134,11 @@ runs:
 
         NEED_BUILD="true"
         if [ -x "$CACHE_DIR/crystal" ] && [ -d "$CACHE_DIR/src" ]; then
-          if "$CACHE_DIR/crystal" --version 2>/dev/null | grep -q "LLVM: 24"; then
+          VER_OUT="$("$CACHE_DIR/crystal" --version 2>/dev/null || true)"
+          if echo "$VER_OUT" | grep -q "LLVM: 24" && ! echo "$VER_OUT" | grep -q "not built in release mode"; then
             if [ -f "$CACHE_DIR/.commit_sha" ] && [ "$(cat "$CACHE_DIR/.commit_sha")" = "${{ steps.meta.outputs.crystal_sha }}" ]; then
               NEED_BUILD="false"
-              echo "Restored cached WASM-capable Crystal compiler ($CACHE_DIR/crystal)"
+              echo "Restored cached release WASM-capable Crystal compiler ($CACHE_DIR/crystal)"
             fi
           fi
         fi
@@ -155,9 +156,9 @@ runs:
         if [ "$NEED_BUILD" = "true" ]; then
           SRC_TMP="$RUNNER_TEMP/crystal-wasm-src"
           rm -rf "$SRC_TMP"
-          echo "Building ${{ steps.meta.outputs.crystal_repo }} (${{ steps.meta.outputs.crystal_ref }}) against LLVM 24..."
+          echo "Building ${{ steps.meta.outputs.crystal_repo }} (${{ steps.meta.outputs.crystal_ref }}, release=1) against LLVM 24..."
           git clone --depth 1 --branch "${{ steps.meta.outputs.crystal_ref }}" "https://github.com/${{ steps.meta.outputs.crystal_repo }}.git" "$SRC_TMP"
-          make -C "$SRC_TMP" crystal LLVM_CONFIG=llvm-config-24 -j"$(nproc)"
+          make -C "$SRC_TMP" crystal release=1 LLVM_CONFIG=llvm-config-24 -j"$(nproc)"
           rm -rf "$CACHE_DIR/src" "$CACHE_DIR/crystal"
           cp "$SRC_TMP/.build/crystal" "$CACHE_DIR/crystal"
           chmod +x "$CACHE_DIR/crystal"

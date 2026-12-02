@@ -177,6 +177,50 @@ module Lapis
 
         start_time = ::Time.instant
         Logger.debug("Capturing: #{command} #{actual_args.join(" ")}")
+        if Path.new(command).stem.downcase == "adb"
+          first_arg = actual_args.first? || ""
+          if first_arg != "start-server" && first_arg != "kill-server"
+            begin
+              Process.run(
+                command: command,
+                args: ["start-server"],
+                env: proc_env,
+                chdir: chdir,
+                input: Process::Redirect::Close,
+                output: Process::Redirect::Close,
+                error: Process::Redirect::Close
+              )
+            rescue
+            end
+          end
+          out_tmp = File.tempfile("lapis_adb_out", ".log")
+          err_tmp = File.tempfile("lapis_adb_err", ".log")
+          begin
+            status = Process.run(
+              command: command,
+              args: actual_args,
+              env: proc_env,
+              chdir: chdir,
+              input: Process::Redirect::Close,
+              output: out_tmp,
+              error: err_tmp
+            )
+            out_tmp.close
+            err_tmp.close
+            out_str = File.read(out_tmp.path) rescue ""
+            err_str = File.read(err_tmp.path) rescue ""
+            duration_ms = (::Time.instant - start_time).total_milliseconds
+            exit_code = status.normal_exit? ? status.exit_code : -1
+            Logger.trace("Process", "Captured #{Path.new(command).basename} -> exit #{exit_code} (#{duration_ms.round(1)}ms)")
+            return {status: status, output: out_str, error: err_str}
+          ensure
+            out_tmp.close rescue nil
+            err_tmp.close rescue nil
+            File.delete(out_tmp.path) rescue nil
+            File.delete(err_tmp.path) rescue nil
+          end
+        end
+
         stdout = IO::Memory.new
         stderr = IO::Memory.new
         status = Process.run(

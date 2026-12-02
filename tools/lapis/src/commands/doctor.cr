@@ -420,27 +420,32 @@ HELP
         end
 
         if adb_bin = android_tc.adb_bin
-          adb_out = Core::ProcessRunner.capture(adb_bin, ["devices", "-l"])[:output] rescue ""
-          adb_entries = Commands::Editor.parse_adb_devices(adb_out)
-          online_usb = adb_entries.select { |e| e.state == "device" && !e.is_emulator }
-          online_emu = adb_entries.select { |e| e.state == "device" && e.is_emulator }
-          unauth_usb = adb_entries.select { |e| e.state == "unauthorized" || e.state == "authorizing" }
-          if !online_usb.empty?
-            desc = online_usb.map { |e| e.model.empty? ? e.serial : "#{e.model} (#{e.serial})" }.join(", ")
-            items << CheckItem.new("Android ADB Devices", :pass, "USB-C hardware online: #{desc}")
-          elsif !unauth_usb.empty?
-            desc = unauth_usb.map { |e| e.model.empty? ? "#{e.serial} [#{e.state}]" : "#{e.model} (#{e.serial}) [#{e.state}]" }.join(", ")
-            items << CheckItem.new(
-              "Android ADB Devices",
-              :warn,
-              "Connected USB device awaiting authorization: #{desc}",
-              "Unlock phone, disable Samsung Auto Blocker (Settings -> Security), and tap 'Allow' on USB debugging prompt."
-            )
-          elsif !online_emu.empty?
-            desc = online_emu.map { |e| e.model.empty? ? e.serial : "#{e.model} (#{e.serial})" }.join(", ")
-            items << CheckItem.new("Android ADB Devices", :pass, "Emulator online: #{desc}")
+          skip_adb_probe = ENV["LAPIS_SKIP_ADB_PROBE"]? == "1" || (ENV["CI"]? == "true" && ENV["LAPIS_ALLOW_CI_ADB"]? != "1")
+          if skip_adb_probe
+            items << CheckItem.new("Android ADB Devices", :info, "ADB ready (#{File.basename(adb_bin)}); live USB probe skipped in headless CI")
           else
-            items << CheckItem.new("Android ADB Devices", :info, "ADB ready (#{File.basename(adb_bin)}); no USB phone or emulator currently attached")
+            adb_out = Core::ProcessRunner.capture(adb_bin, ["devices", "-l"])[:output] rescue ""
+            adb_entries = Commands::Editor.parse_adb_devices(adb_out)
+            online_usb = adb_entries.select { |e| e.state == "device" && !e.is_emulator }
+            online_emu = adb_entries.select { |e| e.state == "device" && e.is_emulator }
+            unauth_usb = adb_entries.select { |e| e.state == "unauthorized" || e.state == "authorizing" }
+            if !online_usb.empty?
+              desc = online_usb.map { |e| e.model.empty? ? e.serial : "#{e.model} (#{e.serial})" }.join(", ")
+              items << CheckItem.new("Android ADB Devices", :pass, "USB-C hardware online: #{desc}")
+            elsif !unauth_usb.empty?
+              desc = unauth_usb.map { |e| e.model.empty? ? "#{e.serial} [#{e.state}]" : "#{e.model} (#{e.serial}) [#{e.state}]" }.join(", ")
+              items << CheckItem.new(
+                "Android ADB Devices",
+                :warn,
+                "Connected USB device awaiting authorization: #{desc}",
+                "Unlock phone, disable Samsung Auto Blocker (Settings -> Security), and tap 'Allow' on USB debugging prompt."
+              )
+            elsif !online_emu.empty?
+              desc = online_emu.map { |e| e.model.empty? ? e.serial : "#{e.model} (#{e.serial})" }.join(", ")
+              items << CheckItem.new("Android ADB Devices", :pass, "Emulator online: #{desc}")
+            else
+              items << CheckItem.new("Android ADB Devices", :info, "ADB ready (#{File.basename(adb_bin)}); no USB phone or emulator currently attached")
+            end
           end
         end
 

@@ -1167,6 +1167,23 @@ module Lapis
           end
         end
         File.write(gdext, updated) if updated != content
+
+        # In unified multi-addon game projects (using crystal_integration/crystal.gdextension),
+        # strip web.* entries from secondary Crystal addon .gdextension manifests (even if prebuilt
+        # bin/web/game.wasm exists) so Godot Web export never fails or collides on duplicate game.wasm.
+        if standalone_gdext.nil? && addon_subfolder.nil? && Dir.exists?(proj_dir.join("addons"))
+          Dir.children(proj_dir.join("addons")).each do |sub_name|
+            next if sub_name == "crystal_integration"
+            sub_dir = proj_dir.join("addons", sub_name)
+            next unless Dir.exists?(sub_dir)
+            Dir.glob(sub_dir.join("*.gdextension").to_s.gsub('\\', '/')).each do |sub_gdext|
+              sub_txt = File.read(sub_gdext) rescue ""
+              next unless sub_txt.includes?("crystal_library_init") || sub_txt.includes?("res://addons/#{sub_name}/bin/web/")
+              cleaned = sub_txt.gsub(/^\s*web\.[a-zA-Z0-9_.]+\s*=\s*"[^"]*"\s*\r?\n?/m, "")
+              File.write(sub_gdext, cleaned) if cleaned != sub_txt
+            end
+          end
+        end
       rescue
       end
 
@@ -1538,9 +1555,18 @@ module Lapis
         t0 = Time.instant
         Core::Logger.step("WebBuild", "Cross-compiling #{proj_dir.basename} -> wasm32-unknown-emscripten (#{threads ? "threads" : "nothreads"}#{release ? ", release" : ""})...")
         File.delete(obj_file) if File.exists?(obj_file)
-        cr_status = Core::ProcessRunner.run(crystal_bin, cr_args, env: child_env, chdir: proj_dir.to_s)
+        cr_status = if Core::Env.linux? && File.exists?("/bin/sh")
+                      Core::ProcessRunner.run(
+                        "/bin/sh",
+                        ["-c", "ulimit -s 65536 2>/dev/null || true; exec \"$@\"", "--", crystal_bin] + cr_args,
+                        env: child_env,
+                        chdir: proj_dir.to_s
+                      )
+                    else
+                      Core::ProcessRunner.run(crystal_bin, cr_args, env: child_env, chdir: proj_dir.to_s)
+                    end
         unless cr_status.success? && File.exists?(obj_file)
-          Core::Logger.error("Crystal wasm32 cross-compilation failed.")
+          Core::Logger.error("Crystal wasm32 cross-compilation failed (exit #{cr_status.exit_code? || -1}, reason: #{cr_status.exit_reason}).")
           return cr_status.exit_code? || 1
         end
 
@@ -1728,6 +1754,23 @@ module Lapis
           end
         end
         File.write(gdext, updated) if updated != content
+
+        # In unified multi-addon game projects (using crystal_integration/crystal.gdextension),
+        # strip android.* entries from secondary Crystal addon .gdextension manifests (even if prebuilt
+        # bin/android/*/libgame.so exists) so Godot Android export never collides on duplicate libgame.so.
+        if standalone_gdext.nil? && addon_subfolder.nil? && Dir.exists?(proj_dir.join("addons"))
+          Dir.children(proj_dir.join("addons")).each do |sub_name|
+            next if sub_name == "crystal_integration"
+            sub_dir = proj_dir.join("addons", sub_name)
+            next unless Dir.exists?(sub_dir)
+            Dir.glob(sub_dir.join("*.gdextension").to_s.gsub('\\', '/')).each do |sub_gdext|
+              sub_txt = File.read(sub_gdext) rescue ""
+              next unless sub_txt.includes?("crystal_library_init") || sub_txt.includes?("res://addons/#{sub_name}/bin/android/")
+              cleaned = sub_txt.gsub(/^\s*android\.[a-zA-Z0-9_.]+\s*=\s*"[^"]*"\s*\r?\n?/m, "")
+              File.write(sub_gdext, cleaned) if cleaned != sub_txt
+            end
+          end
+        end
       rescue
       end
 
@@ -2167,9 +2210,18 @@ module Lapis
                 return emb_res.exit_code
               end
             else
-              cr_status = Core::ProcessRunner.run(crystal_bin.not_nil!, cr_args, env: child_env, chdir: proj_dir.to_s)
+              cr_status = if Core::Env.linux? && File.exists?("/bin/sh")
+                            Core::ProcessRunner.run(
+                              "/bin/sh",
+                              ["-c", "ulimit -s 65536 2>/dev/null || true; exec \"$@\"", "--", crystal_bin.not_nil!] + cr_args,
+                              env: child_env,
+                              chdir: proj_dir.to_s
+                            )
+                          else
+                            Core::ProcessRunner.run(crystal_bin.not_nil!, cr_args, env: child_env, chdir: proj_dir.to_s)
+                          end
               unless cr_status.success? && File.exists?(obj_file)
-                Core::Logger.error("Crystal #{target_triple} cross-compilation failed.")
+                Core::Logger.error("Crystal #{target_triple} cross-compilation failed (exit #{cr_status.exit_code? || -1}, reason: #{cr_status.exit_reason}).")
                 return cr_status.exit_code? || 1
               end
             end
@@ -2317,9 +2369,7 @@ module Lapis
         if force || !File.exists?(bridge_out) || (File.exists?(bridge_cpp) && File.info(bridge_cpp).modification_time > File.info(bridge_out).modification_time)
           cxx = Core::Env.macos? ? (Process.find_executable("clang++") || "clang++") : (Process.find_executable("g++") || Process.find_executable("clang++"))
           if cxx
-            cxx_args = Core::Env.macos? ? ["-dynamiclib", "-std=c++17", "-O2", "-fPIC", "-Irsrc", "-Isrc/bridge"] :
-                       Core::Env.windows? ? ["-shared", "-std=c++17", "-O2", "-g", "-Irsrc", "-Isrc/bridge", "-static", "-static-libgcc", "-static-libstdc++"] :
-                       ["-shared", "-std=c++17", "-O2", "-fPIC", "-Irsrc", "-Isrc/bridge"]
+            cxx_args = Core::Env.macos? ? ["-dynamiclib", "-std=c++17", "-O2", "-fPIC", "-Irsrc", "-Isrc/bridge"] : Core::Env.windows? ? ["-shared", "-std=c++17", "-O2", "-g", "-Irsrc", "-Isrc/bridge", "-static", "-static-libgcc", "-static-libstdc++"] : ["-shared", "-std=c++17", "-O2", "-fPIC", "-Irsrc", "-Isrc/bridge"]
             cxx_args += ["-DLIBGODOT_RELEASE=1", "-DNDEBUG"] if release
             cxx_args += [bridge_cpp.to_s, "-o", bridge_out.to_s]
             Core::Logger.step("Bridge", "Compiling GDExtension bridge #{bridge_out.basename}...")

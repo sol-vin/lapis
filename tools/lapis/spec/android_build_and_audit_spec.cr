@@ -473,5 +473,39 @@ describe "Lapis Android Cross-Compilation, 16KB ELF Verifier & APK Audit" do
         end
       end
     end
+
+    it "strips unbuilt web.* and android.* entries from secondary Crystal sub-addon manifests in unified game projects" do
+      LapisSpecHelper.with_temp_dir("unified_subaddon_gdext_spec") do |proj|
+        ci_dir = proj.join("addons/crystal_integration")
+        sub_dir = proj.join("addons/diorite")
+        FileUtils.mkdir_p(ci_dir)
+        FileUtils.mkdir_p(sub_dir)
+        File.write(ci_dir.join("crystal.gdextension"), "[configuration]\nentry_symbol = \"crystal_library_init\"\n\n[libraries]\nwindows.debug.x86_64 = \"res://addons/crystal_integration/bin/crystal_bridge.dll\"\n")
+        File.write(
+          sub_dir.join("diorite.gdextension"),
+          <<-GDEXT
+          [configuration]
+          entry_symbol = "crystal_library_init"
+
+          [libraries]
+          windows.debug.x86_64 = "res://addons/diorite/bin/crystal_bridge.dll"
+          android.release.arm64 = "res://addons/diorite/bin/android/arm64-v8a/libgame.so"
+          web.release.wasm32 = "res://addons/diorite/bin/web/game.wasm"
+          GDEXT
+        )
+
+        Lapis::Commands::Build.ensure_web_gdextension(proj)
+        Lapis::Commands::Build.ensure_android_gdextension(proj)
+
+        ci_txt = File.read(ci_dir.join("crystal.gdextension"))
+        ci_txt.should contain("web.release.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"")
+        ci_txt.should contain("android.release.arm64 = \"res://addons/crystal_integration/bin/android/arm64-v8a/libgame.so\"")
+
+        sub_txt = File.read(sub_dir.join("diorite.gdextension"))
+        sub_txt.should contain("windows.debug.x86_64 = \"res://addons/diorite/bin/crystal_bridge.dll\"")
+        sub_txt.should_not contain("res://addons/diorite/bin/web/game.wasm")
+        sub_txt.should_not contain("res://addons/diorite/bin/android/arm64-v8a/libgame.so")
+      end
+    end
   end
 end

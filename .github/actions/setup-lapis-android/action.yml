@@ -137,9 +137,9 @@ runs:
       uses: actions/cache@v4
       with:
         path: ~/.cache/lapis/crystal-wasm
-        key: lapis-crystal-wasm-${{ runner.os }}-llvm-${{ steps.meta.outputs.llvm_ver }}-${{ steps.meta.outputs.crystal_sha }}
+        key: lapis-crystal-wasm-${{ runner.os }}-llvm-${{ steps.meta.outputs.llvm_ver }}-rel-${{ steps.meta.outputs.crystal_sha }}
         restore-keys: |
-          lapis-crystal-wasm-${{ runner.os }}-llvm-${{ steps.meta.outputs.llvm_ver }}-
+          lapis-crystal-wasm-${{ runner.os }}-llvm-${{ steps.meta.outputs.llvm_ver }}-rel-
 
     - name: Build or Verify Unified LLVM 24 Crystal Compiler
       id: crystal-android
@@ -151,10 +151,11 @@ runs:
 
         NEED_BUILD="true"
         if [ -x "$CACHE_DIR/crystal" ] && [ -d "$CACHE_DIR/src/lib_c/x86_64-android" ]; then
-          if "$CACHE_DIR/crystal" --version 2>/dev/null | grep -q "LLVM: 24"; then
+          VER_OUT="$("$CACHE_DIR/crystal" --version 2>/dev/null || true)"
+          if echo "$VER_OUT" | grep -q "LLVM: 24" && ! echo "$VER_OUT" | grep -q "not built in release mode"; then
             if [ -f "$CACHE_DIR/.commit_sha" ] && [ "$(cat "$CACHE_DIR/.commit_sha")" = "${{ steps.meta.outputs.crystal_sha }}" ]; then
               NEED_BUILD="false"
-              echo "Restored cached unified LLVM 24 Crystal compiler ($CACHE_DIR/crystal)"
+              echo "Restored cached release unified LLVM 24 Crystal compiler ($CACHE_DIR/crystal)"
             fi
           fi
         fi
@@ -173,7 +174,7 @@ runs:
           SRC_TMP="$RUNNER_TEMP/crystal-android-src"
           rm -rf "$SRC_TMP"
           git clone --depth 1 --branch "${{ steps.meta.outputs.crystal_ref }}" "https://github.com/${{ steps.meta.outputs.crystal_repo }}.git" "$SRC_TMP"
-          make -C "$SRC_TMP" crystal LLVM_CONFIG=llvm-config-24 -j"$(nproc)"
+          make -C "$SRC_TMP" crystal release=1 LLVM_CONFIG=llvm-config-24 -j"$(nproc)"
           rm -rf "$CACHE_DIR/src" "$CACHE_DIR/crystal"
           cp "$SRC_TMP/.build/crystal" "$CACHE_DIR/crystal"
           chmod +x "$CACHE_DIR/crystal"

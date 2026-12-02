@@ -1177,6 +1177,13 @@ jobs:
           name: release-macos-artifacts
           path: staging/macos
 
+      - name: Download Android Artifacts
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: release-android-artifacts
+          path: staging/android
+
       - name: Download WebAssembly Artifacts
         continue-on-error: true
         uses: actions/download-artifact@v4
@@ -1192,6 +1199,7 @@ jobs:
           [ -d "staging/windows" ] && cp -r staging/windows/* "$DIST_DIR/" 2>/dev/null || true
           [ -d "staging/linux" ] && cp -r staging/linux/* "$DIST_DIR/" 2>/dev/null || true
           [ -d "staging/macos" ] && cp -r staging/macos/* "$DIST_DIR/" 2>/dev/null || true
+          [ -d "staging/android" ] && find staging/android -maxdepth 2 -name "*.apk" -exec cp -f {} "$DIST_DIR/" \; 2>/dev/null || true
           [ -d "staging/web" ] && cp -r staging/web/* "$DIST_DIR/" 2>/dev/null || true
 
           echo "Release Assets Staged:"
@@ -1278,9 +1286,6 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     permissions:
       contents: read
       pages: write
@@ -1418,13 +1423,27 @@ jobs:
             echo "<html><head><title>${{ needs.init-release.outputs.game_name }} Documentation</title></head><body><h1>${{ needs.init-release.outputs.game_name }} Game Documentation</h1><p>API documentation generated automatically via Crystal and Lapis.</p></body></html>" > docs/index.html
           fi
 
+      - name: Check GitHub Pages Availability
+        id: check-pages
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/pages" >/dev/null 2>&1; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Upload Pages Artifact
+        if: steps.check-pages.outputs.enabled == 'true'
         continue-on-error: true
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./docs
 
       - name: Deploy to GitHub Pages
+        if: steps.check-pages.outputs.enabled == 'true'
         id: deployment
         continue-on-error: true
         uses: actions/deploy-pages@v4
