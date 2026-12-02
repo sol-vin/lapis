@@ -1,6 +1,7 @@
 require "../core/env"
 require "../core/logger"
 require "../core/process_runner"
+require "../core/crystal_toolchain"
 require "http/server"
 require "socket"
 require "file_utils"
@@ -60,16 +61,20 @@ module Lapis
           probe_env["PATH"] = "#{ldir}#{sep}#{ENV["PATH"]? || ""}"
         end
 
+        active_prov = Core::CrystalToolchain.active_config
         crystal_candidates.uniq.each do |cand|
           next unless File.exists?(cand)
           ver_res = Core::ProcessRunner.capture(cand, ["--version"], env: probe_env)
           next unless ver_res[:status].success?
           out = ver_res[:output]
+          c_path = Path.new(cand).expand
+          repo_dir = c_path.parent.basename == ".build" ? c_path.parent.parent : c_path.parent
+          cap_rep = Core::CrystalToolchain.probe_capabilities(nil, repo_dir, probe_env)
           if out =~ /LLVM:\s*(\d+)/
             llvm_major = $1.to_i? || 0
-            next if llvm_major < 24
+            next if llvm_major < active_prov.llvm_major && !cap_rep.wasm_ready?
           end
-          resolved_crystal = Path.new(cand).expand.to_s
+          resolved_crystal = c_path.to_s
           if (env_std = ENV["CRYSTAL_WASM_PATH"]?) && !env_std.empty?
             resolved_stdlib = env_std
           else

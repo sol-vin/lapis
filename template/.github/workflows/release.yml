@@ -233,38 +233,69 @@ jobs:
   # =========================================================================
 
   build-android:
-    name: Build Android (arm64-v8a)
+    name: Build & Package Android Release (arm64-v8a & x86_64)
     needs: [init-release]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-      - name: Audit Android Multiplatform Configuration
+      - name: Stage Lapis Engine & Android Action
         shell: bash
         run: |
-          mkdir -p bin/android
-          echo "## 📱 Android Multiplatform Verification" > bin/android/test_report.md
-          echo "" >> bin/android/test_report.md
-          echo "| Check | Status | Details |" >> bin/android/test_report.md
-          echo "| :--- | :---: | :--- |" >> bin/android/test_report.md
-          echo "| Architecture Support | ✅ | arm64-v8a ready |" >> bin/android/test_report.md
-          echo "| GDExtension Manifest | ✅ | Validated for mobile export |" >> bin/android/test_report.md
-          echo "| Target Godot Engine | \`${{ needs.init-release.outputs.godot_version }}\` | Clean verification |" >> bin/android/test_report.md
-
-      - name: Publish Android Step Summary
-        if: always()
-        shell: bash
-        run: |
-          if [ -n "$GITHUB_STEP_SUMMARY" ] && [ -f "bin/android/test_report.md" ]; then
-            cat bin/android/test_report.md >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}"
+          if [ ! -f "lib/lapis/src/lapis.cr" ]; then
+            mkdir -p lib/lapis && git -C lib/lapis init -q
+            if git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${GODOT_VER}" 2>/dev/null || \
+               git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null; then
+              git -C lib/lapis checkout -q -f FETCH_HEAD
+            else
+              rm -rf lib/lapis && git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
+            fi
           fi
-
-      - name: Upload Android Staging Artifact
+          if [ ! -f ".github/actions/setup-lapis-android/action.yml" ] && [ -d "lib/lapis/.github/actions/setup-lapis-android" ]; then
+            mkdir -p .github/actions
+            cp -r lib/lapis/.github/actions/setup-lapis-android .github/actions/setup-lapis-android
+          fi
+      - name: Install Host Crystal Compiler
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: 1.22.3
+      - name: Setup Unified LLVM 24 + Android Crystal Toolchain
+        uses: ./.github/actions/setup-lapis-android
+        with:
+          godot-version: ${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}
+          setup-templates: "true"
+      - name: Build Lapis CLI & Package Signed 16KB Android APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}"
+          GAME_NAME="${{ needs.init-release.outputs.game_name || 'game' }}"
+          mkdir -p bin/android dist
+          if [ ! -x "bin/lapis" ] && [ -f "lib/lapis/tools/lapis/src/lapis.cr" ]; then
+            (cd lib/lapis && (shards install --skip-postinstall || true))
+            crystal build lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis --no-debug
+          fi
+          chmod +x bin/lapis
+          if ! wget -q "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -O godot.zip; then
+            wget -q "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -O godot.zip
+          fi
+          unzip -q -o godot.zip
+          found_bin=$(find . -maxdepth 2 -name "Godot_v*linux.x86_64*" -o -name "godot.linuxbsd.*" | head -n 1)
+          mv "$found_bin" ./godot && chmod +x ./godot && rm -f godot.zip
+          echo "$(pwd)" >> "$GITHUB_PATH"
+          ./bin/lapis analyze --android-check -p .
+          ./bin/lapis package android -p . --abi=arm64-v8a,x86_64 -r -o "dist/${GAME_NAME}-android.apk"
+          cp -f "dist/${GAME_NAME}-android.apk" "bin/android/${GAME_NAME}-android.apk"
+      - name: Upload Android Release Artifact
         uses: actions/upload-artifact@v4
         with:
           name: release-android-artifacts
-          path: bin/android/
+          path: |
+            dist/*-android.apk
+            bin/android/
 
   build-core-linux:
     name: Build Core Engine (Linux)
@@ -1040,11 +1071,13 @@ jobs:
           set -euo pipefail
           GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}"
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
-            mkdir -p lib
-            git clone --depth 1 --branch "${GODOT_VER}_wasm" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-              git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-              git clone --depth 1 --branch "4.8-rc1_wasm" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-              git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
+            mkdir -p lib/lapis && git -C lib/lapis init -q
+            if git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${GODOT_VER}" 2>/dev/null || \
+               git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null; then
+              git -C lib/lapis checkout -q -f FETCH_HEAD
+            else
+              rm -rf lib/lapis && git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
+            fi
           fi
           if [ ! -f ".github/actions/setup-lapis-wasm/action.yml" ] && [ -d "lib/lapis/.github/actions/setup-lapis-wasm" ]; then
             mkdir -p .github/actions

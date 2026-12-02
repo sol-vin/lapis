@@ -161,10 +161,22 @@ inline void bridge_get_gc_signals(int *out_suspend, int *out_restart) {
     snprintf(next_buf, sizeof(next_buf), "%d", offset + 1);
     setenv(env_key, next_buf, 1);
 
-    // Boehm GC default starts at SIGRTMIN + 6.
-    // Allocate distinct pairs of real-time signals for each loaded Crystal module
-    // to prevent signal handler overwrites and delivery failures.
-    int base = rt_min + 6 + (offset * 2);
+    // Boehm GC default starts at SIGRTMIN + 6 on glibc (or SIGRTMIN + 2 on Android Bionic,
+    // where Bionic already offsets SIGRTMIN=40 above internal pthread signals 32..39).
+    // Reserve slots 0..1 permanently (for libplugin.so & liblapis_compiler.so) and wrap
+    // hot-reload offsets >= 2 modularly within [slot 2 .. max_slot] so 100+ hot-reloads
+    // never exhaust SIGRTMAX or clobber plugin/compiler GC handlers.
+#if defined(__ANDROID__) || defined(ANDROID)
+    int first_base = rt_min + 2;
+#else
+    int first_base = rt_min + 6;
+#endif
+    int max_slots = (rt_max - first_base + 1) / 2;
+    int slot = offset;
+    if (max_slots > 2 && slot >= max_slots) {
+        slot = 2 + ((slot - 2) % (max_slots - 2));
+    }
+    int base = first_base + (slot * 2);
     if (base + 1 <= rt_max) {
         *out_suspend = base;
         *out_restart = base + 1;

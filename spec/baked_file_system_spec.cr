@@ -19,6 +19,7 @@ puts "  ✓ Total baked files: #{files.size}"
 
 required_assets = [
   "godot-version.yml",
+  "crystal-toolchain.yml",
   "shard.yml",
   "template/project.godot",
   "template/logo.png",

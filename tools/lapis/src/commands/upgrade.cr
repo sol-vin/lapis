@@ -13,27 +13,308 @@ module Lapis
     module Upgrade
       def self.print_help
         puts <<-HELP
-\e[35m=== Lapis: Project Upgrade Manager ===\e[0m
+\e[35m=== Lapis: Project & Addon Upgrade Manager ===\e[0m
 
 Usage:
   lapis upgrade [options]
 
-Upgrades an existing Godot + Crystal project to the latest Lapis version.
-Refreshes embedded engine bindings in lib/lapis, updates GDExtension manifests,
-synchronizes runtime DLLs, migrates shard.yml dependencies, and verifies configs.
+Upgrades an existing Godot + Crystal game project or addon to the latest Lapis version.
+Refreshes embedded engine bindings, backfills Android (arm64-v8a & x86_64 + Android Editor)
+and WebAssembly (wasm32) GDExtension & export targets, updates Makefiles, and optionally
+synchronizes multiplatform CI/Release GitHub Actions workflows.
 
 Options:
-  -p, --path=PATH       Target Godot project directory (default: current directory)
-  -f, --force           Force overwrite of existing files even if up to date
-  --dry-run             Display upgrade actions without modifying files
-  -v, --verbose         Enable verbose logging
-  -h, --help            Show this help screen
+  -p, --path=PATH         Target Godot project or addon directory (default: current directory)
+  --targets-only          Only backfill .gdextension, export_presets.cfg, and Makefile Web/Android targets
+  --keep-remote-shard     Keep 'github: sol-vin/lapis' (updated to branch: 4.8-rc1) in shard.yml
+  --workflows             Refresh .github/workflows/{ci,release}.yml with WebAssembly & Android CI jobs
+  -f, --force             Force overwrite of existing template/workflow files
+  --dry-run               Display upgrade actions without modifying files
+  -v, --verbose           Enable verbose logging
+  -h, --help              Show this help screen
 
 Examples:
   lapis upgrade
   lapis upgrade -p path/to/my_game
-  lapis upgrade --force
+  lapis upgrade --keep-remote-shard --workflows
+  lapis upgrade --targets-only
 HELP
+      end
+
+      # Idempotently ensures a `.gdextension` manifest contains Android (arm64-v8a & x86_64,
+      # plus `android.editor.*`) and WebAssembly (`wasm32`, single & threads) library entries.
+      def self.ensure_gdextension_targets!(gdext_path : Path) : Bool
+        return false unless File.exists?(gdext_path)
+        content = File.read(gdext_path)
+        return false unless content.includes?("[libraries]")
+
+        # Infer `res://addons/<name>/bin` prefix from existing `[libraries]` lines or file path
+        bin_prefix = if m = content.match(%r{"(res://[^"]+/bin)/crystal_bridge\.(?:dll|so|dylib)"})
+                       m[1]
+                     elsif gdext_path.parent.parent.basename == "addons"
+                       "res://addons/#{gdext_path.parent.basename}/bin"
+                     else
+                       stem = gdext_path.stem
+                       "res://addons/#{stem}/bin"
+                     end
+        is_crystal_integration = bin_prefix.ends_with?("/addons/crystal_integration/bin")
+
+        editor_so_name = is_crystal_integration ? "libcrystal_bridge.so" : "libgame.so"
+        desired = [
+          {"android.editor.arm64", "#{bin_prefix}/android/arm64-v8a/#{editor_so_name}"},
+          {"android.editor.x86_64", "#{bin_prefix}/android/x86_64/#{editor_so_name}"},
+          {"android.debug.arm64", "#{bin_prefix}/android/arm64-v8a/libgame.so"},
+          {"android.release.arm64", "#{bin_prefix}/android/arm64-v8a/libgame.so"},
+          {"android.debug.x86_64", "#{bin_prefix}/android/x86_64/libgame.so"},
+          {"android.release.x86_64", "#{bin_prefix}/android/x86_64/libgame.so"},
+          {"web.debug.wasm32", "#{bin_prefix}/web/game.wasm"},
+          {"web.release.wasm32", "#{bin_prefix}/web/game.wasm"},
+          {"web.debug.threads.wasm32", "#{bin_prefix}/web/game.wasm"},
+          {"web.release.threads.wasm32", "#{bin_prefix}/web/game.wasm"},
+        ]
+
+        missing_lines = [] of String
+        desired.each do |key, val|
+          unless content.matches?(/^\s*#{Regex.escape(key)}\s*=/m)
+            missing_lines << "#{key} = \"#{val}\""
+          end
+        end
+        return false if missing_lines.empty?
+
+        # Insert at the end of the `[libraries]` section (before the next `[section]` or EOF)
+        lines = content.gsub("\r\n", "\n").split("\n")
+        lib_idx = lines.index { |l| l.strip == "[libraries]" }
+        return false unless lib_idx
+
+        insert_at = lines.size
+        ((lib_idx + 1)...lines.size).each do |idx|
+          if lines[idx].strip.starts_with?("[") && lines[idx].strip.ends_with?("]")
+            insert_at = idx
+            break
+          end
+        end
+
+        # Trim trailing blank lines right before the next section so insertion looks clean
+        while insert_at > lib_idx + 1 && lines[insert_at - 1].strip.empty?
+          insert_at -= 1
+        end
+
+        new_lines = lines[0...insert_at] + missing_lines + lines[insert_at..]
+        updated_content = new_lines.join("\n")
+        updated_content += "\n" unless updated_content.ends_with?("\n")
+        File.write(gdext_path, updated_content)
+        true
+      end
+
+      # Idempotently ensures `export_presets.cfg` contains Godot 4.8 `Android` (arm64-v8a + x86_64)
+      # and `Web` (`extensions_support=true`) presets without modifying existing presets.
+      def self.ensure_export_presets!(target_dir : Path, slug : String? = nil) : Bool
+        presets_path = target_dir.join("export_presets.cfg")
+        raw_slug = (slug || target_dir.basename).gsub(/[^a-zA-Z0-9_]/, "_").downcase
+        pkg_slug = raw_slug.gsub("_", "")
+        pkg_slug = "crystalgame" if pkg_slug.empty?
+
+        existing = File.exists?(presets_path) ? File.read(presets_path).gsub("\r\n", "\n") : ""
+        has_android = existing.matches?(/^\s*platform="Android"\s*$/m)
+        has_web = existing.matches?(/^\s*platform="Web"\s*$/m)
+        return false if has_android && has_web && File.exists?(presets_path)
+
+        max_idx = -1
+        existing.scan(/^\[preset\.(\d+)\]\s*$/m) do |m|
+          idx = m[1].to_i? || -1
+          max_idx = idx if idx > max_idx
+        end
+        next_idx = max_idx + 1
+
+        blocks = [] of String
+        unless has_android
+          blocks << <<-CFG
+[preset.#{next_idx}]
+
+name="Android"
+platform="Android"
+runnable=true
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter="*.gdextension,*.cfg"
+exclude_filter=""
+export_path="bin/#{raw_slug}.apk"
+encryption_include_filters=""
+encryption_exclude_filters=""
+encrypt_pck=false
+encrypt_directory=false
+
+[preset.#{next_idx}.options]
+
+custom_template/debug=""
+custom_template/release=""
+gradle_build/use_gradle_build=false
+architectures/arm64-v8a=true
+architectures/armeabi-v7a=false
+architectures/x86_64=true
+architectures/x86=false
+package/unique_name="vin.sol.#{pkg_slug}"
+package/name=""
+package/signed=true
+package/app_category=3
+package/retain_data_on_uninstall=false
+package/exclude_from_recents=false
+package/show_in_android_tv=false
+package/show_in_app_library=true
+package/show_as_launcher_app=true
+version/code=1
+version/name="1.0.0"
+CFG
+          next_idx += 1
+        end
+
+        unless has_web
+          blocks << <<-CFG
+[preset.#{next_idx}]
+
+name="Web"
+platform="Web"
+runnable=true
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter="*.gdextension,*.cfg,*.map,*.pal,*.fgd"
+exclude_filter=""
+export_path="dist/web/index.html"
+encryption_include_filters=""
+encryption_exclude_filters=""
+encrypt_pck=false
+encrypt_directory=false
+
+[preset.#{next_idx}.options]
+
+custom_template/debug=""
+custom_template/release=""
+variant/extensions_support=true
+variant/thread_support=false
+vram_texture_compression/for_desktop=true
+vram_texture_compression/for_mobile=true
+html/export_icon=true
+html/custom_html_shell=""
+html/head_include=""
+html/canvas_resize_policy=2
+html/focus_canvas_on_start=true
+html/experimental_virtual_keyboard=false
+progressive_web_app/enabled=false
+CFG
+        end
+
+        combined = existing.rstrip
+        combined = combined.empty? ? blocks.join("\n\n") + "\n" : combined + "\n\n" + blocks.join("\n\n") + "\n"
+        File.write(presets_path, combined)
+        true
+      end
+
+      # Idempotently ensures an existing `Makefile` exposes `web`/`package-web` and `android`/`package-android` targets.
+      def self.ensure_makefile_targets!(makefile_path : Path, is_addon : Bool = false, addon_name : String = "crystal_addon") : Bool
+        return false unless File.exists?(makefile_path)
+        content = File.read(makefile_path).gsub("\r\n", "\n")
+        has_web = content.matches?(/^(?:web|wasm|build-web)(?:\s|:)/m)
+        has_android = content.matches?(/^(?:android|build-android)(?:\s|:)/m)
+        return false if has_web && has_android
+
+        snippets = [] of String
+        unless content.matches?(/^\s*LAPIS\s*\??=/m)
+          snippets << "LAPIS ?= lapis$(EXE_EXT)"
+        end
+
+        unless has_web
+          if is_addon
+            snippets << <<-MAKE
+.PHONY: web wasm build-web package_web package-web
+web wasm build-web:
+\t@$(LAPIS) build web -p . $(if $(filter 1,$(RELEASE)),-r,) $(if $(filter 1,$(FORCE)),-F,) $(if $(filter 1,$(THREADS)),--threads,)
+
+package_web package-web: web
+\t@$(LAPIS) package addon -p . -n #{addon_name} --platform web $(if $(TARGET_DIR),-t "$(TARGET_DIR)",)
+MAKE
+          else
+            snippets << <<-MAKE
+.PHONY: web wasm build-web package_web package-web run_web run-web
+web wasm build-web:
+\t@$(LAPIS) build web -p . $(if $(filter 1,$(RELEASE)),-r,) $(if $(filter 1,$(FORCE)),-F,) $(if $(filter 1,$(THREADS)),--threads,)
+
+package_web package-web:
+\t@$(LAPIS) package web -p . $(if $(NAME),-n "$(NAME)",) $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-f,) $(if $(filter 1,$(THREADS)),--threads,)
+
+run_web run-web:
+\t@$(LAPIS) run --web -p . $(if $(PORT),--port $(PORT),)
+MAKE
+          end
+        end
+
+        unless has_android
+          if is_addon
+            snippets << <<-MAKE
+.PHONY: android build-android package_android package-android
+android build-android:
+\t@$(LAPIS) build android -p . --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-F,)
+
+package_android package-android: android
+\t@$(LAPIS) package addon -p . -n #{addon_name} --platform android $(if $(TARGET_DIR),-t "$(TARGET_DIR)",)
+MAKE
+          else
+            snippets << <<-MAKE
+.PHONY: android build-android package_android package-android run_android run-android
+android build-android:
+\t@$(LAPIS) build android -p . --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-F,)
+
+package_android package-android:
+\t@$(LAPIS) package android -p . --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(NAME),-n "$(NAME)",) $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-f,)
+
+run_android run-android:
+\t@$(LAPIS) run --android -p . $(if $(DEVICE),--device "$(DEVICE)",) $(if $(ABI),--abi "$(ABI)",)
+MAKE
+          end
+        end
+
+        updated = content.rstrip + "\n\n# --- Lapis WebAssembly & Android Targets ---\n" + snippets.join("\n\n") + "\n"
+        File.write(makefile_path, updated)
+        true
+      end
+
+      # Syncs canonical WebAssembly + Android CI/Release workflows from `template` or `template-addon`.
+      def self.ensure_ci_workflows!(target_dir : Path, is_addon : Bool = false) : Int32
+        root = Core::Env::ROOT_DIR
+        tpl_prefix = is_addon ? "template-addon/.github/workflows" : "template/.github/workflows"
+        wf_dir = target_dir.join(".github/workflows")
+        FileUtils.mkdir_p(wf_dir) unless Dir.exists?(wf_dir)
+        updated = 0
+
+        ["ci.yml", "release.yml"].each do |wf_name|
+          dest = wf_dir.join(wf_name)
+          src_disk = root.join(tpl_prefix, wf_name)
+          if File.exists?(src_disk)
+            FileUtils.cp(src_disk.to_s, dest.to_s)
+            updated += 1
+          elsif Core::BakedFileSystem.has_file?("#{tpl_prefix}/#{wf_name}")
+            Core::BakedFileSystem.extract_file("#{tpl_prefix}/#{wf_name}", dest)
+            updated += 1
+          end
+        end
+        updated
+      end
+
+      def self.detect_standalone_addon(target_dir : Path) : String?
+        addons_dir = target_dir.join("addons")
+        return nil unless Dir.exists?(addons_dir)
+        return nil if Dir.exists?(addons_dir.join("crystal_integration")) && !File.exists?(target_dir.join("#{target_dir.basename}.gdextension"))
+
+        Dir.children(addons_dir).sort.each do |sub|
+          next if sub == "crystal_integration"
+          sub_dir = addons_dir.join(sub)
+          next unless Dir.exists?(sub_dir)
+          if !Dir.glob(sub_dir.join("*.gdextension").to_s.gsub('\\', '/')).empty?
+            return sub
+          end
+        end
+        nil
       end
 
       def self.run(args : Array(String)) : Int32
@@ -45,10 +326,16 @@ HELP
         proj_path : String? = nil
         force = false
         dry_run = false
+        targets_only = false
+        keep_remote_shard = false
+        sync_workflows = false
 
         OptionParser.parse(args) do |parser|
           parser.banner = "Usage: lapis upgrade [options]"
           parser.on("-p PATH", "--path=PATH", "Target Godot project directory") { |p| proj_path = p }
+          parser.on("--targets-only", "Only backfill .gdextension, export_presets.cfg, and Makefile targets") { targets_only = true }
+          parser.on("--keep-remote-shard", "Keep github: sol-vin/lapis (branch: 4.8-rc1) in shard.yml") { keep_remote_shard = true }
+          parser.on("--workflows", "Refresh .github/workflows/{ci,release}.yml with Web & Android jobs") { sync_workflows = true }
           parser.on("-f", "--force", "Force overwrite of existing files") { force = true }
           parser.on("--dry-run", "Preview upgrade steps without applying them") { dry_run = true }
           parser.on("-v", "--verbose", "Enable verbose logging") { Core::Logger.verbose = true }
@@ -71,107 +358,143 @@ HELP
           return 1
         end
 
-        Core::Logger.step("Upgrade", "Upgrading project at #{target_dir.basename} to Lapis v#{Lapis::VERSION}...")
+        addon_name = detect_standalone_addon(target_dir)
+        is_addon = !addon_name.nil?
+
+        Core::Logger.step("Upgrade", "Upgrading #{is_addon ? "addon '#{addon_name}'" : "project '#{target_dir.basename}'"} to Lapis v#{Lapis::VERSION}...")
 
         if dry_run
-          Core::Logger.info("[Dry Run] Would upgrade engine bindings in #{target_dir.join("lib/lapis")}")
-          Core::Logger.info("[Dry Run] Would update shard.yml dependencies to 'path: lib/lapis'")
-          Core::Logger.info("[Dry Run] Would refresh addons/crystal_integration manifests")
-          Core::Logger.info("[Dry Run] Would sync runtime binaries to #{target_dir.join("bin")}")
+          Core::Logger.info("[Dry Run] Would backfill Android & WebAssembly targets in .gdextension, export_presets.cfg, and Makefile")
+          unless targets_only
+            Core::Logger.info("[Dry Run] Would upgrade engine bindings in #{target_dir.join("lib/lapis")}") unless keep_remote_shard
+            Core::Logger.info("[Dry Run] Would update shard.yml dependencies")
+          end
+          Core::Logger.info("[Dry Run] Would sync .github/workflows/{ci,release}.yml") if sync_workflows
           return 0
         end
 
-        # 1. Update/Extract embedded engine library source into lib/lapis
-        if Core::BakedFileSystem.files_with_prefix("src").size > 0
-          Core::Logger.step("Upgrade", "Extracting Lapis engine library (v#{Lapis::VERSION}) into lib/lapis...")
-          Core::BakedFileSystem.extract_engine_lib(target_dir.join("lib/lapis"))
-        end
-
-        # 2. Migrate shard.yml dependencies from remote git to local path
-        if File.exists?(shard_path)
-          shard_content = File.read(shard_path)
-          modified = false
-
-          # Convert github: sol-vin/lapis to path: lib/lapis
-          if shard_content.includes?("github: sol-vin/lapis") || shard_content.includes?("sol-vin/lapis")
-            shard_content = shard_content.gsub(/github:\s*sol-vin\/lapis[^\r\n]*/, "path: lib/lapis")
-            shard_content = shard_content.gsub(/tag:\s*[^\r\n]+(?:\r?\n)?/, "")
-            shard_content = shard_content.gsub(/branch:\s*[^\r\n]+(?:\r?\n)?/, "")
-            modified = true
+        unless targets_only
+          # 1. Update/Extract embedded engine library source into lib/lapis (unless keeping remote shard)
+          if !keep_remote_shard && Core::BakedFileSystem.files_with_prefix("src").size > 0
+            Core::Logger.step("Upgrade", "Extracting Lapis engine library (v#{Lapis::VERSION}) into lib/lapis...")
+            Core::BakedFileSystem.extract_engine_lib(target_dir.join("lib/lapis"))
           end
 
-          if modified
-            File.write(shard_path, shard_content)
-            Core::Logger.success("Migrated shard.yml dependency to local embedded 'path: lib/lapis'")
-          end
+          # 2. Update shard.yml dependencies
+          if File.exists?(shard_path)
+            shard_content = File.read(shard_path)
+            if keep_remote_shard
+              updated_shard = shard_content
+                .gsub(/(github:\s*sol-vin\/lapis\r?\n\s*)branch:\s*[^\r\n]+/, "\\1branch: #{Core::GodotFinder::EMBEDDED_GODOT_VERSION}")
+                .gsub(/(github:\s*sol-vin\/lapis\r?\n\s*)tag:\s*[^\r\n]+/, "\\1branch: #{Core::GodotFinder::EMBEDDED_GODOT_VERSION}")
+              if updated_shard != shard_content
+                File.write(shard_path, updated_shard)
+                Core::Logger.success("Updated shard.yml sol-vin/lapis dependency to branch: #{Core::GodotFinder::EMBEDDED_GODOT_VERSION}")
+              end
+            else
+              modified = false
+              if shard_content.includes?("github: sol-vin/lapis") || shard_content.includes?("sol-vin/lapis")
+                shard_content = shard_content.gsub(/github:\s*sol-vin\/lapis[^\r\n]*/, "path: lib/lapis")
+                shard_content = shard_content.gsub(/tag:\s*[^\r\n]+(?:\r?\n)?/, "")
+                shard_content = shard_content.gsub(/branch:\s*[^\r\n]+(?:\r?\n)?/, "")
+                modified = true
+              end
+              if modified
+                File.write(shard_path, shard_content)
+                Core::Logger.success("Migrated shard.yml dependency to local embedded 'path: lib/lapis'")
+              end
 
-          # Also check shard.release.yml if present
-          rel_shard = target_dir.join("shard.release.yml")
-          if File.exists?(rel_shard)
-            rel_content = File.read(rel_shard)
-            if rel_content.includes?("github: sol-vin/lapis") || rel_content.includes?("sol-vin/lapis")
-              rel_content = rel_content.gsub(/github:\s*sol-vin\/lapis[^\r\n]*/, "path: lib/lapis")
-              rel_content = rel_content.gsub(/tag:\s*[^\r\n]+(?:\r?\n)?/, "")
-              rel_content = rel_content.gsub(/branch:\s*[^\r\n]+(?:\r?\n)?/, "")
-              File.write(rel_shard, rel_content)
+              rel_shard = target_dir.join("shard.release.yml")
+              if File.exists?(rel_shard)
+                rel_content = File.read(rel_shard)
+                if rel_content.includes?("github: sol-vin/lapis") || rel_content.includes?("sol-vin/lapis")
+                  rel_content = rel_content.gsub(/github:\s*sol-vin\/lapis[^\r\n]*/, "path: lib/lapis")
+                  rel_content = rel_content.gsub(/tag:\s*[^\r\n]+(?:\r?\n)?/, "")
+                  rel_content = rel_content.gsub(/branch:\s*[^\r\n]+(?:\r?\n)?/, "")
+                  File.write(rel_shard, rel_content)
+                end
+              end
             end
           end
+
+          # 3. Refresh crystal_integration GDExtension addon files (for game projects or projects already using crystal_integration)
+          addon_dir = target_dir.join("addons/crystal_integration")
+          if !is_addon || Dir.exists?(addon_dir)
+            FileUtils.mkdir_p(addon_dir) unless Dir.exists?(addon_dir)
+            if Core::BakedFileSystem.files_with_prefix("addons/crystal_integration").size > 0
+              Core::Logger.step("Upgrade", "Refreshing crystal_integration GDExtension addon files...")
+              Core::BakedFileSystem.extract_folder("addons/crystal_integration", addon_dir)
+            end
+          end
+
+          # 4. Refresh godot-version.yml and ensure extension_list.cfg
+          ver_dest = target_dir.join("godot-version.yml")
+          if Core::BakedFileSystem.has_file?("godot-version.yml")
+            Core::BakedFileSystem.extract_file("godot-version.yml", ver_dest)
+          elsif File.exists?(Core::Env::ROOT_DIR.join("godot-version.yml"))
+            FileUtils.cp(Core::Env::ROOT_DIR.join("godot-version.yml").to_s, ver_dest.to_s)
+          end
+          Sync.ensure_extension_list(target_dir) if File.exists?(godot_proj)
+
+          # 5. Synchronize runtime binaries (unless keeping a clean remote git working tree)
+          unless keep_remote_shard
+            bin_dir = target_dir.join("bin")
+            FileUtils.mkdir_p(bin_dir) unless Dir.exists?(bin_dir)
+            File.write(bin_dir.join(".gdignore"), "") unless File.exists?(bin_dir.join(".gdignore"))
+
+            Deps.run(["-t", bin_dir.to_s])
+            Sync.run(["-t", bin_dir.to_s, "--bins-only"])
+
+            addon_bin = addon_dir.join("bin")
+            if Dir.exists?(addon_bin)
+              Deps.run(["-t", addon_bin.to_s, "--addon"])
+            end
+          end
+
+          # 6. Verify pre-commit hook if .githooks directory exists
+          hooks_dir = target_dir.join(".githooks")
+          if Dir.exists?(hooks_dir) && Core::BakedFileSystem.has_file?("template/.githooks/pre-commit")
+            Core::BakedFileSystem.extract_file("template/.githooks/pre-commit", hooks_dir.join("pre-commit"))
+          end
         end
 
-        # 3. Refresh crystal_integration GDExtension addon files
-        addon_dir = target_dir.join("addons/crystal_integration")
-        FileUtils.mkdir_p(addon_dir) unless Dir.exists?(addon_dir)
-        if Core::BakedFileSystem.files_with_prefix("addons/crystal_integration").size > 0
-          Core::Logger.step("Upgrade", "Refreshing crystal_integration GDExtension addon files...")
-          Core::BakedFileSystem.extract_folder("addons/crystal_integration", addon_dir)
+        # 7. Backfill Android (arm64-v8a & x86_64 + Editor) & WebAssembly (wasm32) targets across all project .gdextension files
+        gdext_updated = 0
+        Dir.glob(target_dir.join("*.gdextension").to_s.gsub('\\', '/')).each do |gf|
+          gdext_updated += 1 if ensure_gdextension_targets!(Path.new(gf))
+        end
+        Dir.glob(target_dir.join("addons/*/*.gdextension").to_s.gsub('\\', '/')).each do |gf|
+          gdext_updated += 1 if ensure_gdextension_targets!(Path.new(gf))
+        end
+        if gdext_updated > 0
+          Core::Logger.success("Backfilled Android & WebAssembly entries in #{gdext_updated} .gdextension manifest(s)")
         end
 
-        # 4. Refresh godot-version.yml and ensure extension_list.cfg
-        ver_dest = target_dir.join("godot-version.yml")
-        if Core::BakedFileSystem.has_file?("godot-version.yml")
-          Core::BakedFileSystem.extract_file("godot-version.yml", ver_dest)
-        end
-        Sync.ensure_extension_list(target_dir)
-
-        # 5. Synchronize runtime binaries (DLLs, bridge)
-        bin_dir = target_dir.join("bin")
-        FileUtils.mkdir_p(bin_dir) unless Dir.exists?(bin_dir)
-        File.write(bin_dir.join(".gdignore"), "") unless File.exists?(bin_dir.join(".gdignore"))
-
-        Deps.run(["-t", bin_dir.to_s])
-        Sync.run(["-t", bin_dir.to_s, "--bins-only"])
-
-        # Also sync to addons/crystal_integration/bin if it exists
-        addon_bin = addon_dir.join("bin")
-        if Dir.exists?(addon_bin)
-          Deps.run(["-t", addon_bin.to_s, "--addon"])
+        # 8. Ensure export_presets.cfg has Android & Web presets when project.godot exists
+        if File.exists?(godot_proj)
+          if ensure_export_presets!(target_dir, addon_name || target_dir.basename)
+            Core::Logger.success("Added missing Android / Web export presets to export_presets.cfg")
+          end
         end
 
-        # 6. Verify pre-commit hook if .githooks directory exists
-        hooks_dir = target_dir.join(".githooks")
-        if Dir.exists?(hooks_dir) && Core::BakedFileSystem.has_file?("template/.githooks/pre-commit")
-          Core::BakedFileSystem.extract_file("template/.githooks/pre-commit", hooks_dir.join("pre-commit"))
+        # 9. Ensure Makefile exposes web & android targets if Makefile exists
+        makefile_p = target_dir.join("Makefile")
+        if File.exists?(makefile_p)
+          if ensure_makefile_targets!(makefile_p, is_addon: is_addon, addon_name: addon_name || target_dir.basename)
+            Core::Logger.success("Added WebAssembly & Android build/package targets to Makefile")
+          end
+        end
+
+        # 10. Optional CI/Release workflow synchronization
+        if sync_workflows
+          wf_count = ensure_ci_workflows!(target_dir, is_addon: is_addon)
+          Core::Logger.success("Synchronized #{wf_count} multiplatform GitHub Actions workflow(s) in .github/workflows/") if wf_count > 0
         end
 
         puts
         puts "\e[32m========================================================================\e[0m"
-        puts "\e[32m  Project '#{target_dir.basename}' successfully upgraded to Lapis v#{Lapis::VERSION}!\e[0m"
+        puts "\e[32m  '#{target_dir.basename}' successfully upgraded to Lapis v#{Lapis::VERSION}!\e[0m"
         puts "\e[32m========================================================================\e[0m"
-        puts <<-NEXT
-
-\e[36mSummary of upgrades:\e[0m
-  ✓ Lapis Crystal engine bindings refreshed in \e[1mlib/lapis/\e[0m
-  ✓ Shard dependency configured to embedded \e[1mpath: lib/lapis\e[0m
-  ✓ GDExtension manifests refreshed in \e[1maddons/crystal_integration/\e[0m
-  ✓ Native runtime libraries and bridge synced to \e[1mbin/\e[0m
-  ✓ Engine version and extension configurations verified
-
-\e[36mNext steps:\e[0m
-  1. Recompile your game library:
-     \e[1mlapis build\e[0m
-  2. Launch the project in Godot Editor:
-     \e[1mlapis editor\e[0m
-NEXT
         0
       end
     end

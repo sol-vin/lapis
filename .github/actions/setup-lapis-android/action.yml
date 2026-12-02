@@ -12,13 +12,13 @@ inputs:
     required: false
     default: "1.22.3"
   crystal-repo:
-    description: "GitHub repository providing the unified LLVM 24 Crystal compiler"
+    description: "GitHub repository providing the unified Crystal compiler (auto-resolved from crystal-toolchain.yml when empty)"
     required: false
-    default: "sol-vin/crystal"
+    default: ""
   crystal-ref:
-    description: "Branch, tag, or commit ref of crystal-repo"
+    description: "Branch, tag, or commit ref of crystal-repo (auto-resolved from crystal-toolchain.yml when empty)"
     required: false
-    default: "wasm32-emscripten"
+    default: ""
   godot-version:
     description: "Target Godot Engine version (resolved from godot-version.yml or defaults to 4.8-rc1)"
     required: false
@@ -84,12 +84,29 @@ runs:
         fi
 
         LLVM_VER=$(llvm-config-24 --version | tr -d '\r\n[:space:]')
-        CRYSTAL_SHA=$(git ls-remote "https://github.com/${{ inputs.crystal-repo }}.git" "refs/heads/${{ inputs.crystal-ref }}" | awk '{print $1}' | head -n 1)
+        CR_REPO="${{ inputs.crystal-repo }}"
+        CR_REF="${{ inputs.crystal-ref }}"
+        PROV="fork"
+        for MF in "$WORK_DIR/crystal-toolchain.yml" "crystal-toolchain.yml" "$WORK_DIR/lib/lapis/crystal-toolchain.yml"; do
+          if [ -f "$MF" ]; then
+            PROV=$(awk -F'"' '/^active_provider:/ {print $2}' "$MF" | head -n 1)
+            [ -z "$PROV" ] && PROV="fork"
+            [ -z "$CR_REPO" ] && CR_REPO=$(awk -v p="  ${PROV}:" '$0 == p {f=1; next} f && /^  [a-z]/ {f=0} f && /repo:/ {gsub(/.*repo:[[:space:]]*"?|"?[[:space:]]*$/, ""); print; exit}' "$MF")
+            [ -z "$CR_REF" ] && CR_REF=$(awk -v p="  ${PROV}:" '$0 == p {f=1; next} f && /^  [a-z]/ {f=0} f && /ref:/ {gsub(/.*ref:[[:space:]]*"?|"?[[:space:]]*$/, ""); print; exit}' "$MF")
+            break
+          fi
+        done
+        [ -z "$CR_REPO" ] && CR_REPO="sol-vin/crystal"
+        [ -z "$CR_REF" ] && CR_REF="wasm32-emscripten"
+        CRYSTAL_SHA=$(git ls-remote "https://github.com/${CR_REPO}.git" "refs/heads/${CR_REF}" | awk '{print $1}' | head -n 1)
         if [ -z "$CRYSTAL_SHA" ]; then
-          CRYSTAL_SHA=$(git ls-remote "https://github.com/${{ inputs.crystal-repo }}.git" "${{ inputs.crystal-ref }}" | awk '{print $1}' | head -n 1)
+          CRYSTAL_SHA=$(git ls-remote "https://github.com/${CR_REPO}.git" "${CR_REF}" | awk '{print $1}' | head -n 1)
         fi
-        [ -z "$CRYSTAL_SHA" ] && CRYSTAL_SHA="${{ inputs.crystal-ref }}"
+        [ -z "$CRYSTAL_SHA" ] && CRYSTAL_SHA="${CR_REF}"
         echo "llvm_ver=$LLVM_VER" >> "$GITHUB_OUTPUT"
+        echo "crystal_provider=$PROV" >> "$GITHUB_OUTPUT"
+        echo "crystal_repo=$CR_REPO" >> "$GITHUB_OUTPUT"
+        echo "crystal_ref=$CR_REF" >> "$GITHUB_OUTPUT"
         echo "crystal_sha=$CRYSTAL_SHA" >> "$GITHUB_OUTPUT"
 
     - name: Setup Java 17 (apksigner & keytool)
@@ -142,10 +159,20 @@ runs:
           fi
         fi
 
+        if [ "${{ steps.meta.outputs.crystal_provider }}" = "upstream" ] && command -v crystal >/dev/null 2>&1; then
+          HOST_CR="$(command -v crystal)"
+          HOST_STD="$(crystal env CRYSTAL_PATH | tr ':' '\n' | grep '/src$' | head -n 1 || true)"
+          echo "CRYSTAL_ANDROID_BIN=$HOST_CR" >> "$GITHUB_ENV"
+          [ -n "$HOST_STD" ] && echo "CRYSTAL_ANDROID_PATH=$HOST_STD" >> "$GITHUB_ENV"
+          echo "crystal_android_bin=$HOST_CR" >> "$GITHUB_OUTPUT"
+          echo "crystal_android_path=$HOST_STD" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+
         if [ "$NEED_BUILD" = "true" ]; then
           SRC_TMP="$RUNNER_TEMP/crystal-android-src"
           rm -rf "$SRC_TMP"
-          git clone --depth 1 --branch "${{ inputs.crystal-ref }}" "https://github.com/${{ inputs.crystal-repo }}.git" "$SRC_TMP"
+          git clone --depth 1 --branch "${{ steps.meta.outputs.crystal_ref }}" "https://github.com/${{ steps.meta.outputs.crystal_repo }}.git" "$SRC_TMP"
           make -C "$SRC_TMP" crystal LLVM_CONFIG=llvm-config-24 -j"$(nproc)"
           rm -rf "$CACHE_DIR/src" "$CACHE_DIR/crystal"
           cp "$SRC_TMP/.build/crystal" "$CACHE_DIR/crystal"

@@ -37,35 +37,12 @@ module Lapis
     end
 
     # Checks if the embedded liblapis_compiler shared library is available
-    def self.resolve_embedded_compiler_lib : String?
-      if env_lib = ::ENV["LAPIS_COMPILER_LIB"]?
-        return File.expand_path(env_lib) if File.exists?(env_lib)
-      end
-
-      ext = {% if flag?(:win32) %}
-              ".dll"
-            {% elsif flag?(:darwin) %}
-              ".dylib"
-            {% else %}
-              ".so"
-            {% end %}
-      prefix = {% if flag?(:win32) %}""{% else %}"lib"{% end %}
-      lib_name = "#{prefix}lapis_compiler#{ext}"
-
-      candidates = [
-        "addons/crystal_integration/bin/#{lib_name}",
-        "../addons/crystal_integration/bin/#{lib_name}",
-        "bin/#{lib_name}",
-        "../bin/#{lib_name}",
-      ]
-      if found = candidates.find { |p| File.exists?(p) }
-        return File.expand_path(found)
-      end
-      nil
+    def self.resolve_embedded_compiler_lib(project_dir : String? = nil) : String?
+      Lapis::EmbeddedCompiler.find_library_path(project_dir)
     end
 
-    def self.has_embedded_compiler? : Bool
-      !resolve_embedded_compiler_lib.nil?
+    def self.has_embedded_compiler?(project_dir : String? = nil) : Bool
+      !resolve_embedded_compiler_lib(project_dir).nil?
     end
 
     # Checks if the lapis CLI toolchain is available on disk or PATH
@@ -94,7 +71,36 @@ module Lapis
     # Runs an export build synchronously (invoked by CrystalExportPlugin._export_begin)
     def self.run_export_build(platform : String, project_dir : String, is_release : Bool, abis : Array(String) = ["arm64-v8a"]) : Bool
       {% if flag?(:android) %}
-        false
+        return false unless Lapis::EmbeddedCompiler.available?(project_dir)
+        entry = File.join(project_dir, "src/main.cr")
+        return false unless File.exists?(entry)
+        cpaths = ["#{project_dir}/lib", "#{project_dir}/addons", "#{project_dir}/src"].select { |d| Dir.exists?(d) }
+        case platform
+        when "android"
+          abis.all? do |abi|
+            triple = abi == "x86_64" ? "x86_64-linux-android29" : "aarch64-linux-android29"
+            out_so = File.join(project_dir, "addons/crystal_integration/bin/android", abi, "libgame.so")
+            Dir.mkdir_p(File.dirname(out_so)) rescue nil
+            spec = Lapis::EmbeddedCompiler::BuildSpec.new(
+              entry: entry,
+              output: out_so,
+              working_dir: project_dir,
+              crystal_paths: cpaths,
+              target_triple: triple,
+              flags: ["android", "android_gdextension", "android_export", "no_editor", "no_debugger", "no_crash_handler", "without_mt", "without_openssl"],
+              release: is_release,
+              single_module: is_release,
+              debug: !is_release
+            )
+            res = Lapis::EmbeddedCompiler.build(spec, search_hint: project_dir)
+            unless res.success
+              res.diagnostics.each { |d| Godot.printerr("[Toolchain] Android #{abi} export error: #{d.message}") }
+            end
+            res.success && File.exists?(out_so)
+          end
+        else
+          false
+        end
       {% else %}
         bin = resolve_lapis_bin
         return false unless bin

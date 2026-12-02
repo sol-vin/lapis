@@ -1304,8 +1304,9 @@ module Lapis
         tc = WebToolchain.resolve(proj_dir)
         crystal_bin = tc.crystal_bin
         unless crystal_bin
-          Core::Logger.error("WASM-capable Crystal compiler (LLVM >= 24 + WebAssembly) not found.")
-          Core::Logger.info("Set CRYSTAL_WASM_BIN to your sol-vin/crystal wasm32-emscripten compiler binary.")
+          prov = Core::CrystalToolchain.active_config
+          Core::Logger.error("WASM-capable Crystal compiler not found.")
+          Core::Logger.info("Active Crystal provider: #{prov.name} (#{prov.display_spec}). Set CRYSTAL_WASM_BIN or use embedded liblapis_compiler.")
           return 1
         end
 
@@ -1730,6 +1731,21 @@ module Lapis
       rescue
       end
 
+      # Resolves the multi-module LLVM bitcode/object cache directory for Android builds.
+      # On Windows, deeply nested project directories easily exceed MAX_PATH (260 chars) once
+      # Crystal's CacheDir appends the mangled source path + `<type>.o0.bc`, so projects whose
+      # expanded path exceeds 55 chars automatically use a compact `%TEMP%\lpc_a\<hash>` cache.
+      def self.android_cache_dir(proj_dir : Path, abi : String) : Path
+        expanded = proj_dir.expand
+        {% if flag?(:win32) %}
+          if expanded.to_s.size > 55
+            hash = Digest::SHA256.hexdigest("#{expanded.to_s.downcase}|#{abi}")[0, 12]
+            return Path.new(Dir.tempdir, "lpc_a", hash)
+          end
+        {% end %}
+        expanded.join(".godot/lapis_android", abi, "cache")
+      end
+
       # Cross-compiles and links the project + Lapis C++ static bridge into 16KB page-aligned Android libgame.so (arm64-v8a & x86_64)
       def self.build_android(args : Array(String)) : Int32
         release = false
@@ -1936,7 +1952,10 @@ module Lapis
                           end
 
         ver_script = work_dir.join("lapis_android.map")
-        File.write(ver_script, "{\n  global:\n    crystal_library_init;\n  local:\n    *;\n};\n")
+        File.write(
+          ver_script,
+          "{\n  global:\n    crystal_library_init;\n    crystal_godot_*;\n  local:\n    *;\n};\n"
+        )
 
         effective_force = force || ENV["FORCE"]? == "1" || ENV["LAPIS_FORCE_BUILD"]? == "1"
         child_env = {
@@ -1992,9 +2011,7 @@ module Lapis
             "-Dno_debugger",
             "-Dno_crash_handler",
             "-Dno_doc",
-            "-Dwithout_iconv",
             "-Dwithout_openssl",
-            "-Dwithout_zlib",
             "-o", obj_base.to_s,
           ]
           cr_args << (include_testing ? "-Dtesting" : "-Dno_testing")
@@ -2026,45 +2043,11 @@ module Lapis
 
           t0 = Time.instant
           Core::Logger.step("AndroidBuild", "Cross-compiling #{proj_dir.basename} -> #{target_triple} (#{release ? "release" : "debug"}#{use_embedded_android ? ", embedded compiler" : ""})...")
-          File.delete(obj_file) if File.exists?(obj_file)
-          if use_embedded_android
-            d_flags = [] of String
-            cr_args.each do |arg|
-              d_flags << arg[2..] if arg.starts_with?("-D") && arg.size > 2
-            end
-            emb_spec = Lapis::EmbeddedCompiler::BuildSpec.new(
-              entry: effective_entry.to_s,
-              output: obj_file.to_s,
-              working_dir: proj_dir.to_s,
-              crystal_paths: cpath_parts.uniq.reject(&.empty?),
-              target_triple: target_triple,
-              flags: d_flags,
-              release: release,
-              single_module: true,
-              emit_obj_only: true,
-              debug: !release
-            )
-            emb_res = Lapis::EmbeddedCompiler.build(
-              emb_spec,
-              search_hint: root.to_s,
-              on_diagnostic: ->(diag : Lapis::EmbeddedCompiler::Diagnostic) {
-                STDERR.puts(diag.formatted.empty? ? diag.message : diag.formatted) unless diag.severity == "warning"
-                nil
-              }
-            )
-            unless emb_res.success && File.exists?(obj_file)
-              Core::Logger.error("Embedded Crystal #{target_triple} cross-compilation failed.")
-              return emb_res.exit_code
-            end
-          else
-            cr_status = Core::ProcessRunner.run(crystal_bin.not_nil!, cr_args, env: child_env, chdir: proj_dir.to_s)
-            unless cr_status.success? && File.exists?(obj_file)
-              Core::Logger.error("Crystal #{target_triple} cross-compilation failed.")
-              return cr_status.exit_code? || 1
-            end
-          end
+          FileUtils.mkdir_p(primary_out.parent) unless Dir.exists?(primary_out.parent)
+          sysroot = deps_dir.join("sysroot")
 
-          # Resolve or compile static C++ GDExtension bridge object
+          # Resolve or compile static C++ GDExtension bridge object upfront so in-process
+          # multi-module builds can link cached `.o` units directly into `primary_out`.
           prebuilt_bridge = deps_dir.join("crystal_bridge.o")
           bridge_obj = if File.exists?(prebuilt_bridge)
                          prebuilt_bridge
@@ -2084,15 +2067,19 @@ module Lapis
                          return 1
                        end
 
-          FileUtils.mkdir_p(primary_out.parent) unless Dir.exists?(primary_out.parent)
-          sysroot = deps_dir.join("sysroot")
+          if use_embedded_android && File.exists?(sysroot.join("libc.so")) && File.exists?(sysroot.join("crtbegin_so.o"))
+            d_flags = [] of String
+            cr_args.each do |arg|
+              d_flags << arg[2..] if arg.starts_with?("-D") && arg.size > 2
+            end
+            cache_sub = android_cache_dir(proj_dir, abi)
+            FileUtils.mkdir_p(cache_sub) unless Dir.exists?(cache_sub)
 
-          # Link 16KB page-aligned unified libgame.so via embedded LLD, zero-NDK LLD fast path, or NDK clang++
-          if (use_embedded_android || tc.lld_bin) && File.exists?(sysroot.join("libc.so")) && File.exists?(sysroot.join("crtbegin_so.o"))
-            Core::Logger.step("AndroidBuild", "Linking 16KB page-aligned #{abi}/libgame.so via #{use_embedded_android ? "in-process " : ""}LLVM LLD...")
-            core_lld_args = [
+            emb_lld_args = [
+              "ld.lld",
               "-m", elf_emulation,
               "-shared",
+              "--no-undefined",
               "--eh-frame-hdr",
               "--build-id=sha1",
               "-Bsymbolic",
@@ -2107,28 +2094,122 @@ module Lapis
               "--version-script=#{ver_script}",
               sysroot.join("crtbegin_so.o").to_s,
               bridge_obj.to_s,
-              obj_file.to_s,
+              "@OBJECTS",
               deps_dir.join("libgc.a").to_s,
               deps_dir.join("libpcre2-8.a").to_s,
             ]
             ["libc++_static.a", "libc++abi.a", "libunwind.a", "libclang_rt.builtins.a"].each do |rt_a|
               rt_path = sysroot.join(rt_a)
-              core_lld_args << rt_path.to_s if File.exists?(rt_path)
+              emb_lld_args << rt_path.to_s if File.exists?(rt_path)
             end
-            core_lld_args += [
+            emb_lld_args += [
               "-L#{sysroot}",
-              "-llog", "-ldl", "-lm", "-lc",
+              "-lz", "-llog", "-ldl", "-lm", "-lc",
               sysroot.join("crtend_so.o").to_s,
-              "-o", primary_out.to_s,
+              "-o", "@OUTPUT",
             ]
 
+            emb_spec = Lapis::EmbeddedCompiler::BuildSpec.new(
+              entry: effective_entry.to_s,
+              output: primary_out.to_s,
+              cache_dir: cache_sub.to_s,
+              working_dir: proj_dir.to_s,
+              crystal_paths: cpath_parts.uniq.reject(&.empty?),
+              target_triple: target_triple,
+              flags: d_flags,
+              link_args: emb_lld_args,
+              release: release,
+              single_module: release,
+              emit_obj_only: false,
+              debug: !release
+            )
+            emb_res = Lapis::EmbeddedCompiler.build(
+              emb_spec,
+              search_hint: root.to_s,
+              on_diagnostic: ->(diag : Lapis::EmbeddedCompiler::Diagnostic) {
+                STDERR.puts(diag.formatted.empty? ? diag.message : diag.formatted) unless diag.severity == "warning"
+                nil
+              }
+            )
+            unless emb_res.success && File.exists?(primary_out)
+              Core::Logger.error("Embedded Crystal #{target_triple} cross-compilation & link failed.")
+              return emb_res.exit_code == 0 ? 1 : emb_res.exit_code
+            end
+          else
+            File.delete(obj_file) if File.exists?(obj_file)
             if use_embedded_android
-              rc, lld_diag = Lapis::EmbeddedCompiler.link(["ld.lld"] + core_lld_args, search_hint: root.to_s)
-              unless rc == 0 && File.exists?(primary_out)
-                Core::Logger.error("In-process LLVM LLD link failed for Android #{abi}: #{lld_diag}")
-                return rc == 0 ? 1 : rc
+              d_flags = [] of String
+              cr_args.each do |arg|
+                d_flags << arg[2..] if arg.starts_with?("-D") && arg.size > 2
+              end
+              emb_spec = Lapis::EmbeddedCompiler::BuildSpec.new(
+                entry: effective_entry.to_s,
+                output: obj_file.to_s,
+                working_dir: proj_dir.to_s,
+                crystal_paths: cpath_parts.uniq.reject(&.empty?),
+                target_triple: target_triple,
+                flags: d_flags,
+                release: release,
+                single_module: true,
+                emit_obj_only: true,
+                debug: !release
+              )
+              emb_res = Lapis::EmbeddedCompiler.build(
+                emb_spec,
+                search_hint: root.to_s,
+                on_diagnostic: ->(diag : Lapis::EmbeddedCompiler::Diagnostic) {
+                  STDERR.puts(diag.formatted.empty? ? diag.message : diag.formatted) unless diag.severity == "warning"
+                  nil
+                }
+              )
+              unless emb_res.success && File.exists?(obj_file)
+                Core::Logger.error("Embedded Crystal #{target_triple} cross-compilation failed.")
+                return emb_res.exit_code
               end
             else
+              cr_status = Core::ProcessRunner.run(crystal_bin.not_nil!, cr_args, env: child_env, chdir: proj_dir.to_s)
+              unless cr_status.success? && File.exists?(obj_file)
+                Core::Logger.error("Crystal #{target_triple} cross-compilation failed.")
+                return cr_status.exit_code? || 1
+              end
+            end
+
+            # Link 16KB page-aligned unified libgame.so via zero-NDK LLD fast path or NDK clang++
+            if tc.lld_bin && File.exists?(sysroot.join("libc.so")) && File.exists?(sysroot.join("crtbegin_so.o"))
+              Core::Logger.step("AndroidBuild", "Linking 16KB page-aligned #{abi}/libgame.so via LLVM LLD...")
+              core_lld_args = [
+                "-m", elf_emulation,
+                "-shared",
+                "--no-undefined",
+                "--eh-frame-hdr",
+                "--build-id=sha1",
+                "-Bsymbolic",
+                "-soname", "libgame.so",
+                "-z", "max-page-size=16384",
+                "-z", "common-page-size=16384",
+                "-z", "relro",
+                "-z", "now",
+                "-z", "noexecstack",
+                "--gc-sections",
+                "--exclude-libs", "ALL",
+                "--version-script=#{ver_script}",
+                sysroot.join("crtbegin_so.o").to_s,
+                bridge_obj.to_s,
+                obj_file.to_s,
+                deps_dir.join("libgc.a").to_s,
+                deps_dir.join("libpcre2-8.a").to_s,
+              ]
+              ["libc++_static.a", "libc++abi.a", "libunwind.a", "libclang_rt.builtins.a"].each do |rt_a|
+                rt_path = sysroot.join(rt_a)
+                core_lld_args << rt_path.to_s if File.exists?(rt_path)
+              end
+              core_lld_args += [
+                "-L#{sysroot}",
+                "-lz", "-llog", "-ldl", "-lm", "-lc",
+                sysroot.join("crtend_so.o").to_s,
+                "-o", primary_out.to_s,
+              ]
+
               lld_args = [] of String
               lld_args += ["-flavor", "gnu"] if tc.lld_is_multicall
               lld_args.concat(core_lld_args)
@@ -2137,36 +2218,37 @@ module Lapis
                 Core::Logger.error("LLVM LLD link failed for Android #{abi}.")
                 return link_status.exit_code? || 1
               end
+            elsif cxx = tc.ndk_clangxx_bin
+              Core::Logger.step("AndroidBuild", "Linking 16KB page-aligned #{abi}/libgame.so via Android NDK clang++...")
+              cxx_link_args = [
+                "--target=#{target_triple}",
+                "-shared",
+                "-static-libstdc++",
+                "-fPIC",
+                "-Wl,--no-undefined",
+                "-Wl,-Bsymbolic",
+                "-Wl,-soname,libgame.so",
+                "-Wl,-z,max-page-size=16384",
+                "-Wl,-z,common-page-size=16384",
+                "-Wl,--gc-sections",
+                "-Wl,--exclude-libs,ALL",
+                "-Wl,--version-script,#{ver_script}",
+                bridge_obj.to_s,
+                obj_file.to_s,
+                deps_dir.join("libgc.a").to_s,
+                deps_dir.join("libpcre2-8.a").to_s,
+                "-lz", "-llog", "-ldl", "-lm", "-lc",
+                "-o", primary_out.to_s,
+              ]
+              link_status = Core::ProcessRunner.run(cxx, cxx_link_args, env: child_env, chdir: proj_dir.to_s)
+              unless link_status.success? && File.exists?(primary_out)
+                Core::Logger.error("Android NDK clang++ link failed for #{abi}.")
+                return link_status.exit_code? || 1
+              end
+            else
+              Core::Logger.error("Missing Bionic sysroot stubs in #{sysroot} and NDK clang++ not installed.")
+              return 1
             end
-          elsif cxx = tc.ndk_clangxx_bin
-            Core::Logger.step("AndroidBuild", "Linking 16KB page-aligned #{abi}/libgame.so via Android NDK clang++...")
-            cxx_link_args = [
-              "--target=#{target_triple}",
-              "-shared",
-              "-static-libstdc++",
-              "-fPIC",
-              "-Wl,-Bsymbolic",
-              "-Wl,-soname,libgame.so",
-              "-Wl,-z,max-page-size=16384",
-              "-Wl,-z,common-page-size=16384",
-              "-Wl,--gc-sections",
-              "-Wl,--exclude-libs,ALL",
-              "-Wl,--version-script,#{ver_script}",
-              bridge_obj.to_s,
-              obj_file.to_s,
-              deps_dir.join("libgc.a").to_s,
-              deps_dir.join("libpcre2-8.a").to_s,
-              "-llog", "-ldl", "-lm", "-lc",
-              "-o", primary_out.to_s,
-            ]
-            link_status = Core::ProcessRunner.run(cxx, cxx_link_args, env: child_env, chdir: proj_dir.to_s)
-            unless link_status.success? && File.exists?(primary_out)
-              Core::Logger.error("Android NDK clang++ link failed for #{abi}.")
-              return link_status.exit_code? || 1
-            end
-          else
-            Core::Logger.error("Missing Bionic sysroot stubs in #{sysroot} and NDK clang++ not installed.")
-            return 1
           end
 
           if release && (strip_bin = tc.llvm_strip_bin)

@@ -9,7 +9,7 @@ module Lapis
     FOOTER_SIZE    =             32
 
     struct ShortcutSpec
-      include JSON::Serializable
+      include ::JSON::Serializable
 
       property name : String
       property target_rel : String
@@ -32,7 +32,7 @@ module Lapis
     end
 
     struct CompanionTask
-      include JSON::Serializable
+      include ::JSON::Serializable
 
       property id : String
       property title_missing : String
@@ -53,7 +53,7 @@ module Lapis
     end
 
     class Manifest
-      include JSON::Serializable
+      include ::JSON::Serializable
 
       property app_id : String
       property app_name : String
@@ -104,7 +104,7 @@ module Lapis
     end
 
     struct UninstallReceipt
-      include JSON::Serializable
+      include ::JSON::Serializable
 
       property app_id : String
       property app_name : String
@@ -133,7 +133,7 @@ module Lapis
     end
 
     struct ElevatedResumeState
-      include JSON::Serializable
+      include ::JSON::Serializable
 
       property install_dir : String
       property create_start_menu : Bool

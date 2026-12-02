@@ -40,7 +40,7 @@ ifeq ($(strip $(RELEASE)),1)
 	CRYSTAL_FLAGS += --release
 endif
 
-.PHONY: all build web wasm package_web package-web deps bridge extension_list addons project_bindings project-bindings bindings package package_addon package-addon export export_release export-release rebuild run editor run_editor run-editor test spec docs setup_dev setup-dev setup_web setup-web clean help
+.PHONY: all build web wasm package_web package-web android package_android package-android setup_android setup-android deps bridge extension_list addons project_bindings project-bindings bindings package package_addon package-addon export export_release export-release rebuild run editor run_editor run-editor test spec docs setup_dev setup-dev setup_web setup-web clean help
 
 all: dirs deps bridge extension_list addons project_bindings build
 	@echo ===================================================================
@@ -88,6 +88,17 @@ package_web package-web: web
 
 setup_web setup-web:
 	@$(LAPIS) setup web $(if $(VERSION),-v "$(VERSION)",) $(if $(filter 1,$(FORCE)),-f,)
+
+android:
+	@echo [Addon] Cross-compiling Android $(ADDON_BIN_DIR)/android/{arm64-v8a,x86_64}/libgame.so (16KB page-aligned)...
+	@$(LAPIS) build android -p . --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-F,) -s $(SOURCE_DIR)
+
+package_android package-android: android
+	@echo [Addon] Packaging Android addon archive for '$(ADDON_NAME)'...
+	@$(LAPIS) package addon -p . -n $(ADDON_NAME) --platform android $(if $(TARGET_DIR),-t "$(TARGET_DIR)",)
+
+setup_android setup-android:
+	@$(LAPIS) setup android $(if $(VERSION),-v "$(VERSION)",) $(if $(filter 1,$(FORCE)),-f,)
 
 export: package
 

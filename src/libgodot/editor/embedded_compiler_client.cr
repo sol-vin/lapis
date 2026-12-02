@@ -160,6 +160,19 @@ module Lapis
 
       fname = library_filename
       candidates = [] of String
+      {% if flag?(:android) %}
+        abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
+        if hint = search_hint
+          candidates << File.join(hint, "addons/crystal_integration/bin/android", abi_sub, fname)
+          candidates << File.join(hint, "bin/android", abi_sub, fname)
+        end
+        candidates << "addons/crystal_integration/bin/android/#{abi_sub}/#{fname}"
+        candidates << "../addons/crystal_integration/bin/android/#{abi_sub}/#{fname}"
+        candidates << "bin/android/#{abi_sub}/#{fname}"
+        if acache = android_app_cache_dir
+          candidates << File.join(acache, "lapis_exec", fname)
+        end
+      {% end %}
       if exe_p = Process.executable_path
         exe_dir = File.dirname(exe_p)
         candidates << File.join(exe_dir, fname)
@@ -230,13 +243,22 @@ module Lapis
           b_ptr = LibKernel32DynCompiler.get_proc_address(h, "lapis_compiler_build")
           l_ptr = LibKernel32DynCompiler.get_proc_address(h, "lapis_compiler_lld")
         {% else %}
+          load_target = lib_path
+          {% if flag?(:android) %}
+            load_target = stage_android_exec_library(lib_path)
+            cdir_pre = cache_dir || default_cache_dir
+            tmp_sub = File.join(cdir_pre, "tmp")
+            Dir.mkdir_p(tmp_sub) rescue nil
+            ::ENV["TMPDIR"] = tmp_sub
+            ::ENV["TMP"] = tmp_sub
+          {% end %}
           # Clear any stale dlerror state first
           LibPosixDynCompiler.dlerror
-          h = LibPosixDynCompiler.dlopen(lib_path.to_unsafe, LibPosixDynCompiler::RTLD_NOW | LibPosixDynCompiler::RTLD_LOCAL)
+          h = LibPosixDynCompiler.dlopen(load_target.to_unsafe, LibPosixDynCompiler::RTLD_NOW | LibPosixDynCompiler::RTLD_LOCAL)
           if h.null?
             err_ptr = LibPosixDynCompiler.dlerror
             err_msg = err_ptr.null? ? "unknown dlopen error" : String.new(err_ptr)
-            STDERR.puts "[EmbeddedCompiler] dlopen(#{lib_path}) failed: #{err_msg}"
+            STDERR.puts "[EmbeddedCompiler] dlopen(#{load_target}) failed: #{err_msg}"
             return false
           end
           v_ptr = LibPosixDynCompiler.dlsym(h, "lapis_compiler_version")
@@ -262,10 +284,66 @@ module Lapis
       end
     end
 
+    def self.android_app_cache_dir : String?
+      {% if flag?(:android) %}
+        if (ec = ::ENV["LAPIS_ANDROID_CACHE_DIR"]?) && !ec.empty? && Dir.exists?(ec)
+          return ec.chomp('/')
+        end
+        {% if @top_level.has_constant?("Godot") %}
+          if !Godot::OS.singleton_ptr.null?
+            os_inst = Godot::OS.new(Godot::OS.singleton_ptr)
+            gd_cache = (os_inst.call_str("get_cache_dir") rescue "").gsub('\\', '/').chomp('/')
+            return gd_cache if !gd_cache.empty? && Dir.exists?(gd_cache)
+          end
+        {% end %}
+        if File.exists?("/proc/self/cmdline")
+          raw = (File.read("/proc/self/cmdline") rescue "")
+          pkg = raw.split('\0').first?.try(&.split(':').first?) || ""
+          if !pkg.empty? && !pkg.includes?('/')
+            ["/data/user/0/#{pkg}/cache", "/data/data/#{pkg}/cache"].each do |cand|
+              return cand if Dir.exists?(cand)
+            end
+          end
+        end
+      {% end %}
+      nil
+    end
+
+    {% if flag?(:android) %}
+      private def self.stage_android_exec_library(src_path : String) : String
+        return src_path if src_path.starts_with?("/data/")
+        acache = android_app_cache_dir
+        return src_path unless acache
+        exec_dir = File.join(acache, "lapis_exec")
+        Dir.mkdir_p(exec_dir) rescue nil
+        dst = File.join(exec_dir, File.basename(src_path))
+        meta = "#{dst}.meta"
+        if info = File.info?(src_path)
+          stamp = "#{info.size}:#{info.modification_time.to_unix}"
+          if File.exists?(dst) && File.exists?(meta) && ((File.read(meta) rescue "") == stamp)
+            File.chmod(dst, 0o500) rescue nil
+            return dst
+          end
+          File.chmod(dst, 0o600) rescue nil
+          File.delete(dst) if File.exists?(dst)
+          File.copy(src_path, dst)
+          File.chmod(dst, 0o500) rescue nil
+          File.write(meta, stamp) rescue nil
+          return dst
+        end
+        src_path
+      rescue
+        src_path
+      end
+    {% end %}
+
     def self.default_cache_dir : String
       {% if flag?(:win32) %}
         base = ::ENV["LOCALAPPDATA"]? || Dir.tempdir
         File.join(base, "lapis", "compiler_cache")
+      {% elsif flag?(:android) %}
+        base = android_app_cache_dir || ::ENV["TMPDIR"]? || "/data/local/tmp"
+        File.join(base, "lapis_compiler_cache")
       {% else %}
         base = ::ENV["XDG_CACHE_HOME"]? || File.join(::ENV["HOME"]? || Dir.tempdir, ".cache")
         File.join(base, "lapis", "compiler_cache")

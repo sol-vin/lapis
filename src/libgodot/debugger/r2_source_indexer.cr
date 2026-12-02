@@ -11,7 +11,7 @@ module Lapis
   module Debugger
     # Represents a Godot class declared via `node ClassName < ParentClass do`.
     struct DeclaredNode
-      include JSON::Serializable
+      include ::JSON::Serializable
 
       getter name : String
       getter parent_name : String
@@ -25,7 +25,7 @@ module Lapis
 
     # Represents an exported property declared via `@[Export] property ...`.
     struct DeclaredProperty
-      include JSON::Serializable
+      include ::JSON::Serializable
 
       getter node_name : String
       getter name : String
@@ -39,7 +39,7 @@ module Lapis
 
     # Represents a signal declared via `signal name(...)`.
     struct DeclaredSignal
-      include JSON::Serializable
+      include ::JSON::Serializable
 
       getter node_name : String
       getter name : String

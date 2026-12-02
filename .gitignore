@@ -3,6 +3,7 @@ godot.exe
 /bin/*
 !/bin/.gitkeep
 /addons/*/bin/
+/addons/*/rsrc/
 
 /examples/*/.godot/
 /examples/*/bin/
@@ -22,6 +23,7 @@ godot.exe
 /template-addon/.godot/
 /template-addon/bin/
 /template-addon/addons/*/bin/
+/template-addon/addons/*/rsrc/
 /template-addon/addons/crystal_integration/
 /template-addon/dist/
 /template-addon/benchmarks/bin/
@@ -44,6 +46,7 @@ godot.exe
 /test/*.exe
 /test/tests
 /test/addons/*/bin/
+/test/addons/*/rsrc/
 /test/addons/crystal_integration/
 /test/scripts/dump_project_nodes.gd*
 /test/scripts/generate_project_bindings.cr*
@@ -55,6 +58,7 @@ godot.exe
 /performance/*.exe
 /performance/perf
 /performance/addons/*/bin/
+/performance/addons/*/rsrc/
 /performance/addons/crystal_integration/
 
 /benchmarks/bin

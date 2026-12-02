@@ -2,6 +2,8 @@ param(
   [string]$NdkDir = $(if ($env:ANDROID_NDK_HOME) { $env:ANDROID_NDK_HOME } elseif ($env:ANDROID_NDK_ROOT) { $env:ANDROID_NDK_ROOT } else { "" }),
   [string]$Abis = "arm64-v8a,x86_64",
   [switch]$BuildCompilerSo,
+  [switch]$Force,
+  [switch]$ReleaseCompiler,
   [string]$LlvmSrc = $(if ($env:LAPIS_LLVM24_SRC) { $env:LAPIS_LLVM24_SRC } else { "C:\SolVinCache\tools\llvm-24-src" }),
   [string]$CrystalRepo = $(if ($env:LAPIS_CRYSTAL_SRC_REPO) { $env:LAPIS_CRYSTAL_SRC_REPO } else { "C:\Users\sol.vin\github\crystal" })
 )
@@ -84,24 +86,32 @@ foreach ($Abi in $TargetAbis) {
   # 2. Cross-compile Crystal Editor Plugin (src/editor/plugin.cr -> libplugin.so)
   $PluginObj = Join-Path $WorkDir "plugin.o"
   $PluginSo = Join-Path $OutDir "libplugin.so"
-  Write-Host "[AndroidEditor] Cross-compiling Crystal Editor Plugin -> $PluginSo ($ApiTriple)..."
-  $env:CRYSTAL_PATH = "$RepoRoot\lib;$RepoRoot\src;$CrystalRepo\src"
-  $env:CRYSTAL_CACHE_DIR = "C:\SolVinCache\crystal_cache_android_editor_$Abi"
+  $NewestSrcTime = (Get-ChildItem -Recurse "$RepoRoot\src\*.cr" | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1).LastWriteTimeUtc
+  $NeedPluginObj = $Force -or (-not (Test-Path $PluginObj)) -or ($NewestSrcTime -gt (Get-Item $PluginObj).LastWriteTimeUtc)
+  if ($NeedPluginObj) {
+    Write-Host "[AndroidEditor] Cross-compiling Crystal Editor Plugin -> $PluginSo ($ApiTriple)..."
+    $env:CRYSTAL_PATH = "$RepoRoot\lib;$RepoRoot\src;$CrystalRepo\src"
+    $env:CRYSTAL_CACHE_DIR = "C:\SolVinCache\crystal_cache_android_editor_$Abi"
 
-  & $CrystalBin build `
-    --cross-compile `
-    --target=$ApiTriple `
-    --single-module `
-    --release `
-    -Dandroid -Dandroid_gdextension -Deditor -Dno_debugger -Dno_crash_handler `
-    -Dwithout_iconv -Dwithout_openssl -Dwithout_zlib `
-    "$RepoRoot\src\editor\plugin.cr" `
-    -o "$WorkDir\plugin"
-  if ($LASTEXITCODE -ne 0) { throw "Failed to emit plugin.o for $Abi" }
+    & $CrystalBin build `
+      --cross-compile `
+      --target=$ApiTriple `
+      --single-module `
+      --release `
+      -Dandroid -Dandroid_gdextension -Deditor -Dno_debugger -Dno_crash_handler `
+      -Dwithout_openssl `
+      "$RepoRoot\src\editor\plugin.cr" `
+      -o "$WorkDir\plugin"
+    if ($LASTEXITCODE -ne 0) { throw "Failed to emit plugin.o for $Abi" }
+  } else {
+    Write-Host "[AndroidEditor] Reusing up-to-date $PluginObj"
+  }
 
   & $LdLld `
     -m $ElfEmul `
     -shared -Bsymbolic `
+    --eh-frame-hdr `
+    --build-id=sha1 `
     -z max-page-size=16384 `
     -z common-page-size=16384 `
     -z relro -z now -z noexecstack `
@@ -111,7 +121,7 @@ foreach ($Abi in $TargetAbis) {
     "$DepsDir\libpcre2-8.a" `
     "$Sysroot\libunwind.a" `
     "$Sysroot\libclang_rt.builtins.a" `
-    "-L$Sysroot" -llog -ldl -lm -lc `
+    "-L$Sysroot" -lz -llog -ldl -lm -lc `
     "$Sysroot\crtend_so.o" `
     -o $PluginSo
   if ($LASTEXITCODE -ne 0) { throw "Failed to link libplugin.so for $Abi" }
@@ -120,70 +130,155 @@ foreach ($Abi in $TargetAbis) {
   if ($BuildCompilerSo) {
     $LlvmAndroidBuild = "C:\SolVinCache\tools\llvm-24-android-$Abi"
     $HostTblgenDir = "$LlvmSrc\build\bin"
-    if (-not (Test-Path "$LlvmAndroidBuild\lib\libLLVMCore.a")) {
+    $PyExe = if (Test-Path "C:\SolVinCache\tools\emsdk\python\3.13.3_64bit\python.exe") {
+      "C:/SolVinCache/tools/emsdk/python/3.13.3_64bit/python.exe"
+    } else {
+      "python"
+    }
+    if (-not ((Test-Path "$LlvmAndroidBuild\lib\libLLVMCore.a") -and (Test-Path "$LlvmAndroidBuild\lib\liblldELF.a"))) {
       Write-Host "[AndroidEditor] Cross-compiling LLVM 24 + LLD static archives for Android ($Abi)..."
       New-Item -ItemType Directory -Force $LlvmAndroidBuild | Out-Null
       cmake -G Ninja -S "$LlvmSrc\llvm" -B $LlvmAndroidBuild `
         "-DCMAKE_TOOLCHAIN_FILE=$ToolchainFile" `
         "-DANDROID_ABI=$Abi" `
         "-DANDROID_PLATFORM=android-29" `
+        "-DPython3_EXECUTABLE=$PyExe" `
         -DCMAKE_BUILD_TYPE=Release `
         "-DLLVM_ENABLE_PROJECTS=lld" `
         "-DLLVM_TARGETS_TO_BUILD=AArch64;X86;WebAssembly" `
+        "-DLLVM_DEFAULT_TARGET_TRIPLE=$ApiTriple" `
+        "-DLLVM_HOST_TRIPLE=$ApiTriple" `
         "-DLLVM_NATIVE_TOOL_DIR=$HostTblgenDir" `
+        "-DLLVM_TABLEGEN=$HostTblgenDir\llvm-tblgen.exe" `
+        -DLLVM_BUILD_TOOLS=OFF `
+        -DLLD_BUILD_TOOLS=OFF `
+        -DLLVM_ENABLE_BACKTRACES=OFF `
         -DLLVM_ENABLE_TERMINFO=OFF `
         -DLLVM_ENABLE_ZSTD=OFF `
         -DLLVM_ENABLE_ZLIB=ON `
         -DLLVM_ENABLE_LIBXML2=OFF `
+        -DLLVM_ENABLE_EH=OFF `
+        -DLLVM_ENABLE_RTTI=OFF `
         -DLLVM_INCLUDE_BENCHMARKS=OFF `
         -DLLVM_INCLUDE_EXAMPLES=OFF `
         -DLLVM_INCLUDE_TESTS=OFF `
-        -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+        -DLLVM_INCLUDE_DOCS=OFF `
+        -DCMAKE_POSITION_INDEPENDENT_CODE=ON `
+        "-DCMAKE_C_FLAGS=-fPIC -ffunction-sections -fdata-sections -Os" `
+        "-DCMAKE_CXX_FLAGS=-fPIC -ffunction-sections -fdata-sections -Os"
       if ($LASTEXITCODE -ne 0) { throw "CMake configure for Android LLVM 24 ($Abi) failed" }
-      cmake --build $LlvmAndroidBuild --config Release -j 8
+      cmake --build $LlvmAndroidBuild --config Release -j 10
       if ($LASTEXITCODE -ne 0) { throw "Ninja build for Android LLVM 24 ($Abi) failed" }
     }
 
-    & $Clang --target=$ApiTriple -O2 -fPIC -c "$RepoRoot\src\compiler\stdlib_vfs_blob.c" -o "$WorkDir\stdlib_vfs_blob.o"
+    if (-not (Test-Path "$RepoRoot\src\compiler\stdlib_vfs_blob.c")) {
+      & $CrystalBin run "$RepoRoot\scripts\pack_stdlib_vfs.cr" -- "$CrystalRepo\src" "$RepoRoot\rsrc\compiler\stdlib_vfs.zip" "$RepoRoot\src\compiler\stdlib_vfs_blob.c"
+      if ($LASTEXITCODE -ne 0) { throw "pack_stdlib_vfs.cr failed" }
+    }
+
+    & $Clang --target=$ApiTriple -Os -fPIC -ffunction-sections -fdata-sections -c "$RepoRoot\src\compiler\stdlib_vfs_blob.c" -o "$WorkDir\stdlib_vfs_blob.o"
     if ($LASTEXITCODE -ne 0) { throw "stdlib_vfs_blob.o ($Abi) failed" }
 
-    & $Clangxx --target=$ApiTriple -O2 -fPIC -std=c++17 -fno-exceptions -fno-rtti `
+    & $Clangxx --target=$ApiTriple -Os -fPIC -ffunction-sections -fdata-sections -std=c++17 -fno-exceptions -fno-rtti `
       -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS `
       "-I$LlvmSrc\llvm\include" "-I$LlvmSrc\lld\include" `
       "-I$LlvmAndroidBuild\include" "-I$LlvmAndroidBuild\tools\lld\include" `
       -c "$RepoRoot\src\compiler\lld_bridge.cpp" -o "$WorkDir\lld_bridge.o"
     if ($LASTEXITCODE -ne 0) { throw "lld_bridge.o ($Abi) failed" }
 
-    $env:CRYSTAL_HAS_WRAPPER = "true"
-    $env:CRYSTAL_PATH = "$CrystalRepo\lib;$CrystalRepo\src"
-    $env:LLVM_VERSION = "24.0.0git"
-    $env:LLVM_TARGETS = "X86 AArch64 WebAssembly"
-    & $CrystalBin build --cross-compile --target=$ApiTriple --single-module --release `
-      -Dandroid -Dandroid_gdextension `
-      -Dstrict_multi_assign -Dpreview_overload_order -Di_know_what_im_doing `
-      -Dwithout_interpreter -Dwithout_libxml2 -Dwithout_openssl -Dwithout_iconv `
-      "$RepoRoot\src\compiler\lapis_compiler_lib.cr" -o "$WorkDir\lapis_compiler_lib"
-    if ($LASTEXITCODE -ne 0) { throw "lapis_compiler_lib.o ($Abi) failed" }
+    $CompilerObj = Join-Path $WorkDir "lapis_compiler_lib.o"
+    $CompilerSrc = Join-Path $RepoRoot "src\compiler\lapis_compiler_lib.cr"
+    $NeedCompilerObj = $Force -or (-not (Test-Path $CompilerObj)) -or ((Get-Item $CompilerSrc).LastWriteTimeUtc -gt (Get-Item $CompilerObj).LastWriteTimeUtc)
+    if ($NeedCompilerObj) {
+      $env:CRYSTAL_HAS_WRAPPER = "true"
+      $env:CRYSTAL_PATH = "$CrystalRepo\lib;$CrystalRepo\src"
+      $env:CRYSTAL_CONFIG_TARGET = $ApiTriple
+      $env:CRYSTAL_CACHE_DIR = "C:\SolVinCache\crystal_cache_android_compiler_$Abi"
+      $env:LLVM_VERSION = "24.0.0git"
+      $env:LLVM_TARGETS = "X86 AArch64 WebAssembly"
+      [string[]]$CompilerOptArgs = if ($ReleaseCompiler) { @("--single-module", "--release", "--no-debug") } else { @("--single-module", "--no-debug") }
+      Write-Host "[AndroidEditor] Emitting $CompilerObj ($ApiTriple)..."
+      & $CrystalBin build --cross-compile --target=$ApiTriple @CompilerOptArgs `
+        -Dandroid -Dandroid_gdextension -Dwithout_mt `
+        -Dstrict_multi_assign -Dpreview_overload_order -Di_know_what_im_doing `
+        -Dwithout_interpreter -Dwithout_libxml2 -Dwithout_openssl -Dwithout_iconv `
+        "$CompilerSrc" -o "$WorkDir\lapis_compiler_lib"
+      if ($LASTEXITCODE -ne 0) { throw "lapis_compiler_lib.o ($Abi) failed" }
+      Remove-Item Env:CRYSTAL_CONFIG_TARGET -ErrorAction SilentlyContinue
+    } else {
+      Write-Host "[AndroidEditor] Reusing up-to-date $CompilerObj"
+    }
 
-    $LlvmStaticArchives = Get-ChildItem "$LlvmAndroidBuild\lib\libLLVM*.a", "$LlvmAndroidBuild\lib\liblld*.a" | ForEach-Object { $_.FullName }
+    $ExportsMap = Join-Path $WorkDir "exports.map"
+    @"
+{
+  global:
+    lapis_compiler_version;
+    lapis_compiler_init;
+    lapis_compiler_build;
+    lapis_compiler_lld;
+  local:
+    *;
+};
+"@ | Set-Content -Path $ExportsMap -Encoding ASCII
+
+    $LlvmStaticArchives = Get-ChildItem "$LlvmAndroidBuild\lib\libLLVM*.a", "$LlvmAndroidBuild\lib\liblld*.a" |
+      Where-Object { $_.Name -notmatch "WindowsManifest|WindowsDriver|LibDriver|DlltoolDriver|lldCOFF|lldMinGW|Exegesis" } |
+      ForEach-Object { "`"$($_.FullName.Replace('\', '/'))`"" }
     $CompilerSo = Join-Path $OutDir "liblapis_compiler.so"
-    & $Clangxx --target=$ApiTriple -shared -fPIC `
-      "-Wl,-Bsymbolic" `
-      "-Wl,-z,max-page-size=16384" `
-      "-Wl,-z,common-page-size=16384" `
-      "-Wl,-z,relro" "-Wl,-z,now" "-Wl,-z,noexecstack" `
-      "-Wl,--exclude-libs,ALL" `
-      -static-libstdc++ `
-      "$WorkDir\lapis_compiler_lib.o" `
-      "$WorkDir\lld_bridge.o" `
-      "$WorkDir\stdlib_vfs_blob.o" `
-      $LlvmStaticArchives `
-      "$DepsDir\libgc.a" `
-      "$DepsDir\libpcre2-8.a" `
-      -lz -llog -ldl -lm -lc `
-      -o $CompilerSo
+    $LinkRsp = Join-Path $WorkDir "link_compiler.rsp"
+    $ExportsMapFwd = $ExportsMap.Replace('\', '/')
+    $CompilerObjFwd = $CompilerObj.Replace('\', '/')
+    $LldBridgeObjFwd = "$WorkDir\lld_bridge.o".Replace('\', '/')
+    $StdlibVfsObjFwd = "$WorkDir\stdlib_vfs_blob.o".Replace('\', '/')
+    $LibGcFwd = "$DepsDir\libgc.a".Replace('\', '/')
+    $LibPcreFwd = "$DepsDir\libpcre2-8.a".Replace('\', '/')
+    $CompilerSoFwd = $CompilerSo.Replace('\', '/')
+    $RspItems = @(
+      "--target=$ApiTriple",
+      "-shared",
+      "-fPIC",
+      "-fuse-ld=lld",
+      "-Wl,-Bsymbolic",
+      "-Wl,--version-script=`"$ExportsMapFwd`"",
+      "-Wl,--exclude-libs,ALL",
+      "-Wl,--gc-sections",
+      "-Wl,--icf=all",
+      "-Wl,-s",
+      "-Wl,--no-undefined",
+      "-Wl,-z,max-page-size=16384",
+      "-Wl,-z,common-page-size=16384",
+      "-Wl,-z,relro",
+      "-Wl,-z,now",
+      "-Wl,-z,noexecstack",
+      "-static-libstdc++",
+      "`"$CompilerObjFwd`"",
+      "`"$LldBridgeObjFwd`"",
+      "`"$StdlibVfsObjFwd`"",
+      "-Wl,--start-group"
+    ) + $LlvmStaticArchives + @(
+      "-Wl,--end-group",
+      "`"$LibGcFwd`"",
+      "`"$LibPcreFwd`"",
+      "-lz", "-llog", "-ldl", "-lm", "-lc",
+      "-o", "`"$CompilerSoFwd`""
+    )
+    ($RspItems -join "`n") | Set-Content -Path $LinkRsp -Encoding ASCII
+
+    & $Clangxx "@$LinkRsp"
     if ($LASTEXITCODE -ne 0) { throw "Linking liblapis_compiler.so ($Abi) failed" }
+    $SoMb = [Math]::Round((Get-Item $CompilerSo).Length / 1MB, 2)
+    Write-Host "[AndroidEditor] Linked 16KB-aligned $CompilerSo ($SoMb MB)!"
   }
 
   Write-Host "[AndroidEditor] SUCCESS ($Abi): Built libcrystal_bridge.so & libplugin.so!"
 }
+
+# Stage self-contained Android link kits & compressed Lapis SDK into addons/crystal_integration/rsrc
+Write-Host "[AndroidEditor] Staging Android link kit & Lapis SDK into addons/crystal_integration/rsrc..."
+& $CrystalBin run "$RepoRoot\scripts\pack_lapis_sdk.cr" -- "$RepoRoot" "$RepoRoot\addons\crystal_integration\rsrc\sdk\lapis_sdk.zip"
+if ($LASTEXITCODE -ne 0) { throw "pack_lapis_sdk.cr failed" }
+$AddonAndroidRsrc = Join-Path $RepoRoot "addons\crystal_integration\rsrc\android"
+New-Item -ItemType Directory -Force $AddonAndroidRsrc | Out-Null
+Copy-Item -Recurse -Force "$RepoRoot\rsrc\android\*" $AddonAndroidRsrc
+Write-Host "[AndroidEditor] All Android Editor binaries & offline SDK staged cleanly!"

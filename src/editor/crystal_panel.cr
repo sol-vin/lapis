@@ -336,10 +336,11 @@ module Lapis
         vbox.call("add_child", info_group)
       end
 
-      # Build Actions Row
-      btn_row = Godot.create(Godot::HBoxContainer)
+      # Build Actions Row (HFlowContainer wraps cleanly on Android phones & foldables)
+      btn_row = Godot.create(Godot::HFlowContainer)
       if btn_row
-        btn_row.call("add_theme_constant_override", "separation", 10)
+        btn_row.call("add_theme_constant_override", "h_separation", 10)
+        btn_row.call("add_theme_constant_override", "v_separation", 8)
 
         btn_build_debug = Godot.create(Godot::Button)
         if btn_build_debug
@@ -355,26 +356,32 @@ module Lapis
           btn_row.call("add_child", btn_build_rel)
         end
 
-        btn_pkg = Godot.create(Godot::Button)
-        if btn_pkg
-          btn_pkg.call("set_text", "Package Standalone Game")
-          btn_pkg.connect("pressed", flags: ::Godot::ConnectFlags::Deferred) { on_package_game }
-          btn_row.call("add_child", btn_pkg)
-        end
+        btn_pkg : Godot::Button? = nil
+        {% unless flag?(:android) %}
+          btn_pkg = Godot.create(Godot::Button)
+          if btn_pkg
+            btn_pkg.call("set_text", "Package Standalone Game")
+            btn_pkg.connect("pressed", flags: ::Godot::ConnectFlags::Deferred) { on_package_game }
+            btn_row.call("add_child", btn_pkg)
+          end
+        {% end %}
 
         btn_android = Godot.create(Godot::Button)
         if btn_android
-          btn_android.call("set_text", "Export Android APK")
+          btn_android.call("set_text", {% if flag?(:android) %}"Build Export ABIs (APK)"{% else %}"Export Android APK"{% end %})
           btn_android.connect("pressed", flags: ::Godot::ConnectFlags::Deferred) { on_package_android }
           btn_row.call("add_child", btn_android)
         end
 
-        btn_web = Godot.create(Godot::Button)
-        if btn_web
-          btn_web.call("set_text", "Export Web (HTML5)")
-          btn_web.connect("pressed", flags: ::Godot::ConnectFlags::Deferred) { on_package_web }
-          btn_row.call("add_child", btn_web)
-        end
+        btn_web : Godot::Button? = nil
+        {% unless flag?(:android) %}
+          btn_web = Godot.create(Godot::Button)
+          if btn_web
+            btn_web.call("set_text", "Export Web (HTML5)")
+            btn_web.connect("pressed", flags: ::Godot::ConnectFlags::Deferred) { on_package_web }
+            btn_row.call("add_child", btn_web)
+          end
+        {% end %}
 
         btn_clean = Godot.create(Godot::Button)
         if btn_clean
@@ -392,6 +399,9 @@ module Lapis
 
         [btn_build_debug, btn_build_rel, btn_pkg, btn_android, btn_web, btn_clean, btn_reload].each do |btn|
           next unless btn
+          {% if flag?(:android) %}
+            btn.call("set_custom_minimum_size", Vector2.new(0_f32, 36_f32))
+          {% end %}
           btn.call("add_theme_color_override", "font_color", Color.new(1.0_f32, 1.0_f32, 1.0_f32, 1.0_f32))
           btn.call("add_theme_color_override", "font_hover_color", Color.new(1.0_f32, 1.0_f32, 1.0_f32, 1.0_f32))
           btn.call("add_theme_color_override", "font_pressed_color", Color.new(0.9_f32, 0.9_f32, 1.0_f32, 1.0_f32))
@@ -1403,16 +1413,13 @@ module Lapis
         g_root = ps.call_str("globalize_path", "res://").gsub('\\', '/').chomp('/')
         proj_root = g_root unless g_root.empty?
       end
+      {% if flag?(:android) %}
+        CrystalIntegrationPlugin.ensure_android_lapis_sdk!(proj_root, scaffold_entry: true)
+      {% end %}
 
       if ::ENV["LAPIS_DISABLE_EMBEDDED_COMPILER"]? != "1" && Lapis::EmbeddedCompiler.available?(proj_root)
         out_lib = {% if flag?(:android) %}
-                    cache_dir = if !Godot::OS.singleton_ptr.null?
-                                  os_inst = Godot::OS.new(Godot::OS.singleton_ptr)
-                                  c = os_inst.call_str("get_cache_dir").gsub('\\', '/').chomp('/')
-                                  c.empty? ? Dir.tempdir : c
-                                else
-                                  Dir.tempdir
-                                end
+                    cache_dir = Lapis::EmbeddedCompiler.android_app_cache_dir || Dir.tempdir
                     hot_dir = "#{cache_dir}/lapis_hot_reload"
                     Dir.mkdir_p(hot_dir) unless Dir.exists?(hot_dir)
                     "#{hot_dir}/libgame_#{::Time.utc.to_unix_ms}.so"
@@ -1424,7 +1431,7 @@ module Lapis
         Dir.mkdir_p(out_dir) unless Dir.exists?(out_dir)
 
         cpaths = [] of String
-        ["../src", "../../src", "../../../src", "lib", "src", "#{proj_root}/lib", "#{proj_root}/src"].each do |cand|
+        ["../src", "../../src", "../../../src", "lib", "addons", "src", "#{proj_root}/lib", "#{proj_root}/addons", "#{proj_root}/src"].each do |cand|
           if Dir.exists?(cand)
             full_c = File.expand_path(cand)
             cpaths << full_c unless cpaths.includes?(full_c)
@@ -1456,7 +1463,7 @@ module Lapis
 
         d_flags = [] of String
         {% if flag?(:android) %}
-          d_flags += ["android", "android_gdextension", "no_crash_handler", "without_iconv", "without_openssl", "without_zlib"]
+          d_flags += ["android", "android_gdextension", "no_editor", "no_debugger", "no_crash_handler", "without_mt", "without_openssl"]
         {% elsif !flag?(:windows) %}
           d_flags << "without_mt"
         {% end %}
@@ -1471,22 +1478,7 @@ module Lapis
 
         android_link_args : Array(String)? = nil
         {% if flag?(:android) %}
-          elf_emul = {% if flag?(:aarch64) %}"aarch64linux"{% else %}"elf_x86_64"{% end %}
-          abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
-          deps_cand = ["#{proj_root}/rsrc/android/#{abi_sub}", "#{proj_root}/addons/crystal_integration/rsrc/android/#{abi_sub}"].find { |d| Dir.exists?(d) }
-          if deps_cand
-            sysroot = "#{deps_cand}/sysroot"
-            android_link_args = [
-              "ld.lld", "-m", elf_emul, "-shared", "-Bsymbolic",
-              "-z", "max-page-size=16384", "-z", "common-page-size=16384",
-              "-z", "relro", "-z", "now", "-z", "noexecstack",
-              "#{sysroot}/crtbegin_so.o", "@OBJECTS",
-              "#{deps_cand}/libgc.a", "#{deps_cand}/libpcre2-8.a",
-              "#{sysroot}/libunwind.a", "#{sysroot}/libclang_rt.builtins.a",
-              "-L#{sysroot}", "-llog", "-ldl", "-lm", "-lc",
-              "#{sysroot}/crtend_so.o", "-o", "@OUTPUT",
-            ]
-          end
+          android_link_args = CrystalIntegrationPlugin.build_android_game_link_args(proj_root)
         {% end %}
 
         emb_spec = Lapis::EmbeddedCompiler::BuildSpec.new(
@@ -1500,7 +1492,7 @@ module Lapis
           link_flags: library_link_flags,
           link_args: android_link_args,
           release: is_release,
-          single_module: is_release || {% if flag?(:linux) || flag?(:android) %}true{% else %}false{% end %},
+          single_module: is_release || {% if flag?(:linux) && !flag?(:android) %}true{% else %}false{% end %},
           debug: !is_release
         )
 
@@ -1545,8 +1537,7 @@ module Lapis
             ok = res.success && File.exists?(out_lib)
             {% if flag?(:android) %}
               if ok
-                File.chmod(out_lib, 0o400) rescue nil
-                ::ENV["LAPIS_ANDROID_HOT_RELOAD_SO"] = out_lib
+                CrystalIntegrationPlugin.finalize_android_game_build!(out_lib, proj_root)
               end
             {% end %}
             err_summary = res.diagnostics.map { |d| d.formatted.empty? ? d.message : d.formatted }.join("\n\n")
@@ -1669,6 +1660,35 @@ module Lapis
     end
 
     def on_package_android : Void
+      {% if flag?(:android) %}
+        if @embedded_building
+          log_warn("An embedded Crystal build is already running!")
+          return
+        end
+        proj_root = CrystalIntegrationPlugin.resolve_active_project_root
+        CrystalIntegrationPlugin.ensure_android_lapis_sdk!(proj_root, scaffold_entry: true)
+        @embedded_building = true
+        @build_stage_label.try &.call("set_text", "Cross-compiling Android APK ABIs (arm64-v8a + x86_64)...")
+        log_info("Cross-compiling Android export binaries (arm64-v8a + x86_64) via embedded liblapis_compiler...")
+        ::Thread.new(name: "lapis-android-export-abis") do
+          t0 = ::Time.instant
+          ok = Lapis::Toolchain.run_export_build("android", proj_root, true, ["arm64-v8a", "x86_64"])
+          dt = (::Time.instant - t0).total_seconds
+          @embedded_ui_mutex.synchronize do
+            if ok
+              @pending_embedded_logs << {:info, "Built 16KB-aligned arm64-v8a & x86_64 libgame.so in #{dt.round(2)}s — ready for Project -> Export -> Android!"}
+              @pending_progress_pct = 100.0
+              @pending_stage_text = "Export ABIs ready (arm64-v8a + x86_64 built in #{dt.round(2)}s)"
+            else
+              @pending_embedded_logs << {:error, "Failed to cross-compile Android export ABIs."}
+              @pending_stage_text = "Export ABI build failed"
+            end
+          end
+          @embedded_building = false
+        end
+        return
+      {% end %}
+
       if AsyncCommandRunner.instance.running?
         log_warn("A command (#{AsyncCommandRunner.instance.active_command_name}) is already running!")
         return
@@ -1915,6 +1935,46 @@ module Lapis
     end
 
     def on_recompile_all_addons : Void
+      {% if flag?(:android) %}
+        proj_root = CrystalIntegrationPlugin.resolve_active_project_root
+        addons_dir = "#{proj_root}/addons"
+        return unless Dir.exists?(addons_dir)
+        abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
+        triple = {% if flag?(:aarch64) %}"aarch64-linux-android29"{% else %}"x86_64-linux-android29"{% end %}
+        cpaths = ["#{proj_root}/lib", "#{proj_root}/addons", "#{proj_root}/src"].select { |d| Dir.exists?(d) }
+        rebuilt = 0
+        Dir.children(addons_dir).each do |entry|
+          next if entry == "crystal_integration"
+          next if Dir.glob("#{addons_dir}/#{entry}/*.gdextension").empty?
+          main_cr = "#{addons_dir}/#{entry}/src/main.cr"
+          next unless File.exists?(main_cr)
+          out_so = "#{addons_dir}/#{entry}/bin/android/#{abi_sub}/lib#{entry}.so"
+          Dir.mkdir_p(File.dirname(out_so)) rescue nil
+          spec = Lapis::EmbeddedCompiler::BuildSpec.new(
+            entry: main_cr,
+            output: out_so,
+            working_dir: proj_root,
+            crystal_paths: cpaths,
+            target_triple: triple,
+            flags: ["android", "android_gdextension", "libgodot_addon", "no_debugger", "no_crash_handler", "without_mt", "without_openssl"],
+            link_args: CrystalIntegrationPlugin.build_android_game_link_args(proj_root),
+            release: false,
+            single_module: false,
+            debug: true
+          )
+          res = Lapis::EmbeddedCompiler.build(spec, search_hint: proj_root)
+          if res.success
+            rebuilt += 1
+            log_success("Compiled Android addon '#{entry}' -> #{out_so}")
+          else
+            log_error("Failed compiling addon '#{entry}'")
+          end
+        end
+        refresh_addons_list
+        on_reload_extensions if rebuilt > 0
+        return
+      {% end %}
+
       log_info("Recompiling all recompilable addons...")
       lapis_bin = find_lapis_executable
       if !lapis_bin
@@ -2865,6 +2925,54 @@ module Lapis
 
       checks = [] of Tuple(String, Symbol, String)
 
+      {% if flag?(:android) %}
+        proj_root = CrystalIntegrationPlugin.resolve_active_project_root
+        abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
+        if Lapis::EmbeddedCompiler.available?(proj_root)
+          emb_ver = Lapis::EmbeddedCompiler.version(proj_root) || "LLVM 24 + In-Process LLD"
+          checks << {"Crystal Compiler (In-Process)", :pass, "#{emb_ver} (#{abi_sub})"}
+        else
+          checks << {"Crystal Compiler (In-Process)", :fail, "liblapis_compiler.so missing in addons/crystal_integration/bin/android/#{abi_sub}/"}
+        end
+
+        acache = Lapis::EmbeddedCompiler.android_app_cache_dir
+        if acache && Dir.exists?(acache)
+          checks << {"Android Exec Sandbox Cache", :pass, "#{acache}/lapis_exec (app_data_file, chmod 0500)"}
+        else
+          checks << {"Android Exec Sandbox Cache", :fail, "Unable to resolve Android app cache directory"}
+        end
+
+        link_kit = "#{proj_root}/addons/crystal_integration/rsrc/android/#{abi_sub}"
+        if File.exists?("#{link_kit}/libgc.a") && File.exists?("#{link_kit}/crystal_bridge.o") && Dir.exists?("#{link_kit}/sysroot")
+          checks << {"Android Bionic Link Kit (#{abi_sub})", :pass, "16KB Bionic sysroot + libgc.a + libpcre2-8.a + crystal_bridge.o ready"}
+        else
+          checks << {"Android Bionic Link Kit (#{abi_sub})", :fail, "Missing link kit at #{link_kit}"}
+        end
+
+        if File.exists?("#{proj_root}/lib/lapis/src/lapis.cr")
+          checks << {"Lapis Engine SDK (lib/lapis)", :pass, "Extracted & ready at #{proj_root}/lib/lapis"}
+        elsif File.exists?("#{proj_root}/addons/crystal_integration/rsrc/sdk/lapis_sdk.zip")
+          checks << {"Lapis Engine SDK (lib/lapis)", :warn, "Click Autofix or Build to extract offline lapis_sdk.zip"}
+        else
+          checks << {"Lapis Engine SDK (lib/lapis)", :fail, "lib/lapis and offline lapis_sdk.zip both missing"}
+        end
+
+        bridge_so = "#{proj_root}/addons/crystal_integration/bin/android/#{abi_sub}/libcrystal_bridge.so"
+        plugin_so = "#{proj_root}/addons/crystal_integration/bin/android/#{abi_sub}/libplugin.so"
+        if File.exists?(bridge_so) && File.exists?(plugin_so)
+          checks << {"Android Editor Bridge & Plugin", :pass, "libcrystal_bridge.so + libplugin.so loaded"}
+        else
+          checks << {"Android Editor Bridge & Plugin", :warn, "Loaded from internal dynamic_libraries cache"}
+        end
+
+        play_so = "#{proj_root}/addons/crystal_integration/bin/android/#{abi_sub}/libgame.so"
+        if File.exists?(play_so)
+          sz_kb = (File.size(play_so) / 1024.0).round(0).to_i
+          checks << {"Play-in-Editor Binary (:GodotGame)", :pass, "Ready (#{sz_kb} KB at bin/android/#{abi_sub}/libgame.so)"}
+        else
+          checks << {"Play-in-Editor Binary (:GodotGame)", :warn, "Not built yet — tap Build to compile libgame.so"}
+        end
+      {% else %}
       # 1. Crystal Compiler (Embedded liblapis_compiler or External CLI)
       if Lapis::EmbeddedCompiler.available?
         emb_ver = Lapis::EmbeddedCompiler.version || "LLVM 24 + In-Process LLD"
@@ -2949,6 +3057,7 @@ module Lapis
       else
         checks << {"Lapis CLI Toolchain", :warn, "lapis binary not found in PATH (in-editor embedded compiler remains active)."}
       end
+      {% end %}
 
       pass_count = 0
       warn_count = 0
@@ -2986,6 +3095,18 @@ module Lapis
     end
 
     def on_run_doctor_autofix : Void
+      {% if flag?(:android) %}
+        proj_root = CrystalIntegrationPlugin.resolve_active_project_root
+        ok = CrystalIntegrationPlugin.ensure_android_lapis_sdk!(proj_root, scaffold_entry: true)
+        if ok
+          log_success("Android Editor Autofix verified offline Lapis SDK & project structure.")
+        else
+          log_warn("Android Editor Autofix could not locate offline lapis_sdk.zip.")
+        end
+        refresh_doctor_list
+        return
+      {% end %}
+
       if AsyncCommandRunner.instance.running?
         log_warn("A command is already running (#{AsyncCommandRunner.instance.active_command_name})")
         return

@@ -125,6 +125,164 @@ inline uint64_t bridge_get_tick_count() {
  *   located in the same directory as the target DLL are automatically discovered.
  * - POSIX: Uses `dlopen` with `RTLD_NOW | RTLD_LOCAL | RTLD_DEEPBIND` to prefer internal symbols.
  */
+#if defined(__ANDROID__) || defined(ANDROID)
+#include <sys/stat.h>
+
+static char g_android_app_cache_dir[MAX_PATH] = {0};
+
+inline const char *bridge_get_android_cache_dir() {
+    if (g_android_app_cache_dir[0] != '\0') {
+        return g_android_app_cache_dir;
+    }
+    const char *env_cache = getenv("LAPIS_ANDROID_CACHE_DIR");
+    if (env_cache && env_cache[0] != '\0' && bridge_file_exists(env_cache)) {
+        strncpy(g_android_app_cache_dir, env_cache, sizeof(g_android_app_cache_dir) - 1);
+        return g_android_app_cache_dir;
+    }
+    Dl_info dli;
+    if (dladdr((void*)&bridge_get_android_cache_dir, &dli) && dli.dli_fname) {
+        const char *dyn_pos = strstr(dli.dli_fname, "/dynamic_libraries/");
+        if (dyn_pos && (size_t)(dyn_pos - dli.dli_fname) < sizeof(g_android_app_cache_dir)) {
+            size_t len = (size_t)(dyn_pos - dli.dli_fname);
+            memcpy(g_android_app_cache_dir, dli.dli_fname, len);
+            g_android_app_cache_dir[len] = '\0';
+            setenv("LAPIS_ANDROID_CACHE_DIR", g_android_app_cache_dir, 1);
+            return g_android_app_cache_dir;
+        }
+    }
+    int cmd_fd = open("/proc/self/cmdline", O_RDONLY);
+    if (cmd_fd >= 0) {
+        char pkg[256] = {0};
+        ssize_t n = read(cmd_fd, pkg, sizeof(pkg) - 1);
+        close(cmd_fd);
+        if (n > 0) {
+            pkg[n] = '\0';
+            char *colon = strchr(pkg, ':');
+            if (colon) *colon = '\0';
+            if (pkg[0] != '\0' && strchr(pkg, '/') == nullptr) {
+                char cand1[MAX_PATH] = {0};
+                snprintf(cand1, sizeof(cand1), "/data/user/0/%s/cache", pkg);
+                if (bridge_file_exists(cand1)) {
+                    strncpy(g_android_app_cache_dir, cand1, sizeof(g_android_app_cache_dir) - 1);
+                    setenv("LAPIS_ANDROID_CACHE_DIR", g_android_app_cache_dir, 1);
+                    return g_android_app_cache_dir;
+                }
+                snprintf(cand1, sizeof(cand1), "/data/data/%s/cache", pkg);
+                if (bridge_file_exists(cand1)) {
+                    strncpy(g_android_app_cache_dir, cand1, sizeof(g_android_app_cache_dir) - 1);
+                    setenv("LAPIS_ANDROID_CACHE_DIR", g_android_app_cache_dir, 1);
+                    return g_android_app_cache_dir;
+                }
+            }
+        }
+    }
+    return "";
+}
+
+inline bool bridge_stage_android_exec_so(const char *src_path, char *out_staged, size_t out_cap) {
+    if (!src_path || src_path[0] == '\0' || !bridge_file_exists(src_path)) {
+        return false;
+    }
+    const char *cache_root = bridge_get_android_cache_dir();
+    if (!cache_root || cache_root[0] == '\0') {
+        return false;
+    }
+    char exec_dir[MAX_PATH] = {0};
+    snprintf(exec_dir, sizeof(exec_dir), "%s/lapis_exec", cache_root);
+    mkdir(exec_dir, 0700);
+
+    // Compute short FNV-1a directory hash so multi-addon .so names never collide
+    uint32_t h = 2166136261u;
+    const char *base = strrchr(src_path, '/');
+    size_t dir_len = base ? (size_t)(base - src_path) : 0;
+    const char *fname = base ? (base + 1) : src_path;
+    for (size_t i = 0; i < dir_len; i++) {
+        h ^= (uint8_t)src_path[i];
+        h *= 16777619u;
+    }
+
+    snprintf(out_staged, out_cap, "%s/%08x_%s", exec_dir, h, fname);
+    char meta_path[MAX_PATH] = {0};
+    snprintf(meta_path, sizeof(meta_path), "%s.meta", out_staged);
+
+    struct stat src_st;
+    if (stat(src_path, &src_st) != 0) {
+        return false;
+    }
+    char expected_meta[128] = {0};
+    snprintf(expected_meta, sizeof(expected_meta), "%lld:%lld",
+             (long long)src_st.st_size, (long long)src_st.st_mtime);
+
+    if (bridge_file_exists(out_staged) && bridge_file_exists(meta_path)) {
+        int mfd = open(meta_path, O_RDONLY);
+        if (mfd >= 0) {
+            char actual_meta[128] = {0};
+            ssize_t mn = read(mfd, actual_meta, sizeof(actual_meta) - 1);
+            close(mfd);
+            if (mn > 0 && strcmp(actual_meta, expected_meta) == 0) {
+                chmod(out_staged, 0500);
+                return true;
+            }
+        }
+    }
+
+    // Unlink old inode first so we never mutate an active mmap'd .so in place (avoids SIGBUS)
+    chmod(out_staged, 0600);
+    unlink(out_staged);
+    if (!bridge_copy_file(src_path, out_staged)) {
+        return false;
+    }
+    chmod(out_staged, 0500);
+
+    int mfd = open(meta_path, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+    if (mfd >= 0) {
+        (void)write(mfd, expected_meta, strlen(expected_meta));
+        close(mfd);
+    }
+    return true;
+}
+
+inline bool bridge_globalize_res_path(const char *res_uri, char *out_buf, size_t out_cap) {
+    if (!out_buf || out_cap == 0) return false;
+    out_buf[0] = '\0';
+    if (!gd_global_get_singleton || !gd_classdb_get_method_bind || !gd_object_method_bind_ptrcall ||
+        !gd_string_new_with_utf8_chars || !gd_string_to_utf8_chars) {
+        return false;
+    }
+    void *sn_ps = make_string_name("ProjectSettings");
+    GDExtensionObjectPtr ps_obj = gd_global_get_singleton(sn_ps);
+    if (!ps_obj) {
+        free_string_name(sn_ps);
+        return false;
+    }
+    void *sn_gp = make_string_name("globalize_path");
+    GDExtensionMethodBindPtr mb_gp = gd_classdb_get_method_bind(sn_ps, sn_gp, 3135753539ULL);
+    free_string_name(sn_gp);
+    free_string_name(sn_ps);
+    if (!mb_gp) return false;
+
+    uint8_t arg_str[64] = {0};
+    uint8_t ret_str[64] = {0};
+    gd_string_new_with_utf8_chars((GDExtensionUninitializedStringPtr)&arg_str[0], res_uri ? res_uri : "res://");
+    const GDExtensionConstTypePtr args[1] = { (GDExtensionConstTypePtr)&arg_str[0] };
+    gd_object_method_bind_ptrcall(mb_gp, ps_obj, args, (GDExtensionTypePtr)&ret_str[0]);
+    int64_t len = gd_string_to_utf8_chars((GDExtensionConstStringPtr)&ret_str[0], out_buf, (GDExtensionInt)(out_cap - 1));
+    if (gd_string_destroy) {
+        gd_string_destroy((GDExtensionStringPtr)&arg_str[0]);
+        gd_string_destroy((GDExtensionStringPtr)&ret_str[0]);
+    }
+    if (len <= 0 || (size_t)len >= out_cap) {
+        out_buf[0] = '\0';
+        return false;
+    }
+    out_buf[len] = '\0';
+    while (len > 1 && (out_buf[len - 1] == '/' || out_buf[len - 1] == '\\')) {
+        out_buf[--len] = '\0';
+    }
+    return out_buf[0] != '\0';
+}
+#endif
+
 inline HMODULE bridge_load_library(const char *path) {
 #ifdef _WIN32
     char abs_path[MAX_PATH] = {0};
@@ -135,6 +293,27 @@ inline HMODULE bridge_load_library(const char *path) {
     HMODULE h = LoadLibraryExA(path, NULL, LOAD_WITH_ALTERED_SEARCH_PATH);
     if (!h) h = LoadLibraryA(path);
     return h;
+#elif defined(__ANDROID__) || defined(ANDROID)
+    if (!path || path[0] == '\0') return nullptr;
+    // Shared storage (/storage/emulated/0, /sdcard, /mnt) is mounted MS_NOEXEC on Android;
+    // stage into app_data_file (<cache>/lapis_exec) with 0500 permissions before dlopen.
+    bool on_external_storage = (strncmp(path, "/storage/", 9) == 0) ||
+                               (strncmp(path, "/sdcard/", 8) == 0) ||
+                               (strncmp(path, "/mnt/", 5) == 0);
+    if (!on_external_storage) {
+        if (strncmp(path, "/data/", 6) == 0 && bridge_file_exists(path)) {
+            chmod(path, 0500);
+        }
+        void *h = dlopen(path, RTLD_NOW | RTLD_LOCAL);
+        if (h) return h;
+    }
+    if (bridge_file_exists(path)) {
+        char staged_so[MAX_PATH] = {0};
+        if (bridge_stage_android_exec_so(path, staged_so, sizeof(staged_so))) {
+            return dlopen(staged_so, RTLD_NOW | RTLD_LOCAL);
+        }
+    }
+    return dlopen(path, RTLD_NOW | RTLD_LOCAL);
 #else
 #ifdef RTLD_DEEPBIND
     return dlopen(path, RTLD_NOW | RTLD_LOCAL | RTLD_DEEPBIND);
@@ -481,6 +660,9 @@ inline void load_crystal_game_library(GDExtensionClassLibraryPtr p_library = nul
             *last_slash = '\0';
         }
     }
+#if defined(__ANDROID__) || defined(ANDROID)
+    (void)bridge_get_android_cache_dir();
+#endif
 #endif
 
     // --- Segment 2: GDExtension Multi-Addon Path Isolation ---
@@ -527,14 +709,55 @@ inline void load_crystal_game_library(GDExtensionClassLibraryPtr p_library = nul
                 // p is already an absolute path
                 strncpy(resolved_addon_dir, p, sizeof(resolved_addon_dir) - 1);
             } else {
-                // Find the project root prefix from the bridge_dir path
-                char *addons_pos = strstr(bridge_dir, "/addons/");
-                if (!addons_pos) addons_pos = strstr(bridge_dir, "\\addons\\");
-                if (addons_pos) {
-                    size_t prefix_len = (size_t)(addons_pos - bridge_dir + 1); // includes trailing '/' or '\\'
-                    snprintf(resolved_addon_dir, sizeof(resolved_addon_dir), "%.*s%s", (int)prefix_len, bridge_dir, p);
-                } else {
-                    strncpy(resolved_addon_dir, p, sizeof(resolved_addon_dir) - 1);
+#if defined(__ANDROID__) || defined(ANDROID)
+                // On Android Editor, OS_Android::open_dynamic_library copies ONLY libcrystal_bridge.so
+                // into `<cache>/dynamic_libraries/addons/...`, while libplugin.so & libgame.so live
+                // inside the real project directory (`ProjectSettings.globalize_path("res://")`).
+                bool resolved_from_android_proj = false;
+                char global_proj_root[MAX_PATH] = {0};
+                if (bridge_globalize_res_path("res://", global_proj_root, sizeof(global_proj_root)) && global_proj_root[0] != '\0') {
+                    setenv("LAPIS_ANDROID_PROJECT_DIR", global_proj_root, 1);
+                    char gp_cand[MAX_PATH] = {0};
+                    snprintf(gp_cand, sizeof(gp_cand), "%s/%s", global_proj_root, p);
+                    if (bridge_file_exists(gp_cand)) {
+                        strncpy(resolved_addon_dir, gp_cand, sizeof(resolved_addon_dir) - 1);
+                        resolved_from_android_proj = true;
+                    }
+                }
+                if (!resolved_from_android_proj && strstr(bridge_dir, "/dynamic_libraries/") != nullptr) {
+                    char cwd_buf[MAX_PATH] = {0};
+                    if (getcwd(cwd_buf, sizeof(cwd_buf)) != nullptr && cwd_buf[0] != '\0') {
+                        char cwd_cand[MAX_PATH] = {0};
+                        snprintf(cwd_cand, sizeof(cwd_cand), "%s/%s", cwd_buf, p);
+                        if (bridge_file_exists(cwd_cand)) {
+                            strncpy(resolved_addon_dir, cwd_cand, sizeof(resolved_addon_dir) - 1);
+                            resolved_from_android_proj = true;
+                        }
+                    }
+                    if (!resolved_from_android_proj) {
+                        const char *env_proj = getenv("LAPIS_ANDROID_PROJECT_DIR");
+                        if (env_proj && env_proj[0] != '\0') {
+                            char env_cand[MAX_PATH] = {0};
+                            snprintf(env_cand, sizeof(env_cand), "%s/%s", env_proj, p);
+                            if (bridge_file_exists(env_cand)) {
+                                strncpy(resolved_addon_dir, env_cand, sizeof(resolved_addon_dir) - 1);
+                                resolved_from_android_proj = true;
+                            }
+                        }
+                    }
+                }
+                if (!resolved_from_android_proj)
+#endif
+                {
+                    // Find the project root prefix from the bridge_dir path
+                    char *addons_pos = strstr(bridge_dir, "/addons/");
+                    if (!addons_pos) addons_pos = strstr(bridge_dir, "\\addons\\");
+                    if (addons_pos) {
+                        size_t prefix_len = (size_t)(addons_pos - bridge_dir + 1); // includes trailing '/' or '\\'
+                        snprintf(resolved_addon_dir, sizeof(resolved_addon_dir), "%.*s%s", (int)prefix_len, bridge_dir, p);
+                    } else {
+                        strncpy(resolved_addon_dir, p, sizeof(resolved_addon_dir) - 1);
+                    }
                 }
             }
 
@@ -551,12 +774,25 @@ inline void load_crystal_game_library(GDExtensionClassLibraryPtr p_library = nul
                     strncpy(bridge_dir, resolved_addon_dir, sizeof(bridge_dir) - 1);
                 }
             } else {
-                char bin_subfolder[MAX_PATH] = {0};
-                snprintf(bin_subfolder, sizeof(bin_subfolder), "%s/bin", resolved_addon_dir);
-                if (bridge_file_exists(bin_subfolder)) {
-                    strncpy(bridge_dir, bin_subfolder, sizeof(bridge_dir) - 1);
-                } else if (resolved_addon_dir[0] != '\0' && bridge_file_exists(resolved_addon_dir)) {
-                    strncpy(bridge_dir, resolved_addon_dir, sizeof(bridge_dir) - 1);
+#if defined(__ANDROID__) || defined(ANDROID)
+                char android_abi_subfolder[MAX_PATH] = {0};
+#if defined(__x86_64__) || defined(_M_X64)
+                snprintf(android_abi_subfolder, sizeof(android_abi_subfolder), "%s/bin/android/x86_64", resolved_addon_dir);
+#else
+                snprintf(android_abi_subfolder, sizeof(android_abi_subfolder), "%s/bin/android/arm64-v8a", resolved_addon_dir);
+#endif
+                if (bridge_file_exists(android_abi_subfolder)) {
+                    strncpy(bridge_dir, android_abi_subfolder, sizeof(bridge_dir) - 1);
+                } else
+#endif
+                {
+                    char bin_subfolder[MAX_PATH] = {0};
+                    snprintf(bin_subfolder, sizeof(bin_subfolder), "%s/bin", resolved_addon_dir);
+                    if (bridge_file_exists(bin_subfolder)) {
+                        strncpy(bridge_dir, bin_subfolder, sizeof(bridge_dir) - 1);
+                    } else if (resolved_addon_dir[0] != '\0' && bridge_file_exists(resolved_addon_dir)) {
+                        strncpy(bridge_dir, resolved_addon_dir, sizeof(bridge_dir) - 1);
+                    }
                 }
             }
         }
@@ -665,10 +901,33 @@ inline void load_crystal_game_library(GDExtensionClassLibraryPtr p_library = nul
             }
 #if defined(__ANDROID__) || defined(ANDROID)
             if (!is_plugin && is_crystal_integration && !loaded_game_or_addon) {
-                const char *hot_so = getenv("LAPIS_ANDROID_HOT_RELOAD_SO");
-                if (hot_so && hot_so[0] != '\0' && bridge_file_exists(hot_so)) {
-                    chmod(hot_so, 0400);
-                    to_load.push_back(std::string(hot_so));
+                char hot_buf[MAX_PATH] = {0};
+                const char *hot_env = getenv("LAPIS_ANDROID_HOT_RELOAD_SO");
+                if (hot_env && hot_env[0] != '\0' && bridge_file_exists(hot_env)) {
+                    strncpy(hot_buf, hot_env, sizeof(hot_buf) - 1);
+                } else {
+                    const char *acache = bridge_get_android_cache_dir();
+                    if (acache && acache[0] != '\0') {
+                        char ptr_file[MAX_PATH] = {0};
+                        snprintf(ptr_file, sizeof(ptr_file), "%s/lapis_hot_reload/active_game_so_%lu.txt", acache, pid);
+                        int pfd = open(ptr_file, O_RDONLY);
+                        if (pfd >= 0) {
+                            ssize_t pn = read(pfd, hot_buf, sizeof(hot_buf) - 1);
+                            close(pfd);
+                            if (pn > 0) {
+                                hot_buf[pn] = '\0';
+                                char *nl = strpbrk(hot_buf, "\r\n");
+                                if (nl) *nl = '\0';
+                                if (!bridge_file_exists(hot_buf)) {
+                                    hot_buf[0] = '\0';
+                                }
+                            }
+                        }
+                    }
+                }
+                if (hot_buf[0] != '\0') {
+                    chmod(hot_buf, 0500);
+                    to_load.push_back(std::string(hot_buf));
                     loaded_game_or_addon = true;
                     continue;
                 }
@@ -795,13 +1054,25 @@ inline void load_crystal_game_library(GDExtensionClassLibraryPtr p_library = nul
             "addons/crystal_integration/bin/game.dll"
         };
 #elif defined(__ANDROID__) || defined(ANDROID)
+#if defined(__x86_64__) || defined(_M_X64)
         const char *fallbacks[] = {
+            "addons/crystal_integration/bin/android/x86_64/libplugin.so",
             "libplugin.so",
+            "addons/crystal_integration/bin/android/x86_64/libgame.so",
+            "bin/android/x86_64/libgame.so",
+            "libgame.so",
+            "game.so"
+        };
+#else
+        const char *fallbacks[] = {
+            "addons/crystal_integration/bin/android/arm64-v8a/libplugin.so",
+            "libplugin.so",
+            "addons/crystal_integration/bin/android/arm64-v8a/libgame.so",
             "bin/android/arm64-v8a/libgame.so",
             "libgame.so",
-            "game.so",
-            "addons/crystal_integration/bin/android/arm64-v8a/libgame.so"
+            "game.so"
         };
+#endif
 #elif defined(__APPLE__)
         const char *fallbacks[] = {
             "bin/plugin.dylib",

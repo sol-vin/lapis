@@ -17,6 +17,7 @@ volumes:
       - rsrc/gdextension_interface.h
       - shard.yml
       - godot-version.yml
+      - crystal-toolchain.yml
     exclude:
       - src/main.cr
       - src/libgodot/docs/**
@@ -135,6 +136,7 @@ volumes:
       - "**/*.lib"
       - "**/*.a"
       - "**/bin/**"
+      - "**/rsrc/**"
       - "**/.godot/**"
 
   platform:

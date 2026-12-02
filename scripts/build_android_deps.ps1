@@ -139,7 +139,7 @@ foreach ($entry in $abis) {
 
   # 4. Stage minimal API-29 Bionic linker stubs + compiler-rt builtins + libunwind for zero-NDK ld.lld linking
   $apiLibDir = Join-Path $sysrootLibRoot "$triple\29"
-  foreach ($stub in @("libc.so", "libm.so", "libdl.so", "liblog.so", "crtbegin_so.o", "crtend_so.o")) {
+  foreach ($stub in @("libc.so", "libm.so", "libdl.so", "liblog.so", "libz.so", "crtbegin_so.o", "crtend_so.o")) {
     $srcStub = Join-Path $apiLibDir $stub
     if (-not (Test-Path $srcStub)) { throw "Missing NDK stub: $srcStub" }
     Copy-Item -Force $srcStub (Join-Path $outSysroot $stub)

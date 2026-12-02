@@ -100,6 +100,12 @@ module Godot
       norm = file_path.gsub('\\', '/').downcase
       base = File.basename(norm)
 
+      # Never pack offline link-kit archives or SDK zip bundles into exported games
+      if norm.includes?("addons/crystal_integration/rsrc/") || norm.ends_with?(".a") || norm.ends_with?(".o")
+        self.skip
+        return
+      end
+
       # Never pack editor-only host plugin DLLs, embedded compiler binaries, CLI tools, or debug symbol files
       if base.in?(
            "plugin.dll", "libplugin.so", "libplugin.dylib",

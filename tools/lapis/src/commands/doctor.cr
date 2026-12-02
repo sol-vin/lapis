@@ -3,6 +3,7 @@ require "../core/logger"
 require "../core/process_runner"
 require "../core/godot_finder"
 require "../core/tool_checker"
+require "../core/crystal_toolchain"
 require "./shard_manager"
 require "./sync"
 require "./web_audit"
@@ -25,14 +26,40 @@ Usage:
 
 Options:
   autofix, -f, --fix    Automatically triage and remediate detectable warnings, missing tools & gaps
+  --crystal-readiness   Probe Crystal compiler/stdlib capabilities for upstream crystal-lang/crystal transition
   -v, --verbose         Display extended diagnostic information
   -h, --help            Show this help screen
 
 Examples:
   lapis doctor
   lapis doctor autofix
+  lapis doctor --crystal-readiness
   lapis doctor --verbose
 HELP
+      end
+
+      def self.print_crystal_readiness : Int32
+        prov = Core::CrystalToolchain.active_config
+        puts "\e[35m=== Lapis: Crystal Compiler Provider & Upstream Readiness ===\e[0m"
+        puts "  Active Provider : \e[1m#{prov.name}\e[0m (#{prov.display_spec}, LLVM >= #{prov.llvm_major})"
+        emb = Core::ToolChecker.find_embedded_compiler
+        puts "  Embedded Plugin : #{emb ? "\e[32m#{emb}\e[0m" : "\e[33mnot found\e[0m"}"
+
+        android_tc = Commands::AndroidToolchain.resolve
+        probe_bin = android_tc.crystal_bin || Process.find_executable("crystal")
+        probe_std = android_tc.crystal_stdlib_path.try { |s| Path.new(s.split(Core::Env.path_sep).first) }
+        rep = Core::CrystalToolchain.probe_capabilities(probe_bin, probe_std)
+
+        puts "  Probed Compiler : #{rep.version_line || probe_bin || "(none)"}"
+        puts "  Probed Stdlib   : #{rep.stdlib_dir || "(none)"}"
+        puts
+        rep.capabilities.each do |cap|
+          badge = cap.present ? "\e[32m[PASS]\e[0m" : "\e[33m[MISS]\e[0m"
+          puts "  #{badge} #{cap.id.ljust(28)} — #{cap.detail}"
+        end
+        puts
+        puts "  Readiness Score : #{rep.passed_count}/#{rep.capabilities.size} capabilities present#{rep.all_ready? ? " (100% ready!)" : ""}"
+        0
       end
 
       # Runs comprehensive toolchain diagnostics and prints an actionable report.
@@ -42,6 +69,9 @@ HELP
         if args.includes?("-h") || args.includes?("--help")
           print_help
           return 0
+        end
+        if args.includes?("--crystal-readiness")
+          return print_crystal_readiness
         end
 
         remediations = [] of String
@@ -309,17 +339,19 @@ HELP
         end
 
         # 7b. WebAssembly / HTML5 Toolchain Readiness
+        active_prov = Core::CrystalToolchain.active_config
+        items << CheckItem.new("Crystal Provider", :pass, "#{active_prov.name} (#{active_prov.display_spec})")
         web_tc = Commands::WebToolchain.resolve(target_dir)
         if emb_compiler
           items << CheckItem.new("WASM Crystal Compiler", :pass, "Embedded liblapis_compiler (LLVM 24 WebAssembly + wasm-ld)")
         elsif w_cr = web_tc.crystal_bin
-          items << CheckItem.new("WASM Crystal Compiler", :pass, "#{w_cr} (LLVM >= 24 WebAssembly)")
+          items << CheckItem.new("WASM Crystal Compiler", :pass, "#{w_cr} (#{active_prov.display_spec})")
         else
           items << CheckItem.new(
             "WASM Crystal Compiler",
             :info,
             "Not configured (optional — needed for 'lapis build web')",
-            "Set CRYSTAL_WASM_BIN to sol-vin/crystal wasm32-emscripten compiler."
+            "Set CRYSTAL_WASM_BIN (#{active_prov.display_spec}) or use embedded liblapis_compiler."
           )
         end
 
@@ -385,6 +417,31 @@ HELP
             "rsrc/android/ link kit incomplete (optional — needed for Android exports)",
             "Run 'lapis setup android' or 'scripts/build_android_deps.ps1'."
           )
+        end
+
+        if adb_bin = android_tc.adb_bin
+          adb_out = Core::ProcessRunner.capture(adb_bin, ["devices", "-l"])[:output] rescue ""
+          adb_entries = Commands::Editor.parse_adb_devices(adb_out)
+          online_usb = adb_entries.select { |e| e.state == "device" && !e.is_emulator }
+          online_emu = adb_entries.select { |e| e.state == "device" && e.is_emulator }
+          unauth_usb = adb_entries.select { |e| e.state == "unauthorized" || e.state == "authorizing" }
+          if !online_usb.empty?
+            desc = online_usb.map { |e| e.model.empty? ? e.serial : "#{e.model} (#{e.serial})" }.join(", ")
+            items << CheckItem.new("Android ADB Devices", :pass, "USB-C hardware online: #{desc}")
+          elsif !unauth_usb.empty?
+            desc = unauth_usb.map { |e| e.model.empty? ? "#{e.serial} [#{e.state}]" : "#{e.model} (#{e.serial}) [#{e.state}]" }.join(", ")
+            items << CheckItem.new(
+              "Android ADB Devices",
+              :warn,
+              "Connected USB device awaiting authorization: #{desc}",
+              "Unlock phone, disable Samsung Auto Blocker (Settings -> Security), and tap 'Allow' on USB debugging prompt."
+            )
+          elsif !online_emu.empty?
+            desc = online_emu.map { |e| e.model.empty? ? e.serial : "#{e.model} (#{e.serial})" }.join(", ")
+            items << CheckItem.new("Android ADB Devices", :pass, "Emulator online: #{desc}")
+          else
+            items << CheckItem.new("Android ADB Devices", :info, "ADB ready (#{File.basename(adb_bin)}); no USB phone or emulator currently attached")
+          end
         end
 
         # 8. Project Health Diagnostics (if inside a Godot project)

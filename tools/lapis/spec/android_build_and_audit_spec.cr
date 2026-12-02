@@ -1,5 +1,7 @@
 require "./spec_helper"
 require "../src/commands/android_audit"
+require "../src/commands/editor"
+require "../src/commands/android_profile"
 require "../src/core/tool_checker"
 require "../../../src/libgodot/editor/apk_signer"
 require "yaml"
@@ -221,6 +223,245 @@ describe "Lapis Android Cross-Compilation, 16KB ELF Verifier & APK Audit" do
       doc = YAML.parse(File.read(action_path))
       doc["runs"]["using"].as_s.should eq("composite")
       doc["outputs"].as_h.has_key?("crystal-android-bin").should be_true
+    end
+  end
+
+  describe "Physical USB Device Selection & Hardware Profiler Parsers (Editor / AndroidProfile)" do
+    it "prefers physical USB-C devices over emulators and flags unauthorized devices cleanly" do
+      sample_adb = <<-ADB
+      List of devices attached
+      emulator-5554          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa
+      R5CX12345AB            device usb:1-2 product:q5quew model:SM_F946U1 device:q5q transport_id:4
+      ADB
+      entries = Lapis::Commands::Editor.parse_adb_devices(sample_adb)
+      entries.size.should eq(2)
+      sel, entry = Lapis::Commands::Editor.select_android_device_serial(entries, prefer_usb: true)
+      sel.should eq("R5CX12345AB")
+      entry.should_not be_nil
+      entry.not_nil!.model.should eq("SM_F946U1")
+      entry.not_nil!.is_emulator.should be_false
+
+      unauth_adb = "List of devices attached\nR5CX12345AB            unauthorized usb:1-2 transport_id:5\n"
+      unauth_entries = Lapis::Commands::Editor.parse_adb_devices(unauth_adb)
+      sel2, entry2 = Lapis::Commands::Editor.select_android_device_serial(unauth_entries, prefer_usb: true)
+      sel2.should be_nil
+      entry2.not_nil!.state.should eq("unauthorized")
+    end
+
+    it "classifies Galaxy Z Fold 5 Cover (2316x904) vs Unfolded Main (2176x1812) displays and parses telemetry" do
+      Lapis::Commands::AndroidProfile.classify_display_posture("SM-F946U1", 904, 2316)
+        .should eq("Folded Cover Display (2316x904)")
+      Lapis::Commands::AndroidProfile.classify_display_posture("SM-F946U1", 1812, 2176)
+        .should eq("Unfolded Main Display (2176x1812)")
+
+      ts_sample = <<-TS
+      missedFrames = 0
+      layerName = SurfaceView[vin.sol.lsdjam2026/com.godot.game.GodotAppLauncher](BLAST)#180
+      totalFrames = 240
+      droppedFrames = 0
+      averageFPS = 119.420
+      present2present histogram is as below:
+      8ms=180 9ms=55 16ms=5
+      latch2present histogram is as below:
+      TS
+      ts = Lapis::Commands::AndroidProfile.parse_timestats(ts_sample, "vin.sol.lsdjam2026")
+      ts.average_fps.should be_close(119.42, 0.01)
+      ts.total_frames.should eq(240)
+      ts.p50_present_ms.should eq(8.0)
+      ts.p95_present_ms.should eq(9.0)
+
+      gfx_sample = <<-GFX
+      Total frames rendered: 240
+      Janky frames: 3 (1.25%)
+      50th percentile: 5ms
+      90th percentile: 7ms
+      95th percentile: 8ms
+      99th percentile: 11ms
+      Number Missed Vsync: 0
+      50th gpu percentile: 4ms
+      90th gpu percentile: 6ms
+      95th gpu percentile: 7ms
+      99th gpu percentile: 9ms
+      GFX
+      gfx = Lapis::Commands::AndroidProfile.parse_gfxinfo(gfx_sample)
+      gfx.total_frames.should eq(240)
+      gfx.janky_pct.should be_close(1.25, 0.01)
+      gfx.cpu_p95_ms.should eq(8.0)
+      gfx.gpu_p95_ms.should eq(7.0)
+
+      log_sample = <<-LOG
+      I/godot   ( 9912): [MobilePerf] {"fps":119.8,"frame_ms_avg":8.34,"frame_ms_p95":8.9,"frame_ms_p99":10.2,"process_ms":1.2,"physics_ms":0.4,"draw_calls":148,"primitives":52400,"objects":210,"vram_mb":92.5,"static_mem_mb":48.2,"gc_heap_mb":24.0,"window_w":2176,"window_h":1812,"viewport_w":1088,"viewport_h":906,"refresh_hz":120.0,"render_scale":0.5,"mobile_fast":true}
+      LOG
+      eng = Lapis::Commands::AndroidProfile.parse_mobile_perf_jsonl(log_sample)
+      eng.samples.should eq(1)
+      eng.avg_fps.should be_close(119.8, 0.01)
+      eng.draw_calls.should be_close(148.0, 0.01)
+      eng.viewport_w.should eq(1088)
+      eng.viewport_h.should eq(906)
+      eng.refresh_hz.should eq(120.0)
+
+      Lapis::Commands::AndroidProfile.parse_meminfo_pss_mb("        TOTAL PSS:   312320       TOTAL RSS:   450000").should be_close(305.0, 0.1)
+      Lapis::Commands::AndroidProfile.parse_battery_temp_c("  level: 85\n  temperature: 342\n").should be_close(34.2, 0.01)
+    end
+  end
+
+  describe "Godot Android Editor Self-Hosted Compiler (`liblapis_compiler.so`) & Offline SDK" do
+    it "stages offline lapis_sdk.zip and Bionic link kits with .gdignore inside addons/crystal_integration/rsrc" do
+      root = LapisSpecHelper.repo_root
+      rsrc_dir = root.join("addons/crystal_integration/rsrc")
+      File.exists?(rsrc_dir.join(".gdignore")).should be_true
+      sdk_zip = rsrc_dir.join("sdk/lapis_sdk.zip")
+      File.exists?(sdk_zip).should be_true
+      File.size(sdk_zip).should be > 500_000
+
+      ["arm64-v8a", "x86_64"].each do |abi|
+        kit = rsrc_dir.join("android", abi)
+        File.exists?(kit.join("libgc.a")).should be_true
+        File.exists?(kit.join("libpcre2-8.a")).should be_true
+        File.exists?(kit.join("crystal_bridge.o")).should be_true
+        File.exists?(kit.join("sysroot/libc++_static.a")).should be_true
+        File.exists?(kit.join("sysroot/libc.so")).should be_true
+        File.exists?(kit.join("sysroot/libz.so")).should be_true
+      end
+    end
+
+    it "verifies 16KB page alignment and C ABI symbol exports on Android liblapis_compiler.so (arm64-v8a & x86_64) when built" do
+      root = LapisSpecHelper.repo_root
+      {
+        "arm64-v8a" => 183_u16,
+        "x86_64"    => 62_u16,
+      }.each do |abi, expected_machine|
+        comp_so = root.join("addons/crystal_integration/bin/android/#{abi}/liblapis_compiler.so")
+        next unless File.exists?(comp_so)
+
+        %w[lapis_compiler_version lapis_compiler_init lapis_compiler_build lapis_compiler_lld].each do |sym|
+          res = Lapis::Commands::AndroidAudit.verify_elf_file(comp_so, expected_abi: abi, expected_symbol: sym)
+          res.errors.should be_empty
+          res.valid.should be_true
+          res.machine.should eq(expected_machine)
+          res.min_load_align.should be >= 16384_u64
+          res.exports_init.should be_true
+        end
+
+        # Verify internal LLVM / BoehmGC symbols are hidden by --version-script (zero GPU driver / host symbol leaks)
+        leak_check = Lapis::Commands::AndroidAudit.verify_elf_file(comp_so, expected_abi: abi, expected_symbol: "LLVMContextCreate")
+        leak_check.exports_init.should be_false
+
+        # Verify PT_GNU_EH_FRAME (0x6474e550) is present on both libplugin.so and liblapis_compiler.so so Crystal rescue blocks unwind cleanly on Android Bionic
+        [
+          root.join("addons/crystal_integration/bin/android/#{abi}/libplugin.so"),
+          comp_so,
+        ].each do |so_file|
+          next unless File.exists?(so_file)
+          has_eh_frame = File.open(so_file, "rb") do |io|
+            hdr = Bytes.new(64)
+            io.read_fully(hdr)
+            phoff = IO::ByteFormat::LittleEndian.decode(UInt64, hdr[32, 8])
+            phentsize = IO::ByteFormat::LittleEndian.decode(UInt16, hdr[54, 2])
+            phnum = IO::ByteFormat::LittleEndian.decode(UInt16, hdr[56, 2])
+            found = false
+            phnum.times do |idx|
+              io.seek(phoff + idx.to_u64 * phentsize.to_u64)
+              ph = Bytes.new(4)
+              io.read_fully(ph)
+              if IO::ByteFormat::LittleEndian.decode(UInt32, ph) == 0x6474e550_u32
+                found = true
+                break
+              end
+            end
+            found
+          end
+          has_eh_frame.should be_true
+        end
+      end
+    end
+
+    it "compiles dual-mode Android libgame.so with multi-module incremental cache reuse, native Zlib/Iconv, and symlink-free source addons" do
+      root = LapisSpecHelper.repo_root
+      tc = Lapis::Commands::AndroidToolchain.resolve(root)
+      next unless Lapis::EmbeddedCompiler.available?(root.to_s) && tc.deps_ready?("x86_64")
+
+      LapisSpecHelper.with_temp_dir("and_mm") do |dir|
+        proj = dir.join("mini_game")
+        cache_dir = Lapis::Commands::Build.android_cache_dir(proj, "x86_64")
+        FileUtils.rm_rf(cache_dir) if Dir.exists?(cache_dir)
+        begin
+          FileUtils.mkdir_p(proj.join("src"))
+          FileUtils.mkdir_p(proj.join("addons/crystal_integration"))
+          FileUtils.mkdir_p(proj.join("addons/mini_source_addon/src"))
+          File.copy(root.join("addons/crystal_integration/crystal.gdextension").to_s, proj.join("addons/crystal_integration/crystal.gdextension").to_s)
+          File.write(proj.join("project.godot"), "config_version=5\n[application]\nconfig/name=\"MiniAndGame\"\nconfig/features=PackedStringArray(\"4.8\")\n")
+          File.write(proj.join("godot-version.yml"), "version: \"4.8-rc1\"\n")
+
+          # Symlink-free source addon inside addons/<name>/src/<name>.cr (no lib/mini_source_addon symlink!)
+          File.write(proj.join("addons/mini_source_addon/src/mini_source_addon.cr"), <<-CR)
+            module MiniSourceAddon
+              def self.banner(tag : String) : String
+                "addon_ok_\#{tag}"
+              end
+            end
+          CR
+
+          # Main entrypoint exercising native Compress::Gzip (-lz), Bionic String#encode (iconv), closure ~proc, and source addon
+          main_cr = proj.join("src/main.cr")
+          write_main = ->(tag : String) do
+            File.write(main_cr, <<-CR)
+              require "lapis"
+              require "compress/gzip"
+              require "mini_source_addon"
+
+              node MiniAndroidProbeNode < Node do
+                def _ready : Void
+                  fn = ->(s : String) { MiniSourceAddon.banner(s) }
+                  io = IO::Memory.new
+                  Compress::Gzip::Writer.open(io) { |gz| gz.print(fn.call("#{tag}")) }
+                  io.rewind
+                  dec = Compress::Gzip::Reader.open(io, &.gets_to_end)
+                  u16 = dec.encode("UTF-16LE")
+                  Godot.print(String.new(u16, "UTF-16LE"))
+                end
+              end
+            CR
+          end
+          write_main.call("v1")
+
+          # 1. Cold multi-module debug cross-build -> x86_64 via CLI subprocess
+          res1 = LapisSpecHelper.run_lapis(["build", "android", "-p", proj.to_s, "--abi=x86_64"])
+          res1.success?.should be_true
+
+          out_so = proj.join("addons/crystal_integration/bin/android/x86_64/libgame.so")
+          File.exists?(out_so).should be_true
+
+          # Verify BOTH crystal_library_init (standalone APK) AND crystal_godot_init (Android Editor dlopen) are exported
+          elf_lib = Lapis::Commands::AndroidAudit.verify_elf_file(out_so, expected_abi: "x86_64", expected_symbol: "crystal_library_init")
+          elf_lib.valid.should be_true
+          elf_lib.min_load_align.should be >= 16384_u64
+          elf_lib.exports_init.should be_true
+
+          elf_ed = Lapis::Commands::AndroidAudit.verify_elf_file(out_so, expected_abi: "x86_64", expected_symbol: "crystal_godot_init")
+          elf_ed.exports_init.should be_true
+
+          # Verify multi-module object cache emitted multiple .o units and incremental edit only re-emits modified module(s)
+          cold_objs = Dir.glob(cache_dir.join("**/*.o").to_s.gsub('\\', '/'))
+          cold_objs.size.should be > 10
+
+          sleep 50.milliseconds
+          inc_mark = Time.utc
+          sleep 50.milliseconds
+          write_main.call("v2")
+
+          res2 = LapisSpecHelper.run_lapis(["build", "android", "-p", proj.to_s, "--abi=x86_64"])
+          res2.success?.should be_true
+
+          reemitted = Dir.glob(cache_dir.join("**/*.o").to_s.gsub('\\', '/')).count do |op|
+            (File.info?(op).try(&.modification_time) || Time.unix(0)) >= inc_mark
+          end
+          reemitted.should be >= 1
+          reemitted.should be < (cold_objs.size // 4)
+        ensure
+          FileUtils.rm_rf(cache_dir) if Dir.exists?(cache_dir) && !cache_dir.to_s.starts_with?(proj.to_s)
+        end
+      end
     end
   end
 end

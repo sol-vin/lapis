@@ -1,5 +1,5 @@
 name: lapis
-version: 0.6.29
+version: 0.6.30
 crystal: ">= 1.22.3, < 2.0.0"
 
 
@@ -18,7 +18,7 @@ license: MIT
 dependencies:
   cradare2:
     github: sol-vin/cradare2
-    branch: master
+    branch: main
   opal:
     github: sol-vin/opal
     branch: main

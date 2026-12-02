@@ -1,0 +1,26 @@
+# Canonical Crystal compiler toolchain manifest for Lapis.
+# Switch `active_provider` from "fork" to "upstream" once crystal-lang/crystal
+# ships all required cross-compilation, WebAssembly, and Android runtime capabilities.
+active_provider: "fork"
+
+providers:
+  fork:
+    repo: "sol-vin/crystal"
+    ref: "wasm32-emscripten"
+    bootstrap_version: "1.22.3"
+    llvm_major: 24
+    sdk_release_repo: "sol-vin/crystal"
+  upstream:
+    repo: "crystal-lang/crystal"
+    ref: "1.24.0"
+    min_version: "1.24.0"
+    llvm_major: 20
+    sdk_release_repo: "sol-vin/lapis"
+
+required_capabilities:
+  - custom_linker_multi_module
+  - virtual_fs_stdlib
+  - wasm32_emscripten_fibers
+  - android_bionic_api_flags
+  - android_sandbox_stdlib
+  - dso_elf_callstack_dladdr

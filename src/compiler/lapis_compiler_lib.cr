@@ -91,8 +91,23 @@ end
         @last.to_macro_id
       end.join(" ")
 
-      # Zero-subprocess fast-paths for Crystal stdlib pkg-config macro probes
-      # (`gc/boehm.cr`, `openssl/lib_crypto.cr`, `openssl/lib_ssl.cr`, `xml/libxml2.cr`)
+      # Zero-subprocess fast-paths for Crystal stdlib pkg-config & platform macro probes
+      # (`gc/boehm.cr`, `openssl/lib_crypto.cr`, `openssl/lib_ssl.cr`, `xml/libxml2.cr`, `uname`)
+      trimmed_cmd = cmd.strip
+      if trimmed_cmd == "uname -m"
+        {% if flag?(:aarch64) %}
+          @last = MacroId.new("aarch64\n")
+        {% elsif flag?(:x86_64) %}
+          @last = MacroId.new("x86_64\n")
+        {% else %}
+          @last = MacroId.new("unknown\n")
+        {% end %}
+        return @last
+      elsif trimmed_cmd == "uname -s" || trimmed_cmd == "uname"
+        @last = MacroId.new("Linux\n")
+        return @last
+      end
+
       if cmd.includes?("pkg-config")
         if cmd.includes?("bdw-gc") && cmd.includes?("--modversion")
           @last = MacroId.new("8.2.8\n")
@@ -267,10 +282,27 @@ module LapisEmbeddedCompiler
                      elsif cd = cache_dir.presence
                        cd
                      else
-                       File.join(Dir.tempdir, "lapis_compiler_cache")
+                       base_tmp = ENV["TMPDIR"]?.presence || ENV["TMP"]?.presence
+                       if base_tmp.nil?
+                         {% if flag?(:android) %}
+                           base_tmp = "/data/local/tmp"
+                         {% else %}
+                           base_tmp = Dir.tempdir
+                         {% end %}
+                       end
+                       File.join(base_tmp, "lapis_compiler_cache")
                      end
     @@default_cache_dir = resolved_cache
     FileUtils.mkdir_p(resolved_cache)
+
+    # On Android, `/tmp` does not exist on the read-only rootfs; point TMPDIR/TMP
+    # inside `resolved_cache/tmp` so both Crystal `Dir.tempdir` and LLVM temp files succeed.
+    {% if flag?(:android) %}
+      tmp_sub = File.join(resolved_cache, "tmp")
+      FileUtils.mkdir_p(tmp_sub)
+      ENV["TMPDIR"] = tmp_sub
+      ENV["TMP"] = tmp_sub
+    {% end %}
 
     len = LibC::SizeT.new(0)
     data_ptr = LibLapisCompilerExt.lapis_stdlib_vfs_data(pointerof(len))
@@ -560,6 +592,44 @@ module LapisEmbeddedCompiler
       unless rc == 0
         raise Crystal::CompilerError.new("wasm-ld failed (exit #{rc}):\n#{diag}", :FAILURE)
       end
+    elsif target.android?
+      elf_emul = target.aarch64? ? "aarch64linux" : "elf_x86_64"
+      abi_sub = target.aarch64? ? "arm64-v8a" : "x86_64"
+      wd = req.working_dir.presence || Dir.current
+      deps_cand = [
+        File.join(wd, "addons/crystal_integration/rsrc/android", abi_sub),
+        File.join(wd, "rsrc/android", abi_sub),
+      ].concat(req.library_paths).find { |d| File.exists?(File.join(d, "libgc.a")) && Dir.exists?(File.join(d, "sysroot")) }
+
+      unless deps_cand
+        raise Crystal::CompilerError.new("Android link kit for #{abi_sub} not found in addons/crystal_integration/rsrc/android/#{abi_sub}", :FAILURE)
+      end
+      sysroot = File.join(deps_cand, "sysroot")
+      lld_argv = [
+        "ld.lld", "-m", elf_emul, "-shared", "-Bsymbolic",
+        "--eh-frame-hdr", "--build-id=sha1",
+        "-z", "max-page-size=16384", "-z", "common-page-size=16384",
+        "-z", "relro", "-z", "now", "-z", "noexecstack",
+        "--export-dynamic-symbol=crystal_library_init",
+        "--export-dynamic-symbol=crystal_godot_init",
+        "--export-dynamic-symbol=crystal_godot_frame",
+        "--export-dynamic-symbol=crystal_godot_main_loop_shutdown",
+        File.join(sysroot, "crtbegin_so.o"),
+      ]
+      lld_argv.concat(object_names)
+      bridge_o = File.join(deps_cand, "crystal_bridge.o")
+      lld_argv << bridge_o if File.exists?(bridge_o)
+      lld_argv << File.join(deps_cand, "libgc.a")
+      lld_argv << File.join(deps_cand, "libpcre2-8.a")
+      ["libc++_static.a", "libc++abi.a", "libunwind.a", "libclang_rt.builtins.a"].each do |ar|
+        ar_p = File.join(sysroot, ar)
+        lld_argv << ar_p if File.exists?(ar_p)
+      end
+      lld_argv.concat(["-L#{sysroot}", "-lz", "-llog", "-ldl", "-lm", "-lc", File.join(sysroot, "crtend_so.o"), "-o", output_filename])
+      rc, diag = invoke_lld(lld_argv)
+      unless rc == 0
+        raise Crystal::CompilerError.new("ld.lld (Android #{abi_sub}) failed (exit #{rc}):\n#{diag}", :FAILURE)
+      end
     else
       raw_tokens = [] of String
       if lf = req.link_flags.presence
@@ -722,7 +792,7 @@ module LapisEmbeddedCompiler
       if triple = req.target_triple.presence
         target = Crystal::Codegen::Target.new(triple)
         compiler.codegen_target = target
-        if target != Crystal::Config.host_target
+        if target != Crystal::Config.host_target && req.emit_obj_only
           compiler.cross_compile = true
           compiler.single_module = true
         end
@@ -739,6 +809,7 @@ module LapisEmbeddedCompiler
       }
 
       if req.emit_obj_only
+        compiler.emit_obj_only = true
         compiler.cross_compile = true
         compiler.single_module = true
         compiler.custom_linker = ->(_prog : Crystal::Program, _objs : Array(String), _out_f : String, _out_d : String) {
@@ -759,7 +830,7 @@ module LapisEmbeddedCompiler
             end
           end
           link_in_process(prog, resolved_objs, final_out, req)
-          if compiler.cross_compile?
+          if compiler.emit_obj_only?
             resolved_objs.each { |ro| File.delete(ro) if File.file?(ro) && ro != final_out }
           end
           nil
@@ -803,6 +874,7 @@ module LapisEmbeddedCompiler
       else
         ENV.delete("CRYSTAL_CACHE_DIR")
       end
+      GC.collect rescue nil
     end
   rescue ex
     emit_plain_error("Fatal compiler exception: #{ex.message}")

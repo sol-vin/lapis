@@ -53,6 +53,7 @@ module Lapis
           rel = Path.new(file).relative_to(src_addon)
           rel_str = rel.to_s.gsub('\\', '/')
           next if rel_str == "bin" || rel_str.starts_with?("bin/")
+          next if rel_str == "rsrc" || rel_str.starts_with?("rsrc/")
           next if rel_str.ends_with?(".uid") || rel_str.ends_with?(".import")
 
           dst_file = dst_addon.join(rel)

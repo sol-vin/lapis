@@ -39,7 +39,7 @@ This skill outlines how to use `lapis doctor` to comprehensively audit developer
     <tr>
       <td><a href="#4-common-diagnostics-solutions"><strong>4. Common Diagnostics & Solutions</strong></a></td>
       <td>### Scenario A: "Godot version mismatch"</td>
-      <td align="center"><code>L180–L193</code></td>
+      <td align="center"><code>L180–L189</code></td>
     </tr>
   </tbody>
 </table>

@@ -24,43 +24,43 @@ This skill outlines how to build installers, redistributable archives, standalon
   <tbody>
     <tr>
       <td><a href="#1-cardinal-rule-always-use-make-package-target-or-lapis-package"><strong>1. Cardinal Rule: Always Use `make <package-target>` or `lapis package`</strong></a></td>
-      <td>NEVER manually craft ad-hoc archive or installer assembly scripts outside lapis package...</td>
+      <td>NEVER manually locate external packaging utilities, execute recursive filesystem searches, or craft ad-hoc...</td>
       <td align="center"><code>L70–L77</code></td>
     </tr>
     <tr>
       <td><a href="#2-windows-installer-exe"><strong>2. Windows Installer (`.exe`)</strong></a></td>
-      <td>To assemble the native Lapis Windows GUI installer executable:</td>
-      <td align="center"><code>L78–L110</code></td>
+      <td>To assemble the standalone native Windows GUI installer executable:</td>
+      <td align="center"><code>L78–L109</code></td>
     </tr>
     <tr>
       <td><a href="#3-full-release-distribution-binreleasedist"><strong>3. Full Release Distribution (`bin/release_dist/`)</strong></a></td>
       <td>To package all release archives, installers, and SHA-256 checksums:</td>
-      <td align="center"><code>L111–L144</code></td>
+      <td align="center"><code>L110–L143</code></td>
     </tr>
     <tr>
       <td><a href="#4-official-addon-packaging-crystalintegration"><strong>4. Official Addon Packaging (`crystal_integration`)</strong></a></td>
       <td>To package the official redistributable GDExtension addon into godot-crystal-addon.zip:</td>
-      <td align="center"><code>L145–L157</code></td>
+      <td align="center"><code>L144–L156</code></td>
     </tr>
     <tr>
       <td><a href="#5-playable-standalone-game-packaging"><strong>5. Playable Standalone Game Packaging</strong></a></td>
       <td>To export a Godot + Crystal project as a standalone playable game directory (containing executable, PCK pac...</td>
-      <td align="center"><code>L158–L197</code></td>
+      <td align="center"><code>L157–L196</code></td>
     </tr>
     <tr>
       <td><a href="#6-portable-source-code-packaging-lapis-package-source"><strong>6. Portable Source Code Packaging (`lapis package source`)</strong></a></td>
       <td>To package a clean, portable source archive (<name>-source.zip) with project files placed directly at the a...</td>
-      <td align="center"><code>L198–L224</code></td>
+      <td align="center"><code>L197–L223</code></td>
     </tr>
     <tr>
       <td><a href="#7-comprehensive-packaging-targets-reference"><strong>7. Comprehensive Packaging Targets Reference</strong></a></td>
       <td><table></td>
-      <td align="center"><code>L225–L307</code></td>
+      <td align="center"><code>L224–L306</code></td>
     </tr>
     <tr>
       <td><a href="#8-cli-direct-invocation-alternative"><strong>8. CLI Direct Invocation Alternative</strong></a></td>
       <td>All make targets map directly to lapis package:</td>
-      <td align="center"><code>L308–L319</code></td>
+      <td align="center"><code>L307–L318</code></td>
     </tr>
   </tbody>
 </table>

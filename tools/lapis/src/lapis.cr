@@ -32,6 +32,7 @@ require "./commands/log"
 require "./commands/decompile"
 require "./commands/web_audit"
 require "./commands/android_audit"
+require "./commands/android_profile"
 require "./commands/analyze"
 require "./commands/template"
 require "./commands/export_templates"
@@ -75,6 +76,7 @@ module Lapis
     "update"      => "Update Lapis executable, Crystalline LSP, and Crystal compiler",
     "benchmarks"  => "Run benchmarks, export HTML reports, and track progression",
     "bench"       => "Alias for benchmarks",
+    "profile"     => "Deploy & hardware-profile game on physical Android USB-C device",
     "explore"     => "Launch interactive terminal file dialog & project explorer (Opal)",
     "template"         => "Manage global project templates (save, list, remove, clean, export, import)",
     "templates"        => "Alias for template",
@@ -222,6 +224,12 @@ module Lapis
         cmd.description COMMAND_DESCRIPTIONS["benchmarks"]
         cmd.alias_name "benchmark", "bench"
         cmd.run { |ctx| Commands::Benchmarks.run(ctx.raw_args) }
+      end
+
+      cli.command :profile do |cmd|
+        cmd.category "Testing & Development Commands"
+        cmd.description COMMAND_DESCRIPTIONS["profile"]
+        cmd.run { |ctx| Commands::AndroidProfile.run(ctx.raw_args) }
       end
 
       cli.command :setup do |cmd|
@@ -587,6 +595,8 @@ HELP
       Commands::Update.print_help
     when "benchmarks", "benchmark", "bench"
       Commands::Benchmarks.print_help
+    when "profile"
+      Commands::AndroidProfile.print_help
     when "log", "logs"
       Commands::Log.print_help
     when "driver", "action-driver", "action"

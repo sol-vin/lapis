@@ -540,8 +540,10 @@ CPP
 
         refs = [
           ENV["LAPIS_REF"]?,
-          "#{target_version}_wasm",
+          "refs/heads/#{target_version}",
+          "refs/heads/4.8-rc1",
           target_version,
+          "#{target_version}_wasm",
           "4.8-rc1_wasm",
           "4.8-rc1",
         ].compact.map(&.strip).reject(&.empty?).uniq
@@ -576,8 +578,10 @@ CPP
 
         refs = [
           ENV["LAPIS_REF"]?,
-          "#{target_version}_wasm",
+          "refs/heads/#{target_version}",
+          "refs/heads/4.8-rc1",
           target_version,
+          "#{target_version}_wasm",
           "4.8-rc1_wasm",
           "4.8-rc1",
         ].compact.map(&.strip).reject(&.empty?).uniq
@@ -722,6 +726,67 @@ CPP
       rescue
       end
 
+      private def self.download_raw_url(url : String, dest : Path, depth : Int32 = 0) : Bool
+        return false if depth > 6
+        HTTP::Client.get(url) do |resp|
+          if resp.status_code.in?(301, 302, 303, 307, 308)
+            if loc = resp.headers["Location"]?
+              return download_raw_url(loc, dest, depth + 1)
+            end
+          end
+          return false unless resp.status_code == 200
+          File.open(dest, "wb") { |f| IO.copy(resp.body_io, f) }
+          true
+        end
+      rescue
+        false
+      end
+
+      def self.ensure_android_editor_apk(tc : AndroidToolchain::ToolchainInfo, target_version : String, force : Bool = false, device_serial : String? = nil) : Int32
+        cache_candidates = [] of Path
+        if Core::Env.windows? && Dir.exists?("C:/SolVinCache/tools/godot")
+          cache_candidates << Path.new("C:/SolVinCache/tools/godot")
+        end
+        base_cache = if Core::Env.windows?
+                       Path.new(ENV["LOCALAPPDATA"]? || Path.home.join("AppData/Local").to_s).join("lapis/godot_android_editor")
+                     else
+                       Path.new(ENV["XDG_CACHE_HOME"]? || Path.home.join(".cache").to_s).join("lapis/godot_android_editor")
+                     end
+        cache_candidates << base_cache
+        apk_name = "Godot_v#{target_version}_android_editor.apk"
+        apk_path = cache_candidates.map(&.join(apk_name)).find { |p| File.exists?(p) && File.size(p) > 50_000_000 } || base_cache.join(apk_name)
+
+        if force || !File.exists?(apk_path) || File.size(apk_path) < 50_000_000
+          FileUtils.mkdir_p(apk_path.parent)
+          url = "https://github.com/godotengine/godot-builds/releases/download/#{target_version}/#{apk_name}"
+          Core::Logger.step("SetupAndroidEditor", "Downloading official #{apk_name} -> #{apk_path}...")
+          dl_ok = if curl_bin = Process.find_executable("curl")
+                    Core::ProcessRunner.run(curl_bin, ["-L", "--fail", "--retry", "3", "-o", apk_path.to_s, url]).success?
+                  else
+                    download_raw_url(url, apk_path)
+                  end
+          unless dl_ok && File.exists?(apk_path)
+            Core::Logger.error("Failed to download #{apk_name} from #{url}")
+            return 1
+          end
+        end
+
+        if adb = tc.adb_bin
+          entries = Commands::Editor.parse_adb_devices(Core::ProcessRunner.capture(adb, ["devices", "-l"])[:output])
+          serial = device_serial || Commands::Editor.select_android_device_serial(entries, prefer_usb: true)[0]
+          if serial
+            Core::Logger.step("SetupAndroidEditor", "Installing #{apk_name} onto #{serial}...")
+            inst = Core::ProcessRunner.run(adb, ["-s", serial, "install", "-r", apk_path.to_s])
+            return inst.exit_code? || 1 unless inst.success?
+            Core::ProcessRunner.capture(adb, ["-s", serial, "shell", "appops", "set", "org.godotengine.editor.v4", "MANAGE_EXTERNAL_STORAGE", "allow"])
+            Core::Logger.success("Installed Godot #{target_version} Android Editor (org.godotengine.editor.v4) on #{serial}!")
+          else
+            Core::Logger.info("Cached #{apk_name} at #{apk_path} (connect an Android device via USB-C to install).")
+          end
+        end
+        0
+      end
+
       def self.run(args : Array(String)) : Int32
         if args.includes?("-h") || args.includes?("--help")
           print_help
@@ -735,6 +800,7 @@ CPP
         templates_mode = false
         web_mode = false
         android_mode = false
+        android_editor_mode = false
         lsp_mode = false
         zip_output : Path? = nil
 
@@ -744,6 +810,7 @@ CPP
           opts.on("-t", "--templates", "Download and install export templates") { templates_mode = true }
           opts.on("--web", "Verify Emscripten toolchain and build WebAssembly static runtime archives") { web_mode = true }
           opts.on("--android", "Provision Android SDK/NDK, debug keystore, and runtime archives") { android_mode = true }
+          opts.on("--editor", "Also download & install Godot Android Editor APK onto connected device (with --android)") { android_editor_mode = true }
           opts.on("-o PATH", "--output=PATH", "Package export templates zip") { |p| zip_output = Path.new(p) }
           opts.on("-f", "--force", "Force re-download") { force = true }
           opts.on("-y", "--yes", "Automatically accept setup prompts") { }
@@ -768,6 +835,11 @@ CPP
         if remaining.includes?("android")
           android_mode = true
           remaining.delete("android")
+        end
+        if remaining.includes?("android-editor")
+          android_mode = true
+          android_editor_mode = true
+          remaining.delete("android-editor")
         end
 
         root = Core::Env::ROOT_DIR
@@ -809,6 +881,10 @@ CPP
 
           ensure_debug_keystore(tc)
           configure_godot_android_settings(tc)
+          if android_editor_mode
+            ed_res = ensure_android_editor_apk(tc, target_version, force)
+            return ed_res if ed_res != 0
+          end
           Core::Logger.success("Android toolchain, Bionic link archives, debug keystore, and Godot #{target_version} Android templates are ready!")
           return 0
         end

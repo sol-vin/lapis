@@ -1,6 +1,7 @@
 require "../core/env"
 require "../core/logger"
 require "../core/process_runner"
+require "../core/crystal_toolchain"
 require "compress/zip"
 require "file_utils"
 require "json"
@@ -110,8 +111,10 @@ module Lapis
           next unless ver_res[:status].success?
           c_path = Path.new(cand).expand
           repo_dir = c_path.parent.basename == ".build" ? c_path.parent.parent : c_path.parent
-          # Prefer a compiler whose stdlib has both aarch64-android and x86_64-android (or at least aarch64-android)
-          if resolved_crystal.nil? || Dir.exists?(repo_dir.join("src/lib_c/x86_64-android"))
+          cap_rep = Core::CrystalToolchain.probe_capabilities(nil, repo_dir, probe_env)
+          # Prefer a compiler whose stdlib passes full Android readiness (or has x86_64-android + aarch64-android)
+          has_full_and = cap_rep.android_ready? || Dir.exists?(repo_dir.join("src/lib_c/x86_64-android"))
+          if resolved_crystal.nil? || has_full_and
             resolved_crystal = c_path.to_s
             if (env_std = ENV["CRYSTAL_ANDROID_PATH"]? || ENV["CRYSTAL_WASM_PATH"]?) && !env_std.empty?
               resolved_stdlib = env_std
@@ -120,7 +123,7 @@ module Lapis
               parts << repo_dir.join("lib").to_s if Dir.exists?(repo_dir.join("lib"))
               resolved_stdlib = parts.join(sep)
             end
-            break if Dir.exists?(repo_dir.join("src/lib_c/x86_64-android"))
+            break if has_full_and
           end
         end
 
@@ -319,11 +322,11 @@ module Lapis
         x86_64_dir : Path? = nil
         dep_roots.each do |dr|
           c_arm = dr.join("arm64-v8a")
-          if arm64_dir.nil? && File.exists?(c_arm.join("libgc.a")) && File.exists?(c_arm.join("libpcre2-8.a"))
+          if arm64_dir.nil? && File.exists?(c_arm.join("libgc.a")) && File.exists?(c_arm.join("libpcre2-8.a")) && File.exists?(c_arm.join("sysroot/libz.so"))
             arm64_dir = c_arm.expand
           end
           c_x64 = dr.join("x86_64")
-          if x86_64_dir.nil? && File.exists?(c_x64.join("libgc.a")) && File.exists?(c_x64.join("libpcre2-8.a"))
+          if x86_64_dir.nil? && File.exists?(c_x64.join("libgc.a")) && File.exists?(c_x64.join("libpcre2-8.a")) && File.exists?(c_x64.join("sysroot/libz.so"))
             x86_64_dir = c_x64.expand
           end
         end

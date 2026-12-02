@@ -73,4 +73,45 @@ describe "Lapis Web Browser Shims & WebAudit" do
       end
     end
   end
+
+  describe "WebAssembly Side-Module Cross-Compilation & V8 Validation" do
+    it "cross-compiles a Crystal GDExtension side-module (.wasm) and validates exports via V8 when toolchain is available" do
+      root = LapisSpecHelper.repo_root
+      wtc = Lapis::Commands::WebToolchain.resolve(root)
+      next unless wtc.crystal_bin && wtc.empp_bin && wtc.wasm_opt_bin && wtc.nothreads_deps_dir
+
+      LapisSpecHelper.with_temp_dir("wasm_build_spec") do |dir|
+        proj = dir.join("mini_wasm_game")
+        FileUtils.mkdir_p(proj.join("src"))
+        FileUtils.mkdir_p(proj.join("addons/crystal_integration"))
+        File.copy(root.join("addons/crystal_integration/crystal.gdextension").to_s, proj.join("addons/crystal_integration/crystal.gdextension").to_s)
+        File.write(proj.join("project.godot"), "config_version=5\n[application]\nconfig/name=\"MiniWasmGame\"\nconfig/features=PackedStringArray(\"4.8\")\n")
+        File.write(proj.join("godot-version.yml"), "version: \"4.8-rc1\"\n")
+        File.write(proj.join("src/main.cr"), <<-CR)
+          require "lapis"
+
+          node MiniWasmNode < Node do
+            def _ready : Void
+              cb = ->(x : Int32) { x + 1 }
+              Godot.print("WASM ready: \#{cb.call(41)}")
+            end
+          end
+        CR
+
+        rc = Lapis::Commands::Build.build_web(["-p", proj.to_s, "-r"])
+        rc.should eq(0)
+
+        wasm_file = proj.join("addons/crystal_integration/bin/web/game.wasm")
+        File.exists?(wasm_file).should be_true
+        bytes = File.read(wasm_file).to_slice
+        bytes[0, 4].should eq(Bytes[0x00, 0x61, 0x73, 0x6d]) # "\0asm" magic
+
+        if node_bin = wtc.node_bin
+          js_check = "const fs=require('fs');const b=fs.readFileSync(process.argv[1]);if(!WebAssembly.validate(b))process.exit(2);const m=new WebAssembly.Module(b);const ex=WebAssembly.Module.exports(m).map(e=>e.name);if(!ex.includes('crystal_library_init')&&!ex.includes('_crystal_library_init'))process.exit(3);"
+          v_res = Lapis::Core::ProcessRunner.capture(node_bin, ["-e", js_check, wasm_file.to_s])
+          v_res[:status].success?.should be_true
+        end
+      end
+    end
+  end
 end

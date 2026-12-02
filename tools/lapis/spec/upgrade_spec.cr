@@ -68,6 +68,69 @@ CR
       upgraded_cfg.should contain("boot_splash/image=\"res://user_splash.png\"")
       upgraded_cfg.should_not contain("boot_splash/image=\"res://logo.png\"")
       File.read(proj_dir.join("logo.png")).should eq("USER_IN_PLACE_LOGO")
+
+      # 6. Verify export_presets.cfg gained both Android and Web presets idempotently
+      presets = File.read(proj_dir.join("export_presets.cfg"))
+      presets.should contain("platform=\"Android\"")
+      presets.should contain("architectures/arm64-v8a=true")
+      presets.should contain("architectures/x86_64=true")
+      presets.should contain("platform=\"Web\"")
+      presets.should contain("variant/extensions_support=true")
+    end
+  end
+
+  it "idempotently backfills Android (including android.editor.*) and WebAssembly targets on standalone addons" do
+    LapisSpecHelper.with_temp_dir("upgrade_addon_test") do |dir|
+      addon_proj = dir.join("sample_fx")
+      FileUtils.mkdir_p(addon_proj.join("addons/sample_fx"))
+      FileUtils.mkdir_p(addon_proj.join("src"))
+
+      File.write(addon_proj.join("project.godot"), "config_version=5\n[application]\nconfig/name=\"SampleFX\"\n")
+      File.write(addon_proj.join("shard.yml"), "name: sample_fx\nversion: 0.1.0\ndependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: 4.8-rc1_wasm\n")
+      File.write(addon_proj.join("Makefile"), "all:\n\t@echo ok\n")
+      File.write(addon_proj.join("addons/sample_fx/sample_fx.gdextension"), <<-GDEXT)
+[configuration]
+entry_symbol = "crystal_library_init"
+compatibility_minimum = "4.1"
+reloadable = true
+
+[libraries]
+windows.debug.x86_64 = "res://addons/sample_fx/bin/crystal_bridge.dll"
+linux.debug.x86_64 = "res://addons/sample_fx/bin/crystal_bridge.so"
+macos.debug = "res://addons/sample_fx/bin/crystal_bridge.dylib"
+
+[dependencies]
+macos.debug = { "res://addons/sample_fx/bin/game.dylib": "" }
+GDEXT
+
+      res = LapisSpecHelper.run_lapis(["upgrade", "--keep-remote-shard", "--workflows", "-p", addon_proj.to_s])
+      res.success?.should be_true
+
+      # Verify shard.yml kept remote github: sol-vin/lapis updated to branch: 4.8-rc1
+      shard_after = File.read(addon_proj.join("shard.yml"))
+      shard_after.should contain("github: sol-vin/lapis")
+      shard_after.should contain("branch: 4.8-rc1")
+      shard_after.should_not contain("4.8-rc1_wasm")
+
+      # Verify .gdextension gained Android + Web entries before [dependencies]
+      gdext_after = File.read(addon_proj.join("addons/sample_fx/sample_fx.gdextension"))
+      gdext_after.should contain("android.editor.arm64 = \"res://addons/sample_fx/bin/android/arm64-v8a/libgame.so\"")
+      gdext_after.should contain("android.release.x86_64 = \"res://addons/sample_fx/bin/android/x86_64/libgame.so\"")
+      gdext_after.should contain("web.release.wasm32 = \"res://addons/sample_fx/bin/web/game.wasm\"")
+      gdext_after.should contain("web.release.threads.wasm32 = \"res://addons/sample_fx/bin/web/game.wasm\"")
+
+      # Second pass must be 100% idempotent
+      res2 = LapisSpecHelper.run_lapis(["upgrade", "--keep-remote-shard", "-p", addon_proj.to_s])
+      res2.success?.should be_true
+      File.read(addon_proj.join("addons/sample_fx/sample_fx.gdextension")).should eq(gdext_after)
+
+      # Verify Makefile and multiplatform CI/Release workflows were generated
+      mk_after = File.read(addon_proj.join("Makefile"))
+      mk_after.should contain("build web")
+      mk_after.should contain("build android")
+      File.exists?(addon_proj.join(".github/workflows/ci.yml")).should be_true
+      File.exists?(addon_proj.join(".github/workflows/release.yml")).should be_true
+      File.read(addon_proj.join(".github/workflows/ci.yml")).should contain("setup-lapis-android")
     end
   end
 end

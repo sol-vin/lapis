@@ -32,7 +32,11 @@
 #endif
 #include <windows.h>
 #else
+#include <csignal>
+#include <cstdio>
+#include <cstdlib>
 #include <pthread.h>
+#include <unistd.h>
 #endif
 
 #if defined(_WIN32)
@@ -57,10 +61,44 @@ int unsafeLldMain(llvm::ArrayRef<const char *> args,
 
 #if !defined(_WIN32)
 extern "C" void GC_init();
+extern "C" void GC_gcollect_and_unmap();
+extern "C" void GC_set_free_space_divisor(unsigned int);
+extern "C" void GC_set_suspend_signal(int);
+extern "C" void GC_set_thr_restart_signal(int);
 extern "C" int GC_pthread_create(pthread_t *new_thread,
                                  const pthread_attr_t *attr,
                                  void *(*start_routine)(void *), void *arg);
 extern "C" int GC_pthread_detach(pthread_t thread);
+
+static void configure_isolated_compiler_gc_signals() {
+#if (defined(SIGRTMIN) && defined(SIGRTMAX)) ||                                \
+    (defined(__SIGRTMIN) && defined(__SIGRTMAX))
+#if defined(SIGRTMIN)
+  int rt_min = SIGRTMIN;
+  int rt_max = SIGRTMAX;
+#else
+  int rt_min = __SIGRTMIN;
+  int rt_max = __SIGRTMAX;
+#endif
+  char env_key[64];
+  std::snprintf(env_key, sizeof(env_key), "LIBGODOT_GC_SIGNAL_OFFSET_%d",
+                static_cast<int>(getpid()));
+  const char *env_val = std::getenv(env_key);
+  int offset = (env_val && *env_val) ? std::atoi(env_val) : 0;
+  char next_buf[16];
+  std::snprintf(next_buf, sizeof(next_buf), "%d", offset + 1);
+  setenv(env_key, next_buf, 1);
+#if defined(__ANDROID__)
+  int base = rt_min + 2 + (offset * 2);
+#else
+  int base = rt_min + 6 + (offset * 2);
+#endif
+  if (base + 1 <= rt_max) {
+    GC_set_suspend_signal(base);
+    GC_set_thr_restart_signal(base + 1);
+  }
+#endif
+}
 #endif
 
 extern "C" void lapis_compiler_engine_loop();
@@ -146,6 +184,10 @@ bool ensure_engine_started() {
     }
     CloseHandle(h);
 #else
+    configure_isolated_compiler_gc_signals();
+#if defined(__ANDROID__)
+    GC_set_free_space_divisor(5);
+#endif
     GC_init();
     pthread_attr_t attr;
     pthread_attr_init(&attr);
@@ -280,6 +322,9 @@ extern "C" void lapis_ipc_push_diag(const char *diag_json) {
 }
 
 extern "C" void lapis_ipc_complete_command(int exit_code) {
+#if !defined(_WIN32)
+  GC_gcollect_and_unmap();
+#endif
   EngineState &st = state();
   {
     std::lock_guard<std::mutex> lk(st.ipc_mutex);

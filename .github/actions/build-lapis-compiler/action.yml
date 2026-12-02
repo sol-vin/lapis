@@ -4,27 +4,45 @@ author: "Sol-Vin AI Organization"
 
 inputs:
   crystal-repo:
-    description: "GitHub repository providing the unified Crystal compiler sources"
+    description: "GitHub repository providing the unified Crystal compiler sources (auto-resolved from crystal-toolchain.yml when empty)"
     required: false
-    default: "sol-vin/crystal"
+    default: ""
   crystal-ref:
-    description: "Branch, tag, or commit ref of crystal-repo"
+    description: "Branch, tag, or commit ref of crystal-repo (auto-resolved from crystal-toolchain.yml when empty)"
     required: false
-    default: "wasm32-emscripten"
+    default: ""
 
 runs:
   using: "composite"
   steps:
-    - name: Resolve Crystal Compiler Upstream SHA
+    - name: Resolve Crystal Compiler Provider & Upstream SHA
       id: meta
       shell: bash
       run: |
         set -euo pipefail
-        CRYSTAL_SHA=$(git ls-remote "https://github.com/${{ inputs.crystal-repo }}.git" "refs/heads/${{ inputs.crystal-ref }}" | awk '{print $1}' | head -n 1)
-        if [ -z "$CRYSTAL_SHA" ]; then
-          CRYSTAL_SHA=$(git ls-remote "https://github.com/${{ inputs.crystal-repo }}.git" "${{ inputs.crystal-ref }}" | awk '{print $1}' | head -n 1)
+        CR_REPO="${{ inputs.crystal-repo }}"
+        CR_REF="${{ inputs.crystal-ref }}"
+        SDK_REPO="sol-vin/crystal"
+        if [ -z "$CR_REPO" ] || [ -z "$CR_REF" ]; then
+          if [ -f "crystal-toolchain.yml" ]; then
+            PROV=$(awk -F'"' '/^active_provider:/ {print $2}' crystal-toolchain.yml | head -n 1)
+            [ -z "$PROV" ] && PROV="fork"
+            [ -z "$CR_REPO" ] && CR_REPO=$(awk -v p="  ${PROV}:" '$0 == p {f=1; next} f && /^  [a-z]/ {f=0} f && /repo:/ {gsub(/.*repo:[[:space:]]*"?|"?[[:space:]]*$/, ""); print; exit}' crystal-toolchain.yml)
+            [ -z "$CR_REF" ] && CR_REF=$(awk -v p="  ${PROV}:" '$0 == p {f=1; next} f && /^  [a-z]/ {f=0} f && /ref:/ {gsub(/.*ref:[[:space:]]*"?|"?[[:space:]]*$/, ""); print; exit}' crystal-toolchain.yml)
+            SDK_CAND=$(awk -v p="  ${PROV}:" '$0 == p {f=1; next} f && /^  [a-z]/ {f=0} f && /sdk_release_repo:/ {gsub(/.*sdk_release_repo:[[:space:]]*"?|"?[[:space:]]*$/, ""); print; exit}' crystal-toolchain.yml)
+            [ -n "$SDK_CAND" ] && SDK_REPO="$SDK_CAND"
+          fi
         fi
-        [ -z "$CRYSTAL_SHA" ] && CRYSTAL_SHA="${{ inputs.crystal-ref }}"
+        [ -z "$CR_REPO" ] && CR_REPO="sol-vin/crystal"
+        [ -z "$CR_REF" ] && CR_REF="wasm32-emscripten"
+        CRYSTAL_SHA=$(git ls-remote "https://github.com/${CR_REPO}.git" "refs/heads/${CR_REF}" | awk '{print $1}' | head -n 1)
+        if [ -z "$CRYSTAL_SHA" ]; then
+          CRYSTAL_SHA=$(git ls-remote "https://github.com/${CR_REPO}.git" "${CR_REF}" | awk '{print $1}' | head -n 1)
+        fi
+        [ -z "$CRYSTAL_SHA" ] && CRYSTAL_SHA="${CR_REF}"
+        echo "crystal_repo=$CR_REPO" >> "$GITHUB_OUTPUT"
+        echo "crystal_ref=$CR_REF" >> "$GITHUB_OUTPUT"
+        echo "sdk_repo=$SDK_REPO" >> "$GITHUB_OUTPUT"
         echo "crystal_sha=$CRYSTAL_SHA" >> "$GITHUB_OUTPUT"
 
     - name: Cache Compiled liblapis_compiler Plugin
@@ -64,13 +82,13 @@ runs:
           New-Item -ItemType Directory -Force $sdkDir | Out-Null
           $zipTmp = Join-Path $env:RUNNER_TEMP "llvm-24-msvc-x64-sdk.zip"
           Write-Host "Downloading prebuilt LLVM 24 + LLD MSVC SDK..."
-          curl.exe -fSL --retry 3 -o $zipTmp "https://github.com/${{ inputs.crystal-repo }}/releases/download/llvm-24-sdk/llvm-24-msvc-x64-sdk.zip"
+          curl.exe -fSL --retry 3 -o $zipTmp "https://github.com/${{ steps.meta.outputs.sdk_repo }}/releases/download/llvm-24-sdk/llvm-24-msvc-x64-sdk.zip"
           & "$env:SystemRoot\System32\tar.exe" -xf $zipTmp -C $sdkDir
           Remove-Item -Force $zipTmp -ErrorAction SilentlyContinue
         }
         $crSrc = Join-Path $env:RUNNER_TEMP "crystal-compiler-src"
         if (Test-Path $crSrc) { Remove-Item -Recurse -Force $crSrc }
-        git clone --depth 1 --branch "${{ inputs.crystal-ref }}" "https://github.com/${{ inputs.crystal-repo }}.git" $crSrc
+        git clone --depth 1 --branch "${{ steps.meta.outputs.crystal_ref }}" "https://github.com/${{ steps.meta.outputs.crystal_repo }}.git" $crSrc
         Push-Location $crSrc
         shards install --skip-postinstall
         Pop-Location
@@ -97,7 +115,7 @@ runs:
         fi
         CR_SRC="$RUNNER_TEMP/crystal-compiler-src"
         rm -rf "$CR_SRC"
-        git clone --depth 1 --branch "${{ inputs.crystal-ref }}" "https://github.com/${{ inputs.crystal-repo }}.git" "$CR_SRC"
+        git clone --depth 1 --branch "${{ steps.meta.outputs.crystal_ref }}" "https://github.com/${{ steps.meta.outputs.crystal_repo }}.git" "$CR_SRC"
         (cd "$CR_SRC" && shards install --skip-postinstall)
         LAPIS_CRYSTAL_SRC_REPO="$CR_SRC" LLVM_CONFIG=llvm-config-24 bash scripts/build_lapis_compiler.sh
         rm -rf "$CR_SRC"
@@ -113,7 +131,7 @@ runs:
         brew install llvm lld bdw-gc pcre2 zstd
         CR_SRC="$RUNNER_TEMP/crystal-compiler-src"
         rm -rf "$CR_SRC"
-        git clone --depth 1 --branch "${{ inputs.crystal-ref }}" "https://github.com/${{ inputs.crystal-repo }}.git" "$CR_SRC"
+        git clone --depth 1 --branch "${{ steps.meta.outputs.crystal_ref }}" "https://github.com/${{ steps.meta.outputs.crystal_repo }}.git" "$CR_SRC"
         (cd "$CR_SRC" && shards install --skip-postinstall)
         LAPIS_CRYSTAL_SRC_REPO="$CR_SRC" bash scripts/build_lapis_compiler.sh
         rm -rf "$CR_SRC"

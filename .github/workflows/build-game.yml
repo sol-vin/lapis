@@ -215,10 +215,15 @@ jobs:
           if [ ! -f ".github/actions/setup-lapis-android/action.yml" ]; then
             LAPIS_REF="${{ inputs.lapis-ref || '4.8-rc1' }}"
             STAGE_TMP="$RUNNER_TEMP/lapis-android-actions"
-            rm -rf "$STAGE_TMP"
-            git clone --depth 1 --branch "$LAPIS_REF" https://github.com/sol-vin/lapis.git "$STAGE_TMP" 2>/dev/null || \
-              git clone --depth 1 --branch "4.8-rc1_wasm" https://github.com/sol-vin/lapis.git "$STAGE_TMP" 2>/dev/null || \
+            rm -rf "$STAGE_TMP" && mkdir -p "$STAGE_TMP" && git -C "$STAGE_TMP" init -q
+            if git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${LAPIS_REF}" 2>/dev/null || \
+               git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null || \
+               git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "${LAPIS_REF}" 2>/dev/null; then
+              git -C "$STAGE_TMP" checkout -q -f FETCH_HEAD
+            else
+              rm -rf "$STAGE_TMP"
               git clone --depth 1 https://github.com/sol-vin/lapis.git "$STAGE_TMP"
+            fi
             mkdir -p .github/actions
             cp -r "$STAGE_TMP/.github/actions/setup-lapis-android" .github/actions/setup-lapis-android
             if [ ! -f "$WORK_DIR/lib/lapis/src/lapis.cr" ] && [ ! -f "src/lapis.cr" ]; then
@@ -286,11 +291,15 @@ jobs:
           if [ ! -f ".github/actions/setup-lapis-wasm/action.yml" ]; then
             LAPIS_REF="${{ inputs.lapis-ref || '4.8-rc1' }}"
             STAGE_TMP="$RUNNER_TEMP/lapis-wasm-actions"
-            rm -rf "$STAGE_TMP"
-            git clone --depth 1 --branch "$LAPIS_REF" https://github.com/sol-vin/lapis.git "$STAGE_TMP" 2>/dev/null || \
-              git clone --depth 1 --branch "${GODOT_VER}_wasm" https://github.com/sol-vin/lapis.git "$STAGE_TMP" 2>/dev/null || \
-              git clone --depth 1 --branch "4.8-rc1_wasm" https://github.com/sol-vin/lapis.git "$STAGE_TMP" 2>/dev/null || \
+            rm -rf "$STAGE_TMP" && mkdir -p "$STAGE_TMP" && git -C "$STAGE_TMP" init -q
+            if git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${LAPIS_REF}" 2>/dev/null || \
+               git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null || \
+               git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "${LAPIS_REF}" 2>/dev/null; then
+              git -C "$STAGE_TMP" checkout -q -f FETCH_HEAD
+            else
+              rm -rf "$STAGE_TMP"
               git clone --depth 1 https://github.com/sol-vin/lapis.git "$STAGE_TMP"
+            fi
             mkdir -p .github/actions
             cp -r "$STAGE_TMP/.github/actions/setup-lapis-wasm" .github/actions/setup-lapis-wasm
             if [ ! -f "$WORK_DIR/lib/lapis/src/lapis.cr" ] && [ ! -f "src/lapis.cr" ]; then

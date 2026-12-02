@@ -28,7 +28,9 @@ Usage: lapis editor [options] [path]
 Options:
   -p, --path=PATH            Godot project path (default: current directory or workspace root)
   -r, --run                  Run standalone project directly instead of opening editor
-  --android                  Build/package APK, install via adb, launch, and stream logcat
+  --android                  Build/package APK (if needed), install via adb, launch, and stream logcat
+  --apk=PATH                 Explicit .apk file to install for --android (skips rebuild unless -F)
+  --usb                      Prefer physical USB-C Android devices over running emulators
   --device=SERIAL            Target adb device/emulator serial for --android
   --abi=ABIS                 Target Android ABI(s) for --android (default: auto-detected from device)
   --web                      Package (if needed) and serve HTML5 / WebAssembly build via HTTP
@@ -131,12 +133,16 @@ HELP
         android_mode = false
         android_device : String? = nil
         android_abi : String? = nil
+        android_apk : String? = nil
+        prefer_usb = true
 
         parser = OptionParser.new do |opts|
           opts.banner = "Usage: lapis editor [options] [path]"
           opts.on("-p PATH", "--path=PATH", "Godot project path (default: current project or test)") { |p| proj_path = p }
           opts.on("-r", "--run", "Run standalone project directly") { run_standalone = true }
           opts.on("--android", "Package APK (if needed), install via adb, launch, and stream logcat") { android_mode = true }
+          opts.on("--apk=PATH", "Explicit .apk file to install for --android") { |ap| android_apk = ap }
+          opts.on("--usb", "Prefer physical USB-C Android devices over emulators") { prefer_usb = true }
           opts.on("--device=SERIAL", "Target adb device/emulator serial for --android") { |s| android_device = s }
           opts.on("--abi=ABIS", "Target Android ABI(s) for --android") { |ab| android_abi = ab }
           opts.on("--web", "Serve HTML5 / WebAssembly build over local HTTP") { web_mode = true }
@@ -169,7 +175,25 @@ HELP
         end
 
         if android_mode
-          return run_android_device(target_dir, device: android_device, abi_override: android_abi, force_rebuild: web_rebuild, quit_after: quit_after)
+          if run_standalone
+            return run_android_device(
+              target_dir,
+              device: android_device,
+              abi_override: android_abi,
+              apk_override: android_apk,
+              prefer_usb: prefer_usb,
+              force_rebuild: web_rebuild,
+              quit_after: quit_after
+            )
+          else
+            return launch_android_editor(
+              target_dir,
+              device: android_device,
+              abi_override: android_abi,
+              prefer_usb: prefer_usb,
+              quit_after: quit_after
+            )
+          end
         end
 
         if web_mode
@@ -375,6 +399,147 @@ HELP
         status.success? ? 0 : ret_code
       end
 
+      record AdbDeviceEntry,
+        serial : String,
+        state : String,
+        model : String,
+        product : String,
+        is_emulator : Bool
+
+      def self.parse_adb_devices(output : String) : Array(AdbDeviceEntry)
+        entries = [] of AdbDeviceEntry
+        output.each_line do |line|
+          stripped = line.strip
+          next if stripped.empty? || stripped.starts_with?("List of devices") || stripped.starts_with?("*")
+          parts = stripped.split(/\s+/)
+          next if parts.size < 2
+          serial = parts[0]
+          state = parts[1]
+          model = ""
+          product = ""
+          parts[2..].each do |tok|
+            if tok.starts_with?("model:")
+              model = tok[6..]
+            elsif tok.starts_with?("product:")
+              product = tok[8..]
+            end
+          end
+          entries << AdbDeviceEntry.new(
+            serial: serial,
+            state: state,
+            model: model,
+            product: product,
+            is_emulator: serial.starts_with?("emulator-")
+          )
+        end
+        entries
+      end
+
+      def self.select_android_device_serial(
+        entries : Array(AdbDeviceEntry),
+        requested : String? = nil,
+        prefer_usb : Bool = true,
+      ) : Tuple(String?, AdbDeviceEntry?)
+        if (req = requested) && !req.empty?
+          found = entries.find { |e| e.serial == req }
+          return {req, found}
+        end
+        online = entries.select { |e| e.state == "device" }
+        if prefer_usb
+          if usb = online.find { |e| !e.is_emulator }
+            return {usb.serial, usb}
+          end
+        end
+        if any_online = online.first?
+          return {any_online.serial, any_online}
+        end
+        if pending = entries.find { |e| e.state == "unauthorized" || e.state == "authorizing" }
+          return {nil, pending}
+        end
+        {nil, entries.first?}
+      end
+
+      def self.wait_for_authorized_android_device(
+        adb : String,
+        requested : String? = nil,
+        prefer_usb : Bool = true,
+        timeout_sec : Int32 = 30,
+      ) : String?
+        prompted = false
+        (timeout_sec + 1).times do |attempt|
+          raw = Core::ProcessRunner.capture(adb, ["devices", "-l"])[:output]
+          entries = parse_adb_devices(raw)
+          sel_serial, entry = select_android_device_serial(entries, requested: requested, prefer_usb: prefer_usb)
+          if sel_serial && (entry.nil? || entry.state == "device")
+            return sel_serial
+          end
+          if entry && (entry.state == "unauthorized" || entry.state == "authorizing")
+            unless prompted
+              label = entry.model.empty? ? entry.serial : "#{entry.model} (#{entry.serial})"
+              Core::Logger.warn("USB device #{label} is '#{entry.state}' — unlock your phone and tap 'Allow' on the 'Allow USB debugging?' prompt.")
+              Core::Logger.info("Samsung tip: Ensure 'Settings -> Security and privacy -> Auto Blocker' is turned Off. Waiting up to #{timeout_sec}s...")
+              prompted = true
+            end
+            break if attempt >= timeout_sec
+            sleep 1.second
+          else
+            break
+          end
+        end
+        nil
+      end
+
+      def self.resolve_existing_android_apk(target_dir : Path, explicit_apk : String? = nil) : Path
+        if (exp = explicit_apk) && !exp.empty?
+          p = Path.new(exp)
+          return p if p.absolute? && File.exists?(p)
+          curr_p = Path.new(Dir.current).join(p).expand
+          return curr_p if File.exists?(curr_p)
+          return target_dir.join(p).expand
+        end
+
+        candidates = [] of Path
+        preset_apk : Path? = nil
+        presets_file = target_dir.join("export_presets.cfg")
+        if File.exists?(presets_file)
+          content = File.read(presets_file) rescue ""
+          in_android = false
+          content.each_line do |line|
+            stripped = line.strip
+            if stripped.starts_with?("[preset.") && !stripped.ends_with?(".options]")
+              in_android = false
+            elsif stripped == "platform=\"Android\""
+              in_android = true
+            elsif in_android && (m = stripped.match(/^export_path="([^"]+\.apk)"/))
+              rel = m[1].strip
+              if !rel.empty?
+                ep = target_dir.join(rel).expand
+                preset_apk = ep
+                candidates << ep if File.exists?(ep)
+              end
+            end
+          end
+        end
+
+        ["dist", "bin"].each do |sub|
+          dir = target_dir.join(sub)
+          next unless Dir.exists?(dir)
+          Dir.glob(dir.join("*.apk").to_s.gsub('\\', '/')).each do |f|
+            fp = Path.new(f).expand
+            candidates << fp if File.exists?(fp)
+          end
+        end
+
+        if !candidates.empty?
+          return candidates.uniq.max_by { |f| File.info(f).modification_time }
+        end
+
+        return preset_apk.not_nil! if preset_apk
+        game_name = Package.detect_project_name(target_dir)
+        clean_name = game_name.gsub(/[^a-zA-Z0-9_\-]/, "-").downcase
+        target_dir.join("dist", "#{clean_name}.apk")
+      end
+
       def self.detect_android_package_id(proj_dir : Path) : String
         presets = proj_dir.join("export_presets.cfg")
         if File.exists?(presets)
@@ -393,6 +558,8 @@ HELP
         target_dir : Path,
         device : String? = nil,
         abi_override : String? = nil,
+        apk_override : String? = nil,
+        prefer_usb : Bool = true,
         force_rebuild : Bool = false,
         quit_after : Int32? = nil,
       ) : Int32
@@ -403,21 +570,10 @@ HELP
           return 1
         end
 
-        devs_out = Core::ProcessRunner.capture(adb, ["devices"])[:output]
-        online_serials = [] of String
-        devs_out.each_line do |line|
-          stripped = line.strip
-          next if stripped.empty? || stripped.starts_with?("List of devices")
-          parts = stripped.split(/\s+/)
-          if parts.size >= 2 && parts[1] == "device"
-            online_serials << parts[0]
-          end
-        end
-
-        serial = device || online_serials.first?
+        serial = wait_for_authorized_android_device(adb, requested: device, prefer_usb: prefer_usb, timeout_sec: 30)
         unless serial
           Core::Logger.error("No connected Android device or running emulator found via 'adb devices'.")
-          Core::Logger.info("Tip: Start an AVD via Android Device Hub or 'android emulator start <avd>' and retry.")
+          Core::Logger.info("Tip: Plug in your phone via USB-C (with USB debugging enabled & Samsung Auto Blocker Off) or start an AVD via Android Device Hub.")
           return 1
         end
 
@@ -428,12 +584,10 @@ HELP
           detected_abi = abi_prop.empty? ? "arm64-v8a" : abi_prop
         end
 
-        game_name = Package.detect_project_name(target_dir)
-        clean_name = game_name.gsub(/[^a-zA-Z0-9_\-]/, "-").downcase
-        apk_path = target_dir.join("dist", "#{clean_name}.apk")
+        apk_path = resolve_existing_android_apk(target_dir, apk_override)
 
         if force_rebuild || !File.exists?(apk_path)
-          pkg_code = Package.package_android(target_dir, release: true, force_compile: force_rebuild, abi_arg: detected_abi.not_nil!)
+          pkg_code = Package.package_android(target_dir, release: true, out_path: apk_path, force_compile: force_rebuild, abi_arg: detected_abi.not_nil!)
           return pkg_code if pkg_code != 0
         end
 
@@ -447,12 +601,12 @@ HELP
         end
 
         Core::Logger.step("RunAndroid", "Launching #{pkg_id}/com.godot.game.GodotAppLauncher on #{serial}...")
-        launch_res = Core::ProcessRunner.capture(adb, adb_prefix + ["shell", "am", "start", "-n", "#{pkg_id}/com.godot.game.GodotAppLauncher"])
+        launch_res = Core::ProcessRunner.capture(adb, adb_prefix + ["shell", "am", "start", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", "-n", "#{pkg_id}/com.godot.game.GodotAppLauncher"])
         unless launch_res[:status].success?
           Core::ProcessRunner.run(adb, adb_prefix + ["shell", "monkey", "-p", pkg_id, "-c", "android.intent.category.LAUNCHER", "1"])
         end
 
-        logcat_args = adb_prefix + ["logcat", "-v", "brief", "godot:V", "LapisCrystal:V", "AndroidRuntime:E", "DEBUG:V", "*:S"]
+        logcat_args = adb_prefix + ["logcat", "-v", "brief", "godot:V", "LapisCrystal:V", "CrystalBridge:V", "EmbeddedCompiler:V", "AndroidRuntime:E", "DEBUG:V", "*:S"]
         if qa = quit_after
           Core::Logger.info("Streaming logcat for #{qa}s...")
           proc = Process.new(adb, logcat_args, output: STDOUT, error: STDERR)
@@ -462,6 +616,221 @@ HELP
           return 0
         else
           Core::Logger.info("Streaming logcat (Ctrl+C to stop)...")
+          status = Core::ProcessRunner.run(adb, logcat_args)
+          return status.exit_code? || 0
+        end
+      end
+
+      def self.launch_android_editor(
+        target_dir : Path,
+        device : String? = nil,
+        abi_override : String? = nil,
+        prefer_usb : Bool = true,
+        quit_after : Int32? = nil,
+      ) : Int32
+        tc = AndroidToolchain.resolve(target_dir)
+        adb = tc.adb_bin
+        unless adb
+          Core::Logger.error("Android Debug Bridge ('adb') not found. Run 'lapis setup android --editor' first.")
+          return 1
+        end
+
+        serial = wait_for_authorized_android_device(adb, requested: device, prefer_usb: prefer_usb, timeout_sec: 30)
+        unless serial
+          Core::Logger.error("No connected Android device or running emulator found via 'adb devices'.")
+          return 1
+        end
+
+        adb_prefix = ["-s", serial]
+        detected_abi = abi_override
+        if detected_abi.nil? || detected_abi.empty?
+          abi_prop = Core::ProcessRunner.capture(adb, adb_prefix + ["shell", "getprop", "ro.product.cpu.abi"])[:output].strip
+          detected_abi = abi_prop.empty? ? "arm64-v8a" : abi_prop
+        end
+
+        # Ensure Godot Android Editor APK is installed on the target device
+        pkg_list = Core::ProcessRunner.capture(adb, adb_prefix + ["shell", "pm", "list", "packages", "org.godotengine.editor.v4"])[:output]
+        unless pkg_list.includes?("package:org.godotengine.editor.v4")
+          expected_ver = Core::GodotFinder.expected_version(target_dir.to_s)
+          ed_rc = Setup.ensure_android_editor_apk(tc, expected_ver, false, serial)
+          return ed_rc if ed_rc != 0
+        end
+        Core::ProcessRunner.capture(adb, adb_prefix + ["shell", "appops", "set", "org.godotengine.editor.v4", "MANAGE_EXTERNAL_STORAGE", "allow"])
+
+        # Ensure project has Android Editor addon binaries & offline SDK/link-kit staged locally before pushing
+        root = Core::Env::ROOT_DIR
+        Sync.ensure_extension_list(target_dir)
+        if !Core::Env.is_libgodot_repo?(target_dir)
+          src_addon = root.join("addons/crystal_integration")
+          dst_addon = target_dir.join("addons/crystal_integration")
+          if Dir.exists?(src_addon)
+            Commands::Sync.sync_addon_directory(src_addon, dst_addon)
+            src_and_bin = src_addon.join("bin/android", detected_abi.not_nil!)
+            dst_and_bin = dst_addon.join("bin/android", detected_abi.not_nil!)
+            if Dir.exists?(src_and_bin)
+              FileUtils.mkdir_p(dst_and_bin)
+              Dir.children(src_and_bin).each do |f|
+                s = src_and_bin.join(f)
+                FileUtils.cp(s.to_s, dst_and_bin.join(f).to_s) if File.file?(s)
+              end
+            end
+            src_rsrc = src_addon.join("rsrc")
+            dst_rsrc = dst_addon.join("rsrc")
+            if Dir.exists?(src_rsrc)
+              FileUtils.mkdir_p(dst_rsrc.join("sdk"))
+              File.write(dst_rsrc.join(".gdignore"), "") unless File.exists?(dst_rsrc.join(".gdignore"))
+              sdk_zip = src_rsrc.join("sdk/lapis_sdk.zip")
+              FileUtils.cp(sdk_zip.to_s, dst_rsrc.join("sdk/lapis_sdk.zip").to_s) if File.exists?(sdk_zip)
+              src_and_rsrc = src_rsrc.join("android", detected_abi.not_nil!)
+              dst_and_rsrc = dst_rsrc.join("android", detected_abi.not_nil!)
+              if Dir.exists?(src_and_rsrc)
+                FileUtils.rm_rf(dst_and_rsrc.to_s) if Dir.exists?(dst_and_rsrc)
+                FileUtils.mkdir_p(dst_rsrc.join("android"))
+                FileUtils.cp_r(src_and_rsrc.to_s, dst_and_rsrc.to_s)
+              end
+            end
+          end
+          Sync.ensure_extension_list(target_dir)
+        end
+
+        proj_slug = target_dir.basename.gsub(/[^a-zA-Z0-9_\-]/, "_")
+        remote_dir = "/storage/emulated/0/Documents/LapisProjects/#{proj_slug}"
+        Core::Logger.step("AndroidEditor", "Syncing project '#{proj_slug}' (#{detected_abi}) -> #{serial}:#{remote_dir}...")
+        Core::ProcessRunner.capture(adb, adb_prefix + ["shell", "mkdir -p #{remote_dir}"])
+
+        # Ensure .gdignore exists inside every non-symlink shard folder under lib/ so Godot never scans shard .gdextension files
+        lib_root = target_dir.join("lib")
+        if Dir.exists?(lib_root)
+          File.write(lib_root.join(".gdignore"), "") unless File.exists?(lib_root.join(".gdignore"))
+          Dir.children(lib_root).each do |sub|
+            sub_p = lib_root.join(sub)
+            next if Commands::Sync.reparse_point_or_symlink?(sub_p)
+            if Dir.exists?(sub_p) && !File.exists?(sub_p.join(".gdignore"))
+              File.write(sub_p.join(".gdignore"), "") rescue nil
+            end
+          end
+        end
+
+        # Package clean project snapshot via tar (preserving .godot/extension_list.cfg, uid_cache.bin,
+        # global_script_class_cache.cfg, and mobile .etc2.ctex imports while excluding desktop bloat & symlinks)
+        tar_bin = {% if flag?(:win32) %}
+                    sys_tar = Path.new(ENV["SystemRoot"]? || "C:\\Windows", "System32\\tar.exe").to_s
+                    File.exists?(sys_tar) ? sys_tar : Process.find_executable("tar")
+                  {% else %}
+                    Process.find_executable("tar")
+                  {% end %}
+        pushed_via_tar = false
+        if tar_bin
+          tmp_tar = Path.new(Dir.tempdir, "lapis_android_proj_#{Process.pid}_#{Time.utc.to_unix_ms}.tar")
+          begin
+            other_abi = detected_abi == "arm64-v8a" ? "x86_64" : "arm64-v8a"
+            dynamic_excludes = [] of String
+            # Exclude all symlinks / Windows junctions (Android external storage FUSE forbids symlink())
+            ["", "lib", "addons"].each do |rel_parent|
+              scan_p = rel_parent.empty? ? target_dir : target_dir.join(rel_parent)
+              next unless Dir.exists?(scan_p) && !Commands::Sync.reparse_point_or_symlink?(scan_p)
+              Dir.children(scan_p).each do |child_name|
+                child_p = scan_p.join(child_name)
+                rel_c = rel_parent.empty? ? child_name : "#{rel_parent}/#{child_name}"
+                if Commands::Sync.reparse_point_or_symlink?(child_p)
+                  dynamic_excludes << "--exclude=#{rel_c}"
+                  dynamic_excludes << "--exclude=./#{rel_c}"
+                elsif rel_parent == "addons" && child_name != "crystal_integration" && Dir.exists?(child_p.join("lib"))
+                  dynamic_excludes << "--exclude=#{rel_c}/lib"
+                  dynamic_excludes << "--exclude=./#{rel_c}/lib"
+                end
+              end
+            end
+
+            # Exclude top-level bin/<subdir> desktop tool folders without matching addons/crystal_integration/bin!
+            top_bin = target_dir.join("bin")
+            if Dir.exists?(top_bin) && !Commands::Sync.reparse_point_or_symlink?(top_bin)
+              Dir.children(top_bin).each do |bchild|
+                next if bchild == "android"
+                dynamic_excludes << "--exclude=bin/#{bchild}"
+              end
+            end
+
+            tar_args = [
+              "-cf", tmp_tar.to_s,
+              "--exclude=.git",
+              "--exclude=_dev",
+              "--exclude=log",
+              "--exclude=dist",
+              "--exclude=.godot/editor",
+              "--exclude=.godot/exported",
+              "--exclude=.godot/shader_cache",
+              "--exclude=.godot/mono",
+              "--exclude=.godot/android*",
+              "--exclude=.godot/lapis*",
+              "--exclude=.godot/wasm*",
+              "--exclude=*.s3tc.ctex",
+              "--exclude=*.bptc.ctex",
+              "--exclude=lib/lapis",
+              "--exclude=lib/cradare2",
+              "--exclude=lib/opal",
+              "--exclude=*.dll",
+              "--exclude=*.dylib",
+              "--exclude=*.wasm",
+              "--exclude=*.pdb",
+              "--exclude=*.exp",
+              "--exclude=*.lib",
+              "--exclude=*.pck",
+              "--exclude=*.exe",
+              "--exclude=*.apk",
+              "--exclude=*.aab",
+              "--exclude=bin/android/#{other_abi}",
+              "--exclude=addons/crystal_integration/bin/android/#{other_abi}",
+              "--exclude=addons/crystal_integration/rsrc/android/#{other_abi}",
+            ] + dynamic_excludes + [
+              "-C", target_dir.to_s,
+              ".",
+            ]
+            if Core::ProcessRunner.run(tar_bin, tar_args).success? && File.exists?(tmp_tar)
+              tar_mb = (File.size(tmp_tar).to_f / (1024.0 * 1024.0)).round(2)
+              Core::Logger.info("Streaming clean #{tar_mb} MB project bundle to #{serial}...")
+              remote_tar = "/data/local/tmp/lapis_proj_#{proj_slug}.tar"
+              if Core::ProcessRunner.run(adb, adb_prefix + ["push", tmp_tar.to_s, remote_tar]).success?
+                untar = Core::ProcessRunner.capture(adb, adb_prefix + ["shell", "tar -xf #{remote_tar} -C #{remote_dir} && rm -f #{remote_tar}"])
+                if untar[:status].success?
+                  pushed_via_tar = true
+                else
+                  Core::Logger.warn("Remote tar extract warning: #{untar[:output].strip}")
+                end
+              end
+            end
+          ensure
+            File.delete(tmp_tar) if File.exists?(tmp_tar)
+          end
+        end
+
+        unless pushed_via_tar
+          Core::ProcessRunner.run(adb, adb_prefix + ["push", "#{target_dir}/.", remote_dir])
+        end
+
+        Core::Logger.step("AndroidEditor", "Launching Godot Android Editor on #{serial} (#{remote_dir})...")
+        Core::ProcessRunner.run(adb, adb_prefix + ["shell", "am", "force-stop", "org.godotengine.editor.v4"])
+        Core::ProcessRunner.run(adb, adb_prefix + ["logcat", "-c"])
+        Core::ProcessRunner.run(
+          adb,
+          adb_prefix + [
+            "shell", "am", "start",
+            "-a", "android.intent.action.VIEW",
+            "-d", "file://#{remote_dir}/project.godot",
+            "-n", "org.godotengine.editor.v4/org.godotengine.editor.ProjectManager",
+          ]
+        )
+
+        logcat_args = adb_prefix + ["logcat", "-v", "brief", "godot:V", "LapisCrystal:V", "CrystalBridge:V", "EmbeddedCompiler:V", "AndroidRuntime:E", "DEBUG:V", "*:S"]
+        if qa = quit_after
+          Core::Logger.info("Streaming Android Editor logcat for #{qa}s...")
+          proc = Process.new(adb, logcat_args, output: STDOUT, error: STDERR)
+          sleep qa.seconds
+          proc.terminate rescue nil
+          Core::ProcessRunner.capture(adb, adb_prefix + ["shell", "am", "force-stop", "org.godotengine.editor.v4"])
+          return 0
+        else
+          Core::Logger.info("Streaming Android Editor logcat (Ctrl+C to stop)...")
           status = Core::ProcessRunner.run(adb, logcat_args)
           return status.exit_code? || 0
         end

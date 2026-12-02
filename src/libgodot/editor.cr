@@ -4,6 +4,9 @@
 # A compiled GDExtension EditorPlugin registered directly in Godot's ClassDB.
 # Acts as the native backend for the Crystal integration addon, handling
 require "file_utils"
+{% if flag?(:android) %}
+  require "compress/zip"
+{% end %}
 require "./script"
 require "./editor_script_creation"
 require "./editor/action_driver"
@@ -51,6 +54,9 @@ module Lapis
     @@setting_up_editor : Bool = false
     @@setting_up_panel : Bool = false
     @@fresh_test_frames : Int32 = 0
+    @@android_async_mutex : ::Thread::Mutex = ::Thread::Mutex.new
+    @@android_async_stage : String? = nil
+    @@android_async_done : Tuple(Bool, String, String, String, Int32)? = nil
     class_property on_cleanup : Proc(Void)? = nil
     class_property on_poll : Proc(Void)? = nil
 
@@ -125,6 +131,9 @@ module Lapis
       verify_required_tools
 
       if Godot.editor_hint?
+        {% if flag?(:android) %}
+          self.class.ensure_android_lapis_sdk!
+        {% end %}
         unless self.class.headless_suppressed?
           self.class.ensure_theme_icons
         end
@@ -1131,6 +1140,7 @@ module Lapis
         res_fs.call_deferred("scan") rescue nil
         res_fs.call_deferred("scan_sources") rescue nil
       end
+      Lapis::Editor::StatePreserver.restore_edited_scene rescue nil
       refresh_inspector_deferred
     end
 
@@ -1673,6 +1683,10 @@ module Lapis
       begin
         save_open_editor_files
         Godot.print("[CrystalIntegrationPlugin] Triggering manual Crystal build...")
+        {% if flag?(:android) %}
+          start_android_async_toolbar_build
+          return
+        {% end %}
         recompile_modified_addons_silent
         success = execute_crystal_build
         if success
@@ -2381,8 +2395,16 @@ module Lapis
         if (dbg = @@debugger_plugin) && !dbg.pointer.null?
           dbg.call("sync_editor_breakpoints") rescue nil
         end
+        {% if flag?(:android) %}
+          if self.class.android_game_binary_up_to_date?
+            Godot.print("[CrystalIntegrationPlugin] Android libgame.so is up-to-date; launching Play instance immediately.")
+            return true
+          end
+        {% end %}
         Godot.print("[CrystalIntegrationPlugin] Editor build requested (F5 / Play). Compiling Crystal...")
-        self.class.recompile_modified_addons_silent
+        {% unless flag?(:android) %}
+          self.class.recompile_modified_addons_silent
+        {% end %}
         success = self.class.execute_crystal_build
         success
       ensure
@@ -2731,6 +2753,9 @@ module Lapis
 
     # Compiles project Crystal code with optional release optimizations
     def self.execute_crystal_build_with_options(is_release : Bool = false) : Bool
+      {% if flag?(:android) %}
+        ensure_android_lapis_sdk!(scaffold_entry: true)
+      {% end %}
       entry_file = "src/main.cr"
       proj_root = Dir.current
       if !Godot::ProjectSettings.singleton_ptr.null?
@@ -2786,7 +2811,7 @@ module Lapis
       # Prefer embedded in-process liblapis_compiler when available (mandatory on Android Editor)
       if ::ENV["LAPIS_DISABLE_EMBEDDED_COMPILER"]? != "1" && Lapis::EmbeddedCompiler.available?(proj_root)
         cpaths = [] of String
-        ["../src", "../../src", "../../../src", "lib", "src", "#{proj_root}/lib", "#{proj_root}/src"].each do |cand|
+        ["../src", "../../src", "../../../src", "lib", "addons", "src", "#{proj_root}/lib", "#{proj_root}/addons", "#{proj_root}/src"].each do |cand|
           if Dir.exists?(cand)
             full_c = File.expand_path(cand)
             cpaths << full_c unless cpaths.includes?(full_c)
@@ -2818,7 +2843,7 @@ module Lapis
 
         d_flags = [] of String
         {% if flag?(:android) %}
-          d_flags += ["android", "android_gdextension", "no_crash_handler", "without_iconv", "without_openssl", "without_zlib"]
+          d_flags += ["android", "android_gdextension", "no_editor", "no_debugger", "no_crash_handler", "without_mt", "without_openssl"]
         {% elsif !flag?(:windows) %}
           d_flags << "without_mt"
         {% end %}
@@ -2833,23 +2858,7 @@ module Lapis
 
         android_link_args : Array(String)? = nil
         {% if flag?(:android) %}
-          # Link dynamic game library for Android Editor (resolves symbols against already-loaded libcrystal_bridge.so)
-          elf_emul = {% if flag?(:aarch64) %}"aarch64linux"{% else %}"elf_x86_64"{% end %}
-          abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
-          deps_cand = ["#{proj_root}/rsrc/android/#{abi_sub}", "#{proj_root}/addons/crystal_integration/rsrc/android/#{abi_sub}"].find { |d| Dir.exists?(d) }
-          if deps_cand
-            sysroot = "#{deps_cand}/sysroot"
-            android_link_args = [
-              "ld.lld", "-m", elf_emul, "-shared", "-Bsymbolic",
-              "-z", "max-page-size=16384", "-z", "common-page-size=16384",
-              "-z", "relro", "-z", "now", "-z", "noexecstack",
-              "#{sysroot}/crtbegin_so.o", "@OBJECTS",
-              "#{deps_cand}/libgc.a", "#{deps_cand}/libpcre2-8.a",
-              "#{sysroot}/libunwind.a", "#{sysroot}/libclang_rt.builtins.a",
-              "-L#{sysroot}", "-llog", "-ldl", "-lm", "-lc",
-              "#{sysroot}/crtend_so.o", "-o", "@OUTPUT",
-            ]
-          end
+          android_link_args = build_android_game_link_args(proj_root)
         {% end %}
 
         emb_spec = Lapis::EmbeddedCompiler::BuildSpec.new(
@@ -2863,7 +2872,7 @@ module Lapis
           link_flags: link_flags,
           link_args: android_link_args,
           release: is_release,
-          single_module: is_release || {% if flag?(:linux) || flag?(:android) %}true{% else %}false{% end %},
+          single_module: is_release || {% if flag?(:linux) && !flag?(:android) %}true{% else %}false{% end %},
           debug: !is_release
         )
 
@@ -2892,9 +2901,7 @@ module Lapis
 
         if emb_res.success && File.exists?(out_dll)
           {% if flag?(:android) %}
-            # Android 14+ (API 34+) requires dynamically loaded native libraries to be read-only (0400)
-            File.chmod(out_dll, 0o400) rescue nil
-            ::ENV["LAPIS_ANDROID_HOT_RELOAD_SO"] = out_dll
+            finalize_android_game_build!(out_dll, proj_root)
           {% else %}
             if File.directory?("../bin")
               copy_if_changed(out_dll, "../bin/#{File.basename(out_dll)}")
@@ -3027,6 +3034,9 @@ module Lapis
 
     def _process(delta : Float64) : Void
       Fiber.yield
+      {% if flag?(:android) %}
+        self.class.poll_android_async_build!
+      {% end %}
       if @@in_editor_tests_pending && !@@in_editor_tests_running
         @@in_editor_tests_pending = false
         self.class.run_in_editor_tool_tests
@@ -3210,6 +3220,294 @@ module Lapis
     rescue ex
       Godot.print("[CrystalIntegrationPlugin] Note: link_scripts_in_edited_scene: #{ex.message}")
     end
+
+    # =========================================================================
+    # Android Godot Editor Support (SDK Bootstrap, Dual-Target Link, Async Build)
+    # =========================================================================
+
+    def self.resolve_active_project_root : String
+      if !Godot::ProjectSettings.singleton_ptr.null?
+        ps = Godot::ProjectSettings.new(Godot::ProjectSettings.singleton_ptr)
+        g_root = (ps.call_str("globalize_path", "res://") rescue "").gsub('\\', '/').chomp('/')
+        return g_root unless g_root.empty?
+      end
+      Dir.current
+    rescue
+      Dir.current
+    end
+
+    def self.build_android_game_link_args(proj_root : String) : Array(String)?
+      {% if flag?(:android) %}
+        elf_emul = {% if flag?(:aarch64) %}"aarch64linux"{% else %}"elf_x86_64"{% end %}
+        abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
+        deps_cand = [
+          "#{proj_root}/addons/crystal_integration/rsrc/android/#{abi_sub}",
+          "#{proj_root}/rsrc/android/#{abi_sub}",
+        ].find { |d| File.exists?("#{d}/libgc.a") && Dir.exists?("#{d}/sysroot") }
+        return nil unless deps_cand
+        sysroot = "#{deps_cand}/sysroot"
+        args = [
+          "ld.lld", "-m", elf_emul, "-shared", "-Bsymbolic",
+          "--eh-frame-hdr", "--build-id=sha1",
+          "-z", "max-page-size=16384", "-z", "common-page-size=16384",
+          "-z", "relro", "-z", "now", "-z", "noexecstack",
+          "--export-dynamic-symbol=crystal_library_init",
+          "--export-dynamic-symbol=crystal_godot_init",
+          "--export-dynamic-symbol=crystal_godot_frame",
+          "--export-dynamic-symbol=crystal_godot_main_loop_shutdown",
+          "#{sysroot}/crtbegin_so.o", "@OBJECTS",
+        ]
+        bridge_o = "#{deps_cand}/crystal_bridge.o"
+        args << bridge_o if File.exists?(bridge_o)
+        args << "#{deps_cand}/libgc.a"
+        args << "#{deps_cand}/libpcre2-8.a"
+        ["libc++_static.a", "libc++abi.a", "libunwind.a", "libclang_rt.builtins.a"].each do |ar|
+          ar_p = "#{sysroot}/#{ar}"
+          args << ar_p if File.exists?(ar_p)
+        end
+        args.concat(["-L#{sysroot}", "-lz", "-llog", "-ldl", "-lm", "-lc", "#{sysroot}/crtend_so.o", "-o", "@OUTPUT"])
+        args
+      {% else %}
+        nil
+      {% end %}
+    end
+
+    def self.finalize_android_game_build!(out_so : String, proj_root : String) : Void
+      {% if flag?(:android) %}
+        File.chmod(out_so, 0o500) rescue nil
+        ::ENV["LAPIS_ANDROID_HOT_RELOAD_SO"] = out_so
+
+        hot_dir = File.dirname(out_so)
+        ptr_file = "#{hot_dir}/active_game_so_#{Process.pid}.txt"
+        File.write(ptr_file, "#{out_so}\n") rescue nil
+
+        # Also sync to addons/crystal_integration/bin/android/<abi>/libgame.so so pressing
+        # Play (▶) launches `:GodotGame` with the newly compiled Crystal binary!
+        # Use raw IO.copy (without File.copy's chmod(0o500)) because Android external storage FUSE rejects chmod/0o500 creation.
+        abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
+        play_target = "#{proj_root}/addons/crystal_integration/bin/android/#{abi_sub}/libgame.so"
+        Dir.mkdir_p(File.dirname(play_target)) rescue nil
+        tmp_target = "#{play_target}.tmp_#{Process.pid}"
+        begin
+          File.open(out_so, "rb") do |s_io|
+            File.open(tmp_target, "wb") do |d_io|
+              IO.copy(s_io, d_io)
+            end
+          end
+          File.delete(play_target) if File.exists?(play_target)
+          File.rename(tmp_target, play_target)
+          Godot.print("[CrystalIntegrationPlugin] Staged Android Play binary -> #{play_target} (#{File.size(play_target)} bytes)")
+        rescue ex
+          File.delete(tmp_target) if File.exists?(tmp_target)
+          begin
+            File.open(out_so, "rb") do |s_io|
+              File.open(play_target, "wb") do |d_io|
+                IO.copy(s_io, d_io)
+              end
+            end
+            Godot.print("[CrystalIntegrationPlugin] Staged Android Play binary (direct) -> #{play_target} (#{File.size(play_target)} bytes)")
+          rescue ex2
+            Godot.printerr("[CrystalIntegrationPlugin] Failed staging #{play_target}: #{ex.message} / #{ex2.message}")
+          end
+        end
+
+        # Keep at most the 3 newest hot-reload .so files so app cache stays lean without unmapping active handles
+        begin
+          old_hot = Dir.glob("#{hot_dir}/libgame_*.so").sort
+          if old_hot.size > 3
+            old_hot[0...-3].each do |stale|
+              next if stale == out_so
+              File.chmod(stale, 0o600) rescue nil
+              File.delete(stale) rescue nil
+            end
+          end
+        rescue
+        end
+      {% end %}
+    end
+
+    def self.ensure_android_lapis_sdk!(proj_root : String? = nil, scaffold_entry : Bool = false) : Bool
+      {% if flag?(:android) %}
+        root = proj_root || resolve_active_project_root
+        lapis_lib_dir = "#{root}/lib/lapis"
+        sdk_zip = "#{root}/addons/crystal_integration/rsrc/sdk/lapis_sdk.zip"
+        stamp_file = "#{root}/lib/.lapis_sdk_stamp"
+        expected_stamp = File.exists?(sdk_zip) ? "#{File.size(sdk_zip)}:#{File.info(sdk_zip).modification_time.to_unix}" : ""
+        current_stamp = File.exists?(stamp_file) ? (File.read(stamp_file).strip rescue "") : ""
+        if File.exists?(sdk_zip) && (!File.exists?("#{lapis_lib_dir}/src/lapis.cr") || current_stamp != expected_stamp)
+          Godot.print("[CrystalIntegrationPlugin] Extracting offline Lapis SDK (#{sdk_zip}) -> #{root}/lib/...")
+          lib_base = "#{root}/lib"
+          FileUtils.mkdir_p(lib_base)
+          File.open(sdk_zip, "rb") do |f_io|
+            Compress::Zip::Reader.open(f_io) do |zip|
+              zip.each_entry do |entry|
+                next if entry.dir?
+                rel = entry.filename.gsub('\\', '/').lstrip('/')
+                next if rel.empty? || rel.includes?("..")
+                dest = File.join(lib_base, rel)
+                FileUtils.mkdir_p(File.dirname(dest))
+                File.open(dest, "wb") { |out_f| IO.copy(entry.io, out_f) }
+              end
+            end
+          end
+          File.write(stamp_file, expected_stamp) rescue nil
+          ["", "/lapis", "/cradare2", "/opal"].each do |sub|
+            dir_p = "#{lib_base}#{sub}"
+            if Dir.exists?(dir_p) && !File.exists?("#{dir_p}/.gdignore")
+              File.write("#{dir_p}/.gdignore", "") rescue nil
+            end
+          end
+          Godot.print("[CrystalIntegrationPlugin] Offline Lapis SDK extracted cleanly.")
+        end
+
+        if scaffold_entry && !File.exists?("#{root}/src/main.cr")
+          FileUtils.mkdir_p("#{root}/src")
+          File.write("#{root}/src/main.cr", "require \"lapis\"\n\nGodot.print(\"[Crystal] Loaded on Android!\")\n")
+          unless File.exists?("#{root}/shard.yml")
+            shard_txt = "name: android_game\nversion: 0.1.0\ndependencies:\n  lapis:\n    path: lib/lapis\n"
+            File.write("#{root}/shard.yml", shard_txt)
+          end
+          Godot.print("[CrystalIntegrationPlugin] Scaffolded starter src/main.cr and shard.yml.")
+        end
+        File.exists?("#{lapis_lib_dir}/src/lapis.cr")
+      {% else %}
+        true
+      {% end %}
+    rescue ex
+      Godot.printerr("[CrystalIntegrationPlugin] SDK bootstrap notice: #{ex.message}")
+      false
+    end
+
+    def self.android_game_binary_up_to_date?(proj_root : String? = nil) : Bool
+      {% if flag?(:android) %}
+        root = proj_root || resolve_active_project_root
+        abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
+        play_so = "#{root}/addons/crystal_integration/bin/android/#{abi_sub}/libgame.so"
+        return false unless File.exists?(play_so)
+        so_info = File.info?(play_so)
+        return false unless so_info && so_info.size > 16384
+        so_mtime = so_info.modification_time
+        cr_files = Dir.glob("#{root}/src/**/*.cr") + Dir.glob("#{root}/addons/**/*.cr")
+        return false if cr_files.empty?
+        cr_files.all? do |f|
+          if fi = File.info?(f)
+            fi.modification_time <= so_mtime
+          else
+            true
+          end
+        end
+      {% else %}
+        false
+      {% end %}
+    rescue
+      false
+    end
+
+    {% if flag?(:android) %}
+      def self.start_android_async_toolbar_build : Void
+        proj_root = resolve_active_project_root
+        ensure_android_lapis_sdk!(proj_root, scaffold_entry: true)
+        entry_file = File.exists?("#{proj_root}/src/main.cr") ? "#{proj_root}/src/main.cr" : "src/main.cr"
+        unless File.exists?(entry_file)
+          @@building = false
+          report_build_failure("Crystal build", "", "Entry file not found: #{entry_file}", 1)
+          return
+        end
+
+        Lapis::Editor::StatePreserver.snapshot_edited_scene
+        cache_dir = Lapis::EmbeddedCompiler.android_app_cache_dir || Dir.tempdir
+        hot_dir = "#{cache_dir}/lapis_hot_reload"
+        Dir.mkdir_p(hot_dir) rescue nil
+        out_dll = "#{hot_dir}/libgame_#{::Time.utc.to_unix_ms}.so"
+
+        cpaths = ["#{proj_root}/lib", "#{proj_root}/addons", "#{proj_root}/src"].select { |d| Dir.exists?(d) }
+        target_triple = {% if flag?(:aarch64) %}"aarch64-linux-android29"{% else %}"x86_64-linux-android29"{% end %}
+        emb_spec = Lapis::EmbeddedCompiler::BuildSpec.new(
+          entry: entry_file,
+          output: out_dll,
+          working_dir: proj_root,
+          crystal_paths: cpaths,
+          target_triple: target_triple,
+          flags: ["android", "android_gdextension", "no_editor", "no_debugger", "no_crash_handler", "without_mt", "without_openssl"],
+          link_flags: "-shared",
+          link_args: build_android_game_link_args(proj_root),
+          release: false,
+          single_module: false,
+          debug: true
+        )
+
+        launched = Lapis::EmbeddedCompiler.build_async(
+          emb_spec,
+          search_hint: proj_root,
+          on_progress: ->(ev : Lapis::EmbeddedCompiler::StageEvent) {
+            total = ev.total_stages > 0 ? ev.total_stages : 12
+            @@android_async_mutex.synchronize do
+              @@android_async_stage = "Building #{ev.stage_index}/#{total}..."
+            end
+            nil
+          },
+          on_complete: ->(res : Lapis::EmbeddedCompiler::CompileResult) {
+            err_str = res.diagnostics.map { |d| d.formatted.empty? ? d.message : d.formatted }.join("\n\n")
+            @@android_async_mutex.synchronize do
+              @@android_async_done = {res.success, out_dll, proj_root, err_str, res.exit_code}
+            end
+            nil
+          }
+        )
+        unless launched
+          @@building = false
+          if btn = @@compile_button
+            btn.call("set_disabled", false) rescue nil
+            btn.call("set_text", "Build Failed") rescue nil
+          end
+        end
+      end
+
+      def self.poll_android_async_build! : Void
+        stage_lbl : String? = nil
+        done_res : Tuple(Bool, String, String, String, Int32)? = nil
+        @@android_async_mutex.synchronize do
+          stage_lbl = @@android_async_stage
+          @@android_async_stage = nil
+          done_res = @@android_async_done
+          @@android_async_done = nil
+        end
+
+        if st = stage_lbl
+          if (btn = @@compile_button) && btn.alive?
+            btn.call("set_text", st) rescue nil
+          end
+        end
+
+        if dr = done_res
+          raw_ok, built_so, built_root, err_str, code = dr
+          ok = raw_ok && File.exists?(built_so)
+          if ok
+            finalize_android_game_build!(built_so, built_root)
+            Godot.print("[CrystalIntegrationPlugin] Async Android Crystal build succeeded!")
+            if (dlg = @@error_dialog) && dlg.alive?
+              dlg.hide
+            end
+            reloaded = trigger_extension_reload
+            unless reloaded
+              @@building = false
+              if (btn = @@compile_button) && btn.alive?
+                btn.call("set_disabled", false) rescue nil
+                btn.call("set_text", "Build") rescue nil
+              end
+            end
+          else
+            @@building = false
+            @@reload_pending = false
+            if (btn = @@compile_button) && btn.alive?
+              btn.call("set_disabled", false) rescue nil
+              btn.call("set_text", "Build Failed") rescue nil
+            end
+            report_build_failure("Embedded Android Crystal build", "", err_str.empty? ? "Embedded Crystal build failed." : err_str, code)
+          end
+        end
+      end
+    {% end %}
   end
 end
 

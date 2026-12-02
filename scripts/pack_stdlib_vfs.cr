@@ -19,7 +19,15 @@ FileUtils.mkdir_p(out_zip.parent)
 files = Dir.glob(crystal_src.to_s.gsub('\\', '/') + "/**/*", follow_symlinks: true).select do |f|
   next false if File.directory?(f)
   rel = Path.new(f).relative_to(crystal_src).to_s.gsub('\\', '/')
-  next false if rel.starts_with?("compiler/")
+  if rel.starts_with?("compiler/")
+    allowed_syntax = rel == "compiler/crystal/syntax.cr" ||
+                     rel.starts_with?("compiler/crystal/syntax/") ||
+                     rel == "compiler/crystal/exception.cr" ||
+                     rel == "compiler/crystal/warnings.cr" ||
+                     rel == "compiler/crystal/util.cr" ||
+                     rel == "compiler/crystal/error.cr"
+    next false unless allowed_syntax
+  end
   rel.ends_with?(".cr") || rel.ends_with?(".c") || rel.ends_with?(".h") || rel == "VERSION"
 end.sort!
 

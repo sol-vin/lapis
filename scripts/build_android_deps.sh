@@ -98,7 +98,7 @@ build_abi() {
     -o "$out_dir/crystal_bridge.o"
 
   local api_lib_dir="$SYSROOT_LIB_ROOT/$triple/29"
-  for stub in libc.so libm.so libdl.so liblog.so crtbegin_so.o crtend_so.o; do
+  for stub in libc.so libm.so libdl.so liblog.so libz.so crtbegin_so.o crtend_so.o; do
     cp -f "$api_lib_dir/$stub" "$out_sysroot/$stub"
   done
 
