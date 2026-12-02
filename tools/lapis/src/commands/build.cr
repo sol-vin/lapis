@@ -444,27 +444,49 @@ module Lapis
           end
           lib_dirs = [
             working_dir.join("bin").to_s,
+            working_dir.join("bin/lib").to_s,
             root.join("bin").to_s,
+            root.join("bin/lib").to_s,
             working_dir.join("addons/crystal_integration/bin").to_s,
             root.join("addons/crystal_integration/bin").to_s,
             working_dir.join("addons/crystal_integration/lib/windows").to_s,
             root.join("addons/crystal_integration/lib/windows").to_s,
+            working_dir.join("lib/lapis/rsrc/windows/libs").to_s,
+            root.join("lib/lapis/rsrc/windows/libs").to_s,
             working_dir.join("rsrc/windows/libs").to_s,
             root.join("rsrc/windows/libs").to_s,
             Core::Env::ROOT_DIR.join("rsrc/windows/libs").to_s,
             Core::Env::ROOT_DIR.join("lib").to_s,
             "/usr/share/lapis/addons/crystal_integration/bin",
           ]
+          Core::Env.candidate_runtime_dirs(working_dir).each do |cand_rt|
+            lib_dirs << cand_rt.to_s
+            lib_dirs << cand_rt.join("lib/windows").to_s
+          end
           if exe_p = Process.executable_path
             ep = Path.new(exe_p)
             lib_dirs << ep.parent.to_s
+            lib_dirs << ep.parent.join("lib").to_s
+            lib_dirs << ep.parent.join("rsrc/windows/libs").to_s
+            lib_dirs << ep.parent.join("addons/crystal_integration/bin").to_s
+            lib_dirs << ep.parent.join("addons/crystal_integration/lib/windows").to_s
             lib_dirs << ep.parent.parent.join("lib").to_s
             lib_dirs << ep.parent.parent.join("rsrc/windows/libs").to_s
             lib_dirs << ep.parent.parent.join("addons/crystal_integration/bin").to_s
             lib_dirs << ep.parent.parent.join("addons/crystal_integration/lib/windows").to_s
             lib_dirs << ep.parent.parent.join("share/lapis/addons/crystal_integration/bin").to_s
           end
+          if env_lp = ENV["CRYSTAL_LIBRARY_PATH"]?
+            env_lp.split(Core::Env.path_sep).each do |lp|
+              lib_dirs << lp.strip unless lp.strip.empty?
+            end
+          end
           if Core::Env.windows?
+            if cr_exe = Process.find_executable("crystal")
+              cr_p = Path.new(cr_exe)
+              lib_dirs << cr_p.parent.join("lib").to_s
+              lib_dirs << cr_p.parent.parent.join("lib").to_s
+            end
             [
               ENV["LOCALAPPDATA"]?.try { |la| Path.new(la, "Programs", "Lapis", "lib").to_s },
               ENV["ProgramFiles"]?.try { |pf| Path.new(pf, "Lapis", "lib").to_s },

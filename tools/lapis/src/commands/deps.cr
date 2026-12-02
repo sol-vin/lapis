@@ -68,16 +68,27 @@ module Lapis
                 return false unless val.valid?
                 next if val.skip? || val.is_dir?
                 norm = val.clean_path
-                next unless norm.includes?("crystal_integration/bin/")
-                sub = norm.split("crystal_integration/bin/", 2)[1]
-                next if sub.empty? || sub.includes?('/')
-                next unless Core::ArchiveSecurity.valid_single_name?(sub)
-                dest_f = cache_dir.join(sub)
-                File.open(dest_f.to_s, "wb") do |out_io|
-                  IO.copy(entry.io, out_io)
+                if norm.includes?("crystal_integration/bin/")
+                  sub = norm.split("crystal_integration/bin/", 2)[1]
+                  next if sub.empty? || sub.includes?('/')
+                  next unless Core::ArchiveSecurity.valid_single_name?(sub)
+                  dest_f = cache_dir.join(sub)
+                  File.open(dest_f.to_s, "wb") do |out_io|
+                    IO.copy(entry.io, out_io)
+                  end
+                  File.chmod(dest_f.to_s, 0o755) unless Core::Env.windows?
+                  extracted += 1
+                elsif norm.includes?("crystal_integration/lib/windows/")
+                  sub = norm.split("crystal_integration/lib/windows/", 2)[1]
+                  next if sub.empty? || sub.includes?('/') || !sub.ends_with?(".lib")
+                  next unless Core::ArchiveSecurity.valid_single_name?(sub)
+                  win_lib_dir = cache_dir.join("lib/windows")
+                  FileUtils.mkdir_p(win_lib_dir) unless Dir.exists?(win_lib_dir)
+                  dest_f = win_lib_dir.join(sub)
+                  File.open(dest_f.to_s, "wb") do |out_io|
+                    IO.copy(entry.io, out_io)
+                  end
                 end
-                File.chmod(dest_f.to_s, 0o755) unless Core::Env.windows?
-                extracted += 1
               end
             end
           end

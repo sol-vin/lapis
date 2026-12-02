@@ -117,13 +117,21 @@ ifeq ($(PLATFORM),windows)
 else ifeq ($(PLATFORM),macos)
 	@mkdir -p $(BIN_DIR)
 	@rm -f $(LAPIS).tmp $(LAPIS)
-	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --link-flags "-Wl,-headerpad_max_install_names -L$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib -Wl,-rpath,@executable_path -Wl,-rpath,@executable_path/../addons/crystal_integration/bin -Wl,-rpath,$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib" tools/lapis/src/lapis.cr -o $(LAPIS).tmp
+	@GC_PFX=$$(brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc); \
+	if [ -f "$$GC_PFX/lib/libgc.1.dylib" ]; then \
+		cp -L "$$GC_PFX/lib/libgc.1.dylib" $(BIN_DIR)/libgc.1.dylib; \
+		chmod 755 $(BIN_DIR)/libgc.1.dylib; \
+		install_name_tool -id "@rpath/libgc.1.dylib" $(BIN_DIR)/libgc.1.dylib 2>/dev/null || true; \
+		codesign --force --sign - $(BIN_DIR)/libgc.1.dylib 2>/dev/null || true; \
+		cp -f $(BIN_DIR)/libgc.1.dylib $(BIN_DIR)/libgc.dylib; \
+	fi
+	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --link-flags "-Wl,-headerpad_max_install_names -L$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib -Wl,-rpath,@executable_path -Wl,-rpath,@executable_path/addons/crystal_integration/bin -Wl,-rpath,@executable_path/../addons/crystal_integration/bin -Wl,-rpath,$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib" tools/lapis/src/lapis.cr -o $(LAPIS).tmp
 	@for gcp in $$(otool -L $(LAPIS).tmp | awk '/libgc\..*\.dylib/ {print $$1}'); do install_name_tool -change "$$gcp" "@rpath/libgc.1.dylib" $(LAPIS).tmp 2>/dev/null || true; done
 	@codesign --force --sign - $(LAPIS).tmp 2>/dev/null || true
 	@chmod +x $(LAPIS).tmp
 	@if ! ./$(LAPIS).tmp --version >/dev/null 2>&1; then \
 		rm -f $(LAPIS).tmp; \
-		$(CRYSTAL) build $(CRYSTAL_FLAGS) --link-flags "-L$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib -Wl,-rpath,@executable_path -Wl,-rpath,@executable_path/../addons/crystal_integration/bin -Wl,-rpath,$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib" tools/lapis/src/lapis.cr -o $(LAPIS).tmp; \
+		$(CRYSTAL) build $(CRYSTAL_FLAGS) --link-flags "-L$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib -Wl,-rpath,@executable_path -Wl,-rpath,@executable_path/addons/crystal_integration/bin -Wl,-rpath,@executable_path/../addons/crystal_integration/bin -Wl,-rpath,$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib" tools/lapis/src/lapis.cr -o $(LAPIS).tmp; \
 		chmod +x $(LAPIS).tmp; \
 	fi
 	@mv -f $(LAPIS).tmp $(LAPIS)

@@ -381,14 +381,21 @@ module Lapis
                 next unless fn.starts_with?("lib") && (fn.ends_with?(".dylib") || fn.ends_with?(".a"))
                 next if fn == "libgodot.dylib"
                 safe_copy(bdir.join(fn), stage_addon_bin.join(fn)) unless File.exists?(stage_addon_bin.join(fn))
+                if fn.ends_with?(".dylib") && fn != "liblapis_compiler.dylib"
+                  safe_copy(bdir.join(fn), stage_dir.join(fn)) unless File.exists?(stage_dir.join(fn))
+                end
               end
             end
           end
           if plat == "windows" && Dir.exists?(root.join("rsrc/windows/libs"))
             stage_win_lib = stage_dir.join("lib")
+            stage_addon_win_lib = stage_addon.join("lib/windows")
             FileUtils.mkdir_p(stage_win_lib)
+            FileUtils.mkdir_p(stage_addon_win_lib)
             Dir.each_child(root.join("rsrc/windows/libs")) do |lf|
-              safe_copy(root.join("rsrc/windows/libs", lf), stage_win_lib.join(lf)) if lf.ends_with?(".lib")
+              next unless lf.ends_with?(".lib")
+              safe_copy(root.join("rsrc/windows/libs", lf), stage_win_lib.join(lf))
+              safe_copy(root.join("rsrc/windows/libs", lf), stage_addon_win_lib.join(lf))
             end
           end
           Core::Env.purge_foreign_binaries(stage_addon)
@@ -2486,10 +2493,10 @@ CFG
           "PATH"                                    => tc.tool_env_path,
           "LAPIS_SKIP_EXPORT_AUTO_BUILD"            => "1",
           "GODOT_ANDROID_KEYSTORE_DEBUG_PATH"       => ks_file,
-          "GODOT_ANDROID_KEYSTORE_DEBUG_USER"    => ks_user,
-          "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD"=> ks_pass,
-          "GODOT_ANDROID_KEYSTORE_RELEASE_PATH"  => ks_file,
-          "GODOT_ANDROID_KEYSTORE_RELEASE_USER"  => ks_user,
+          "GODOT_ANDROID_KEYSTORE_DEBUG_USER"       => ks_user,
+          "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD"   => ks_pass,
+          "GODOT_ANDROID_KEYSTORE_RELEASE_PATH"     => ks_file,
+          "GODOT_ANDROID_KEYSTORE_RELEASE_USER"     => ks_user,
           "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD" => ks_pass,
         }
         if sd = tc.sdk_dir

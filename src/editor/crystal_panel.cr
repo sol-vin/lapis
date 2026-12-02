@@ -1443,14 +1443,24 @@ module Lapis
           "../lib",
           "addons/crystal_integration/bin",
           "addons/crystal_integration/lib/windows",
+          "lib/lapis/rsrc/windows/libs",
+          "bin/lib",
           "rsrc/windows/libs",
           "#{proj_root}/bin",
+          "#{proj_root}/bin/lib",
           "#{proj_root}/addons/crystal_integration/bin",
           "#{proj_root}/addons/crystal_integration/lib/windows",
+          "#{proj_root}/lib/lapis/rsrc/windows/libs",
           "#{proj_root}/rsrc/windows/libs",
           "/usr/share/lapis/addons/crystal_integration/bin",
         ].select { |d| Dir.exists?(d) }.map { |d| File.expand_path(d) }
         {% if flag?(:windows) %}
+          if cr_exe = Process.find_executable("crystal")
+            cr_p = Path.new(cr_exe)
+            [cr_p.parent.join("lib").to_s, cr_p.parent.parent.join("lib").to_s].each do |ld|
+              lib_dirs << ld if Dir.exists?(ld)
+            end
+          end
           [
             ::ENV["LOCALAPPDATA"]?.try { |la| File.join(la, "Programs", "Lapis", "lib") },
             ::ENV["ProgramFiles"]?.try { |pf| File.join(pf, "Lapis", "lib") },
