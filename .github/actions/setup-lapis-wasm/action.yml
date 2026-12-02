@@ -219,6 +219,19 @@ runs:
           LAPIS_BIN="$(command -v lapis)"
         fi
 
+        if [ -z "$LAPIS_BIN" ] && command -v crystal >/dev/null 2>&1; then
+          OUT_BIN="$(pwd)/bin/lapis"
+          mkdir -p "$(pwd)/bin"
+          if [ -f "tools/lapis/src/lapis.cr" ]; then
+            (shards install --skip-postinstall || true)
+            crystal build tools/lapis/src/lapis.cr -o "$OUT_BIN" --no-debug
+            chmod +x "$OUT_BIN" && LAPIS_BIN="$OUT_BIN"
+          elif [ -f "$WORK_DIR/lib/lapis/tools/lapis/src/lapis.cr" ]; then
+            (cd "$WORK_DIR/lib/lapis" && (shards install --skip-postinstall || true) && crystal build tools/lapis/src/lapis.cr -o "$OUT_BIN" --no-debug)
+            chmod +x "$OUT_BIN" && LAPIS_BIN="$OUT_BIN"
+          fi
+        fi
+
         if [ -n "$LAPIS_BIN" ]; then
           "$LAPIS_BIN" setup web -v "${{ steps.meta.outputs.godot_version }}"
         else

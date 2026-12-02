@@ -115,9 +115,18 @@ ifeq ($(PLATFORM),windows)
 	@$(CRYSTAL) build --release --static tools/installer/lapis_installer_stub.cr -o $(BIN_DIR)/lapis_installer_stub.exe
 	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --static tools/lapis/src/lapis.cr -o $(LAPIS)
 else ifeq ($(PLATFORM),macos)
-	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --link-flags "-L$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib -Wl,-rpath,@executable_path -Wl,-rpath,@executable_path/../addons/crystal_integration/bin -Wl,-rpath,$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib" tools/lapis/src/lapis.cr -o $(LAPIS)
-	@for gcp in $$(otool -L $(LAPIS) | awk '/libgc\..*\.dylib/ {print $$1}'); do install_name_tool -change "$$gcp" "@rpath/libgc.1.dylib" $(LAPIS) 2>/dev/null || true; done
-	@codesign --force --sign - $(LAPIS) 2>/dev/null || true
+	@mkdir -p $(BIN_DIR)
+	@rm -f $(LAPIS).tmp $(LAPIS)
+	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --link-flags "-Wl,-headerpad_max_install_names -L$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib -Wl,-rpath,@executable_path -Wl,-rpath,@executable_path/../addons/crystal_integration/bin -Wl,-rpath,$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib" tools/lapis/src/lapis.cr -o $(LAPIS).tmp
+	@for gcp in $$(otool -L $(LAPIS).tmp | awk '/libgc\..*\.dylib/ {print $$1}'); do install_name_tool -change "$$gcp" "@rpath/libgc.1.dylib" $(LAPIS).tmp 2>/dev/null || true; done
+	@codesign --force --sign - $(LAPIS).tmp 2>/dev/null || true
+	@chmod +x $(LAPIS).tmp
+	@if ! ./$(LAPIS).tmp --version >/dev/null 2>&1; then \
+		rm -f $(LAPIS).tmp; \
+		$(CRYSTAL) build $(CRYSTAL_FLAGS) --link-flags "-L$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib -Wl,-rpath,@executable_path -Wl,-rpath,@executable_path/../addons/crystal_integration/bin -Wl,-rpath,$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib" tools/lapis/src/lapis.cr -o $(LAPIS).tmp; \
+		chmod +x $(LAPIS).tmp; \
+	fi
+	@mv -f $(LAPIS).tmp $(LAPIS)
 else
 	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --link-flags "-Wl,-rpath,\$$ORIGIN -Wl,-rpath,\$$ORIGIN/../share/lapis/addons/crystal_integration/bin -Wl,-rpath,\$$ORIGIN/../lib/lapis" tools/lapis/src/lapis.cr -o $(LAPIS)
 endif

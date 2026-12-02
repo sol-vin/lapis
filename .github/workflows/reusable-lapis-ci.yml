@@ -228,8 +228,8 @@ jobs:
             shards install --skip-postinstall || true
             crystal build tools/lapis/src/lapis.cr -o bin/lapis --no-debug
           elif [ -f "$WORK_DIR/lib/lapis/tools/lapis/src/lapis.cr" ]; then
-            (cd "$WORK_DIR/lib/lapis" && (shards install --skip-postinstall || true))
-            crystal build "$WORK_DIR/lib/lapis/tools/lapis/src/lapis.cr" -o bin/lapis --no-debug
+            WORK_ROOT="$(pwd)"
+            (cd "$WORK_DIR/lib/lapis" && (shards install --skip-postinstall || shards install) && crystal build tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis" --no-debug)
           fi
           ./bin/lapis analyze --android-check -p "$WORK_DIR"
           ./bin/lapis build android -p "$WORK_DIR" --abi=arm64-v8a,x86_64 -r
@@ -305,8 +305,8 @@ jobs:
             shards install --skip-postinstall || true
             crystal build tools/lapis/src/lapis.cr -o bin/lapis --no-debug
           elif [ -f "$WORK_DIR/lib/lapis/tools/lapis/src/lapis.cr" ]; then
-            (cd "$WORK_DIR/lib/lapis" && (shards install --skip-postinstall || true))
-            crystal build "$WORK_DIR/lib/lapis/tools/lapis/src/lapis.cr" -o bin/lapis --no-debug
+            WORK_ROOT="$(pwd)"
+            (cd "$WORK_DIR/lib/lapis" && (shards install --skip-postinstall || shards install) && crystal build tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis" --no-debug)
           fi
           chmod +x bin/lapis
           echo "$(pwd)/bin" >> "$GITHUB_PATH"
@@ -362,9 +362,3 @@ jobs:
             ${{ steps.resolve.outputs.work_dir }}/addons/*/bin/web/game.wasm
             ${{ steps.resolve.outputs.work_dir }}/bin/web/game.wasm
           if-no-files-found: warn
-
-      - name: Cleanup Staged Composite Action
-        if: always() && steps.resolve.outputs.staged == 'true'
-        shell: bash
-        run: |
-          rm -rf .github/actions/setup-lapis-wasm

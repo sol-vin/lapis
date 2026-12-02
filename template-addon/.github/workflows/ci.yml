@@ -476,19 +476,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          WORK_ROOT="$(pwd)"
           mkdir -p bin
           if [ ! -x "bin/lapis" ] && [ -f "lib/lapis/tools/lapis/src/lapis.cr" ]; then
-            (cd lib/lapis && (shards install --skip-postinstall || true))
-            crystal build lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis --no-debug
+            (cd lib/lapis && (shards install --skip-postinstall || shards install) && crystal build tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis" --no-debug)
           fi
           chmod +x bin/lapis
+          shards install --skip-postinstall || true
           ./bin/lapis analyze --android-check -p .
           ./bin/lapis build android -p . --abi=arm64-v8a,x86_64 -r
-
-      - name: Cleanup Staged Action
-        if: always() && steps.godot-meta.outputs.staged_action == 'true'
-        shell: bash
-        run: rm -rf .github/actions/setup-lapis-android
 
   wasm-build:
     name: Build & Verify Addon WebAssembly (wasm32)
@@ -538,12 +534,13 @@ jobs:
           sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
           sudo apt-get update -qq
           sudo apt-get install -qy libgc-dev build-essential zip unzip
+          WORK_ROOT="$(pwd)"
           mkdir -p bin
           if [ ! -x "bin/lapis" ] && [ -f "lib/lapis/tools/lapis/src/lapis.cr" ]; then
-            (cd lib/lapis && (shards install --skip-postinstall || true))
-            crystal build lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis --no-debug
+            (cd lib/lapis && (shards install --skip-postinstall || shards install) && crystal build tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis" --no-debug)
           fi
           chmod +x bin/lapis
+          shards install --skip-postinstall || true
           echo "$(pwd)/bin" >> "$GITHUB_PATH"
 
       - name: Setup Lapis WebAssembly Toolchain
@@ -590,8 +587,3 @@ jobs:
           name: addon-web-package
           path: dist/*-web.zip
           if-no-files-found: warn
-
-      - name: Cleanup Staged Action
-        if: always() && steps.godot-meta.outputs.staged_action == 'true'
-        shell: bash
-        run: rm -rf .github/actions/setup-lapis-wasm

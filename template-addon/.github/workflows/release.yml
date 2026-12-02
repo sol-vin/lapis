@@ -324,12 +324,13 @@ jobs:
         run: |
           set -euo pipefail
           ADDON_NAME="${{ needs.init-release.outputs.addon_name || 'crystal_addon' }}"
+          WORK_ROOT="$(pwd)"
           mkdir -p bin/android dist
           if [ ! -x "bin/lapis" ] && [ -f "lib/lapis/tools/lapis/src/lapis.cr" ]; then
-            (cd lib/lapis && (shards install --skip-postinstall || true))
-            crystal build lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis --no-debug
+            (cd lib/lapis && (shards install --skip-postinstall || shards install) && crystal build tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis" --no-debug)
           fi
           chmod +x bin/lapis
+          shards install --skip-postinstall || true
           ./bin/lapis analyze --android-check -p .
           ./bin/lapis build android -p . --abi=arm64-v8a,x86_64 -r
           ./bin/lapis package addon -p . -n "$ADDON_NAME" --platform android || true
@@ -1274,10 +1275,11 @@ jobs:
           sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
           sudo apt-get update -qq
           sudo apt-get install -qy libgc-dev build-essential zip unzip
+          WORK_ROOT="$(pwd)"
           mkdir -p bin
-          (cd lib/lapis && (shards install --skip-postinstall || true))
-          crystal build --release lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis
+          (cd lib/lapis && (shards install --skip-postinstall || shards install) && crystal build --release tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis")
           chmod +x bin/lapis
+          shards install --skip-postinstall || true
 
       - name: Setup Lapis WebAssembly Toolchain
         uses: ./.github/actions/setup-lapis-wasm

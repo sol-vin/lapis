@@ -308,20 +308,30 @@ describe "Lapis Android Cross-Compilation, 16KB ELF Verifier & APK Audit" do
   describe "Godot Android Editor Self-Hosted Compiler (`liblapis_compiler.so`) & Offline SDK" do
     it "stages offline lapis_sdk.zip and Bionic link kits with .gdignore inside addons/crystal_integration/rsrc" do
       root = LapisSpecHelper.repo_root
-      rsrc_dir = root.join("addons/crystal_integration/rsrc")
-      File.exists?(rsrc_dir.join(".gdignore")).should be_true
-      sdk_zip = rsrc_dir.join("sdk/lapis_sdk.zip")
-      File.exists?(sdk_zip).should be_true
-      File.size(sdk_zip).should be > 500_000
-
       ["arm64-v8a", "x86_64"].each do |abi|
-        kit = rsrc_dir.join("android", abi)
+        kit = root.join("rsrc/android", abi)
         File.exists?(kit.join("libgc.a")).should be_true
         File.exists?(kit.join("libpcre2-8.a")).should be_true
         File.exists?(kit.join("crystal_bridge.o")).should be_true
         File.exists?(kit.join("sysroot/libc++_static.a")).should be_true
         File.exists?(kit.join("sysroot/libc.so")).should be_true
         File.exists?(kit.join("sysroot/libz.so")).should be_true
+      end
+
+      LapisSpecHelper.with_temp_dir("sdk_pack_spec") do |dir|
+        rsrc_dir = dir.join("addons/crystal_integration/rsrc")
+        sdk_zip = rsrc_dir.join("sdk/lapis_sdk.zip")
+        crystal_exe = ENV["CRYSTAL"]?.presence || Process.find_executable("crystal") || "crystal"
+        status = Process.run(
+          crystal_exe,
+          ["run", root.join("scripts/pack_lapis_sdk.cr").to_s, "--", root.to_s, sdk_zip.to_s],
+          chdir: root.to_s
+        )
+        status.success?.should be_true
+        File.exists?(rsrc_dir.join(".gdignore")).should be_true
+        File.exists?(sdk_zip).should be_true
+        File.size(sdk_zip).should be > 500_000
+        File.exists?(rsrc_dir.join("sdk/lapis_sdk.sha256")).should be_true
       end
     end
 
