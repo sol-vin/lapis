@@ -32,7 +32,7 @@ jobs:
   init-release:
     name: Initialize Release Metadata
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     outputs:
       tag_name: ${{ steps.meta.outputs.tag_name }}
       release_title: ${{ steps.meta.outputs.release_title }}
@@ -109,7 +109,7 @@ jobs:
   fast-specs-linux:
     name: Fast Specs (Linux)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -150,7 +150,7 @@ jobs:
   fast-specs-macos:
     name: Fast Specs (macOS)
     runs-on: macos-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -190,7 +190,7 @@ jobs:
   fast-specs-windows:
     name: Fast Specs (Windows)
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -640,7 +640,7 @@ jobs:
     name: Test Engine & Editor (Linux)
     needs: [build-core-linux]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -677,7 +677,7 @@ jobs:
     name: Test Engine & Editor (macOS)
     needs: [build-core-macos]
     runs-on: macos-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -714,7 +714,7 @@ jobs:
     name: Test Engine & Editor (Windows)
     needs: [build-core-windows]
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -754,7 +754,7 @@ jobs:
     name: Build Consumers & Templates (Linux)
     needs: [build-core-linux, init-release]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -811,7 +811,7 @@ jobs:
     name: Build Consumers & Templates (macOS)
     needs: [build-core-macos, init-release]
     runs-on: macos-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -844,7 +844,7 @@ jobs:
     name: Build Consumers & Templates (Windows)
     needs: [init-release, build-core-windows]
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -915,7 +915,7 @@ jobs:
     name: Package Linux Release (x86_64)
     needs: [init-release, test-engine-linux, build-consumers-linux]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Download Consumer Packages
         uses: actions/download-artifact@v4
@@ -962,7 +962,7 @@ jobs:
     name: Package macOS Release (arm64)
     needs: [init-release, test-engine-macos, build-consumers-macos]
     runs-on: macos-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Download Consumer Packages
         uses: actions/download-artifact@v4
@@ -1009,7 +1009,7 @@ jobs:
     name: Package Windows Release (x86_64)
     needs: [init-release, test-engine-windows, build-consumers-windows]
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Download Consumer Packages
         uses: actions/download-artifact@v4

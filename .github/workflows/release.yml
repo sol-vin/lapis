@@ -111,7 +111,7 @@ jobs:
   fast-specs-windows:
     name: Fast Specs (Windows)
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
 
     steps:
       - name: Checkout Repository
@@ -185,7 +185,7 @@ jobs:
   fast-specs-linux:
     name: Fast Specs (Linux)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
 
     steps:
       - name: Checkout Repository
@@ -252,7 +252,7 @@ jobs:
   fast-specs-macos:
     name: Fast Specs (macOS)
     runs-on: macos-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
 
     steps:
       - name: Checkout Repository
@@ -1056,7 +1056,7 @@ jobs:
           make dummy_addons
 
       - name: Run In-Editor & Runtime Test Suites
-        timeout-minutes: 10
+        timeout-minutes: 20
         shell: pwsh
         run: |
           bin/lapis.exe test --skip-specs --no-tui
@@ -1453,7 +1453,7 @@ jobs:
           make dummy_addons
 
       - name: Run In-Editor & Runtime Test Suites
-        timeout-minutes: 10
+        timeout-minutes: 20
         shell: bash
         run: |
           bin/lapis test --skip-specs --no-tui

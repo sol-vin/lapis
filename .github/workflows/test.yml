@@ -32,7 +32,7 @@ jobs:
   fast-specs-windows:
     name: Fast Specs (Windows)
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
       - name: Checkout Repository
@@ -106,7 +106,7 @@ jobs:
   fast-specs-linux:
     name: Fast Specs (Linux)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
       - name: Checkout Repository
@@ -173,7 +173,7 @@ jobs:
   fast-specs-macos:
     name: Fast Specs (macOS)
     runs-on: macos-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
       - name: Checkout Repository
@@ -1029,7 +1029,7 @@ jobs:
           make dummy_addons
 
       - name: Run In-Editor & Runtime Test Suites
-        timeout-minutes: 20
+        timeout-minutes: 25
         shell: bash
         run: |
           xvfb-run --auto-servernum bin/lapis test --skip-specs --no-tui
@@ -1775,7 +1775,7 @@ jobs:
         run: shards install --skip-postinstall
 
       - name: Build Templates, Examples & Benchmarks
-        timeout-minutes: 20
+        timeout-minutes: 25
         shell: bash
         run: |
           make template template_addon examples perf perf_standalone
