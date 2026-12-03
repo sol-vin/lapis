@@ -62,6 +62,7 @@ int unsafeLldMain(llvm::ArrayRef<const char *> args,
 
 #if !defined(_WIN32)
 extern "C" void GC_init();
+extern "C" int GC_is_init_called();
 extern "C" void GC_gcollect_and_unmap();
 extern "C" void GC_set_free_space_divisor(unsigned int);
 extern "C" void GC_set_suspend_signal(int);
@@ -162,19 +163,20 @@ DWORD WINAPI engine_thread_proc(LPVOID) {
   lapis_compiler_engine_loop();
   return 0;
 }
+#elif defined(__ANDROID__)
+void *engine_thread_proc(void *) {
+  // CRITICAL (Android): `liblapis_compiler.so` links its own private static
+  // `libgc.a` (separate from `libplugin.so`'s static `libgc.a`). Initialize it
+  // exclusively inside this raw `pthread_create` worker thread so caller
+  // threads are never cross-registered across two BoehmGC instances.
+  configure_isolated_compiler_gc_signals();
+  GC_set_free_space_divisor(5);
+  GC_init();
+  lapis_compiler_engine_loop();
+  return nullptr;
+}
 #else
 void *engine_thread_proc(void *) {
-  // CRITICAL: Initialize `liblapis_compiler`'s private BoehmGC exclusively
-  // inside this dedicated 32 MB OS thread (created via raw `pthread_create`).
-  // Calling `GC_init()` on a caller thread (e.g. `libplugin.so` / Godot
-  // `GLThread`) would register that caller thread in TWO separate BoehmGC
-  // instances (`libplugin.so` GC + `liblapis_compiler.so` GC), causing an
-  // AB-BA signal suspend deadlock when both GCs collect simultaneously!
-  configure_isolated_compiler_gc_signals();
-#if defined(__ANDROID__)
-  GC_set_free_space_divisor(5);
-#endif
-  GC_init();
   lapis_compiler_engine_loop();
   return nullptr;
 }
@@ -197,10 +199,12 @@ bool ensure_engine_started() {
       return false;
     }
     CloseHandle(h);
-#else
+#elif defined(__ANDROID__)
     pthread_attr_t attr;
     pthread_attr_init(&attr);
-    pthread_attr_setstacksize(&attr, kEngineStackBytes);
+    if (pthread_attr_setstacksize(&attr, 64ULL * 1024ULL * 1024ULL) != 0) {
+      pthread_attr_setstacksize(&attr, kEngineStackBytes);
+    }
     pthread_t thr;
     int rc = pthread_create(&thr, &attr, engine_thread_proc, nullptr);
     pthread_attr_destroy(&attr);
@@ -209,6 +213,30 @@ bool ensure_engine_started() {
       return false;
     }
     pthread_detach(thr);
+#else
+    // Linux & macOS link shared `libgc.so.1` / `libgc.1.dylib`. Only initialize
+    // BoehmGC if the host process has not already initialized it, then spawn
+    // the 128 MB compiler worker thread via `GC_pthread_create` so its stack is
+    // registered in the shared collector before `Crystal::init_runtime` runs.
+    if (!GC_is_init_called()) {
+      configure_isolated_compiler_gc_signals();
+      GC_init();
+    }
+    pthread_attr_t attr;
+    pthread_attr_init(&attr);
+    if (pthread_attr_setstacksize(&attr, 128ULL * 1024ULL * 1024ULL) != 0) {
+      if (pthread_attr_setstacksize(&attr, 64ULL * 1024ULL * 1024ULL) != 0) {
+        pthread_attr_setstacksize(&attr, kEngineStackBytes);
+      }
+    }
+    pthread_t thr;
+    int rc = GC_pthread_create(&thr, &attr, engine_thread_proc, nullptr);
+    pthread_attr_destroy(&attr);
+    if (rc != 0) {
+      st.engine_thread_started = false;
+      return false;
+    }
+    GC_pthread_detach(thr);
 #endif
   }
   st.ipc_cv_caller.wait(lk, [&st] { return st.engine_ready; });

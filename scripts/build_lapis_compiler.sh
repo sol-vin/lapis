@@ -163,7 +163,7 @@ EOF
   fi
 
   GC_BREW_PFX="$(brew --prefix bdw-gc 2>/dev/null || true)"
-  GC_RPATH_FLAGS="-Wl,-rpath,@loader_path"
+  GC_RPATH_FLAGS="-Wl,-rpath,@executable_path -Wl,-rpath,@loader_path"
   GC_LIB_ARG="-lgc"
   if [ -n "$GC_BREW_PFX" ] && [ -d "$GC_BREW_PFX/lib" ]; then
     GC_RPATH_FLAGS="$GC_RPATH_FLAGS -L$GC_BREW_PFX/lib -Wl,-rpath,$GC_BREW_PFX/lib"
