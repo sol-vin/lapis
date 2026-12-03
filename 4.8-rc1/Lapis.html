@@ -16542,6 +16542,41 @@
       
     </li>
   
+  <li class="parent " data-id="lapis/Lapis/CompileProgressController" data-name="lapis::compileprogresscontroller">
+      <a href="Lapis/CompileProgressController.html">CompileProgressController</a>
+      
+        <ul>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/BuildTask" data-name="lapis::compileprogresscontroller::buildtask">
+      <a href="Lapis/CompileProgressController/BuildTask.html">BuildTask</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/SessionOutcome" data-name="lapis::compileprogresscontroller::sessionoutcome">
+      <a href="Lapis/CompileProgressController/SessionOutcome.html">SessionOutcome</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/TaskKind" data-name="lapis::compileprogresscontroller::taskkind">
+      <a href="Lapis/CompileProgressController/TaskKind.html">TaskKind</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressDialog" data-name="lapis::compileprogressdialog">
+      <a href="Lapis/CompileProgressDialog.html">CompileProgressDialog</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressMath" data-name="lapis::compileprogressmath">
+      <a href="Lapis/CompileProgressMath.html">CompileProgressMath</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/CompletionItem" data-name="lapis::completionitem">
       <a href="Lapis/CompletionItem.html">CompletionItem</a>
       
@@ -16612,8 +16647,18 @@
       
     </li>
   
-  <li class=" " data-id="lapis/Lapis/CrystalIntegrationPlugin" data-name="lapis::crystalintegrationplugin">
+  <li class="parent " data-id="lapis/Lapis/CrystalIntegrationPlugin" data-name="lapis::crystalintegrationplugin">
       <a href="Lapis/CrystalIntegrationPlugin.html">CrystalIntegrationPlugin</a>
+      
+        <ul>
+  
+  <li class=" " data-id="lapis/Lapis/CrystalIntegrationPlugin/PostBuildAction" data-name="lapis::crystalintegrationplugin::postbuildaction">
+      <a href="Lapis/CrystalIntegrationPlugin/PostBuildAction.html">PostBuildAction</a>
+      
+    </li>
+  
+</ul>
+
       
     </li>
   
@@ -17307,6 +17352,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/CancelFn" data-name="lapis::embeddedcompiler::cancelfn">
+      <a href="Lapis/EmbeddedCompiler/CancelFn.html">CancelFn</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/CompileResult" data-name="lapis::embeddedcompiler::compileresult">
       <a href="Lapis/EmbeddedCompiler/CompileResult.html">CompileResult</a>
       
@@ -17332,8 +17382,18 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/PollFn" data-name="lapis::embeddedcompiler::pollfn">
+      <a href="Lapis/EmbeddedCompiler/PollFn.html">PollFn</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/StageEvent" data-name="lapis::embeddedcompiler::stageevent">
       <a href="Lapis/EmbeddedCompiler/StageEvent.html">StageEvent</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/StartBuildFn" data-name="lapis::embeddedcompiler::startbuildfn">
+      <a href="Lapis/EmbeddedCompiler/StartBuildFn.html">StartBuildFn</a>
       
     </li>
   
@@ -18120,13 +18180,14 @@
   </svg>
 </a>=============================================================================
 LibGodot - Asynchronous Non-Blocking Command Runner</h1>
-<h1><a id="executes-child-cli-processes-on-a-background-os-thread-with-line-by-lineoutput-streaming-and-thread-safe-dispatch-onto-godots-engine-main-thread.prevents-editor-ui-freezing-during-builds-spec-runs-and-benchmarks." class="anchor" href="#executes-child-cli-processes-on-a-background-os-thread-with-line-by-lineoutput-streaming-and-thread-safe-dispatch-onto-godots-engine-main-thread.prevents-editor-ui-freezing-during-builds-spec-runs-and-benchmarks.">
+<h1><a id="executes-child-cli-processes-on-a-dedicated-background-os-thread-with-liveline-carriage-return-r-progress-streaming-process-tree-cancellationand-thread-safe-dispatch-onto-godots-engine-main-thread.prevents-editor-ui-freezing-during-builds-exports-spec-runs-and-benchmarks." class="anchor" href="#executes-child-cli-processes-on-a-dedicated-background-os-thread-with-liveline-carriage-return-r-progress-streaming-process-tree-cancellationand-thread-safe-dispatch-onto-godots-engine-main-thread.prevents-editor-ui-freezing-during-builds-exports-spec-runs-and-benchmarks.">
   <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>
   </svg>
-</a>Executes child CLI processes on a background OS thread with line-by-line
-output streaming and thread-safe dispatch onto Godot's engine main thread.
-Prevents editor UI freezing during builds, spec runs, and benchmarks.</h1>
+</a>Executes child CLI processes on a dedicated background OS thread with live
+line / carriage-return (<code>\r</code>) progress streaming, process-tree cancellation,
+and thread-safe dispatch onto Godot's engine main thread.
+Prevents editor UI freezing during builds, exports, spec runs, and benchmarks.</h1>
 
 
 
@@ -18168,6 +18229,11 @@ Prevents editor UI freezing during builds, spec runs, and benchmarks.</h1>
   
     
       editor/benchmark_graph_control.cr
+    
+    <br/>
+  
+    
+      editor/compile_progress_dialog.cr
     
     <br/>
   
@@ -18523,6 +18589,11 @@ Prevents editor UI freezing during builds, spec runs, and benchmarks.</h1>
   
     
       libgodot/editor/async_command_runner.cr
+    
+    <br/>
+  
+    
+      libgodot/editor/compile_progress_controller.cr
     
     <br/>
   

@@ -16542,6 +16542,41 @@
       
     </li>
   
+  <li class="parent " data-id="lapis/Lapis/CompileProgressController" data-name="lapis::compileprogresscontroller">
+      <a href="../../Lapis/CompileProgressController.html">CompileProgressController</a>
+      
+        <ul>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/BuildTask" data-name="lapis::compileprogresscontroller::buildtask">
+      <a href="../../Lapis/CompileProgressController/BuildTask.html">BuildTask</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/SessionOutcome" data-name="lapis::compileprogresscontroller::sessionoutcome">
+      <a href="../../Lapis/CompileProgressController/SessionOutcome.html">SessionOutcome</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/TaskKind" data-name="lapis::compileprogresscontroller::taskkind">
+      <a href="../../Lapis/CompileProgressController/TaskKind.html">TaskKind</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressDialog" data-name="lapis::compileprogressdialog">
+      <a href="../../Lapis/CompileProgressDialog.html">CompileProgressDialog</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressMath" data-name="lapis::compileprogressmath">
+      <a href="../../Lapis/CompileProgressMath.html">CompileProgressMath</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/CompletionItem" data-name="lapis::completionitem">
       <a href="../../Lapis/CompletionItem.html">CompletionItem</a>
       
@@ -16612,8 +16647,18 @@
       
     </li>
   
-  <li class=" " data-id="lapis/Lapis/CrystalIntegrationPlugin" data-name="lapis::crystalintegrationplugin">
+  <li class="parent " data-id="lapis/Lapis/CrystalIntegrationPlugin" data-name="lapis::crystalintegrationplugin">
       <a href="../../Lapis/CrystalIntegrationPlugin.html">CrystalIntegrationPlugin</a>
+      
+        <ul>
+  
+  <li class=" " data-id="lapis/Lapis/CrystalIntegrationPlugin/PostBuildAction" data-name="lapis::crystalintegrationplugin::postbuildaction">
+      <a href="../../Lapis/CrystalIntegrationPlugin/PostBuildAction.html">PostBuildAction</a>
+      
+    </li>
+  
+</ul>
+
       
     </li>
   
@@ -17307,6 +17352,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/CancelFn" data-name="lapis::embeddedcompiler::cancelfn">
+      <a href="../../Lapis/EmbeddedCompiler/CancelFn.html">CancelFn</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/CompileResult" data-name="lapis::embeddedcompiler::compileresult">
       <a href="../../Lapis/EmbeddedCompiler/CompileResult.html">CompileResult</a>
       
@@ -17332,8 +17382,18 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/PollFn" data-name="lapis::embeddedcompiler::pollfn">
+      <a href="../../Lapis/EmbeddedCompiler/PollFn.html">PollFn</a>
+      
+    </li>
+  
   <li class=" current" data-id="lapis/Lapis/EmbeddedCompiler/StageEvent" data-name="lapis::embeddedcompiler::stageevent">
       <a href="../../Lapis/EmbeddedCompiler/StageEvent.html">StageEvent</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/StartBuildFn" data-name="lapis::embeddedcompiler::startbuildfn">
+      <a href="../../Lapis/EmbeddedCompiler/StartBuildFn.html">StartBuildFn</a>
       
     </li>
   
@@ -18154,7 +18214,7 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#new%28stage_index%3AInt32%2Ctotal_stages%3AInt32%2Cstage_name%3AString%2Celapsed_ms%3AFloat64%2Cheap_mb%3AFloat64%29-class-method" class="signature"><strong>.new</strong>(stage_index : Int32, total_stages : Int32, stage_name : String, elapsed_ms : Float64, heap_mb : Float64)</a>
+        <a href="#new%28stage_index%3AInt32%2Ctotal_stages%3AInt32%2Cstage_name%3AString%2Celapsed_ms%3AFloat64%2Cheap_mb%3AFloat64%2Csub_current%3AInt32%3D0%2Csub_total%3AInt32%3D0%2Ccached_units%3AInt32%3D0%2Cdetail%3AString%3D%22%22%29-class-method" class="signature"><strong>.new</strong>(stage_index : Int32, total_stages : Int32, stage_name : String, elapsed_ms : Float64, heap_mb : Float64, sub_current : Int32 = <span class="n">0</span>, sub_total : Int32 = <span class="n">0</span>, cached_units : Int32 = <span class="n">0</span>, detail : String = <span class="s">&quot;&quot;</span>)</a>
         
       </li>
     
@@ -18177,12 +18237,27 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
+        <a href="#cached_units%3AInt32-instance-method" class="signature"><strong>#cached_units</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#clone-instance-method" class="signature"><strong>#clone</strong></a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#copy_with%28stage_index_stage_index%3D%40stage_index%2Ctotal_stages_total_stages%3D%40total_stages%2Cstage_name_stage_name%3D%40stage_name%2Celapsed_ms_elapsed_ms%3D%40elapsed_ms%2Cheap_mb_heap_mb%3D%40heap_mb%29-instance-method" class="signature"><strong>#copy_with</strong>(stage_index _stage_index = @stage_index, total_stages _total_stages = @total_stages, stage_name _stage_name = @stage_name, elapsed_ms _elapsed_ms = @elapsed_ms, heap_mb _heap_mb = @heap_mb)</a>
+        <a href="#completed%3F%3ABool-instance-method" class="signature"><strong>#completed?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#copy_with%28stage_index_stage_index%3D%40stage_index%2Ctotal_stages_total_stages%3D%40total_stages%2Cstage_name_stage_name%3D%40stage_name%2Celapsed_ms_elapsed_ms%3D%40elapsed_ms%2Cheap_mb_heap_mb%3D%40heap_mb%2Csub_current_sub_current%3D%40sub_current%2Csub_total_sub_total%3D%40sub_total%2Ccached_units_cached_units%3D%40cached_units%2Cdetail_detail%3D%40detail%29-instance-method" class="signature"><strong>#copy_with</strong>(stage_index _stage_index = @stage_index, total_stages _total_stages = @total_stages, stage_name _stage_name = @stage_name, elapsed_ms _elapsed_ms = @elapsed_ms, heap_mb _heap_mb = @heap_mb, sub_current _sub_current = @sub_current, sub_total _sub_total = @sub_total, cached_units _cached_units = @cached_units, detail _detail = @detail)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#detail%3AString-instance-method" class="signature"><strong>#detail</strong> : String</a>
         
       </li>
     
@@ -18203,6 +18278,26 @@
     
       <li class="entry-summary">
         <a href="#stage_name%3AString-instance-method" class="signature"><strong>#stage_name</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#started%3F%3ABool-instance-method" class="signature"><strong>#started?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sub_current%3AInt32-instance-method" class="signature"><strong>#sub_current</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sub_progress%3F%3ABool-instance-method" class="signature"><strong>#sub_progress?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sub_total%3AInt32-instance-method" class="signature"><strong>#sub_total</strong> : Int32</a>
         
       </li>
     
@@ -18277,12 +18372,12 @@
     Constructor Detail
   </h2>
   
-    <div class="entry-detail" id="new(stage_index:Int32,total_stages:Int32,stage_name:String,elapsed_ms:Float64,heap_mb:Float64)-class-method">
+    <div class="entry-detail" id="new(stage_index:Int32,total_stages:Int32,stage_name:String,elapsed_ms:Float64,heap_mb:Float64,sub_current:Int32=0,sub_total:Int32=0,cached_units:Int32=0,detail:String=&quot;&quot;)-class-method">
       <div class="signature">
         
-        def self.<strong>new</strong>(stage_index : Int32, total_stages : Int32, stage_name : <a href="../../String.html">String</a>, elapsed_ms : <a href="../../Float64.html">Float64</a>, heap_mb : <a href="../../Float64.html">Float64</a>)
+        def self.<strong>new</strong>(stage_index : Int32, total_stages : Int32, stage_name : <a href="../../String.html">String</a>, elapsed_ms : <a href="../../Float64.html">Float64</a>, heap_mb : <a href="../../Float64.html">Float64</a>, sub_current : Int32 = <span class="n">0</span>, sub_total : Int32 = <span class="n">0</span>, cached_units : Int32 = <span class="n">0</span>, detail : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>)
 
-        <a class="method-permalink" href="#new%28stage_index%3AInt32%2Ctotal_stages%3AInt32%2Cstage_name%3AString%2Celapsed_ms%3AFloat64%2Cheap_mb%3AFloat64%29-class-method">#</a>
+        <a class="method-permalink" href="#new%28stage_index%3AInt32%2Ctotal_stages%3AInt32%2Cstage_name%3AString%2Celapsed_ms%3AFloat64%2Cheap_mb%3AFloat64%2Csub_current%3AInt32%3D0%2Csub_total%3AInt32%3D0%2Ccached_units%3AInt32%3D0%2Cdetail%3AString%3D%22%22%29-class-method">#</a>
       </div>
       
       <br/>
@@ -18307,6 +18402,20 @@
     Instance Method Detail
   </h2>
   
+    <div class="entry-detail" id="cached_units:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>cached_units</strong> : Int32
+
+        <a class="method-permalink" href="#cached_units%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="clone-instance-method">
       <div class="signature">
         
@@ -18321,12 +18430,40 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="copy_with(stage_index_stage_index=@stage_index,total_stages_total_stages=@total_stages,stage_name_stage_name=@stage_name,elapsed_ms_elapsed_ms=@elapsed_ms,heap_mb_heap_mb=@heap_mb)-instance-method">
+    <div class="entry-detail" id="completed?:Bool-instance-method">
       <div class="signature">
         
-        def <strong>copy_with</strong>(stage_index _stage_index = @stage_index, total_stages _total_stages = @total_stages, stage_name _stage_name = @stage_name, elapsed_ms _elapsed_ms = @elapsed_ms, heap_mb _heap_mb = @heap_mb)
+        def <strong>completed?</strong> : Bool
 
-        <a class="method-permalink" href="#copy_with%28stage_index_stage_index%3D%40stage_index%2Ctotal_stages_total_stages%3D%40total_stages%2Cstage_name_stage_name%3D%40stage_name%2Celapsed_ms_elapsed_ms%3D%40elapsed_ms%2Cheap_mb_heap_mb%3D%40heap_mb%29-instance-method">#</a>
+        <a class="method-permalink" href="#completed%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="copy_with(stage_index_stage_index=@stage_index,total_stages_total_stages=@total_stages,stage_name_stage_name=@stage_name,elapsed_ms_elapsed_ms=@elapsed_ms,heap_mb_heap_mb=@heap_mb,sub_current_sub_current=@sub_current,sub_total_sub_total=@sub_total,cached_units_cached_units=@cached_units,detail_detail=@detail)-instance-method">
+      <div class="signature">
+        
+        def <strong>copy_with</strong>(stage_index _stage_index = @stage_index, total_stages _total_stages = @total_stages, stage_name _stage_name = @stage_name, elapsed_ms _elapsed_ms = @elapsed_ms, heap_mb _heap_mb = @heap_mb, sub_current _sub_current = @sub_current, sub_total _sub_total = @sub_total, cached_units _cached_units = @cached_units, detail _detail = @detail)
+
+        <a class="method-permalink" href="#copy_with%28stage_index_stage_index%3D%40stage_index%2Ctotal_stages_total_stages%3D%40total_stages%2Cstage_name_stage_name%3D%40stage_name%2Celapsed_ms_elapsed_ms%3D%40elapsed_ms%2Cheap_mb_heap_mb%3D%40heap_mb%2Csub_current_sub_current%3D%40sub_current%2Csub_total_sub_total%3D%40sub_total%2Ccached_units_cached_units%3D%40cached_units%2Cdetail_detail%3D%40detail%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="detail:String-instance-method">
+      <div class="signature">
+        
+        def <strong>detail</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#detail%3AString-instance-method">#</a>
       </div>
       
       <br/>
@@ -18383,6 +18520,62 @@
         def <strong>stage_name</strong> : <a href="../../String.html">String</a>
 
         <a class="method-permalink" href="#stage_name%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="started?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>started?</strong> : Bool
+
+        <a class="method-permalink" href="#started%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sub_current:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>sub_current</strong> : Int32
+
+        <a class="method-permalink" href="#sub_current%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sub_progress?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>sub_progress?</strong> : Bool
+
+        <a class="method-permalink" href="#sub_progress%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sub_total:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>sub_total</strong> : Int32
+
+        <a class="method-permalink" href="#sub_total%3AInt32-instance-method">#</a>
       </div>
       
       <br/>

@@ -16542,6 +16542,41 @@
       
     </li>
   
+  <li class="parent " data-id="lapis/Lapis/CompileProgressController" data-name="lapis::compileprogresscontroller">
+      <a href="../Lapis/CompileProgressController.html">CompileProgressController</a>
+      
+        <ul>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/BuildTask" data-name="lapis::compileprogresscontroller::buildtask">
+      <a href="../Lapis/CompileProgressController/BuildTask.html">BuildTask</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/SessionOutcome" data-name="lapis::compileprogresscontroller::sessionoutcome">
+      <a href="../Lapis/CompileProgressController/SessionOutcome.html">SessionOutcome</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/TaskKind" data-name="lapis::compileprogresscontroller::taskkind">
+      <a href="../Lapis/CompileProgressController/TaskKind.html">TaskKind</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressDialog" data-name="lapis::compileprogressdialog">
+      <a href="../Lapis/CompileProgressDialog.html">CompileProgressDialog</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressMath" data-name="lapis::compileprogressmath">
+      <a href="../Lapis/CompileProgressMath.html">CompileProgressMath</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/CompletionItem" data-name="lapis::completionitem">
       <a href="../Lapis/CompletionItem.html">CompletionItem</a>
       
@@ -16612,8 +16647,18 @@
       
     </li>
   
-  <li class=" current" data-id="lapis/Lapis/CrystalIntegrationPlugin" data-name="lapis::crystalintegrationplugin">
+  <li class="parent open current" data-id="lapis/Lapis/CrystalIntegrationPlugin" data-name="lapis::crystalintegrationplugin">
       <a href="../Lapis/CrystalIntegrationPlugin.html">CrystalIntegrationPlugin</a>
+      
+        <ul>
+  
+  <li class=" " data-id="lapis/Lapis/CrystalIntegrationPlugin/PostBuildAction" data-name="lapis::crystalintegrationplugin::postbuildaction">
+      <a href="../Lapis/CrystalIntegrationPlugin/PostBuildAction.html">PostBuildAction</a>
+      
+    </li>
+  
+</ul>
+
       
     </li>
   
@@ -17307,6 +17352,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/CancelFn" data-name="lapis::embeddedcompiler::cancelfn">
+      <a href="../Lapis/EmbeddedCompiler/CancelFn.html">CancelFn</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/CompileResult" data-name="lapis::embeddedcompiler::compileresult">
       <a href="../Lapis/EmbeddedCompiler/CompileResult.html">CompileResult</a>
       
@@ -17332,8 +17382,18 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/PollFn" data-name="lapis::embeddedcompiler::pollfn">
+      <a href="../Lapis/EmbeddedCompiler/PollFn.html">PollFn</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/StageEvent" data-name="lapis::embeddedcompiler::stageevent">
       <a href="../Lapis/EmbeddedCompiler/StageEvent.html">StageEvent</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/StartBuildFn" data-name="lapis::embeddedcompiler::startbuildfn">
+      <a href="../Lapis/EmbeddedCompiler/StartBuildFn.html">StartBuildFn</a>
       
     </li>
   
@@ -18157,6 +18217,11 @@
       </dt>
       
     
+      <dt class="entry-const" id="RUN_BAR_INTERCEPTOR_GDSCRIPT">
+        <strong>RUN_BAR_INTERCEPTOR_GDSCRIPT</strong> = <code><span class="s">&quot;extends Node\nvar saved := []\n\nfunc detach_pressed(btn: Object) -&gt; int:\n\tif not is_instance_valid(btn):\n\t\treturn 0\n\tvar conns: Array = btn.get_signal_connection_list(\&quot;pressed\&quot;)\n\tvar count := 0\n\tfor c in conns:\n\t\tvar cb: Callable = c[\&quot;callable\&quot;]\n\t\tvar flags: int = int(c.get(\&quot;flags\&quot;, 0))\n\t\tif btn.is_connected(\&quot;pressed\&quot;, cb):\n\t\t\tbtn.disconnect(\&quot;pressed\&quot;, cb)\n\t\t\tsaved.append({\&quot;btn\&quot;: btn, \&quot;callable\&quot;: cb, \&quot;flags\&quot;: flags})\n\t\t\tcount += 1\n\treturn count\n\nfunc invoke_original(btn: Object) -&gt; bool:\n\tvar invoked := false\n\tfor entry in saved:\n\t\tif entry[\&quot;btn\&quot;] == btn:\n\t\t\tvar cb: Callable = entry[\&quot;callable\&quot;]\n\t\t\tif cb.is_valid():\n\t\t\t\tcb.call()\n\t\t\t\tinvoked = true\n\treturn invoked\n\nfunc restore_all() -&gt; void:\n\tfor entry in saved:\n\t\tvar btn = entry[\&quot;btn\&quot;]\n\t\tvar cb: Callable = entry[\&quot;callable\&quot;]\n\t\tvar flags: int = int(entry[\&quot;flags\&quot;])\n\t\tif is_instance_valid(btn) and cb.is_valid() and not btn.is_connected(\&quot;pressed\&quot;, cb):\n\t\t\tbtn.connect(\&quot;pressed\&quot;, cb, flags)\n\tsaved.clear()&quot;</span></code>
+      </dt>
+      
+    
       <dt class="entry-const" id="SKIP_GD_SCAN_DIRS">
         <strong>SKIP_GD_SCAN_DIRS</strong> = <code><span class="t">Set</span> {<span class="s">&quot;addons&quot;</span>, <span class="s">&quot;lib&quot;</span>, <span class="s">&quot;.godot&quot;</span>, <span class="s">&quot;.git&quot;</span>, <span class="s">&quot;tools&quot;</span>, <span class="s">&quot;bin&quot;</span>, <span class="s">&quot;docs&quot;</span>, <span class="s">&quot;dist&quot;</span>, <span class="s">&quot;benchmarks&quot;</span>, <span class="s">&quot;scratch&quot;</span>, <span class="s">&quot;examples&quot;</span>, <span class="s">&quot;template&quot;</span>, <span class="s">&quot;template-addon&quot;</span>, <span class="s">&quot;performance&quot;</span>, <span class="s">&quot;test&quot;</span>}</code>
       </dt>
@@ -18234,6 +18299,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#build_addon_compile_tasks%28proj_root%3AString%2Cforce_all%3ABool%3Dfalse%29%3AArray%28Lapis%3A%3ACompileProgressController%3A%3ABuildTask%29-class-method" class="signature"><strong>.build_addon_compile_tasks</strong>(proj_root : String, force_all : Bool = <span class="n">false</span>) : Array(Lapis::CompileProgressController::BuildTask)</a>
+        
+          <div class="summary"><p>Builds non-blocking BuildTasks for modified (or all) Crystal source addons in res://addons</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#build_android_game_link_args%28proj_root%3AString%29%3AArray%28String%29%7CNil-class-method" class="signature"><strong>.build_android_game_link_args</strong>(proj_root : String) : Array(String) | Nil</a>
         
       </li>
@@ -18242,6 +18314,13 @@
         <a href="#build_compiler_env%3AHash%28String%2CString%29-class-method" class="signature"><strong>.build_compiler_env</strong> : Hash(String, String)</a>
         
           <div class="summary"><p>Builds an environment Hash with properly configured CRYSTAL_PATH ensuring libgodot and local shards can be resolved from anywhere.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#build_game_compile_task%28proj_root%3AString%2Centry_file%3AString%2Cis_release%3ABool%29%3ATuple%28Lapis%3A%3ACompileProgressController%3A%3ABuildTask%7CNil%2CString%29-class-method" class="signature"><strong>.build_game_compile_task</strong>(proj_root : String, entry_file : String, is_release : Bool) : Tuple(Lapis::CompileProgressController::BuildTask | Nil, String)</a>
+        
+          <div class="summary"><p>Builds a non-blocking BuildTask for the main game shared library</p></div>
         
       </li>
     
@@ -18287,7 +18366,26 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#clear_pending_play_meta%21%3AVoid-class-method" class="signature"><strong>.clear_pending_play_meta!</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#clear_theme_icons%3AVoid-class-method" class="signature"><strong>.clear_theme_icons</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#collect_embedded_paths%28proj_root%3AString%29%3ATuple%28Array%28String%29%2CArray%28String%29%29-class-method" class="signature"><strong>.collect_embedded_paths</strong>(proj_root : String) : Tuple(Array(String), Array(String))</a>
+        
+          <div class="summary"><p>Shared path resolver for EmbeddedCompiler (crystal_paths, library_paths)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#consume_pending_play_launch%21%3AVoid-class-method" class="signature"><strong>.consume_pending_play_launch!</strong> : Void</a>
+        
+          <div class="summary"><p>Resumes deferred Play Main Scene / Play Current Scene once a non-blocking F5/F6 build (and optional reload) finishes</p></div>
         
       </li>
     
@@ -18300,6 +18398,13 @@
     
       <li class="entry-summary">
         <a href="#destroy_orphaned_main_screen_dock%21%3AVoid-class-method" class="signature"><strong>.destroy_orphaned_main_screen_dock!</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ensure_android_gdextensions_non_reloadable%21%3AVoid-class-method" class="signature"><strong>.ensure_android_gdextensions_non_reloadable!</strong> : Void</a>
+        
+          <div class="summary"><p>On Android Editor, Godot's OS_Android::open_dynamic_library rewrites library_path to <cache>/dynamic_libraries/ without updating library_last_modified_time, causing any reloadable = true .gdextension to force an unsolicited reload_extension() on every NOTIFICATION_APPLICATION_FOCUS_IN (such as exiting EmbeddedGodotGame).</p></div>
         
       </li>
     
@@ -18363,6 +18468,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#game_binary_up_to_date%3F%28proj_root%3AString%7CNil%3Dnil%29%3ABool-class-method" class="signature"><strong>.game_binary_up_to_date?</strong>(proj_root : String | Nil = <span class="n">nil</span>) : Bool</a>
+        
+          <div class="summary"><p>Fast mtime + existence check across game sources and recompilable addons on both Desktop and Android</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#get_crystal_icon_texture%3AGodot%3A%3ATexture2D%7CNil-class-method" class="signature"><strong>.get_crystal_icon_texture</strong> : Godot::Texture2D | Nil</a>
         
       </li>
@@ -18402,6 +18514,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#hook_editor_run_bar_buttons%28base_ctrl%3AGodot%3A%3AObject%29%3AVoid-class-method" class="signature"><strong>.hook_editor_run_bar_buttons</strong>(base_ctrl : Godot::Object) : Void</a>
+        
+          <div class="summary"><p>Intercepts EditorRunBar's Play Main and Play Current Scene buttons before EditorNode::call_build() runs, avoiding Godot's bogus <code>editor_node.cpp: An <a href="../Godot/EditorPlugin.html">EditorPlugin</a> build callback failed.</code> error when deferring Play into a non-blocking modal Crystal compile session.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#link_scripts_in_edited_scene%3AVoid-class-method" class="signature"><strong>.link_scripts_in_edited_scene</strong> : Void</a>
         
       </li>
@@ -18424,7 +18543,7 @@
       <li class="entry-summary">
         <a href="#on_compile_button_pressed%3AVoid-class-method" class="signature"><strong>.on_compile_button_pressed</strong> : Void</a>
         
-          <div class="summary"><p>Handles toolbar compile button press to trigger manual Crystal rebuild</p></div>
+          <div class="summary"><p>Handles toolbar compile button press to trigger non-blocking Crystal rebuild with modal progress UI</p></div>
         
       </li>
     
@@ -18539,6 +18658,11 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#set_toolbar_button_state%28text%3AString%2Cdisabled%3ABool%29%3AVoid-class-method" class="signature"><strong>.set_toolbar_button_state</strong>(text : String, disabled : Bool) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#setup_bottom_panel_dock%3AVoid-class-method" class="signature"><strong>.setup_bottom_panel_dock</strong> : Void</a>
         
           <div class="summary"><p>Docks the CrystalConsoleDock into Godot Editor's bottom panel and makes it available to the editor</p></div>
@@ -18587,6 +18711,20 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#start_addon_recompile_session%28force_all%3ABool%3Dtrue%2Creload_on_success%3ABool%3Dtrue%2Con_finished%3AProc%28Bool%2CNil%29%7CNil%3Dnil%29%3ABool-class-method" class="signature"><strong>.start_addon_recompile_session</strong>(force_all : Bool = <span class="n">true</span>, reload_on_success : Bool = <span class="n">true</span>, on_finished : Proc(Bool, Nil) | Nil = <span class="n">nil</span>) : Bool</a>
+        
+          <div class="summary"><p>Unified non-blocking entry point for recompiling all Crystal source addons</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#start_editor_build_session%28title%3AString%3D%22CompilingCrystalProject%22%2Cis_release%3ABool%3Dfalse%2Cinclude_modified_addons%3ABool%3Dtrue%2Cpost_action%3APostBuildAction%3DPostBuildAction%3A%3AReloadExtensions%2Con_finished%3AProc%28Bool%2CNil%29%7CNil%3Dnil%29%3ABool-class-method" class="signature"><strong>.start_editor_build_session</strong>(title : String = <span class="s">&quot;Compiling Crystal Project&quot;</span>, is_release : Bool = <span class="n">false</span>, include_modified_addons : Bool = <span class="n">true</span>, post_action : PostBuildAction = <span class="t">PostBuildAction</span><span class="t">::</span><span class="t">ReloadExtensions</span>, on_finished : Proc(Bool, Nil) | Nil = <span class="n">nil</span>) : Bool</a>
+        
+          <div class="summary"><p>Unified non-blocking entry point for Toolbar Build, F5/F6 Play builds, and Crystal Hub Game builds</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#sync_scene_tree_buttons_if_needed%3AVoid-class-method" class="signature"><strong>.sync_scene_tree_buttons_if_needed</strong> : Void</a>
         
       </li>
@@ -18602,6 +18740,11 @@
         <a href="#trigger_extension_reload%28node_path_override%3AString%7CNil%3Dnil%29%3ABool-class-method" class="signature"><strong>.trigger_extension_reload</strong>(node_path_override : String | Nil = <span class="n">nil</span>) : Bool</a>
         
           <div class="summary"><p>Centralized helper to trigger GDExtension reload and rescan editor filesystem &amp; ClassDB</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unhook_editor_run_bar_buttons%21%3AVoid-class-method" class="signature"><strong>.unhook_editor_run_bar_buttons!</strong> : Void</a>
         
       </li>
     
@@ -18658,7 +18801,7 @@
       <li class="entry-summary">
         <a href="#_build%3ABool-instance-method" class="signature"><strong>#_build</strong> : Bool</a>
         
-          <div class="summary"><p>Invoked by Godot editor before running project (F5 / F6)</p></div>
+          <div class="summary"><p>Invoked by Godot editor before running project (F5 / F6 / Play).</p></div>
         
       </li>
     
@@ -22491,6 +22634,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="build_addon_compile_tasks(proj_root:String,force_all:Bool=false):Array(Lapis::CompileProgressController::BuildTask)-class-method">
+      <div class="signature">
+        
+        def self.<strong>build_addon_compile_tasks</strong>(proj_root : <a href="../String.html">String</a>, force_all : Bool = <span class="n">false</span>) : <a href="../Array.html">Array</a>(<a href="../Lapis/CompileProgressController/BuildTask.html">Lapis::CompileProgressController::BuildTask</a>)
+
+        <a class="method-permalink" href="#build_addon_compile_tasks%28proj_root%3AString%2Cforce_all%3ABool%3Dfalse%29%3AArray%28Lapis%3A%3ACompileProgressController%3A%3ABuildTask%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Builds non-blocking BuildTasks for modified (or all) Crystal source addons in res://addons</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="build_android_game_link_args(proj_root:String):Array(String)|Nil-class-method">
       <div class="signature">
         
@@ -22517,6 +22679,25 @@
           
           <p>Builds an environment Hash with properly configured CRYSTAL_PATH
 ensuring libgodot and local shards can be resolved from anywhere.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="build_game_compile_task(proj_root:String,entry_file:String,is_release:Bool):Tuple(Lapis::CompileProgressController::BuildTask|Nil,String)-class-method">
+      <div class="signature">
+        
+        def self.<strong>build_game_compile_task</strong>(proj_root : <a href="../String.html">String</a>, entry_file : <a href="../String.html">String</a>, is_release : Bool) : <a href="../Tuple.html">Tuple</a>(<a href="../Lapis/CompileProgressController/BuildTask.html">Lapis::CompileProgressController::BuildTask</a> | <a href="../Nil.html">Nil</a>, <a href="../String.html">String</a>)
+
+        <a class="method-permalink" href="#build_game_compile_task%28proj_root%3AString%2Centry_file%3AString%2Cis_release%3ABool%29%3ATuple%28Lapis%3A%3ACompileProgressController%3A%3ABuildTask%7CNil%2CString%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Builds a non-blocking BuildTask for the main game shared library</p>
         </div>
       
       <br/>
@@ -22646,6 +22827,20 @@ ensuring libgodot and local shards can be resolved from anywhere.</p>
       </div>
     </div>
   
+    <div class="entry-detail" id="clear_pending_play_meta!:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>clear_pending_play_meta!</strong> : Void
+
+        <a class="method-permalink" href="#clear_pending_play_meta%21%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="clear_theme_icons:Void-class-method">
       <div class="signature">
         
@@ -22653,6 +22848,44 @@ ensuring libgodot and local shards can be resolved from anywhere.</p>
 
         <a class="method-permalink" href="#clear_theme_icons%3AVoid-class-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="collect_embedded_paths(proj_root:String):Tuple(Array(String),Array(String))-class-method">
+      <div class="signature">
+        
+        def self.<strong>collect_embedded_paths</strong>(proj_root : <a href="../String.html">String</a>) : <a href="../Tuple.html">Tuple</a>(<a href="../Array.html">Array</a>(<a href="../String.html">String</a>), <a href="../Array.html">Array</a>(<a href="../String.html">String</a>))
+
+        <a class="method-permalink" href="#collect_embedded_paths%28proj_root%3AString%29%3ATuple%28Array%28String%29%2CArray%28String%29%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Shared path resolver for EmbeddedCompiler (crystal_paths, library_paths)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="consume_pending_play_launch!:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>consume_pending_play_launch!</strong> : Void
+
+        <a class="method-permalink" href="#consume_pending_play_launch%21%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resumes deferred Play Main Scene / Play Current Scene once a non-blocking F5/F6 build (and optional reload) finishes</p>
+        </div>
       
       <br/>
       <div>
@@ -22686,6 +22919,30 @@ ensuring libgodot and local shards can be resolved from anywhere.</p>
 
         <a class="method-permalink" href="#destroy_orphaned_main_screen_dock%21%3AVoid-class-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ensure_android_gdextensions_non_reloadable!:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ensure_android_gdextensions_non_reloadable!</strong> : Void
+
+        <a class="method-permalink" href="#ensure_android_gdextensions_non_reloadable%21%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>On Android Editor, Godot's OS_Android::open_dynamic_library rewrites library_path to
+<cache>/dynamic_libraries/ without updating library_last_modified_time, causing any
+reloadable = true .gdextension to force an unsolicited reload_extension() on every
+NOTIFICATION_APPLICATION_FOCUS_IN (such as exiting EmbeddedGodotGame). Ensure
+on-device .gdextension manifests keep reloadable = false; Play (▶) spawns a fresh
+EmbeddedGodotGame process that loads the newly built libgame.so directly.</p>
+        </div>
       
       <br/>
       <div>
@@ -22855,6 +23112,25 @@ Safe to call both on startup and after GDExtension reloads.</p>
       </div>
     </div>
   
+    <div class="entry-detail" id="game_binary_up_to_date?(proj_root:String|Nil=nil):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>game_binary_up_to_date?</strong>(proj_root : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : Bool
+
+        <a class="method-permalink" href="#game_binary_up_to_date%3F%28proj_root%3AString%7CNil%3Dnil%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Fast mtime + existence check across game sources and recompilable addons on both Desktop and Android</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="get_crystal_icon_texture:Godot::Texture2D|Nil-class-method">
       <div class="signature">
         
@@ -22965,6 +23241,27 @@ real editor controls (buttons, tabs, panels) in-memory for automated testing.</p
       </div>
     </div>
   
+    <div class="entry-detail" id="hook_editor_run_bar_buttons(base_ctrl:Godot::Object):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>hook_editor_run_bar_buttons</strong>(base_ctrl : <a href="../Godot/Object.html">Godot::Object</a>) : Void
+
+        <a class="method-permalink" href="#hook_editor_run_bar_buttons%28base_ctrl%3AGodot%3A%3AObject%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Intercepts EditorRunBar's Play Main and Play Current Scene buttons before EditorNode::call_build() runs,
+avoiding Godot's bogus <code>editor_node.cpp: An <a href="../Godot/EditorPlugin.html">EditorPlugin</a> build callback failed.</code> error when deferring Play
+into a non-blocking modal Crystal compile session.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="link_scripts_in_edited_scene:Void-class-method">
       <div class="signature">
         
@@ -23031,7 +23328,7 @@ real editor controls (buttons, tabs, panels) in-memory for automated testing.</p
       
         <div class="doc">
           
-          <p>Handles toolbar compile button press to trigger manual Crystal rebuild</p>
+          <p>Handles toolbar compile button press to trigger non-blocking Crystal rebuild with modal progress UI</p>
         </div>
       
       <br/>
@@ -23350,6 +23647,20 @@ and removes orphaned script entries (such as deleted scripts or removed ::GDScri
       </div>
     </div>
   
+    <div class="entry-detail" id="set_toolbar_button_state(text:String,disabled:Bool):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>set_toolbar_button_state</strong>(text : <a href="../String.html">String</a>, disabled : Bool) : Void
+
+        <a class="method-permalink" href="#set_toolbar_button_state%28text%3AString%2Cdisabled%3ABool%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="setup_bottom_panel_dock:Void-class-method">
       <div class="signature">
         
@@ -23482,6 +23793,44 @@ and removes orphaned script entries (such as deleted scripts or removed ::GDScri
       </div>
     </div>
   
+    <div class="entry-detail" id="start_addon_recompile_session(force_all:Bool=true,reload_on_success:Bool=true,on_finished:Proc(Bool,Nil)|Nil=nil):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>start_addon_recompile_session</strong>(force_all : Bool = <span class="n">true</span>, reload_on_success : Bool = <span class="n">true</span>, on_finished : Proc(Bool, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : Bool
+
+        <a class="method-permalink" href="#start_addon_recompile_session%28force_all%3ABool%3Dtrue%2Creload_on_success%3ABool%3Dtrue%2Con_finished%3AProc%28Bool%2CNil%29%7CNil%3Dnil%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Unified non-blocking entry point for recompiling all Crystal source addons</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="start_editor_build_session(title:String=&quot;CompilingCrystalProject&quot;,is_release:Bool=false,include_modified_addons:Bool=true,post_action:PostBuildAction=PostBuildAction::ReloadExtensions,on_finished:Proc(Bool,Nil)|Nil=nil):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>start_editor_build_session</strong>(title : <a href="../String.html">String</a> = <span class="s">&quot;Compiling Crystal Project&quot;</span>, is_release : Bool = <span class="n">false</span>, include_modified_addons : Bool = <span class="n">true</span>, post_action : <a href="../Lapis/CrystalIntegrationPlugin/PostBuildAction.html">PostBuildAction</a> = <span class="t">PostBuildAction</span><span class="t">::</span><span class="t">ReloadExtensions</span>, on_finished : Proc(Bool, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : Bool
+
+        <a class="method-permalink" href="#start_editor_build_session%28title%3AString%3D%22CompilingCrystalProject%22%2Cis_release%3ABool%3Dfalse%2Cinclude_modified_addons%3ABool%3Dtrue%2Cpost_action%3APostBuildAction%3DPostBuildAction%3A%3AReloadExtensions%2Con_finished%3AProc%28Bool%2CNil%29%7CNil%3Dnil%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Unified non-blocking entry point for Toolbar Build, F5/F6 Play builds, and Crystal Hub Game builds</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="sync_scene_tree_buttons_if_needed:Void-class-method">
       <div class="signature">
         
@@ -23529,6 +23878,20 @@ If the buffer was modified in-editor inside Godot, changes are flushed to disk.<
           
           <p>Centralized helper to trigger GDExtension reload and rescan editor filesystem &amp; ClassDB</p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unhook_editor_run_bar_buttons!:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>unhook_editor_run_bar_buttons!</strong> : Void
+
+        <a class="method-permalink" href="#unhook_editor_run_bar_buttons%21%3AVoid-class-method">#</a>
+      </div>
       
       <br/>
       <div>
@@ -23631,7 +23994,14 @@ If the buffer was modified in-editor inside Godot, changes are flushed to disk.<
       
         <div class="doc">
           
-          <p>Invoked by Godot editor before running project (F5 / F6)</p>
+          <p>Invoked by Godot editor before running project (F5 / F6 / Play).
+Never blocks Godot's main UI thread:</p>
+<ol>
+<li>If resuming immediately after our async Play-build (<code>crystal_play_build_verified</code>), returns true in 0ms.</li>
+<li>If game &amp; addon binaries are already up-to-date on disk, returns true in &lt; 2ms.</li>
+<li>Otherwise, launches a non-blocking modal compilation session and returns false immediately,
+automatically invoking <code>play_main_scene</code> / <code>play_current_scene</code> once compilation finishes!</li>
+</ol>
         </div>
       
       <br/>

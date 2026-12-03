@@ -16542,6 +16542,41 @@
       
     </li>
   
+  <li class="parent " data-id="lapis/Lapis/CompileProgressController" data-name="lapis::compileprogresscontroller">
+      <a href="../../Lapis/CompileProgressController.html">CompileProgressController</a>
+      
+        <ul>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/BuildTask" data-name="lapis::compileprogresscontroller::buildtask">
+      <a href="../../Lapis/CompileProgressController/BuildTask.html">BuildTask</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/SessionOutcome" data-name="lapis::compileprogresscontroller::sessionoutcome">
+      <a href="../../Lapis/CompileProgressController/SessionOutcome.html">SessionOutcome</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/TaskKind" data-name="lapis::compileprogresscontroller::taskkind">
+      <a href="../../Lapis/CompileProgressController/TaskKind.html">TaskKind</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressDialog" data-name="lapis::compileprogressdialog">
+      <a href="../../Lapis/CompileProgressDialog.html">CompileProgressDialog</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressMath" data-name="lapis::compileprogressmath">
+      <a href="../../Lapis/CompileProgressMath.html">CompileProgressMath</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/CompletionItem" data-name="lapis::completionitem">
       <a href="../../Lapis/CompletionItem.html">CompletionItem</a>
       
@@ -16612,8 +16647,18 @@
       
     </li>
   
-  <li class=" " data-id="lapis/Lapis/CrystalIntegrationPlugin" data-name="lapis::crystalintegrationplugin">
+  <li class="parent " data-id="lapis/Lapis/CrystalIntegrationPlugin" data-name="lapis::crystalintegrationplugin">
       <a href="../../Lapis/CrystalIntegrationPlugin.html">CrystalIntegrationPlugin</a>
+      
+        <ul>
+  
+  <li class=" " data-id="lapis/Lapis/CrystalIntegrationPlugin/PostBuildAction" data-name="lapis::crystalintegrationplugin::postbuildaction">
+      <a href="../../Lapis/CrystalIntegrationPlugin/PostBuildAction.html">PostBuildAction</a>
+      
+    </li>
+  
+</ul>
+
       
     </li>
   
@@ -17307,6 +17352,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/CancelFn" data-name="lapis::embeddedcompiler::cancelfn">
+      <a href="../../Lapis/EmbeddedCompiler/CancelFn.html">CancelFn</a>
+      
+    </li>
+  
   <li class=" current" data-id="lapis/Lapis/EmbeddedCompiler/CompileResult" data-name="lapis::embeddedcompiler::compileresult">
       <a href="../../Lapis/EmbeddedCompiler/CompileResult.html">CompileResult</a>
       
@@ -17332,8 +17382,18 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/PollFn" data-name="lapis::embeddedcompiler::pollfn">
+      <a href="../../Lapis/EmbeddedCompiler/PollFn.html">PollFn</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/StageEvent" data-name="lapis::embeddedcompiler::stageevent">
       <a href="../../Lapis/EmbeddedCompiler/StageEvent.html">StageEvent</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/StartBuildFn" data-name="lapis::embeddedcompiler::startbuildfn">
+      <a href="../../Lapis/EmbeddedCompiler/StartBuildFn.html">StartBuildFn</a>
       
     </li>
   
@@ -18154,7 +18214,7 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#new%28success%3ABool%2Cexit_code%3AInt32%2Celapsed_sec%3AFloat64%2Cdiagnostics%3AArray%28Diagnostic%29%2Cstages%3AArray%28StageEvent%29%29-class-method" class="signature"><strong>.new</strong>(success : Bool, exit_code : Int32, elapsed_sec : Float64, diagnostics : Array(Diagnostic), stages : Array(StageEvent))</a>
+        <a href="#new%28success%3ABool%2Cexit_code%3AInt32%2Celapsed_sec%3AFloat64%2Cdiagnostics%3AArray%28Diagnostic%29%2Cstages%3AArray%28StageEvent%29%2Ccancelled%3ABool%3Dfalse%29-class-method" class="signature"><strong>.new</strong>(success : Bool, exit_code : Int32, elapsed_sec : Float64, diagnostics : Array(Diagnostic), stages : Array(StageEvent), cancelled : Bool = <span class="n">false</span>)</a>
         
       </li>
     
@@ -18177,12 +18237,22 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
+        <a href="#cancelled%3ABool-instance-method" class="signature"><strong>#cancelled</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cancelled%3F%3ABool-instance-method" class="signature"><strong>#cancelled?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#clone-instance-method" class="signature"><strong>#clone</strong></a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#copy_with%28success_success%3D%40success%2Cexit_code_exit_code%3D%40exit_code%2Celapsed_sec_elapsed_sec%3D%40elapsed_sec%2Cdiagnostics_diagnostics%3D%40diagnostics%2Cstages_stages%3D%40stages%29-instance-method" class="signature"><strong>#copy_with</strong>(success _success = @success, exit_code _exit_code = @exit_code, elapsed_sec _elapsed_sec = @elapsed_sec, diagnostics _diagnostics = @diagnostics, stages _stages = @stages)</a>
+        <a href="#copy_with%28success_success%3D%40success%2Cexit_code_exit_code%3D%40exit_code%2Celapsed_sec_elapsed_sec%3D%40elapsed_sec%2Cdiagnostics_diagnostics%3D%40diagnostics%2Cstages_stages%3D%40stages%2Ccancelled_cancelled%3D%40cancelled%29-instance-method" class="signature"><strong>#copy_with</strong>(success _success = @success, exit_code _exit_code = @exit_code, elapsed_sec _elapsed_sec = @elapsed_sec, diagnostics _diagnostics = @diagnostics, stages _stages = @stages, cancelled _cancelled = @cancelled)</a>
         
       </li>
     
@@ -18277,12 +18347,12 @@
     Constructor Detail
   </h2>
   
-    <div class="entry-detail" id="new(success:Bool,exit_code:Int32,elapsed_sec:Float64,diagnostics:Array(Diagnostic),stages:Array(StageEvent))-class-method">
+    <div class="entry-detail" id="new(success:Bool,exit_code:Int32,elapsed_sec:Float64,diagnostics:Array(Diagnostic),stages:Array(StageEvent),cancelled:Bool=false)-class-method">
       <div class="signature">
         
-        def self.<strong>new</strong>(success : Bool, exit_code : Int32, elapsed_sec : <a href="../../Float64.html">Float64</a>, diagnostics : <a href="../../Array.html">Array</a>(<a href="../../Lapis/EmbeddedCompiler/Diagnostic.html">Diagnostic</a>), stages : <a href="../../Array.html">Array</a>(<a href="../../Lapis/EmbeddedCompiler/StageEvent.html">StageEvent</a>))
+        def self.<strong>new</strong>(success : Bool, exit_code : Int32, elapsed_sec : <a href="../../Float64.html">Float64</a>, diagnostics : <a href="../../Array.html">Array</a>(<a href="../../Lapis/EmbeddedCompiler/Diagnostic.html">Diagnostic</a>), stages : <a href="../../Array.html">Array</a>(<a href="../../Lapis/EmbeddedCompiler/StageEvent.html">StageEvent</a>), cancelled : Bool = <span class="n">false</span>)
 
-        <a class="method-permalink" href="#new%28success%3ABool%2Cexit_code%3AInt32%2Celapsed_sec%3AFloat64%2Cdiagnostics%3AArray%28Diagnostic%29%2Cstages%3AArray%28StageEvent%29%29-class-method">#</a>
+        <a class="method-permalink" href="#new%28success%3ABool%2Cexit_code%3AInt32%2Celapsed_sec%3AFloat64%2Cdiagnostics%3AArray%28Diagnostic%29%2Cstages%3AArray%28StageEvent%29%2Ccancelled%3ABool%3Dfalse%29-class-method">#</a>
       </div>
       
       <br/>
@@ -18307,6 +18377,34 @@
     Instance Method Detail
   </h2>
   
+    <div class="entry-detail" id="cancelled:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>cancelled</strong> : Bool
+
+        <a class="method-permalink" href="#cancelled%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cancelled?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>cancelled?</strong> : Bool
+
+        <a class="method-permalink" href="#cancelled%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="clone-instance-method">
       <div class="signature">
         
@@ -18321,12 +18419,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="copy_with(success_success=@success,exit_code_exit_code=@exit_code,elapsed_sec_elapsed_sec=@elapsed_sec,diagnostics_diagnostics=@diagnostics,stages_stages=@stages)-instance-method">
+    <div class="entry-detail" id="copy_with(success_success=@success,exit_code_exit_code=@exit_code,elapsed_sec_elapsed_sec=@elapsed_sec,diagnostics_diagnostics=@diagnostics,stages_stages=@stages,cancelled_cancelled=@cancelled)-instance-method">
       <div class="signature">
         
-        def <strong>copy_with</strong>(success _success = @success, exit_code _exit_code = @exit_code, elapsed_sec _elapsed_sec = @elapsed_sec, diagnostics _diagnostics = @diagnostics, stages _stages = @stages)
+        def <strong>copy_with</strong>(success _success = @success, exit_code _exit_code = @exit_code, elapsed_sec _elapsed_sec = @elapsed_sec, diagnostics _diagnostics = @diagnostics, stages _stages = @stages, cancelled _cancelled = @cancelled)
 
-        <a class="method-permalink" href="#copy_with%28success_success%3D%40success%2Cexit_code_exit_code%3D%40exit_code%2Celapsed_sec_elapsed_sec%3D%40elapsed_sec%2Cdiagnostics_diagnostics%3D%40diagnostics%2Cstages_stages%3D%40stages%29-instance-method">#</a>
+        <a class="method-permalink" href="#copy_with%28success_success%3D%40success%2Cexit_code_exit_code%3D%40exit_code%2Celapsed_sec_elapsed_sec%3D%40elapsed_sec%2Cdiagnostics_diagnostics%3D%40diagnostics%2Cstages_stages%3D%40stages%2Ccancelled_cancelled%3D%40cancelled%29-instance-method">#</a>
       </div>
       
       <br/>

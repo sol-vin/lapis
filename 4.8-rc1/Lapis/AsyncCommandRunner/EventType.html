@@ -16542,6 +16542,41 @@
       
     </li>
   
+  <li class="parent " data-id="lapis/Lapis/CompileProgressController" data-name="lapis::compileprogresscontroller">
+      <a href="../../Lapis/CompileProgressController.html">CompileProgressController</a>
+      
+        <ul>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/BuildTask" data-name="lapis::compileprogresscontroller::buildtask">
+      <a href="../../Lapis/CompileProgressController/BuildTask.html">BuildTask</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/SessionOutcome" data-name="lapis::compileprogresscontroller::sessionoutcome">
+      <a href="../../Lapis/CompileProgressController/SessionOutcome.html">SessionOutcome</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/TaskKind" data-name="lapis::compileprogresscontroller::taskkind">
+      <a href="../../Lapis/CompileProgressController/TaskKind.html">TaskKind</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressDialog" data-name="lapis::compileprogressdialog">
+      <a href="../../Lapis/CompileProgressDialog.html">CompileProgressDialog</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressMath" data-name="lapis::compileprogressmath">
+      <a href="../../Lapis/CompileProgressMath.html">CompileProgressMath</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/CompletionItem" data-name="lapis::completionitem">
       <a href="../../Lapis/CompletionItem.html">CompletionItem</a>
       
@@ -16612,8 +16647,18 @@
       
     </li>
   
-  <li class=" " data-id="lapis/Lapis/CrystalIntegrationPlugin" data-name="lapis::crystalintegrationplugin">
+  <li class="parent " data-id="lapis/Lapis/CrystalIntegrationPlugin" data-name="lapis::crystalintegrationplugin">
       <a href="../../Lapis/CrystalIntegrationPlugin.html">CrystalIntegrationPlugin</a>
+      
+        <ul>
+  
+  <li class=" " data-id="lapis/Lapis/CrystalIntegrationPlugin/PostBuildAction" data-name="lapis::crystalintegrationplugin::postbuildaction">
+      <a href="../../Lapis/CrystalIntegrationPlugin/PostBuildAction.html">PostBuildAction</a>
+      
+    </li>
+  
+</ul>
+
       
     </li>
   
@@ -17307,6 +17352,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/CancelFn" data-name="lapis::embeddedcompiler::cancelfn">
+      <a href="../../Lapis/EmbeddedCompiler/CancelFn.html">CancelFn</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/CompileResult" data-name="lapis::embeddedcompiler::compileresult">
       <a href="../../Lapis/EmbeddedCompiler/CompileResult.html">CompileResult</a>
       
@@ -17332,8 +17382,18 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/PollFn" data-name="lapis::embeddedcompiler::pollfn">
+      <a href="../../Lapis/EmbeddedCompiler/PollFn.html">PollFn</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/StageEvent" data-name="lapis::embeddedcompiler::stageevent">
       <a href="../../Lapis/EmbeddedCompiler/StageEvent.html">StageEvent</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/StartBuildFn" data-name="lapis::embeddedcompiler::startbuildfn">
+      <a href="../../Lapis/EmbeddedCompiler/StartBuildFn.html">StartBuildFn</a>
       
     </li>
   
@@ -18155,13 +18215,18 @@
       </dt>
       
     
+      <dt class="entry-const" id="ProgressFrame">
+        <strong>ProgressFrame</strong> = <code><span class="n">1</span></code>
+      </dt>
+      
+    
       <dt class="entry-const" id="Finished">
-        <strong>Finished</strong> = <code><span class="n">1</span></code>
+        <strong>Finished</strong> = <code><span class="n">2</span></code>
       </dt>
       
     
       <dt class="entry-const" id="Error">
-        <strong>Error</strong> = <code><span class="n">2</span></code>
+        <strong>Error</strong> = <code><span class="n">3</span></code>
       </dt>
       
     
@@ -18204,6 +18269,13 @@
         <a href="#line%3F-instance-method" class="signature"><strong>#line?</strong></a>
         
           <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Lapis/AsyncCommandRunner/EventType.html#Line">Line</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#progress_frame%3F-instance-method" class="signature"><strong>#progress_frame?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Lapis/AsyncCommandRunner/EventType.html#ProgressFrame">ProgressFrame</a></code></p></div>
         
       </li>
     
@@ -18355,6 +18427,25 @@
         <div class="doc">
           
           <p>Returns <code>true</code> if this enum value equals <code><a href="../../Lapis/AsyncCommandRunner/EventType.html#Line">Line</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="progress_frame?-instance-method">
+      <div class="signature">
+        
+        def <strong>progress_frame?</strong>
+
+        <a class="method-permalink" href="#progress_frame%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Lapis/AsyncCommandRunner/EventType.html#ProgressFrame">ProgressFrame</a></code></p>
         </div>
       
       <br/>

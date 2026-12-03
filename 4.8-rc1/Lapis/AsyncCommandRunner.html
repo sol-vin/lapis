@@ -16542,6 +16542,41 @@
       
     </li>
   
+  <li class="parent " data-id="lapis/Lapis/CompileProgressController" data-name="lapis::compileprogresscontroller">
+      <a href="../Lapis/CompileProgressController.html">CompileProgressController</a>
+      
+        <ul>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/BuildTask" data-name="lapis::compileprogresscontroller::buildtask">
+      <a href="../Lapis/CompileProgressController/BuildTask.html">BuildTask</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/SessionOutcome" data-name="lapis::compileprogresscontroller::sessionoutcome">
+      <a href="../Lapis/CompileProgressController/SessionOutcome.html">SessionOutcome</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressController/TaskKind" data-name="lapis::compileprogresscontroller::taskkind">
+      <a href="../Lapis/CompileProgressController/TaskKind.html">TaskKind</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressDialog" data-name="lapis::compileprogressdialog">
+      <a href="../Lapis/CompileProgressDialog.html">CompileProgressDialog</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/CompileProgressMath" data-name="lapis::compileprogressmath">
+      <a href="../Lapis/CompileProgressMath.html">CompileProgressMath</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/CompletionItem" data-name="lapis::completionitem">
       <a href="../Lapis/CompletionItem.html">CompletionItem</a>
       
@@ -16612,8 +16647,18 @@
       
     </li>
   
-  <li class=" " data-id="lapis/Lapis/CrystalIntegrationPlugin" data-name="lapis::crystalintegrationplugin">
+  <li class="parent " data-id="lapis/Lapis/CrystalIntegrationPlugin" data-name="lapis::crystalintegrationplugin">
       <a href="../Lapis/CrystalIntegrationPlugin.html">CrystalIntegrationPlugin</a>
+      
+        <ul>
+  
+  <li class=" " data-id="lapis/Lapis/CrystalIntegrationPlugin/PostBuildAction" data-name="lapis::crystalintegrationplugin::postbuildaction">
+      <a href="../Lapis/CrystalIntegrationPlugin/PostBuildAction.html">PostBuildAction</a>
+      
+    </li>
+  
+</ul>
+
       
     </li>
   
@@ -17307,6 +17352,11 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/CancelFn" data-name="lapis::embeddedcompiler::cancelfn">
+      <a href="../Lapis/EmbeddedCompiler/CancelFn.html">CancelFn</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/CompileResult" data-name="lapis::embeddedcompiler::compileresult">
       <a href="../Lapis/EmbeddedCompiler/CompileResult.html">CompileResult</a>
       
@@ -17332,8 +17382,18 @@
       
     </li>
   
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/PollFn" data-name="lapis::embeddedcompiler::pollfn">
+      <a href="../Lapis/EmbeddedCompiler/PollFn.html">PollFn</a>
+      
+    </li>
+  
   <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/StageEvent" data-name="lapis::embeddedcompiler::stageevent">
       <a href="../Lapis/EmbeddedCompiler/StageEvent.html">StageEvent</a>
+      
+    </li>
+  
+  <li class=" " data-id="lapis/Lapis/EmbeddedCompiler/StartBuildFn" data-name="lapis::embeddedcompiler::startbuildfn">
+      <a href="../Lapis/EmbeddedCompiler/StartBuildFn.html">StartBuildFn</a>
       
     </li>
   
@@ -18140,6 +18200,25 @@
 
 
 
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="EXIT_CANCELLED">
+        <strong>EXIT_CANCELLED</strong> = <code><span class="n">130</span></code>
+      </dt>
+      
+    
+  </dl>
+
 
 
   
@@ -18184,7 +18263,12 @@
       <li class="entry-summary">
         <a href="#cancel%3AVoid-instance-method" class="signature"><strong>#cancel</strong> : Void</a>
         
-          <div class="summary"><p>Cancels the actively running child process if any</p></div>
+          <div class="summary"><p>Cancels the actively running child process (and any spawned compiler/linker children)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cancelled%3F%3ABool-instance-method" class="signature"><strong>#cancelled?</strong> : Bool</a>
         
       </li>
     
@@ -18201,9 +18285,9 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#run%28name%3AString%2Ccommand%3AString%2Cargs%3AArray%28String%29%2Cenv%3AProcess%3A%3AEnv%3Dnil%2Cchdir%3AString%7CNil%3Dnil%2Con_line%3AProc%28String%2CNil%29%7CNil%3Dnil%2C%26on_finish%3AInt32%2CFloat64%2CString-%3ENil%29%3ABool-instance-method" class="signature"><strong>#run</strong>(name : String, command : String, args : Array(String), env : Process::Env = <span class="n">nil</span>, chdir : String | Nil = <span class="n">nil</span>, on_line : Proc(String, Nil) | Nil = <span class="n">nil</span>, &on_finish : Int32, Float64, String -> Nil) : Bool</a>
+        <a href="#run%28name%3AString%2Ccommand%3AString%2Cargs%3AArray%28String%29%2Cenv%3AProcess%3A%3AEnv%3Dnil%2Cchdir%3AString%7CNil%3Dnil%2Con_line%3AProc%28String%2CNil%29%7CNil%3Dnil%2Con_progress%3AProc%28String%2CNil%29%7CNil%3Dnil%2C%26on_finish%3AInt32%2CFloat64%2CString-%3ENil%29%3ABool-instance-method" class="signature"><strong>#run</strong>(name : String, command : String, args : Array(String), env : Process::Env = <span class="n">nil</span>, chdir : String | Nil = <span class="n">nil</span>, on_line : Proc(String, Nil) | Nil = <span class="n">nil</span>, on_progress : Proc(String, Nil) | Nil = <span class="n">nil</span>, &on_finish : Int32, Float64, String -> Nil) : Bool</a>
         
-          <div class="summary"><p>Executes a command asynchronously on a background thread.</p></div>
+          <div class="summary"><p>Executes a command asynchronously on a dedicated background OS thread.</p></div>
         
       </li>
     
@@ -18326,8 +18410,22 @@
       
         <div class="doc">
           
-          <p>Cancels the actively running child process if any</p>
+          <p>Cancels the actively running child process (and any spawned compiler/linker children)</p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cancelled?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>cancelled?</strong> : Bool
+
+        <a class="method-permalink" href="#cancelled%3F%3ABool-instance-method">#</a>
+      </div>
       
       <br/>
       <div>
@@ -18368,17 +18466,17 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="run(name:String,command:String,args:Array(String),env:Process::Env=nil,chdir:String|Nil=nil,on_line:Proc(String,Nil)|Nil=nil,&amp;on_finish:Int32,Float64,String-&gt;Nil):Bool-instance-method">
+    <div class="entry-detail" id="run(name:String,command:String,args:Array(String),env:Process::Env=nil,chdir:String|Nil=nil,on_line:Proc(String,Nil)|Nil=nil,on_progress:Proc(String,Nil)|Nil=nil,&amp;on_finish:Int32,Float64,String-&gt;Nil):Bool-instance-method">
       <div class="signature">
         
-        def <strong>run</strong>(name : <a href="../String.html">String</a>, command : <a href="../String.html">String</a>, args : <a href="../Array.html">Array</a>(<a href="../String.html">String</a>), env : Process::Env = <span class="n">nil</span>, chdir : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, on_line : Proc(<a href="../String.html">String</a>, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, &on_finish : Int32, <a href="../Float64.html">Float64</a>, <a href="../String.html">String</a> -> <a href="../Nil.html">Nil</a>) : Bool
+        def <strong>run</strong>(name : <a href="../String.html">String</a>, command : <a href="../String.html">String</a>, args : <a href="../Array.html">Array</a>(<a href="../String.html">String</a>), env : Process::Env = <span class="n">nil</span>, chdir : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, on_line : Proc(<a href="../String.html">String</a>, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, on_progress : Proc(<a href="../String.html">String</a>, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, &on_finish : Int32, <a href="../Float64.html">Float64</a>, <a href="../String.html">String</a> -> <a href="../Nil.html">Nil</a>) : Bool
 
-        <a class="method-permalink" href="#run%28name%3AString%2Ccommand%3AString%2Cargs%3AArray%28String%29%2Cenv%3AProcess%3A%3AEnv%3Dnil%2Cchdir%3AString%7CNil%3Dnil%2Con_line%3AProc%28String%2CNil%29%7CNil%3Dnil%2C%26on_finish%3AInt32%2CFloat64%2CString-%3ENil%29%3ABool-instance-method">#</a>
+        <a class="method-permalink" href="#run%28name%3AString%2Ccommand%3AString%2Cargs%3AArray%28String%29%2Cenv%3AProcess%3A%3AEnv%3Dnil%2Cchdir%3AString%7CNil%3Dnil%2Con_line%3AProc%28String%2CNil%29%7CNil%3Dnil%2Con_progress%3AProc%28String%2CNil%29%7CNil%3Dnil%2C%26on_finish%3AInt32%2CFloat64%2CString-%3ENil%29%3ABool-instance-method">#</a>
       </div>
       
         <div class="doc">
           
-          <p>Executes a command asynchronously on a background thread.
+          <p>Executes a command asynchronously on a dedicated background OS thread.
 Returns true if started, false if another command is already active.</p>
         </div>
       
