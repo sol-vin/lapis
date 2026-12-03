@@ -244,7 +244,7 @@ module Godot
       @display : LibC::Char*,
       @insert_text : LibC::Char*,
       @default_value : LibC::Char*,
-      @location : Int64
+      @location : Int64,
     )
     end
   end
@@ -253,7 +253,7 @@ module Godot
     def initialize(
       @line : Int32,
       @column : Int32,
-      @message : LibC::Char*
+      @message : LibC::Char*,
     )
     end
   end
@@ -262,7 +262,7 @@ module Godot
     def initialize(
       @line : Int32,
       @code : Int32,
-      @message : LibC::Char*
+      @message : LibC::Char*,
     )
     end
   end
@@ -273,7 +273,7 @@ module Godot
       @name : LibC::Char*,
       @description : LibC::Char*,
       @content : LibC::Char*,
-      @id : Int64
+      @id : Int64,
     )
     end
   end
@@ -528,11 +528,11 @@ module Godot
                   end
                 {% end %}
                 {% if flag?(:profile_dispatches) %}
-                  t0 = ::Time.monotonic
+                  t0 = ::Time.instant
                   begin
                     inst._godot_call_virtual(m, delta)
                   ensure
-                    ::Godot::DispatchProfiler.record(inst.class.name, m, (::Time.monotonic - t0).total_nanoseconds)
+                    ::Godot::DispatchProfiler.record(inst.class.name, m, (::Time.instant - t0).total_nanoseconds)
                   end
                 {% else %}
                   inst._godot_call_virtual(m, delta)
@@ -611,11 +611,11 @@ module Godot
             {% end %}
             if inst && inst.alive?
               {% if flag?(:profile_dispatches) %}
-                t0 = ::Time.monotonic
+                t0 = ::Time.instant
                 begin
                   inst._godot_call_virtual_with_data(m_name, args, ret)
                 ensure
-                  ::Godot::DispatchProfiler.record(inst.class.name, m_name, (::Time.monotonic - t0).total_nanoseconds)
+                  ::Godot::DispatchProfiler.record(inst.class.name, m_name, (::Time.instant - t0).total_nanoseconds)
                 end
               {% else %}
                 inst._godot_call_virtual_with_data(m_name, args, ret)
@@ -2127,7 +2127,7 @@ module Godot
       ret : Void*,
       valid : Bool,
       errors : Slice(BridgeValidationError) | Array(BridgeValidationError) = [] of BridgeValidationError,
-      warnings : Slice(BridgeValidationWarning) | Array(BridgeValidationWarning) = [] of BridgeValidationWarning
+      warnings : Slice(BridgeValidationWarning) | Array(BridgeValidationWarning) = [] of BridgeValidationWarning,
     ) : Void
       return if ret.null? || @@api.null? || @@api.value.ret_dictionary_validate_ex.pointer.null?
       err_ptr = errors.empty? ? Pointer(BridgeValidationError).null : errors.to_unsafe
@@ -2157,7 +2157,7 @@ module Godot
       result : Int64,
       force : Bool,
       call_hint : String,
-      options : Slice(BridgeCompletionOption) | Array(BridgeCompletionOption)
+      options : Slice(BridgeCompletionOption) | Array(BridgeCompletionOption),
     ) : Void
       return if ret.null? || @@api.null? || @@api.value.ret_dictionary_complete_code_ex.pointer.null?
       opt_ptr = options.empty? ? Pointer(BridgeCompletionOption).null : options.to_unsafe
@@ -2179,7 +2179,7 @@ module Godot
       class_member : String,
       description : String,
       script_path : String,
-      location : Int64
+      location : Int64,
     ) : Void
       return if ret.null? || @@api.null? || @@api.value.ret_dictionary_lookup_code_ex.pointer.null?
       @@api.value.ret_dictionary_lookup_code_ex.call(

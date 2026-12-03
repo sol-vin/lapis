@@ -82,6 +82,72 @@ class Crystal::Program
   end
 end
 
+struct Crystal::CrystalPath
+  def find(filename, relative_to = nil) : Array(String)
+    LapisEmbeddedCompiler.check_cancel!
+    res = previous_def(filename, relative_to)
+    cnt = LapisEmbeddedCompiler.inc_files_resolved!(res.size)
+    LapisEmbeddedCompiler.emit_subprogress("#{cnt} source files loaded", cnt, 0)
+    res
+  end
+end
+
+class Crystal::ProgressTracker
+  def stage(name, &)
+    LapisEmbeddedCompiler.check_cancel!
+    LapisEmbeddedCompiler.on_stage_enter(@current_stage, STAGES, name)
+    res = previous_def(name) do
+      yield
+    end
+    LapisEmbeddedCompiler.check_cancel!
+    res
+  end
+
+  def stage_progress=(val)
+    previous_def(val)
+    LapisEmbeddedCompiler.check_cancel!
+    if tot = @stage_progress_total
+      if tot > 0 && val.is_a?(Int32)
+        cached = LapisEmbeddedCompiler.cached_units
+        compiled = val - cached
+        compiled = 0 if compiled < 0
+        force = (val == tot) || (val == 1)
+        detail = "#{val}/#{tot} modules (#{cached} cached, #{compiled} compiled)"
+        LapisEmbeddedCompiler.emit_subprogress(detail, val, tot, force: force)
+      end
+    end
+  end
+end
+
+class Crystal::MainVisitor
+  def visit(node : Call)
+    if LapisEmbeddedCompiler.tick_semantic_call!
+      LapisEmbeddedCompiler.check_cancel!
+      calls_k = LapisEmbeddedCompiler.semantic_calls // 1000
+      LapisEmbeddedCompiler.emit_subprogress("analyzing call graph (#{calls_k}k dispatches)")
+    end
+    previous_def(node)
+  end
+end
+
+class Crystal::CodeGenVisitor
+  def target_def_fun(target_def, self_type)
+    if LapisEmbeddedCompiler.tick_codegen_fun!
+      LapisEmbeddedCompiler.check_cancel!
+      LapisEmbeddedCompiler.emit_subprogress("emitting LLVM IR (#{LapisEmbeddedCompiler.codegen_funs} functions)")
+    end
+    previous_def(target_def, self_type)
+  end
+end
+
+class Crystal::Compiler::CompilationUnit
+  def compile(isolate_context = false)
+    LapisEmbeddedCompiler.check_cancel!
+    previous_def(isolate_context)
+    LapisEmbeddedCompiler.record_unit_compiled!(@reused_previous_compilation)
+  end
+end
+
 {% unless flag?(:win32) %}
   class Crystal::MacroInterpreter
     # Execute macro backticks / `system(...)` without non-blocking EventLoop or SIGCHLD channels
@@ -240,14 +306,107 @@ lib LibLapisCompilerExt
   fun lapis_ipc_wait_command(out_payload : LibC::Char**) : LibC::Int
   fun lapis_ipc_push_progress(stage_idx : LibC::Int, total_stages : LibC::Int, stage_name : LibC::Char*, elapsed_ms : Float64, heap_mb : Float64) : Void
   fun lapis_ipc_push_diag(diag_json : LibC::Char*) : Void
+  fun lapis_ipc_is_cancelled : LibC::Int
   fun lapis_ipc_complete_command(exit_code : LibC::Int) : Void
 end
 
 module LapisEmbeddedCompiler
   VERSION_BANNER = "Lapis Embedded Crystal #{Crystal::Config.version} (LLVM #{LLVM.version} + In-Process LLD)"
+  EXIT_CANCELLED = 130
+
+  class BuildCancelledError < Exception
+  end
 
   @@default_cache_dir : String = ""
   @@stdlib_src_dir : String? = nil
+
+  @@build_start_instant : Time::Instant = Time.instant
+  @@last_sub_emit_ms : Float64 = 0.0
+  @@active_stage_idx : Int32 = 1
+  @@active_total_stages : Int32 = 14
+  @@active_stage_name : String = ""
+  @@files_resolved : Int32 = 0
+  @@semantic_calls : Int64 = 0_i64
+  @@codegen_funs : Int32 = 0
+  @@cached_units : Int32 = 0
+  @@compiled_units : Int32 = 0
+
+  def self.reset_telemetry! : Nil
+    @@build_start_instant = Time.instant
+    @@last_sub_emit_ms = 0.0
+    @@active_stage_idx = 1
+    @@active_total_stages = 14
+    @@active_stage_name = ""
+    @@files_resolved = 0
+    @@semantic_calls = 0_i64
+    @@codegen_funs = 0
+    @@cached_units = 0
+    @@compiled_units = 0
+  end
+
+  def self.on_stage_enter(idx : Int32, total : Int32, name : String) : Nil
+    @@active_stage_idx = idx
+    @@active_total_stages = total
+    @@active_stage_name = name
+  end
+
+  @[AlwaysInline]
+  def self.check_cancel! : Nil
+    if LibLapisCompilerExt.lapis_ipc_is_cancelled != 0
+      raise BuildCancelledError.new("Compilation cancelled by user")
+    end
+  end
+
+  def self.inc_files_resolved!(delta : Int32 = 1) : Int32
+    @@files_resolved &+= delta
+    @@files_resolved
+  end
+
+  @[AlwaysInline]
+  def self.tick_semantic_call! : Bool
+    @@semantic_calls &+= 1
+    (@@semantic_calls & 0xFFF_i64) == 0_i64
+  end
+
+  def self.semantic_calls : Int64
+    @@semantic_calls
+  end
+
+  @[AlwaysInline]
+  def self.tick_codegen_fun! : Bool
+    @@codegen_funs &+= 1
+    (@@codegen_funs & 0x1FF) == 0
+  end
+
+  def self.codegen_funs : Int32
+    @@codegen_funs
+  end
+
+  def self.record_unit_compiled!(reused_cache : Bool) : Nil
+    if reused_cache
+      @@cached_units &+= 1
+    else
+      @@compiled_units &+= 1
+    end
+  end
+
+  def self.cached_units : Int32
+    @@cached_units
+  end
+
+  def self.compiled_units : Int32
+    @@compiled_units
+  end
+
+  def self.emit_subprogress(detail : String, sub_cur : Int32 = 0, sub_tot : Int32 = 0, force : Bool = false) : Nil
+    now_ms = (Time.instant - @@build_start_instant).total_milliseconds
+    return if !force && (now_ms - @@last_sub_emit_ms) < 75.0
+    @@last_sub_emit_ms = now_ms
+    return if @@active_stage_name.empty?
+    heap_mb = GC.stats.heap_size / 1024.0 / 1024.0
+    encoded = "#{@@active_stage_name}|sub=#{sub_cur}/#{sub_tot}|cached=#{@@cached_units}|detail=#{detail}"
+    LibLapisCompilerExt.lapis_ipc_push_progress(@@active_stage_idx, @@active_total_stages, encoded.to_unsafe, -1.0, heap_mb)
+  end
 
   struct BuildRequest
     include JSON::Serializable
@@ -337,17 +496,38 @@ module LapisEmbeddedCompiler
 
   private def self.emit_code_error(err : Crystal::CodeError, severity : String = "error") : Nil
     err.color = false
+    # Capture concise last-frame error first (avoiding multi-hundred-KB macro AST dumps
+    # that stall Godot's EditorToaster / HarfBuzz paragraph shaper on UI threads)
+    err.error_trace = false
+    concise_str = err.to_s
+
     err.error_trace = true
     frames_json = err.to_json
-    frames = JSON.parse(frames_json).as_a? || [] of JSON::Any
-    primary = frames.last? || frames.first?
+    all_frames = JSON.parse(frames_json).as_a? || [] of JSON::Any
+    primary = all_frames.last? || all_frames.first?
 
     file_str = primary.try(&.["file"]?.try(&.as_s?)) || err.true_filename
     line_num = primary.try(&.["line"]?.try(&.as_i?)) || 1
     col_num = primary.try(&.["column"]?.try(&.as_i?)) || 1
     span_sz = primary.try(&.["size"]?.try(&.as_i?)) || 0
     msg_str = primary.try(&.["message"]?.try(&.as_s?)) || err.message || "Compilation error"
-    formatted_str = err.to_s
+
+    # Keep at most the 8 innermost instantiation frames in JSON + formatted trace (<= 8 KB)
+    tail_frames = all_frames.size > 8 ? all_frames[-8..] : all_frames
+    formatted_str = String.build do |sio|
+      sio << concise_str.byte_slice(0, Math.min(concise_str.bytesize, 4096))
+      if tail_frames.size > 1
+        sio << "\n\n--- Call Trace (innermost #{tail_frames.size} of #{all_frames.size} frames) ---"
+        tail_frames.each do |fr|
+          ff = fr["file"]?.try(&.as_s?) || "?"
+          fl = fr["line"]?.try(&.as_i?) || 0
+          fm = (fr["message"]?.try(&.as_s?) || "").lines.first? || ""
+          sio << "\n  in " << ff << ':' << fl
+          sio << " — " << fm[0, Math.min(fm.size, 200)] unless fm.empty?
+        end
+      end
+    end
+    capped_frames_json = tail_frames.to_json
 
     json_str = JSON.build do |jb|
       jb.object do
@@ -356,10 +536,10 @@ module LapisEmbeddedCompiler
         jb.field "line", line_num
         jb.field "column", col_num
         jb.field "size", span_sz
-        jb.field "message", msg_str
+        jb.field "message", msg_str[0, Math.min(msg_str.size, 500)]
         jb.field "formatted", formatted_str
         jb.field "frames" do
-          jb.raw(frames_json)
+          jb.raw(capped_frames_json)
         end
       end
     end
@@ -520,7 +700,7 @@ module LapisEmbeddedCompiler
       if sdk_root.nil? || !Dir.exists?(sdk_root.not_nil!)
         (
           Dir.glob("/Library/Developer/CommandLineTools/SDKs/MacOSX*.sdk") +
-          Dir.glob("/Applications/Xcode*.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX*.sdk")
+            Dir.glob("/Applications/Xcode*.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX*.sdk")
         ).sort.reverse_each do |cand|
           if Dir.exists?(cand)
             sdk_root = cand
@@ -742,6 +922,8 @@ module LapisEmbeddedCompiler
 
   def self.execute_build(req_json : String) : Int32
     req = BuildRequest.from_json(req_json)
+    reset_telemetry!
+    check_cancel!
     ensure_vfs!(req.cache_dir)
 
     prev_cpath = ENV["CRYSTAL_PATH"]?
@@ -818,6 +1000,7 @@ module LapisEmbeddedCompiler
       elsif !req.no_codegen
         final_out = File.expand_path(req.output)
         compiler.custom_linker = ->(prog : Crystal::Program, objs : Array(String), _out_f : String, out_d : String) {
+          check_cancel!
           obj_ext = prog.codegen_target.object_extension
           resolved_objs = objs.map do |o|
             cand = (Path.new(o).absolute? || out_d.empty?) ? o : File.join(out_d, o)
@@ -829,6 +1012,7 @@ module LapisEmbeddedCompiler
               cand
             end
           end
+          emit_subprogress("linking #{resolved_objs.size} object module(s) via LLD", resolved_objs.size, resolved_objs.size, force: true)
           link_in_process(prog, resolved_objs, final_out, req)
           if compiler.emit_obj_only?
             resolved_objs.each { |ro| File.delete(ro) if File.file?(ro) && ro != final_out }
@@ -853,13 +1037,18 @@ module LapisEmbeddedCompiler
       end
 
       0
+    rescue ex : BuildCancelledError
+      EXIT_CANCELLED
     rescue ex : Crystal::CodeError
+      return EXIT_CANCELLED if LibLapisCompilerExt.lapis_ipc_is_cancelled != 0
       emit_code_error(ex, "error")
       1
     rescue ex : Crystal::CompilerError
+      return EXIT_CANCELLED if LibLapisCompilerExt.lapis_ipc_is_cancelled != 0
       emit_plain_error(ex.message || "Compiler error", req.entry, 1)
       1
     rescue ex : Exception
+      return EXIT_CANCELLED if LibLapisCompilerExt.lapis_ipc_is_cancelled != 0
       emit_plain_error("#{ex.class.name}: #{ex.message}", req.entry, 1)
       1
     ensure

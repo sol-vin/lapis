@@ -19,6 +19,7 @@
 #include "llvm/Support/CrashRecoveryContext.h"
 #include "llvm/Support/raw_ostream.h"
 
+#include <atomic>
 #include <condition_variable>
 #include <cstring>
 #include <deque>
@@ -136,6 +137,7 @@ struct EngineState {
 
   bool engine_thread_started = false;
   bool engine_ready = false;
+  bool async_active = false;
   std::string version_banner =
       "Lapis Embedded Crystal (LLVM 24 + In-Process LLD)";
 
@@ -143,6 +145,7 @@ struct EngineState {
   std::string pending_payload;
   bool cmd_done = false;
   int cmd_exit_code = 0;
+  std::atomic<bool> cancel_requested{false};
   std::deque<EngineEvent> events;
 };
 
@@ -161,6 +164,17 @@ DWORD WINAPI engine_thread_proc(LPVOID) {
 }
 #else
 void *engine_thread_proc(void *) {
+  // CRITICAL: Initialize `liblapis_compiler`'s private BoehmGC exclusively
+  // inside this dedicated 32 MB OS thread (created via raw `pthread_create`).
+  // Calling `GC_init()` on a caller thread (e.g. `libplugin.so` / Godot
+  // `GLThread`) would register that caller thread in TWO separate BoehmGC
+  // instances (`libplugin.so` GC + `liblapis_compiler.so` GC), causing an
+  // AB-BA signal suspend deadlock when both GCs collect simultaneously!
+  configure_isolated_compiler_gc_signals();
+#if defined(__ANDROID__)
+  GC_set_free_space_divisor(5);
+#endif
+  GC_init();
   lapis_compiler_engine_loop();
   return nullptr;
 }
@@ -184,22 +198,17 @@ bool ensure_engine_started() {
     }
     CloseHandle(h);
 #else
-    configure_isolated_compiler_gc_signals();
-#if defined(__ANDROID__)
-    GC_set_free_space_divisor(5);
-#endif
-    GC_init();
     pthread_attr_t attr;
     pthread_attr_init(&attr);
     pthread_attr_setstacksize(&attr, kEngineStackBytes);
     pthread_t thr;
-    int rc = GC_pthread_create(&thr, &attr, engine_thread_proc, nullptr);
+    int rc = pthread_create(&thr, &attr, engine_thread_proc, nullptr);
     pthread_attr_destroy(&attr);
     if (rc != 0) {
       st.engine_thread_started = false;
       return false;
     }
-    GC_pthread_detach(thr);
+    pthread_detach(thr);
 #endif
   }
   st.ipc_cv_caller.wait(lk, [&st] { return st.engine_ready; });
@@ -220,6 +229,7 @@ int dispatch_engine_cmd(EngineCmd cmd, const char *payload,
     st.events.clear();
     st.cmd_done = false;
     st.cmd_exit_code = 1;
+    st.cancel_requested.store(false, std::memory_order_relaxed);
     st.pending_payload = payload ? payload : "";
     st.pending_cmd = cmd;
   }
@@ -319,6 +329,10 @@ extern "C" void lapis_ipc_push_diag(const char *diag_json) {
     st.events.push_back(std::move(ev));
   }
   st.ipc_cv_caller.notify_one();
+}
+
+extern "C" int lapis_ipc_is_cancelled() {
+  return state().cancel_requested.load(std::memory_order_relaxed) ? 1 : 0;
 }
 
 extern "C" void lapis_ipc_complete_command(int exit_code) {
@@ -431,6 +445,92 @@ LAPIS_EXPORT int lapis_compiler_build(const char *request_json,
                              reinterpret_cast<LapisProgressCbFn>(progress_cb),
                              reinterpret_cast<LapisDiagCbFn>(diag_cb),
                              user_data);
+}
+
+LAPIS_EXPORT void lapis_compiler_cancel() {
+  state().cancel_requested.store(true, std::memory_order_relaxed);
+}
+
+// Non-blocking async dispatch: wakes the 32 MB compiler thread and returns
+// immediately without spawning any caller-side BoehmGC thread.
+LAPIS_EXPORT int lapis_compiler_start_build(const char *request_json) {
+  if (!request_json) {
+    return 1;
+  }
+  EngineState &st = state();
+  if (!st.caller_mutex.try_lock()) {
+    return 2; // Another build is already active
+  }
+  if (!ensure_engine_started()) {
+    st.caller_mutex.unlock();
+    return 1;
+  }
+  {
+    std::lock_guard<std::mutex> lk(st.ipc_mutex);
+    st.events.clear();
+    st.cmd_done = false;
+    st.cmd_exit_code = 1;
+    st.async_active = true;
+    st.cancel_requested.store(false, std::memory_order_relaxed);
+    st.pending_payload = request_json;
+    st.pending_cmd = kCmdBuild;
+  }
+  st.ipc_cv_engine.notify_one();
+  return 0;
+}
+
+// Non-blocking poll invoked from Godot's main thread (`_process`): drains any
+// queued stage/diagnostic events and returns 1 when finished (0 while running).
+LAPIS_EXPORT int lapis_compiler_poll(void *progress_cb, void *diag_cb,
+                                     void *user_data, int *out_exit_code) {
+  EngineState &st = state();
+  std::vector<EngineEvent> batch;
+  bool finished = false;
+  int exit_code = 1;
+  bool was_active = false;
+  {
+    std::lock_guard<std::mutex> lk(st.ipc_mutex);
+    if (!st.async_active) {
+      if (out_exit_code) {
+        *out_exit_code = st.cmd_exit_code;
+      }
+      return 1;
+    }
+    was_active = true;
+    while (!st.events.empty()) {
+      batch.push_back(std::move(st.events.front()));
+      st.events.pop_front();
+    }
+    finished = st.cmd_done;
+    exit_code = st.cmd_exit_code;
+    if (finished) {
+      st.async_active = false;
+    }
+  }
+
+  auto p_cb = reinterpret_cast<LapisProgressCbFn>(progress_cb);
+  auto d_cb = reinterpret_cast<LapisDiagCbFn>(diag_cb);
+  for (const auto &ev : batch) {
+    if (ev.is_diag) {
+      if (d_cb) {
+        d_cb(ev.text.c_str(), user_data);
+      }
+    } else {
+      if (p_cb) {
+        p_cb(ev.stage_idx, ev.total_stages, ev.text.c_str(), ev.elapsed_ms,
+             ev.heap_mb, user_data);
+      }
+    }
+  }
+
+  if (finished && was_active) {
+    if (out_exit_code) {
+      *out_exit_code = exit_code;
+    }
+    st.caller_mutex.unlock();
+    return 1;
+  }
+  return 0;
 }
 
 LAPIS_EXPORT int lapis_compiler_lld(int argc, const char **argv, char *diag_buf,

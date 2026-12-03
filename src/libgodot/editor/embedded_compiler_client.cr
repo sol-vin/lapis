@@ -35,9 +35,14 @@ require "json"
 
 module Lapis
   module EmbeddedCompiler
+    EXIT_CANCELLED = 130
+
     alias VersionFn = (-> LibC::Char*)
     alias InitFn = (LibC::Char* -> Int32)
     alias BuildFn = (LibC::Char*, Void*, Void*, Void* -> Int32)
+    alias CancelFn = (-> Void)
+    alias StartBuildFn = (LibC::Char* -> Int32)
+    alias PollFn = (Void*, Void*, Void*, Int32* -> Int32)
     alias LldFn = (Int32, LibC::Char**, LibC::Char*, Int32 -> Int32)
 
     struct DiagnosticFrame
@@ -68,14 +73,35 @@ module Lapis
       total_stages : Int32,
       stage_name : String,
       elapsed_ms : Float64,
-      heap_mb : Float64
+      heap_mb : Float64,
+      sub_current : Int32 = 0,
+      sub_total : Int32 = 0,
+      cached_units : Int32 = 0,
+      detail : String = "" do
+      def started? : Bool
+        @elapsed_ms < 0.0 && @sub_current == 0 && @detail.empty?
+      end
+
+      def completed? : Bool
+        @elapsed_ms >= 0.0
+      end
+
+      def sub_progress? : Bool
+        @elapsed_ms < 0.0 && (@sub_current > 0 || !@detail.empty?)
+      end
+    end
 
     record CompileResult,
       success : Bool,
       exit_code : Int32,
       elapsed_sec : Float64,
       diagnostics : Array(Diagnostic),
-      stages : Array(StageEvent)
+      stages : Array(StageEvent),
+      cancelled : Bool = false do
+      def cancelled? : Bool
+        @cancelled || @exit_code == EXIT_CANCELLED
+      end
+    end
 
     struct BuildSpec
       include ::JSON::Serializable
@@ -140,8 +166,16 @@ module Lapis
     @@version_fn : VersionFn? = nil
     @@init_fn : InitFn? = nil
     @@build_fn : BuildFn? = nil
+    @@cancel_fn : CancelFn? = nil
+    @@start_build_fn : StartBuildFn? = nil
+    @@poll_fn : PollFn? = nil
     @@lld_fn : LldFn? = nil
+    @@cancel_requested = Atomic(Int32).new(0)
     @@load_mutex = ::Thread::Mutex.new
+    @@poll_active : Bool = false
+    @@active_poll_start : ::Time::Instant = ::Time.instant
+    @@active_poll_ctx : BuildCallContext? = nil
+    @@active_poll_complete : Proc(CompileResult, Nil)? = nil
 
     def self.library_filename : String
       {% if flag?(:win32) %}
@@ -233,6 +267,9 @@ module Lapis
         v_ptr = Pointer(Void).null
         i_ptr = Pointer(Void).null
         b_ptr = Pointer(Void).null
+        c_ptr = Pointer(Void).null
+        sb_ptr = Pointer(Void).null
+        pl_ptr = Pointer(Void).null
         l_ptr = Pointer(Void).null
 
         {% if flag?(:win32) %}
@@ -242,6 +279,9 @@ module Lapis
           v_ptr = LibKernel32DynCompiler.get_proc_address(h, "lapis_compiler_version")
           i_ptr = LibKernel32DynCompiler.get_proc_address(h, "lapis_compiler_init")
           b_ptr = LibKernel32DynCompiler.get_proc_address(h, "lapis_compiler_build")
+          c_ptr = LibKernel32DynCompiler.get_proc_address(h, "lapis_compiler_cancel")
+          sb_ptr = LibKernel32DynCompiler.get_proc_address(h, "lapis_compiler_start_build")
+          pl_ptr = LibKernel32DynCompiler.get_proc_address(h, "lapis_compiler_poll")
           l_ptr = LibKernel32DynCompiler.get_proc_address(h, "lapis_compiler_lld")
         {% else %}
           load_target = lib_path
@@ -265,6 +305,9 @@ module Lapis
           v_ptr = LibPosixDynCompiler.dlsym(h, "lapis_compiler_version")
           i_ptr = LibPosixDynCompiler.dlsym(h, "lapis_compiler_init")
           b_ptr = LibPosixDynCompiler.dlsym(h, "lapis_compiler_build")
+          c_ptr = LibPosixDynCompiler.dlsym(h, "lapis_compiler_cancel")
+          sb_ptr = LibPosixDynCompiler.dlsym(h, "lapis_compiler_start_build")
+          pl_ptr = LibPosixDynCompiler.dlsym(h, "lapis_compiler_poll")
           l_ptr = LibPosixDynCompiler.dlsym(h, "lapis_compiler_lld")
         {% end %}
 
@@ -277,6 +320,9 @@ module Lapis
         @@version_fn = VersionFn.new(v_ptr, Pointer(Void).null) unless v_ptr.null?
         @@init_fn = InitFn.new(i_ptr, Pointer(Void).null)
         @@build_fn = BuildFn.new(b_ptr, Pointer(Void).null)
+        @@cancel_fn = CancelFn.new(c_ptr, Pointer(Void).null) unless c_ptr.null?
+        @@start_build_fn = StartBuildFn.new(sb_ptr, Pointer(Void).null) unless sb_ptr.null?
+        @@poll_fn = PollFn.new(pl_ptr, Pointer(Void).null) unless pl_ptr.null?
         @@lld_fn = LldFn.new(l_ptr, Pointer(Void).null) unless l_ptr.null?
 
         cdir = cache_dir || default_cache_dir
@@ -372,6 +418,39 @@ module Lapis
       {rc, n > 0 ? String.new(diag_buf[0, n]).strip : ""}
     end
 
+    def self.cancel : Void
+      @@cancel_requested.set(1)
+      if cfn = @@cancel_fn
+        cfn.call
+      end
+    end
+
+    def self.cancel_requested? : Bool
+      @@cancel_requested.get != 0
+    end
+
+    def self.parse_stage_event(idx : Int32, total : Int32, raw_name : String, elapsed_ms : Float64, heap_mb : Float64) : StageEvent
+      return StageEvent.new(idx, total, raw_name, elapsed_ms, heap_mb) unless raw_name.includes?('|')
+      parts = raw_name.split('|')
+      base_name = parts[0]
+      sub_cur = 0
+      sub_tot = 0
+      cached = 0
+      detail = ""
+      parts[1..].each do |seg|
+        if seg.starts_with?("sub=")
+          nums = seg[4..].split('/', 2)
+          sub_cur = nums[0]?.try(&.to_i?) || 0
+          sub_tot = nums[1]?.try(&.to_i?) || 0
+        elsif seg.starts_with?("cached=")
+          cached = seg[7..].to_i? || 0
+        elsif seg.starts_with?("detail=")
+          detail = seg[7..]
+        end
+      end
+      StageEvent.new(idx, total, base_name, elapsed_ms, heap_mb, sub_cur, sub_tot, cached, detail)
+    end
+
     def self.build(
       spec : BuildSpec,
       search_hint : String? = nil,
@@ -379,6 +458,7 @@ module Lapis
       on_diagnostic : Proc(Diagnostic, Nil)? = nil,
     ) : CompileResult
       t0 = ::Time.instant
+      @@cancel_requested.set(0)
       unless ensure_loaded!(cache_dir: spec.cache_dir, search_hint: search_hint) && (bfn = @@build_fn)
         diag = Diagnostic.from_json(%({"severity":"error","message":"Embedded liblapis_compiler could not be loaded."}))
         return CompileResult.new(false, 1, 0.0, [diag], [] of StageEvent)
@@ -392,8 +472,8 @@ module Lapis
         if !ud.null?
           c = Box(BuildCallContext).unbox(ud)
           sname = name_ptr.null? ? "" : String.new(name_ptr)
-          ev = StageEvent.new(idx, total, sname, elapsed_ms, heap_mb)
-          c.stages << ev
+          ev = Lapis::EmbeddedCompiler.parse_stage_event(idx, total, sname, elapsed_ms, heap_mb)
+          c.stages << ev unless ev.sub_progress?
           c.on_progress.try(&.call(ev))
         end
         nil
@@ -413,7 +493,95 @@ module Lapis
 
       exit_code = bfn.call(req_json.to_unsafe, prog_cb.pointer, diag_cb.pointer, boxed)
       elapsed = (::Time.instant - t0).total_seconds
-      CompileResult.new(exit_code == 0, exit_code, elapsed, ctx.diagnostics, ctx.stages)
+      was_cancelled = (exit_code == EXIT_CANCELLED) || cancel_requested?
+      effective_code = was_cancelled ? EXIT_CANCELLED : exit_code
+      CompileResult.new(exit_code == 0 && !was_cancelled, effective_code, elapsed, ctx.diagnostics, ctx.stages, was_cancelled)
+    end
+
+    # Zero-thread non-blocking dispatch + main-thread poll (`_process`):
+    # Wakes the persistent 32 MB C++ compiler thread directly without spawning any
+    # secondary Crystal/BoehmGC thread inside `plugin.dll` / `libplugin.so`.
+    def self.start_async_pollable(
+      spec : BuildSpec,
+      search_hint : String? = nil,
+      on_progress : Proc(StageEvent, Nil)? = nil,
+      on_diagnostic : Proc(Diagnostic, Nil)? = nil,
+      on_complete : Proc(CompileResult, Nil)? = nil,
+    ) : Bool
+      return false if @@poll_active
+      unless ensure_loaded!(cache_dir: spec.cache_dir, search_hint: search_hint)
+        if cb = on_complete
+          diag = Diagnostic.from_json(%({"severity":"error","message":"Embedded liblapis_compiler could not be loaded."}))
+          cb.call(CompileResult.new(false, 1, 0.0, [diag], [] of StageEvent))
+        end
+        return false
+      end
+
+      if (sfn = @@start_build_fn) && @@poll_fn
+        @@cancel_requested.set(0)
+        ctx = BuildCallContext.new(on_progress, on_diagnostic)
+        @@active_poll_start = ::Time.instant
+        @@active_poll_ctx = ctx
+        @@active_poll_complete = on_complete
+        req_json = spec.to_json
+        rc = sfn.call(req_json.to_unsafe)
+        if rc != 0
+          @@active_poll_ctx = nil
+          @@active_poll_complete = nil
+          return false
+        end
+        @@poll_active = true
+        return true
+      end
+
+      # Fallback for older `liblapis_compiler` binaries without `lapis_compiler_start_build`
+      build_async(spec, search_hint: search_hint, on_progress: on_progress, on_diagnostic: on_diagnostic, on_complete: on_complete)
+    end
+
+    # Drains any queued stage/diagnostic events on the caller's main thread without blocking.
+    def self.poll_async! : Void
+      return unless @@poll_active
+      pfn = @@poll_fn
+      ctx = @@active_poll_ctx
+      return unless pfn && ctx
+
+      boxed = Box.box(ctx)
+      prog_cb = ->(idx : Int32, total : Int32, name_ptr : LibC::Char*, elapsed_ms : Float64, heap_mb : Float64, ud : Void*) {
+        if !ud.null?
+          c = Box(BuildCallContext).unbox(ud)
+          sname = name_ptr.null? ? "" : String.new(name_ptr)
+          ev = Lapis::EmbeddedCompiler.parse_stage_event(idx, total, sname, elapsed_ms, heap_mb)
+          c.stages << ev unless ev.sub_progress?
+          c.on_progress.try(&.call(ev))
+        end
+        nil
+      }
+
+      diag_cb = ->(json_ptr : LibC::Char*, ud : Void*) {
+        if !ud.null? && !json_ptr.null?
+          c = Box(BuildCallContext).unbox(ud)
+          raw = String.new(json_ptr)
+          if d = (Diagnostic.from_json(raw) rescue nil)
+            c.diagnostics << d
+            c.on_diagnostic.try(&.call(d))
+          end
+        end
+        nil
+      }
+
+      out_exit = 1_i32
+      done_flag = pfn.call(prog_cb.pointer, diag_cb.pointer, boxed, pointerof(out_exit))
+      if done_flag != 0
+        elapsed = (::Time.instant - @@active_poll_start).total_seconds
+        complete_cb = @@active_poll_complete
+        @@poll_active = false
+        @@active_poll_ctx = nil
+        @@active_poll_complete = nil
+        was_cancelled = (out_exit == EXIT_CANCELLED) || cancel_requested?
+        effective_code = was_cancelled ? EXIT_CANCELLED : out_exit
+        res = CompileResult.new(out_exit == 0 && !was_cancelled, effective_code, elapsed, ctx.diagnostics, ctx.stages, was_cancelled)
+        complete_cb.try(&.call(res))
+      end
     end
 
     # Launches an embedded build asynchronously on a native Crystal thread so

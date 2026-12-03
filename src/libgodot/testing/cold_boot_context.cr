@@ -1,3 +1,5 @@
+require "file_utils"
+
 module Lapis
   module Test
     class ColdBootContext
@@ -80,7 +82,7 @@ module Lapis
           "--quit-after", "100",
           "--path", @sandbox_dir,
           "-s", res_script,
-          "--"
+          "--",
         ] + args
 
         out_file = File.tempfile("stdout")
@@ -97,12 +99,12 @@ module Lapis
           success = !timed_out && status.success?
           status_str = success ? "PASS" : "FAIL"
           msg = if timed_out
-            "Process timed out after 8s: #{out_str}"
-          elsif success
-            out_str.strip
-          else
-            "Process exited with code #{code}: #{out_str}"
-          end
+                  "Process timed out after 8s: #{out_str}"
+                elsif success
+                  out_str.strip
+                else
+                  "Process exited with code #{code}: #{out_str}"
+                end
           TestResult.new("ColdBoot", @test_name, success, msg, duration, status_str)
         rescue ex
           duration = (::Time.instant - start).total_milliseconds
@@ -137,12 +139,12 @@ module Lapis
           success = !timed_out && status.success?
           status_str = success ? "PASS" : "FAIL"
           msg = if timed_out
-            "Process timed out after 8s: #{out_str}"
-          elsif success
-            out_str.strip
-          else
-            "Process exited with code #{code}: #{out_str}"
-          end
+                  "Process timed out after 8s: #{out_str}"
+                elsif success
+                  out_str.strip
+                else
+                  "Process exited with code #{code}: #{out_str}"
+                end
           TestResult.new("ColdBoot", @test_name, success, msg, duration, status_str)
         rescue ex
           duration = (::Time.instant - start).total_milliseconds

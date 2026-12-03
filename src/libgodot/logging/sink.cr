@@ -187,13 +187,15 @@ module Godot
       case record.level
       when .error?
         if Bridge.api && !Bridge.api.null?
-          Bridge.error(record.message, "", record.function, record.file, record.line)
+          safe_msg = record.message.size > 480 ? (record.message[0, 480] + "...") : record.message
+          Bridge.error(safe_msg, "", record.function, record.file, record.line)
         else
           safe_puts_stderr(record.to_ansi(include_location: true))
         end
       when .warn?
         if Bridge.api && !Bridge.api.null?
-          Bridge.warning(record.message, "", record.function, record.file, record.line)
+          safe_msg = record.message.size > 480 ? (record.message[0, 480] + "...") : record.message
+          Bridge.warning(safe_msg, "", record.function, record.file, record.line)
         else
           safe_puts_stderr(record.to_ansi(include_location: true))
         end

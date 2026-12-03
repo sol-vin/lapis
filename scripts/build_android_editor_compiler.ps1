@@ -216,6 +216,9 @@ foreach ($Abi in $TargetAbis) {
     lapis_compiler_version;
     lapis_compiler_init;
     lapis_compiler_build;
+    lapis_compiler_cancel;
+    lapis_compiler_start_build;
+    lapis_compiler_poll;
     lapis_compiler_lld;
   local:
     *;

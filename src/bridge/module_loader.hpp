@@ -295,25 +295,32 @@ inline HMODULE bridge_load_library(const char *path) {
     return h;
 #elif defined(__ANDROID__) || defined(ANDROID)
     if (!path || path[0] == '\0') return nullptr;
+    char resolved_path_buf[MAX_PATH] = {0};
+    const char *eff_path = path;
+    if (path[0] != '/' && realpath(path, resolved_path_buf) != nullptr) {
+        eff_path = resolved_path_buf;
+    }
     // Shared storage (/storage/emulated/0, /sdcard, /mnt) is mounted MS_NOEXEC on Android;
     // stage into app_data_file (<cache>/lapis_exec) with 0500 permissions before dlopen.
-    bool on_external_storage = (strncmp(path, "/storage/", 9) == 0) ||
-                               (strncmp(path, "/sdcard/", 8) == 0) ||
-                               (strncmp(path, "/mnt/", 5) == 0);
+    bool on_external_storage = (strncmp(eff_path, "/storage/", 9) == 0) ||
+                               (strncmp(eff_path, "/sdcard/", 8) == 0) ||
+                               (strncmp(eff_path, "/mnt/", 5) == 0);
     if (!on_external_storage) {
-        if (strncmp(path, "/data/", 6) == 0 && bridge_file_exists(path)) {
-            chmod(path, 0500);
+        if (strncmp(eff_path, "/data/", 6) == 0 && bridge_file_exists(eff_path)) {
+            chmod(eff_path, 0500);
         }
-        void *h = dlopen(path, RTLD_NOW | RTLD_LOCAL);
+        void *h = dlopen(eff_path, RTLD_NOW | RTLD_LOCAL);
         if (h) return h;
     }
-    if (bridge_file_exists(path)) {
+    if (bridge_file_exists(eff_path)) {
         char staged_so[MAX_PATH] = {0};
-        if (bridge_stage_android_exec_so(path, staged_so, sizeof(staged_so))) {
+        if (bridge_stage_android_exec_so(eff_path, staged_so, sizeof(staged_so))) {
+            void *hExistingStaged = dlopen(staged_so, RTLD_NOLOAD | RTLD_NOW);
+            if (hExistingStaged) return hExistingStaged;
             return dlopen(staged_so, RTLD_NOW | RTLD_LOCAL);
         }
     }
-    return dlopen(path, RTLD_NOW | RTLD_LOCAL);
+    return dlopen(eff_path, RTLD_NOW | RTLD_LOCAL);
 #else
 #ifdef RTLD_DEEPBIND
     return dlopen(path, RTLD_NOW | RTLD_LOCAL | RTLD_DEEPBIND);
@@ -703,6 +710,12 @@ inline void load_crystal_game_library(GDExtensionClassLibraryPtr p_library = nul
 
             const char *p = lib_path;
             if (strncmp(p, "res://", 6) == 0) p += 6;
+#if defined(__ANDROID__) || defined(ANDROID)
+            const char *dyn_strip = strstr(p, "/dynamic_libraries/");
+            if (dyn_strip) {
+                p = dyn_strip + strlen("/dynamic_libraries");
+            }
+#endif
 
             char resolved_addon_dir[MAX_PATH] = {0};
             if (p[0] == '/' || (p[0] != '\0' && p[1] == ':')) {

@@ -808,6 +808,16 @@ HELP
           Core::ProcessRunner.run(adb, adb_prefix + ["push", "#{target_dir}/.", remote_dir])
         end
 
+        # On Android Editor, Godot's OS_Android::open_dynamic_library rewrites library_path to
+        # <cache>/dynamic_libraries/ without updating library_last_modified_time, causing any
+        # reloadable = true .gdextension to force an unsolicited reload_extension() on every
+        # NOTIFICATION_APPLICATION_FOCUS_IN (such as closing EmbeddedGodotGame). Set
+        # reloadable = false on the synced Android project copy while keeping Desktop reloadable = true!
+        Core::ProcessRunner.capture(
+          adb,
+          adb_prefix + ["shell", "for f in #{remote_dir}/addons/*/*.gdextension; do [ -f \"$f\" ] && sed -i 's/reloadable *= *true/reloadable = false/g' \"$f\"; done 2>/dev/null || true"]
+        )
+
         Core::Logger.step("AndroidEditor", "Launching Godot Android Editor on #{serial} (#{remote_dir})...")
         Core::ProcessRunner.run(adb, adb_prefix + ["shell", "am", "force-stop", "org.godotengine.editor.v4"])
         Core::ProcessRunner.run(adb, adb_prefix + ["logcat", "-c"])

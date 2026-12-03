@@ -136,6 +136,9 @@ if [ "$UNAME_S" = "Darwin" ]; then
 _lapis_compiler_version
 _lapis_compiler_init
 _lapis_compiler_build
+_lapis_compiler_cancel
+_lapis_compiler_start_build
+_lapis_compiler_poll
 _lapis_compiler_lld
 EOF
   # On macOS:
@@ -269,6 +272,9 @@ else
     lapis_compiler_version;
     lapis_compiler_init;
     lapis_compiler_build;
+    lapis_compiler_cancel;
+    lapis_compiler_start_build;
+    lapis_compiler_poll;
     lapis_compiler_lld;
   local:
     *;

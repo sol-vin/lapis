@@ -1,6 +1,7 @@
 {% unless @top_level.has_constant?(:Godot) %}
 require "./libgodot/platform"
 {% unless flag?(:wasm) || flag?(:web) %}
+  require "file_utils"
   require "./libgodot/crash_handler"
 {% end %}
 require "./libgodot/gc_safety"
@@ -226,15 +227,19 @@ def on_main_thread(&block : -> Void) : Void
   Godot.on_main_thread(&block)
 end
 
-{% unless flag?(:release) || flag?(:libgodot_addon) || flag?(:no_editor) %}
+{% unless flag?(:release) || flag?(:libgodot_addon) || flag?(:no_editor) || flag?(:wasm) || flag?(:web) || flag?(:android_export) %}
   require "./libgodot/editor/toolchain"
   require "./libgodot/editor/async_command_runner"
+  require "./editor/compile_progress_dialog"
+  require "./libgodot/editor/compile_progress_controller"
   require "./editor/benchmark_graph_control"
   require "./editor/crystal_console_dock"
   require "./editor/crystal_panel"
-  require "./editor/debugger/debugger_session_tab"
-  require "./editor/debugger/session_controller"
-  require "./editor/debugger/crystal_debugger_plugin"
+  {% unless flag?(:android) || flag?(:no_debugger) %}
+    require "./editor/debugger/debugger_session_tab"
+    require "./editor/debugger/session_controller"
+    require "./editor/debugger/crystal_debugger_plugin"
+  {% end %}
   require "./editor/script_create_dialog"
 {% end %}
 {% end %}

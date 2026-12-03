@@ -96,6 +96,7 @@ module Lapis
       call("set_custom_minimum_size", Vector2.new(0_f32, 240_f32))
 
       setup_ui
+      wire_progress_controller_mirrors
       log_info("LibGodot Crystal Hub initialized.")
       refresh_addons_list
       refresh_spec_list
@@ -104,6 +105,33 @@ module Lapis
       refresh_shards_list
       refresh_classdb_list
       refresh_log_view
+    end
+
+    private def wire_progress_controller_mirrors : Void
+      ctrl = Lapis::CompileProgressController.instance
+      ctrl.on_mirror_progress = ->(pct : Float64, stage_txt : String) : Nil {
+        return unless alive?
+        if bar = @build_progress_bar
+          bar.call("set_value", pct) rescue nil
+        end
+        if lbl = @build_stage_label
+          lbl.call("set_text", stage_txt) rescue nil
+        end
+        nil
+      }
+      ctrl.on_mirror_log = ->(kind : Symbol, msg : String) : Nil {
+        return unless alive?
+        case kind
+        when :error then log_error(msg)
+        when :warn  then log_warn(msg)
+        else             append_log(msg)
+        end
+        nil
+      }
+      ctrl.on_highlight_script = ->(fpath : String, lnum : Int32) : Nil {
+        CrystalIntegrationPlugin.highlight_diagnostic_in_script_editor(fpath, lnum)
+        nil
+      }
     end
 
     def _physics_process(delta : Float64) : Void
@@ -1392,244 +1420,25 @@ module Lapis
     # =========================================================================
 
     def on_build_game(is_release : Bool) : Void
-      if @embedded_building || AsyncCommandRunner.instance.running?
+      if CrystalIntegrationPlugin.building? || @embedded_building || AsyncCommandRunner.instance.running?
         log_warn("A Crystal build or command is already running!")
         return
       end
 
-      log_info("Starting Crystal build (#{is_release ? "Release -O3" : "Debug"})...")
-
-      # Recompile any modified addons first if option enabled
-      if @auto_recompile_addons
-        {% unless flag?(:android) %}
-          recompile_modified_addons_silent
-        {% end %}
-      end
-
-      entry = detect_project_entry
-      proj_root = Dir.current
-      if !Godot::ProjectSettings.singleton_ptr.null?
-        ps = Godot::ProjectSettings.new(Godot::ProjectSettings.singleton_ptr)
-        g_root = ps.call_str("globalize_path", "res://").gsub('\\', '/').chomp('/')
-        proj_root = g_root unless g_root.empty?
-      end
-      {% if flag?(:android) %}
-        CrystalIntegrationPlugin.ensure_android_lapis_sdk!(proj_root, scaffold_entry: true)
-      {% end %}
-
-      if ::ENV["LAPIS_DISABLE_EMBEDDED_COMPILER"]? != "1" && Lapis::EmbeddedCompiler.available?(proj_root)
-        out_lib = {% if flag?(:android) %}
-                    cache_dir = Lapis::EmbeddedCompiler.android_app_cache_dir || Dir.tempdir
-                    hot_dir = "#{cache_dir}/lapis_hot_reload"
-                    Dir.mkdir_p(hot_dir) unless Dir.exists?(hot_dir)
-                    "#{hot_dir}/libgame_#{::Time.utc.to_unix_ms}.so"
-                  {% else %}
-                    "bin/game.#{library_extension}"
-                  {% end %}
-
-        out_dir = File.dirname(out_lib)
-        Dir.mkdir_p(out_dir) unless Dir.exists?(out_dir)
-
-        cpaths = [] of String
-        ["../src", "../../src", "../../../src", "lib", "addons", "src", "#{proj_root}/lib", "#{proj_root}/addons", "#{proj_root}/src"].each do |cand|
-          if Dir.exists?(cand)
-            full_c = File.expand_path(cand)
-            cpaths << full_c unless cpaths.includes?(full_c)
-          end
-        end
-        lib_dirs = [
-          "bin",
-          "../bin",
-          "../lib",
-          "addons/crystal_integration/bin",
-          "addons/crystal_integration/lib/windows",
-          "lib/lapis/rsrc/windows/libs",
-          "bin/lib",
-          "rsrc/windows/libs",
-          "#{proj_root}/bin",
-          "#{proj_root}/bin/lib",
-          "#{proj_root}/addons/crystal_integration/bin",
-          "#{proj_root}/addons/crystal_integration/lib/windows",
-          "#{proj_root}/lib/lapis/rsrc/windows/libs",
-          "#{proj_root}/rsrc/windows/libs",
-          "/usr/share/lapis/addons/crystal_integration/bin",
-        ].select { |d| Dir.exists?(d) }.map { |d| File.expand_path(d) }
-        {% if flag?(:windows) %}
-          if cr_exe = Process.find_executable("crystal")
-            cr_p = Path.new(cr_exe)
-            [cr_p.parent.join("lib").to_s, cr_p.parent.parent.join("lib").to_s].each do |ld|
-              lib_dirs << ld if Dir.exists?(ld)
-            end
-          end
-          [
-            ::ENV["LOCALAPPDATA"]?.try { |la| File.join(la, "Programs", "Lapis", "lib") },
-            ::ENV["ProgramFiles"]?.try { |pf| File.join(pf, "Lapis", "lib") },
-            "C:/SolVinCache/tools/llvm-24-wasm/libs",
-            "C:/SolVinCache/tools/crystal/lib",
-          ].compact.each do |ld|
-            lib_dirs << ld if Dir.exists?(ld)
-          end
-        {% end %}
-
-        d_flags = [] of String
-        {% if flag?(:android) %}
-          d_flags += ["android", "android_gdextension", "no_editor", "no_debugger", "no_crash_handler", "without_mt", "without_openssl"]
-        {% elsif !flag?(:windows) %}
-          d_flags << "without_mt"
-        {% end %}
-
-        target_triple = {% if flag?(:android) && flag?(:aarch64) %}
-                          "aarch64-linux-android29"
-                        {% elsif flag?(:android) && flag?(:x86_64) %}
-                          "x86_64-linux-android29"
-                        {% else %}
-                          nil
-                        {% end %}
-
-        android_link_args : Array(String)? = nil
-        {% if flag?(:android) %}
-          android_link_args = CrystalIntegrationPlugin.build_android_game_link_args(proj_root)
-        {% end %}
-
-        emb_spec = Lapis::EmbeddedCompiler::BuildSpec.new(
-          entry: entry,
-          output: out_lib,
-          working_dir: proj_root,
-          crystal_paths: cpaths,
-          library_paths: lib_dirs.uniq,
-          target_triple: target_triple,
-          flags: d_flags,
-          link_flags: library_link_flags,
-          link_args: android_link_args,
-          release: is_release,
-          single_module: is_release || {% if flag?(:linux) && !flag?(:android) %}true{% else %}false{% end %},
-          debug: !is_release
-        )
-
-        @embedded_building = true
-        if bar = @build_progress_bar
-          bar.call("set_value", 3.0) rescue nil
-        end
-        if lbl = @build_stage_label
-          lbl.call("set_text", "Starting embedded Crystal compiler...") rescue nil
-        end
-        log_info("Executing in-process via embedded liblapis_compiler -> #{out_lib}")
-
-        launched = Lapis::EmbeddedCompiler.build_async(
-          emb_spec,
-          search_hint: proj_root,
-          on_progress: ->(ev : Lapis::EmbeddedCompiler::StageEvent) {
-            total = ev.total_stages > 0 ? ev.total_stages : 12
-            pct = ((ev.stage_index.to_f64 / total.to_f64) * 95.0).clamp(5.0, 96.0)
-            label = if ev.elapsed_ms >= 0
-                      "[#{ev.stage_index}/#{total}] #{ev.stage_name} (#{ev.elapsed_ms.round(0).to_i} ms, #{ev.heap_mb.round(1)} MB)"
-                    else
-                      "[#{ev.stage_index}/#{total}] #{ev.stage_name}..."
-                    end
-            @embedded_ui_mutex.synchronize do
-              @pending_progress_pct = pct
-              @pending_stage_text = label
-            end
-            nil
-          },
-          on_diagnostic: ->(diag : Lapis::EmbeddedCompiler::Diagnostic) {
-            msg = diag.formatted.empty? ? diag.message : diag.formatted
-            kind = diag.severity == "warning" ? :warn : :error
-            @embedded_ui_mutex.synchronize do
-              @pending_embedded_logs << {kind, msg}
-              if diag.severity != "warning" && !diag.file.empty? && diag.line > 0
-                @pending_diag_highlights << {diag.file, diag.line}
-              end
-            end
-            nil
-          },
-          on_complete: ->(res : Lapis::EmbeddedCompiler::CompileResult) {
-            ok = res.success && File.exists?(out_lib)
-            {% if flag?(:android) %}
-              if ok
-                CrystalIntegrationPlugin.finalize_android_game_build!(out_lib, proj_root)
-              end
-            {% end %}
-            err_summary = res.diagnostics.map { |d| d.formatted.empty? ? d.message : d.formatted }.join("\n\n")
-            @embedded_ui_mutex.synchronize do
-              @pending_build_done = {ok, out_lib, err_summary, res.exit_code, res.elapsed_sec}
-            end
-            nil
-          }
-        )
-        unless launched
-          @embedded_building = false
-          log_error("Failed to launch embedded compiler worker thread.")
-        end
-        return
-      end
-
-      {% if flag?(:android) %}
-        log_error("Embedded liblapis_compiler.so is required on Android Editor.")
-        return
-      {% end %}
-
-      out_lib = "bin/game.#{library_extension}"
-      link_flags = library_link_flags
-
-      args = ["build", "--link-flags", link_flags]
-      if is_release
-        args << "--release"
-      else
-        args << "--single-module"
-      end
-      args << entry
-      args << "-o"
-      args << out_lib
-
-      out_dir = File.dirname(out_lib)
-      Dir.mkdir_p(out_dir) unless Dir.exists?(out_dir)
-
-      compiler_env = CrystalIntegrationPlugin.build_compiler_env
-      log_info("Executing asynchronously: crystal #{args.join(" ")}")
-
-      started = AsyncCommandRunner.instance.run(
-        name: "Crystal Build (#{is_release ? "Release" : "Debug"})",
-        command: "crystal",
-        args: args,
-        env: compiler_env,
-        on_line: ->(line : String) {
-          if line.includes?("error") || line.includes?("Error")
-            log_error("  #{line}")
-          else
-            append_log("  [color=#ffffff]#{line}[/color]")
+      mode_str = is_release ? "Release -O3" : "Debug"
+      log_info("Starting non-blocking Crystal build (#{mode_str})...")
+      CrystalIntegrationPlugin.start_editor_build_session(
+        title: "Compiling Crystal Game (#{mode_str})",
+        is_release: is_release,
+        include_modified_addons: @auto_recompile_addons,
+        post_action: CrystalIntegrationPlugin::PostBuildAction::ReloadExtensions,
+        on_finished: ->(ok : Bool) : Nil {
+          if ok
+            log_success("Crystal game (#{mode_str}) built successfully!")
           end
           nil
         }
-      ) do |exit_code, elapsed_sec, output_str|
-        if exit_code == 0
-          log_success("Game library built successfully in #{elapsed_sec.round(2)}s -> #{out_lib}")
-          # Sync to root bin if in subfolder
-          if File.directory?("../bin")
-            begin
-              File.copy(out_lib, "../bin/#{File.basename(out_lib)}")
-              log_info("Synced binary to workspace root: ../bin/#{File.basename(out_lib)}")
-            rescue
-            end
-          end
-          addon_bin_target = "addons/crystal_integration/bin/#{File.basename(out_lib)}"
-          if File.directory?("addons/crystal_integration/bin")
-            begin
-              File.copy(out_lib, addon_bin_target)
-              log_info("Synced binary to addon: #{addon_bin_target}")
-            rescue
-            end
-          end
-          on_reload_extensions
-        else
-          log_error("Crystal build failed with exit code #{exit_code} after #{elapsed_sec.round(2)}s.")
-          CrystalIntegrationPlugin.report_build_failure("Crystal build", output_str, output_str, exit_code)
-        end
-      end
-
-      unless started
-        log_warn("Failed to launch background build process.")
-      end
+      )
     rescue ex
       log_error("Error during build: #{ex.message}")
       CrystalIntegrationPlugin.report_build_failure("Crystal build", "", "Error during build: #{ex.message}", 1)
@@ -1649,60 +1458,92 @@ module Lapis
     end
 
     def on_package_game : Void
-      log_info("Packaging standalone game executable...")
+      if CrystalIntegrationPlugin.building? || AsyncCommandRunner.instance.running?
+        log_warn("A Crystal build or command is already running!")
+        return
+      end
+
       lapis_bin = find_lapis_executable
       if !lapis_bin
         log_error("lapis toolchain not found.")
         return
       end
 
-      output_io = IO::Memory.new
-      status = Process.run(File.expand_path(lapis_bin), ["package", "game", "-p", ".", "-f"], output: output_io, error: output_io)
-      output_io.to_s.each_line { |l| append_log("  #{l}") }
-
-      if status.success?
-        log_success("Standalone package generated successfully!")
-      else
-        log_error("Packaging exited with code #{status.exit_code}.")
+      log_info("Packaging standalone game executable...")
+      task = Lapis::CompileProgressController::BuildTask.subprocess(
+        "Package Standalone Game",
+        File.expand_path(lapis_bin),
+        ["package", "game", "-p", ".", "-f"],
+        env: CrystalIntegrationPlugin.build_compiler_env
+      )
+      Lapis::CompileProgressController.instance.start_pipeline(
+        title: "Packaging Standalone Game",
+        tasks: [task],
+        show_modal: !CrystalIntegrationPlugin.headless_suppressed?
+      ) do |outcome|
+        if outcome.cancelled
+          log_warn("Standalone packaging cancelled by user.")
+        elsif outcome.success
+          log_success("Standalone package generated successfully in #{outcome.elapsed_sec.round(2)}s!")
+        else
+          log_error("Packaging exited with code #{outcome.exit_code}.")
+          CrystalIntegrationPlugin.report_build_failure("Package Standalone Game", "", outcome.error_summary, outcome.exit_code)
+        end
       end
     rescue ex
       log_error("Failed to package game: #{ex.message}")
     end
 
     def on_package_android : Void
+      if CrystalIntegrationPlugin.building? || @embedded_building || AsyncCommandRunner.instance.running?
+        log_warn("A Crystal build or command is already running!")
+        return
+      end
+
       {% if flag?(:android) %}
-        if @embedded_building
-          log_warn("An embedded Crystal build is already running!")
-          return
-        end
         proj_root = CrystalIntegrationPlugin.resolve_active_project_root
         CrystalIntegrationPlugin.ensure_android_lapis_sdk!(proj_root, scaffold_entry: true)
-        @embedded_building = true
-        @build_stage_label.try &.call("set_text", "Cross-compiling Android APK ABIs (arm64-v8a + x86_64)...")
+        entry = File.join(proj_root, "src/main.cr")
+        unless File.exists?(entry)
+          log_error("Entry file not found: #{entry}")
+          return
+        end
+        cpaths = ["#{proj_root}/lib", "#{proj_root}/addons", "#{proj_root}/src"].select { |d| Dir.exists?(d) }
+        abi_tasks = ["arm64-v8a", "x86_64"].map do |abi|
+          triple = abi == "x86_64" ? "x86_64-linux-android29" : "aarch64-linux-android29"
+          out_so = File.join(proj_root, "addons/crystal_integration/bin/android", abi, "libgame.so")
+          Dir.mkdir_p(File.dirname(out_so)) rescue nil
+          spec = Lapis::EmbeddedCompiler::BuildSpec.new(
+            entry: entry,
+            output: out_so,
+            working_dir: proj_root,
+            crystal_paths: cpaths,
+            target_triple: triple,
+            flags: ["android", "android_gdextension", "android_export", "no_editor", "no_debugger", "no_crash_handler", "without_mt", "without_openssl"],
+            release: true,
+            single_module: true,
+            debug: false
+          )
+          Lapis::CompileProgressController::BuildTask.embedded("Android Export (#{abi})", spec, search_hint: proj_root)
+        end
+
         log_info("Cross-compiling Android export binaries (arm64-v8a + x86_64) via embedded liblapis_compiler...")
-        ::Thread.new(name: "lapis-android-export-abis") do
-          t0 = ::Time.instant
-          ok = Lapis::Toolchain.run_export_build("android", proj_root, true, ["arm64-v8a", "x86_64"])
-          dt = (::Time.instant - t0).total_seconds
-          @embedded_ui_mutex.synchronize do
-            if ok
-              @pending_embedded_logs << {:info, "Built 16KB-aligned arm64-v8a & x86_64 libgame.so in #{dt.round(2)}s — ready for Project -> Export -> Android!"}
-              @pending_progress_pct = 100.0
-              @pending_stage_text = "Export ABIs ready (arm64-v8a + x86_64 built in #{dt.round(2)}s)"
-            else
-              @pending_embedded_logs << {:error, "Failed to cross-compile Android export ABIs."}
-              @pending_stage_text = "Export ABI build failed"
-            end
+        Lapis::CompileProgressController.instance.start_pipeline(
+          title: "Building Android Export ABIs (APK)",
+          tasks: abi_tasks,
+          show_modal: !CrystalIntegrationPlugin.headless_suppressed?
+        ) do |outcome|
+          if outcome.cancelled
+            log_warn("Android export ABI build cancelled by user.")
+          elsif outcome.success
+            log_success("Built 16KB-aligned arm64-v8a & x86_64 libgame.so in #{outcome.elapsed_sec.round(2)}s — ready for Project -> Export -> Android!")
+          else
+            log_error("Failed to cross-compile Android export ABIs.")
+            CrystalIntegrationPlugin.report_build_failure("Android Export ABIs", "", outcome.error_summary, outcome.exit_code)
           end
-          @embedded_building = false
         end
         return
       {% end %}
-
-      if AsyncCommandRunner.instance.running?
-        log_warn("A command (#{AsyncCommandRunner.instance.active_command_name}) is already running!")
-        return
-      end
 
       lapis_bin = find_lapis_executable
       if !lapis_bin
@@ -1712,20 +1553,24 @@ module Lapis
 
       log_info("Exporting signed Android APK (arm64-v8a, x86_64)...")
       args = Lapis::Toolchain.package_android_args(".", true)
-      AsyncCommandRunner.instance.run(
-        name: "Export Android APK",
-        command: File.expand_path(lapis_bin),
-        args: args,
-        env: CrystalIntegrationPlugin.build_compiler_env,
-        on_line: ->(line : String) {
-          append_log("  #{line}")
-          nil
-        }
-      ) do |exit_code, elapsed_sec, _output_str|
-        if exit_code == 0
-          log_success("Android APK exported & verified in #{elapsed_sec.round(2)}s!")
+      task = Lapis::CompileProgressController::BuildTask.subprocess(
+        "Export Android APK (arm64-v8a + x86_64)",
+        File.expand_path(lapis_bin),
+        args,
+        env: CrystalIntegrationPlugin.build_compiler_env
+      )
+      Lapis::CompileProgressController.instance.start_pipeline(
+        title: "Exporting Android APK",
+        tasks: [task],
+        show_modal: !CrystalIntegrationPlugin.headless_suppressed?
+      ) do |outcome|
+        if outcome.cancelled
+          log_warn("Android APK export cancelled by user.")
+        elsif outcome.success
+          log_success("Android APK exported & verified in #{outcome.elapsed_sec.round(2)}s!")
         else
-          log_error("Android APK export exited with code #{exit_code}.")
+          log_error("Android APK export exited with code #{outcome.exit_code}.")
+          CrystalIntegrationPlugin.report_build_failure("Export Android APK", "", outcome.error_summary, outcome.exit_code)
         end
       end
     rescue ex
@@ -1733,8 +1578,8 @@ module Lapis
     end
 
     def on_package_web : Void
-      if AsyncCommandRunner.instance.running?
-        log_warn("A command (#{AsyncCommandRunner.instance.active_command_name}) is already running!")
+      if CrystalIntegrationPlugin.building? || AsyncCommandRunner.instance.running?
+        log_warn("A Crystal build or command is already running!")
         return
       end
 
@@ -1746,20 +1591,24 @@ module Lapis
 
       log_info("Exporting Web (HTML5 / WASM) package...")
       args = Lapis::Toolchain.package_web_args(".", true)
-      AsyncCommandRunner.instance.run(
-        name: "Export Web (HTML5)",
-        command: File.expand_path(lapis_bin),
-        args: args,
-        env: CrystalIntegrationPlugin.build_compiler_env,
-        on_line: ->(line : String) {
-          append_log("  #{line}")
-          nil
-        }
-      ) do |exit_code, elapsed_sec, _output_str|
-        if exit_code == 0
-          log_success("Web (HTML5) package exported in #{elapsed_sec.round(2)}s!")
+      task = Lapis::CompileProgressController::BuildTask.subprocess(
+        "Export Web (HTML5 / WASM)",
+        File.expand_path(lapis_bin),
+        args,
+        env: CrystalIntegrationPlugin.build_compiler_env
+      )
+      Lapis::CompileProgressController.instance.start_pipeline(
+        title: "Exporting Web (HTML5 / WASM)",
+        tasks: [task],
+        show_modal: !CrystalIntegrationPlugin.headless_suppressed?
+      ) do |outcome|
+        if outcome.cancelled
+          log_warn("Web export cancelled by user.")
+        elsif outcome.success
+          log_success("Web (HTML5) package exported in #{outcome.elapsed_sec.round(2)}s!")
         else
-          log_error("Web export exited with code #{exit_code}.")
+          log_error("Web export exited with code #{outcome.exit_code}.")
+          CrystalIntegrationPlugin.report_build_failure("Export Web (HTML5)", "", outcome.error_summary, outcome.exit_code)
         end
       end
     rescue ex
@@ -1945,64 +1794,23 @@ module Lapis
     end
 
     def on_recompile_all_addons : Void
-      {% if flag?(:android) %}
-        proj_root = CrystalIntegrationPlugin.resolve_active_project_root
-        addons_dir = "#{proj_root}/addons"
-        return unless Dir.exists?(addons_dir)
-        abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
-        triple = {% if flag?(:aarch64) %}"aarch64-linux-android29"{% else %}"x86_64-linux-android29"{% end %}
-        cpaths = ["#{proj_root}/lib", "#{proj_root}/addons", "#{proj_root}/src"].select { |d| Dir.exists?(d) }
-        rebuilt = 0
-        Dir.children(addons_dir).each do |entry|
-          next if entry == "crystal_integration"
-          next if Dir.glob("#{addons_dir}/#{entry}/*.gdextension").empty?
-          main_cr = "#{addons_dir}/#{entry}/src/main.cr"
-          next unless File.exists?(main_cr)
-          out_so = "#{addons_dir}/#{entry}/bin/android/#{abi_sub}/lib#{entry}.so"
-          Dir.mkdir_p(File.dirname(out_so)) rescue nil
-          spec = Lapis::EmbeddedCompiler::BuildSpec.new(
-            entry: main_cr,
-            output: out_so,
-            working_dir: proj_root,
-            crystal_paths: cpaths,
-            target_triple: triple,
-            flags: ["android", "android_gdextension", "libgodot_addon", "no_debugger", "no_crash_handler", "without_mt", "without_openssl"],
-            link_args: CrystalIntegrationPlugin.build_android_game_link_args(proj_root),
-            release: false,
-            single_module: false,
-            debug: true
-          )
-          res = Lapis::EmbeddedCompiler.build(spec, search_hint: proj_root)
-          if res.success
-            rebuilt += 1
-            log_success("Compiled Android addon '#{entry}' -> #{out_so}")
-          else
-            log_error("Failed compiling addon '#{entry}'")
+      if CrystalIntegrationPlugin.building? || AsyncCommandRunner.instance.running?
+        log_warn("A Crystal build or command is already running!")
+        return
+      end
+
+      log_info("Recompiling all Crystal source addons...")
+      CrystalIntegrationPlugin.start_addon_recompile_session(
+        force_all: true,
+        reload_on_success: true,
+        on_finished: ->(ok : Bool) : Nil {
+          refresh_addons_list if alive?
+          if ok
+            log_success("Addon recompilation finished cleanly.")
           end
-        end
-        refresh_addons_list
-        on_reload_extensions if rebuilt > 0
-        return
-      {% end %}
-
-      log_info("Recompiling all recompilable addons...")
-      lapis_bin = find_lapis_executable
-      if !lapis_bin
-        log_error("lapis toolchain not found.")
-        return
-      end
-
-      output_io = IO::Memory.new
-      status = Process.run(File.expand_path(lapis_bin), ["build", "addons"], output: output_io, error: output_io)
-      output_io.to_s.each_line { |l| append_log("  #{l}") }
-
-      if status.success?
-        log_success("Addon recompilation finished cleanly.")
-        refresh_addons_list
-        on_reload_extensions
-      else
-        log_error("Addon recompilation exited with code #{status.exit_code}.")
-      end
+          nil
+        }
+      )
     rescue ex
       log_error("Failed to recompile addons: #{ex.message}")
     end

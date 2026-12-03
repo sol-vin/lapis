@@ -70,13 +70,15 @@ module Godot
     alias Format = ::Time::Format
     alias Location = ::Time::Location
 
+    @@monotonic_origin : ::Time::Instant = ::Time.instant
+
     def self.instant : ::Time::Instant
       ::Time.instant
     end
 
     @[Deprecated("Use Time.instant instead.")]
     def self.monotonic : ::Time::Span
-      ::Time.monotonic
+      ::Time.instant - @@monotonic_origin
     end
 
     def self.utc : ::Time
