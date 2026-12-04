@@ -3450,6 +3450,10 @@ jobs:
 
           touch "_gh_pages/.nojekyll"
 
+          # Deduplicate repeated 250-480 KB `<div class="types-list">` sidebars across all HTML pages
+          # so the entire multi-version Pages site stays ~70 MB uncompressed (well under the 1 GB limit).
+          python3 scripts/dedupe_crystal_docs_sidebar.py _gh_pages
+
           # 3. Generate versions.json manifest of all deployed version directories
           (
             cd _gh_pages
