@@ -68,7 +68,7 @@ module Lapis
       &on_finish : Int32, Float64, String -> Nil
     ) : Bool
       finish_cb = on_finish
-      {% if flag?(:android) %}
+      {% if flag?(:android) || flag?(:wasm) %}
         return false
       {% else %}
         @mutex.synchronize do
@@ -188,7 +188,7 @@ module Lapis
             Process.run("taskkill", ["/F", "/T", "/PID", pid.to_s], output: Process::Redirect::Close, error: Process::Redirect::Close) rescue nil
           end
           proc.terminate rescue nil
-        {% elsif !flag?(:android) %}
+        {% elsif !flag?(:android) && !flag?(:wasm) %}
           proc.terminate(graceful: false) rescue (proc.terminate rescue nil)
         {% end %}
       end
@@ -196,7 +196,9 @@ module Lapis
 
     # Drains all queued output events and dispatches callbacks on the calling thread (Godot main thread).
     def poll : Void
-      Fiber.yield
+      {% unless flag?(:wasm) %}
+        Fiber.yield
+      {% end %}
       events_to_process = [] of Event
       @mutex.synchronize do
         return if @queue.empty?

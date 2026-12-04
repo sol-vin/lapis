@@ -221,7 +221,8 @@ module Lapis
       end
 
       first = tasks[0]
-      backend_desc = first.kind.embedded? ? "Backend: Embedded LLVM 24 + In-Process LLD (32 MB thread)" : "Backend: Crystal CLI Subprocess"
+      embedded_label = {% if flag?(:web_editor) %}"Backend: WebWorker LLVM 24 + In-Process wasm-ld (lapis_compiler.wasm)"{% else %}"Backend: Embedded LLVM 24 + In-Process LLD (32 MB thread)"{% end %}
+      backend_desc = first.kind.embedded? ? embedded_label : "Backend: Crystal CLI Subprocess"
       step_subtitle = format_step_subtitle(0, tasks.size, first)
 
       if show_modal

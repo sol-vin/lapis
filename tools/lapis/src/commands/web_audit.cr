@@ -339,19 +339,21 @@ module Lapis
 
     module WebServer
       MIME_TYPES = {
-        ".html" => "text/html; charset=utf-8",
-        ".js"   => "application/javascript; charset=utf-8",
-        ".mjs"  => "application/javascript; charset=utf-8",
-        ".wasm" => "application/wasm",
-        ".pck"  => "application/octet-stream",
-        ".json" => "application/json; charset=utf-8",
-        ".png"  => "image/png",
-        ".svg"  => "image/svg+xml",
-        ".ico"  => "image/x-icon",
-        ".css"  => "text/css; charset=utf-8",
-        ".ogg"  => "audio/ogg",
-        ".mp3"  => "audio/mpeg",
-        ".wav"  => "audio/wav",
+        ".html"  => "text/html; charset=utf-8",
+        ".js"    => "application/javascript; charset=utf-8",
+        ".mjs"   => "application/javascript; charset=utf-8",
+        ".wasm"  => "application/wasm",
+        ".pck"   => "application/octet-stream",
+        ".zip"   => "application/zip",
+        ".woff2" => "font/woff2",
+        ".json"  => "application/json; charset=utf-8",
+        ".png"   => "image/png",
+        ".svg"   => "image/svg+xml",
+        ".ico"   => "image/x-icon",
+        ".css"   => "text/css; charset=utf-8",
+        ".ogg"   => "audio/ogg",
+        ".mp3"   => "audio/mpeg",
+        ".wav"   => "audio/wav",
       }
 
       def self.detect_lan_ip : String?
@@ -390,13 +392,27 @@ module Lapis
           end
 
           if !full.starts_with?(base_expanded) || !File.file?(full)
+            ctx.response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
             ctx.response.status = HTTP::Status::NOT_FOUND
             ctx.response.content_type = "text/plain; charset=utf-8"
             ctx.response.print("404 Not Found: #{req_path}")
           else
             ext = Path.new(full).extension.downcase
+            info = File.info(full)
+            fsize = info.size
+            etag = "W/\"#{fsize}-#{info.modification_time.to_unix}\""
+            if [".wasm", ".zip", ".woff2", ".png", ".svg", ".ico"].includes?(ext)
+              ctx.response.headers["Cache-Control"] = "public, max-age=0, must-revalidate"
+              ctx.response.headers["ETag"] = etag
+              if ctx.request.headers["If-None-Match"]? == etag
+                ctx.response.status = HTTP::Status::NOT_MODIFIED
+                next
+              end
+            else
+              ctx.response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+            end
             ctx.response.content_type = MIME_TYPES[ext]? || "application/octet-stream"
-            ctx.response.content_length = File.size(full)
+            ctx.response.content_length = fsize
             if ctx.request.method != "HEAD"
               File.open(full, "rb") do |io|
                 IO.copy(io, ctx.response)
@@ -414,6 +430,172 @@ module Lapis
         puts "  Isolation : #{coop_coep ? "COOP/COEP enabled (SharedArrayBuffer ready)" : "Standard zero-header mode (nothreads)"}"
         puts "  Press Ctrl+C to stop.\n"
         STDOUT.flush
+        server.listen
+        0
+      end
+
+      def self.collect_companion_project_files(project_dir : Path) : Array(String)
+        files = [] of String
+        root_norm = project_dir.expand.to_s.gsub('\\', '/').rstrip('/')
+        walk = uninitialized Proc(String, String, Nil)
+        walk = ->(abs_dir : String, rel_prefix : String) : Nil do
+          return unless Dir.exists?(abs_dir)
+          Dir.each_child(abs_dir) do |entry|
+            next if entry == "." || entry == ".." || entry == ".git" || entry == "dist" || entry == "log" || entry == ".crystal_cache"
+            if rel_prefix.empty? && entry == ".godot"
+              next
+            end
+            full_p = "#{abs_dir}/#{entry}"
+            rel_p = rel_prefix.empty? ? entry : "#{rel_prefix}/#{entry}"
+            # Skip desktop/android native binaries & bulky embedded archives when seeding Web Editor IDBFS
+            if rel_p.starts_with?("addons/crystal_integration/bin/")
+              if rel_p != "addons/crystal_integration/bin/web" && !rel_p.starts_with?("addons/crystal_integration/bin/web/")
+                next
+              end
+              if entry == "libplugin.wasm" || entry.starts_with?("lapis_compiler.")
+                next
+              end
+            end
+            if rel_p == "addons/crystal_integration/rsrc" || rel_p.starts_with?("bin/windows") || rel_p.starts_with?("bin/android") ||
+               rel_p == "lib/lapis" || rel_p == "lib/cradare2" || rel_p == "bin"
+              next
+            end
+            if Dir.exists?(full_p)
+              walk.call(full_p, rel_p)
+            else
+              ext = Path.new(entry).extension.downcase
+              next if [".dll", ".so", ".dylib", ".pdb", ".exe", ".apk", ".aab", ".o", ".a", ".bc"].includes?(ext)
+              files << rel_p
+            end
+          end
+        end
+        walk.call(root_norm, "")
+        files.sort!
+        files
+      end
+
+      def self.serve_web_editor(
+        editor_dir : Path,
+        project_dir : Path? = nil,
+        host : String = "0.0.0.0",
+        port : Int32 = 8090,
+        quit_after : Int32? = nil,
+      ) : Int32
+        unless Dir.exists?(editor_dir) && File.exists?(editor_dir.join("godot.editor.html"))
+          Core::Logger.error("Godot Crystal Web Editor bundle not found at #{editor_dir}/godot.editor.html.")
+          return 1
+        end
+
+        base_expanded = editor_dir.expand.to_s.gsub('\\', '/').rstrip('/')
+        proj_expanded = project_dir.try { |pd| pd.expand.to_s.gsub('\\', '/').rstrip('/') }
+        proj_slug = project_dir.try(&.basename) || "project"
+
+        server = HTTP::Server.new do |ctx|
+          req_path = URI.decode(ctx.request.path)
+          ctx.response.headers["Access-Control-Allow-Origin"] = "*"
+          host_hdr = ctx.request.headers["Host"]?.to_s.downcase
+          is_secure_or_loopback = host_hdr.starts_with?("localhost") ||
+                                  host_hdr.starts_with?("127.0.0.1") ||
+                                  host_hdr.starts_with?("[::1]") ||
+                                  ctx.request.headers["X-Forwarded-Proto"]?.to_s.downcase == "https"
+          if is_secure_or_loopback
+            ctx.response.headers["Cross-Origin-Opener-Policy"] = "same-origin"
+            ctx.response.headers["Cross-Origin-Embedder-Policy"] = "require-corp"
+          end
+
+          if req_path == "/__lapis/project-manifest" && proj_expanded
+            ctx.response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+            manifest_files = collect_companion_project_files(Path.new(proj_expanded))
+            ctx.response.content_type = "application/json; charset=utf-8"
+            ctx.response.print({
+              "slug"  => proj_slug,
+              "files" => manifest_files,
+            }.to_json)
+            next
+          elsif req_path == "/__lapis/project-file" && proj_expanded
+            ctx.response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+            rel_q = ctx.request.query_params["path"]?.to_s.gsub('\\', '/').lstrip('/')
+            cand = Path.new(proj_expanded, rel_q).expand.to_s.gsub('\\', '/')
+            if rel_q.empty? || rel_q.includes?("..") || !cand.starts_with?(proj_expanded + "/") || !File.file?(cand)
+              ctx.response.status = HTTP::Status::NOT_FOUND
+              ctx.response.print("Not found")
+            else
+              ext = Path.new(cand).extension.downcase
+              ctx.response.content_type = MIME_TYPES[ext]? || "application/octet-stream"
+              ctx.response.content_length = File.size(cand)
+              File.open(cand, "rb") { |io| IO.copy(io, ctx.response) }
+            end
+            next
+          elsif req_path == "/__lapis/sync-file" && ctx.request.method == "POST" && proj_expanded
+            rel_q = ctx.request.query_params["path"]?.to_s.gsub('\\', '/').lstrip('/')
+            cand = Path.new(proj_expanded, rel_q).expand.to_s.gsub('\\', '/')
+            if rel_q.empty? || rel_q.includes?("..") || !cand.starts_with?(proj_expanded + "/")
+              ctx.response.status = HTTP::Status::BAD_REQUEST
+              ctx.response.print("Invalid path")
+            else
+              FileUtils.mkdir_p(File.dirname(cand))
+              if body = ctx.request.body
+                File.open(cand, "wb") { |out_f| IO.copy(body, out_f) }
+              end
+              ctx.response.content_type = "application/json; charset=utf-8"
+              ctx.response.print(%({"ok":true}))
+            end
+            next
+          end
+
+          req_path = "/godot.editor.html" if req_path == "/" || req_path.empty? || req_path == "/index.html"
+          rel = req_path.lstrip('/')
+          full = Path.new(base_expanded, rel).expand.to_s.gsub('\\', '/')
+
+          if !full.starts_with?(base_expanded) || !File.file?(full)
+            ctx.response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+            ctx.response.status = HTTP::Status::NOT_FOUND
+            ctx.response.content_type = "text/plain; charset=utf-8"
+            ctx.response.print("404 Not Found: #{req_path}")
+          else
+            ext = Path.new(full).extension.downcase
+            info = File.info(full)
+            fsize = info.size
+            etag = "W/\"#{fsize}-#{info.modification_time.to_unix}\""
+            if [".wasm", ".zip", ".woff2", ".png", ".svg", ".ico"].includes?(ext)
+              ctx.response.headers["Cache-Control"] = "public, max-age=0, must-revalidate"
+              ctx.response.headers["ETag"] = etag
+              if ctx.request.headers["If-None-Match"]? == etag
+                ctx.response.status = HTTP::Status::NOT_MODIFIED
+                next
+              end
+            else
+              ctx.response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+            end
+            ctx.response.content_type = MIME_TYPES[ext]? || "application/octet-stream"
+            ctx.response.content_length = fsize
+            if ctx.request.method != "HEAD"
+              File.open(full, "rb") { |io| IO.copy(io, ctx.response) }
+            end
+          end
+        end
+
+        address = server.bind_tcp(host, port)
+        query_suffix = proj_expanded ? "?project=#{URI.encode_www_form(proj_slug)}" : ""
+        Core::Logger.step("WebEditor", "Serving Godot Crystal Web Editor from #{editor_dir}")
+        puts "  Editor URL : \e[1;36mhttp://localhost:#{address.port}/#{query_suffix}\e[0m"
+        if lan = detect_lan_ip
+          puts "  LAN URL    : \e[1;32mhttp://#{lan}:#{address.port}/#{query_suffix}\e[0m"
+        end
+        if proj_expanded
+          puts "  Project    : #{proj_expanded} (auto-seeded & bidirectional sync enabled)"
+        end
+        puts "  Isolation  : COOP/COEP enabled (SharedArrayBuffer + In-Browser Crystal Compiler Worker ready)"
+        puts "  Press Ctrl+C to stop.\n"
+        STDOUT.flush
+
+        if qa = quit_after
+          spawn do
+            sleep qa.seconds
+            server.close rescue nil
+          end
+        end
+
         server.listen
         0
       end

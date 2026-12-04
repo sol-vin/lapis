@@ -38,11 +38,46 @@ end
     end
   end
 
-  lib LibPosixPopen
-    fun popen(command : LibC::Char*, mode : LibC::Char*) : Void*
-    fun fread(ptr : Void*, size : LibC::SizeT, nmemb : LibC::SizeT, stream : Void*) : LibC::SizeT
-    fun pclose(stream : Void*) : LibC::Int
-  end
+  {% if flag?(:wasm) %}
+    # Emscripten MEMFS inside an isolated single-threaded WebWorker needs no OS file locks
+    # or POSIX chmod/chown syscalls (which raise NotImplementedError in Crystal's WASI layer).
+    module Crystal::System::FileDescriptor
+      private def system_lock(blocking : Bool, exclusive : Bool) : Nil
+      end
+
+      private def system_unlock : Nil
+      end
+    end
+
+    module Crystal::System::File
+      def self.chmod(path, mode) : Nil
+      end
+
+      def self.chown(path, uid : Int, gid : Int, follow_symlinks) : Nil
+      end
+
+      private def system_chown(uid : Int, gid : Int) : Nil
+      end
+    end
+
+    module Crystal::System::Path
+      def self.home : String
+        ENV["HOME"]? || "/home/web_user"
+      end
+    end
+
+    struct Crystal::System::Process
+      def self.times
+        ::Process::Tms.new(0.0, 0.0, 0.0, 0.0)
+      end
+    end
+  {% else %}
+    lib LibPosixPopen
+      fun popen(command : LibC::Char*, mode : LibC::Char*) : Void*
+      fun fread(ptr : Void*, size : LibC::SizeT, nmemb : LibC::SizeT, stream : Void*) : LibC::SizeT
+      fun pclose(stream : Void*) : LibC::Int
+    end
+  {% end %}
 {% end %}
 
 module Crystal::Config
@@ -138,6 +173,249 @@ class Crystal::CodeGenVisitor
     end
     previous_def(target_def, self_type)
   end
+
+  {% if flag?(:wasm) %}
+    # Iterative worklist for non-closure function body emission so Stage 12 (`Codegen (crystal)`)
+    # stays at O(single-AST-depth) instead of recursing O(call-graph-depth) across browser V8's
+    # ~1 MB WebWorker native execution call stack.
+    private record DeferredFunBody,
+      mangled_name : String,
+      target_def : Def,
+      self_type : Type,
+      fun_module_info : ModuleInfo,
+      typed_fun : LLVMTypedFunction,
+      args : Array(Arg)
+
+    @lapis_codegen_depth : Int32 = 0
+    @lapis_deferred_bodies : Deque(DeferredFunBody)? = nil
+
+    private def lapis_deferred_queue : Deque(DeferredFunBody)
+      @lapis_deferred_bodies ||= Deque(DeferredFunBody).new
+    end
+
+    def codegen_fun(mangled_name, target_def, self_type, is_exported_fun = false, fun_module_info = type_module(self_type), is_fun_literal = false, is_closure = false)
+      can_defer = !is_closure && !is_fun_literal && !is_exported_fun && !target_def.is_a?(External)
+      if can_defer && @lapis_codegen_depth > 0
+        old_position = insert_block
+        old_llvm_mod = @llvm_mod
+        old_llvm_context = @llvm_context
+        old_llvm_typer = @llvm_typer
+        old_builder = self.builder
+        old_debug_location = @current_debug_location
+        old_fun = context.fun
+
+        typed_res = with_cloned_context do
+          context.type = self_type
+          context.vars = LLVMVars.new
+          context.block_context = nil
+
+          @llvm_mod = fun_module_info.mod
+          @llvm_context = @llvm_mod.context
+          @llvm_typer = fun_module_info.typer
+          @builder = fun_module_info.builder
+
+          args = codegen_fun_signature(mangled_name, target_def, self_type, false, false)
+          tf = LLVMTypedFunction.new(context.fun_type, context.fun)
+          lapis_deferred_queue << DeferredFunBody.new(mangled_name, target_def, self_type, fun_module_info, tf, args)
+          tf
+        end
+
+        @last = llvm_nil
+        @llvm_mod = old_llvm_mod
+        @llvm_context = old_llvm_context
+        @llvm_typer = old_llvm_typer
+        @builder = old_builder
+        position_at_end old_position
+
+        if @debug.line_numbers?
+          if old_debug_location
+            new_fun = context.fun
+            context.fun = old_fun
+            set_current_debug_location(old_debug_location)
+            context.fun = new_fun
+          else
+            clear_current_debug_location
+          end
+        end
+
+        return typed_res
+      end
+
+      @lapis_codegen_depth += 1
+      res = begin
+        previous_def(mangled_name, target_def, self_type, is_exported_fun, fun_module_info, is_fun_literal, is_closure)
+      ensure
+        @lapis_codegen_depth -= 1
+      end
+
+      if @lapis_codegen_depth == 0
+        lapis_drain_deferred_bodies!
+      end
+      res
+    end
+
+    private def lapis_drain_deferred_bodies! : Nil
+      q = @lapis_deferred_bodies
+      return unless q && !q.empty?
+
+      saved_last = @last
+      saved_sret = @sret_value
+      @lapis_codegen_depth += 1
+      begin
+        while job = q.shift?
+          lapis_emit_deferred_body(job)
+        end
+      ensure
+        @lapis_codegen_depth -= 1
+        @last = saved_last
+        @sret_value = saved_sret
+      end
+    end
+
+    private def lapis_emit_deferred_body(job : DeferredFunBody) : Nil
+      mangled_name = job.mangled_name
+      target_def = job.target_def
+      self_type = job.self_type
+      fun_module_info = job.fun_module_info
+      args = job.args
+
+      old_position = insert_block
+      old_entry_block = @entry_block
+      old_alloca_block = @alloca_block
+      old_ensure_exception_handlers = @ensure_exception_handlers
+      old_rescue_block = @rescue_block
+      old_catch_pad = @catch_pad
+      old_llvm_mod = @llvm_mod
+      old_llvm_context = @llvm_context
+      old_llvm_typer = @llvm_typer
+      old_builder = self.builder
+      old_debug_location = @current_debug_location
+      old_fun = context.fun
+      old_needs_value = @needs_value
+
+      with_cloned_context do
+        context.type = self_type
+        context.vars = LLVMVars.new
+        context.block_context = nil
+        context.fun = job.typed_fun.func
+        context.fun_type = job.typed_fun.type
+
+        @llvm_mod = fun_module_info.mod
+        @llvm_context = @llvm_mod.context
+        @llvm_typer = fun_module_info.typer
+        @builder = fun_module_info.builder
+
+        @ensure_exception_handlers = nil
+        @rescue_block = nil
+        @catch_pad = nil
+        @needs_value = true
+
+        if @debug.variables?
+          context.fun_debug_params.clear
+          if context.fun
+            context.add_fun_debug_param(get_debug_type(target_def.type))
+            args.each do |arg|
+              context.add_fun_debug_param(get_debug_type(arg.type))
+            end
+          end
+        end
+
+        emit_def_debug_metadata target_def unless @debug.none?
+        set_current_debug_location target_def if @debug.line_numbers?
+
+        {% if LibLLVM::IS_LT_150 %}
+          context.fun.add_attribute LLVM::Attribute::UWTable
+        {% else %}
+          context.fun.add_attribute LLVM::Attribute::UWTable, value: @program.codegen_target.aarch64? ? LLVM::UWTableKind::Sync : LLVM::UWTableKind::Async
+        {% end %}
+
+        if @frame_pointers.always?
+          context.fun.add_attribute "frame-pointer", value: "all"
+        elsif @program.codegen_target.macos? || @program.codegen_target.solaris?
+          context.fun.add_target_dependent_attribute "frame-pointer", "all"
+        elsif @frame_pointers.non_leaf?
+          context.fun.add_attribute "frame-pointer", value: "non-leaf"
+        end
+
+        if location = target_def.location.try(&.expanded_location)
+          context.fun.add_attribute "crystal-def", value: "#{location} #{target_def.name}"
+        else
+          context.fun.add_attribute "crystal-def", value: mangled_name
+        end
+
+        new_entry_block
+        context.reset_closure
+
+        if self_type.passed_as_self?
+          context.vars["self"] = LLVMVar.new(context.fun.params.first, self_type, true)
+        end
+
+        set_current_debug_location target_def if @debug.line_numbers?
+        alloca_vars target_def.vars, target_def, args, context.closure_parent_context
+
+        create_local_copy_of_fun_args(target_def, self_type, args, false, false)
+
+        if @debug.variables? && !target_def.naked?
+          in_alloca_block do
+            location = target_def.location
+            context.vars.each do |name, var|
+              next if var.debug_variable_created
+
+              if name == "self"
+                declare_debug_for_function_argument(name, var.type, 1, var.pointer, location)
+              elsif args.none? { |arg| arg.name == name }
+                declare_variable(name, var.type, var.pointer, location, alloca_block)
+              end
+            end
+          end
+        end
+
+        context.return_type = target_def.type?
+        context.return_phi = nil
+
+        body = target_def.body
+        if body.is_a?(Primitive)
+          primitive_params = context.fun.params.to_a
+          if args.first.type.is_a?(PrimitiveType)
+            primitive_params[0] = load(llvm_type(args.first.type), primitive_params[0])
+          end
+          codegen_primitive(nil, body, target_def, primitive_params)
+        else
+          accept target_def.body
+        end
+
+        set_epilogue_debug_location target_def.body if @debug.line_numbers?
+        codegen_return target_def.body.type?, target_def
+
+        br_from_alloca_to_entry
+      end
+
+      @last = llvm_nil
+      @llvm_mod = old_llvm_mod
+      @llvm_context = old_llvm_context
+      @llvm_typer = old_llvm_typer
+      @builder = old_builder
+      position_at_end old_position
+
+      @ensure_exception_handlers = old_ensure_exception_handlers
+      @rescue_block = old_rescue_block
+      @catch_pad = old_catch_pad
+      @entry_block = old_entry_block
+      @alloca_block = old_alloca_block
+      @needs_value = old_needs_value
+
+      if @debug.line_numbers?
+        if old_debug_location
+          new_fun = context.fun
+          context.fun = old_fun
+          set_current_debug_location(old_debug_location)
+          context.fun = new_fun
+        else
+          clear_current_debug_location
+        end
+      end
+    end
+  {% end %}
 end
 
 class Crystal::Compiler::CompilationUnit
@@ -198,31 +476,35 @@ end
         end
       end
 
-      fp = LibPosixPopen.popen(cmd.to_unsafe, "r")
-      if fp.null?
-        node.raise "error executing command: #{cmd}: popen failed"
-      end
-
-      out_str = String.build do |io|
-        buf = uninitialized UInt8[4096]
-        loop do
-          n = LibPosixPopen.fread(buf.to_unsafe.as(Void*), 1, buf.size, fp)
-          break if n == 0
-          io.write(Slice.new(buf.to_unsafe, n))
+      {% if flag?(:wasm) %}
+        node.raise "error executing command: #{cmd}: external command execution is not supported in WebAssembly"
+      {% else %}
+        fp = LibPosixPopen.popen(cmd.to_unsafe, "r")
+        if fp.null?
+          node.raise "error executing command: #{cmd}: popen failed"
         end
-      end
-      raw_status = LibPosixPopen.pclose(fp)
-      # Note: on POSIX, non-zero child exit codes return positive wait status (e.g. 256 for exit 1);
-      # pclose returns -1 only when waitpid fails with ECHILD because the host SIGCHLD handler reaped it.
-      exit_ok = (raw_status == 0) || (raw_status == -1)
-      if exit_ok
-        @last = MacroId.new(out_str)
-      elsif out_str.empty?
-        node.raise "error executing command: #{cmd}, got exit status #{raw_status}"
-      else
-        node.raise "error executing command: #{cmd}, got exit status #{raw_status}:\n\n#{out_str}\n"
-      end
-      @last
+
+        out_str = String.build do |io|
+          buf = uninitialized UInt8[4096]
+          loop do
+            n = LibPosixPopen.fread(buf.to_unsafe.as(Void*), 1, buf.size, fp)
+            break if n == 0
+            io.write(Slice.new(buf.to_unsafe, n))
+          end
+        end
+        raw_status = LibPosixPopen.pclose(fp)
+        # Note: on POSIX, non-zero child exit codes return positive wait status (e.g. 256 for exit 1);
+        # pclose returns -1 only when waitpid fails with ECHILD because the host SIGCHLD handler reaped it.
+        exit_ok = (raw_status == 0) || (raw_status == -1)
+        if exit_ok
+          @last = MacroId.new(out_str)
+        elsif out_str.empty?
+          node.raise "error executing command: #{cmd}, got exit status #{raw_status}"
+        else
+          node.raise "error executing command: #{cmd}, got exit status #{raw_status}:\n\n#{out_str}\n"
+        end
+        @last
+      {% end %}
     end
   end
 {% end %}
@@ -429,6 +711,8 @@ module LapisEmbeddedCompiler
     property emit_obj_only : Bool = false
     property debug : Bool = true
     property n_threads : Int32 = 1
+    property wasm_side_module : Bool = false
+    property web_link_kit_dir : String? = nil
   end
 
   def self.ensure_vfs!(cache_dir : String? = nil) : Nil
@@ -456,7 +740,7 @@ module LapisEmbeddedCompiler
 
     # On Android, `/tmp` does not exist on the read-only rootfs; point TMPDIR/TMP
     # inside `resolved_cache/tmp` so both Crystal `Dir.tempdir` and LLVM temp files succeed.
-    {% if flag?(:android) %}
+    {% if flag?(:android) || flag?(:wasm) %}
       tmp_sub = File.join(resolved_cache, "tmp")
       FileUtils.mkdir_p(tmp_sub)
       ENV["TMPDIR"] = tmp_sub
@@ -763,14 +1047,83 @@ module LapisEmbeddedCompiler
         raise Crystal::CompilerError.new("ld64.lld failed (exit #{rc}):\n#{diag}", :FAILURE)
       end
     elsif target.wasm?
-      lld_argv = ["wasm-ld", "-o", output_filename] + object_names
-      if lf = req.link_flags.presence
-        lld_argv.concat(Process.parse_arguments(lf))
-      end
-      req.library_paths.each { |lp| lld_argv << "-L#{lp}" }
-      rc, diag = invoke_lld(lld_argv)
-      unless rc == 0
-        raise Crystal::CompilerError.new("wasm-ld failed (exit #{rc}):\n#{diag}", :FAILURE)
+      if req.wasm_side_module || req.flags.includes?("wasm_side_module")
+        wd = req.working_dir.presence || Dir.current
+        is_threads = req.flags.includes?("gc_none")
+        sub_flavor = is_threads ? "threads" : "nothreads"
+        kit_candidates = [] of String
+        if wk = req.web_link_kit_dir.presence
+          kit_candidates << File.join(wk, sub_flavor)
+          kit_candidates << wk
+        end
+        kit_candidates << "/web_link_kit/#{sub_flavor}"
+        kit_candidates << "/web_link_kit"
+        kit_candidates << File.join(wd, "addons/crystal_integration/rsrc/web", sub_flavor)
+        kit_candidates << File.join(wd, "rsrc/web", sub_flavor)
+        kit_candidates.concat(req.library_paths)
+        kit_cand = kit_candidates.find { |d| !d.empty? && File.exists?(File.join(d, "crystal_bridge.o")) }
+
+        unless kit_cand
+          raise Crystal::CompilerError.new("WebAssembly SIDE_MODULE link kit (crystal_bridge.o) not found for '#{sub_flavor}'", :FAILURE)
+        end
+
+        lld_argv = [
+          "wasm-ld",
+          "-o", output_filename,
+          "-Bdynamic",
+          "--Bsymbolic",
+          "--strip-debug",
+          "--export=crystal_library_init",
+          "--export=crystal_godot_init",
+          "--export-if-defined=crystal_godot_frame",
+          "--export-if-defined=crystal_godot_main_loop_shutdown",
+          "--export=__wasm_call_ctors",
+          "--export-if-defined=__start_em_asm",
+          "--export-if-defined=__stop_em_asm",
+          "--export-if-defined=__start_em_lib_deps",
+          "--export-if-defined=__stop_em_lib_deps",
+          "--export-if-defined=__start_em_js",
+          "--export-if-defined=__stop_em_js",
+          "--export-if-defined=main",
+          "--export-if-defined=__main_argc_argv",
+          "--export-if-defined=fflush",
+          "--unresolved-symbols=import-dynamic",
+          "-shared",
+          "--no-export-dynamic",
+          "--stack-first",
+          File.join(kit_cand, "crystal_bridge.o"),
+        ]
+        lld_argv.concat(object_names)
+        ar_names = is_threads ? ["libpcre2-8.a", "libz.a"] : ["libgc.a", "libpcre2-8.a", "libz.a"]
+        ar_names.each do |ar_name|
+          ar_p = File.join(kit_cand, ar_name)
+          lld_argv << ar_p if File.exists?(ar_p)
+        end
+        if lf = req.link_flags.presence
+          lld_argv.concat(Process.parse_arguments(lf))
+        end
+        req.library_paths.each { |lp| lld_argv << "-L#{lp}" if Dir.exists?(lp) }
+        lld_argv.concat([
+          "-mllvm", "-combiner-global-alias-analysis=false",
+          "-mllvm", "-wasm-enable-sjlj",
+          "-mllvm", "-wasm-use-legacy-eh",
+          "-mllvm", "-disable-lsr",
+          "-mllvm", "-exception-model=wasm",
+        ])
+        rc, diag = invoke_lld(lld_argv)
+        unless rc == 0
+          raise Crystal::CompilerError.new("wasm-ld (SIDE_MODULE=2) failed (exit #{rc}):\n#{diag}", :FAILURE)
+        end
+      else
+        lld_argv = ["wasm-ld", "-o", output_filename] + object_names
+        if lf = req.link_flags.presence
+          lld_argv.concat(Process.parse_arguments(lf))
+        end
+        req.library_paths.each { |lp| lld_argv << "-L#{lp}" }
+        rc, diag = invoke_lld(lld_argv)
+        unless rc == 0
+          raise Crystal::CompilerError.new("wasm-ld failed (exit #{rc}):\n#{diag}", :FAILURE)
+        end
       end
     elsif target.android?
       elf_emul = target.aarch64? ? "aarch64linux" : "elf_x86_64"
@@ -1065,7 +1418,10 @@ module LapisEmbeddedCompiler
       end
       GC.collect rescue nil
     end
+  rescue ex : BuildCancelledError
+    EXIT_CANCELLED
   rescue ex
+    return EXIT_CANCELLED if LibLapisCompilerExt.lapis_ipc_is_cancelled != 0
     emit_plain_error("Fatal compiler exception: #{ex.message}")
     1
   end
@@ -1106,3 +1462,35 @@ end
 fun lapis_compiler_engine_loop : Void
   LapisEmbeddedCompiler.run_engine_loop
 end
+
+{% if flag?(:wasm) %}
+  module LapisEmbeddedCompiler
+    @@wasm_runtime_initialized : Bool = false
+
+    def self.ensure_wasm_runtime! : Nil
+      return if @@wasm_runtime_initialized
+      Crystal.init_runtime
+      dummy = "lapis_compiler".to_unsafe
+      argv = pointerof(dummy)
+      LibCrystalCompilerMain.__crystal_main(1, argv)
+      LLVM.init_all_targets
+      @@wasm_runtime_initialized = true
+    end
+  end
+
+  fun lapis_compiler_wasm_init_impl(cache_dir : LibC::Char*) : Int32
+    LapisEmbeddedCompiler.ensure_wasm_runtime!
+    dir_str = cache_dir.null? ? "" : String.new(cache_dir)
+    LapisEmbeddedCompiler.ensure_vfs!(dir_str)
+    0
+    rescue ex
+      STDERR.puts "[LapisCompilerWasm] init failed: #{ex.message}"
+      1
+  end
+
+  fun lapis_compiler_wasm_build_impl(payload : LibC::Char*) : Int32
+    LapisEmbeddedCompiler.ensure_wasm_runtime!
+    req_str = payload.null? ? "" : String.new(payload)
+    LapisEmbeddedCompiler.execute_build(req_str)
+  end
+{% end %}

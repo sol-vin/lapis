@@ -2180,7 +2180,7 @@ jobs:
     name: Build & Verify WebAssembly (wasm32)
     needs: [fast-specs-linux]
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
 
     steps:
       - name: Checkout Repository
@@ -2197,14 +2197,18 @@ jobs:
         run: |
           chmod +x bin/lapis
 
-      - name: Resolve Godot Version
+      - name: Resolve Godot Version from SSOT
         id: godot-version
         shell: bash
         run: |
-          VER="4.8-rc1"
-          if [ -f "godot-version.yml" ]; then
-            PARSED=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' "godot-version.yml" | tr -d '\r\n[:space:]')
-            [ -n "$PARSED" ] && VER="$PARSED"
+          if [ ! -f "godot-version.yml" ]; then
+            echo "ERROR: Missing godot-version.yml SSOT" >&2
+            exit 1
+          fi
+          VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' "godot-version.yml" | tr -d '\r\n[:space:]')
+          if [ -z "$VER" ]; then
+            echo "ERROR: Could not resolve version from godot-version.yml" >&2
+            exit 1
           fi
           echo "version=$VER" >> "$GITHUB_OUTPUT"
           echo "GODOT_VERSION=$VER" >> "$GITHUB_ENV"
@@ -2244,10 +2248,39 @@ jobs:
           godot-version: ${{ env.GODOT_VERSION }}
           setup-templates: "true"
 
-      - name: Install Shards Dependencies (for crshader_demo & examples)
+      - name: Install Shards & Web Editor Build Dependencies
         shell: bash
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qy ninja-build scons python3-zstandard zip unzip
           shards install --skip-postinstall
+
+      - name: Cache Emscripten LLVM 24 + Web Editor Raw Build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/lapis/llvm-24-emscripten
+            ~/.cache/lapis/web-editor-build
+          key: lapis-web-editor-caches-${{ runner.os }}-${{ env.GODOT_VERSION }}-emsdk-6.0.12-v1
+          restore-keys: |
+            lapis-web-editor-caches-${{ runner.os }}-${{ env.GODOT_VERSION }}-
+            lapis-web-editor-caches-${{ runner.os }}-
+
+      - name: Build Web Editor Plugin, In-Browser Crystal Compiler, and dlink Web Editor Bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          LAPIS_BUILD_WEB_COMPILER_WASM=1 \
+          LAPIS_LLVM_EMSCRIPTEN_BUILD="$HOME/.cache/lapis/llvm-24-emscripten" \
+          bash scripts/build_web_editor_compiler.sh
+
+          LAPIS_BUILD_CACHE="$HOME/.cache/lapis/web-editor-build" \
+          bash scripts/build_godot_web_editor.sh --godot-version "${GODOT_VERSION}"
+
+      - name: Run Web Editor & In-Browser Compiler Specifications
+        shell: bash
+        run: |
+          LAPIS_REQUIRE_WEB_EDITOR_SPEC=1 crystal spec spec/web_editor_compiler_spec.cr
 
       - name: Run Web Compatibility Audits Across All Projects
         shell: bash
@@ -2275,6 +2308,7 @@ jobs:
           node - <<'EOF'
           const fs = require('fs');
           const targets = [
+            ['lapis-web-editor-plugin', 'addons/crystal_integration/bin/web/libplugin.wasm'],
             ['lapis-core', 'addons/crystal_integration/bin/web/game.wasm'],
             ['template', 'template/addons/crystal_integration/bin/web/game.wasm'],
             ['template-addon', 'template-addon/addons/crystal_addon/bin/web/game.wasm'],
@@ -2329,6 +2363,7 @@ jobs:
           test -f template/dist/web/index.wasm
           test -f template/dist/template-web.zip
           test -f examples/basic_demo/dist/basic-demo-web.zip
+          test -f "dist/godot-crystal-web-editor-${GODOT_VERSION}.zip"
 
       - name: Generate WebAssembly CI Summary & Report
         if: always()
@@ -2337,14 +2372,17 @@ jobs:
           mkdir -p bin/wasm_ci
           node - <<'EOF'
           const fs = require('fs');
+          const ver = process.env.GODOT_VERSION;
           const metricsPath = 'bin/wasm_ci/wasm_metrics.json';
           const rows = fs.existsSync(metricsPath) ? JSON.parse(fs.readFileSync(metricsPath, 'utf8')) : [];
-          const ok = rows.length === 7 && fs.existsSync('template/dist/template-web.zip');
+          const webEdZip = `dist/godot-crystal-web-editor-${ver}.zip`;
+          const ok = rows.length === 8 && fs.existsSync('template/dist/template-web.zip') && fs.existsSync(webEdZip);
           const lines = [
-            '## Lapis WebAssembly (`wasm32-unknown-emscripten` `SIDE_MODULE=2`) CI Summary',
+            '## Lapis WebAssembly (`wasm32-unknown-emscripten` `SIDE_MODULE=2` + Web Editor) CI Summary',
             '',
             `- **Overall Status**: ${ok ? 'Passed' : 'Failed'}`,
-            `- **Validated Side Modules**: ${rows.length} / 7`,
+            `- **Validated Side Modules**: ${rows.length} / 8`,
+            `- **Godot Web Editor Bundle**: \`godot-crystal-web-editor-${ver}.zip\` (${fs.existsSync(webEdZip) ? 'Verified' : 'Missing'})`,
             `- **HTML5 Playable Bundles**: \`template-web.zip\`, \`basic-demo-web.zip\` (with WebAudio/IDBFS/PointerLock shims)`,
             '',
             '| Target | Artifact | Size (MB) | Exports | V8 Validated |',
@@ -2369,6 +2407,7 @@ jobs:
             bin/wasm_ci/test_report.md
             bin/wasm_ci/test_report.json
             bin/wasm_ci/wasm_metrics.json
+            dist/godot-crystal-web-editor-${{ env.GODOT_VERSION }}.zip
             template/dist/template-web.zip
             examples/basic_demo/dist/basic-demo-web.zip
             template-addon/addons/crystal_addon/bin/web/game.wasm

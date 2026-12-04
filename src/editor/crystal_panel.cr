@@ -356,7 +356,8 @@ module Lapis
 
         lbl_out = Godot.create(Godot::Label)
         if lbl_out
-          lbl_out.call("set_text", "  Target Library: bin/game.#{library_extension}")
+          target_lib_rel = {% if flag?(:web) %}"bin/web/game.wasm"{% else %}"bin/game.#{library_extension}"{% end %}
+          lbl_out.call("set_text", "  Target Library: #{target_lib_rel}")
           lbl_out.call("add_theme_color_override", "font_color", Color.new(0.95_f32, 0.95_f32, 0.95_f32, 1.0_f32))
           info_group.call("add_child", lbl_out)
         end
@@ -1445,9 +1446,11 @@ module Lapis
     end
 
     def find_lapis_executable : String?
-      if sys_lapis = Process.find_executable("lapis")
-        return sys_lapis
-      end
+      {% unless flag?(:wasm) %}
+        if sys_lapis = Process.find_executable("lapis")
+          return sys_lapis
+        end
+      {% end %}
       lapis_candidates = [
         "addons/crystal_integration/bin/lapis.exe", "addons/crystal_integration/bin/lapis",
         "bin/lapis.exe", "bin/lapis",
@@ -1816,11 +1819,13 @@ module Lapis
     end
 
     def recompile_modified_addons_silent : Void
-      lapis_bin = find_lapis_executable
-      return unless lapis_bin
+      {% unless flag?(:wasm) %}
+        lapis_bin = find_lapis_executable
+        return unless lapis_bin
 
-      output_io = IO::Memory.new
-      Process.run(File.expand_path(lapis_bin), ["build", "addons"], output: output_io, error: output_io)
+        output_io = IO::Memory.new
+        Process.run(File.expand_path(lapis_bin), ["build", "addons"], output: output_io, error: output_io)
+      {% end %}
     rescue
     end
 
@@ -2117,29 +2122,34 @@ module Lapis
         return
       end
 
-      spec_dir, cwd = resolve_spec_context
+      {% if flag?(:wasm) %}
+        log_warn("Standalone OS subprocess spec runner is unavailable in WebAssembly; use in-engine Lapis::Test specs.")
+        return
+      {% else %}
+        spec_dir, cwd = resolve_spec_context
 
-      log_info("Running selected specification: #{path}...")
-      update_tree_item_status_recursive(selected, "[⏳ Running...]", Color.new(1.0_f32, 0.85_f32, 0.2_f32, 1.0_f32))
-      output_io = IO::Memory.new
-      start_time = ::Time.instant
-      status = Process.run("crystal", ["spec", path, "--no-color"], chdir: cwd, output: output_io, error: output_io)
-      elapsed = (::Time.instant - start_time).total_seconds.round(2)
-      output_text = output_io.to_s
-      output_text.each_line { |l| append_log("  [color=#ffffff]#{l}[/color]") }
+        log_info("Running selected specification: #{path}...")
+        update_tree_item_status_recursive(selected, "[⏳ Running...]", Color.new(1.0_f32, 0.85_f32, 0.2_f32, 1.0_f32))
+        output_io = IO::Memory.new
+        start_time = ::Time.instant
+        status = Process.run("crystal", ["spec", path, "--no-color"], chdir: cwd, output: output_io, error: output_io)
+        elapsed = (::Time.instant - start_time).total_seconds.round(2)
+        output_text = output_io.to_s
+        output_text.each_line { |l| append_log("  [color=#ffffff]#{l}[/color]") }
 
-      passed = status.success?
-      status_str = passed ? "[✅ PASSED]" : "[❌ FAILED]"
-      status_col = passed ? Color.new(0.3_f32, 1.0_f32, 0.4_f32, 1.0_f32) : Color.new(1.0_f32, 0.3_f32, 0.3_f32, 1.0_f32)
-      update_tree_item_status_recursive(selected, status_str, status_col)
+        passed = status.success?
+        status_str = passed ? "[✅ PASSED]" : "[❌ FAILED]"
+        status_col = passed ? Color.new(0.3_f32, 1.0_f32, 0.4_f32, 1.0_f32) : Color.new(1.0_f32, 0.3_f32, 0.3_f32, 1.0_f32)
+        update_tree_item_status_recursive(selected, status_str, status_col)
 
-      if details = @test_details
-        if passed
-          details.call("set_text", "[color=#44ff88][b]Results for #{path} (#{elapsed}s):[/b][/color]\n\n[color=#f5f5f5]#{output_text}[/color]")
-        else
-          details.call("set_text", "[color=#ff4444][b]Results for #{path} (#{elapsed}s):[/b][/color]\n\n[color=#ff8888]#{output_text}[/color]")
+        if details = @test_details
+          if passed
+            details.call("set_text", "[color=#44ff88][b]Results for #{path} (#{elapsed}s):[/b][/color]\n\n[color=#f5f5f5]#{output_text}[/color]")
+          else
+            details.call("set_text", "[color=#ff4444][b]Results for #{path} (#{elapsed}s):[/b][/color]\n\n[color=#ff8888]#{output_text}[/color]")
+          end
         end
-      end
+      {% end %}
     rescue ex
       log_error("Error running selected spec: #{ex.message}")
     end
@@ -2219,7 +2229,9 @@ module Lapis
     end
 
     def library_extension : String
-      {% if flag?(:windows) %}
+      {% if flag?(:web) %}
+        "wasm"
+      {% elsif flag?(:windows) %}
         "dll"
       {% elsif flag?(:darwin) %}
         "dylib"
@@ -2789,6 +2801,26 @@ module Lapis
           checks << {"Play-in-Editor Binary (:GodotGame)", :pass, "Ready (#{sz_kb} KB at bin/android/#{abi_sub}/libgame.so)"}
         else
           checks << {"Play-in-Editor Binary (:GodotGame)", :warn, "Not built yet — tap Build to compile libgame.so"}
+        end
+      {% elsif flag?(:web_editor) %}
+        proj_root = CrystalIntegrationPlugin.resolve_active_project_root
+        if Lapis::EmbeddedCompiler.available?(proj_root)
+          checks << {"Crystal Web Worker Compiler", :pass, "lapis_compiler.wasm (LLVM 24 WebAssembly + In-Process wasm-ld) ready"}
+        else
+          checks << {"Crystal Web Worker Compiler", :fail, "window.parent.__lapisWebCompiler bridge not available"}
+        end
+
+        coi = Godot::Web.cross_origin_isolated?
+        checks << {"Cross-Origin Isolation (COOP/COEP)", coi ? :pass : :warn, coi ? "Active (SharedArrayBuffer atomic cancellation enabled)" : "Inactive (falling back to Worker termination cancellation)"}
+
+        checks << {"Web Editor Plugin (SIDE_MODULE=2)", :pass, "libplugin.wasm loaded via editor_hint feature tag"}
+
+        play_wasm = "#{proj_root}/addons/crystal_integration/bin/web/game.wasm"
+        if File.exists?(play_wasm)
+          sz_kb = (File.size(play_wasm) / 1024.0).round(0).to_i
+          checks << {"Play-in-Editor Binary (#game-iframe)", :pass, "Ready (#{sz_kb} KB at addons/crystal_integration/bin/web/game.wasm)"}
+        else
+          checks << {"Play-in-Editor Binary (#game-iframe)", :warn, "Not built yet — click Build or Play (▶) to compile game.wasm"}
         end
       {% else %}
       # 1. Crystal Compiler (Embedded liblapis_compiler or External CLI)

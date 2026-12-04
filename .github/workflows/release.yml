@@ -2551,7 +2551,7 @@ jobs:
     name: Build & Package WebAssembly (wasm32) Release
     needs: [init-release]
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 120
 
     steps:
       - name: Checkout Repository
@@ -2567,7 +2567,7 @@ jobs:
         run: |
           sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
           sudo apt-get update -qq
-          sudo apt-get install -qy libgc-dev build-essential zip unzip
+          sudo apt-get install -qy libgc-dev build-essential ninja-build scons python3-zstandard zip unzip
           shards install --skip-postinstall
           mkdir -p bin
           crystal build --release tools/lapis/src/lapis.cr -o bin/lapis
@@ -2578,13 +2578,16 @@ jobs:
         uses: appsinacup/action_setup_godot@main
         with:
           repo: godotengine/godot-builds
-          version: ${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}
+          version: ${{ needs.init-release.outputs.godot_version }}
           enable_cache: true
 
       - name: Stage Headless Godot Binary
         shell: bash
         run: |
-          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}"
+          GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
+          if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
+            GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
+          fi
           if [ -n "${GODOT4:-}" ] && [ -f "$GODOT4" ]; then
             cp "$GODOT4" ./godot
           elif [ -n "${GODOT4_BIN:-}" ] && [ -f "$GODOT4_BIN" ]; then
@@ -2605,13 +2608,46 @@ jobs:
       - name: Setup Lapis WebAssembly Toolchain
         uses: ./.github/actions/setup-lapis-wasm
         with:
-          godot-version: ${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}
+          godot-version: ${{ needs.init-release.outputs.godot_version }}
           setup-templates: "true"
+
+      - name: Cache Emscripten LLVM 24 + Web Editor Raw Build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/lapis/llvm-24-emscripten
+            ~/.cache/lapis/web-editor-build
+          key: lapis-web-editor-caches-${{ runner.os }}-${{ needs.init-release.outputs.godot_version }}-emsdk-6.0.12-v1
+          restore-keys: |
+            lapis-web-editor-caches-${{ runner.os }}-${{ needs.init-release.outputs.godot_version }}-
+            lapis-web-editor-caches-${{ runner.os }}-
+
+      - name: Build & Verify Godot Crystal Web Editor + In-Browser Compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
+          if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
+            GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
+          fi
+
+          LAPIS_BUILD_WEB_COMPILER_WASM=1 \
+          LAPIS_LLVM_EMSCRIPTEN_BUILD="$HOME/.cache/lapis/llvm-24-emscripten" \
+          bash scripts/build_web_editor_compiler.sh
+
+          LAPIS_BUILD_CACHE="$HOME/.cache/lapis/web-editor-build" \
+          bash scripts/build_godot_web_editor.sh --godot-version "$GODOT_VER"
+
+          LAPIS_REQUIRE_WEB_EDITOR_SPEC=1 crystal spec spec/web_editor_compiler_spec.cr
 
       - name: Build & Package Release WebAssembly Deliverables
         shell: bash
         run: |
           set -euo pipefail
+          GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
+          if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
+            GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
+          fi
           mkdir -p bin/wasm
 
           ./bin/lapis build web -p template -r
@@ -2637,10 +2673,12 @@ jobs:
 
           cp template/addons/crystal_integration/bin/web/game.wasm bin/wasm/template_game.wasm
           cp template-addon/addons/crystal_addon/bin/web/game.wasm bin/wasm/template_addon_game.wasm
+          cp addons/crystal_integration/bin/web/libplugin.wasm bin/wasm/libplugin.wasm
+          cp "dist/godot-crystal-web-editor-${GODOT_VER}.zip" "bin/wasm/godot-crystal-web-editor-${GODOT_VER}.zip"
 
           node - <<'EOF'
           const fs = require('fs');
-          for (const p of ['bin/wasm/template_game.wasm', 'bin/wasm/template_addon_game.wasm']) {
+          for (const p of ['bin/wasm/template_game.wasm', 'bin/wasm/template_addon_game.wasm', 'bin/wasm/libplugin.wasm']) {
             const buf = fs.readFileSync(p);
             if (!WebAssembly.validate(buf)) throw new Error(`Invalid WASM module: ${p}`);
           }
@@ -2754,6 +2792,12 @@ jobs:
           if [ -d "$ANDROID_ARM" ]; then
             mkdir -p "$ADDON_BIN/android/arm64-v8a"
             cp -r "$ANDROID_ARM"/* "$ADDON_BIN/android/arm64-v8a/"
+          fi
+
+          # Locate WebAssembly Editor Plugin side module
+          if [ -f "staging/wasm/libplugin.wasm" ]; then
+            mkdir -p "$ADDON_BIN/web"
+            cp "staging/wasm/libplugin.wasm" "$ADDON_BIN/web/libplugin.wasm"
           fi
 
           mkdir -p "$ROOT_DIR/bin"
@@ -2949,8 +2993,8 @@ jobs:
             fi
           done
 
-          # 5b. WebAssembly / HTML5 distribution archives (wasm32)
-          for wasm_zip in template-web.zip perf-web.zip examples-web.zip; do
+          # 5b. WebAssembly / HTML5 distribution archives & dlink Godot Web Editor (wasm32)
+          for wasm_zip in "godot-crystal-web-editor-${GODOT_VER}.zip" template-web.zip perf-web.zip examples-web.zip; do
             if [ -f "staging/wasm/$wasm_zip" ]; then
               cp "staging/wasm/$wasm_zip" "$DIST_DIR/"
             fi
@@ -3062,8 +3106,14 @@ jobs:
             fi
           fi
 
-          if [ -f "bin/release_dist/template-web.zip" ] || [ -f "bin/release_dist/perf-web.zip" ] || [ -f "bin/release_dist/examples-web.zip" ]; then
-            printf '\n          ### 🕸️ WebAssembly / HTML5 (wasm32)\n' >> release_body.md
+          if [ -f "bin/release_dist/godot-crystal-web-editor-${GODOT_VER}.zip" ] || [ -f "bin/release_dist/template-web.zip" ] || [ -f "bin/release_dist/perf-web.zip" ] || [ -f "bin/release_dist/examples-web.zip" ]; then
+            printf '\n          ### 🕸️ WebAssembly / HTML5 & Web Editor (wasm32)\n' >> release_body.md
+            if [ -f "bin/release_dist/godot-crystal-web-editor-${GODOT_VER}.zip" ]; then
+              cat << 'EOF' >> release_body.md
+          - **`godot-crystal-web-editor-${GODOT_VER}.zip`**:
+            Custom `dlink_enabled=yes` Godot ${GODOT_VER} Web Editor bundle with pre-staged `libplugin.wasm` (`SIDE_MODULE=2`) and the in-browser `lapis_compiler.wasm` Web Worker (`LLVM 24` WebAssembly + in-process `lld::wasm::link`). Launch directly via `lapis editor --web-editor` or serve statically with COOP/COEP headers.
+          EOF
+            fi
             if [ -f "bin/release_dist/template-web.zip" ]; then
               cat << 'EOF' >> release_body.md
           - **`template-web.zip`**:
@@ -3117,6 +3167,7 @@ jobs:
             "template-project.zip"
             "template-addon-project.zip"
             "godot-crystal-export-templates-${GODOT_VER}.zip"
+            "godot-crystal-web-editor-${GODOT_VER}.zip"
             "checksums.txt"
           )
 

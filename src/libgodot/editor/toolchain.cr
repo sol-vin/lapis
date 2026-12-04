@@ -29,9 +29,11 @@ module Lapis
       end
 
       # 3. System PATH
-      if sys_lapis = Process.find_executable("lapis")
-        return sys_lapis
-      end
+      {% unless flag?(:wasm) %}
+        if sys_lapis = Process.find_executable("lapis")
+          return sys_lapis
+        end
+      {% end %}
 
       nil
     end
@@ -101,6 +103,8 @@ module Lapis
         else
           false
         end
+      {% elsif flag?(:wasm) %}
+        false
       {% else %}
         bin = resolve_lapis_bin
         return false unless bin
@@ -136,14 +140,16 @@ module Lapis
 
     # Returns the detected lapis toolchain version string
     def self.version : String
-      if bin = resolve_lapis_bin
-        out_io = IO::Memory.new
-        res = Process.run(bin, ["--version"], output: out_io, error: out_io) rescue nil
-        if res && res.success?
-          v = out_io.to_s.strip
-          return v unless v.empty?
+      {% unless flag?(:wasm) %}
+        if bin = resolve_lapis_bin
+          out_io = IO::Memory.new
+          res = Process.run(bin, ["--version"], output: out_io, error: out_io) rescue nil
+          if res && res.success?
+            v = out_io.to_s.strip
+            return v unless v.empty?
+          end
         end
-      end
+      {% end %}
       "v#{::Godot::VERSION}"
     end
 
@@ -167,7 +173,7 @@ module Lapis
       group_name : String? = nil,
       benchmark_name : String? = nil,
       category : String? = nil,
-      all_languages : Bool = false
+      all_languages : Bool = false,
     ) : Array(String)
       args = ["benchmarks", "run", "html", "-i", iterations.to_s, "--no-tui"]
       args += ["-g", group_name] if group_name

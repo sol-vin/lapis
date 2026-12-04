@@ -598,7 +598,7 @@ module Godot
             if !crystal_inst.null?
               inst = @@alive_mutex.synchronize { @@alive_instances[crystal_inst]? }
             end
-            {% if !flag?(:wasm) && !flag?(:web) && (flag?(:editor) || (!flag?(:release) && !flag?(:libgodot_addon) && !flag?(:no_editor))) %}
+            {% if (flag?(:web_editor) || (!flag?(:wasm) && !flag?(:web))) && (flag?(:editor) || (!flag?(:release) && !flag?(:libgodot_addon) && !flag?(:no_editor))) %}
               if !inst || !inst.is_a?(Godot::CrystalLanguage)
                 if m_name == "_complete_code" || m_name == "complete_code" ||
                    m_name == "_lookup_code" || m_name == "lookup_code" ||
@@ -2460,7 +2460,7 @@ fun crystal_godot_init(api : Godot::LibBridge::BridgeAPI*) : Void
     Godot::Bridge.with_wasm_fiber_boundary do
       Godot::Bridge.init(api)
       Godot::ThreadSafety.record_main_thread!
-      {% if !flag?(:wasm) && !flag?(:web) && (flag?(:editor) || (!flag?(:release) && !flag?(:libgodot_addon) && !flag?(:no_editor))) %}
+      {% if (flag?(:web_editor) || (!flag?(:wasm) && !flag?(:web))) && (flag?(:editor) || (!flag?(:release) && !flag?(:libgodot_addon) && !flag?(:no_editor))) %}
         Godot::CrystalLanguage.ensure_registered rescue nil
         Godot::ResourceFormatLoaderCrystal.ensure_registered rescue nil
         Godot::ResourceFormatSaverCrystal.ensure_registered rescue nil
@@ -2510,7 +2510,7 @@ fun crystal_godot_init(api : Godot::LibBridge::BridgeAPI*) : Void
     {% unless flag?(:release) || flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
       Godot::Debugger::Agent.initialize_agent rescue nil
     {% end %}
-    {% if !flag?(:wasm) && !flag?(:web) && (flag?(:editor) || (!flag?(:release) && !flag?(:libgodot_addon) && !flag?(:no_editor))) %}
+    {% if (flag?(:web_editor) || (!flag?(:wasm) && !flag?(:web))) && (flag?(:editor) || (!flag?(:release) && !flag?(:libgodot_addon) && !flag?(:no_editor))) %}
       Godot::CrystalLanguage.ensure_registered rescue nil
       Godot::ResourceFormatLoaderCrystal.ensure_registered rescue nil
       Godot::ResourceFormatSaverCrystal.ensure_registered rescue nil

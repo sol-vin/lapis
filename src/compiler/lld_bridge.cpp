@@ -32,6 +32,11 @@
 #define WIN32_LEAN_AND_MEAN
 #endif
 #include <windows.h>
+#elif defined(__EMSCRIPTEN__)
+#include <cstdio>
+#include <cstdlib>
+#include <emscripten.h>
+#include <unistd.h>
 #else
 #include <csignal>
 #include <cstdio>
@@ -44,8 +49,10 @@
 LLD_HAS_DRIVER(coff)
 LLD_HAS_DRIVER(mingw)
 #endif
+#if !defined(__EMSCRIPTEN__)
 LLD_HAS_DRIVER(elf)
 LLD_HAS_DRIVER(macho)
+#endif
 LLD_HAS_DRIVER(wasm)
 
 namespace lld {
@@ -60,7 +67,46 @@ int unsafeLldMain(llvm::ArrayRef<const char *> args,
 #define LAPIS_EXPORT extern "C" __attribute__((visibility("default")))
 #endif
 
-#if !defined(_WIN32)
+#if defined(__EMSCRIPTEN__)
+extern "C" void GC_init();
+extern "C" int GC_is_init_called();
+extern "C" void GC_gcollect_and_unmap();
+extern "C" int lapis_compiler_wasm_init_impl(const char *cache_dir);
+extern "C" int lapis_compiler_wasm_build_impl(const char *request_json);
+
+// Crystal's LLVM bindings reference LLVMLinkInMCJIT even with -Dwithout_interpreter,
+// and LLVM's CrashRecoveryContext::HandleCrash (POSIX SIGSEGV handler, unreachable in Wasm)
+// references emscripten_longjmp when LLVM static archives are built with -fno-exceptions.
+extern "C" void LLVMLinkInMCJIT(void) {}
+extern "C" void emscripten_longjmp(uintptr_t, int) { abort(); }
+
+EM_JS(void, js_wasm_push_progress,
+      (int stage_idx, int total_stages, const char *stage_name,
+       double elapsed_ms, double heap_mb),
+      {
+        if (typeof self !== 'undefined' &&
+            typeof self.__lapisWorkerOnProgress === 'function') {
+          self.__lapisWorkerOnProgress(
+              stage_idx, total_stages,
+              stage_name ? UTF8ToString(stage_name) : "", elapsed_ms, heap_mb);
+        }
+      });
+
+EM_JS(void, js_wasm_push_diag, (const char *diag_json), {
+  if (typeof self !== 'undefined' &&
+      typeof self.__lapisWorkerOnDiag === 'function') {
+    self.__lapisWorkerOnDiag(diag_json ? UTF8ToString(diag_json) : '{}');
+  }
+});
+
+EM_JS(int, js_wasm_is_cancelled, (), {
+  if (typeof self !== 'undefined' &&
+      typeof self.__lapisWorkerCheckCancel === 'function') {
+    return self.__lapisWorkerCheckCancel() | 0;
+  }
+  return 0;
+});
+#elif !defined(_WIN32)
 extern "C" void GC_init();
 extern "C" int GC_is_init_called();
 extern "C" void GC_gcollect_and_unmap();
@@ -163,6 +209,8 @@ DWORD WINAPI engine_thread_proc(LPVOID) {
   lapis_compiler_engine_loop();
   return 0;
 }
+#elif defined(__EMSCRIPTEN__)
+// WebWorker compiler executes directly on the dedicated Worker OS thread.
 #elif defined(__ANDROID__)
 void *engine_thread_proc(void *) {
   // CRITICAL (Android): `liblapis_compiler.so` links its own private static
@@ -199,6 +247,9 @@ bool ensure_engine_started() {
       return false;
     }
     CloseHandle(h);
+#elif defined(__EMSCRIPTEN__)
+    st.engine_ready = true;
+    return true;
 #elif defined(__ANDROID__)
     pthread_attr_t attr;
     pthread_attr_init(&attr);
@@ -332,6 +383,10 @@ extern "C" int lapis_ipc_wait_command(const char **out_payload) {
 extern "C" void lapis_ipc_push_progress(int stage_idx, int total_stages,
                                         const char *stage_name,
                                         double elapsed_ms, double heap_mb) {
+#if defined(__EMSCRIPTEN__)
+  js_wasm_push_progress(stage_idx, total_stages, stage_name, elapsed_ms,
+                        heap_mb);
+#else
   EngineState &st = state();
   {
     std::lock_guard<std::mutex> lk(st.ipc_mutex);
@@ -345,9 +400,13 @@ extern "C" void lapis_ipc_push_progress(int stage_idx, int total_stages,
     st.events.push_back(std::move(ev));
   }
   st.ipc_cv_caller.notify_one();
+#endif
 }
 
 extern "C" void lapis_ipc_push_diag(const char *diag_json) {
+#if defined(__EMSCRIPTEN__)
+  js_wasm_push_diag(diag_json);
+#else
   EngineState &st = state();
   {
     std::lock_guard<std::mutex> lk(st.ipc_mutex);
@@ -357,9 +416,15 @@ extern "C" void lapis_ipc_push_diag(const char *diag_json) {
     st.events.push_back(std::move(ev));
   }
   st.ipc_cv_caller.notify_one();
+#endif
 }
 
 extern "C" int lapis_ipc_is_cancelled() {
+#if defined(__EMSCRIPTEN__)
+  if (js_wasm_is_cancelled() != 0) {
+    return 1;
+  }
+#endif
   return state().cancel_requested.load(std::memory_order_relaxed) ? 1 : 0;
 }
 
@@ -403,6 +468,10 @@ LAPIS_EXPORT int lapis_lld_link(int argc, const char **argv, char *diag_buf,
       {lld::Gnu, &lld::elf::link},
       {lld::MinGW, &lld::mingw::link},
       {lld::Darwin, &lld::macho::link},
+      {lld::Wasm, &lld::wasm::link},
+  };
+#elif defined(__EMSCRIPTEN__)
+  const lld::DriverDef drivers[] = {
       {lld::Wasm, &lld::wasm::link},
   };
 #else
@@ -565,3 +634,23 @@ LAPIS_EXPORT int lapis_compiler_lld(int argc, const char **argv, char *diag_buf,
                                     int diag_cap) {
   return lapis_lld_link(argc, argv, diag_buf, diag_cap);
 }
+
+#if defined(__EMSCRIPTEN__)
+LAPIS_EXPORT int lapis_compiler_wasm_init(const char *cache_dir) {
+  if (!GC_is_init_called()) {
+    GC_init();
+  }
+  state().cancel_requested.store(false, std::memory_order_relaxed);
+  return lapis_compiler_wasm_init_impl(cache_dir ? cache_dir : "");
+}
+
+LAPIS_EXPORT int lapis_compiler_wasm_build(const char *request_json) {
+  if (!request_json) {
+    return 1;
+  }
+  state().cancel_requested.store(false, std::memory_order_relaxed);
+  int rc = lapis_compiler_wasm_build_impl(request_json);
+  GC_gcollect_and_unmap();
+  return rc;
+}
+#endif

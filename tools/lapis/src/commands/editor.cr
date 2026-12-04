@@ -34,8 +34,9 @@ Options:
   --device=SERIAL            Target adb device/emulator serial for --android
   --abi=ABIS                 Target Android ABI(s) for --android (default: auto-detected from device)
   --web                      Package (if needed) and serve HTML5 / WebAssembly build via HTTP
-  --host=HOST                Bind address for --web HTTP server (default: 0.0.0.0)
-  --port=PORT                Bind port for --web HTTP server (default: 8090)
+  --web-editor               Launch the dlink-enabled Godot Web Editor in browser with live Crystal compiler
+  --host=HOST                Bind address for --web / --web-editor HTTP server (default: 0.0.0.0)
+  --port=PORT                Bind port for --web / --web-editor HTTP server (default: 8090)
   --threads                  Serve --web with COOP/COEP headers for SharedArrayBuffer
   --monitor                  Run with real-time TUI performance charts (FPS & RAM)
   -q, --quit-after=SEC       Auto-quit after N seconds
@@ -126,6 +127,7 @@ HELP
         godot_path : String? = nil
         skip_version_check = false
         web_mode = false
+        web_editor_mode = false
         web_threads = false
         web_rebuild = false
         web_host = "0.0.0.0"
@@ -146,8 +148,9 @@ HELP
           opts.on("--device=SERIAL", "Target adb device/emulator serial for --android") { |s| android_device = s }
           opts.on("--abi=ABIS", "Target Android ABI(s) for --android") { |ab| android_abi = ab }
           opts.on("--web", "Serve HTML5 / WebAssembly build over local HTTP") { web_mode = true }
-          opts.on("--host=HOST", "Bind host for --web server (default: 0.0.0.0)") { |h| web_host = h }
-          opts.on("--port=PORT", "Bind port for --web server (default: 8090)") { |pt| web_port = pt.to_i? || 8090 }
+          opts.on("--web-editor", "Serve dlink-enabled Godot Web Editor with live Crystal compiler over local HTTP") { web_editor_mode = true }
+          opts.on("--host=HOST", "Bind host for --web / --web-editor server (default: 0.0.0.0)") { |h| web_host = h }
+          opts.on("--port=PORT", "Bind port for --web / --web-editor server (default: 8090)") { |pt| web_port = pt.to_i? || 8090 }
           opts.on("--threads", "Enable COOP/COEP headers & pthreads for --web") { web_threads = true }
           opts.on("-F", "--force", "Force Web/Android rebuild before running") { web_rebuild = true }
           opts.on("-m", "--monitor", "Run with real-time TUI performance charts (FPS & RAM)") { monitor_mode = true }
@@ -194,6 +197,41 @@ HELP
               quit_after: quit_after
             )
           end
+        end
+
+        if web_editor_mode
+          expected_ver = Core::GodotFinder.expected_version(target_dir.to_s)
+          editor_bundle = Commands::Setup.ensure_web_editor_bundle(expected_ver, force: false)
+          unless editor_bundle
+            Core::Logger.error("Could not provision Godot Crystal Web Editor bundle for Godot #{expected_ver}.")
+            return 1
+          end
+
+          proj_for_web_editor : Path? = nil
+          if File.exists?(target_dir.join("project.godot"))
+            proj_for_web_editor = target_dir
+            if !Core::Env.is_libgodot_repo?(target_dir) && File.exists?(target_dir.join("shard.yml"))
+              Commands::ShardManager.ensure_dependencies(target_dir)
+            end
+            Commands::Build.ensure_web_gdextension(target_dir)
+            Sync.ensure_extension_list(target_dir)
+
+            game_wasm = target_dir.join("addons/crystal_integration/bin/web/game.wasm")
+            if File.exists?(target_dir.join("src/main.cr")) && (web_rebuild || !File.exists?(game_wasm))
+              Core::Logger.step("WebEditor", "Pre-compiling initial game.wasm for #{target_dir.basename}...")
+              b_args = ["-p", target_dir.to_s]
+              b_args << "-F" if web_rebuild
+              Commands::Build.build_web(b_args)
+            end
+          end
+
+          return Commands::WebServer.serve_web_editor(
+            editor_bundle,
+            project_dir: proj_for_web_editor,
+            host: web_host,
+            port: web_port,
+            quit_after: quit_after
+          )
         end
 
         if web_mode

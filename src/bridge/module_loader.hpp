@@ -628,6 +628,48 @@ inline bool is_runtime_dependency_library(const char *name) {
  */
 #ifdef LAPIS_STATIC_BRIDGE
 extern "C" void crystal_godot_init(const BridgeAPI *api);
+
+#if defined(__EMSCRIPTEN__)
+typedef void (*CrystalInitFn)(const BridgeAPI *api);
+
+extern "C" __attribute__((used, visibility("default")))
+int lapis_web_load_game_dylib(const char *dylib_name) {
+    if (!dylib_name || dylib_name[0] == '\0') return 0;
+    void *hMod = dlopen(dylib_name, RTLD_NOW | RTLD_LOCAL);
+    if (!hMod) {
+        char err_buf[256];
+        bridge_get_last_error(err_buf, sizeof(err_buf));
+        char log_buf[512];
+        snprintf(log_buf, sizeof(log_buf), "[CrystalBridge] Web dlopen failed for %s (%s)", dylib_name, err_buf);
+        godot_log_warning(log_buf, nullptr, "lapis_web_load_game_dylib", __FILE__, __LINE__);
+        return 0;
+    }
+    CrystalInitFn init_fn = (CrystalInitFn)dlsym(hMod, "crystal_godot_init");
+    if (!init_fn) {
+        godot_log_error("[CrystalBridge] Missing crystal_godot_init in web game module", nullptr, "lapis_web_load_game_dylib", __FILE__, __LINE__);
+        return 0;
+    }
+    g_classes_registered_in_current_cycle.clear();
+    bool prev_plugin_flag = s_loading_plugin_module;
+    s_loading_plugin_module = false;
+    init_fn(&g_bridge_api);
+    s_loading_plugin_module = prev_plugin_flag;
+
+    CrystalLifecycleFn frame_fn = (CrystalLifecycleFn)dlsym(hMod, "crystal_godot_frame");
+    if (frame_fn) {
+        g_module_frame_callbacks["web_game"] = frame_fn;
+    }
+    CrystalLifecycleFn ml_shutdown_fn = (CrystalLifecycleFn)dlsym(hMod, "crystal_godot_main_loop_shutdown");
+    if (ml_shutdown_fn) {
+        g_module_main_loop_shutdown_callbacks["web_game"] = ml_shutdown_fn;
+    }
+    if (g_current_init_level >= GDEXTENSION_INITIALIZATION_EDITOR) {
+        register_deferred_editor_classes();
+        bridge_flush_editor_help();
+    }
+    return 1;
+}
+#endif
 #endif
 
 inline void load_crystal_game_library(GDExtensionClassLibraryPtr p_library = nullptr) {
@@ -639,7 +681,29 @@ inline void load_crystal_game_library(GDExtensionClassLibraryPtr p_library = nul
         g_primary_library = p_library;
     }
     godot_log_verbose("[CrystalBridge] Initializing statically linked Crystal WebAssembly/monolithic module...");
+    s_loading_plugin_module = is_editor_active();
     crystal_godot_init(&g_bridge_api);
+    s_loading_plugin_module = false;
+#if defined(__EMSCRIPTEN__)
+    if (is_editor_active()) {
+        const char *marker_path = "/tmp/.lapis_boot_dylib";
+        int mfd = open(marker_path, O_RDONLY);
+        if (mfd >= 0) {
+            char boot_dylib[256] = {0};
+            ssize_t n = read(mfd, boot_dylib, sizeof(boot_dylib) - 1);
+            close(mfd);
+            unlink(marker_path);
+            if (n > 0) {
+                boot_dylib[n] = '\0';
+                char *nl = strpbrk(boot_dylib, "\r\n");
+                if (nl) *nl = '\0';
+                if (boot_dylib[0] != '\0') {
+                    lapis_web_load_game_dylib(boot_dylib);
+                }
+            }
+        }
+    }
+#endif
     return;
 #endif
     char bridge_dir[MAX_PATH] = {0};

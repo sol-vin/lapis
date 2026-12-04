@@ -787,6 +787,102 @@ CPP
         0
       end
 
+      def self.ensure_web_editor_bundle(target_version : String, force : Bool = false) : Path?
+        root = Core::Env::ROOT_DIR
+        if !Core::Env.is_libgodot_repo?(root)
+          if exe_p = Process.executable_path
+            cand_root = Path.new(exe_p).expand.parent.parent
+            root = cand_root if Core::Env.is_libgodot_repo?(cand_root) || File.exists?(cand_root.join("godot-version.yml"))
+          end
+        end
+        base_cache = if Core::Env.windows?
+                       Path.new(ENV["LOCALAPPDATA"]? || Path.home.join("AppData/Local").to_s).join("lapis/godot_web_editor")
+                     else
+                       Path.new(ENV["XDG_CACHE_HOME"]? || Path.home.join(".cache").to_s).join("lapis/godot_web_editor")
+                     end
+        FileUtils.mkdir_p(base_cache) unless Dir.exists?(base_cache)
+
+        zip_name = "godot-crystal-web-editor-#{target_version}.zip"
+        local_dist_zip = root.join("dist", zip_name)
+        cached_zip = base_cache.join(zip_name)
+        extract_dir = base_cache.join("bundle-#{target_version}")
+        stamp_file = extract_dir.join(".lapis_bundle_stamp")
+
+        source_zip = if !force && File.exists?(local_dist_zip) && File.size(local_dist_zip) > 1_000_000
+                       local_dist_zip
+                     else
+                       if force || !File.exists?(cached_zip) || File.size(cached_zip) < 1_000_000
+                         if File.exists?(local_dist_zip) && File.size(local_dist_zip) > 1_000_000 && !force
+                           cached_zip = local_dist_zip
+                         else
+                           url = "https://github.com/sol-vin/lapis/releases/download/#{target_version}/#{zip_name}"
+                           Core::Logger.step("SetupWebEditor", "Downloading #{zip_name} from Lapis releases (#{url})...")
+                           dl_ok = if curl_bin = Process.find_executable("curl")
+                                     Core::ProcessRunner.run(curl_bin, ["-L", "--fail", "--retry", "3", "-o", cached_zip.to_s, url]).success?
+                                   else
+                                     download_raw_url(url, cached_zip)
+                                   end
+                           unless dl_ok && File.exists?(cached_zip) && File.size(cached_zip) > 1_000_000
+                             if File.exists?(local_dist_zip) && File.size(local_dist_zip) > 1_000_000
+                               Core::Logger.info("Using local monorepo build #{local_dist_zip}")
+                               cached_zip = local_dist_zip
+                             else
+                               Core::Logger.error("Failed to download #{zip_name} from #{url}")
+                               return nil
+                             end
+                           end
+                         end
+                       end
+                       cached_zip
+                     end
+
+        expected_stamp = "#{source_zip}:#{File.size(source_zip)}:#{File.info(source_zip).modification_time.to_unix}"
+        current_stamp = File.exists?(stamp_file) ? (File.read(stamp_file).strip rescue "") : ""
+
+        if force || !File.exists?(extract_dir.join("godot.editor.html")) || current_stamp != expected_stamp
+          Core::Logger.step("SetupWebEditor", "Extracting #{source_zip.basename} -> #{extract_dir}...")
+          FileUtils.rm_rf(extract_dir) if Dir.exists?(extract_dir)
+          FileUtils.mkdir_p(extract_dir)
+          File.open(source_zip, "rb") do |f|
+            Compress::Zip::Reader.open(f) do |zip|
+              zip.each_entry do |entry|
+                val = Core::ArchiveSecurity.validate_entry_path(entry.filename, entry.dir?)
+                next unless val.valid?
+                next if val.skip? || val.is_dir?
+                dest = Core::ArchiveSecurity.resolve_safe_destination(extract_dir.expand.normalize, val.clean_path)
+                next unless dest
+                FileUtils.mkdir_p(dest.parent)
+                File.open(dest, "wb") { |out_io| IO.copy(entry.io, out_io) }
+              end
+            end
+          end
+          File.write(stamp_file, expected_stamp)
+        end
+
+        # When running inside the Lapis monorepo, overlay any fresher local Web Editor assets automatically
+        if Core::Env.is_libgodot_repo?(root)
+          overlays = {
+            root.join("rsrc/web/lapis_web_editor_bridge.js")                    => "lapis_web_editor_bridge.js",
+            root.join("rsrc/web/lapis_compiler.worker.js")                      => "lapis_compiler.worker.js",
+            root.join("addons/crystal_integration/bin/web/libplugin.wasm")      => "libplugin.wasm",
+            root.join("addons/crystal_integration/bin/web/lapis_compiler.js")   => "lapis_compiler.js",
+            root.join("addons/crystal_integration/bin/web/lapis_compiler.wasm") => "lapis_compiler.wasm",
+            root.join("addons/crystal_integration/rsrc/web/web_link_kit.zip")   => "web_link_kit.zip",
+            root.join("addons/crystal_integration/rsrc/sdk/lapis_sdk.zip")      => "lapis_sdk.zip",
+          }
+          overlays.each do |src_p, dst_name|
+            if File.exists?(src_p)
+              dst_p = extract_dir.join(dst_name)
+              if !File.exists?(dst_p) || File.info(src_p).modification_time > File.info(dst_p).modification_time
+                FileUtils.cp(src_p.to_s, dst_p.to_s)
+              end
+            end
+          end
+        end
+
+        extract_dir
+      end
+
       def self.run(args : Array(String)) : Int32
         if args.includes?("-h") || args.includes?("--help")
           print_help
@@ -799,18 +895,21 @@ CPP
         skip_build = false
         templates_mode = false
         web_mode = false
+        web_editor_mode = false
         android_mode = false
         android_editor_mode = false
+        editor_flag = false
         lsp_mode = false
         zip_output : Path? = nil
 
         parser = OptionParser.new do |opts|
-          opts.banner = "Usage: lapis setup [templates|web|android] [version] [options]"
+          opts.banner = "Usage: lapis setup [templates|web|web-editor|android|android-editor] [version] [options]"
           opts.on("-v VER", "--version=VER", "Target Godot version") { |v| cli_ver = v }
           opts.on("-t", "--templates", "Download and install export templates") { templates_mode = true }
           opts.on("--web", "Verify Emscripten toolchain and build WebAssembly static runtime archives") { web_mode = true }
+          opts.on("--web-editor", "Download & cache the Lapis dlink-enabled Godot Web Editor bundle") { web_editor_mode = true }
           opts.on("--android", "Provision Android SDK/NDK, debug keystore, and runtime archives") { android_mode = true }
-          opts.on("--editor", "Also download & install Godot Android Editor APK onto connected device (with --android)") { android_editor_mode = true }
+          opts.on("--editor", "Also provision Godot Editor bundle (with --android or --web)") { editor_flag = true }
           opts.on("-o PATH", "--output=PATH", "Package export templates zip") { |p| zip_output = Path.new(p) }
           opts.on("-f", "--force", "Force re-download") { force = true }
           opts.on("-y", "--yes", "Automatically accept setup prompts") { }
@@ -832,6 +931,10 @@ CPP
           web_mode = true
           remaining.delete("web")
         end
+        if remaining.includes?("web-editor")
+          web_editor_mode = true
+          remaining.delete("web-editor")
+        end
         if remaining.includes?("android")
           android_mode = true
           remaining.delete("android")
@@ -841,9 +944,18 @@ CPP
           android_editor_mode = true
           remaining.delete("android-editor")
         end
+        if editor_flag
+          android_editor_mode = true if android_mode
+          web_editor_mode = true if web_mode
+        end
 
         root = Core::Env::ROOT_DIR
         target_version = resolve_version(root, cli_ver || (remaining.empty? ? nil : remaining[0]))
+
+        if web_editor_mode && !web_mode
+          bundle = ensure_web_editor_bundle(target_version, force)
+          return bundle ? 0 : 1
+        end
 
         if android_mode
           tc = Commands::AndroidToolchain.resolve(root)
@@ -915,6 +1027,10 @@ CPP
             end
           else
             Core::Logger.info("WebAssembly static runtime archives already present in #{tc.nothreads_deps_dir.not_nil!.parent}. Use --force to rebuild.")
+          end
+
+          if web_editor_mode
+            return 1 unless ensure_web_editor_bundle(target_version, force)
           end
 
           Core::Logger.success("WebAssembly toolchain and Godot #{target_version} web_dlink templates are ready!")

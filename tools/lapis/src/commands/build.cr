@@ -1183,7 +1183,14 @@ module Lapis
         end
 
         content = File.read(gdext)
-        web_entries = [
+        web_entries = [] of String
+        if standalone_gdext.nil? && addon_subfolder.nil?
+          web_entries << "web.editor.editor_hint.wasm32 = \"res://addons/crystal_integration/bin/web/libplugin.wasm\""
+          web_entries << "web.editor.editor_hint.threads.wasm32 = \"res://addons/crystal_integration/bin/web/libplugin.wasm\""
+        end
+        web_entries += [
+          "web.editor.editor_runtime.wasm32 = \"#{res_wasm_path}\"",
+          "web.editor.editor_runtime.threads.wasm32 = \"#{res_wasm_path}\"",
           "web.debug.wasm32 = \"#{res_wasm_path}\"",
           "web.release.wasm32 = \"#{res_wasm_path}\"",
           "web.debug.threads.wasm32 = \"#{res_wasm_path}\"",
@@ -1629,7 +1636,8 @@ module Lapis
           "-fwasm-exceptions",
           "-fvisibility=hidden",
           "-Wl,--gc-sections",
-          "-sEXPORTED_FUNCTIONS=_crystal_library_init",
+          "-Wl,-Bsymbolic",
+          "-sEXPORTED_FUNCTIONS=_crystal_library_init,_crystal_godot_init",
         ]
         link_args << "--profiling-funcs" if keep_names
         link_args << "-pthread" if threads

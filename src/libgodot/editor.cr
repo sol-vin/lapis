@@ -144,6 +144,8 @@ module Lapis
       if Godot.editor_hint?
         {% if flag?(:android) %}
           self.class.ensure_android_lapis_sdk!
+        {% elsif flag?(:web_editor) %}
+          Lapis::WebCompilerClient.warmup!
         {% end %}
         unless self.class.headless_suppressed?
           self.class.ensure_theme_icons
@@ -187,6 +189,8 @@ module Lapis
         unless self.class.headless_suppressed?
           {% if flag?(:android) %}
             self.class.ensure_android_gdextensions_non_reloadable!
+          {% elsif flag?(:web_editor) %}
+            self.class.ensure_web_editor_gdextensions!
           {% end %}
           self.class.prune_orphaned_script_tabs
           self.class.sanitize_script_editor_cache
@@ -289,7 +293,7 @@ module Lapis
 
     def verify_required_tools : Void
       return if self.class.headless?
-      {% if flag?(:android) %}
+      {% if flag?(:android) || flag?(:web_editor) || flag?(:wasm) %}
         return
       {% else %}
         if Lapis::Toolchain.has_embedded_compiler?
@@ -791,7 +795,7 @@ module Lapis
         ed_settings.unreference rescue nil if ed_settings
       end
 
-      {% unless flag?(:android) %}
+      {% unless flag?(:android) || flag?(:wasm) %}
         if Debugger::RadareDriver.available?(r2_path)
           found = Debugger::RadareDriver.find_radare2(r2_path)
           Godot.log_debug("Editor", "[CrystalIntegrationPlugin] radare2 native debugger detected: #{found}")
@@ -1880,9 +1884,45 @@ GDSCRIPT
     rescue
     end
 
+    def self.ensure_web_editor_gdextensions! : Void
+      {% if flag?(:web_editor) %}
+        proj_root = resolve_active_project_root
+        return if proj_root.empty?
+        addons_dir = "#{proj_root}/addons"
+        return unless Dir.exists?(addons_dir)
+        Dir.glob("#{addons_dir}/*/*.gdextension").each do |gdext_path|
+          content = File.read(gdext_path) rescue ""
+          next if content.empty?
+          updated = content.gsub(/^[ \t]*reloadable[ \t]*=[ \t]*true\b/m, "reloadable = false")
+          if gdext_path.ends_with?("/crystal_integration/crystal.gdextension")
+            web_lines = [
+              "web.editor.editor_hint.wasm32 = \"res://addons/crystal_integration/bin/web/libplugin.wasm\"",
+              "web.editor.editor_hint.threads.wasm32 = \"res://addons/crystal_integration/bin/web/libplugin.wasm\"",
+              "web.editor.editor_runtime.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
+              "web.editor.editor_runtime.threads.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
+              "web.debug.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
+              "web.release.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
+            ]
+            missing = web_lines.reject { |ln| updated.includes?(ln.split('=').first.strip) }
+            if !missing.empty?
+              if updated.includes?("[dependencies]")
+                updated = updated.sub("[dependencies]", missing.join("\n") + "\n\n[dependencies]")
+              elsif updated.includes?("[libraries]")
+                updated = updated.rstrip + "\n" + missing.join("\n") + "\n"
+              end
+            end
+          end
+          if updated != content
+            File.write(gdext_path, updated) rescue nil
+          end
+        end
+      {% end %}
+    rescue
+    end
+
     # Centralized helper to trigger GDExtension reload and rescan editor filesystem & ClassDB
     def self.trigger_extension_reload(node_path_override : String? = nil) : Bool
-      {% if flag?(:android) %}
+      {% if flag?(:android) || flag?(:web_editor) %}
         Lapis::CompileProgressController.instance.cleanup_ui! rescue nil
         if has_editor_interface? && !Godot::EditorInterface.singleton_ptr.null?
           ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
@@ -2779,23 +2819,25 @@ GDSCRIPT
       env = ENV.to_h
       sep = {% if flag?(:windows) %} ";" {% else %} ":" {% end %}
 
-      # 1. If shard.yml exists but lib/ directory does not, automatically run shards install
-      if !headless? && File.exists?("shard.yml") && !File.directory?("lib")
-        begin
-          Godot.print("[CrystalIntegrationPlugin] Dependencies in 'lib/' missing. Running 'shards install'...")
-          sh_out = IO::Memory.new
-          sh_status = Process.run("shards", ["install"], output: sh_out, error: sh_out)
-          sh_msg = sh_out.to_s.strip
-          Godot.print(sh_msg) unless sh_msg.empty?
-          if sh_status.success?
-            Godot.print("[CrystalIntegrationPlugin] Shards installed successfully.")
-          else
-            Godot.printerr("[CrystalIntegrationPlugin] 'shards install' exited with code #{sh_status.exit_code}.")
+      {% unless flag?(:wasm) %}
+        # 1. If shard.yml exists but lib/ directory does not, automatically run shards install
+        if !headless? && File.exists?("shard.yml") && !File.directory?("lib")
+          begin
+            Godot.print("[CrystalIntegrationPlugin] Dependencies in 'lib/' missing. Running 'shards install'...")
+            sh_out = IO::Memory.new
+            sh_status = Process.run("shards", ["install"], output: sh_out, error: sh_out)
+            sh_msg = sh_out.to_s.strip
+            Godot.print(sh_msg) unless sh_msg.empty?
+            if sh_status.success?
+              Godot.print("[CrystalIntegrationPlugin] Shards installed successfully.")
+            else
+              Godot.printerr("[CrystalIntegrationPlugin] 'shards install' exited with code #{sh_status.exit_code}.")
+            end
+          rescue ex
+            Godot.printerr("[CrystalIntegrationPlugin] Notice: could not execute shards install: #{ex.message}")
           end
-        rescue ex
-          Godot.printerr("[CrystalIntegrationPlugin] Notice: could not execute shards install: #{ex.message}")
         end
-      end
+      {% end %}
 
       # 2. Gather candidate search paths for lapis / libgodot
       extra_paths = [] of String
@@ -2812,11 +2854,13 @@ GDSCRIPT
         if cached = @@cached_base_crystal_path
           base_crystal_path = cached
         else
-          io = IO::Memory.new
-          if (Process.run("crystal", ["env", "CRYSTAL_PATH"], output: io) rescue nil).try(&.success?)
-            base_crystal_path = io.to_s.strip
-            @@cached_base_crystal_path = base_crystal_path unless base_crystal_path.empty?
-          end
+          {% unless flag?(:wasm) %}
+            io = IO::Memory.new
+            if (Process.run("crystal", ["env", "CRYSTAL_PATH"], output: io) rescue nil).try(&.success?)
+              base_crystal_path = io.to_s.strip
+              @@cached_base_crystal_path = base_crystal_path unless base_crystal_path.empty?
+            end
+          {% end %}
         end
       end
 
@@ -2833,6 +2877,9 @@ GDSCRIPT
 
     # Scans project addons/ directory and recompiles any Crystal addons whose source code changed
     def self.recompile_modified_addons_silent : Void
+      {% if flag?(:wasm) %}
+        return
+      {% else %}
       addons_dir = "addons"
       addons_dir = "../addons" unless Dir.exists?(addons_dir)
       return unless Dir.exists?(addons_dir)
@@ -2920,6 +2967,7 @@ GDSCRIPT
           end
         end
       end
+      {% end %}
     rescue ex
       Godot.printerr("[CrystalIntegrationPlugin] Error checking addon recompilation: #{ex.message}")
     end
@@ -2939,6 +2987,9 @@ GDSCRIPT
 
     # Automatically generates project bindings for custom GDScript nodes if present
     def self.ensure_project_bindings : Void
+      {% if flag?(:wasm) %}
+        return
+      {% else %}
       begin
         out_json = "src/generated/project_nodes.json"
         out_dir = "src/generated/project_nodes"
@@ -3033,6 +3084,7 @@ GDSCRIPT
       rescue ex
         Godot.printerr("[CrystalIntegrationPlugin] Notice during ensure_project_bindings: #{ex.message}")
       end
+      {% end %}
     end
 
     # Highlights a compiler error line inside Godot's open ScriptEditor tab if matching
@@ -3254,6 +3306,9 @@ GDSCRIPT
 
       {% if flag?(:android) %}
         report_build_failure("Android Crystal build", "", "Embedded liblapis_compiler.so is required on Android Editor (OS subprocess execution is blocked by Android SELinux).", 1)
+        return false
+      {% elsif flag?(:wasm) %}
+        report_build_failure("Web Editor Crystal build", "", "Use start_editor_build_session (async Web Worker compiler) inside the Godot Web Editor.", 1)
         return false
       {% else %}
 
@@ -3752,6 +3807,21 @@ GDSCRIPT
           end
         end
         true
+      {% elsif flag?(:web_editor) %}
+        play_wasm = "#{root}/addons/crystal_integration/bin/web/game.wasm"
+        return false unless File.exists?(play_wasm)
+        w_info = File.info?(play_wasm)
+        return false unless w_info && w_info.size > 4096
+        w_mtime = w_info.modification_time
+        cr_files = Dir.glob("#{root}/src/**/*.cr") + Dir.glob("#{root}/addons/**/*.cr")
+        return false if cr_files.empty?
+        cr_files.all? do |f|
+          if fi = File.info?(f)
+            fi.modification_time <= w_mtime
+          else
+            true
+          end
+        end
       {% else %}
         so_ext = {% if flag?(:windows) %}"dll"{% elsif flag?(:darwin) %}"dylib"{% else %}"so"{% end %}
         out_dll = File.exists?("src/main.cr") ? "bin/game.#{so_ext}" : "#{root}/bin/game.#{so_ext}"
@@ -3882,7 +3952,7 @@ GDSCRIPT
         next if entry == "crystal_integration"
         addon_path = "#{addons_dir}/#{entry}"
         next unless Dir.exists?(addon_path)
-        {% if flag?(:android) %}
+        {% if flag?(:android) || flag?(:web_editor) %}
           next if Dir.glob("#{addon_path}/*.gdextension").empty?
         {% end %}
         main_cr = "#{addon_path}/src/main.cr"
@@ -3891,6 +3961,8 @@ GDSCRIPT
         target_bin = {% if flag?(:android) %}
                        abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
                        "#{addon_path}/bin/android/#{abi_sub}/lib#{entry}.so"
+                     {% elsif flag?(:web_editor) %}
+                       "#{addon_path}/bin/web/#{entry}.wasm"
                      {% else %}
                        "#{addon_path}/bin/#{entry}.#{so_ext}"
                      {% end %}
@@ -3911,6 +3983,8 @@ GDSCRIPT
         if use_embedded
           d_flags = {% if flag?(:android) %}
                       ["android", "android_gdextension", "libgodot_addon", "no_debugger", "no_crash_handler", "without_mt", "without_openssl"]
+                    {% elsif flag?(:web_editor) %}
+                      ["web", "wasm_side_module", "libgodot_addon", "no_debugger", "no_crash_handler", "no_testing", "no_doc", "without_iconv", "without_openssl", "without_zlib", "no_thread_safety", "no_wasm_fibers"]
                     {% elsif !flag?(:windows) %}
                       ["libgodot_addon", "without_mt"]
                     {% else %}
@@ -3920,6 +3994,8 @@ GDSCRIPT
                             "aarch64-linux-android29"
                           {% elsif flag?(:android) && flag?(:x86_64) %}
                             "x86_64-linux-android29"
+                          {% elsif flag?(:web_editor) %}
+                            "wasm32-unknown-emscripten"
                           {% else %}
                             nil
                           {% end %}
@@ -3939,12 +4015,13 @@ GDSCRIPT
             link_flags: link_flags,
             link_args: android_link_args,
             release: false,
-            single_module: {% if flag?(:linux) && !flag?(:android) %}true{% else %}false{% end %},
-            debug: true
+            single_module: {% if (flag?(:linux) && !flag?(:android)) || flag?(:web_editor) %}true{% else %}false{% end %},
+            debug: {% if flag?(:web_editor) %}false{% else %}true{% end %},
+            wasm_side_module: {% if flag?(:web_editor) %}true{% else %}false{% end %}
           )
           tasks << Lapis::CompileProgressController::BuildTask.embedded("Addon '#{entry}'", spec, search_hint: proj_root)
         else
-          {% unless flag?(:android) %}
+          {% unless flag?(:android) || flag?(:wasm) %}
             compiler_env = build_compiler_env
             lapis_candidates = [
               "bin/lapis.exe", "bin/lapis",
@@ -3984,6 +4061,8 @@ GDSCRIPT
                   hot_dir = "#{cache_dir}/lapis_hot_reload"
                   Dir.mkdir_p(hot_dir) rescue nil
                   "#{hot_dir}/libgame_#{::Time.utc.to_unix_ms}.so"
+                {% elsif flag?(:web_editor) %}
+                  "#{proj_root}/addons/crystal_integration/bin/web/game.wasm"
                 {% elsif flag?(:windows) %}
                   File.exists?("src/main.cr") ? "bin/game.dll" : "#{proj_root}/bin/game.dll"
                 {% elsif flag?(:darwin) %}
@@ -3998,6 +4077,8 @@ GDSCRIPT
                      "/DLL /ENTRY:_DllMainCRTStartup /EXPORT:crystal_godot_init"
                    {% elsif flag?(:darwin) %}
                      "-dynamiclib"
+                   {% elsif flag?(:web_editor) %}
+                     ""
                    {% else %}
                      "-shared"
                    {% end %}
@@ -4006,6 +4087,11 @@ GDSCRIPT
         actual = built_path.empty? ? out_dll : built_path
         {% if flag?(:android) %}
           finalize_android_game_build!(actual, proj_root) if File.exists?(actual)
+        {% elsif flag?(:web_editor) %}
+          ensure_web_editor_gdextensions!
+          if File.exists?(actual)
+            @@last_game_dll_mtime = File.info(actual).modification_time rescue nil
+          end
         {% else %}
           if File.exists?(actual)
             if File.directory?("../bin")
@@ -4030,6 +4116,8 @@ GDSCRIPT
         d_flags = [] of String
         {% if flag?(:android) %}
           d_flags += ["android", "android_gdextension", "no_editor", "no_debugger", "no_crash_handler", "without_mt", "without_openssl"]
+        {% elsif flag?(:web_editor) %}
+          d_flags += ["web", "wasm_side_module", "no_editor", "no_debugger", "no_crash_handler", "no_testing", "no_doc", "without_iconv", "without_openssl", "without_zlib", "no_thread_safety", "no_wasm_fibers"]
         {% elsif !flag?(:windows) %}
           d_flags << "without_mt"
         {% end %}
@@ -4038,6 +4126,8 @@ GDSCRIPT
                           "aarch64-linux-android29"
                         {% elsif flag?(:android) && flag?(:x86_64) %}
                           "x86_64-linux-android29"
+                        {% elsif flag?(:web_editor) %}
+                          "wasm32-unknown-emscripten"
                         {% else %}
                           nil
                         {% end %}
@@ -4057,9 +4147,10 @@ GDSCRIPT
           flags: d_flags,
           link_flags: link_flags,
           link_args: android_link_args,
-          release: is_release,
-          single_module: is_release || {% if flag?(:linux) && !flag?(:android) %}true{% else %}false{% end %},
-          debug: !is_release
+          release: {% if flag?(:web_editor) %}false{% else %}is_release{% end %},
+          single_module: is_release || {% if (flag?(:linux) && !flag?(:android)) || flag?(:web_editor) %}true{% else %}false{% end %},
+          debug: {% if flag?(:web_editor) %}false{% else %}!is_release{% end %},
+          wasm_side_module: {% if flag?(:web_editor) %}true{% else %}false{% end %}
         )
 
         return {Lapis::CompileProgressController::BuildTask.embedded(label, emb_spec, search_hint: proj_root, on_task_success: on_game_built), ""}
@@ -4067,6 +4158,8 @@ GDSCRIPT
 
       {% if flag?(:android) %}
         return {nil, "Embedded liblapis_compiler.so is required on Android Editor (OS subprocess execution is blocked by Android SELinux)."}
+      {% elsif flag?(:wasm) %}
+        return {nil, "Web Worker compiler bridge (window.parent.__lapisWebCompiler) is required inside the Godot Web Editor."}
       {% else %}
         compiler_env = build_compiler_env
         lapis_candidates = [
@@ -4120,6 +4213,12 @@ GDSCRIPT
       proj_root = resolve_active_project_root
       {% if flag?(:android) %}
         ensure_android_lapis_sdk!(proj_root, scaffold_entry: true)
+      {% elsif flag?(:web_editor) %}
+        ensure_web_editor_gdextensions!
+        if !File.exists?("#{proj_root}/src/main.cr") && !File.exists?("src/main.cr")
+          FileUtils.mkdir_p("#{proj_root}/src") rescue nil
+          File.write("#{proj_root}/src/main.cr", "require \"lapis\"\n\nGodot.print(\"[Crystal] Loaded in Godot Web Editor!\")\n") rescue nil
+        end
       {% end %}
 
       entry_file = if File.exists?("src/main.cr")

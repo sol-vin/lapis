@@ -11,6 +11,9 @@
 # =============================================================================
 
 require "json"
+{% if flag?(:web_editor) %}
+  require "./web_compiler_client"
+{% end %}
 
 {% if flag?(:win32) %}
   lib LibKernel32DynCompiler
@@ -18,7 +21,7 @@ require "json"
     fun get_proc_address = GetProcAddress(hModule : Void*, lpProcName : LibC::Char*) : Void*
     fun free_library = FreeLibrary(hLibModule : Void*) : Int32
   end
-{% else %}
+{% elsif !flag?(:wasm) %}
   {% if flag?(:android) %}
     @[Link("dl")]
   {% end %}
@@ -124,6 +127,8 @@ module Lapis
       property emit_obj_only : Bool = false
       property debug : Bool = true
       property n_threads : Int32 = 1
+      property wasm_side_module : Bool = false
+      property web_link_kit_dir : String? = nil
 
       def initialize(
         @entry : String,
@@ -144,6 +149,8 @@ module Lapis
         @emit_obj_only : Bool = false,
         @debug : Bool = true,
         @n_threads : Int32 = 1,
+        @wasm_side_module : Bool = false,
+        @web_link_kit_dir : String? = nil,
       )
       end
     end
@@ -188,6 +195,9 @@ module Lapis
     end
 
     def self.find_library_path(search_hint : String? = nil) : String?
+      {% if flag?(:wasm) %}
+        return nil
+      {% else %}
       if (env_p = ::ENV["LAPIS_COMPILER_LIB"]?) && !env_p.empty? && File.exists?(env_p)
         return File.expand_path(env_p)
       end
@@ -247,14 +257,26 @@ module Lapis
         return File.expand_path(cand) if File.exists?(cand)
       end
       nil
+      {% end %}
     end
 
     def self.available?(search_hint : String? = nil) : Bool
-      return true unless @@handle.null?
-      !find_library_path(search_hint).nil?
+      {% if flag?(:web_editor) %}
+        return WebCompilerClient.available?
+      {% elsif flag?(:wasm) %}
+        return false
+      {% else %}
+        return true unless @@handle.null?
+        !find_library_path(search_hint).nil?
+      {% end %}
     end
 
     def self.ensure_loaded!(cache_dir : String? = nil, search_hint : String? = nil) : Bool
+      {% if flag?(:web_editor) %}
+        return WebCompilerClient.available?
+      {% elsif flag?(:wasm) %}
+        return false
+      {% else %}
       @@load_mutex.synchronize do
         if !@@handle.null? && @@build_fn
           return true
@@ -329,6 +351,7 @@ module Lapis
         init_rc = @@init_fn.not_nil!.call(cdir.to_unsafe)
         init_rc == 0
       end
+      {% end %}
     end
 
     def self.android_app_cache_dir : String?
@@ -420,13 +443,21 @@ module Lapis
 
     def self.cancel : Void
       @@cancel_requested.set(1)
-      if cfn = @@cancel_fn
-        cfn.call
-      end
+      {% if flag?(:web_editor) %}
+        WebCompilerClient.cancel
+      {% else %}
+        if cfn = @@cancel_fn
+          cfn.call
+        end
+      {% end %}
     end
 
     def self.cancel_requested? : Bool
-      @@cancel_requested.get != 0
+      {% if flag?(:web_editor) %}
+        WebCompilerClient.cancel_requested? || @@cancel_requested.get != 0
+      {% else %}
+        @@cancel_requested.get != 0
+      {% end %}
     end
 
     def self.parse_stage_event(idx : Int32, total : Int32, raw_name : String, elapsed_ms : Float64, heap_mb : Float64) : StageEvent
@@ -508,80 +539,88 @@ module Lapis
       on_diagnostic : Proc(Diagnostic, Nil)? = nil,
       on_complete : Proc(CompileResult, Nil)? = nil,
     ) : Bool
-      return false if @@poll_active
-      unless ensure_loaded!(cache_dir: spec.cache_dir, search_hint: search_hint)
-        if cb = on_complete
-          diag = Diagnostic.from_json(%({"severity":"error","message":"Embedded liblapis_compiler could not be loaded."}))
-          cb.call(CompileResult.new(false, 1, 0.0, [diag], [] of StageEvent))
-        end
-        return false
-      end
-
-      if (sfn = @@start_build_fn) && @@poll_fn
-        @@cancel_requested.set(0)
-        ctx = BuildCallContext.new(on_progress, on_diagnostic)
-        @@active_poll_start = ::Time.instant
-        @@active_poll_ctx = ctx
-        @@active_poll_complete = on_complete
-        req_json = spec.to_json
-        rc = sfn.call(req_json.to_unsafe)
-        if rc != 0
-          @@active_poll_ctx = nil
-          @@active_poll_complete = nil
+      {% if flag?(:web_editor) %}
+        return WebCompilerClient.start_async(spec, on_progress: on_progress, on_diagnostic: on_diagnostic, on_complete: on_complete)
+      {% else %}
+        return false if @@poll_active
+        unless ensure_loaded!(cache_dir: spec.cache_dir, search_hint: search_hint)
+          if cb = on_complete
+            diag = Diagnostic.from_json(%({"severity":"error","message":"Embedded liblapis_compiler could not be loaded."}))
+            cb.call(CompileResult.new(false, 1, 0.0, [diag], [] of StageEvent))
+          end
           return false
         end
-        @@poll_active = true
-        return true
-      end
 
-      # Fallback for older `liblapis_compiler` binaries without `lapis_compiler_start_build`
-      build_async(spec, search_hint: search_hint, on_progress: on_progress, on_diagnostic: on_diagnostic, on_complete: on_complete)
+        if (sfn = @@start_build_fn) && @@poll_fn
+          @@cancel_requested.set(0)
+          ctx = BuildCallContext.new(on_progress, on_diagnostic)
+          @@active_poll_start = ::Time.instant
+          @@active_poll_ctx = ctx
+          @@active_poll_complete = on_complete
+          req_json = spec.to_json
+          rc = sfn.call(req_json.to_unsafe)
+          if rc != 0
+            @@active_poll_ctx = nil
+            @@active_poll_complete = nil
+            return false
+          end
+          @@poll_active = true
+          return true
+        end
+
+        # Fallback for older `liblapis_compiler` binaries without `lapis_compiler_start_build`
+        build_async(spec, search_hint: search_hint, on_progress: on_progress, on_diagnostic: on_diagnostic, on_complete: on_complete)
+      {% end %}
     end
 
     # Drains any queued stage/diagnostic events on the caller's main thread without blocking.
     def self.poll_async! : Void
-      return unless @@poll_active
-      pfn = @@poll_fn
-      ctx = @@active_poll_ctx
-      return unless pfn && ctx
+      {% if flag?(:web_editor) %}
+        WebCompilerClient.poll!
+      {% else %}
+        return unless @@poll_active
+        pfn = @@poll_fn
+        ctx = @@active_poll_ctx
+        return unless pfn && ctx
 
-      boxed = Box.box(ctx)
-      prog_cb = ->(idx : Int32, total : Int32, name_ptr : LibC::Char*, elapsed_ms : Float64, heap_mb : Float64, ud : Void*) {
-        if !ud.null?
-          c = Box(BuildCallContext).unbox(ud)
-          sname = name_ptr.null? ? "" : String.new(name_ptr)
-          ev = Lapis::EmbeddedCompiler.parse_stage_event(idx, total, sname, elapsed_ms, heap_mb)
-          c.stages << ev unless ev.sub_progress?
-          c.on_progress.try(&.call(ev))
-        end
-        nil
-      }
-
-      diag_cb = ->(json_ptr : LibC::Char*, ud : Void*) {
-        if !ud.null? && !json_ptr.null?
-          c = Box(BuildCallContext).unbox(ud)
-          raw = String.new(json_ptr)
-          if d = (Diagnostic.from_json(raw) rescue nil)
-            c.diagnostics << d
-            c.on_diagnostic.try(&.call(d))
+        boxed = Box.box(ctx)
+        prog_cb = ->(idx : Int32, total : Int32, name_ptr : LibC::Char*, elapsed_ms : Float64, heap_mb : Float64, ud : Void*) {
+          if !ud.null?
+            c = Box(BuildCallContext).unbox(ud)
+            sname = name_ptr.null? ? "" : String.new(name_ptr)
+            ev = Lapis::EmbeddedCompiler.parse_stage_event(idx, total, sname, elapsed_ms, heap_mb)
+            c.stages << ev unless ev.sub_progress?
+            c.on_progress.try(&.call(ev))
           end
-        end
-        nil
-      }
+          nil
+        }
 
-      out_exit = 1_i32
-      done_flag = pfn.call(prog_cb.pointer, diag_cb.pointer, boxed, pointerof(out_exit))
-      if done_flag != 0
-        elapsed = (::Time.instant - @@active_poll_start).total_seconds
-        complete_cb = @@active_poll_complete
-        @@poll_active = false
-        @@active_poll_ctx = nil
-        @@active_poll_complete = nil
-        was_cancelled = (out_exit == EXIT_CANCELLED) || cancel_requested?
-        effective_code = was_cancelled ? EXIT_CANCELLED : out_exit
-        res = CompileResult.new(out_exit == 0 && !was_cancelled, effective_code, elapsed, ctx.diagnostics, ctx.stages, was_cancelled)
-        complete_cb.try(&.call(res))
-      end
+        diag_cb = ->(json_ptr : LibC::Char*, ud : Void*) {
+          if !ud.null? && !json_ptr.null?
+            c = Box(BuildCallContext).unbox(ud)
+            raw = String.new(json_ptr)
+            if d = (Diagnostic.from_json(raw) rescue nil)
+              c.diagnostics << d
+              c.on_diagnostic.try(&.call(d))
+            end
+          end
+          nil
+        }
+
+        out_exit = 1_i32
+        done_flag = pfn.call(prog_cb.pointer, diag_cb.pointer, boxed, pointerof(out_exit))
+        if done_flag != 0
+          elapsed = (::Time.instant - @@active_poll_start).total_seconds
+          complete_cb = @@active_poll_complete
+          @@poll_active = false
+          @@active_poll_ctx = nil
+          @@active_poll_complete = nil
+          was_cancelled = (out_exit == EXIT_CANCELLED) || cancel_requested?
+          effective_code = was_cancelled ? EXIT_CANCELLED : out_exit
+          res = CompileResult.new(out_exit == 0 && !was_cancelled, effective_code, elapsed, ctx.diagnostics, ctx.stages, was_cancelled)
+          complete_cb.try(&.call(res))
+        end
+      {% end %}
     end
 
     # Launches an embedded build asynchronously on a native Crystal thread so
@@ -593,19 +632,25 @@ module Lapis
       on_diagnostic : Proc(Diagnostic, Nil)? = nil,
       on_complete : Proc(CompileResult, Nil)? = nil,
     ) : Bool
-      unless available?(search_hint)
-        if cb = on_complete
-          diag = Diagnostic.from_json(%({"severity":"error","message":"Embedded liblapis_compiler could not be found."}))
-          cb.call(CompileResult.new(false, 1, 0.0, [diag], [] of StageEvent))
-        end
+      {% if flag?(:web_editor) %}
+        return WebCompilerClient.start_async(spec, on_progress: on_progress, on_diagnostic: on_diagnostic, on_complete: on_complete)
+      {% elsif flag?(:wasm) %}
         return false
-      end
+      {% else %}
+        unless available?(search_hint)
+          if cb = on_complete
+            diag = Diagnostic.from_json(%({"severity":"error","message":"Embedded liblapis_compiler could not be found."}))
+            cb.call(CompileResult.new(false, 1, 0.0, [diag], [] of StageEvent))
+          end
+          return false
+        end
 
-      ::Thread.new(name: "lapis-embedded-compiler") do
-        res = build(spec, search_hint: search_hint, on_progress: on_progress, on_diagnostic: on_diagnostic)
-        on_complete.try(&.call(res))
-      end
-      true
+        ::Thread.new(name: "lapis-embedded-compiler") do
+          res = build(spec, search_hint: search_hint, on_progress: on_progress, on_diagnostic: on_diagnostic)
+          on_complete.try(&.call(res))
+        end
+        true
+      {% end %}
     end
   end
 end
