@@ -199,7 +199,27 @@ if [ "$BUILD_COMPILER_WASM" = "1" ]; then
 
   echo "[WebEditorCompiler] Emitting lapis_compiler_lib.o (wasm32-unknown-emscripten)..."
   COMPILER_CPATH="$CRYSTAL_REPO/src"
-  [ -d "$CRYSTAL_REPO/lib" ] && COMPILER_CPATH="$CRYSTAL_REPO/lib:$COMPILER_CPATH"
+  if [ -d "$CRYSTAL_REPO/lib/markd" ] && [ -d "$CRYSTAL_REPO/lib/sanitize" ]; then
+    COMPILER_CPATH="$CRYSTAL_REPO/lib:$COMPILER_CPATH"
+  else
+    COMPILER_DEPS_DIR="$WORK_DIR/compiler_deps"
+    if [ ! -d "$COMPILER_DEPS_DIR/lib/markd" ] || [ ! -d "$COMPILER_DEPS_DIR/lib/sanitize" ]; then
+      mkdir -p "$COMPILER_DEPS_DIR"
+      cat > "$COMPILER_DEPS_DIR/shard.yml" <<'SHARD_EOF'
+name: lapis_compiler_deps
+version: 0.1.0
+dependencies:
+  markd:
+    github: icyleaf/markd
+    version: ~> 0.6.0
+  sanitize:
+    github: straight-shoota/sanitize
+    commit: 75c141b619c77956e88f557149566cd28876398b
+SHARD_EOF
+      (cd "$COMPILER_DEPS_DIR" && shards install --skip-postinstall)
+    fi
+    COMPILER_CPATH="$COMPILER_DEPS_DIR/lib:$COMPILER_CPATH"
+  fi
   CRYSTAL_HAS_WRAPPER=true \
   CRYSTAL_PATH="$COMPILER_CPATH" \
   CRYSTAL_CONFIG_TARGET="wasm32-unknown-emscripten" \

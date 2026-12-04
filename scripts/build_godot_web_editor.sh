@@ -77,11 +77,16 @@ if [ "$REPACK_ONLY" -eq 0 ] && { [ ! -f "$RAW_ZIP_CACHE" ] || [ "$FORCE" -eq 1 ]
       tar -xf "$SRC_TAR" --strip-components=1 -C "$SRC_DIR"
     fi
 
+    SCONS_CMD=(python3 -m SCons)
     if ! python3 -c "import SCons, zstandard" >/dev/null 2>&1; then
-      python3 -m pip install --break-system-packages --quiet scons zstandard 2>/dev/null || \
-        python3 -m pip install --user --quiet scons zstandard || \
-        pip install --quiet scons zstandard
-      export PATH="$HOME/.local/bin:$PATH"
+      if command -v scons >/dev/null 2>&1 && /usr/bin/python3 -c "import SCons, zstandard" >/dev/null 2>&1; then
+        SCONS_CMD=(/usr/bin/python3 -m SCons)
+      else
+        python3 -m pip install --break-system-packages --quiet scons zstandard 2>/dev/null || \
+          python3 -m pip install --user --quiet scons zstandard || \
+          pip install --quiet scons zstandard
+        export PATH="$HOME/.local/bin:$PATH"
+      fi
     fi
 
     python3 "$REPO_ROOT/scripts/patch_godot_web_editor_source.py" "$SRC_DIR"
@@ -89,7 +94,7 @@ if [ "$REPACK_ONLY" -eq 0 ] && { [ ! -f "$RAW_ZIP_CACHE" ] || [ "$FORCE" -eq 1 ]
     echo "[WebEditor] Building Godot ${GODOT_VER} Web Editor (dlink_enabled=yes, threads=${THREADS_MODE}, -j ${JOBS})..."
     (
       cd "$SRC_DIR"
-      python3 -m SCons \
+      "${SCONS_CMD[@]}" \
         platform=web \
         target=editor \
         dlink_enabled=yes \
