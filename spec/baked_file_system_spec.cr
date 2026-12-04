@@ -274,4 +274,40 @@ if engine_vol.empty?
 end
 puts "  ✓ Volume isolation verified: :engine (#{engine_vol.size} files), :cradare2, :opal, :template, :addon mounted"
 
+# -------------------------------------------------------------
+# [Spec 10] Semantic Version Guard Against Engine Lib Downgrade
+# -------------------------------------------------------------
+puts "[Spec 10] Verifying engine_libs_present? never downgrades newer lib/lapis..."
+unless Lapis::Core::BakedFileSystem.version_older?("0.4.6", "0.6.43")
+  abort "ERROR: Expected 0.4.6 to be older than 0.6.43!"
+end
+if Lapis::Core::BakedFileSystem.version_older?("0.6.47+git.commit.5fe345eb", "0.6.43")
+  abort "ERROR: Expected 0.6.47+git.commit.5fe345eb NOT to be older than 0.6.43!"
+end
+
+temp_ver_proj = Path.new(Dir.tempdir).join("lapis_ver_guard_test_#{Time.utc.to_unix}")
+begin
+  Lapis::Core::BakedFileSystem.extract_engine_lib(temp_ver_proj.join("lib", "lapis"))
+  unless Lapis::Core::BakedFileSystem.engine_libs_present?(temp_ver_proj)
+    abort "ERROR: Expected engine_libs_present? to be true right after extraction!"
+  end
+
+  # Simulate a newer git-installed shard (e.g. 99.0.0) — must NOT trigger overwrite/downgrade
+  shard_file_path = temp_ver_proj.join("lib", "lapis", "shard.yml")
+  orig_shard = File.read(shard_file_path)
+  File.write(shard_file_path, orig_shard.sub(/^version:\s*[^\r\n]+/m, "version: 99.0.0"))
+  unless Lapis::Core::BakedFileSystem.engine_libs_present?(temp_ver_proj)
+    abort "ERROR: engine_libs_present? returned false for newer version 99.0.0 (would cause downgrade)!"
+  end
+
+  # Simulate an older version (0.4.6) — MUST trigger upgrade
+  File.write(shard_file_path, orig_shard.sub(/^version:\s*[^\r\n]+/m, "version: 0.4.6"))
+  if Lapis::Core::BakedFileSystem.engine_libs_present?(temp_ver_proj)
+    abort "ERROR: engine_libs_present? returned true for outdated version 0.4.6!"
+  end
+  puts "  ✓ Version guard verified: preserves newer shards and upgrades outdated ones"
+ensure
+  FileUtils.rm_rf(temp_ver_proj) if Dir.exists?(temp_ver_proj)
+end
+
 puts "\n>>> All BakedFileSystem Specifications Passed! <<<"

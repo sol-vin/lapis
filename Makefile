@@ -136,8 +136,9 @@ else ifeq ($(PLATFORM),macos)
 	fi
 	@mv -f $(LAPIS).tmp $(LAPIS)
 else
-	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --link-flags "-Wl,-rpath,\$$ORIGIN -Wl,-rpath,\$$ORIGIN/../share/lapis/addons/crystal_integration/bin -Wl,-rpath,\$$ORIGIN/../lib/lapis" tools/lapis/src/lapis.cr -o $(LAPIS)
+	@$(CRYSTAL) build --link-flags "-Wl,-rpath,\$$ORIGIN -Wl,-rpath,\$$ORIGIN/../share/lapis/addons/crystal_integration/bin -Wl,-rpath,\$$ORIGIN/../lib/lapis" $(CRYSTAL_FLAGS) tools/lapis/src/lapis.cr -o $(LAPIS)
 endif
+	@$(if $(filter 1,$(SKIP_AUTO_INSTALL)),,LAPIS_NO_AUTO_SYNC=1 ./$(LAPIS) install --sync-existing || true)
 
 lapis: $(LAPIS)
 

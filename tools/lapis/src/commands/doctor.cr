@@ -5,6 +5,7 @@ require "../core/godot_finder"
 require "../core/tool_checker"
 require "../core/crystal_toolchain"
 require "./shard_manager"
+require "./install"
 require "./sync"
 require "./web_audit"
 require "./android_audit"
@@ -79,6 +80,63 @@ HELP
 
         items = [] of CheckItem
         has_critical_failure = false
+
+        # 0. Lapis CLI & PATH Consistency
+        local_lapis_repo = Core::Env.is_libgodot_repo?(Core::Env::ROOT_DIR) ? Core::Env::ROOT_DIR : Core::Env.global_libgodot_path
+        expected_cli_ver = (local_lapis_repo ? Commands::Install.repo_version(local_lapis_repo) : nil) || Lapis::VERSION
+        path_bins = Commands::Install.all_binaries_in_path
+        if !path_bins.empty?
+          bin_vers = path_bins.map { |pb| {pb, Commands::Install.binary_version(pb) || "unknown"} }
+          active_bin, active_ver = bin_vers.first
+          has_mismatch = bin_vers.any? { |_, v| v != active_ver }
+          outdated_vs_repo = active_ver != "unknown" && Core::BakedFileSystem.version_older?(active_ver, expected_cli_ver)
+
+          if fix && (has_mismatch || outdated_vs_repo)
+            src_for_sync : Path? = nil
+            if local_lapis_repo
+              repo_bin = local_lapis_repo.join("bin", "lapis#{Core::Env.exe_ext}")
+              if Commands::Install.binary_version(repo_bin) == expected_cli_ver || Commands::Install.compile_cli_binary(local_lapis_repo, repo_bin)
+                src_for_sync = repo_bin
+              end
+            elsif self_exe = Process.executable_path
+              src_for_sync = Path.new(self_exe) if File.exists?(self_exe)
+            end
+            if sbin = src_for_sync
+              default_dest = Commands::Install.resolve_install_dir(nil, nil).join(sbin.basename)
+              Commands::Install.sync_global_installations(sbin, default_dest)
+              if local_lapis_repo
+                Commands::Install.sync_global_runtime_cache(local_lapis_repo, sbin, default_dest.parent)
+                Commands::Install.save_config(local_lapis_repo, default_dest, expected_cli_ver)
+              end
+              remediations << "Synchronized all PATH 'lapis' binaries to v#{expected_cli_ver}"
+              path_bins = Commands::Install.all_binaries_in_path
+              bin_vers = path_bins.map { |pb| {pb, Commands::Install.binary_version(pb) || "unknown"} }
+              active_bin, active_ver = bin_vers.first
+              has_mismatch = bin_vers.any? { |_, v| v != active_ver }
+              outdated_vs_repo = active_ver != "unknown" && Core::BakedFileSystem.version_older?(active_ver, expected_cli_ver)
+            end
+          end
+
+          if has_mismatch || outdated_vs_repo
+            details = bin_vers.map { |pb, v| "#{pb} (v#{v})" }.join(", ")
+            items << CheckItem.new(
+              "Lapis CLI (PATH)",
+              :warn,
+              "Out-of-sync or shadowed CLI binaries (expected v#{expected_cli_ver}): #{details}",
+              "Run 'lapis install' (in Lapis repo) or 'lapis doctor autofix' to synchronize all PATH copies."
+            )
+          else
+            extra_note = path_bins.size > 1 ? " [#{path_bins.size} PATH entries synced]" : ""
+            items << CheckItem.new("Lapis CLI (PATH)", :pass, "v#{active_ver} (#{active_bin})#{extra_note}")
+          end
+        else
+          items << CheckItem.new(
+            "Lapis CLI (PATH)",
+            :info,
+            "v#{Lapis::VERSION} (not installed in global PATH)",
+            "Run 'lapis install' to add Lapis CLI to your PATH."
+          )
+        end
 
         # 1. Crystal Compiler (Embedded liblapis_compiler + optional external crystal CLI)
         emb_compiler = Core::ToolChecker.find_embedded_compiler

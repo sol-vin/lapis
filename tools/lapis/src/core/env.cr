@@ -101,9 +101,15 @@ module Lapis
           candidates << exe_p.parent.parent.parent
         end
         candidates << Path.new(Dir.current).join("libgodot")
+        candidates << Path.new(Dir.current).join("lapis")
+        candidates << Path.home.join("github", "lapis")
+        candidates << Path.home.join("Documents", "lapis")
         candidates << Path.home.join("Documents", "libgodot")
+        candidates << Path.home.join("lapis")
         candidates << Path.home.join("libgodot")
+        candidates << Path.home.join("projects", "lapis")
         candidates << Path.home.join("projects", "libgodot")
+        candidates << Path.home.join("src", "lapis")
         candidates << Path.home.join("src", "libgodot")
 
         candidates.each do |c|

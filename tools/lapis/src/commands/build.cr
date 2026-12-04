@@ -8,6 +8,7 @@ require "../core/archive_security"
 require "./bind/project"
 require "./sync"
 require "./shard_manager"
+require "./install"
 require "./web_audit"
 require "./android_audit"
 require "../../../../src/libgodot/editor/embedded_compiler_client"
@@ -2456,6 +2457,21 @@ module Lapis
         end
 
         Sync.run([] of String)
+
+        # Keep bin/lapis[.exe] and any existing global PATH installations synchronized with the monorepo
+        cli_out = root.join("bin", "lapis#{Core::Env.exe_ext}")
+        rv = Commands::Install.repo_version(root)
+        if force || !File.exists?(cli_out) || (rv && Commands::Install.binary_version(cli_out) != rv)
+          Core::Logger.step("CLI", "Building Lapis CLI #{cli_out.basename} (v#{rv || Lapis::VERSION})...")
+          Commands::Install.compile_cli_binary(root, cli_out)
+        end
+        if File.exists?(cli_out) && ENV["CI"]? != "true" && (Commands::Install.read_config || !Commands::Install.all_binaries_in_path.empty?)
+          default_dest = Commands::Install.resolve_install_dir(nil, nil).join(cli_out.basename)
+          Commands::Install.sync_global_installations(cli_out, default_dest)
+          Commands::Install.sync_global_runtime_cache(root, cli_out, default_dest.parent)
+          Commands::Install.save_config(root, default_dest, rv) if Commands::Install.read_config
+        end
+
         Core::Logger.success("All Lapis workspace targets built and synchronized in pure Crystal!")
         0
       end

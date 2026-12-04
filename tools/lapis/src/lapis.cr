@@ -723,6 +723,10 @@ HELP
       return 0
     end
 
+    if reexec_code = Commands::Install.auto_sync_from_local_repo(args)
+      return reexec_code
+    end
+
     # Delegate to Opal CLI App
     app = build_cli_app
     app.run(args)

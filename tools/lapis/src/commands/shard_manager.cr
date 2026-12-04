@@ -835,6 +835,35 @@ YAML
         result
       end
 
+      # Returns true if `shard.lock` exists and its remote git-locked shard commits/versions differ from `lib/.shards.info`.
+      def self.shards_lock_out_of_sync?(project_dir : Path) : Bool
+        lock_path = project_dir.join("shard.lock")
+        info_path = project_dir.join("lib/.shards.info")
+        return false unless File.exists?(lock_path)
+        return true unless File.exists?(info_path)
+
+        lock_yaml = YAML.parse(File.read(lock_path)) rescue nil
+        info_yaml = YAML.parse(File.read(info_path)) rescue nil
+        return false unless lock_yaml && info_yaml
+
+        lock_shards = lock_yaml["shards"]?.try(&.as_h?)
+        info_shards = info_yaml["shards"]?.try(&.as_h?)
+        return false unless lock_shards && info_shards
+
+        lock_shards.each do |k_node, v_node|
+          v_hash = v_node.as_h?
+          next unless v_hash && v_hash["git"]?
+          lock_ver = v_hash["version"]?.try(&.as_s?)
+          next unless lock_ver
+          info_ver = info_shards[k_node]?.try(&.as_h?).try(&.["version"]?).try(&.as_s?)
+          return true if info_ver != lock_ver
+        end
+
+        false
+      rescue
+        false
+      end
+
       # Returns the names of dependencies declared in `shard.yml` that are missing from `lib/<name>`.
       def self.missing_dependencies(project_dir : Path) : Array(String)
         shard_path = project_dir.join("shard.yml")
@@ -857,9 +886,10 @@ YAML
                                 lapis_dep.source.gsub('\\', '/').sub(/^\.\//, "").rchop('/') == "lib/lapis"
 
         # If `lapis` points to `lib/lapis` itself, running `shards install` directly would delete `lib/lapis`
-        # before linking it; only invoke `shards install` when remote (non-path) dependencies are missing.
+        # before linking it; only invoke `shards install` when remote (non-path) dependencies are missing or out-of-sync with shard.lock.
         has_missing_remote = initial_deps.any? { |d| !d.installed && d.source_type != "path" }
-        if has_missing_remote || (!lapis_points_into_lib && !missing_dependencies(proj).empty?)
+        lock_drifted = !lapis_points_into_lib && !Process.find_executable("shards").nil? && shards_lock_out_of_sync?(proj)
+        if has_missing_remote || lock_drifted || (!lapis_points_into_lib && !missing_dependencies(proj).empty?)
           run_shards_install(proj)
         end
 

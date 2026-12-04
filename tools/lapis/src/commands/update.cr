@@ -73,13 +73,15 @@ HELP
         # Local repository rebuild option
         if build_local && Core::Env.is_libgodot_repo?(root)
           Core::Logger.step("Update:Self", "Rebuilding Lapis CLI from local repository source...")
-          src_entry = root.join("tools/lapis/src/lapis.cr")
-          res = Core::ProcessRunner.capture("crystal", ["build", src_entry.to_s, "-o", current_exe.to_s, "--release"])
-          if res[:status] == 0
+          repo_bin = root.join("bin", exe_name)
+          if Commands::Install.compile_cli_binary(root, repo_bin)
+            Commands::Install.sync_global_installations(repo_bin, current_exe)
+            Commands::Install.sync_global_runtime_cache(root, repo_bin, current_exe.parent)
+            Commands::Install.save_config(root, current_exe)
             Core::Logger.success("Lapis CLI successfully rebuilt and updated at #{current_exe}!")
             return 0
           else
-            Core::Logger.error("Failed to rebuild Lapis CLI:\n#{res[:output]}")
+            Core::Logger.error("Failed to rebuild Lapis CLI from #{root}.")
             return 1
           end
         end
@@ -121,16 +123,12 @@ HELP
             return 1
           end
 
-          # Replace binary safely
-          if Core::Env.windows?
-            old_bin = Path.new(current_exe.to_s + ".old")
-            File.delete(old_bin) if File.exists?(old_bin) rescue nil
-            File.rename(current_exe.to_s, old_bin.to_s)
-            FileUtils.cp(new_bin, current_exe.to_s)
-          else
-            FileUtils.cp(new_bin, current_exe.to_s)
-            File.chmod(current_exe, 0o755)
+          # Replace binary safely and sync all PATH installations
+          unless Commands::Install.safe_replace_executable(Path.new(new_bin), current_exe)
+            Core::Logger.error("Failed to replace #{current_exe}.")
+            return 1
           end
+          Commands::Install.sync_global_installations(Path.new(new_bin), current_exe)
 
           # Refresh companion GDExtension bridge, editor plugin, and CRT libraries alongside lapis executable and in versioned runtime cache
           dest_dir = current_exe.parent

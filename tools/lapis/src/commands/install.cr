@@ -1,6 +1,7 @@
 require "../core/env"
 require "../core/logger"
 require "../core/process_runner"
+require "../core/baked_file_system"
 require "./install_addon"
 require "./shard_manager"
 require "file_utils"
@@ -38,11 +39,12 @@ module Lapis
         config_dir.join("config.json")
       end
 
-      def self.save_config(libgodot_path : Path, bin_path : Path) : Void
+      def self.save_config(libgodot_path : Path, bin_path : Path, version_override : String? = nil) : Void
         dir = config_dir
         FileUtils.mkdir_p(dir) unless Dir.exists?(dir)
+        ver = version_override || repo_version(libgodot_path) || Lapis::VERSION
         cfg = {
-          "version"       => Lapis::VERSION,
+          "version"       => ver,
           "libgodot_path" => libgodot_path.expand.to_s.gsub('\\', '/'),
           "bin_path"      => bin_path.expand.to_s.gsub('\\', '/'),
           "installed_at"  => Time.utc.to_s("%Y-%m-%dT%H:%M:%SZ"),
@@ -137,10 +139,289 @@ module Lapis
         paths.includes?(expanded_target)
       end
 
+      def self.same_file_path?(a : Path, b : Path) : Bool
+        na = a.expand.to_s.gsub('\\', '/').rstrip('/')
+        nb = b.expand.to_s.gsub('\\', '/').rstrip('/')
+        Core::Env.windows? ? (na.downcase == nb.downcase) : (na == nb)
+      end
+
+      def self.repo_version(root : Path) : String?
+        shard_yml = root.join("shard.yml")
+        return nil unless File.exists?(shard_yml)
+        content = File.read(shard_yml) rescue ""
+        return nil unless content =~ /^name:\s*["']?lapis["']?\s*$/m
+        content[/^version:\s*["']?([^\s"']+)["']?/m, 1]?
+      end
+
+      def self.binary_version(bin_path : Path) : String?
+        return nil unless File.exists?(bin_path)
+        res = Core::ProcessRunner.capture(bin_path.to_s, ["--version"])
+        return nil unless res[:status].success?
+        res[:output][/Lapis\s+v?(\d+\.\d+\.\d+(?:[-+][^\s]+)?)/i, 1]?
+      rescue
+        nil
+      end
+
+      # Returns all `lapis` executables found across ENV["PATH"] in lookup order (deduplicated).
+      def self.all_binaries_in_path(exe_name : String = "lapis#{Core::Env.exe_ext}") : Array(Path)
+        found = [] of Path
+        seen = Set(String).new
+        env_path = ENV["PATH"]? || ""
+        env_path.split(Core::Env.path_sep).each do |raw_dir|
+          trimmed = raw_dir.strip.gsub(/^"|"$/, "")
+          next if trimmed.empty?
+          dir = begin
+            Path.new(trimmed).expand
+          rescue
+            next
+          end
+          next unless Dir.exists?(dir)
+          cand = dir.join(exe_name)
+          next unless File.exists?(cand)
+          key = cand.expand.to_s.gsub('\\', '/')
+          key = key.downcase if Core::Env.windows?
+          next if seen.includes?(key)
+          seen << key
+          found << cand.expand
+        end
+        found
+      end
+
+      # Atomically replaces `dest_bin` with `src_bin`, safely handling running executables on Windows via `.old` rename.
+      def self.safe_replace_executable(src_bin : Path, dest_bin : Path) : Bool
+        return false unless File.exists?(src_bin)
+        return true if File.exists?(dest_bin) && same_file_path?(src_bin, dest_bin)
+
+        FileUtils.mkdir_p(dest_bin.parent) unless Dir.exists?(dest_bin.parent)
+        if Core::Env.windows?
+          old_bin = Path.new(dest_bin.to_s + ".old")
+          File.delete(old_bin) if File.exists?(old_bin) rescue nil
+          if File.exists?(dest_bin)
+            deleted = begin
+              File.delete(dest_bin)
+              true
+            rescue
+              false
+            end
+            unless deleted
+              File.rename(dest_bin.to_s, old_bin.to_s)
+            end
+          end
+          FileUtils.cp(src_bin.to_s, dest_bin.to_s)
+          File.delete(old_bin) if File.exists?(old_bin) rescue nil
+        else
+          tmp_bin = Path.new("#{dest_bin}.tmp_#{Process.pid}")
+          FileUtils.cp(src_bin.to_s, tmp_bin.to_s)
+          File.chmod(tmp_bin.to_s, 0o755)
+          File.rename(tmp_bin.to_s, dest_bin.to_s)
+        end
+        true
+      rescue
+        false
+      end
+
+      # Compiles the Lapis CLI from `root/tools/lapis/src/lapis.cr` into `target_out`.
+      def self.compile_cli_binary(root : Path, target_out : Path) : Bool
+        src_entry = root.join("tools/lapis/src/lapis.cr")
+        return false unless File.exists?(src_entry) && Process.find_executable("crystal")
+        FileUtils.mkdir_p(target_out.parent) unless Dir.exists?(target_out.parent)
+        tmp_out = Path.new("#{target_out}.build_#{Process.pid}#{Core::Env.exe_ext}")
+        begin
+          ok = false
+          if Core::Env.windows?
+            static_res = Core::ProcessRunner.capture("crystal", ["build", "--release", "--static", src_entry.to_s, "-o", tmp_out.to_s], chdir: root.to_s)
+            ok = static_res[:status].success? && File.exists?(tmp_out)
+            unless ok
+              dyn_res = Core::ProcessRunner.capture("crystal", ["build", "--release", src_entry.to_s, "-o", tmp_out.to_s], chdir: root.to_s)
+              ok = dyn_res[:status].success? && File.exists?(tmp_out)
+            end
+          else
+            res = Core::ProcessRunner.capture("crystal", ["build", "--release", src_entry.to_s, "-o", tmp_out.to_s], chdir: root.to_s)
+            ok = res[:status].success? && File.exists?(tmp_out)
+          end
+          return false unless ok
+          safe_replace_executable(tmp_out, target_out)
+        ensure
+          File.delete(tmp_out) if File.exists?(tmp_out) rescue nil
+          tmp_pdb = Path.new(tmp_out.to_s.sub(/\.exe$/i, ".pdb"))
+          File.delete(tmp_pdb) if tmp_pdb != tmp_out && File.exists?(tmp_pdb) rescue nil
+        end
+      end
+
+      # Synchronizes `src_bin` across `primary_dest` and all existing `lapis` binaries in PATH so no stale binary can shadow it.
+      def self.sync_global_installations(src_bin : Path, primary_dest : Path? = nil) : NamedTuple(updated: Array(Path), failed_shadowing: Array(Path))
+        exe_name = "lapis#{Core::Env.exe_ext}"
+        path_bins = all_binaries_in_path(exe_name)
+        targets = [] of Path
+        seen = Set(String).new
+
+        add_target = ->(p : Path) do
+          exp = p.expand
+          key = exp.to_s.gsub('\\', '/')
+          key = key.downcase if Core::Env.windows?
+          unless seen.includes?(key)
+            seen << key
+            targets << exp
+          end
+        end
+
+        add_target.call(primary_dest) if primary_dest
+        path_bins.each { |pb| add_target.call(pb) }
+        if (cfg = read_config) && (saved = cfg["bin_path"]?) && !saved.empty?
+          sp = Path.new(saved)
+          add_target.call(sp) if File.exists?(sp)
+        end
+        {% if flag?(:windows) %}
+          if (local_app_data = ENV["LOCALAPPDATA"]?) && !local_app_data.empty?
+            [
+              Path.new(local_app_data).join("Microsoft", "WindowsApps", exe_name),
+              Path.new(local_app_data).join("Programs", "Lapis", "bin", exe_name),
+            ].each do |alt_bin|
+              add_target.call(alt_bin) if File.exists?(alt_bin)
+            end
+          end
+        {% end %}
+
+        updated = [] of Path
+        failed_shadowing = [] of Path
+        primary_index = if primary_dest
+                          path_bins.index { |pb| same_file_path?(pb, primary_dest) } || path_bins.size
+                        else
+                          path_bins.size
+                        end
+
+        targets.each do |tgt|
+          if safe_replace_executable(src_bin, tgt)
+            updated << tgt
+          else
+            if (idx = path_bins.index { |pb| same_file_path?(pb, tgt) }) && idx < primary_index
+              failed_shadowing << tgt
+            end
+          end
+        end
+
+        {updated: updated, failed_shadowing: failed_shadowing}
+      end
+
+      def self.sync_global_runtime_cache(root : Path, src_bin : Path, install_dir : Path) : Void
+        cache_dir = Core::Env.user_runtime_cache_dir(Core::Env::EMBEDDED_REPO_GODOT_VERSION)
+        FileUtils.mkdir_p(cache_dir) unless Dir.exists?(cache_dir)
+        runtime_sources = [root.join("bin"), root.join("addons/crystal_integration/bin"), src_bin.parent]
+        emb_name = Core::ToolChecker.embedded_compiler_filename
+        extra_platform_libs = if Core::Env.windows?
+                                ["gc.dll", "iconv-2.dll", "pcre2-8.dll", "libz.dll", "yaml.dll", "libffi-8.dll", "libcrypto-4-x64.dll", "libssl-4-x64.dll"]
+                              elsif Core::Env.linux?
+                                ["libgc.so", "libgc.so.1", "libpcre2-8.so", "libpcre2-8.so.0"]
+                              else
+                                ["libgc.1.dylib", "libgc.dylib", "libpcre2-8.a"]
+                              end
+        ([Core::Env.bridge_file, Core::Env.plugin_file, emb_name] + extra_platform_libs).each do |fn|
+          if src_lib = runtime_sources.compact_map { |d| d.join(fn) if File.exists?(d.join(fn)) }.first?
+            FileUtils.cp(src_lib.to_s, cache_dir.join(fn).to_s) rescue nil
+            {% if flag?(:darwin) %}
+              if fn != emb_name && fn.ends_with?(".dylib")
+                FileUtils.cp(src_lib.to_s, install_dir.join(fn).to_s) rescue nil
+              end
+            {% end %}
+            {% if flag?(:linux) %}
+              rel_lib_dir = install_dir.parent.join("lib", "lapis")
+              FileUtils.mkdir_p(rel_lib_dir) rescue nil
+              FileUtils.cp(src_lib.to_s, rel_lib_dir.join(fn).to_s) if Dir.exists?(rel_lib_dir) rescue nil
+            {% end %}
+            {% if flag?(:windows) %}
+              if (local_app_data = ENV["LOCALAPPDATA"]?) && !local_app_data.empty?
+                prog_bin = Path.new(local_app_data).join("Programs", "Lapis", "bin")
+                FileUtils.cp(src_lib.to_s, prog_bin.join(fn).to_s) if Dir.exists?(prog_bin) rescue nil
+              end
+            {% end %}
+          end
+        end
+        {% if flag?(:darwin) %}
+          runtime_sources.each do |rdir|
+            next unless Dir.exists?(rdir)
+            Dir.each_child(rdir) do |fn|
+              next unless fn.starts_with?("lib") && (fn.ends_with?(".dylib") || fn.ends_with?(".a"))
+              next if fn.in?("libgodot.dylib", "libgame.dylib", "game.dylib")
+              FileUtils.cp(rdir.join(fn).to_s, cache_dir.join(fn).to_s) rescue nil
+            end
+          end
+        {% end %}
+        {% if flag?(:windows) %}
+          win_libs_src = root.join("rsrc/windows/libs")
+          if Dir.exists?(win_libs_src) && (local_app_data = ENV["LOCALAPPDATA"]?) && !local_app_data.empty?
+            prog_lib = Path.new(local_app_data).join("Programs", "Lapis", "lib")
+            FileUtils.mkdir_p(prog_lib) rescue nil
+            Dir.each_child(win_libs_src) do |lf|
+              next unless lf.ends_with?(".lib")
+              FileUtils.cp(win_libs_src.join(lf).to_s, prog_lib.join(lf).to_s) rescue nil
+            end
+          end
+        {% end %}
+      end
+
+      # Automatically rebuilds and syncs the global Lapis CLI if a local Lapis checkout is at a newer version than the running binary.
+      def self.auto_sync_from_local_repo(args : Array(String)) : Int32?
+        return nil if ENV["LAPIS_AUTO_SYNCED"]? == "1" || ENV["LAPIS_NO_AUTO_SYNC"]? == "1" || ENV["CI"]? == "true"
+        return nil if args.any? { |a| a == "-h" || a == "--help" }
+
+        subcmd = args.find { |a| !a.starts_with?("-") }
+        return nil unless subcmd && subcmd.in?("editor", "run", "build", "sync", "deps", "doctor", "upgrade", "package", "scaffold", "new", "init")
+
+        if self_exe = Process.executable_path
+          sp = Path.new(self_exe)
+          return nil if sp.stem != "lapis" || sp.to_s.gsub('\\', '/').includes?("/scratch/")
+        end
+
+        repo_dir = Core::Env.is_libgodot_repo?(Core::Env::ROOT_DIR) ? Core::Env::ROOT_DIR : Core::Env.global_libgodot_path
+        return nil unless repo_dir && Dir.exists?(repo_dir) && Core::Env.is_libgodot_repo?(repo_dir)
+
+        target_ver = repo_version(repo_dir)
+        return nil unless target_ver && Core::BakedFileSystem.version_older?(Lapis::VERSION, target_ver)
+
+        exe_name = "lapis#{Core::Env.exe_ext}"
+        repo_bin = repo_dir.join("bin", exe_name)
+        unless File.exists?(repo_bin) && binary_version(repo_bin) == target_ver
+          return nil unless Process.find_executable("crystal")
+          Core::Logger.step("AutoSync", "Local Lapis repository is newer (v#{Lapis::VERSION} -> v#{target_ver}); rebuilding & syncing global CLI...")
+          unless compile_cli_binary(repo_dir, repo_bin) && binary_version(repo_bin) == target_ver
+            Core::Logger.warn("Notice: Automatic Lapis CLI rebuild did not complete; continuing with v#{Lapis::VERSION}.")
+            return nil
+          end
+        else
+          Core::Logger.step("AutoSync", "Syncing global Lapis CLI to local repository build (v#{Lapis::VERSION} -> v#{target_ver})...")
+        end
+
+        default_dest = resolve_install_dir(nil, nil).join(exe_name)
+        sync_global_installations(repo_bin, default_dest)
+        sync_global_runtime_cache(repo_dir, repo_bin, default_dest.parent)
+        save_config(repo_dir, default_dest, target_ver)
+
+        child_env = {"LAPIS_AUTO_SYNCED" => "1"}
+        status = Process.run(
+          repo_bin.to_s,
+          args,
+          env: child_env,
+          input: Process::Redirect::Inherit,
+          output: Process::Redirect::Inherit,
+          error: Process::Redirect::Inherit
+        )
+        status.exit_code? || (status.success? ? 0 : 1)
+      rescue
+        nil
+      end
+
       def self.find_source_binary(root : Path) : Path?
         exe_name = "lapis#{Core::Env.exe_ext}"
+        root_bin_exe = root.join("bin", exe_name)
 
-        # 1. Check running executable path first (including test binaries)
+        # Prefer root/bin/lapis[.exe] when inside the Lapis repository and it matches the repository version
+        if Core::Env.is_libgodot_repo?(root) && File.exists?(root_bin_exe)
+          if (rv = repo_version(root)) && binary_version(root_bin_exe) == rv
+            return root_bin_exe
+          end
+        end
+
+        # Check running executable path (including test binaries)
         if (self_exe = Process.executable_path)
           self_path = Path.new(self_exe)
           if (self_path.basename == exe_name || self_path.stem.starts_with?("lapis")) && File.exists?(self_path)
@@ -148,11 +429,9 @@ module Lapis
           end
         end
 
-        # 2. Check root/bin/lapis[.exe]
-        root_bin_exe = root.join("bin", exe_name)
         return root_bin_exe if File.exists?(root_bin_exe)
 
-        # 3. Check current directory
+        # Check current directory
         cwd_exe = Path.new(Dir.current).join(exe_name)
         return cwd_exe if File.exists?(cwd_exe)
 
@@ -227,6 +506,8 @@ HELP
         uninstall : Bool = false
         force : Bool = false
 
+        sync_existing : Bool = false
+
         if args.includes?("-h") || args.includes?("--help")
           print_help
           return 0
@@ -238,6 +519,7 @@ HELP
           opts.on("-p PREFIX", "--prefix=PREFIX", "Installation prefix") { |p| prefix = p }
           opts.on("-u", "--uninstall", "Uninstall Lapis toolchain") { uninstall = true }
           opts.on("-f", "--force", "Force overwrite existing binary") { force = true }
+          opts.on("--sync-existing", "Refresh already-installed global Lapis binaries if present") { sync_existing = true }
           opts.on("-h", "--help", "Show help screen") do
             print_help
             exit 0
@@ -289,17 +571,42 @@ HELP
           end
         end
 
-        # Installation Mode
-        Core::Logger.step("Install", "Installing Lapis CLI (v#{Lapis::VERSION}) to #{dest_bin}...")
+        if sync_existing
+          return 0 if ENV["CI"]? == "true"
+          has_existing = !read_config.nil? || !all_binaries_in_path(exe_name).empty?
+          return 0 unless has_existing
+        end
 
-        src_bin = find_source_binary(root)
+        # Installation Mode
+        target_ver_label = (Core::Env.is_libgodot_repo?(root) ? repo_version(root) : nil) || Lapis::VERSION
+        Core::Logger.step("Install", "Installing Lapis CLI (v#{target_ver_label}) to #{dest_bin}...")
+
+        is_global = explicit_dir.nil? && prefix.nil?
+        src_bin : Path? = nil
+
+        if is_global && Core::Env.is_libgodot_repo?(root)
+          repo_bin = root.join("bin", exe_name)
+          rv = repo_version(root)
+          shard_mtime = File.info?(root.join("shard.yml").to_s).try(&.modification_time)
+          bin_mtime = File.info?(repo_bin.to_s).try(&.modification_time)
+          needs_repo_build = force || !File.exists?(repo_bin) ||
+                             (shard_mtime && bin_mtime && bin_mtime < shard_mtime) ||
+                             (rv && binary_version(repo_bin) != rv)
+          if needs_repo_build && Process.find_executable("crystal")
+            Core::Logger.step("Build", "Compiling latest Lapis CLI (v#{rv || target_ver_label}) from repository...")
+            if compile_cli_binary(root, repo_bin)
+              src_bin = repo_bin
+            end
+          elsif File.exists?(repo_bin)
+            src_bin = repo_bin
+          end
+        end
+
+        src_bin ||= find_source_binary(root)
         unless src_bin && File.exists?(src_bin)
           Core::Logger.step("Build", "Compiling Lapis toolchain prior to installation...")
           target_out = root.join("bin", exe_name)
-          FileUtils.mkdir_p(target_out.parent) unless Dir.exists?(target_out.parent)
-          build_args = ["build", root.join("tools/lapis/src/lapis.cr").to_s, "-o", target_out.to_s, "--release"]
-          res = Core::ProcessRunner.run("crystal", build_args)
-          if !res.success? || !File.exists?(target_out)
+          unless compile_cli_binary(root, target_out)
             Core::Logger.error("Failed to compile #{target_out} for installation.")
             return 1
           end
@@ -308,93 +615,26 @@ HELP
 
         FileUtils.mkdir_p(install_dir) unless Dir.exists?(install_dir)
 
-        # Copy executable to destination
-        begin
-          if File.exists?(dest_bin)
-            File.delete(dest_bin) rescue nil
-          end
-          FileUtils.cp(src_bin.to_s, dest_bin.to_s)
-          File.chmod(dest_bin.to_s, 0o755) unless Core::Env.windows?
-
-          {% if flag?(:windows) %}
-            if (local_app_data = ENV["LOCALAPPDATA"]?) && !local_app_data.empty?
-              [
-                Path.new(local_app_data).join("Microsoft", "WindowsApps", exe_name),
-                Path.new(local_app_data).join("Programs", "Lapis", "bin", exe_name),
-              ].each do |alt_bin|
-                if alt_bin != dest_bin && File.exists?(alt_bin)
-                  FileUtils.cp(src_bin.to_s, alt_bin.to_s) rescue nil
-                end
-              end
-            end
-          {% end %}
-        rescue ex
-          Core::Logger.error("Failed to copy #{src_bin} -> #{dest_bin}: #{ex.message}")
-          if Core::Env.windows? && ex.message.to_s.includes?("Access is denied")
-            Core::Logger.info("Tip: If 'lapis.exe' is currently running, close other terminal instances or specify --dir.")
+        # Copy executable to destination (and sync all global PATH installations when installing globally)
+        unless safe_replace_executable(src_bin, dest_bin)
+          Core::Logger.error("Failed to install #{src_bin} -> #{dest_bin}.")
+          if Core::Env.windows?
+            Core::Logger.info("Tip: Check directory permissions or specify --dir.")
           end
           return 1
         end
 
         # Save configuration and stage matching runtime bridge/plugin cache for global default installation
-        if explicit_dir.nil? && prefix.nil?
-          save_config(root, dest_bin)
-          cache_dir = Core::Env.user_runtime_cache_dir(Core::Env::EMBEDDED_REPO_GODOT_VERSION)
-          FileUtils.mkdir_p(cache_dir) unless Dir.exists?(cache_dir)
-          runtime_sources = [root.join("bin"), root.join("addons/crystal_integration/bin"), src_bin.parent]
-          emb_name = Core::ToolChecker.embedded_compiler_filename
-          extra_platform_libs = if Core::Env.windows?
-                                  ["gc.dll", "iconv-2.dll", "pcre2-8.dll", "libz.dll", "yaml.dll", "libffi-8.dll", "libcrypto-4-x64.dll", "libssl-4-x64.dll"]
-                                elsif Core::Env.linux?
-                                  ["libgc.so", "libgc.so.1", "libpcre2-8.so", "libpcre2-8.so.0"]
-                                else
-                                  ["libgc.1.dylib", "libgc.dylib", "libpcre2-8.a"]
-                                end
-          ([Core::Env.bridge_file, Core::Env.plugin_file, emb_name] + extra_platform_libs).each do |fn|
-            if src_lib = runtime_sources.compact_map { |d| d.join(fn) if File.exists?(d.join(fn)) }.first?
-              FileUtils.cp(src_lib.to_s, cache_dir.join(fn).to_s) rescue nil
-              {% if flag?(:darwin) %}
-                if fn != emb_name && fn.ends_with?(".dylib")
-                  FileUtils.cp(src_lib.to_s, install_dir.join(fn).to_s) rescue nil
-                end
-              {% end %}
-              {% if flag?(:linux) %}
-                rel_lib_dir = install_dir.parent.join("lib", "lapis")
-                FileUtils.mkdir_p(rel_lib_dir) rescue nil
-                FileUtils.cp(src_lib.to_s, rel_lib_dir.join(fn).to_s) if Dir.exists?(rel_lib_dir) rescue nil
-              {% end %}
-              {% if flag?(:windows) %}
-                if (local_app_data = ENV["LOCALAPPDATA"]?) && !local_app_data.empty?
-                  prog_bin = Path.new(local_app_data).join("Programs", "Lapis", "bin")
-                  FileUtils.cp(src_lib.to_s, prog_bin.join(fn).to_s) if Dir.exists?(prog_bin) rescue nil
-                end
-              {% end %}
-            end
+        if is_global
+          sync_res = sync_global_installations(src_bin, dest_bin)
+          sync_res[:failed_shadowing].each do |shadow_bin|
+            Core::Logger.warn("Shadowed PATH binary could not be updated (check permissions): #{shadow_bin}")
           end
-          {% if flag?(:darwin) %}
-            runtime_sources.each do |rdir|
-              next unless Dir.exists?(rdir)
-              Dir.each_child(rdir) do |fn|
-                next unless fn.starts_with?("lib") && (fn.ends_with?(".dylib") || fn.ends_with?(".a"))
-                next if fn.in?("libgodot.dylib", "libgame.dylib", "game.dylib")
-                FileUtils.cp(rdir.join(fn).to_s, cache_dir.join(fn).to_s) rescue nil
-              end
-            end
-          {% end %}
-          {% if flag?(:windows) %}
-            win_libs_src = root.join("rsrc/windows/libs")
-            if Dir.exists?(win_libs_src) && (local_app_data = ENV["LOCALAPPDATA"]?) && !local_app_data.empty?
-              prog_lib = Path.new(local_app_data).join("Programs", "Lapis", "lib")
-              FileUtils.mkdir_p(prog_lib) rescue nil
-              Dir.each_child(win_libs_src) do |lf|
-                next unless lf.ends_with?(".lib")
-                FileUtils.cp(win_libs_src.join(lf).to_s, prog_lib.join(lf).to_s) rescue nil
-              end
-            end
-          {% end %}
+          save_config(root, dest_bin, target_ver_label)
+          sync_global_runtime_cache(root, src_bin, install_dir)
         end
 
-        Core::Logger.success("Lapis CLI (v#{Lapis::VERSION}) installed successfully!")
+        Core::Logger.success("Lapis CLI (v#{target_ver_label}) installed successfully!")
         puts "  Destination: \e[32m#{dest_bin}\e[0m"
 
         if in_path?(install_dir)
