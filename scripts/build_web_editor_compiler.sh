@@ -130,11 +130,11 @@ fi
 
 # 3. Cross-compile Embedded Crystal Compiler + LLD (`wasm-ld`) -> `lapis_compiler.js` + `lapis_compiler.wasm`
 if [ "$BUILD_COMPILER_WASM" = "1" ]; then
-  if [ ! -d "$LLVM_SRC/llvm/include" ] || [ ! -d "$LLVM_SRC/lld/include" ]; then
-    echo "[WebEditorCompiler] Sparse-cloning LLVM 24 (llvm + lld + cmake) into $LLVM_SRC..."
+  if [ ! -d "$LLVM_SRC/llvm/include" ] || [ ! -d "$LLVM_SRC/lld/include" ] || [ ! -d "$LLVM_SRC/libc" ]; then
+    echo "[WebEditorCompiler] Sparse-cloning LLVM 24 (cmake + libc + libunwind + lld + llvm + third-party) into $LLVM_SRC..."
     rm -rf "$LLVM_SRC"
     git clone --depth 1 --filter=blob:none --sparse https://github.com/llvm/llvm-project.git "$LLVM_SRC"
-    git -C "$LLVM_SRC" sparse-checkout set llvm lld cmake third-party
+    git -C "$LLVM_SRC" sparse-checkout set cmake libc libunwind lld llvm third-party
   fi
 
   if [ ! -f "$LLVM_EMSCRIPTEN_BUILD/lib/libLLVMCore.a" ] || [ ! -f "$LLVM_EMSCRIPTEN_BUILD/lib/liblldWasm.a" ]; then
