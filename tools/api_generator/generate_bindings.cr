@@ -1146,6 +1146,12 @@ end
 # Generate master all_classes.cr
 File.open("src/libgodot/generated/classes/all_classes.cr", "w") do |f|
   f.puts "# Master index requiring all classes in topological dependency order"
+  f.puts "module Godot"
+  f.puts "  # :nodoc:"
+  f.puts "  module MethodBinds"
+  f.puts "  end"
+  f.puts "end"
+  f.puts
   num_parts.times do |part_idx|
     f.puts "require \"./classes_part#{part_idx + 1}\""
   end

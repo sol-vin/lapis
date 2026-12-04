@@ -3258,7 +3258,7 @@ jobs:
     needs: [init-release, finalize-release]
     if: always() && !cancelled() && needs.finalize-release.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     concurrency:
       group: "pages"
       cancel-in-progress: false
@@ -3432,8 +3432,12 @@ jobs:
             )
           fi
 
+          # Strip unused raw index.json (HTML docs use search-index.js) & legacy MethodBinds pages
+          # so the multi-version Pages site stays well below GitHub Pages' 1 GB uncompressed limit.
+          rm -rf docs/index.json docs/Godot/MethodBinds
+
           # 1. Always stage current version under /<GODOT_VER>/ (e.g. /4.8-rc1/)
-          rm -rf "_gh_pages/${GODOT_VER}"
+          rm -rf "_gh_pages/${GODOT_VER}" "_gh_pages/Godot/MethodBinds" _gh_pages/*/Godot/MethodBinds _gh_pages/index.json _gh_pages/*/index.json
           mkdir -p "_gh_pages/${GODOT_VER}"
           cp -r docs/. "_gh_pages/${GODOT_VER}/"
           touch "_gh_pages/${GODOT_VER}/.nojekyll"
@@ -3478,6 +3482,16 @@ jobs:
           echo "Staged versioned directory (_gh_pages/${GODOT_VER}):"
           ls -la "_gh_pages/${GODOT_VER}/"
 
+      - name: Remove Stale Pages Artifact On Re-Run
+        if: github.run_attempt > 1
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for aid in $(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" --jq '.artifacts[] | select(.name == "github-pages") | .id' 2>/dev/null || true); do
+            gh api -X DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${aid}" || true
+          done
+
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -3486,6 +3500,8 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1800000
 
       - name: Publish Documentation Deployment Summary
         if: always()

@@ -1014,6 +1014,12 @@ module Lapis
           master_file = classes_out_dir.join("all_classes.cr")
           File.open(master_file, "w") do |f|
             f.puts "# Master index requiring all classes in topological dependency order"
+            f.puts "module Godot"
+            f.puts "  # :nodoc:"
+            f.puts "  module MethodBinds"
+            f.puts "  end"
+            f.puts "end"
+            f.puts
             num_parts.times do |part_idx|
               f.puts "require \"./classes_part#{part_idx + 1}\""
             end
