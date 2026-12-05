@@ -204,6 +204,11 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#audit_workspace_health%28proj_root%3AString%3Dresolve_active_project_root%29%3ANamedTuple%28clean%3ABool%2Crelocated%3ABool%2Cprevious_root%3AString%7CNil%2Cbroken_links%3AInt32%2Cstale_metadata%3ABool%29-class-method" class="signature"><strong>.audit_workspace_health</strong>(proj_root : String = resolve_active_project_root) : NamedTuple(clean: Bool, relocated: Bool, previous_root: String | Nil, broken_links: Int32, stale_metadata: Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#build_addon_compile_tasks%28proj_root%3AString%2Cforce_all%3ABool%3Dfalse%29%3AArray%28Lapis%3A%3ACompileProgressController%3A%3ABuildTask%29-class-method" class="signature"><strong>.build_addon_compile_tasks</strong>(proj_root : String, force_all : Bool = <span class="n">false</span>) : Array(Lapis::CompileProgressController::BuildTask)</a>
         
           <div class="summary"><p>Builds non-blocking BuildTasks for modified (or all) Crystal source addons in res://addons</p></div>
@@ -236,6 +241,11 @@
     
       <li class="entry-summary">
         <a href="#cache_main_screen_dock%3AVoid-class-method" class="signature"><strong>.cache_main_screen_dock</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#check_and_heal_workspace%21%28proj_root%3AString%3Dresolve_active_project_root%2Ctrigger_rebuild%3ABool%3Dtrue%29%3ABool-class-method" class="signature"><strong>.check_and_heal_workspace!</strong>(proj_root : String = resolve_active_project_root, trigger_rebuild : Bool = <span class="n">true</span>) : Bool</a>
         
       </li>
     
@@ -303,6 +313,21 @@
     
       <li class="entry-summary">
         <a href="#destroy_orphaned_main_screen_dock%21%3AVoid-class-method" class="signature"><strong>.destroy_orphaned_main_screen_dock!</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#editor_read_link_target%3F%28path%3AString%29%3ATuple%28String%2CBool%29%7CNil-class-method" class="signature"><strong>.editor_read_link_target?</strong>(path : String) : Tuple(String, Bool) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#editor_reparse_or_symlink%3F%28path%3AString%29%3ABool-class-method" class="signature"><strong>.editor_reparse_or_symlink?</strong>(path : String) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#editor_unlink_reparse_point%21%28path%3AString%29%3ABool-class-method" class="signature"><strong>.editor_unlink_reparse_point!</strong>(path : String) : Bool</a>
         
       </li>
     
@@ -431,12 +456,22 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#is_monorepo_or_subproject%3F%28proj_root%3AString%29%3ABool-class-method" class="signature"><strong>.is_monorepo_or_subproject?</strong>(proj_root : String) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#link_scripts_in_edited_scene%3AVoid-class-method" class="signature"><strong>.link_scripts_in_edited_scene</strong> : Void</a>
         
       </li>
     
       <li class="entry-summary">
         <a href="#link_scripts_recursive%28node%3AGodot%3A%3ANode%29%3AVoid-class-method" class="signature"><strong>.link_scripts_recursive</strong>(node : Godot::Node) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#normalize_workspace_root%28path%3AString%29%3AString-class-method" class="signature"><strong>.normalize_workspace_root</strong>(path : String) : String</a>
         
       </li>
     
@@ -524,6 +559,13 @@
         <a href="#run_in_editor_tool_tests%3AVoid-class-method" class="signature"><strong>.run_in_editor_tool_tests</strong> : Void</a>
         
           <div class="summary"><p>Executes in-editor @tool tests, Lapis::Test::Registry suites, and dynamic ClassDB verification in 100% pure Crystal</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sanitize_project_shard_links%21%28proj_root%3AString%29%3ATuple%28Int32%2CInt32%29-class-method" class="signature"><strong>.sanitize_project_shard_links!</strong>(proj_root : String) : Tuple(Int32, Int32)</a>
+        
+          <div class="summary"><p>Purges dead/recursive/shard symlinks in <code>proj_root</code> and materializes local <code>path:</code> shards as real directories.</p></div>
         
       </li>
     
@@ -628,7 +670,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#start_editor_build_session%28title%3AString%3D%22CompilingCrystalProject%22%2Cis_release%3ABool%3Dfalse%2Cinclude_modified_addons%3ABool%3Dtrue%2Cpost_action%3APostBuildAction%3DPostBuildAction%3A%3AReloadExtensions%2Con_finished%3AProc%28Bool%2CNil%29%7CNil%3Dnil%29%3ABool-class-method" class="signature"><strong>.start_editor_build_session</strong>(title : String = <span class="s">&quot;Compiling Crystal Project&quot;</span>, is_release : Bool = <span class="n">false</span>, include_modified_addons : Bool = <span class="n">true</span>, post_action : PostBuildAction = <span class="t">PostBuildAction</span><span class="t">::</span><span class="t">ReloadExtensions</span>, on_finished : Proc(Bool, Nil) | Nil = <span class="n">nil</span>) : Bool</a>
+        <a href="#start_editor_build_session%28title%3AString%3D%22CompilingCrystalProject%22%2Cis_release%3ABool%3Dfalse%2Cinclude_modified_addons%3ABool%3Dtrue%2Cforce_all_addons%3ABool%3Dfalse%2Cpost_action%3APostBuildAction%3DPostBuildAction%3A%3AReloadExtensions%2Con_finished%3AProc%28Bool%2CNil%29%7CNil%3Dnil%29%3ABool-class-method" class="signature"><strong>.start_editor_build_session</strong>(title : String = <span class="s">&quot;Compiling Crystal Project&quot;</span>, is_release : Bool = <span class="n">false</span>, include_modified_addons : Bool = <span class="n">true</span>, force_all_addons : Bool = <span class="n">false</span>, post_action : PostBuildAction = <span class="t">PostBuildAction</span><span class="t">::</span><span class="t">ReloadExtensions</span>, on_finished : Proc(Bool, Nil) | Nil = <span class="n">nil</span>) : Bool</a>
         
           <div class="summary"><p>Unified non-blocking entry point for Toolbar Build, F5/F6 Play builds, and Crystal Hub Game builds</p></div>
         
@@ -655,6 +697,16 @@
     
       <li class="entry-summary">
         <a href="#unhook_editor_run_bar_buttons%21%3AVoid-class-method" class="signature"><strong>.unhook_editor_run_bar_buttons!</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#update_build_manifest_root%21%28dll_path%3AString%2Cproj_root%3AString%29%3AVoid-class-method" class="signature"><strong>.update_build_manifest_root!</strong>(dll_path : String, proj_root : String) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#write_workspace_stamp%21%28proj_root%3AString%29%3AVoid-class-method" class="signature"><strong>.write_workspace_stamp!</strong>(proj_root : String) : Void</a>
         
       </li>
     
@@ -4544,6 +4596,20 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="audit_workspace_health(proj_root:String=resolve_active_project_root):NamedTuple(clean:Bool,relocated:Bool,previous_root:String|Nil,broken_links:Int32,stale_metadata:Bool)-class-method">
+      <div class="signature">
+        
+        def self.<strong>audit_workspace_health</strong>(proj_root : <a href="../String.html">String</a> = resolve_active_project_root) : NamedTuple(clean: Bool, relocated: Bool, previous_root: <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a>, broken_links: Int32, stale_metadata: Bool)
+
+        <a class="method-permalink" href="#audit_workspace_health%28proj_root%3AString%3Dresolve_active_project_root%29%3ANamedTuple%28clean%3ABool%2Crelocated%3ABool%2Cprevious_root%3AString%7CNil%2Cbroken_links%3AInt32%2Cstale_metadata%3ABool%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="build_addon_compile_tasks(proj_root:String,force_all:Bool=false):Array(Lapis::CompileProgressController::BuildTask)-class-method">
       <div class="signature">
         
@@ -4636,6 +4702,20 @@ ensuring libgodot and local shards can be resolved from anywhere.</p>
         def self.<strong>cache_main_screen_dock</strong> : Void
 
         <a class="method-permalink" href="#cache_main_screen_dock%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="check_and_heal_workspace!(proj_root:String=resolve_active_project_root,trigger_rebuild:Bool=true):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>check_and_heal_workspace!</strong>(proj_root : <a href="../String.html">String</a> = resolve_active_project_root, trigger_rebuild : Bool = <span class="n">true</span>) : Bool
+
+        <a class="method-permalink" href="#check_and_heal_workspace%21%28proj_root%3AString%3Dresolve_active_project_root%2Ctrigger_rebuild%3ABool%3Dtrue%29%3ABool-class-method">#</a>
       </div>
       
       <br/>
@@ -4828,6 +4908,48 @@ ensuring libgodot and local shards can be resolved from anywhere.</p>
         def self.<strong>destroy_orphaned_main_screen_dock!</strong> : Void
 
         <a class="method-permalink" href="#destroy_orphaned_main_screen_dock%21%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="editor_read_link_target?(path:String):Tuple(String,Bool)|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>editor_read_link_target?</strong>(path : <a href="../String.html">String</a>) : <a href="../Tuple.html">Tuple</a>(<a href="../String.html">String</a>, Bool) | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#editor_read_link_target%3F%28path%3AString%29%3ATuple%28String%2CBool%29%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="editor_reparse_or_symlink?(path:String):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>editor_reparse_or_symlink?</strong>(path : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#editor_reparse_or_symlink%3F%28path%3AString%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="editor_unlink_reparse_point!(path:String):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>editor_unlink_reparse_point!</strong>(path : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#editor_unlink_reparse_point%21%28path%3AString%29%3ABool-class-method">#</a>
       </div>
       
       <br/>
@@ -5186,6 +5308,20 @@ into a non-blocking modal Crystal compile session.</p>
       </div>
     </div>
   
+    <div class="entry-detail" id="is_monorepo_or_subproject?(proj_root:String):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_monorepo_or_subproject?</strong>(proj_root : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#is_monorepo_or_subproject%3F%28proj_root%3AString%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="link_scripts_in_edited_scene:Void-class-method">
       <div class="signature">
         
@@ -5206,6 +5342,20 @@ into a non-blocking modal Crystal compile session.</p>
         def self.<strong>link_scripts_recursive</strong>(node : <a href="../Godot/Node.html">Godot::Node</a>) : Void
 
         <a class="method-permalink" href="#link_scripts_recursive%28node%3AGodot%3A%3ANode%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="normalize_workspace_root(path:String):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>normalize_workspace_root</strong>(path : <a href="../String.html">String</a>) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#normalize_workspace_root%28path%3AString%29%3AString-class-method">#</a>
       </div>
       
       <br/>
@@ -5453,6 +5603,25 @@ preventing GDScriptLanguage::reload_scripts (gdscript.cpp:2564) from failing wit
         <div class="doc">
           
           <p>Executes in-editor @tool tests, Lapis::Test::Registry suites, and dynamic ClassDB verification in 100% pure Crystal</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sanitize_project_shard_links!(proj_root:String):Tuple(Int32,Int32)-class-method">
+      <div class="signature">
+        
+        def self.<strong>sanitize_project_shard_links!</strong>(proj_root : <a href="../String.html">String</a>) : <a href="../Tuple.html">Tuple</a>(Int32, Int32)
+
+        <a class="method-permalink" href="#sanitize_project_shard_links%21%28proj_root%3AString%29%3ATuple%28Int32%2CInt32%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Purges dead/recursive/shard symlinks in <code>proj_root</code> and materializes local <code>path:</code> shards as real directories.</p>
         </div>
       
       <br/>
@@ -5736,12 +5905,12 @@ and removes orphaned script entries (such as deleted scripts or removed ::GDScri
       </div>
     </div>
   
-    <div class="entry-detail" id="start_editor_build_session(title:String=&quot;CompilingCrystalProject&quot;,is_release:Bool=false,include_modified_addons:Bool=true,post_action:PostBuildAction=PostBuildAction::ReloadExtensions,on_finished:Proc(Bool,Nil)|Nil=nil):Bool-class-method">
+    <div class="entry-detail" id="start_editor_build_session(title:String=&quot;CompilingCrystalProject&quot;,is_release:Bool=false,include_modified_addons:Bool=true,force_all_addons:Bool=false,post_action:PostBuildAction=PostBuildAction::ReloadExtensions,on_finished:Proc(Bool,Nil)|Nil=nil):Bool-class-method">
       <div class="signature">
         
-        def self.<strong>start_editor_build_session</strong>(title : <a href="../String.html">String</a> = <span class="s">&quot;Compiling Crystal Project&quot;</span>, is_release : Bool = <span class="n">false</span>, include_modified_addons : Bool = <span class="n">true</span>, post_action : <a href="../Lapis/CrystalIntegrationPlugin/PostBuildAction.html">PostBuildAction</a> = <span class="t">PostBuildAction</span><span class="t">::</span><span class="t">ReloadExtensions</span>, on_finished : Proc(Bool, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : Bool
+        def self.<strong>start_editor_build_session</strong>(title : <a href="../String.html">String</a> = <span class="s">&quot;Compiling Crystal Project&quot;</span>, is_release : Bool = <span class="n">false</span>, include_modified_addons : Bool = <span class="n">true</span>, force_all_addons : Bool = <span class="n">false</span>, post_action : <a href="../Lapis/CrystalIntegrationPlugin/PostBuildAction.html">PostBuildAction</a> = <span class="t">PostBuildAction</span><span class="t">::</span><span class="t">ReloadExtensions</span>, on_finished : Proc(Bool, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : Bool
 
-        <a class="method-permalink" href="#start_editor_build_session%28title%3AString%3D%22CompilingCrystalProject%22%2Cis_release%3ABool%3Dfalse%2Cinclude_modified_addons%3ABool%3Dtrue%2Cpost_action%3APostBuildAction%3DPostBuildAction%3A%3AReloadExtensions%2Con_finished%3AProc%28Bool%2CNil%29%7CNil%3Dnil%29%3ABool-class-method">#</a>
+        <a class="method-permalink" href="#start_editor_build_session%28title%3AString%3D%22CompilingCrystalProject%22%2Cis_release%3ABool%3Dfalse%2Cinclude_modified_addons%3ABool%3Dtrue%2Cforce_all_addons%3ABool%3Dfalse%2Cpost_action%3APostBuildAction%3DPostBuildAction%3A%3AReloadExtensions%2Con_finished%3AProc%28Bool%2CNil%29%7CNil%3Dnil%29%3ABool-class-method">#</a>
       </div>
       
         <div class="doc">
@@ -5815,6 +5984,34 @@ If the buffer was modified in-editor inside Godot, changes are flushed to disk.<
         def self.<strong>unhook_editor_run_bar_buttons!</strong> : Void
 
         <a class="method-permalink" href="#unhook_editor_run_bar_buttons%21%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="update_build_manifest_root!(dll_path:String,proj_root:String):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>update_build_manifest_root!</strong>(dll_path : <a href="../String.html">String</a>, proj_root : <a href="../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#update_build_manifest_root%21%28dll_path%3AString%2Cproj_root%3AString%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="write_workspace_stamp!(proj_root:String):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>write_workspace_stamp!</strong>(proj_root : <a href="../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#write_workspace_stamp%21%28proj_root%3AString%29%3AVoid-class-method">#</a>
       </div>
       
       <br/>
