@@ -715,8 +715,9 @@ inline void load_crystal_game_library(GDExtensionClassLibraryPtr p_library = nul
     HMODULE hBridge = NULL;
     if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (LPCSTR)&load_crystal_game_library, &hBridge)) {
         if (GetModuleFileNameA(hBridge, bridge_dir, sizeof(bridge_dir))) {
-            char *last_slash = strrchr(bridge_dir, '\\');
-            if (!last_slash) last_slash = strrchr(bridge_dir, '/');
+            char *slash_bwd = strrchr(bridge_dir, '\\');
+            char *slash_fwd = strrchr(bridge_dir, '/');
+            char *last_slash = (slash_fwd > slash_bwd) ? slash_fwd : slash_bwd;
             if (last_slash) {
                 *last_slash = '\0';
             }
@@ -782,8 +783,8 @@ inline void load_crystal_game_library(GDExtensionClassLibraryPtr p_library = nul
 #endif
 
             char resolved_addon_dir[MAX_PATH] = {0};
-            if (p[0] == '/' || (p[0] != '\0' && p[1] == ':')) {
-                // p is already an absolute path
+            if (p[0] == '/' || (p[0] != '\0' && p[1] == ':') || (p[0] == '\\' && p[1] == '\\')) {
+                // p is already an absolute or Windows UNC path
                 strncpy(resolved_addon_dir, p, sizeof(resolved_addon_dir) - 1);
             } else {
 #if defined(__ANDROID__) || defined(ANDROID)
@@ -829,6 +830,8 @@ inline void load_crystal_game_library(GDExtensionClassLibraryPtr p_library = nul
                     // Find the project root prefix from the bridge_dir path
                     char *addons_pos = strstr(bridge_dir, "/addons/");
                     if (!addons_pos) addons_pos = strstr(bridge_dir, "\\addons\\");
+                    if (!addons_pos) addons_pos = strstr(bridge_dir, "/addons\\");
+                    if (!addons_pos) addons_pos = strstr(bridge_dir, "\\addons/");
                     if (addons_pos) {
                         size_t prefix_len = (size_t)(addons_pos - bridge_dir + 1); // includes trailing '/' or '\\'
                         snprintf(resolved_addon_dir, sizeof(resolved_addon_dir), "%.*s%s", (int)prefix_len, bridge_dir, p);
@@ -838,8 +841,9 @@ inline void load_crystal_game_library(GDExtensionClassLibraryPtr p_library = nul
                 }
             }
 
-            char *slash = strrchr(resolved_addon_dir, '/');
-            if (!slash) slash = strrchr(resolved_addon_dir, '\\');
+            char *slash_fwd = strrchr(resolved_addon_dir, '/');
+            char *slash_bwd = strrchr(resolved_addon_dir, '\\');
+            char *slash = (slash_fwd > slash_bwd) ? slash_fwd : slash_bwd;
             if (slash) *slash = '\0';
 
             // Check if resolved_addon_dir already ends with /bin or \bin

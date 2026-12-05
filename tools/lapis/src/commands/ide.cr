@@ -93,10 +93,16 @@ HELP
         vscode_dir = target_dir.join(".vscode")
         FileUtils.mkdir_p(vscode_dir) unless Dir.exists?(vscode_dir)
 
-        # 1. settings.json
+        # 1. settings.json — prefer PATH-portable binaries so workspaces shared across C:/ and Z:/ network mounts stay valid
         settings_file = vscode_dir.join("settings.json")
-        root = Core::Env::ROOT_DIR
-        crystalline_path = root.join("bin/crystalline" + (Core::Env.windows? ? ".exe" : "")).to_s.gsub('\\', '/')
+        local_crystalline = target_dir.join("bin/crystalline" + (Core::Env.windows? ? ".exe" : ""))
+        crystalline_path = if File.exists?(local_crystalline)
+                             "./bin/crystalline#{Core::Env.windows? ? ".exe" : ""}"
+                           elsif Process.find_executable("crystalline")
+                             "crystalline"
+                           else
+                             Core::Env::ROOT_DIR.join("bin/crystalline" + (Core::Env.windows? ? ".exe" : "")).to_s.gsub('\\', '/')
+                           end
         if !File.exists?(settings_file) || force
           settings_json = <<-JSON
 {
@@ -146,7 +152,14 @@ JSON
         # 2. tasks.json
         tasks_file = vscode_dir.join("tasks.json")
         if !File.exists?(tasks_file) || force
-          lapis_cmd = Core::Env::ROOT_DIR.join("bin/lapis" + Core::Env.exe_ext).to_s.gsub('\\', '/')
+          local_lapis = target_dir.join("bin/lapis" + Core::Env.exe_ext)
+          lapis_cmd = if File.exists?(local_lapis)
+                        "./bin/lapis#{Core::Env.exe_ext}"
+                      elsif Process.find_executable("lapis")
+                        "lapis"
+                      else
+                        Core::Env::ROOT_DIR.join("bin/lapis" + Core::Env.exe_ext).to_s.gsub('\\', '/')
+                      end
           tasks_json = <<-JSON
 {
   "version": "2.0.0",

@@ -5,6 +5,7 @@ require "../core/process_runner"
 require "../core/godot_finder"
 require "../core/baked_file_system"
 require "../core/archive_security"
+require "../core/workspace_relocator"
 require "./bind/project"
 require "./sync"
 require "./shard_manager"
@@ -101,10 +102,10 @@ module Lapis
         full_crystal_path : String,
       ) : Bool
         digest = compute_source_digest(working_dir, entry_path, working_dir.join("src"), cmd_args, full_crystal_path)
-        binary_up_to_date?(output_path, digest)
+        binary_up_to_date?(output_path, digest, Core::WorkspaceRelocator.normalize_root(working_dir))
       end
 
-      def self.binary_up_to_date?(output_path : Path, expected_digest : String) : Bool
+      def self.binary_up_to_date?(output_path : Path, expected_digest : String, expected_workspace_root : String? = nil) : Bool
         return false unless File.exists?(output_path)
         out_info = File.info?(output_path.to_s)
         return false unless out_info && out_info.size > 0
@@ -116,6 +117,10 @@ module Lapis
           data = ::JSON.parse(File.read(manifest_file))
           saved_digest = data["digest"]?.try(&.as_s)
           return false unless saved_digest == expected_digest
+          if exp_root = expected_workspace_root
+            saved_root = data["workspace_root"]?.try(&.as_s?)
+            return false if saved_root.nil? || Core::WorkspaceRelocator.normalize_root(saved_root) != Core::WorkspaceRelocator.normalize_root(exp_root)
+          end
           true
         rescue
           false
@@ -130,18 +135,28 @@ module Lapis
         full_crystal_path : String,
       ) : Nil
         digest = compute_source_digest(working_dir, entry_path, working_dir.join("src"), cmd_args, full_crystal_path)
-        save_build_manifest(output_path, digest)
+        save_build_manifest(output_path, digest, Core::WorkspaceRelocator.normalize_root(working_dir))
       end
 
-      def self.save_build_manifest(output_path : Path, digest : String) : Nil
+      def self.save_build_manifest(output_path : Path, digest : String, workspace_root : String? = nil) : Nil
         return unless File.exists?(output_path)
         manifest_file = build_manifest_path(output_path)
-        payload = {
-          "version" => 1,
-          "output"  => output_path.basename,
-          "digest"  => digest,
-          "mtime"   => (File.info?(output_path.to_s).try(&.modification_time.to_unix_ms) || 0_i64),
-        }.to_json
+        payload = if wr = workspace_root
+                    {
+                      "version"        => 2,
+                      "output"         => output_path.basename,
+                      "digest"         => digest,
+                      "workspace_root" => Core::WorkspaceRelocator.normalize_root(wr),
+                      "mtime"          => (File.info?(output_path.to_s).try(&.modification_time.to_unix_ms) || 0_i64),
+                    }.to_json
+                  else
+                    {
+                      "version" => 1,
+                      "output"  => output_path.basename,
+                      "digest"  => digest,
+                      "mtime"   => (File.info?(output_path.to_s).try(&.modification_time.to_unix_ms) || 0_i64),
+                    }.to_json
+                  end
         File.write(manifest_file, payload)
       rescue
       end
@@ -205,13 +220,24 @@ module Lapis
         proj_lib = proj_dir.join("lib")
         host_lib = host_proj_dir.try(&.join("lib"))
 
-        # Self-heal standalone projects missing shard dependencies (lib/*) or embedded engine libs
+        # Self-heal relocated workspaces, dead symlinks, missing shard dependencies (lib/*), or embedded engine libs
         target_proj_for_libs = host_proj_dir || proj_dir
         target_lib_for_libs = host_lib || proj_lib
-        if !Core::Env.is_libgodot_repo?(root) && !Core::Env.is_libgodot_repo?(target_proj_for_libs)
-          if File.exists?(target_proj_for_libs.join("shard.yml"))
+        relocated_rebuild = false
+        norm_target_proj = Core::WorkspaceRelocator.normalize_root(target_proj_for_libs.expand)
+        is_monorepo_subproject = Core::Env.is_libgodot_repo?(root) &&
+                                 norm_target_proj.starts_with?(Core::WorkspaceRelocator.normalize_root(root.expand) + "/") &&
+                                 !norm_target_proj.includes?("/scratch/")
+        if !Core::Env.is_libgodot_repo?(target_proj_for_libs) && !is_monorepo_subproject
+          reloc = Core::WorkspaceRelocator.heal!(target_proj_for_libs)
+          relocated_rebuild = reloc.needs_rebuild
+          if reloc.relocated || reloc.links_removed > 0
+            Core::Logger.step("Relocate", "Repaired #{reloc.links_removed} stale/host-bound link(s) in #{target_proj_for_libs.basename}")
+          end
+          if File.exists?(target_proj_for_libs.join("shard.yml")) && !Core::Env.is_libgodot_repo?(root)
             Commands::ShardManager.ensure_dependencies(target_proj_for_libs)
-          elsif !Core::BakedFileSystem.engine_libs_present?(target_proj_for_libs) &&
+          elsif !Core::Env.is_libgodot_repo?(root) &&
+                !Core::BakedFileSystem.engine_libs_present?(target_proj_for_libs) &&
                 File.exists?(target_proj_for_libs.join("project.godot")) &&
                 Core::BakedFileSystem.files_with_prefix("src").size > 0
             Core::BakedFileSystem.extract_engine_lib(target_lib_for_libs.join("lapis"), overwrite: true)
@@ -407,10 +433,11 @@ module Lapis
           cmd_args << "-Dlibgodot_addon"
         end
 
-        effective_force = force || ENV["FORCE"]? == "1" || ENV["LAPIS_FORCE_BUILD"]? == "1"
+        effective_force = force || relocated_rebuild || ENV["FORCE"]? == "1" || ENV["LAPIS_FORCE_BUILD"]? == "1"
+        expected_ws_root = Core::WorkspaceRelocator.normalize_root(target_proj_for_libs.expand)
         source_digest = compute_source_digest(working_dir.expand, entry_path.expand, src_dir.expand, cmd_args, full_crystal_path)
 
-        if !effective_force && binary_up_to_date?(output_path.expand, source_digest)
+        if !effective_force && binary_up_to_date?(output_path.expand, source_digest, expected_ws_root)
           if output_path.basename == Core::Env.game_file
             addon_bin = working_dir.join("addons/crystal_integration/bin")
             if Dir.exists?(addon_bin)
@@ -550,7 +577,8 @@ module Lapis
         elapsed = (Time.instant - t0).total_seconds
 
         if build_ok
-          save_build_manifest(output_path.expand, source_digest)
+          save_build_manifest(output_path.expand, source_digest, expected_ws_root)
+          Core::WorkspaceRelocator.write_workspace_stamp!(target_proj_for_libs.expand) unless Core::Env.is_libgodot_repo?(target_proj_for_libs)
           Core::Logger.success("#{output_path.basename} built successfully in #{elapsed.round(2)}s!")
           # If output is a game library, also sync to addons/crystal_integration/bin if present
           if output_path.basename == Core::Env.game_file

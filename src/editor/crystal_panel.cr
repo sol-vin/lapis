@@ -2907,6 +2907,18 @@ module Lapis
       else
         checks << {"Lapis CLI Toolchain", :warn, "lapis binary not found in PATH (in-editor embedded compiler remains active)."}
       end
+
+      # 9. Workspace Links & Network Mount Portability
+      ws_audit = CrystalIntegrationPlugin.audit_workspace_health
+      if ws_audit[:clean]
+        checks << {"Workspace Links & Portability", :pass, "Symlink-free lib/ and active workspace root verified."}
+      else
+        ws_details = [] of String
+        ws_details << "#{ws_audit[:broken_links]} dead/unportable link(s)" if ws_audit[:broken_links] > 0
+        ws_details << "relocated from #{ws_audit[:previous_root] || "previous host"}" if ws_audit[:relocated]
+        ws_details << "stale project_metadata.cfg path" if ws_audit[:stale_metadata]
+        checks << {"Workspace Links & Portability", :warn, ws_details.join(", ") + " — click 'Autofix Environment' or 'Build' to heal."}
+      end
       {% end %}
 
       pass_count = 0
@@ -2955,6 +2967,8 @@ module Lapis
         end
         refresh_doctor_list
         return
+      {% else %}
+        CrystalIntegrationPlugin.check_and_heal_workspace!(CrystalIntegrationPlugin.resolve_active_project_root, trigger_rebuild: false)
       {% end %}
 
       if AsyncCommandRunner.instance.running?
@@ -3107,6 +3121,7 @@ module Lapis
           nil
         }
       ) do |exit_code, elapsed_sec, out_str|
+        CrystalIntegrationPlugin.sanitize_project_shard_links!(CrystalIntegrationPlugin.resolve_active_project_root)
         if exit_code == 0
           log_success("shards install finished successfully (#{elapsed_sec.round(2)}s).")
         else
@@ -3139,6 +3154,7 @@ module Lapis
           nil
         }
       ) do |exit_code, elapsed_sec, out_str|
+        CrystalIntegrationPlugin.sanitize_project_shard_links!(CrystalIntegrationPlugin.resolve_active_project_root)
         if exit_code == 0
           log_success("shards update finished successfully (#{elapsed_sec.round(2)}s).")
         else

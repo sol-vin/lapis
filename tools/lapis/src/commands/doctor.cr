@@ -4,7 +4,9 @@ require "../core/process_runner"
 require "../core/godot_finder"
 require "../core/tool_checker"
 require "../core/crystal_toolchain"
+require "../core/workspace_relocator"
 require "./shard_manager"
+require "./build"
 require "./install"
 require "./sync"
 require "./web_audit"
@@ -529,6 +531,43 @@ HELP
           end
 
           issues << "Missing bin/.gdignore (Godot will scan output binaries)" unless File.exists?(curr.join("bin/.gdignore"))
+
+          reloc_audit = Core::WorkspaceRelocator.audit(curr)
+          if fix && !reloc_audit.clean?
+            healed = Core::WorkspaceRelocator.heal!(curr, write_stamp: !reloc_audit.needs_rebuild?)
+            if healed.links_removed > 0 || healed.shards_materialized > 0
+              remediations << "Removed #{healed.links_removed} dead/host-bound reparse point(s) and materialized #{healed.shards_materialized} local shard(s)"
+            end
+            if healed.metadata_repaired > 0
+              remediations << "Repaired #{healed.metadata_repaired} host-specific editor/IDE configuration file(s)"
+            end
+            if healed.manifests_invalidated > 0 || healed.caches_purged > 0
+              remediations << "Invalidated #{healed.manifests_invalidated} relocated build manifest(s) and #{healed.caches_purged} stale cache item(s)"
+            end
+            if !Core::Env.is_libgodot_repo?(curr) && healed.needs_rebuild && File.exists?(curr.join("src/main.cr"))
+              Commands::Build.build_addons(["-p", curr.to_s, "-F"]) if Dir.exists?(curr.join("addons"))
+              if Commands::Build.run(["game", "-p", curr.to_s, "-F"]) == 0
+                Core::WorkspaceRelocator.write_workspace_stamp!(curr)
+                remediations << "Rebuilt Crystal addons and game binary for relocated workspace (#{healed.normalized_root})"
+              end
+            end
+            reloc_audit = Core::WorkspaceRelocator.audit(curr)
+          end
+
+          if reloc_audit.clean?
+            items << CheckItem.new("Workspace Links & Portability", :pass, "Symlink-free lib/ and workspace root verified (#{reloc_audit.normalized_root})")
+          else
+            reloc_parts = [] of String
+            reloc_parts << "#{reloc_audit.link_issues.size} dead/unportable link(s)" unless reloc_audit.link_issues.empty?
+            reloc_parts << "relocated root (#{reloc_audit.previous_root || "previous host"} -> #{reloc_audit.normalized_root})" if reloc_audit.relocated
+            reloc_parts << "#{reloc_audit.stale_metadata_files.size + reloc_audit.stale_ide_files.size} stale metadata path(s)" if (reloc_audit.stale_metadata_files.size + reloc_audit.stale_ide_files.size) > 0
+            items << CheckItem.new(
+              "Workspace Links & Portability",
+              :warn,
+              reloc_parts.join(", "),
+              "Run 'lapis doctor --fix' or open project in Godot to repair dead links and remake binaries."
+            )
+          end
 
           # Apply Automated Remediations if --fix is active
           if fix

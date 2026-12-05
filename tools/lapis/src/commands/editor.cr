@@ -4,6 +4,7 @@ require "../core/process_runner"
 require "../core/godot_finder"
 require "../core/tool_checker"
 require "../core/baked_file_system"
+require "../core/workspace_relocator"
 require "./build"
 require "./package"
 require "./setup"
@@ -210,6 +211,8 @@ HELP
           proj_for_web_editor : Path? = nil
           if File.exists?(target_dir.join("project.godot"))
             proj_for_web_editor = target_dir
+            web_reloc = Core::WorkspaceRelocator.heal!(target_dir)
+            web_rebuild = true if web_reloc.needs_rebuild
             if !Core::Env.is_libgodot_repo?(target_dir) && File.exists?(target_dir.join("shard.yml"))
               Commands::ShardManager.ensure_dependencies(target_dir)
             end
@@ -266,10 +269,15 @@ HELP
           end
         end
 
-        # Pre-flight check: purge recursive lib/<shard>/lib symlinks and poisoned UID caches
-        # so external editors (e.g. TrenchBroom) never hit MAX_PATH cycles and Godot resolves clean UIDs.
+        # Pre-flight check: purge recursive lib/<shard>/lib symlinks, heal relocated workspace links/metadata, and clean poisoned UID caches
+        # so external editors (e.g. TrenchBroom) never hit MAX_PATH cycles and network drives (Z:/) rebuild cleanly.
         Commands::Sync.purge_recursive_shard_symlinks(target_dir)
         Commands::Sync.purge_stray_monorepo_dirs(target_dir)
+        reloc = Core::WorkspaceRelocator.heal!(target_dir)
+        if reloc.relocated || reloc.links_removed > 0
+          from_note = reloc.previous_root ? " (#{reloc.previous_root} -> #{reloc.normalized_root})" : ""
+          Core::Logger.step("Relocate", "Detected workspace relocation or stale host links#{from_note}; remaking project artifacts...")
+        end
 
         # Pre-flight check: ensure shard dependencies (lib/), GDExtension bridge & editor plugin binaries are present in target project
         if !Core::Env.is_libgodot_repo?(target_dir) && File.exists?(target_dir.join("shard.yml"))
@@ -342,10 +350,12 @@ HELP
           Commands::Deps.run(["-t", addon_bin.to_s, "--addon"])
         end
 
+        force_relocated_rebuild = purged_stale_bridge || reloc.needs_rebuild
+
         # Ensure Crystal source addons and game.dll/so are compiled prior to launching Godot
         if !Core::Env.is_libgodot_repo?(target_dir) && Dir.exists?(target_dir.join("addons"))
           addon_build_args = ["-p", target_dir.to_s]
-          addon_build_args << "-F" if purged_stale_bridge
+          addon_build_args << "-F" if force_relocated_rebuild
           addon_res = Commands::Build.build_addons(addon_build_args)
           if addon_res != 0
             Core::Logger.error("Aborting #{run_standalone ? "game" : "editor"} launch because Crystal addon build failed.")
@@ -354,10 +364,10 @@ HELP
         end
 
         game_file = Core::Env.game_file
-        if File.exists?(target_dir.join("src/main.cr")) && (!File.exists?(proj_bin.join(game_file)) || purged_stale_bridge)
+        if File.exists?(target_dir.join("src/main.cr")) && (!File.exists?(proj_bin.join(game_file)) || force_relocated_rebuild)
           Core::Logger.step("Build", "Building game library prior to launching #{run_standalone ? "game" : "editor"}...")
           game_build_args = ["game", "-p", target_dir.to_s]
-          game_build_args << "-F" if purged_stale_bridge
+          game_build_args << "-F" if force_relocated_rebuild
           build_res = Commands::Build.run(game_build_args)
           if build_res != 0
             Core::Logger.error("Aborting #{run_standalone ? "game" : "editor"} launch because initial game library build failed.")
@@ -367,6 +377,8 @@ HELP
           FileUtils.mkdir_p(addon_bin) unless Dir.exists?(addon_bin)
           Commands::Sync.safe_copy(proj_bin.join(game_file), addon_bin.join(game_file))
         end
+
+        Core::WorkspaceRelocator.write_workspace_stamp!(target_dir) unless Core::Env.is_libgodot_repo?(target_dir)
 
         godot_args = run_standalone ? ["--path", target_dir.to_s] : ["--editor", "--path", target_dir.to_s]
         if qa = quit_after

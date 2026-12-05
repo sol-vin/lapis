@@ -186,6 +186,10 @@ module Lapis
         Lapis::Editor::DriverServer.start_if_enabled
         Lapis::Editor::StatePreserver.restore_edited_scene
 
+        {% unless flag?(:android) || flag?(:wasm) %}
+          self.class.check_and_heal_workspace!(self.class.resolve_active_project_root, trigger_rebuild: true)
+        {% end %}
+
         unless self.class.headless_suppressed?
           {% if flag?(:android) %}
             self.class.ensure_android_gdextensions_non_reloadable!
@@ -2820,7 +2824,10 @@ GDSCRIPT
       sep = {% if flag?(:windows) %} ";" {% else %} ":" {% end %}
 
       {% unless flag?(:wasm) %}
-        # 1. If shard.yml exists but lib/ directory does not, automatically run shards install
+        # 1. Heal any dead/host-specific symlinks in lib/ and materialize path: shards before building
+        sanitize_project_shard_links!(resolve_active_project_root)
+
+        # 1b. If shard.yml exists but lib/ directory does not, automatically run shards install
         if !headless? && File.exists?("shard.yml") && !File.directory?("lib")
           begin
             Godot.print("[CrystalIntegrationPlugin] Dependencies in 'lib/' missing. Running 'shards install'...")
@@ -2829,6 +2836,7 @@ GDSCRIPT
             sh_msg = sh_out.to_s.strip
             Godot.print(sh_msg) unless sh_msg.empty?
             if sh_status.success?
+              sanitize_project_shard_links!(resolve_active_project_root)
               Godot.print("[CrystalIntegrationPlugin] Shards installed successfully.")
             else
               Godot.printerr("[CrystalIntegrationPlugin] 'shards install' exited with code #{sh_status.exit_code}.")
@@ -2839,10 +2847,11 @@ GDSCRIPT
         end
       {% end %}
 
-      # 2. Gather candidate search paths for lapis / libgodot
+      # 2. Gather candidate search paths for lapis / libgodot (addons before lib so live addon sources take precedence)
       extra_paths = [] of String
-      ["../src", "../../src", "../../../src", "lib"].each do |candidate|
-        if File.exists?(File.join(candidate, "lapis.cr")) || File.exists?(File.join(candidate, "libgodot.cr")) || candidate == "lib"
+      ["../src", "../../src", "../../../src", "addons", "lib"].each do |candidate|
+        if File.exists?(File.join(candidate, "lapis.cr")) || File.exists?(File.join(candidate, "libgodot.cr")) ||
+           ((candidate == "addons" || candidate == "lib") && Dir.exists?(candidate))
           full_path = File.expand_path(candidate)
           extra_paths << full_path unless extra_paths.includes?(full_path)
         end
@@ -3180,8 +3189,11 @@ GDSCRIPT
 
       # Prefer embedded in-process liblapis_compiler when available (mandatory on Android Editor)
       if ::ENV["LAPIS_DISABLE_EMBEDDED_COMPILER"]? != "1" && Lapis::EmbeddedCompiler.available?(proj_root)
+        {% unless flag?(:android) || flag?(:wasm) %}
+          sanitize_project_shard_links!(proj_root)
+        {% end %}
         cpaths = [] of String
-        ["../src", "../../src", "../../../src", "lib", "addons", "src", "#{proj_root}/lib", "#{proj_root}/addons", "#{proj_root}/src"].each do |cand|
+        ["../src", "../../src", "../../../src", "addons", "lib", "src", "#{proj_root}/addons", "#{proj_root}/lib", "#{proj_root}/src"].each do |cand|
           if Dir.exists?(cand)
             full_c = File.expand_path(cand)
             cpaths << full_c unless cpaths.includes?(full_c)
@@ -3294,6 +3306,10 @@ GDSCRIPT
           if (dlg = @@error_dialog) && dlg.alive?
             dlg.hide
           end
+          {% unless flag?(:android) || flag?(:wasm) %}
+            write_workspace_stamp!(proj_root)
+            update_build_manifest_root!(out_dll, proj_root)
+          {% end %}
           @@last_game_dll_mtime = File.info(out_dll).modification_time rescue nil
           Godot.print("[CrystalIntegrationPlugin] Embedded Crystal build succeeded in #{emb_res.elapsed_sec.round(2)}s: #{out_dll}")
           return true
@@ -3367,6 +3383,8 @@ GDSCRIPT
           end
         end
         if File.exists?(out_dll)
+          write_workspace_stamp!(proj_root)
+          update_build_manifest_root!(out_dll, proj_root)
           @@last_game_dll_mtime = File.info(out_dll).modification_time rescue nil
         end
         true
@@ -3823,6 +3841,11 @@ GDSCRIPT
           end
         end
       {% else %}
+        unless is_monorepo_or_subproject?(root)
+          audit_res = audit_workspace_health(root)
+          return false if !audit_res[:clean] && (audit_res[:relocated] || audit_res[:broken_links] > 0)
+        end
+
         so_ext = {% if flag?(:windows) %}"dll"{% elsif flag?(:darwin) %}"dylib"{% else %}"so"{% end %}
         out_dll = File.exists?("src/main.cr") ? "bin/game.#{so_ext}" : "#{root}/bin/game.#{so_ext}"
         return false unless File.exists?(out_dll)
@@ -3879,7 +3902,7 @@ GDSCRIPT
     # Shared path resolver for EmbeddedCompiler (crystal_paths, library_paths)
     def self.collect_embedded_paths(proj_root : String) : Tuple(Array(String), Array(String))
       cpaths = [] of String
-      ["../src", "../../src", "../../../src", "lib", "addons", "src", "#{proj_root}/lib", "#{proj_root}/addons", "#{proj_root}/src"].each do |cand|
+      ["../src", "../../src", "../../../src", "addons", "lib", "src", "#{proj_root}/addons", "#{proj_root}/lib", "#{proj_root}/src"].each do |cand|
         if Dir.exists?(cand)
           full_c = File.expand_path(cand)
           cpaths << full_c unless cpaths.includes?(full_c)
@@ -4103,6 +4126,8 @@ GDSCRIPT
             elsif File.directory?("#{proj_root}/addons/crystal_integration/bin")
               copy_if_changed(actual, "#{proj_root}/addons/crystal_integration/bin/#{File.basename(actual)}")
             end
+            write_workspace_stamp!(proj_root)
+            update_build_manifest_root!(actual, proj_root)
             @@last_game_dll_mtime = File.info(actual).modification_time rescue nil
           end
         {% end %}
@@ -4197,6 +4222,7 @@ GDSCRIPT
       title : String = "Compiling Crystal Project",
       is_release : Bool = false,
       include_modified_addons : Bool = true,
+      force_all_addons : Bool = false,
       post_action : PostBuildAction = PostBuildAction::ReloadExtensions,
       on_finished : Proc(Bool, Nil)? = nil,
     ) : Bool
@@ -4219,6 +4245,8 @@ GDSCRIPT
           FileUtils.mkdir_p("#{proj_root}/src") rescue nil
           File.write("#{proj_root}/src/main.cr", "require \"lapis\"\n\nGodot.print(\"[Crystal] Loaded in Godot Web Editor!\")\n") rescue nil
         end
+      {% else %}
+        sanitize_project_shard_links!(proj_root)
       {% end %}
 
       entry_file = if File.exists?("src/main.cr")
@@ -4241,8 +4269,8 @@ GDSCRIPT
       Lapis::Editor::StatePreserver.snapshot_edited_scene
 
       tasks = [] of Lapis::CompileProgressController::BuildTask
-      if include_modified_addons
-        tasks.concat(build_addon_compile_tasks(proj_root, force_all: false))
+      if include_modified_addons || force_all_addons
+        tasks.concat(build_addon_compile_tasks(proj_root, force_all: force_all_addons))
       end
 
       game_task, task_err = build_game_compile_task(proj_root, entry_file, is_release)
@@ -4391,6 +4419,558 @@ GDSCRIPT
       eng = Godot::Engine.new(Godot::Engine.singleton_ptr)
       eng.call("remove_meta", "crystal_pending_play_mode") rescue nil
       eng.call("remove_meta", "crystal_play_build_verified") rescue nil
+    end
+
+    # =========================================================================
+    # Workspace Relocation & Dead-Link Self-Healing (SMB / Multi-Host Mounts)
+    # =========================================================================
+
+    def self.normalize_workspace_root(path : String) : String
+      raw = path.gsub('\\', '/').strip
+      while raw.size > 1 && raw.ends_with?('/')
+        raw = raw.rchop('/')
+      end
+      {% if flag?(:windows) %}
+        raw.downcase
+      {% else %}
+        raw
+      {% end %}
+    end
+
+    def self.is_monorepo_or_subproject?(proj_root : String) : Bool
+      return false if normalize_workspace_root(proj_root).includes?("/scratch/")
+      [proj_root, File.expand_path("..", proj_root), File.expand_path("../..", proj_root)].each do |cand|
+        if (File.exists?(File.join(cand, "src/lapis.cr")) || File.exists?(File.join(cand, "src/libgodot.cr"))) &&
+           (Dir.exists?(File.join(cand, "tools/lapis")) || Dir.exists?(File.join(cand, "src/libgodot")))
+          return true
+        end
+      end
+      false
+    rescue
+      false
+    end
+
+    def self.editor_reparse_or_symlink?(path : String) : Bool
+      {% if flag?(:wasm) %}
+        false
+      {% else %}
+        if info = File.info?(path, follow_symlinks: false)
+          return true if info.symlink?
+        end
+        {% if flag?(:win32) %}
+          attrs = LibC.GetFileAttributesW(Crystal::System.to_wstr(path))
+          attrs != LibC::INVALID_FILE_ATTRIBUTES && (attrs & LibC::FILE_ATTRIBUTE_REPARSE_POINT) != 0
+        {% else %}
+          false
+        {% end %}
+      {% end %}
+    rescue
+      false
+    end
+
+    def self.editor_read_link_target?(path : String) : Tuple(String, Bool)?
+      {% if flag?(:win32) %}
+        handle = LibC.CreateFileW(
+          Crystal::System.to_wstr(path),
+          LibC::FILE_READ_ATTRIBUTES,
+          LibC::DEFAULT_SHARE_MODE,
+          nil,
+          LibC::OPEN_EXISTING,
+          LibC::FILE_FLAG_BACKUP_SEMANTICS | LibC::FILE_FLAG_OPEN_REPARSE_POINT,
+          LibC::HANDLE.null
+        )
+        return nil if handle == LibC::INVALID_HANDLE_VALUE
+        begin
+          size = 1024
+          buf = Pointer(UInt8).malloc(size)
+          while true
+            if LibC.DeviceIoControl(handle, LibC::FSCTL_GET_REPARSE_POINT, nil, 0, buf, size, out _, nil) != 0
+              reparse_data = buf.as(LibC::REPARSE_DATA_BUFFER*)
+              tag = reparse_data.value.reparseTag
+              raw_name : String? = nil
+              is_rel = false
+              if tag == LibC::IO_REPARSE_TAG_SYMLINK
+                sym = reparse_data.value.dummyUnionName.symbolicLinkReparseBuffer
+                pbuf = reparse_data.value.dummyUnionName.symbolicLinkReparseBuffer.pathBuffer.to_unsafe.as(UInt8*)
+                is_rel = (sym.flags & LibC::SYMLINK_FLAG_RELATIVE) != 0
+                raw_name = if sym.printNameLength > 0
+                             String.from_utf16(Slice.new(pbuf + sym.printNameOffset, sym.printNameLength).unsafe_slice_of(UInt16))
+                           else
+                             String.from_utf16(Slice.new(pbuf + sym.substituteNameOffset, sym.substituteNameLength).unsafe_slice_of(UInt16))
+                           end
+              elsif tag == 0xA0000003_u32
+                mnt = reparse_data.value.dummyUnionName.mountPointReparseBuffer
+                pbuf = reparse_data.value.dummyUnionName.mountPointReparseBuffer.pathBuffer.to_unsafe.as(UInt8*)
+                raw_name = if mnt.printNameLength > 0
+                             String.from_utf16(Slice.new(pbuf + mnt.printNameOffset, mnt.printNameLength).unsafe_slice_of(UInt16))
+                           else
+                             String.from_utf16(Slice.new(pbuf + mnt.substituteNameOffset, mnt.substituteNameLength).unsafe_slice_of(UInt16))
+                           end
+              end
+              if rn = raw_name
+                cleaned = if rn.starts_with?("\\??\\UNC\\")
+                            "\\\\" + rn[8..]
+                          elsif rn.starts_with?("\\??\\")
+                            rn[4..]
+                          else
+                            rn
+                          end
+                return {cleaned, is_rel}
+              end
+              return nil
+            end
+            return nil if WinError.value != WinError::ERROR_MORE_DATA || size >= LibC::MAXIMUM_REPARSE_DATA_BUFFER_SIZE
+            size *= 2
+            buf = buf.realloc(size)
+          end
+        ensure
+          LibC.CloseHandle(handle)
+        end
+      {% elsif !flag?(:wasm) %}
+        if t = File.readlink?(path)
+          return {t, !t.starts_with?('/')}
+        end
+        nil
+      {% else %}
+        nil
+      {% end %}
+    rescue
+      nil
+    end
+
+    def self.editor_unlink_reparse_point!(path : String) : Bool
+      {% if flag?(:wasm) %}
+        false
+      {% else %}
+        return false unless editor_reparse_or_symlink?(path)
+        begin
+          File.delete(path)
+          true
+        rescue
+          {% if flag?(:win32) %}
+            w = Crystal::System.to_wstr(path)
+            return true if LibC.RemoveDirectoryW(w) != 0
+            return true if LibC.DeleteFileW(w) != 0
+          {% end %}
+          false
+        end
+      {% end %}
+    end
+
+    private def self.parse_shard_path_deps(manifest_file : String) : Array(Tuple(String, String))
+      deps = [] of Tuple(String, String)
+      return deps unless File.exists?(manifest_file)
+      in_deps = false
+      current_name = ""
+      File.each_line(manifest_file) do |line|
+        trimmed = line.strip
+        next if trimmed.empty? || trimmed.starts_with?("#")
+        if trimmed == "dependencies:" || trimmed == "development_dependencies:"
+          in_deps = true
+          current_name = ""
+          next
+        elsif !line.starts_with?(" ") && !line.starts_with?("\t") && trimmed.includes?(":")
+          in_deps = false
+          current_name = ""
+          next
+        end
+        next unless in_deps
+        if line =~ /^[ \t]{2}([A-Za-z0-9_-]+):\s*$/
+          current_name = $1
+        elsif !current_name.empty? && line =~ /^[ \t]{4}path:\s*["']?([^"'#\r\n]+)["']?/
+          deps << {current_name, $1.strip}
+        end
+      end
+      deps
+    rescue
+      [] of Tuple(String, String)
+    end
+
+    private def self.sync_local_shard_tree!(src_dir : String, dst_dir : String, dep_name : String) : Bool
+      return false unless Dir.exists?(src_dir)
+      return false if normalize_workspace_root(src_dir) == normalize_workspace_root(dst_dir)
+      editor_unlink_reparse_point!(dst_dir) if editor_reparse_or_symlink?(dst_dir)
+      changed = !Dir.exists?(dst_dir)
+      FileUtils.mkdir_p(dst_dir)
+
+      src_sub = File.join(src_dir, "src")
+      dst_sub = File.join(dst_dir, "src")
+      if Dir.exists?(src_sub)
+        FileUtils.mkdir_p(dst_sub)
+        Dir.glob("#{src_sub.gsub('\\', '/')}/**/*").each do |sf|
+          next if editor_reparse_or_symlink?(sf)
+          s_info = File.info?(sf, follow_symlinks: false)
+          next unless s_info
+          rel = sf.gsub('\\', '/')[src_sub.gsub('\\', '/').size..].lstrip('/')
+          next if rel.empty?
+          df = File.join(dst_sub, rel)
+          if s_info.directory?
+            FileUtils.mkdir_p(df) unless Dir.exists?(df)
+          elsif s_info.file?
+            FileUtils.mkdir_p(File.dirname(df)) unless Dir.exists?(File.dirname(df))
+            if copy_if_changed(sf, df)
+              changed = true
+            end
+          end
+        end
+
+        dst_main = File.join(dst_sub, "main.cr")
+        dst_entry = File.join(dst_sub, "#{dep_name}.cr")
+        if File.exists?(dst_main)
+          if !Dir.exists?(File.join(dst_dir, "spec/editor"))
+            content = File.read(dst_main) rescue ""
+            if content =~ /^\s*require\s+"\.\.\/spec\/editor\/\*\*"/m
+              sanitized = content.gsub(/^(\s*)require\s+"\.\.\/spec\/editor\/\*\*"/m, "\\1# require \"../spec/editor/**\" # omitted when installed as addon without spec/editor")
+              if sanitized != content
+                File.write(dst_main, sanitized)
+                changed = true
+              end
+            end
+          end
+          if !File.exists?(dst_entry) && dep_name =~ /^[A-Za-z0-9_-]+$/
+            File.write(dst_entry, "require \"./main\"\n")
+            changed = true
+          end
+        end
+      end
+
+      ["shard.yml", "LICENSE"].each do |meta_name|
+        sm = File.join(src_dir, meta_name)
+        dm = File.join(dst_dir, meta_name)
+        changed = true if File.file?(sm) && copy_if_changed(sm, dm)
+      end
+
+      gdignore = File.join(dst_dir, ".gdignore")
+      File.write(gdignore, "") unless File.exists?(gdignore)
+      changed
+    rescue
+      false
+    end
+
+    # Purges dead/recursive/shard symlinks in `proj_root` and materializes local `path:` shards as real directories.
+    def self.sanitize_project_shard_links!(proj_root : String) : Tuple(Int32, Int32)
+      {% if flag?(:wasm) || flag?(:android) %}
+        return {0, 0}
+      {% else %}
+        return {0, 0} if proj_root.empty? || !Dir.exists?(proj_root)
+        is_mono = is_monorepo_or_subproject?(proj_root)
+        removed = 0
+        materialized = 0
+        live_sources = [] of Tuple(String, String, String)
+
+        lib_roots = [File.join(proj_root, "lib")]
+        addons_dir = File.join(proj_root, "addons")
+        if Dir.exists?(addons_dir) && !editor_reparse_or_symlink?(addons_dir)
+          Dir.each_child(addons_dir) do |a|
+            ap = File.join(addons_dir, a)
+            if editor_reparse_or_symlink?(ap)
+              if File.info?(ap, follow_symlinks: true).nil?
+                removed += 1 if editor_unlink_reparse_point!(ap)
+              end
+              next
+            end
+            al = File.join(ap, "lib")
+            lib_roots << al if editor_reparse_or_symlink?(al) || Dir.exists?(al)
+          end
+        end
+
+        lib_roots.each do |lr|
+          if editor_reparse_or_symlink?(lr)
+            removed += 1 if editor_unlink_reparse_point!(lr)
+            next
+          end
+          next unless Dir.exists?(lr)
+          Dir.each_child(lr) do |shard_name|
+            sp = File.join(lr, shard_name)
+            if editor_reparse_or_symlink?(sp)
+              if !is_mono && lr == File.join(proj_root, "lib")
+                if real_t = (File.realpath(sp) rescue nil)
+                  if Dir.exists?(real_t) && (Dir.exists?(File.join(real_t, "src")) || File.exists?(File.join(real_t, "shard.yml")))
+                    live_sources << {real_t, sp, shard_name}
+                  end
+                end
+              end
+              if !is_mono || File.info?(sp, follow_symlinks: true).nil?
+                removed += 1 if editor_unlink_reparse_point!(sp)
+              end
+              next
+            end
+            next unless Dir.exists?(sp)
+            nested_lib = File.join(sp, "lib")
+            if editor_reparse_or_symlink?(nested_lib)
+              removed += 1 if editor_unlink_reparse_point!(nested_lib)
+            end
+          end
+        end
+
+        return {removed, 0} if is_mono
+
+        live_sources.each do |(src_p, dst_p, dep_name)|
+          materialized += 1 if sync_local_shard_tree!(src_p, dst_p, dep_name)
+        end
+
+        ["shard.yml", "shard.override.yml"].each do |mf|
+          parse_shard_path_deps(File.join(proj_root, mf)).each do |(dep_name, raw_rel)|
+            norm_rel = raw_rel.gsub('\\', '/').sub(/^\.\//, "").rchop('/')
+            next if norm_rel == "lib/#{dep_name}"
+            src_dir = File.expand_path(raw_rel, proj_root)
+            next unless Dir.exists?(src_dir)
+            dst_dir = File.join(proj_root, "lib", dep_name)
+            materialized += 1 if sync_local_shard_tree!(src_dir, dst_dir, dep_name)
+          end
+        end
+
+        if Dir.exists?(File.join(proj_root, "lib"))
+          lgd = File.join(proj_root, "lib/.gdignore")
+          File.write(lgd, "") unless File.exists?(lgd)
+        end
+
+        {removed, materialized}
+      {% end %}
+    rescue
+      {0, 0}
+    end
+
+    def self.write_workspace_stamp!(proj_root : String) : Void
+      {% unless flag?(:wasm) || flag?(:android) %}
+        return if proj_root.empty? || !Dir.exists?(proj_root) || is_monorepo_or_subproject?(proj_root)
+        godot_dir = File.join(proj_root, ".godot")
+        FileUtils.mkdir_p(godot_dir) unless Dir.exists?(godot_dir)
+        gdignore = File.join(godot_dir, ".gdignore")
+        File.write(gdignore, "") unless File.exists?(gdignore)
+        payload = {
+          "version"        => 1,
+          "workspace_root" => normalize_workspace_root(proj_root),
+          "updated_at"     => ::Time.utc.to_unix,
+        }.to_json
+        File.write(File.join(godot_dir, ".lapis_workspace.json"), payload)
+      {% end %}
+    rescue
+    end
+
+    def self.update_build_manifest_root!(dll_path : String, proj_root : String) : Void
+      {% unless flag?(:wasm) || flag?(:android) %}
+        return if dll_path.empty? || proj_root.empty? || is_monorepo_or_subproject?(proj_root)
+        full_dll = File.exists?(dll_path) ? dll_path : File.join(proj_root, dll_path)
+        return unless File.exists?(full_dll)
+        manifest_path = File.join(File.dirname(full_dll), ".lapis_build_#{File.basename(full_dll)}.json")
+        norm_root = normalize_workspace_root(proj_root)
+        existing_digest = ""
+        if File.exists?(manifest_path)
+          if parsed = (::JSON.parse(File.read(manifest_path)) rescue nil)
+            existing_digest = parsed["digest"]?.try(&.as_s?) || ""
+          end
+        end
+        payload = {
+          "version"        => 2,
+          "output"         => File.basename(full_dll),
+          "digest"         => existing_digest,
+          "workspace_root" => norm_root,
+          "mtime"          => (File.info?(full_dll).try(&.modification_time.to_unix_ms) || 0_i64),
+        }.to_json
+        File.write(manifest_path, payload)
+      {% end %}
+    rescue
+    end
+
+    def self.audit_workspace_health(proj_root : String = resolve_active_project_root) : NamedTuple(clean: Bool, relocated: Bool, previous_root: String?, broken_links: Int32, stale_metadata: Bool)
+      {% if flag?(:wasm) || flag?(:android) %}
+        return {clean: true, relocated: false, previous_root: nil, broken_links: 0, stale_metadata: false}
+      {% else %}
+        if proj_root.empty? || !Dir.exists?(proj_root) || is_monorepo_or_subproject?(proj_root)
+          return {clean: true, relocated: false, previous_root: nil, broken_links: 0, stale_metadata: false}
+        end
+
+        norm_root = normalize_workspace_root(proj_root)
+        broken_links = 0
+        relocated = false
+        prev_root : String? = nil
+        stale_metadata = false
+
+        lib_dir = File.join(proj_root, "lib")
+        if editor_reparse_or_symlink?(lib_dir)
+          broken_links += 1
+          relocated = true if File.info?(lib_dir, follow_symlinks: true).nil?
+        elsif Dir.exists?(lib_dir)
+          Dir.each_child(lib_dir) do |child|
+            cp = File.join(lib_dir, child)
+            if editor_reparse_or_symlink?(cp)
+              broken_links += 1
+              if File.info?(cp, follow_symlinks: true).nil?
+                relocated = true
+              elsif (ti = editor_read_link_target?(cp))
+                t_raw, is_rel = ti
+                resolved = is_rel ? normalize_workspace_root(File.expand_path(t_raw, lib_dir)) : normalize_workspace_root(t_raw)
+                relocated = true unless resolved == norm_root || resolved.starts_with?(norm_root + "/")
+              end
+            elsif Dir.exists?(cp) && editor_reparse_or_symlink?(File.join(cp, "lib"))
+              broken_links += 1
+            end
+          end
+        end
+
+        stamp_file = File.join(proj_root, ".godot/.lapis_workspace.json")
+        if File.exists?(stamp_file)
+          if sdata = (::JSON.parse(File.read(stamp_file)) rescue nil)
+            if sroot = sdata["workspace_root"]?.try(&.as_s?)
+              n_sroot = normalize_workspace_root(sroot)
+              if !n_sroot.empty? && n_sroot != norm_root
+                prev_root = n_sroot
+                relocated = true
+              end
+            end
+          end
+        end
+
+        so_ext = {% if flag?(:windows) %}"dll"{% elsif flag?(:darwin) %}"dylib"{% else %}"so"{% end %}
+        game_manifest = File.join(proj_root, "bin/.lapis_build_game.#{so_ext}.json")
+        if File.exists?(game_manifest)
+          if mdata = (::JSON.parse(File.read(game_manifest)) rescue nil)
+            mroot = mdata["workspace_root"]?.try(&.as_s?)
+            if mroot.nil? || mroot.empty?
+              # Legacy manifest without workspace_root: flag relocated if game binary already exists without stamp
+              relocated = true if !File.exists?(stamp_file)
+            elsif normalize_workspace_root(mroot) != norm_root
+              prev_root ||= normalize_workspace_root(mroot)
+              relocated = true
+            end
+          end
+        end
+
+        meta_cfg = File.join(proj_root, ".godot/editor/project_metadata.cfg")
+        if File.exists?(meta_cfg)
+          meta_txt = File.read(meta_cfg) rescue ""
+          if m = meta_txt.match(/^executable_path\s*=\s*"([^"]+)"/m)
+            ep = m[1].strip
+            if !ep.empty? && !File.exists?(ep)
+              stale_metadata = true
+              norm_ep = normalize_workspace_root(ep)
+              if norm_ep.includes?("/#{File.basename(proj_root).downcase}/")
+                relocated = true
+              end
+            end
+          end
+        end
+
+        clean = !relocated && broken_links == 0 && !stale_metadata
+        {clean: clean, relocated: relocated, previous_root: prev_root, broken_links: broken_links, stale_metadata: stale_metadata}
+      {% end %}
+    rescue
+      {clean: true, relocated: false, previous_root: nil, broken_links: 0, stale_metadata: false}
+    end
+
+    def self.check_and_heal_workspace!(proj_root : String = resolve_active_project_root, trigger_rebuild : Bool = true) : Bool
+      {% if flag?(:wasm) || flag?(:android) %}
+        return false
+      {% else %}
+        return false if proj_root.empty? || !Dir.exists?(proj_root) || is_monorepo_or_subproject?(proj_root)
+        audit = audit_workspace_health(proj_root)
+        return false if audit[:clean]
+
+        norm_root = normalize_workspace_root(proj_root)
+        from_desc = audit[:previous_root] ? " (#{audit[:previous_root]} -> #{norm_root})" : " (#{norm_root})"
+        Godot.print("[CrystalIntegrationPlugin] Detected relocated workspace or dead host links#{from_desc} — repairing project directory...")
+
+        removed, materialized = sanitize_project_shard_links!(proj_root)
+        if removed > 0 || materialized > 0
+          Godot.print("[CrystalIntegrationPlugin] Repaired #{removed} link(s) and materialized #{materialized} local shard(s) in lib/.")
+        end
+
+        # Repair .godot/editor/project_metadata.cfg executable_path
+        meta_cfg = File.join(proj_root, ".godot/editor/project_metadata.cfg")
+        if File.exists?(meta_cfg)
+          meta_txt = File.read(meta_cfg) rescue ""
+          exe_suffix = {% if flag?(:windows) %}".exe"{% else %}""{% end %}
+          local_godot = File.join(proj_root, "godot#{exe_suffix}")
+          active_exe = if File.exists?(local_godot)
+                         local_godot.gsub('\\', '/')
+                       elsif !Godot::OS.singleton_ptr.null?
+                         (Godot::OS.new(Godot::OS.singleton_ptr).call_str("get_executable_path") rescue "").gsub('\\', '/')
+                       else
+                         ""
+                       end
+          updated_meta = meta_txt.gsub(/^executable_path\s*=\s*"([^"]+)"/m) do |full_match|
+            ep = $1.strip
+            if !File.exists?(ep) || (!normalize_workspace_root(ep).starts_with?(norm_root + "/") && File.exists?(local_godot))
+              active_exe.empty? ? "" : "executable_path=\"#{active_exe}\""
+            else
+              full_match
+            end
+          end
+          File.write(meta_cfg, updated_meta) if updated_meta != meta_txt rescue nil
+        end
+
+        if audit[:relocated]
+          # Purge stale build manifests & unlocked shadow DLLs so addons and game.dll rebuild from scratch
+          scan_bins = [File.join(proj_root, "bin"), File.join(proj_root, "addons/crystal_integration/bin")]
+          addons_dir = File.join(proj_root, "addons")
+          if Dir.exists?(addons_dir)
+            Dir.each_child(addons_dir) do |a|
+              ab = File.join(addons_dir, a, "bin")
+              scan_bins << ab if Dir.exists?(ab)
+            end
+          end
+          scan_bins.uniq.each do |bdir|
+            next unless Dir.exists?(bdir)
+            Dir.each_child(bdir) do |f|
+              if (f.starts_with?(".lapis_build_") && f.ends_with?(".json")) || f.includes?("_loaded_")
+                File.delete(File.join(bdir, f)) rescue nil
+              end
+            end
+          end
+        else
+          write_workspace_stamp!(proj_root)
+        end
+
+        bin_dir = File.join(proj_root, "bin")
+        if Dir.exists?(bin_dir)
+          bgd = File.join(bin_dir, ".gdignore")
+          File.write(bgd, "") unless File.exists?(bgd) rescue nil
+        end
+
+        is_automated_test = headless_suppressed? ||
+                            headless? ||
+                            ::ENV["GODOT_RUN_TOOL_TESTS"]? == "1" ||
+                            ::ENV["CRYSTAL_TOOL_TEST"]? == "1" ||
+                            ::ENV["LIBGODOT_FRESH_TEST"]? == "1" ||
+                            ::ENV["LIBGODOT_ACTION_DRIVER_TEST"]? == "1" ||
+                            ::ENV["LIBGODOT_TEST_BUILD_BUTTON"]? == "1" ||
+                            ::ARGV.includes?("--run-tool-tests")
+
+        if trigger_rebuild && audit[:relocated] && !is_automated_test && File.exists?(File.join(proj_root, "src/main.cr"))
+          already_attempted = false
+          if !Godot::Engine.singleton_ptr.null?
+            eng = Godot::Engine.new(Godot::Engine.singleton_ptr)
+            if eng.call_bool("has_meta", "crystal_relocation_rebuild_root")
+              already_attempted = (eng.call_str("get_meta", "crystal_relocation_rebuild_root") rescue "") == norm_root
+            end
+            eng.call("set_meta", "crystal_relocation_rebuild_root", norm_root) rescue nil
+          end
+
+          if !already_attempted && (inst = @@instance) && !inst.pointer.null?
+            if (tr = (inst.get_tree rescue nil)) && !tr.pointer.null?
+              if tmr = (tr.create_timer(0.35_f64) rescue nil)
+                tmr.connect("timeout") do |_a|
+                  unless building? || @@reload_pending || Godot::Bridge.reloading?
+                    start_editor_build_session(
+                      title: "Rebuilding Crystal for Relocated Workspace",
+                      is_release: false,
+                      include_modified_addons: true,
+                      force_all_addons: true,
+                      post_action: PostBuildAction::ReloadExtensions
+                    )
+                  end
+                end
+              end
+            end
+          end
+        end
+
+        true
+      {% end %}
+    rescue ex
+      Godot.printerr("[CrystalIntegrationPlugin] Workspace relocation heal notice: #{ex.message}")
+      false
     end
   end
 end

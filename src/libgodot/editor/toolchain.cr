@@ -76,7 +76,7 @@ module Lapis
         return false unless Lapis::EmbeddedCompiler.available?(project_dir)
         entry = File.join(project_dir, "src/main.cr")
         return false unless File.exists?(entry)
-        cpaths = ["#{project_dir}/lib", "#{project_dir}/addons", "#{project_dir}/src"].select { |d| Dir.exists?(d) }
+        cpaths = ["#{project_dir}/addons", "#{project_dir}/lib", "#{project_dir}/src"].select { |d| Dir.exists?(d) }
         case platform
         when "android"
           abis.all? do |abi|

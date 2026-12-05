@@ -29,17 +29,17 @@ This skill outlines how to use `lapis doctor` to comprehensively audit developer
     <tr>
       <td><a href="#2-the-14-core-diagnostic-categories"><strong>2. The 14 Core Diagnostic Categories</strong></a></td>
       <td>lapis doctor audits 14 distinct subsystems required for building, debugging, and packaging Lapis games:</td>
-      <td align="center"><code>L67–L169</code></td>
+      <td align="center"><code>L67–L175</code></td>
     </tr>
     <tr>
       <td><a href="#3-automated-repair-with-lapis-doctor---fix"><strong>3. Automated Repair with `lapis doctor --fix`</strong></a></td>
       <td>When invoked with --fix, lapis doctor executes safe, non-destructive automated repairs:</td>
-      <td align="center"><code>L170–L179</code></td>
+      <td align="center"><code>L176–L186</code></td>
     </tr>
     <tr>
       <td><a href="#4-common-diagnostics-solutions"><strong>4. Common Diagnostics & Solutions</strong></a></td>
       <td>### Scenario A: "Godot version mismatch"</td>
-      <td align="center"><code>L180–L189</code></td>
+      <td align="center"><code>L187–L196</code></td>
     </tr>
   </tbody>
 </table>
@@ -162,6 +162,12 @@ lapis doctor --path examples/basic_demo
       <td><code>shard.yml</code> and <code>shard.lock</code></td>
       <td>Validates Crystal package graph. Fix: <code>lapis shard check</code> / <code>lapis shard install</code>.</td>
     </tr>
+    <tr>
+      <td>15</td>
+      <td><strong>Workspace Links &amp; Portability</strong></td>
+      <td>Symlink-free <code>lib/</code> &amp; matching workspace root</td>
+      <td>Detects dead SMB symlinks (e.g. <code>C:/...</code> vs <code>Z:/...</code>), converts local <code>path:</code> shards to portable directories, repairs <code>project_metadata.cfg</code>, and remakes relocated binaries.</td>
+    </tr>
   </tbody>
 </table>
 
@@ -174,6 +180,7 @@ When invoked with `--fix`, `lapis doctor` executes safe, non-destructive automat
 2. **Prunes Stale Shadow DLLs**: Scans `bin/` for orphaned `game_loaded_<PID>_*.dll` files where `<PID>` is no longer alive.
 3. **Synchronizes GDExtension Manifests**: Updates `.gdextension` files with matching library filenames and entry symbols.
 4. **Validates Shard Dependencies**: Executes `shards check` and runs `shards install` if dependencies are missing.
+5. **Heals Relocated Network Workspaces & Dead Symlinks**: Unlinks broken/foreign NTFS symlinks and junctions (`C:/...` <-> `Z:/...`), materializes local `path:` shards into symlink-free `lib/<name>` folders, updates `.godot/editor/project_metadata.cfg` and `.vscode/*.json`, purges stale host build manifests, and recompiles addons and `game.dll` cleanly.
 
 ---
 

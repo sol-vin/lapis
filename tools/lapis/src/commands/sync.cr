@@ -1,6 +1,7 @@
 require "../core/env"
 require "../core/logger"
 require "../core/baked_file_system"
+require "../core/workspace_relocator"
 require "./deps"
 require "./shard_manager"
 require "file_utils"
@@ -145,15 +146,7 @@ module Lapis
       # Returns true if `path` is a symlink or Windows NTFS reparse point (both `<SYMLINKD>` and `<JUNCTION>`),
       # without following the link target. Real directories always return false.
       def self.reparse_point_or_symlink?(path : Path) : Bool
-        info = File.info?(path, follow_symlinks: false)
-        return false unless info
-        return true if info.symlink?
-        {% if flag?(:win32) %}
-          attrs = LibC.GetFileAttributesW(Crystal::System.to_wstr(path.to_s))
-          attrs != LibC::INVALID_FILE_ATTRIBUTES && (attrs & LibC::FILE_ATTRIBUTE_REPARSE_POINT) != 0
-        {% else %}
-          false
-        {% end %}
+        Core::WorkspaceRelocator.reparse_point_or_symlink?(path)
       end
 
       # Remove recursive Crystal shard symlinks (lib/<shard>/lib -> .. and addons/<addon>/lib/<shard>/lib -> ..)
@@ -602,6 +595,9 @@ HELP
           end
 
           purge_recursive_shard_symlinks(proj_dir, dry_run: dry_run)
+          unless Core::Env.is_libgodot_repo?(proj_dir)
+            Core::WorkspaceRelocator.heal!(proj_dir, dry_run: dry_run)
+          end
 
           lib_gd = proj_dir.join("lib/.gdignore")
           if Dir.exists?(proj_dir.join("lib")) && !File.exists?(lib_gd)
