@@ -269,6 +269,196 @@ module Lapis
         path_str.gsub('\\', '/').gsub(/[^a-zA-Z0-9._-]/, "-")
       end
 
+      # Returns true if `link_path` resolves to itself or one of its own ancestor directories (infinite directory cycle).
+      def self.ancestor_cycle_link?(link_path : Path, target_info : Tuple(String, Bool)? = read_link_target?(link_path)) : Bool
+        return true if link_path.basename == "lib" && link_path.parent.parent.basename == "lib"
+        if info = target_info
+          target_raw, is_rel = info
+          resolved = if is_rel
+                       normalize_root(Path.new(target_raw).expand(link_path.parent))
+                     else
+                       normalize_root(target_raw)
+                     end
+          norm_link = normalize_root(link_path)
+          return true if norm_link == resolved || norm_link.starts_with?(resolved + "/")
+        end
+        if real_t = (File.realpath(link_path.to_s) rescue nil)
+          norm_real = normalize_root(real_t)
+          norm_link = normalize_root(link_path)
+          return true if norm_link == norm_real || norm_link.starts_with?(norm_real + "/")
+        end
+        false
+      rescue
+        false
+      end
+
+      # Infers a previous host workspace root from an absolute foreign path containing `/<project_basename>/`.
+      def self.infer_previous_root_from_path(raw_path : String?, project_dir : Path) : String?
+        return nil unless raw_path && !raw_path.empty?
+        return nil unless looks_absolute_path?(raw_path)
+        norm_t = normalize_root(raw_path)
+        norm_proj = normalize_root(project_dir)
+        return nil if norm_t == norm_proj || norm_t.starts_with?(norm_proj + "/")
+        needle = "/#{project_dir.basename.downcase}/"
+        if idx = norm_t.downcase.rindex(needle)
+          cand = norm_t[0...(idx + needle.size - 1)]
+          return cand if !cand.empty? && cand != norm_proj
+        end
+        nil
+      end
+
+      # Maps a dead or foreign host link target (e.g. `C:/Users/laptop/github/my_game/addons/succ_cr`)
+      # to the corresponding existing path inside the active `project_dir` (`Z:/.../my_game/addons/succ_cr`).
+      def self.remap_foreign_target_to_workspace(
+        raw_target : String?,
+        link_path : Path,
+        project_dir : Path,
+        previous_root : String? = nil,
+      ) : Path?
+        return nil unless raw_target && !raw_target.empty?
+        norm_t = normalize_root(raw_target)
+        rel_sub : String? = nil
+
+        if (prev = previous_root) && !prev.empty?
+          norm_prev = normalize_root(prev)
+          if norm_t.downcase.starts_with?(norm_prev.downcase + "/")
+            rel_sub = raw_target.gsub('\\', '/').strip[(norm_prev.size + 1)..]?
+          end
+        end
+
+        if rel_sub.nil? || rel_sub.empty?
+          needle = "/#{project_dir.basename.downcase}/"
+          clean_slashes = raw_target.gsub('\\', '/').strip
+          if idx = clean_slashes.downcase.rindex(needle)
+            rel_sub = clean_slashes[(idx + needle.size)..]?
+          end
+        end
+
+        return nil unless rel_sub && !rel_sub.empty?
+        safe_dest = ArchiveSecurity.resolve_safe_destination(project_dir, rel_sub)
+        return nil unless safe_dest
+        return nil if reparse_point_or_symlink?(safe_dest)
+
+        norm_dest = normalize_root(safe_dest)
+        norm_link = normalize_root(link_path)
+        return nil if norm_dest == norm_link || norm_link.starts_with?(norm_dest + "/")
+
+        (Dir.exists?(safe_dest) || File.exists?(safe_dest)) ? safe_dest : nil
+      rescue
+        nil
+      end
+
+      private def self.classify_reparse_point(path : Path, proj : Path, in_lib_tree : Bool, is_monorepo : Bool) : LinkIssue?
+        return nil unless reparse_point_or_symlink?(path)
+        t_info = read_link_target?(path)
+        t_raw = t_info.try(&.[0])
+
+        if File.info?(path.to_s, follow_symlinks: true).nil?
+          return LinkIssue.new(path, :dead_link, t_raw)
+        end
+
+        if ancestor_cycle_link?(path, t_info)
+          return LinkIssue.new(path, :recursive_shard_lib, t_raw)
+        end
+
+        if broken_or_foreign_link?(path, proj)
+          return LinkIssue.new(path, :foreign_target, t_raw)
+        end
+
+        if !is_monorepo
+          if in_lib_tree
+            return LinkIssue.new(path, :unportable_shard_symlink, t_raw)
+          elsif t_info && (!t_info[1] || looks_absolute_path?(t_info[0]))
+            return LinkIssue.new(path, :unportable_shard_symlink, t_raw)
+          end
+        end
+
+        nil
+      end
+
+      private def self.scan_lib_root_links(lib_root : Path, proj : Path, is_monorepo : Bool, issues : Array(LinkIssue), seen : Set(String)) : Nil
+        key_root = normalize_root(lib_root)
+        if reparse_point_or_symlink?(lib_root)
+          if !seen.includes?(key_root)
+            seen << key_root
+            if iss = classify_reparse_point(lib_root, proj, true, is_monorepo)
+              issues << iss
+            end
+          end
+          return
+        end
+        return unless Dir.exists?(lib_root)
+
+        Dir.each_child(lib_root) do |shard_name|
+          shard_path = lib_root.join(shard_name)
+          s_key = normalize_root(shard_path)
+          if reparse_point_or_symlink?(shard_path)
+            unless seen.includes?(s_key)
+              seen << s_key
+              if iss = classify_reparse_point(shard_path, proj, true, is_monorepo)
+                issues << iss
+              end
+            end
+            next
+          end
+
+          next unless Dir.exists?(shard_path)
+          Dir.each_child(shard_path) do |sub_entry|
+            sub_p = shard_path.join(sub_entry)
+            next unless reparse_point_or_symlink?(sub_p)
+            sub_key = normalize_root(sub_p)
+            next if seen.includes?(sub_key)
+            seen << sub_key
+            if sub_entry == "lib"
+              issues << LinkIssue.new(sub_p, :recursive_shard_lib, read_link_target?(sub_p).try(&.[0]))
+            elsif iss = classify_reparse_point(sub_p, proj, true, is_monorepo)
+              issues << iss
+            end
+          end
+        end
+      end
+
+      private def self.scan_project_tree_links(
+        dir : Path,
+        proj : Path,
+        is_monorepo : Bool,
+        issues : Array(LinkIssue),
+        seen : Set(String),
+        depth : Int32 = 0,
+        max_depth : Int32 = 8,
+      ) : Nil
+        return if depth > max_depth
+        return unless Dir.exists?(dir) && !reparse_point_or_symlink?(dir)
+
+        Dir.each_child(dir) do |entry|
+          next if entry == ".git"
+          child_p = dir.join(entry)
+
+          # Delegate `lib/` and `addons/<addon>/lib` to bounded `scan_lib_root_links`
+          if entry == "lib" && (depth == 0 || (depth == 2 && dir.parent.basename == "addons"))
+            scan_lib_root_links(child_p, proj, is_monorepo, issues, seen)
+            next
+          end
+
+          if reparse_point_or_symlink?(child_p)
+            c_key = normalize_root(child_p)
+            unless seen.includes?(c_key)
+              seen << c_key
+              if iss = classify_reparse_point(child_p, proj, false, is_monorepo)
+                issues << iss
+              end
+            end
+            next
+          end
+
+          info = File.info?(child_p.to_s, follow_symlinks: false)
+          if info && info.directory?
+            scan_project_tree_links(child_p, proj, is_monorepo, issues, seen, depth + 1, max_depth)
+          end
+        end
+      rescue
+      end
+
       # Audits `project_dir` for dead/unportable links, workspace relocation, stale build manifests,
       # stale Godot/IDE metadata paths, and host-bound cross-compilation caches.
       def self.audit(project_dir : Path) : AuditReport
@@ -281,82 +471,23 @@ module Lapis
         stale_metadata = [] of Path
         stale_ide = [] of Path
         stale_caches = [] of Path
-
-        # 1. Scan lib/ and addons/*/lib/ for recursive symlinks, dead links, foreign links, and shard symlinks
-        lib_roots = [proj.join("lib")]
+        seen_links = Set(String).new
         addons_dir = proj.join("addons")
-        if Dir.exists?(addons_dir) && !reparse_point_or_symlink?(addons_dir)
-          Dir.each_child(addons_dir) do |addon_name|
-            addon_path = addons_dir.join(addon_name)
-            if reparse_point_or_symlink?(addon_path)
-              t_info = read_link_target?(addon_path)
-              if File.info?(addon_path.to_s, follow_symlinks: true).nil?
-                link_issues << LinkIssue.new(addon_path, :dead_link, t_info.try(&.[0]))
-              elsif broken_or_foreign_link?(addon_path, proj)
-                link_issues << LinkIssue.new(addon_path, :foreign_target, t_info.try(&.[0]))
-              end
-              next
-            end
-            addon_lib = addon_path.join("lib")
-            lib_roots << addon_lib if reparse_point_or_symlink?(addon_lib) || Dir.exists?(addon_lib)
-          end
-        end
 
-        lib_roots.each do |lib_root|
-          if reparse_point_or_symlink?(lib_root)
-            t_info = read_link_target?(lib_root)
-            kind = File.info?(lib_root.to_s, follow_symlinks: true).nil? ? :dead_link : :unportable_shard_symlink
-            link_issues << LinkIssue.new(lib_root, kind, t_info.try(&.[0]))
-            next
-          end
-          next unless Dir.exists?(lib_root)
-
-          Dir.each_child(lib_root) do |shard_name|
-            shard_path = lib_root.join(shard_name)
-            if reparse_point_or_symlink?(shard_path)
-              t_info = read_link_target?(shard_path)
-              kind = if File.info?(shard_path.to_s, follow_symlinks: true).nil?
-                       :dead_link
-                     elsif broken_or_foreign_link?(shard_path, proj)
-                       :foreign_target
-                     else
-                       :unportable_shard_symlink
-                     end
-              link_issues << LinkIssue.new(shard_path, kind, t_info.try(&.[0]))
-              next
-            end
-
-            next unless Dir.exists?(shard_path)
-            nested_lib = shard_path.join("lib")
-            if reparse_point_or_symlink?(nested_lib)
-              t_info = read_link_target?(nested_lib)
-              link_issues << LinkIssue.new(nested_lib, :recursive_shard_lib, t_info.try(&.[0]))
-            end
-          end
-        end
-
-        # Also check top-level project folders (src, scenes, scripts, bin) for any dead/foreign links
-        ["src", "scenes", "scripts", "bin"].each do |sub_name|
-          sub_dir = proj.join(sub_name)
-          if reparse_point_or_symlink?(sub_dir)
-            if broken_or_foreign_link?(sub_dir, proj)
-              link_issues << LinkIssue.new(sub_dir, File.info?(sub_dir.to_s, follow_symlinks: true).nil? ? :dead_link : :foreign_target, read_link_target?(sub_dir).try(&.[0]))
-            end
-            next
-          end
-          next unless Dir.exists?(sub_dir)
-          Dir.each_child(sub_dir) do |child|
-            cp = sub_dir.join(child)
-            next unless reparse_point_or_symlink?(cp)
-            if broken_or_foreign_link?(cp, proj)
-              link_issues << LinkIssue.new(cp, File.info?(cp.to_s, follow_symlinks: true).nil? ? :dead_link : :foreign_target, read_link_target?(cp).try(&.[0]))
-            end
-          end
-        end
-
+        # 1. Scan entire project tree (lib/, addons/*/lib/, root files, addons/**, src/**, bin/**, .godot/**, assets/**)
+        # without following reparse points so dangling SMB links and directory cycles are caught safely.
         if is_monorepo
+          scan_lib_root_links(proj.join("lib"), proj, true, link_issues, seen_links)
+          if Dir.exists?(addons_dir) && !reparse_point_or_symlink?(addons_dir)
+            Dir.each_child(addons_dir) do |addon_name|
+              addon_lib = addons_dir.join(addon_name, "lib")
+              scan_lib_root_links(addon_lib, proj, true, link_issues, seen_links) if reparse_point_or_symlink?(addon_lib) || Dir.exists?(addon_lib)
+            end
+          end
           return AuditReport.new(proj, norm_root, nil, false, link_issues, stale_manifests, stale_metadata, stale_ide, stale_caches)
         end
+
+        scan_project_tree_links(proj, proj, false, link_issues, seen_links)
 
         # 2. Check workspace stamp & build manifests
         previous_root : String? = nil
@@ -366,6 +497,12 @@ module Lapis
           if saved_root != norm_root
             previous_root = saved_root
             relocated = true
+          end
+        end
+
+        link_issues.each do |iss|
+          if inferred = infer_previous_root_from_path(iss.target, proj)
+            previous_root ||= inferred
           end
         end
 
@@ -621,46 +758,59 @@ module Lapis
         proj = project_dir.expand
         return 0 if Env.is_libgodot_repo?(proj)
 
+        manifest_bases = [proj]
+        addons_dir = proj.join("addons")
+        if Dir.exists?(addons_dir) && !reparse_point_or_symlink?(addons_dir)
+          Dir.each_child(addons_dir) do |addon_name|
+            next if addon_name == "crystal_integration"
+            ap = addons_dir.join(addon_name)
+            next unless Dir.exists?(ap) && !reparse_point_or_symlink?(ap)
+            manifest_bases << ap if File.exists?(ap.join("shard.yml")) || File.exists?(ap.join("shard.override.yml"))
+          end
+        end
+
         count = 0
-        ["shard.yml", "shard.override.yml"].each do |manifest_name|
-          manifest_path = proj.join(manifest_name)
-          next unless File.exists?(manifest_path)
-          parsed = YAML.parse(File.read(manifest_path)) rescue nil
-          next unless parsed
+        manifest_bases.each do |base_dir|
+          ["shard.yml", "shard.override.yml"].each do |manifest_name|
+            manifest_path = base_dir.join(manifest_name)
+            next unless File.exists?(manifest_path)
+            parsed = YAML.parse(File.read(manifest_path)) rescue nil
+            next unless parsed
 
-          ["dependencies", "development_dependencies"].each do |sec|
-            deps_map = parsed[sec]?.try(&.as_h?)
-            next unless deps_map
-            deps_map.each do |k_node, v_node|
-              dep_name = k_node.as_s? || k_node.to_s
-              v_hash = v_node.as_h?
-              next unless v_hash
-              raw_path = v_hash["path"]?.try(&.as_s?)
-              next unless raw_path && !raw_path.empty?
+            ["dependencies", "development_dependencies"].each do |sec|
+              deps_map = parsed[sec]?.try(&.as_h?)
+              next unless deps_map
+              deps_map.each do |k_node, v_node|
+                dep_name = k_node.as_s? || k_node.to_s
+                v_hash = v_node.as_h?
+                next unless v_hash
+                raw_path = v_hash["path"]?.try(&.as_s?)
+                next unless raw_path && !raw_path.empty?
 
-              norm_rel = raw_path.gsub('\\', '/').sub(/^\.\//, "").rchop('/')
-              next if norm_rel == "lib/#{dep_name}"
+                norm_rel = raw_path.gsub('\\', '/').sub(/^\.\//, "").rchop('/')
+                next if norm_rel == "lib/#{dep_name}"
 
-              src_dep_dir = Path.new(raw_path).expand(proj)
-              next unless Dir.exists?(src_dep_dir)
-              dst_dep_dir = proj.join("lib", dep_name)
+                src_dep_dir = Path.new(raw_path).expand(base_dir)
+                next unless Dir.exists?(src_dep_dir)
+                dst_dep_dir = base_dir.join("lib", dep_name)
 
-              if dry_run
-                if reparse_point_or_symlink?(dst_dep_dir) || !Dir.exists?(dst_dep_dir)
-                  count += 1
-                end
-              else
-                if sync_local_shard_dir!(src_dep_dir, dst_dep_dir, dep_name)
-                  count += 1
+                if dry_run
+                  if reparse_point_or_symlink?(dst_dep_dir) || !Dir.exists?(dst_dep_dir)
+                    count += 1
+                  end
+                else
+                  if sync_local_shard_dir!(src_dep_dir, dst_dep_dir, dep_name)
+                    count += 1
+                  end
                 end
               end
             end
           end
-        end
 
-        if !dry_run && Dir.exists?(proj.join("lib"))
-          gdignore = proj.join("lib/.gdignore")
-          File.write(gdignore, "") unless File.exists?(gdignore)
+          if !dry_run && Dir.exists?(base_dir.join("lib"))
+            gdignore = base_dir.join("lib/.gdignore")
+            File.write(gdignore, "") unless File.exists?(gdignore)
+          end
         end
 
         count
@@ -806,16 +956,38 @@ module Lapis
         metadata_repaired = 0
         caches_purged = 0
 
-        # 1. Remove dead/recursive/foreign/shard reparse points; if a live symlink points to a valid local shard dir,
-        # snapshot its resolved source path first so we can materialize it even if configured via shard.override.yml.
-        live_shard_sources = [] of Tuple(Path, Path, String)
+        # 1. Remove dead/recursive/foreign/unportable reparse points; resolve live or remapped in-workspace sources
+        # first so broken `C:/.../<proj>/<subpath>` links can be rematerialized directly from `<proj>/<subpath>` on `Z:/`.
+        shard_rematerializations = [] of Tuple(Path, Path, String)
+        node_rematerializations = [] of Tuple(Path, Path)
+
         report.link_issues.each do |iss|
-          if iss.kind == :unportable_shard_symlink && iss.path.parent.basename == "lib"
-            if real_target = (File.realpath(iss.path.to_s) rescue nil)
-              src_p = Path.new(real_target)
-              if Dir.exists?(src_p) && (Dir.exists?(src_p.join("src")) || File.exists?(src_p.join("shard.yml")))
-                live_shard_sources << {src_p, iss.path, iss.path.basename}
+          in_lib_slot = iss.path.parent.basename == "lib"
+          resolved_src : Path? = nil
+
+          if iss.kind != :recursive_shard_lib
+            if iss.kind == :dead_link || iss.kind == :foreign_target
+              resolved_src = remap_foreign_target_to_workspace(iss.target, iss.path, proj, report.previous_root)
+            end
+            if resolved_src.nil? && iss.kind != :dead_link
+              if real_target = (File.realpath(iss.path.to_s) rescue nil)
+                cand_p = Path.new(real_target)
+                norm_c = normalize_root(cand_p)
+                norm_i = normalize_root(iss.path)
+                unless norm_c == norm_i || norm_i.starts_with?(norm_c + "/")
+                  if in_lib_slot || norm_c.starts_with?(report.normalized_root + "/")
+                    resolved_src = cand_p
+                  end
+                end
               end
+            end
+          end
+
+          if rsrc = resolved_src
+            if in_lib_slot && Dir.exists?(rsrc) && (Dir.exists?(rsrc.join("src")) || File.exists?(rsrc.join("shard.yml")))
+              shard_rematerializations << {rsrc, iss.path, iss.path.basename}
+            elsif !in_lib_slot && (Dir.exists?(rsrc) || File.file?(rsrc))
+              node_rematerializations << {rsrc, iss.path}
             end
           end
 
@@ -830,10 +1002,22 @@ module Lapis
           end
         end
 
-        # 2. Materialize live symlink sources & all `path:` shards from shard.yml
+        # 2. Materialize resolved shard/project link targets & all `path:` shards from shard.yml + addons/*/shard.yml
         unless dry_run
-          live_shard_sources.each do |(src_p, dst_p, dep_name)|
+          shard_rematerializations.each do |(src_p, dst_p, dep_name)|
             shards_materialized += 1 if sync_local_shard_dir!(src_p, dst_p, dep_name)
+          end
+          node_rematerializations.each do |(src_p, dst_p)|
+            begin
+              FileUtils.mkdir_p(dst_p.parent) unless Dir.exists?(dst_p.parent)
+              if Dir.exists?(src_p)
+                shards_materialized += 1 if sync_tree_incremental!(src_p, dst_p)
+              elsif File.file?(src_p)
+                FileUtils.cp(src_p.to_s, dst_p.to_s)
+                shards_materialized += 1
+              end
+            rescue
+            end
           end
         end
         shards_materialized += materialize_path_shards!(proj, dry_run: dry_run)

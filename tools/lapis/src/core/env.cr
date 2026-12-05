@@ -344,17 +344,17 @@ module Lapis
             dirs << exe_p.parent.parent.join("addons/crystal_integration/bin") if Dir.exists?(exe_p.parent.parent.join("addons/crystal_integration/bin"))
           end
 
-          # 3. Project-local bin directories
+          # 3. Global Lapis repository (only when matching target Godot version)
+          if effective_ver == EMBEDDED_REPO_GODOT_VERSION && (global_root = global_libgodot_path)
+            dirs << global_root.join("bin") if Dir.exists?(global_root.join("bin"))
+            dirs << global_root.join("addons/crystal_integration/bin") if Dir.exists?(global_root.join("addons/crystal_integration/bin"))
+          end
+
+          # 4. Project-local bin directories
           dirs << root.join("bin") if Dir.exists?(root.join("bin"))
           dirs << root.join("addons/crystal_integration/bin") if Dir.exists?(root.join("addons/crystal_integration/bin"))
           dirs << root.join("lib/lapis/bin") if Dir.exists?(root.join("lib/lapis/bin"))
           dirs << root.join("lib/lapis/addons/crystal_integration/bin") if Dir.exists?(root.join("lib/lapis/addons/crystal_integration/bin"))
-
-          # 4. Global Lapis repository (only when matching embedded Godot version)
-          if global_root = global_libgodot_path
-            dirs << global_root.join("bin") if Dir.exists?(global_root.join("bin"))
-            dirs << global_root.join("addons/crystal_integration/bin") if Dir.exists?(global_root.join("addons/crystal_integration/bin"))
-          end
         end
 
         if in_monorepo

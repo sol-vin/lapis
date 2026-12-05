@@ -4,6 +4,7 @@ require "../core/baked_file_system"
 require "../core/process_runner"
 require "../core/godot_finder"
 require "../core/archive_security"
+require "../core/workspace_relocator"
 require "file_utils"
 require "option_parser"
 require "compress/zip"
@@ -379,6 +380,10 @@ module Lapis
         return false unless File.exists?(src)
         return true if File.expand_path(src.to_s) == File.expand_path(dst.to_s)
 
+        if Core::WorkspaceRelocator.reparse_point_or_symlink?(dst)
+          Core::WorkspaceRelocator.unlink_reparse_point!(dst)
+        end
+
         if !force && File.exists?(dst) && Core::GodotFinder.binary_matches_godot_version?(dst, expected_ver)
           return safe_copy(src, dst)
         end
@@ -403,6 +408,9 @@ module Lapis
 
         begin
           dst_path = dst.to_s
+          if Core::WorkspaceRelocator.reparse_point_or_symlink?(dst_path)
+            Core::WorkspaceRelocator.unlink_reparse_point!(dst_path)
+          end
           # Only copy if dst doesn't exist or size/mtime differs
           if File.exists?(dst_path)
             src_info = File.info(src)

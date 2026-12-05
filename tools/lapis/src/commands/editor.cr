@@ -112,6 +112,119 @@ HELP
         curr
       end
 
+      # Audits `target_dir` for dead/host-specific symlinks, NTFS junctions, recursive `lib/*/lib` cycles,
+      # stale editor/IDE paths, and workspace relocation (e.g. `C:/...` -> `Z:/...`), automatically healing
+      # any detected issues, restoring missing shard/addon folders, and verifying a 100% clean workspace.
+      def self.preflight_check_and_autofix!(target_dir : Path) : Core::WorkspaceRelocator::HealResult
+        proj = target_dir.expand
+        return Core::WorkspaceRelocator::HealResult.new(normalized_root: Core::WorkspaceRelocator.normalize_root(proj)) unless Dir.exists?(proj)
+
+        audit = Core::WorkspaceRelocator.audit(proj)
+        unless audit.clean?
+          diag_parts = [] of String
+          dead_n = audit.link_issues.count { |i| i.kind == :dead_link }
+          foreign_n = audit.link_issues.count { |i| i.kind == :foreign_target }
+          cycle_n = audit.link_issues.count { |i| i.kind == :recursive_shard_lib }
+          unportable_n = audit.link_issues.count { |i| i.kind == :unportable_shard_symlink }
+          diag_parts << "#{dead_n} dead symlink/junction(s)" if dead_n > 0
+          diag_parts << "#{foreign_n} foreign-host link(s)" if foreign_n > 0
+          diag_parts << "#{cycle_n} recursive directory cycle(s)" if cycle_n > 0
+          diag_parts << "#{unportable_n} non-portable symlink(s)" if unportable_n > 0
+          if audit.relocated
+            from_lbl = audit.previous_root || "previous host"
+            diag_parts << "relocated workspace (#{from_lbl} -> #{audit.normalized_root})"
+          end
+          meta_n = audit.stale_metadata_files.size + audit.stale_ide_files.size
+          diag_parts << "#{meta_n} stale metadata/IDE path(s)" if meta_n > 0
+          diag_parts << "#{audit.stale_build_manifests.size} stale build manifest(s)" unless audit.stale_build_manifests.empty?
+          Core::Logger.step("Editor:Check", "Detected workspace link/portability issues in #{proj.basename}: #{diag_parts.join(", ")}")
+        end
+
+        healed = Core::WorkspaceRelocator.heal!(proj)
+        extra_cycles = Commands::Sync.purge_recursive_shard_symlinks(proj)
+        Commands::Sync.purge_stray_monorepo_dirs(proj)
+
+        restored_addons = 0
+        if !Core::Env.is_libgodot_repo?(proj) && File.exists?(proj.join("shard.yml"))
+          Commands::ShardManager.ensure_dependencies(proj)
+
+          # Restore any declared addon directory `addons/<name>` that was missing (e.g. after unlinking a dead `addons/<name>` symlink)
+          # when its package payload is present in `lib/<name>/addons/<name>` or `lib/<name>`.
+          ShardManager.read_addons(proj.join("shard.yml")).each do |addon_name, _req|
+            next unless Core::ArchiveSecurity.valid_single_name?(addon_name)
+            dst_addon = proj.join("addons", addon_name)
+            if Core::WorkspaceRelocator.reparse_point_or_symlink?(dst_addon)
+              Core::WorkspaceRelocator.unlink_reparse_point!(dst_addon)
+            end
+            next if Dir.exists?(dst_addon)
+            lib_nested_addon = proj.join("lib", addon_name, "addons", addon_name)
+            lib_direct_addon = proj.join("lib", addon_name)
+            src_addon_cand = if Dir.exists?(lib_nested_addon)
+                               lib_nested_addon
+                             elsif Dir.exists?(lib_direct_addon) && File.exists?(lib_direct_addon.join("plugin.cfg"))
+                               lib_direct_addon
+                             else
+                               nil
+                             end
+            if sac = src_addon_cand
+              FileUtils.mkdir_p(dst_addon.parent) unless Dir.exists?(dst_addon.parent)
+              FileUtils.cp_r(sac.to_s, dst_addon.to_s) rescue nil
+              if Dir.exists?(dst_addon)
+                restored_addons += 1
+                Core::Logger.step("Editor:Autofix", "Restored missing addon 'addons/#{addon_name}' from #{sac.relative_to(proj)}")
+              end
+            end
+          end
+        end
+
+        # Final post-dependency verification pass: guarantee zero symlinks remain even if `shards install` ran
+        post_audit = Core::WorkspaceRelocator.audit(proj)
+        extra_removed = extra_cycles
+        extra_materialized = 0
+        extra_repaired = 0
+        extra_manifests = 0
+        extra_caches = 0
+        if !post_audit.link_issues.empty? || !post_audit.stale_metadata_files.empty? || !post_audit.stale_ide_files.empty?
+          post_heal = Core::WorkspaceRelocator.heal!(proj)
+          extra_removed += post_heal.links_removed
+          extra_materialized += post_heal.shards_materialized
+          extra_repaired += post_heal.metadata_repaired
+          extra_manifests += post_heal.manifests_invalidated
+          extra_caches += post_heal.caches_purged
+        end
+
+        combined = Core::WorkspaceRelocator::HealResult.new(
+          relocated: healed.relocated || post_audit.relocated,
+          needs_rebuild: healed.needs_rebuild || post_audit.needs_rebuild? || restored_addons > 0,
+          previous_root: healed.previous_root || post_audit.previous_root,
+          normalized_root: healed.normalized_root,
+          links_removed: healed.links_removed + extra_removed,
+          shards_materialized: healed.shards_materialized + extra_materialized,
+          manifests_invalidated: healed.manifests_invalidated + extra_manifests,
+          metadata_repaired: healed.metadata_repaired + extra_repaired,
+          caches_purged: healed.caches_purged + extra_caches
+        )
+
+        if !audit.clean? || combined.changed? || restored_addons > 0
+          fix_notes = [] of String
+          fix_notes << "unlinked #{combined.links_removed} symlink/junction(s)" if combined.links_removed > 0
+          fix_notes << "materialized #{combined.shards_materialized} local shard/directory target(s)" if combined.shards_materialized > 0
+          fix_notes << "restored #{restored_addons} addon(s)" if restored_addons > 0
+          fix_notes << "repaired #{combined.metadata_repaired} host config(s)" if combined.metadata_repaired > 0
+          fix_notes << "invalidated #{combined.manifests_invalidated} stale manifest(s)" if combined.manifests_invalidated > 0
+          fix_notes << "purged #{combined.caches_purged} stale cache/shadow file(s)" if combined.caches_purged > 0
+          unless fix_notes.empty?
+            Core::Logger.success("Autofixed workspace links & portability: #{fix_notes.join(", ")}.")
+          end
+          if combined.needs_rebuild
+            from_note = combined.previous_root ? " (#{combined.previous_root} -> #{combined.normalized_root})" : ""
+            Core::Logger.step("Relocate", "Workspace relocated or stale links healed#{from_note}; forcing clean rebuild of project binaries...")
+          end
+        end
+
+        combined
+      end
+
       def self.run(args : Array(String)) : Int32
         if args.includes?("-h") || args.includes?("--help")
           print_help
@@ -178,6 +291,13 @@ HELP
           return 1
         end
 
+        has_project_layout = File.exists?(target_dir.join("project.godot")) ||
+                             File.exists?(target_dir.join("shard.yml")) ||
+                             Dir.exists?(target_dir.join("lib")) ||
+                             Dir.exists?(target_dir.join("addons"))
+        reloc = has_project_layout ? preflight_check_and_autofix!(target_dir) : Core::WorkspaceRelocator::HealResult.new
+        web_rebuild = true if reloc.needs_rebuild
+
         if android_mode
           if run_standalone
             return run_android_device(
@@ -211,11 +331,6 @@ HELP
           proj_for_web_editor : Path? = nil
           if File.exists?(target_dir.join("project.godot"))
             proj_for_web_editor = target_dir
-            web_reloc = Core::WorkspaceRelocator.heal!(target_dir)
-            web_rebuild = true if web_reloc.needs_rebuild
-            if !Core::Env.is_libgodot_repo?(target_dir) && File.exists?(target_dir.join("shard.yml"))
-              Commands::ShardManager.ensure_dependencies(target_dir)
-            end
             Commands::Build.ensure_web_gdextension(target_dir)
             Sync.ensure_extension_list(target_dir)
 
@@ -267,21 +382,6 @@ HELP
             Core::Logger.error("To bypass this verification check, pass --skip-version-check.")
             return 1
           end
-        end
-
-        # Pre-flight check: purge recursive lib/<shard>/lib symlinks, heal relocated workspace links/metadata, and clean poisoned UID caches
-        # so external editors (e.g. TrenchBroom) never hit MAX_PATH cycles and network drives (Z:/) rebuild cleanly.
-        Commands::Sync.purge_recursive_shard_symlinks(target_dir)
-        Commands::Sync.purge_stray_monorepo_dirs(target_dir)
-        reloc = Core::WorkspaceRelocator.heal!(target_dir)
-        if reloc.relocated || reloc.links_removed > 0
-          from_note = reloc.previous_root ? " (#{reloc.previous_root} -> #{reloc.normalized_root})" : ""
-          Core::Logger.step("Relocate", "Detected workspace relocation or stale host links#{from_note}; remaking project artifacts...")
-        end
-
-        # Pre-flight check: ensure shard dependencies (lib/), GDExtension bridge & editor plugin binaries are present in target project
-        if !Core::Env.is_libgodot_repo?(target_dir) && File.exists?(target_dir.join("shard.yml"))
-          Commands::ShardManager.ensure_dependencies(target_dir)
         end
 
         addon_bin = target_dir.join("addons/crystal_integration/bin")

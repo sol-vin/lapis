@@ -22,6 +22,9 @@ module Lapis
 
         begin
           dst_path = dst.to_s
+          if Core::WorkspaceRelocator.reparse_point_or_symlink?(dst_path)
+            Core::WorkspaceRelocator.unlink_reparse_point!(dst_path)
+          end
           src_info = File.info(src)
           if File.exists?(dst_path)
             dst_info = File.info(dst_path)
