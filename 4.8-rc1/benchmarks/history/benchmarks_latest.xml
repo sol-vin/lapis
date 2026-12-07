@@ -1,92 +1,92 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<benchmarks version="0.6.48" tag="4.8-rc1" mode="comparative" timestamp="2026-12-05T05:13:07Z" platform="linux" godot="4.8-rc1" iterations="2">
-  <summary total="29" speedup_geomean="39.73" compute_geomean="33.28" engine_geomean="53.78" />
+<benchmarks version="0.6.50" tag="4.8-rc1" mode="comparative" timestamp="2026-12-07T09:26:24Z" platform="linux" godot="4.8-rc1" iterations="2">
+  <summary total="29" speedup_geomean="38.01" compute_geomean="32.63" engine_geomean="50.65" />
   <case name="AStar2D" category="EngineCore" chart_types="bar,speedup,ratio,log">
     <description>AStar2D pathfinding on 100x100 grid (10k points, 500 queries)</description>
-    <crystal ms="0.08" />
-    <gdscript ms="174.41" />
-    <speedup ratio="2180.12" />
+    <crystal ms="0.07" />
+    <gdscript ms="170.01" />
+    <speedup ratio="2428.71" />
   </case>
   <case name="Base64" category="Compute" chart_types="bar,speedup,ratio,log">
     <description>Base64 strict encode &amp; decode loop (64 KiB, 100 iter)</description>
-    <crystal ms="10.83" />
-    <gdscript ms="166.32" />
-    <speedup ratio="15.36" />
+    <crystal ms="10.69" />
+    <gdscript ms="163.46" />
+    <speedup ratio="15.29" />
   </case>
   <case name="BinaryTrees" category="Compute" group="BinaryTrees" chart_types="bar,speedup,ratio,log">
     <description>GC pressure, bottom-up binary tree allocation &amp; depth traversal</description>
-    <crystal ms="32.08" />
-    <gdscript ms="1214.89" />
-    <speedup ratio="37.87" />
-    <cpp ms="39.43" />
-    <csharp ms="180.09" />
-    <rust ms="39.74" />
+    <crystal ms="32.87" />
+    <gdscript ms="1198.36" />
+    <speedup ratio="36.46" />
+    <cpp ms="39.02" />
+    <csharp ms="155.08" />
+    <rust ms="40.52" />
   </case>
   <case name="Brainfuck" category="Compute" chart_types="bar,speedup,ratio,log">
     <description>Brainfuck AST interpreter + dynamic tape (bench_quick.b)</description>
-    <crystal ms="171.9" />
-    <gdscript ms="18674.93" />
-    <speedup ratio="108.64" />
+    <crystal ms="176.53" />
+    <gdscript ms="18773.42" />
+    <speedup ratio="106.35" />
   </case>
   <case name="CellularNoise" category="EngineCore" group="ProceduralNoise" chart_types="bar,speedup,ratio,log">
     <description>FastNoiseLite 2D Cellular Voronoi noise across 500x500 grid (250k samples)</description>
-    <crystal ms="0.39" />
-    <gdscript ms="58.3" />
-    <speedup ratio="149.49" />
+    <crystal ms="0.42" />
+    <gdscript ms="58.25" />
+    <speedup ratio="138.69" />
   </case>
   <case name="CompileTimes" category="Toolchain" group="CompileTime" chart_types="bar,speedup,ratio,log">
     <description>Compilation latency and output binary size across Crystal, C++, C#, Rust (Debug vs Release)</description>
-    <crystal ms="11337.15" />
-    <metric key="cr_debug_ms" value="1705.23" />
-    <metric key="cr_release_ms" value="1130.24" />
+    <crystal ms="11568.72" />
+    <metric key="cr_debug_ms" value="1776.94" />
+    <metric key="cr_release_ms" value="1162.24" />
     <metric key="cr_debug_bytes" value="2541552.0" />
     <metric key="cr_release_bytes" value="1378336.0" />
-    <metric key="crystal_debug_compile_ms" value="1705.23" />
-    <metric key="crystal_release_compile_ms" value="1130.24" />
+    <metric key="crystal_debug_compile_ms" value="1776.94" />
+    <metric key="crystal_release_compile_ms" value="1162.24" />
     <metric key="crystal_debug_size_kb" value="2482.0" />
     <metric key="crystal_release_size_kb" value="1346.0" />
-    <metric key="cpp_debug_ms" value="505.47" />
-    <metric key="cpp_release_ms" value="628.89" />
+    <metric key="cpp_debug_ms" value="503.25" />
+    <metric key="cpp_release_ms" value="618.78" />
     <metric key="cpp_debug_bytes" value="51088.0" />
     <metric key="cpp_release_bytes" value="22600.0" />
-    <metric key="cpp_debug_compile_ms" value="505.47" />
-    <metric key="cpp_release_compile_ms" value="628.89" />
+    <metric key="cpp_debug_compile_ms" value="503.25" />
+    <metric key="cpp_release_compile_ms" value="618.78" />
     <metric key="cpp_debug_size_kb" value="49.9" />
     <metric key="cpp_release_size_kb" value="22.1" />
-    <metric key="cs_debug_ms" value="774.51" />
-    <metric key="cs_release_ms" value="912.06" />
+    <metric key="cs_debug_ms" value="996.89" />
+    <metric key="cs_release_ms" value="1099.76" />
     <metric key="cs_debug_bytes" value="0.0" />
     <metric key="cs_release_bytes" value="0.0" />
-    <metric key="csharp_debug_compile_ms" value="774.51" />
-    <metric key="csharp_release_compile_ms" value="912.06" />
+    <metric key="csharp_debug_compile_ms" value="996.89" />
+    <metric key="csharp_release_compile_ms" value="1099.76" />
     <metric key="csharp_debug_size_kb" value="0.0" />
     <metric key="csharp_release_size_kb" value="0.0" />
-    <metric key="rs_debug_ms" value="127.19" />
-    <metric key="rs_release_ms" value="194.75" />
+    <metric key="rs_debug_ms" value="140.68" />
+    <metric key="rs_release_ms" value="290.51" />
     <metric key="rs_debug_bytes" value="4564752.0" />
     <metric key="rs_release_bytes" value="4538384.0" />
-    <metric key="rust_debug_compile_ms" value="127.19" />
-    <metric key="rust_release_compile_ms" value="194.75" />
+    <metric key="rust_debug_compile_ms" value="140.68" />
+    <metric key="rust_release_compile_ms" value="290.51" />
     <metric key="rust_debug_size_kb" value="4457.8" />
     <metric key="rust_release_size_kb" value="4432.0" />
   </case>
   <case name="ConfigFileOps" category="EngineCore" chart_types="bar,speedup,ratio,log">
     <description>ConfigFile parsing, querying and encoding 1,000 section INI config</description>
     <crystal ms="0.07" />
-    <gdscript ms="5.5" />
-    <speedup ratio="78.57" />
+    <gdscript ms="5.59" />
+    <speedup ratio="79.86" />
   </case>
   <case name="DictionaryOps" category="EngineCore" chart_types="bar,speedup,ratio,log">
     <description>Godot Dictionary 50,000 insertions and random access lookups</description>
-    <crystal ms="27.4" />
-    <gdscript ms="63.42" />
-    <speedup ratio="2.31" />
+    <crystal ms="27.64" />
+    <gdscript ms="65.99" />
+    <speedup ratio="2.39" />
   </case>
   <case name="ImageProcessing" category="EngineCore" chart_types="bar,speedup,ratio,log">
     <description>512x512 Image procedural pixel computation and gamma blending (262k px)</description>
-    <crystal ms="4.78" />
-    <gdscript ms="74.29" />
-    <speedup ratio="15.54" />
+    <crystal ms="3.97" />
+    <gdscript ms="73.27" />
+    <speedup ratio="18.46" />
   </case>
   <case name="Interop_GdToCr_Dictionary" category="EngineCore" group="InteropRoundTrip" chart_types="bar,speedup,ratio,log">
     <description>GDScript calling Crystal (Dictionary, 50k calls)</description>
@@ -94,131 +94,131 @@
   </case>
   <case name="JSON" category="Compute" chart_types="bar,speedup,ratio,log">
     <description>JSON parse &amp; 3D coordinate aggregation (10k items)</description>
-    <crystal ms="11.46" />
-    <gdscript ms="21.07" />
-    <speedup ratio="1.84" />
+    <crystal ms="11.65" />
+    <gdscript ms="23.75" />
+    <speedup ratio="2.04" />
   </case>
   <case name="Mandelbrot" category="Compute" group="Mandelbrot" chart_types="bar,speedup,ratio,log">
     <description>2D coordinate escape-time fractal rasterization (500x500)</description>
-    <crystal ms="18.06" />
-    <gdscript ms="1203.88" />
-    <speedup ratio="66.66" />
-    <cpp ms="17.35" />
-    <csharp ms="60.06" />
-    <rust ms="19.14" />
+    <crystal ms="18.1" />
+    <gdscript ms="1222.88" />
+    <speedup ratio="67.56" />
+    <cpp ms="17.3" />
+    <csharp ms="55.08" />
+    <rust ms="18.68" />
   </case>
   <case name="MaterialResources" category="EngineCore" chart_types="bar,speedup,ratio,log">
     <description>StandardMaterial3D allocation, properties, duplication, refcounting (10k)</description>
-    <crystal ms="1.7" />
-    <gdscript ms="752.56" />
-    <speedup ratio="442.68" />
+    <crystal ms="1.96" />
+    <gdscript ms="769.99" />
+    <speedup ratio="392.85" />
   </case>
   <case name="Matmul" category="Compute" group="MatrixMultiplication" chart_types="bar,speedup,ratio,log">
     <description>Dense 2D matrix multiplication (N=300, float64)</description>
-    <crystal ms="27.82" />
-    <gdscript ms="1936.03" />
-    <speedup ratio="69.59" />
-    <cpp ms="22.52" />
-    <csharp ms="45.05" />
-    <rust ms="26.68" />
+    <crystal ms="27.86" />
+    <gdscript ms="1940.54" />
+    <speedup ratio="69.65" />
+    <cpp ms="22.67" />
+    <csharp ms="39.7" />
+    <rust ms="26.79" />
   </case>
   <case name="NBody" category="Compute" group="NBody" chart_types="bar,speedup,ratio,log">
     <description>3D orbital dynamics physics integration (Velocity-Verlet, 50k steps)</description>
-    <crystal ms="3.9" />
-    <gdscript ms="532.64" />
-    <speedup ratio="136.57" />
-    <cpp ms="3.34" />
-    <csharp ms="35.97" />
-    <rust ms="3.81" />
+    <crystal ms="3.95" />
+    <gdscript ms="530.17" />
+    <speedup ratio="134.22" />
+    <cpp ms="3.37" />
+    <csharp ms="22.81" />
+    <rust ms="3.8" />
   </case>
   <case name="NodeGroups" category="EngineCore" group="SceneGraph" chart_types="bar,speedup,ratio,log">
     <description>20,000 nodes partitioned into 10 groups, group assignment &amp; queries</description>
-    <crystal ms="2.48" />
-    <gdscript ms="12.26" />
-    <speedup ratio="4.94" />
+    <crystal ms="2.34" />
+    <gdscript ms="12.98" />
+    <speedup ratio="5.55" />
   </case>
   <case name="NodeLifecycle" category="EngineCore" group="SceneGraph" chart_types="bar,speedup,ratio,log">
     <description>Node2D allocation, property mutation, add_child, remove_child, free (20k)</description>
-    <crystal ms="4.31" />
-    <gdscript ms="25.9" />
-    <speedup ratio="6.01" />
+    <crystal ms="4.47" />
+    <gdscript ms="26.04" />
+    <speedup ratio="5.83" />
   </case>
   <case name="PerlinNoise" category="EngineCore" group="ProceduralNoise" chart_types="bar,speedup,ratio,log">
     <description>FastNoiseLite 2D Perlin noise across 500x500 grid (250k samples)</description>
-    <crystal ms="0.35" />
-    <gdscript ms="33.45" />
-    <speedup ratio="95.57" />
+    <crystal ms="0.32" />
+    <gdscript ms="33.1" />
+    <speedup ratio="103.44" />
   </case>
   <case name="Primes" category="Compute" group="PrimeSieve" chart_types="bar,speedup,ratio,log">
     <description>Sieve of Atkin + Prefix Trie search (Limit=500k)</description>
-    <crystal ms="17.44" />
-    <gdscript ms="494.35" />
-    <speedup ratio="28.35" />
-    <cpp ms="16.13" />
-    <csharp ms="67.73" />
-    <rust ms="15.92" />
+    <crystal ms="19.35" />
+    <gdscript ms="499.42" />
+    <speedup ratio="25.81" />
+    <cpp ms="20.19" />
+    <csharp ms="65.75" />
+    <rust ms="16.7" />
   </case>
   <case name="ShaderCompilation" category="EngineCore" group="Shaders" chart_types="bar,speedup,ratio,log">
     <description>Shader compilation throughput across 1,000 permutations</description>
-    <crystal ms="0.37" />
-    <gdscript ms="91.48" />
-    <speedup ratio="247.24" />
-    <metric key="shaders_per_sec" value="12816.2" />
+    <crystal ms="0.4" />
+    <gdscript ms="79.25" />
+    <speedup ratio="198.12" />
+    <metric key="shaders_per_sec" value="12854.1" />
   </case>
   <case name="ShaderUniforms" category="EngineCore" group="Shaders" chart_types="bar,speedup,ratio,log">
     <description>High-frequency uniform parameter dispatch (50k updates)</description>
     <crystal ms="0.17" />
-    <gdscript ms="13.59" />
-    <speedup ratio="79.94" />
-    <metric key="uniform_updates_per_sec" value="15079544.6" />
+    <gdscript ms="14.22" />
+    <speedup ratio="83.65" />
+    <metric key="uniform_updates_per_sec" value="14114326.0" />
   </case>
   <case name="Signals" category="EngineCore" chart_types="bar,speedup,ratio,log">
     <description>Signal connection, argument marshalling &amp; dynamic emission (50k calls)</description>
-    <crystal ms="1.58" />
-    <gdscript ms="11.31" />
-    <speedup ratio="7.16" />
+    <crystal ms="1.76" />
+    <gdscript ms="12.24" />
+    <speedup ratio="6.95" />
   </case>
   <case name="SimplexNoise" category="EngineCore" group="ProceduralNoise" chart_types="bar,speedup,ratio,log">
     <description>FastNoiseLite 3D Simplex Smooth noise across 100k samples</description>
-    <crystal ms="0.19" />
-    <gdscript ms="20.28" />
-    <speedup ratio="106.74" />
+    <crystal ms="0.23" />
+    <gdscript ms="20.16" />
+    <speedup ratio="87.65" />
   </case>
   <case name="SurfaceTool" category="EngineCore" chart_types="bar,speedup,ratio,log">
     <description>SurfaceTool procedural mesh generation with normals/UVs (10k triangles)</description>
     <crystal ms="0.09" />
-    <gdscript ms="15.19" />
-    <speedup ratio="168.78" />
+    <gdscript ms="12.84" />
+    <speedup ratio="142.67" />
   </case>
   <case name="TransformHierarchy" category="EngineCore" chart_types="bar,speedup,ratio,log">
     <description>15,000 Node3D hierarchy transformations &amp; global position resolution</description>
-    <crystal ms="0.1" />
-    <gdscript ms="89.16" />
-    <speedup ratio="891.6" />
+    <crystal ms="0.13" />
+    <gdscript ms="84.37" />
+    <speedup ratio="649.0" />
   </case>
   <case name="TransformMath" category="Compute" chart_types="bar,speedup,ratio,log">
     <description>Transform3D translations, rotations &amp; Vector3 projections (200k ops)</description>
-    <crystal ms="2.64" />
-    <gdscript ms="50.27" />
-    <speedup ratio="19.04" />
+    <crystal ms="2.65" />
+    <gdscript ms="52.57" />
+    <speedup ratio="19.84" />
   </case>
   <case name="TreeTraversal" category="EngineCore" group="SceneGraph" chart_types="bar,speedup,ratio,log">
     <description>Scene tree recursive traversal &amp; property inspection (20k nodes)</description>
-    <crystal ms="0.27" />
-    <gdscript ms="8.63" />
-    <speedup ratio="31.96" />
+    <crystal ms="0.48" />
+    <gdscript ms="9.07" />
+    <speedup ratio="18.9" />
   </case>
   <case name="VectorMath2D" category="Compute" chart_types="bar,speedup,ratio,log">
     <description>Vector2 lerp, dot, distance, and normalization across 500k ops</description>
-    <crystal ms="3.16" />
-    <gdscript ms="132.58" />
-    <speedup ratio="41.96" />
+    <crystal ms="4.18" />
+    <gdscript ms="146.46" />
+    <speedup ratio="35.04" />
   </case>
   <case name="VisualShader" category="EngineCore" group="Shaders" chart_types="bar,speedup,ratio,log">
     <description>VisualShader node graph creation and connection (200 graphs)</description>
     <crystal ms="0.03" />
-    <gdscript ms="5.06" />
-    <speedup ratio="168.67" />
-    <metric key="vs_nodes_per_sec" value="118624.0" />
+    <gdscript ms="5.24" />
+    <speedup ratio="174.67" />
+    <metric key="vs_nodes_per_sec" value="114460.1" />
   </case>
 </benchmarks>

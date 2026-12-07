@@ -119,7 +119,7 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#new%28success%3ABool%2Ccancelled%3ABool%2Cexit_code%3AInt32%2Celapsed_sec%3AFloat64%2Coutput_path%3AString%2Cerror_summary%3AString%29-class-method" class="signature"><strong>.new</strong>(success : Bool, cancelled : Bool, exit_code : Int32, elapsed_sec : Float64, output_path : String, error_summary : String)</a>
+        <a href="#new%28success%3ABool%2Ccancelled%3ABool%2Cexit_code%3AInt32%2Celapsed_sec%3AFloat64%2Coutput_path%3AString%2Cerror_summary%3AString%2Coutput_log%3AString%3D%22%22%29-class-method" class="signature"><strong>.new</strong>(success : Bool, cancelled : Bool, exit_code : Int32, elapsed_sec : Float64, output_path : String, error_summary : String, output_log : String = <span class="s">&quot;&quot;</span>)</a>
         
       </li>
     
@@ -152,7 +152,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#copy_with%28success_success%3D%40success%2Ccancelled_cancelled%3D%40cancelled%2Cexit_code_exit_code%3D%40exit_code%2Celapsed_sec_elapsed_sec%3D%40elapsed_sec%2Coutput_path_output_path%3D%40output_path%2Cerror_summary_error_summary%3D%40error_summary%29-instance-method" class="signature"><strong>#copy_with</strong>(success _success = @success, cancelled _cancelled = @cancelled, exit_code _exit_code = @exit_code, elapsed_sec _elapsed_sec = @elapsed_sec, output_path _output_path = @output_path, error_summary _error_summary = @error_summary)</a>
+        <a href="#copy_with%28success_success%3D%40success%2Ccancelled_cancelled%3D%40cancelled%2Cexit_code_exit_code%3D%40exit_code%2Celapsed_sec_elapsed_sec%3D%40elapsed_sec%2Coutput_path_output_path%3D%40output_path%2Cerror_summary_error_summary%3D%40error_summary%2Coutput_log_output_log%3D%40output_log%29-instance-method" class="signature"><strong>#copy_with</strong>(success _success = @success, cancelled _cancelled = @cancelled, exit_code _exit_code = @exit_code, elapsed_sec _elapsed_sec = @elapsed_sec, output_path _output_path = @output_path, error_summary _error_summary = @error_summary, output_log _output_log = @output_log)</a>
         
       </li>
     
@@ -168,6 +168,11 @@
     
       <li class="entry-summary">
         <a href="#exit_code%3AInt32-instance-method" class="signature"><strong>#exit_code</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#output_log%3AString-instance-method" class="signature"><strong>#output_log</strong> : String</a>
         
       </li>
     
@@ -247,12 +252,12 @@
     Constructor Detail
   </h2>
   
-    <div class="entry-detail" id="new(success:Bool,cancelled:Bool,exit_code:Int32,elapsed_sec:Float64,output_path:String,error_summary:String)-class-method">
+    <div class="entry-detail" id="new(success:Bool,cancelled:Bool,exit_code:Int32,elapsed_sec:Float64,output_path:String,error_summary:String,output_log:String=&quot;&quot;)-class-method">
       <div class="signature">
         
-        def self.<strong>new</strong>(success : Bool, cancelled : Bool, exit_code : Int32, elapsed_sec : <a href="../../Float64.html">Float64</a>, output_path : <a href="../../String.html">String</a>, error_summary : <a href="../../String.html">String</a>)
+        def self.<strong>new</strong>(success : Bool, cancelled : Bool, exit_code : Int32, elapsed_sec : <a href="../../Float64.html">Float64</a>, output_path : <a href="../../String.html">String</a>, error_summary : <a href="../../String.html">String</a>, output_log : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>)
 
-        <a class="method-permalink" href="#new%28success%3ABool%2Ccancelled%3ABool%2Cexit_code%3AInt32%2Celapsed_sec%3AFloat64%2Coutput_path%3AString%2Cerror_summary%3AString%29-class-method">#</a>
+        <a class="method-permalink" href="#new%28success%3ABool%2Ccancelled%3ABool%2Cexit_code%3AInt32%2Celapsed_sec%3AFloat64%2Coutput_path%3AString%2Cerror_summary%3AString%2Coutput_log%3AString%3D%22%22%29-class-method">#</a>
       </div>
       
       <br/>
@@ -305,12 +310,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="copy_with(success_success=@success,cancelled_cancelled=@cancelled,exit_code_exit_code=@exit_code,elapsed_sec_elapsed_sec=@elapsed_sec,output_path_output_path=@output_path,error_summary_error_summary=@error_summary)-instance-method">
+    <div class="entry-detail" id="copy_with(success_success=@success,cancelled_cancelled=@cancelled,exit_code_exit_code=@exit_code,elapsed_sec_elapsed_sec=@elapsed_sec,output_path_output_path=@output_path,error_summary_error_summary=@error_summary,output_log_output_log=@output_log)-instance-method">
       <div class="signature">
         
-        def <strong>copy_with</strong>(success _success = @success, cancelled _cancelled = @cancelled, exit_code _exit_code = @exit_code, elapsed_sec _elapsed_sec = @elapsed_sec, output_path _output_path = @output_path, error_summary _error_summary = @error_summary)
+        def <strong>copy_with</strong>(success _success = @success, cancelled _cancelled = @cancelled, exit_code _exit_code = @exit_code, elapsed_sec _elapsed_sec = @elapsed_sec, output_path _output_path = @output_path, error_summary _error_summary = @error_summary, output_log _output_log = @output_log)
 
-        <a class="method-permalink" href="#copy_with%28success_success%3D%40success%2Ccancelled_cancelled%3D%40cancelled%2Cexit_code_exit_code%3D%40exit_code%2Celapsed_sec_elapsed_sec%3D%40elapsed_sec%2Coutput_path_output_path%3D%40output_path%2Cerror_summary_error_summary%3D%40error_summary%29-instance-method">#</a>
+        <a class="method-permalink" href="#copy_with%28success_success%3D%40success%2Ccancelled_cancelled%3D%40cancelled%2Cexit_code_exit_code%3D%40exit_code%2Celapsed_sec_elapsed_sec%3D%40elapsed_sec%2Coutput_path_output_path%3D%40output_path%2Cerror_summary_error_summary%3D%40error_summary%2Coutput_log_output_log%3D%40output_log%29-instance-method">#</a>
       </div>
       
       <br/>
@@ -353,6 +358,20 @@
         def <strong>exit_code</strong> : Int32
 
         <a class="method-permalink" href="#exit_code%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="output_log:String-instance-method">
+      <div class="signature">
+        
+        def <strong>output_log</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#output_log%3AString-instance-method">#</a>
       </div>
       
       <br/>

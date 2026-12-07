@@ -235,6 +235,20 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#build_spec_env%28project_root%3AString%7CNil%3Dnil%29%3AHash%28String%2CString%29-class-method" class="signature"><strong>.build_spec_env</strong>(project_root : String | Nil = <span class="n">nil</span>) : Hash(String, String)</a>
+        
+          <div class="summary"><p>Builds an isolated compiler &amp; runtime environment for <code>crystal spec</code> / <code>lapis spec</code> so spec builds resolve project <code>lib/lapis/src</code>, <code>addons/</code>, and <code>lib/</code>, use an isolated short <code>CRYSTAL_CACHE_DIR</code> (preventing LNK1104 lock collisions &amp; MAX_PATH issues), and locate native runtime libraries (<code>gc.dll</code> / <code>libgc</code>, <code>pcre2-8</code>, <code>libgodot</code>) in <code>bin/</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#build_spec_task%28label%3AString%2Ccwd%3AString%2Cspec_target%3AString%7CNil%3Dnil%29%3ALapis%3A%3ACompileProgressController%3A%3ABuildTask-class-method" class="signature"><strong>.build_spec_task</strong>(label : String, cwd : String, spec_target : String | Nil = <span class="n">nil</span>) : Lapis::CompileProgressController::BuildTask</a>
+        
+          <div class="summary"><p>Constructs a <code><a href="../Lapis/CompileProgressController/BuildTask.html">CompileProgressController::BuildTask</a></code> for compiling &amp; running Crystal specs inside the modal Crystal Compiler window with live stage telemetry and cancellation support.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#building%3F%3ABool-class-method" class="signature"><strong>.building?</strong> : Bool</a>
         
       </li>
@@ -4674,6 +4688,48 @@ ensuring libgodot and local shards can be resolved from anywhere.</p>
         <div class="doc">
           
           <p>Builds a non-blocking BuildTask for the main game shared library</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="build_spec_env(project_root:String|Nil=nil):Hash(String,String)-class-method">
+      <div class="signature">
+        
+        def self.<strong>build_spec_env</strong>(project_root : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Hash.html">Hash</a>(<a href="../String.html">String</a>, <a href="../String.html">String</a>)
+
+        <a class="method-permalink" href="#build_spec_env%28project_root%3AString%7CNil%3Dnil%29%3AHash%28String%2CString%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Builds an isolated compiler &amp; runtime environment for <code>crystal spec</code> / <code>lapis spec</code>
+so spec builds resolve project <code>lib/lapis/src</code>, <code>addons/</code>, and <code>lib/</code>, use an isolated
+short <code>CRYSTAL_CACHE_DIR</code> (preventing LNK1104 lock collisions &amp; MAX_PATH issues),
+and locate native runtime libraries (<code>gc.dll</code> / <code>libgc</code>, <code>pcre2-8</code>, <code>libgodot</code>) in <code>bin/</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="build_spec_task(label:String,cwd:String,spec_target:String|Nil=nil):Lapis::CompileProgressController::BuildTask-class-method">
+      <div class="signature">
+        
+        def self.<strong>build_spec_task</strong>(label : <a href="../String.html">String</a>, cwd : <a href="../String.html">String</a>, spec_target : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Lapis/CompileProgressController/BuildTask.html">Lapis::CompileProgressController::BuildTask</a>
+
+        <a class="method-permalink" href="#build_spec_task%28label%3AString%2Ccwd%3AString%2Cspec_target%3AString%7CNil%3Dnil%29%3ALapis%3A%3ACompileProgressController%3A%3ABuildTask-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Constructs a <code><a href="../Lapis/CompileProgressController/BuildTask.html">CompileProgressController::BuildTask</a></code> for compiling &amp; running Crystal specs
+inside the modal Crystal Compiler window with live stage telemetry and cancellation support.</p>
         </div>
       
       <br/>
