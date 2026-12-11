@@ -87,7 +87,7 @@ CR
       FileUtils.mkdir_p(addon_proj.join("src"))
 
       File.write(addon_proj.join("project.godot"), "config_version=5\n[application]\nconfig/name=\"SampleFX\"\n")
-      File.write(addon_proj.join("shard.yml"), "name: sample_fx\nversion: 0.1.0\ndependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: 4.8-rc1_wasm\n")
+      File.write(addon_proj.join("shard.yml"), "name: sample_fx\nversion: 0.1.0\ndependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: 4.8-rc1\n")
       File.write(addon_proj.join("Makefile"), "all:\n\t@echo ok\n")
       File.write(addon_proj.join("addons/sample_fx/sample_fx.gdextension"), <<-GDEXT)
 [configuration]
@@ -107,11 +107,11 @@ GDEXT
       res = LapisSpecHelper.run_lapis(["upgrade", "--keep-remote-shard", "--workflows", "-p", addon_proj.to_s])
       res.success?.should be_true
 
-      # Verify shard.yml kept remote github: sol-vin/lapis updated to branch: 4.8-rc1
+      # Verify shard.yml kept remote github: sol-vin/lapis updated to branch: 4.8-stable
       shard_after = File.read(addon_proj.join("shard.yml"))
       shard_after.should contain("github: sol-vin/lapis")
-      shard_after.should contain("branch: 4.8-rc1")
-      shard_after.should_not contain("4.8-rc1_wasm")
+      shard_after.should contain("branch: 4.8-stable")
+      shard_after.should_not contain("branch: 4.8-rc1")
 
       # Verify .gdextension gained Android + Web entries before [dependencies]
       gdext_after = File.read(addon_proj.join("addons/sample_fx/sample_fx.gdextension"))
@@ -216,7 +216,7 @@ version: 0.1.0
 dependencies:
   lapis:
     github: sol-vin/lapis
-    branch: 4.8-rc1
+    branch: 4.8-stable
 targets:
   game:
     main: src/main.cr

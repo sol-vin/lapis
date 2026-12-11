@@ -22,6 +22,7 @@ describe "Godot Web Editor Integration & In-Browser Crystal Compiler (wasm32)" d
     ].each do |rel|
       txt = File.read(repo_root.join(rel))
       txt.should_not contain("4.8-rc1")
+      txt.should_not contain("4.8-stable")
     end
 
     setup_txt = File.read(repo_root.join("tools/lapis/src/commands/setup.cr"))

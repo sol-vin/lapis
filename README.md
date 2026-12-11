@@ -6,8 +6,8 @@
 
 <!-- carbon:badges -->
 [![Crystal](https://img.shields.io/badge/Crystal-1.22.3+-black.svg?logo=crystal)](https://crystal-lang.org)
-[![Lapis](https://img.shields.io/badge/Lapis-0.6.51-blueviolet.svg)](https://github.com/sol-vin/lapis/releases)
-[![Godot](https://img.shields.io/badge/Godot-4.8--rc1-blue.svg?logo=godotengine)](https://godotengine.org)
+[![Lapis](https://img.shields.io/badge/Lapis-0.7.1-blueviolet.svg)](https://github.com/sol-vin/lapis/releases)
+[![Godot](https://img.shields.io/badge/Godot-4.8--stable-blue.svg?logo=godotengine)](https://godotengine.org)
 [![Tests](https://github.com/sol-vin/lapis/actions/workflows/test.yml/badge.svg)](https://github.com/sol-vin/lapis/actions/workflows/test.yml)
 [![Release](https://github.com/sol-vin/lapis/actions/workflows/release.yml/badge.svg)](https://github.com/sol-vin/lapis/actions/workflows/release.yml)
 [![Docs](https://img.shields.io/badge/Docs-Online-blueviolet.svg)](https://sol-vin.github.io/lapis/)
@@ -514,7 +514,7 @@ lapis decompile bin/game.dll "*Player*physics_process*" --side-by-side
 Lapis includes an interactive full-screen terminal command center powered by **Opal** (`sol-vin/opal`). Launch it with `lapis cli` (or `lapis -i`):
 
 ```
-┌── Lapis Engine Command Hub (v0.6.0) ───────────────────────────── [Godot 4.8-rc1] ──┐
+┌── Lapis Engine Command Hub (v0.7.0) ────────────────────────── [Godot 4.8-stable] ──┐
 │                                                                                    │
 │   [+] New Project / Addon Wizard      Interactive folder & template scaffold       │
 │   [#] Launch Godot Editor             Persistent launcher with log watching        │
@@ -848,7 +848,7 @@ make docs
 
 ### System Dependencies
 - **Crystal Compiler & Linker**: **Embedded out-of-the-box** (`liblapis_compiler` ships LLVM 24 `X86`/`AArch64`/`WebAssembly`, compressed stdlib VFS, and in-process LLD — no external `crystal` or `make` installation required; standalone Crystal 1.22.3+ is only needed when building Lapis itself from source)
-- **Godot Engine**: 4.8-rc1+ (Standard build, 64-bit)
+- **Godot Engine**: 4.8-stable+ (Standard build, 64-bit)
 - **radare2**: 5.8+ (optional; recommended for native debugger, disassembler, and `pdc` decompiler)
 - **System Linker Libraries**: MSVC C++ Build Tools / Windows SDK on Windows (for Windows system `.lib` files); `libc6` & `libstdc++6` on Linux; Xcode Command Line Tools on macOS
 - **Git**: Recommended for external shard fetching & version control
@@ -895,7 +895,7 @@ make docs
 dependencies:
   lapis:
     github: sol-vin/lapis
-    branch: 4.8-rc1
+    branch: 4.8-stable
 ```
 Run `shards install` to install dependencies.
 

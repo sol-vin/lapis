@@ -587,7 +587,7 @@ HELP
               idx += 1
               target_version = args[idx]
             else
-              Core::Logger.error("Option '#{arg}' requires a version tag argument (e.g. '#{arg} 4.8-rc1').")
+              Core::Logger.error("Option '#{arg}' requires a version tag argument (e.g. '#{arg} 4.8-stable').")
               return 1
             end
           else

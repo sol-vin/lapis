@@ -2,7 +2,7 @@
 """
 Deduplicates the repeated Crystal `crystal docs` `<div class="types-list">...</div>`
 sidebar tree across a generated HTML documentation directory (and any nested
-version subdirectories such as `_gh_pages/4.8-rc1`).
+version subdirectories such as `_gh_pages/4.8-stable`).
 
 Why:
   Crystal's HTML doc generator embeds the full 200-480 KB `<div class="types-list">`

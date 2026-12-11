@@ -6,7 +6,10 @@ puts "=== Running API Definition & Class Coverage Specifications ==="
 # -----------------------------------------------------------------------------
 # 1. Load extension_api.json
 # -----------------------------------------------------------------------------
-api_file = File.join(__DIR__, "..", "extension_api.json")
+api_file = [
+  File.join(__DIR__, "..", "extension_api.json"),
+  File.join(__DIR__, "..", "rsrc", "extension_api.json"),
+].find { |p| File.exists?(p) } || File.join(__DIR__, "..", "rsrc", "extension_api.json")
 unless File.exists?(api_file)
   abort "Failed: extension_api.json not found at #{api_file}. Run godot.exe --headless --dump-extension-api first."
 end

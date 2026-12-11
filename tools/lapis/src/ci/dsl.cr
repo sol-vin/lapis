@@ -7,9 +7,9 @@ module Lapis
       @working_directory : String = "."
       @addon_name : String = ""
       @entry_point : String = ""
-      @godot_version : String = "4.8-rc1"
+      @godot_version : String = "4.8-stable"
       @crystal_version : String = "1.22.3"
-      @lapis_ref : String = "4.8-rc1"
+      @lapis_ref : String = "4.8-stable"
       @release : Bool = false
       @run_specs : Bool = true
       @run_headless : Bool = true
@@ -137,9 +137,9 @@ module Lapis
       @working_directory : String = "."
       @game_name : String = ""
       @entry_point : String = "src/main.cr"
-      @godot_version : String = "4.8-rc1"
+      @godot_version : String = "4.8-stable"
       @crystal_version : String = "1.22.3"
-      @lapis_ref : String = "4.8-rc1"
+      @lapis_ref : String = "4.8-stable"
       @release : Bool = false
       @package_game : Bool = true
       @embed_pck : Bool = true

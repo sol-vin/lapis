@@ -8,9 +8,9 @@ describe "Lapis GDExtension Addon Composite Action & Reusable CI Workflow (WO-03
       config = Lapis::CI.addon_pipeline do |ci|
         ci.addon_name "diorite"
         ci.entry "src/diorite/diorite.cr"
-        ci.godot_version "4.8-rc1"
+        ci.godot_version "4.8-stable"
         ci.crystal_version "1.22.3"
-        ci.lapis_ref "4.8-rc1"
+        ci.lapis_ref "4.8-stable"
         ci.platforms "ubuntu-latest", "windows-latest"
         ci.run_specs true
         ci.run_headless true
@@ -20,9 +20,9 @@ describe "Lapis GDExtension Addon Composite Action & Reusable CI Workflow (WO-03
 
       config.addon_name.should eq("diorite")
       config.entry_point.should eq("src/diorite/diorite.cr")
-      config.godot_version.should eq("4.8-rc1")
+      config.godot_version.should eq("4.8-stable")
       config.crystal_version.should eq("1.22.3")
-      config.lapis_ref.should eq("4.8-rc1")
+      config.lapis_ref.should eq("4.8-stable")
       config.os_matrix.should eq(["ubuntu-latest", "windows-latest"])
       config.extra_apt_packages.should eq(["xvfb"])
       config.target_branch_valid?.should be_true
@@ -47,7 +47,7 @@ describe "Lapis GDExtension Addon Composite Action & Reusable CI Workflow (WO-03
 
       report.valid?.should be_true
       report.addon_name.should eq("crystal_addon")
-      report.godot_version.should eq("4.8-rc1")
+      report.godot_version.should eq("4.8-stable")
       report.entry_point.should eq("src/main.cr")
       report.manifest_audit.valid?.should be_true
       report.manifest_audit.entry_symbol.should eq("crystal_library_init")
@@ -59,7 +59,7 @@ describe "Lapis GDExtension Addon Composite Action & Reusable CI Workflow (WO-03
 
     it "supports WebAssembly enable_wasm option in AddonPipelineBuilder and validates setup-lapis-wasm action" do
       cfg = Lapis::CI.addon_pipeline do |ci|
-        ci.lapis_ref "4.8-rc1_wasm"
+        ci.lapis_ref "4.8-stable"
         ci.enable_wasm false
       end
       cfg.enable_wasm.should be_false
@@ -75,11 +75,11 @@ describe "Lapis GDExtension Addon Composite Action & Reusable CI Workflow (WO-03
 
     it "renders valid 5-line caller workflow YAML for downstream addons" do
       config = Lapis::CI.addon_pipeline do |ci|
-        ci.lapis_ref "4.8-rc1"
+        ci.lapis_ref "4.8-stable"
       end
       yaml_str = Lapis::CI::ActionGenerator.render_caller_workflow(config)
       parsed = YAML.parse(yaml_str)
-      parsed["jobs"]["lapis-addon-ci"]["uses"].as_s.should eq("sol-vin/lapis/.github/workflows/reusable-lapis-ci.yml@4.8-rc1")
+      parsed["jobs"]["lapis-addon-ci"]["uses"].as_s.should eq("sol-vin/lapis/.github/workflows/reusable-lapis-ci.yml@4.8-stable")
     end
   end
 
@@ -135,7 +135,7 @@ describe "Lapis GDExtension Addon Composite Action & Reusable CI Workflow (WO-03
       on_node.not_nil!["workflow_call"]?.should_not be_nil
 
       wf_inputs = on_node.not_nil!["workflow_call"]["inputs"].as_h
-      wf_inputs["lapis-ref"]["default"].as_s.should eq("4.8-rc1")
+      wf_inputs["lapis-ref"]["default"].as_s.should eq("4.8-stable")
       wf_inputs["crystal-version"]["default"].as_s.should eq("1.22.3")
 
       jobs = doc["jobs"].as_h

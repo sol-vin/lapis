@@ -23,7 +23,7 @@ module Lapis
 Usage: lapis setup [templates|web|android] [version] [options]
 
 Options:
-  -v, --version=TAG     Target Godot version (e.g. 4.8-rc1, default from godot-version.yml)
+  -v, --version=TAG     Target Godot version (e.g. 4.8-stable, default from godot-version.yml)
   -t, --templates       Download and install Godot export templates
   --web                 Verify Emscripten SDK, Web dlink templates, and build rsrc/web/*.a archives
   --android             Provision Android SDK/NDK, debug keystore, Godot EditorSettings, and rsrc/android/* archives
@@ -36,7 +36,7 @@ Options:
 
 Examples:
   lapis setup
-  lapis setup 4.8-rc1
+  lapis setup 4.8-stable
   lapis setup templates
   lapis setup templates -o bin/export-templates.zip
   lapis setup --force
@@ -516,11 +516,11 @@ CPP
         refs = [
           ENV["LAPIS_REF"]?,
           "refs/heads/#{target_version}",
-          "refs/heads/4.8-rc1",
+          "refs/heads/4.8-stable",
           target_version,
-          "#{target_version}_wasm",
-          "4.8-rc1_wasm",
-          "4.8-rc1",
+          "4.8-stable",
+          "refs/heads/master",
+          "master",
         ].compact.map(&.strip).reject(&.empty?).uniq
 
         Core::Logger.step("SetupWeb", "Fetching prebuilt WebAssembly runtime archives into #{dest_root}...")
@@ -554,11 +554,11 @@ CPP
         refs = [
           ENV["LAPIS_REF"]?,
           "refs/heads/#{target_version}",
-          "refs/heads/4.8-rc1",
+          "refs/heads/4.8-stable",
           target_version,
-          "#{target_version}_wasm",
-          "4.8-rc1_wasm",
-          "4.8-rc1",
+          "4.8-stable",
+          "refs/heads/master",
+          "master",
         ].compact.map(&.strip).reject(&.empty?).uniq
 
         Core::Logger.step("SetupAndroid", "Fetching prebuilt Android runtime archives into #{dest_root}...")

@@ -54,7 +54,7 @@ jobs:
           if [ -f "godot-version.yml" ]; then
             GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml | tr -d '\r\n[:space:]')
           fi
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
           echo "Resolved Godot Version: $GODOT_VER"
 
@@ -135,7 +135,7 @@ jobs:
           fi
           sudo apt-get install -y --no-install-recommends $PKGS
           GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml 2>/dev/null | tr -d '\r\n[:space:]')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -144,7 +144,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-stable https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -196,7 +196,7 @@ jobs:
             fi
           fi
           GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml 2>/dev/null | tr -d '\r\n[:space:]')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -205,7 +205,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-stable https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -262,7 +262,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml 2>/dev/null | tr -d '\r\n[:space:]')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -271,7 +271,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-stable https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -297,11 +297,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}"
+          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-stable' }}"
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             mkdir -p lib/lapis && git -C lib/lapis init -q
             if git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${GODOT_VER}" 2>/dev/null || \
-               git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null; then
+               git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-stable" 2>/dev/null; then
               git -C lib/lapis checkout -q -f FETCH_HEAD
             else
               rm -rf lib/lapis && git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
@@ -318,7 +318,7 @@ jobs:
       - name: Setup Unified LLVM 24 + Android Crystal Toolchain
         uses: ./.github/actions/setup-lapis-android
         with:
-          godot-version: ${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}
+          godot-version: ${{ needs.init-release.outputs.godot_version || '4.8-stable' }}
           setup-templates: "false"
       - name: Build Lapis CLI & Cross-Compile Addon 16KB ELF (arm64-v8a & x86_64)
         shell: bash
@@ -376,7 +376,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           if [ -n "$GODOT4" ] && [ -f "$GODOT4" ]; then
             cp "$GODOT4" ./godot
           elif [ -n "$GODOT4_BIN" ] && [ -f "$GODOT4_BIN" ]; then
@@ -399,7 +399,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -408,7 +408,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-stable https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -511,7 +511,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           if [ -n "$GODOT4" ] && [ -f "$GODOT4" ]; then
             cp "$GODOT4" ./godot
             chmod +x ./godot
@@ -549,7 +549,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -558,7 +558,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-stable https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -638,7 +638,7 @@ jobs:
         shell: pwsh
         run: |
           $godotVer = "${{ needs.init-release.outputs.godot_version }}"
-          if (-not $godotVer) { $godotVer = "4.8-rc1" }
+          if (-not $godotVer) { $godotVer = "4.8-stable" }
           $candidate = $env:GODOT4
           if ($candidate) {
             $candidate = $candidate -replace '^/([a-zA-Z])/', '$1:/'
@@ -671,7 +671,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -680,7 +680,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-stable https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -691,7 +691,7 @@ jobs:
         run: |
           if (-not (Test-Path "bin")) { New-Item -ItemType Directory -Path "bin" -Force }
           $godotVer = "${{ needs.init-release.outputs.godot_version }}"
-          if (-not $godotVer) { $godotVer = "4.8-rc1" }
+          if (-not $godotVer) { $godotVer = "4.8-stable" }
           if (-not (Test-Path "bin/lapis.exe")) {
             Write-Host "Fetching standalone Lapis CLI for Windows (target $godotVer)..."
             try {
@@ -813,7 +813,7 @@ jobs:
             sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends lld libgc-dev libvlc-dev vlc-plugin-base
           fi
           GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml 2>/dev/null | tr -d '\r\n[:space:]')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -822,7 +822,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-stable https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -868,7 +868,7 @@ jobs:
             fi
           fi
           GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml 2>/dev/null | tr -d '\r\n[:space:]')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -877,7 +877,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-stable https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -904,7 +904,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml 2>/dev/null | tr -d '\r\n[:space:]')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -913,7 +913,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-stable https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -1251,11 +1251,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}"
+          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-stable' }}"
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             mkdir -p lib/lapis && git -C lib/lapis init -q
             if git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${GODOT_VER}" 2>/dev/null || \
-               git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null; then
+               git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-stable" 2>/dev/null; then
               git -C lib/lapis checkout -q -f FETCH_HEAD
             else
               rm -rf lib/lapis && git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
@@ -1287,7 +1287,7 @@ jobs:
       - name: Setup Lapis WebAssembly Toolchain
         uses: ./.github/actions/setup-lapis-wasm
         with:
-          godot-version: ${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}
+          godot-version: ${{ needs.init-release.outputs.godot_version || '4.8-stable' }}
           setup-templates: "false"
 
       - name: Build & Package Addon WebAssembly Release Zip
@@ -1482,7 +1482,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           echo "Downloading Godot ${GODOT_VER} linux.x86_64..."
           curl -fsSL "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -o godot.zip || \
           curl -fsSL "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -o godot.zip || true
@@ -1506,7 +1506,7 @@ jobs:
           fi
           mkdir -p bin
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -1515,7 +1515,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-stable https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)

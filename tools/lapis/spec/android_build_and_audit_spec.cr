@@ -401,7 +401,7 @@ describe "Lapis Android Cross-Compilation, 16KB ELF Verifier & APK Audit" do
           FileUtils.mkdir_p(proj.join("addons/mini_source_addon/src"))
           File.copy(root.join("addons/crystal_integration/crystal.gdextension").to_s, proj.join("addons/crystal_integration/crystal.gdextension").to_s)
           File.write(proj.join("project.godot"), "config_version=5\n[application]\nconfig/name=\"MiniAndGame\"\nconfig/features=PackedStringArray(\"4.8\")\n")
-          File.write(proj.join("godot-version.yml"), "version: \"4.8-rc1\"\n")
+          File.write(proj.join("godot-version.yml"), "version: \"4.8-stable\"\n")
 
           # Symlink-free source addon inside addons/<name>/src/<name>.cr (no lib/mini_source_addon symlink!)
           File.write(proj.join("addons/mini_source_addon/src/mini_source_addon.cr"), <<-CR)

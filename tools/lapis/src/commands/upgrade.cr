@@ -28,7 +28,7 @@ synchronizes multiplatform CI/Release GitHub Actions workflows.
 Options:
   -p, --path=PATH         Target Godot project or addon directory (default: current directory)
   --targets-only          Only backfill .gdextension, export_presets.cfg, and Makefile Web/Android targets
-  --keep-remote-shard     Keep 'github: sol-vin/lapis' (updated to branch: 4.8-rc1) in shard.yml
+  --keep-remote-shard     Keep 'github: sol-vin/lapis' (updated to branch: 4.8-stable) in shard.yml
   --workflows             Refresh .github/workflows/{ci,release}.yml with WebAssembly & Android CI jobs
   -f, --force             Force overwrite of existing template/workflow files
   --dry-run               Display upgrade actions without modifying files
@@ -490,7 +490,7 @@ MAKE
           parser.banner = "Usage: lapis upgrade [options]"
           parser.on("-p PATH", "--path=PATH", "Target Godot project directory") { |p| proj_path = p }
           parser.on("--targets-only", "Only backfill .gdextension, export_presets.cfg, and Makefile targets") { targets_only = true }
-          parser.on("--keep-remote-shard", "Keep github: sol-vin/lapis (branch: 4.8-rc1) in shard.yml") { keep_remote_shard = true }
+          parser.on("--keep-remote-shard", "Keep github: sol-vin/lapis (branch: 4.8-stable) in shard.yml") { keep_remote_shard = true }
           parser.on("--workflows", "Refresh .github/workflows/{ci,release}.yml with Web & Android jobs") { sync_workflows = true }
           parser.on("-f", "--force", "Force overwrite of existing files") { force = true }
           parser.on("--dry-run", "Preview upgrade steps without applying them") { dry_run = true }

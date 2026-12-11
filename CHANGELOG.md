@@ -5,6 +5,24 @@ All notable changes to the Lapis for Crystal framework are documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.8-stable] - 2026-12-10
+
+### Changed
+
+#### Godot Engine 4.8-stable Official Production Release Upgrade (`v0.7.0`)
+- **Godot 4.8-stable (`v4.8.stable.official.6b1d9928d`)**:
+  - Upgraded target Godot Engine version to official `4.8-stable` and bumped Lapis milestone version to `0.7.0` across `godot-version.yml`, `shard.yml`, `tools/lapis/shard.yml`, `src/bridge/godot_version.h`, `src/lapis.cr`, `Dockerfile.test`, Android precompiled `crystal_bridge.o` objects, documentation, CI/CD workflows, and starter templates.
+  - Dumped `extension_api.json` and `gdextension_interface` definitions from Godot `4.8-stable` and regenerated all typed Crystal classes, global enums, and singletons in `src/libgodot/generated/`.
+
+### Added
+
+#### Embedded Ameba Linter, Security Scanner & In-Process LSP, `godot_initialize`, & Context-Aware Instantiation
+- **Embedded Ameba Toolchain (`lapis lint` & `lapis lsp`)**:
+  - Embedded `ameba`, `ameba-security` (`Security/ShellCommand`, `Security/FileAccess`, `Security/InsecureCrypto`, `Security/UnsafeDeserialization`), and in-process `ameba-ls` JSON-RPC 2.0 Language Server directly into `lapis`, removing external `crystalline` binary dependencies.
+- **Ergonomic `godot_initialize` Constructor Macro & Context-Aware Instantiation**:
+  - Added `godot_initialize` across `node`, `resource`, `resource_card`, `gdclass`, `gmodule`, and `Godot::Object` subclasses with live `godot_ptr` binding in `create_proc`.
+  - Added `Godot::Bridge.ready?`, `Godot.engine_ready?`, `Godot::Object#engine_backed?` / `#detached?` / `#headless?`, polymorphic `Godot.create(klass, for: owner)` / `Klass.create(for: owner)`, and context-aware `Node#add_child(T.class)` / `add_sibling(T.class)` / `spawn(T.class)`.
+
 ## [4.8-rc1] - 2026-11-27
 
 ### Changed

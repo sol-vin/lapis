@@ -80,11 +80,11 @@ describe "Lapis Update & Archive / Shim Infrastructure" do
       Lapis::Commands::Get.asset_url("sol-vin/lapis", "latest", "lapis-windows-x86_64.zip")
         .should eq("https://github.com/sol-vin/lapis/releases/latest/download/lapis-windows-x86_64.zip")
 
-      Lapis::Commands::Get.asset_url("sol-vin/lapis", "4.8-rc1", "lapis-windows-x86_64.zip")
-        .should eq("https://github.com/sol-vin/lapis/releases/download/4.8-rc1/lapis-windows-x86_64.zip")
+      Lapis::Commands::Get.asset_url("sol-vin/lapis", "4.8-stable", "lapis-windows-x86_64.zip")
+        .should eq("https://github.com/sol-vin/lapis/releases/download/4.8-stable/lapis-windows-x86_64.zip")
 
-      Lapis::Commands::Get.asset_url("sol-vin/lapis", "v4.8-rc1", "lapis-windows-x86_64.zip")
-        .should eq("https://github.com/sol-vin/lapis/releases/download/4.8-rc1/lapis-windows-x86_64.zip")
+      Lapis::Commands::Get.asset_url("sol-vin/lapis", "v4.8-stable", "lapis-windows-x86_64.zip")
+        .should eq("https://github.com/sol-vin/lapis/releases/download/4.8-stable/lapis-windows-x86_64.zip")
 
       # Third-party semver repos keep 'v' prefix behavior
       Lapis::Commands::Get.asset_url("elbywan/crystalline", "0.20.0", "crystalline.gz")
@@ -211,8 +211,8 @@ describe "Lapis Update & Archive / Shim Infrastructure" do
           case ctx.request.path
           when "/#{archive_name}"
             ctx.response.status_code = 302
-            ctx.response.headers["Location"] = "http://#{ctx.request.headers["Host"]}/download/4.8-rc1/#{archive_name}"
-          when "/download/4.8-rc1/#{archive_name}"
+            ctx.response.headers["Location"] = "http://#{ctx.request.headers["Host"]}/download/4.8-stable/#{archive_name}"
+          when "/download/4.8-stable/#{archive_name}"
             ctx.response.content_type = "application/octet-stream"
             File.open(built_archive, "rb") { |f| IO.copy(f, ctx.response) }
           else
@@ -453,17 +453,17 @@ version: 0.1.0
 dependencies:
   lapis:
     github: sol-vin/lapis
-    branch: 4.8-rc1
+    branch: 4.8-stable
 YAML
         File.write(proj_dir.join("project.godot"), "config_version=5\n[application]\nconfig/name=\"FPS Jam\"\n")
         File.write(proj_dir.join("shard.yml"), original_shard)
         File.write(proj_dir.join("src/main.cr"), "require \"lapis\"\n")
 
         # Space-separated -v <tag>
-        res_v = LapisSpecHelper.run_lapis(["update", "self", "-v", "4.8-rc1", "--check"], chdir: proj_dir)
+        res_v = LapisSpecHelper.run_lapis(["update", "self", "-v", "4.8-stable", "--check"], chdir: proj_dir)
         res_v.success?.should be_true, "Output:\n#{res_v.all_output}"
-        res_v.output.should contain("releases/download/4.8-rc1/")
-        res_v.output.should_not contain("releases/download/v4.8-rc1/")
+        res_v.output.should contain("releases/download/4.8-stable/")
+        res_v.output.should_not contain("releases/download/v4.8-stable/")
 
         # Full `lapis update --check` inside standalone project prints tip and never mutates shard.yml
         res_full = LapisSpecHelper.run_lapis(["update", "--check"], chdir: proj_dir)

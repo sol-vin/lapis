@@ -86,7 +86,10 @@ matches = [
   {"4.8.rc1.official.7c97c2977", "4.8-rc1"},
   {"4.8.rc.custom_build", "4.8-rc1"},
   # Stable stage matching
+  {"4.8-stable", "4.8-stable"},
+  {"4.8.stable", "4.8-stable"},
   {"4.8.stable.official", "4.8-stable"},
+  {"4.8.stable.official.6b1d9928d", "4.8-stable"},
   {"4.8.0.stable", "4.8.0-stable"},
 ]
 

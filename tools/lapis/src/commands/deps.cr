@@ -185,7 +185,7 @@ module Lapis
       end
 
       # Purges any existing crystal_bridge or plugin binary inside a standalone project whose embedded
-      # target Godot version does not match `expected_ver` (e.g. a leftover 4.8-beta5 bridge in a 4.8-rc1 project).
+      # target Godot version does not match `expected_ver` (e.g. a leftover 4.8-rc1 bridge in a 4.8-stable project).
       def self.purge_mismatched_project_binaries(proj : Path, expected_ver : String) : Bool
         bridge_file = Core::Env.bridge_file
         plugin_file = Core::Env.plugin_file

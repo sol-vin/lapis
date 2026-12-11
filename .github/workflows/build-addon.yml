@@ -24,7 +24,7 @@ on:
         type: string
         default: "1.22.3"
       godot-version:
-        description: "Target Godot Engine version (resolved from godot-version.yml or defaults to 4.8-rc1)"
+        description: "Target Godot Engine version (resolved from godot-version.yml or defaults to 4.8-stable)"
         required: false
         type: string
         default: ""
@@ -32,7 +32,7 @@ on:
         description: "Git branch or ref of sol-vin/lapis to stage composite actions from"
         required: false
         type: string
-        default: "4.8-rc1"
+        default: "4.8-stable"
       os-matrix:
         description: "JSON array of runner OS images"
         required: false
@@ -106,7 +106,7 @@ jobs:
         if: hashFiles('.github/actions/build-lapis-addon/action.yml') == ''
         shell: bash
         run: |
-          LAPIS_REF="${{ inputs.lapis-ref || '4.8-rc1' }}"
+          LAPIS_REF="${{ inputs.lapis-ref || '4.8-stable' }}"
           STAGE_TMP="$RUNNER_TEMP/lapis-ci-actions"
           rm -rf "$STAGE_TMP"
           echo "Staging build-lapis-addon composite action from sol-vin/lapis (${LAPIS_REF})..."
@@ -164,17 +164,17 @@ jobs:
           if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
             GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' "godot-version.yml" | tr -d '\r\n[:space:]')
           fi
-          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-rc1"
+          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-stable"
 
           echo "work_dir=$WORK_DIR" >> "$GITHUB_OUTPUT"
           echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
 
           if [ ! -f ".github/actions/setup-lapis-android/action.yml" ]; then
-            LAPIS_REF="${{ inputs.lapis-ref || '4.8-rc1' }}"
+            LAPIS_REF="${{ inputs.lapis-ref || '4.8-stable' }}"
             STAGE_TMP="$RUNNER_TEMP/lapis-android-actions"
             rm -rf "$STAGE_TMP" && mkdir -p "$STAGE_TMP" && git -C "$STAGE_TMP" init -q
             if git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${LAPIS_REF}" 2>/dev/null || \
-               git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null || \
+               git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-stable" 2>/dev/null || \
                git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "${LAPIS_REF}" 2>/dev/null; then
               git -C "$STAGE_TMP" checkout -q -f FETCH_HEAD
             else
@@ -240,17 +240,17 @@ jobs:
           if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
             GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' "godot-version.yml" | tr -d '\r\n[:space:]')
           fi
-          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-rc1"
+          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-stable"
 
           echo "work_dir=$WORK_DIR" >> "$GITHUB_OUTPUT"
           echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
 
           if [ ! -f ".github/actions/setup-lapis-wasm/action.yml" ]; then
-            LAPIS_REF="${{ inputs.lapis-ref || '4.8-rc1' }}"
+            LAPIS_REF="${{ inputs.lapis-ref || '4.8-stable' }}"
             STAGE_TMP="$RUNNER_TEMP/lapis-wasm-actions"
             rm -rf "$STAGE_TMP" && mkdir -p "$STAGE_TMP" && git -C "$STAGE_TMP" init -q
             if git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${LAPIS_REF}" 2>/dev/null || \
-               git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null || \
+               git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-stable" 2>/dev/null || \
                git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "${LAPIS_REF}" 2>/dev/null; then
               git -C "$STAGE_TMP" checkout -q -f FETCH_HEAD
             else

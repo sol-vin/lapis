@@ -89,7 +89,7 @@ module Lapis
       end
 
       # Verifies that a compiled GDExtension binary (crystal_bridge or plugin) embeds the exact
-      # target Godot engine version (e.g. "4.8-rc1") as a standalone token, rejecting placeholder
+      # target Godot engine version (e.g. "4.8-stable") as a standalone token, rejecting placeholder
       # stubs (<4 KB) and stale binaries compiled for older milestones (e.g. "4.8-beta5").
       def self.binary_matches_godot_version?(binary_path : Path | String, expected : String) : Bool
         target = expected.strip
