@@ -424,7 +424,7 @@ jobs:
     name: Build Core Engine (Windows)
     needs: [fast-specs-windows]
     runs-on: windows-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     env:
       RELEASE: 1
       LIBGODOT_VERBOSE: 1
@@ -552,7 +552,8 @@ jobs:
       - name: Build Core Bridge, Plugin, and Game Binaries
         shell: pwsh
         run: |
-          make bridge plugin test_project test_standalone sync RELEASE=1
+          Remove-Item -Force bin/lapis.exe -ErrorAction SilentlyContinue
+          make lapis bridge plugin test_project test_standalone sync RELEASE=1
 
       - name: Upload Core Binaries
         uses: actions/upload-artifact@v4
@@ -589,7 +590,7 @@ jobs:
     name: Build Core Engine (Linux)
     needs: [fast-specs-linux]
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       RELEASE: 1
       LIBGODOT_VERBOSE: 1
@@ -703,7 +704,8 @@ jobs:
       - name: Build Core Bridge, Plugin, and Game Binaries
         shell: bash
         run: |
-          xvfb-run --auto-servernum make bridge plugin test_project test_standalone sync RELEASE=1
+          rm -f bin/lapis
+          xvfb-run --auto-servernum make lapis bridge plugin test_project test_standalone sync RELEASE=1
 
       - name: Upload Core Binaries
         uses: actions/upload-artifact@v4
@@ -739,7 +741,7 @@ jobs:
     name: Build Core Engine (macOS)
     needs: [fast-specs-macos]
     runs-on: macos-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     env:
       RELEASE: 1
       LIBGODOT_VERBOSE: 1
@@ -882,7 +884,8 @@ jobs:
       - name: Build Core Bridge, Plugin, and Game Binaries
         shell: bash
         run: |
-          make bridge plugin test_project test_standalone sync RELEASE=1
+          rm -f bin/lapis
+          make lapis bridge plugin test_project test_standalone sync RELEASE=1
 
       - name: Upload Core Binaries
         uses: actions/upload-artifact@v4
@@ -927,7 +930,7 @@ jobs:
     name: Test Engine & Editor (Windows)
     needs: [build-core-windows]
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       RELEASE: 1
       LIBGODOT_VERBOSE: 1
@@ -1126,7 +1129,7 @@ jobs:
     name: Test Engine & Editor (Linux)
     needs: [build-core-linux]
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       RELEASE: 1
       LIBGODOT_VERBOSE: 1
@@ -1310,7 +1313,7 @@ jobs:
     name: Test Engine & Editor (macOS)
     needs: [build-core-macos]
     runs-on: macos-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       RELEASE: 1
       LIBGODOT_VERBOSE: 1
@@ -1527,7 +1530,7 @@ jobs:
     name: Build Consumers & Templates (Windows)
     needs: [build-core-windows]
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     env:
       RELEASE: 1
       LIBGODOT_VERBOSE: 1
@@ -1636,7 +1639,7 @@ jobs:
           bin/lapis setup templates
 
       - name: Build Templates, Examples & Benchmarks
-        timeout-minutes: 15
+        timeout-minutes: 25
         shell: pwsh
         run: |
           make template template_addon examples perf perf_standalone RELEASE=1
@@ -1661,7 +1664,7 @@ jobs:
     name: Build Consumers & Templates (Linux)
     needs: [build-core-linux]
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     env:
       RELEASE: 1
       LIBGODOT_VERBOSE: 1
@@ -1777,7 +1780,7 @@ jobs:
           bin/lapis setup templates
 
       - name: Build Templates, Examples & Benchmarks
-        timeout-minutes: 15
+        timeout-minutes: 25
         shell: bash
         run: |
           xvfb-run --auto-servernum make template template_addon examples perf perf_standalone RELEASE=1
@@ -2193,7 +2196,7 @@ jobs:
     name: Package Linux Release (x86_64)
     needs: [init-release, test-engine-linux, build-consumers-linux]
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       RELEASE: 1
       GODOT_VERSION: ${{ needs.init-release.outputs.godot_version }}

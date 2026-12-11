@@ -229,10 +229,10 @@ module Lapis
         begin
           ok = false
           if Core::Env.windows?
-            static_res = Core::ProcessRunner.capture("crystal", ["build", "--release", "--static", src_entry.to_s, "-o", tmp_out.to_s], chdir: root.to_s)
+            static_res = Core::ProcessRunner.capture("crystal", ["build", "--release", "--static", "--link-flags", "/STACK:0x2000000", src_entry.to_s, "-o", tmp_out.to_s], chdir: root.to_s)
             ok = static_res[:status].success? && File.exists?(tmp_out)
             unless ok
-              dyn_res = Core::ProcessRunner.capture("crystal", ["build", "--release", src_entry.to_s, "-o", tmp_out.to_s], chdir: root.to_s)
+              dyn_res = Core::ProcessRunner.capture("crystal", ["build", "--release", "--link-flags", "/STACK:0x2000000", src_entry.to_s, "-o", tmp_out.to_s], chdir: root.to_s)
               ok = dyn_res[:status].success? && File.exists?(tmp_out)
             end
           else

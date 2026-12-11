@@ -684,6 +684,11 @@ H
 
             # Lapis version & badge
             lapis_ver = Lapis::VERSION
+            if Core::Env.is_libgodot_repo?(root) && File.exists?(root.join("shard.yml"))
+              if m = File.read(root.join("shard.yml")).match(/^version:\s*["']?([^"'\s#]+)["']?/m)
+                lapis_ver = m[1]
+              end
+            end
             lapis_badge = "[![Lapis](https://img.shields.io/badge/Lapis-#{lapis_ver}-blueviolet.svg?style=flat)](https://github.com/sol-vin/lapis/releases)"
             if updated_readme =~ /\[!\[Lapis\]\(https:\/\/img\.shields\.io\/badge\/Lapis-[^-\s)]+-blueviolet\.svg[^)]*\)\]\([^)]+\)/
               updated_readme = updated_readme.gsub(

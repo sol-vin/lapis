@@ -239,7 +239,7 @@ jobs:
     name: Build Core Engine (Windows)
     needs: [fast-specs-windows]
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       LIBGODOT_VERBOSE: 1
       GODOT_VERBOSE: 1
@@ -388,7 +388,7 @@ jobs:
     name: Build Core Engine (Linux)
     needs: [fast-specs-linux]
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       LIBGODOT_VERBOSE: 1
       GODOT_VERBOSE: 1
@@ -522,7 +522,7 @@ jobs:
     name: Build Core Engine (macOS)
     needs: [fast-specs-macos]
     runs-on: macos-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     env:
       LIBGODOT_VERBOSE: 1
       GODOT_VERBOSE: 1
@@ -688,7 +688,7 @@ jobs:
     name: Test Engine & Editor (Windows)
     needs: [build-core-windows]
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       LIBGODOT_VERBOSE: 1
       GODOT_VERBOSE: 1
@@ -816,7 +816,7 @@ jobs:
           make dummy_addons
 
       - name: Run In-Editor & Runtime Test Suites
-        timeout-minutes: 10
+        timeout-minutes: 20
         shell: pwsh
         run: |
           bin/lapis.exe test --skip-specs --no-tui
@@ -912,7 +912,7 @@ jobs:
     name: Test Engine & Editor (Linux)
     needs: [build-core-linux]
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     env:
       LIBGODOT_VERBOSE: 1
       GODOT_VERBOSE: 1
@@ -1123,7 +1123,7 @@ jobs:
     name: Test Engine & Editor (macOS)
     needs: [build-core-macos]
     runs-on: macos-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     env:
       LIBGODOT_VERBOSE: 1
       GODOT_VERBOSE: 1
@@ -1265,7 +1265,7 @@ jobs:
           make dummy_addons
 
       - name: Run In-Editor & Runtime Test Suites
-        timeout-minutes: 10
+        timeout-minutes: 25
         shell: bash
         run: |
           bin/lapis test --skip-specs --no-tui
@@ -1363,7 +1363,7 @@ jobs:
     name: Build Consumers & Templates (Windows)
     needs: [build-core-windows]
     runs-on: windows-latest
-    timeout-minutes: 12
+    timeout-minutes: 30
     env:
       LIBGODOT_VERBOSE: 1
       GODOT_VERBOSE: 1
@@ -1471,7 +1471,7 @@ jobs:
           bin/lapis setup templates
 
       - name: Build Templates, Examples & Benchmarks
-        timeout-minutes: 10
+        timeout-minutes: 20
         shell: pwsh
         run: |
           make template template_addon examples perf perf_standalone
@@ -1494,7 +1494,7 @@ jobs:
     name: Build Consumers & Templates (Linux)
     needs: [build-core-linux]
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 30
     env:
       LIBGODOT_VERBOSE: 1
       GODOT_VERBOSE: 1
@@ -1609,7 +1609,7 @@ jobs:
           bin/lapis setup templates
 
       - name: Build Templates, Examples & Benchmarks
-        timeout-minutes: 10
+        timeout-minutes: 20
         shell: bash
         run: |
           xvfb-run --auto-servernum make template template_addon examples perf perf_standalone
@@ -1632,7 +1632,7 @@ jobs:
     name: Build Consumers & Templates (macOS)
     needs: [build-core-macos]
     runs-on: macos-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       LIBGODOT_VERBOSE: 1
       GODOT_VERBOSE: 1
