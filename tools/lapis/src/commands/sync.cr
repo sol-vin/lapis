@@ -427,7 +427,7 @@ HELP
           # For standalone projects, refresh crystal_bridge, plugin, and runtime DLLs from version-verified candidate runtime dirs
           if !is_monorepo
             expected_ver = Core::GodotFinder.expected_version(root.to_s)
-            Commands::Deps.ensure_bridge_and_plugin(root, need_plugin: true) unless dry_run
+            Commands::Deps.ensure_bridge_and_plugin(root, need_plugin: !bins_only) unless dry_run
             cand_dirs = Core::Env.candidate_runtime_dirs(root)
             FileUtils.mkdir_p(bin_dir) unless dry_run || Dir.exists?(bin_dir)
             versioned_libs = [Core::Env.bridge_file, Core::Env.plugin_file]

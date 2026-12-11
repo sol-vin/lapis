@@ -101,23 +101,48 @@ module Lapis
         info = File.info?(path_str)
         return false unless info && info.size >= 4096
 
-        bytes = File.read(path_str).to_slice
         needle = target.to_slice
         n_len = needle.size
-        b_len = bytes.size
-        return false if n_len == 0 || b_len < n_len
+        total_size = info.size
+        return false if n_len == 0 || total_size < n_len
 
         first_byte = needle[0]
-        limit = b_len - n_len
-        i = 0
-        while i <= limit
-          if bytes[i] == first_byte && bytes[i, n_len] == needle
-            prev_ok = (i == 0) || !version_token_byte?(bytes[i - 1])
-            next_idx = i + n_len
-            next_ok = (next_idx == b_len) || !version_token_byte?(bytes[next_idx])
-            return true if prev_ok && next_ok
+        chunk_cap = Math.max(65_536, n_len * 4)
+        overlap_cap = n_len + 2
+        buf = Bytes.new(chunk_cap + overlap_cap)
+        carry = 0
+        file_offset = 0_i64
+
+        File.open(path_str, "rb") do |f|
+          loop do
+            read_slice = buf[carry, chunk_cap]
+            n_read = f.read(read_slice)
+            break if n_read <= 0
+
+            window_len = carry + n_read
+            is_eof = (file_offset + window_len) >= total_size
+            limit = window_len - n_len
+            # Avoid matching at the very last byte before non-EOF so `next_idx` token boundary is always inspectable
+            search_limit = is_eof ? limit : (limit - 1)
+            start_i = (file_offset == 0) ? 0 : 1
+
+            i = start_i
+            while i <= search_limit
+              if buf[i] == first_byte && buf[i, n_len] == needle
+                prev_ok = (file_offset == 0 && i == 0) || !version_token_byte?(buf[i - 1])
+                next_idx = i + n_len
+                next_ok = (is_eof && next_idx == window_len) || (next_idx < window_len && !version_token_byte?(buf[next_idx]))
+                return true if prev_ok && next_ok
+              end
+              i += 1
+            end
+
+            break if is_eof
+            keep = Math.min(overlap_cap, window_len)
+            buf.copy_from(buf[window_len - keep, keep])
+            file_offset += (window_len - keep)
+            carry = keep
           end
-          i += 1
         end
 
         false

@@ -256,12 +256,15 @@ HELP
         false
       end
 
-      # Extracts a tar.gz archive to target directory
+      # Extracts a tar.gz archive to target directory (streaming via stdin so GNU tar on Windows never treats 'C:' as a remote host)
       def self.extract_tar_gz(tar_path : Path, target_dir : Path) : Bool
         FileUtils.mkdir_p(target_dir) unless Dir.exists?(target_dir)
-        if Process.find_executable("tar")
-          res = Core::ProcessRunner.capture("tar", ["-xzf", tar_path.to_s, "-C", target_dir.to_s])
-          if res[:status] == 0
+        if tar_bin = Core::ProcessRunner.find_executable("tar")
+          err_io = IO::Memory.new
+          status = File.open(tar_path.to_s, "rb") do |in_io|
+            Process.run(tar_bin, ["-xzf", "-"], chdir: target_dir.to_s, input: in_io, output: Process::Redirect::Close, error: err_io)
+          end
+          if status.success?
             Core::Logger.success("Extracted #{tar_path.basename} into #{target_dir}.")
             return true
           end

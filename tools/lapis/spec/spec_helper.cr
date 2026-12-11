@@ -52,7 +52,11 @@ module LapisSpecHelper
     if needs_recompile
       FileUtils.mkdir_p(bin_path.parent)
       build_flags = ["build"]
-      build_flags << "--static" if Lapis::Core::Env.windows?
+      if Lapis::Core::Env.windows?
+        build_flags << "--static"
+        build_flags << "--link-flags"
+        build_flags << "/STACK:0x2000000"
+      end
       res = Process.run("crystal", build_flags + [src_entry.to_s, "-o", bin_path.to_s], chdir: repo_root.to_s)
       unless res.success?
         # On Windows, if lapis.exe is currently running (e.g. `lapis test`),

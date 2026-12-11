@@ -113,7 +113,7 @@ $(LAPIS): $(wildcard tools/lapis/src/**/*.cr) $(wildcard tools/lapis/src/*.cr) $
 ifeq ($(PLATFORM),windows)
 	@mkdir -p $(BIN_DIR)
 	@$(CRYSTAL) build --release --static tools/installer/lapis_installer_stub.cr -o $(BIN_DIR)/lapis_installer_stub.exe
-	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --static tools/lapis/src/lapis.cr -o $(LAPIS)
+	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --static --link-flags "/STACK:0x2000000" tools/lapis/src/lapis.cr -o $(LAPIS)
 else ifeq ($(PLATFORM),macos)
 	@mkdir -p $(BIN_DIR)
 	@rm -f $(LAPIS).tmp $(LAPIS)

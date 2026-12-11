@@ -30,7 +30,9 @@ private module UpdateSpecServer
     FileUtils.mkdir_p(archive_path.parent) unless Dir.exists?(archive_path.parent)
     File.delete(archive_path) if File.exists?(archive_path)
     if archive_path.to_s.ends_with?(".tar.gz")
-      status = Process.run("tar", ["-czf", archive_path.to_s, "-C", stage_dir.to_s, "."])
+      status = File.open(archive_path.to_s, "wb") do |out_io|
+        Process.run("tar", ["-czf", "-", "."], chdir: stage_dir.to_s, output: out_io, error: Process::Redirect::Close)
+      end
       status.success?.should be_true
     else
       Lapis::Commands::Package.zip_directory(stage_dir, archive_path)
@@ -56,17 +58,29 @@ private module UpdateSpecServer
     [home_dir, local_app, roaming_app, xdg_cache, xdg_config].each { |d| FileUtils.mkdir_p(d) }
 
     env = Hash(String, String).new
-    ENV.each { |k, v| env[k] = v }
-    env["HOME"] = home_dir.to_s
-    env["USERPROFILE"] = home_dir.to_s
-    env["LOCALAPPDATA"] = local_app.to_s
-    env["APPDATA"] = roaming_app.to_s
-    env["XDG_CACHE_HOME"] = xdg_cache.to_s
-    env["XDG_CONFIG_HOME"] = xdg_config.to_s
-    env["SCOOP"] = ""
-    env["LAPIS_UPDATE_ISOLATED"] = "1"
-    env["LAPIS_NO_AUTO_SYNC"] = "1"
-    extra.each { |k, v| env[k] = v }
+    ENV.each do |k, v|
+      if Lapis::Core::Env.windows? && k.compare("PATH", case_insensitive: true) == 0
+        env["PATH"] = v
+      else
+        env[k] = v
+      end
+    end
+    set_ci_key = ->(key : String, val : String) do
+      if Lapis::Core::Env.windows?
+        env.reject! { |ek, _| ek.compare(key, case_insensitive: true) == 0 }
+      end
+      env[key] = val
+    end
+    set_ci_key.call("HOME", home_dir.to_s)
+    set_ci_key.call("USERPROFILE", home_dir.to_s)
+    set_ci_key.call("LOCALAPPDATA", local_app.to_s)
+    set_ci_key.call("APPDATA", roaming_app.to_s)
+    set_ci_key.call("XDG_CACHE_HOME", xdg_cache.to_s)
+    set_ci_key.call("XDG_CONFIG_HOME", xdg_config.to_s)
+    set_ci_key.call("SCOOP", "")
+    set_ci_key.call("LAPIS_UPDATE_ISOLATED", "1")
+    set_ci_key.call("LAPIS_NO_AUTO_SYNC", "1")
+    extra.each { |k, v| set_ci_key.call(k, v) }
     env
   end
 end
@@ -109,6 +123,16 @@ describe "Lapis Update & Archive / Shim Infrastructure" do
         Lapis::Commands::Get.extract_archive(archive_path, out_dir).should be_true
         File.read(out_dir.join("hello.txt")).should eq("hello world")
         File.read(out_dir.join("nested/inner.txt")).should eq("inner content")
+
+        # Also verify .tar.gz extraction via Get.extract_tar_gz / Get.extract_archive (Linux release format)
+        if Process.find_executable("tar")
+          tgz_path = dir.join("lapis-linux-x86_64.tar.gz")
+          UpdateSpecServer.build_archive(src_dir, tgz_path)
+          tgz_out = dir.join("extracted_tgz")
+          Lapis::Commands::Get.extract_archive(tgz_path, tgz_out).should be_true
+          File.read(tgz_out.join("hello.txt")).should eq("hello world")
+          File.read(tgz_out.join("nested/inner.txt")).should eq("inner content")
+        end
 
         # Corrupt non-archive file must return false
         corrupt_path = dir.join("corrupt.archive")

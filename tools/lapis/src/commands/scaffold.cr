@@ -542,7 +542,7 @@ TSCN
       def self.inside_git_repo?(dir : Path) : Bool
         return false unless Process.find_executable("git")
         res = Core::ProcessRunner.capture("git", ["rev-parse", "--is-inside-work-tree"], chdir: dir.to_s)
-        res[:status] == 0 && res[:output].strip == "true"
+        res[:status].success? && res[:output].strip == "true"
       rescue
         false
       end
@@ -550,7 +550,7 @@ TSCN
       def self.init_git_repo(dir : Path) : Bool
         return false unless Process.find_executable("git")
         res = Core::ProcessRunner.capture("git", ["init"], chdir: dir.to_s)
-        res[:status] == 0
+        res[:status].success?
       rescue
         false
       end

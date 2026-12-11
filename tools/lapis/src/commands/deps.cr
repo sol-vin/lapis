@@ -60,55 +60,85 @@ module Lapis
 
         FileUtils.mkdir_p(cache_dir) unless Dir.exists?(cache_dir)
         tmp_zip = cache_dir.join("addon_dl_#{Process.pid}_#{Time.utc.to_unix_ms}.zip")
+        stage_dir = cache_dir.join("addon_stage_#{Process.pid}_#{Time.utc.to_unix_ms}")
         begin
-          downloaded = urls.any? do |u|
+          urls.each do |u|
+            File.delete(tmp_zip) if File.exists?(tmp_zip)
+            FileUtils.rm_rf(stage_dir) if Dir.exists?(stage_dir)
             Core::Logger.step("Deps", "Downloading prebuilt GDExtension runtime (#{asset_name})...")
-            if download_file_following_redirects(u, tmp_zip) && File.exists?(tmp_zip) && File.size(tmp_zip) > 10_000
-              true
-            else
-              File.delete(tmp_zip) if File.exists?(tmp_zip)
-              false
-            end
-          end
-          return false unless downloaded && File.exists?(tmp_zip)
+            next unless download_file_following_redirects(u, tmp_zip) && File.exists?(tmp_zip) && File.size(tmp_zip) > 10_000
 
-          extracted = 0
-          File.open(tmp_zip.to_s, "rb") do |f|
-            Compress::Zip::Reader.open(f) do |zip|
-              zip.each_entry do |entry|
-                val = Core::ArchiveSecurity.validate_entry_path(entry.filename, entry.dir?)
-                return false unless val.valid?
-                next if val.skip? || val.is_dir?
-                norm = val.clean_path
-                if norm.includes?("crystal_integration/bin/")
-                  sub = norm.split("crystal_integration/bin/", 2)[1]
-                  next if sub.empty? || sub.includes?('/')
-                  next unless Core::ArchiveSecurity.valid_single_name?(sub)
-                  dest_f = cache_dir.join(sub)
-                  File.open(dest_f.to_s, "wb") do |out_io|
-                    IO.copy(entry.io, out_io)
+            FileUtils.mkdir_p(stage_dir)
+            extracted = 0
+            valid_zip = true
+            File.open(tmp_zip.to_s, "rb") do |f|
+              Compress::Zip::Reader.open(f) do |zip|
+                zip.each_entry do |entry|
+                  val = Core::ArchiveSecurity.validate_entry_path(entry.filename, entry.dir?)
+                  unless val.valid?
+                    valid_zip = false
+                    break
                   end
-                  File.chmod(dest_f.to_s, 0o755) unless Core::Env.windows?
-                  extracted += 1
-                elsif norm.includes?("crystal_integration/lib/windows/")
-                  sub = norm.split("crystal_integration/lib/windows/", 2)[1]
-                  next if sub.empty? || sub.includes?('/') || !sub.ends_with?(".lib")
-                  next unless Core::ArchiveSecurity.valid_single_name?(sub)
-                  win_lib_dir = cache_dir.join("lib/windows")
-                  FileUtils.mkdir_p(win_lib_dir) unless Dir.exists?(win_lib_dir)
-                  dest_f = win_lib_dir.join(sub)
-                  File.open(dest_f.to_s, "wb") do |out_io|
-                    IO.copy(entry.io, out_io)
+                  next if val.skip? || val.is_dir?
+                  norm = val.clean_path
+                  if norm.includes?("crystal_integration/bin/")
+                    sub = norm.split("crystal_integration/bin/", 2)[1]
+                    next if sub.empty? || sub.includes?('/')
+                    next unless Core::ArchiveSecurity.valid_single_name?(sub)
+                    dest_f = stage_dir.join(sub)
+                    File.open(dest_f.to_s, "wb") do |out_io|
+                      IO.copy(entry.io, out_io)
+                    end
+                    File.chmod(dest_f.to_s, 0o755) unless Core::Env.windows?
+                    extracted += 1
+                  elsif norm.includes?("crystal_integration/lib/windows/")
+                    sub = norm.split("crystal_integration/lib/windows/", 2)[1]
+                    next if sub.empty? || sub.includes?('/') || !sub.ends_with?(".lib")
+                    next unless Core::ArchiveSecurity.valid_single_name?(sub)
+                    win_lib_dir = stage_dir.join("lib/windows")
+                    FileUtils.mkdir_p(win_lib_dir) unless Dir.exists?(win_lib_dir)
+                    dest_f = win_lib_dir.join(sub)
+                    File.open(dest_f.to_s, "wb") do |out_io|
+                      IO.copy(entry.io, out_io)
+                    end
                   end
                 end
               end
             end
+            next unless valid_zip && extracted > 0
+
+            # Reject archives from /releases/latest whose bridge binary targets a different Godot milestone
+            staged_bridge = stage_dir.join(Core::Env.bridge_file)
+            if !expected_ver.empty? && File.exists?(staged_bridge) &&
+               !Core::GodotFinder.binary_matches_godot_version?(staged_bridge, expected_ver)
+              next
+            end
+
+            Dir.each_child(stage_dir) do |item|
+              src_item = stage_dir.join(item)
+              dst_item = cache_dir.join(item)
+              if Dir.exists?(src_item)
+                FileUtils.mkdir_p(dst_item) unless Dir.exists?(dst_item)
+                Dir.glob(src_item.join("**/*").to_s.gsub('\\', '/')).each do |sub_f|
+                  next if Dir.exists?(sub_f)
+                  rel = Path.new(sub_f).relative_to(src_item)
+                  target_sub = dst_item.join(rel)
+                  FileUtils.mkdir_p(target_sub.parent) unless Dir.exists?(target_sub.parent)
+                  FileUtils.cp(sub_f, target_sub.to_s)
+                end
+              else
+                FileUtils.cp(src_item.to_s, dst_item.to_s)
+                File.chmod(dst_item.to_s, 0o755) unless Core::Env.windows?
+              end
+            end
+            return true
           end
-          extracted > 0
+          false
         rescue
           false
         ensure
           File.delete(tmp_zip) if File.exists?(tmp_zip)
+          FileUtils.rm_rf(stage_dir) if Dir.exists?(stage_dir)
         end
       end
 
