@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::DisplayServer::AccessibilityRole - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>DisplayServer::<wbr>AccessibilityRole
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/generated/classes/classes_part2.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="RoleUnknown">
+        <strong>RoleUnknown</strong> = <code><span class="n">0_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleDefaultButton">
+        <strong>RoleDefaultButton</strong> = <code><span class="n">1_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleAudio">
+        <strong>RoleAudio</strong> = <code><span class="n">2_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleVideo">
+        <strong>RoleVideo</strong> = <code><span class="n">3_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleStaticText">
+        <strong>RoleStaticText</strong> = <code><span class="n">4_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleContainer">
+        <strong>RoleContainer</strong> = <code><span class="n">5_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RolePanel">
+        <strong>RolePanel</strong> = <code><span class="n">6_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleButton">
+        <strong>RoleButton</strong> = <code><span class="n">7_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleLink">
+        <strong>RoleLink</strong> = <code><span class="n">8_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleCheckBox">
+        <strong>RoleCheckBox</strong> = <code><span class="n">9_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleRadioButton">
+        <strong>RoleRadioButton</strong> = <code><span class="n">10_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleCheckButton">
+        <strong>RoleCheckButton</strong> = <code><span class="n">11_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleScrollBar">
+        <strong>RoleScrollBar</strong> = <code><span class="n">12_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleScrollView">
+        <strong>RoleScrollView</strong> = <code><span class="n">13_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleSplitter">
+        <strong>RoleSplitter</strong> = <code><span class="n">14_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleSlider">
+        <strong>RoleSlider</strong> = <code><span class="n">15_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleSpinButton">
+        <strong>RoleSpinButton</strong> = <code><span class="n">16_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleProgressIndicator">
+        <strong>RoleProgressIndicator</strong> = <code><span class="n">17_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleTextField">
+        <strong>RoleTextField</strong> = <code><span class="n">18_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleMultilineTextField">
+        <strong>RoleMultilineTextField</strong> = <code><span class="n">19_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleColorPicker">
+        <strong>RoleColorPicker</strong> = <code><span class="n">20_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleTable">
+        <strong>RoleTable</strong> = <code><span class="n">21_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleCell">
+        <strong>RoleCell</strong> = <code><span class="n">22_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleRow">
+        <strong>RoleRow</strong> = <code><span class="n">23_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleRowGroup">
+        <strong>RoleRowGroup</strong> = <code><span class="n">24_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleRowHeader">
+        <strong>RoleRowHeader</strong> = <code><span class="n">25_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleColumnHeader">
+        <strong>RoleColumnHeader</strong> = <code><span class="n">26_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleTree">
+        <strong>RoleTree</strong> = <code><span class="n">27_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleTreeItem">
+        <strong>RoleTreeItem</strong> = <code><span class="n">28_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleList">
+        <strong>RoleList</strong> = <code><span class="n">29_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleListItem">
+        <strong>RoleListItem</strong> = <code><span class="n">30_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleListBox">
+        <strong>RoleListBox</strong> = <code><span class="n">31_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleListBoxOption">
+        <strong>RoleListBoxOption</strong> = <code><span class="n">32_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleTabBar">
+        <strong>RoleTabBar</strong> = <code><span class="n">33_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleTab">
+        <strong>RoleTab</strong> = <code><span class="n">34_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleTabPanel">
+        <strong>RoleTabPanel</strong> = <code><span class="n">35_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleMenuBar">
+        <strong>RoleMenuBar</strong> = <code><span class="n">36_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleMenu">
+        <strong>RoleMenu</strong> = <code><span class="n">37_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleMenuItem">
+        <strong>RoleMenuItem</strong> = <code><span class="n">38_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleMenuItemCheckBox">
+        <strong>RoleMenuItemCheckBox</strong> = <code><span class="n">39_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleMenuItemRadio">
+        <strong>RoleMenuItemRadio</strong> = <code><span class="n">40_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleImage">
+        <strong>RoleImage</strong> = <code><span class="n">41_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleWindow">
+        <strong>RoleWindow</strong> = <code><span class="n">42_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleTitleBar">
+        <strong>RoleTitleBar</strong> = <code><span class="n">43_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleDialog">
+        <strong>RoleDialog</strong> = <code><span class="n">44_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleTooltip">
+        <strong>RoleTooltip</strong> = <code><span class="n">45_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleRegion">
+        <strong>RoleRegion</strong> = <code><span class="n">46_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RoleTextRun">
+        <strong>RoleTextRun</strong> = <code><span class="n">47_i64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#role_audio%3F-instance-method" class="signature"><strong>#role_audio?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleAudio">RoleAudio</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_button%3F-instance-method" class="signature"><strong>#role_button?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleButton">RoleButton</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_cell%3F-instance-method" class="signature"><strong>#role_cell?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleCell">RoleCell</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_check_box%3F-instance-method" class="signature"><strong>#role_check_box?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleCheckBox">RoleCheckBox</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_check_button%3F-instance-method" class="signature"><strong>#role_check_button?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleCheckButton">RoleCheckButton</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_color_picker%3F-instance-method" class="signature"><strong>#role_color_picker?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleColorPicker">RoleColorPicker</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_column_header%3F-instance-method" class="signature"><strong>#role_column_header?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleColumnHeader">RoleColumnHeader</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_container%3F-instance-method" class="signature"><strong>#role_container?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleContainer">RoleContainer</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_default_button%3F-instance-method" class="signature"><strong>#role_default_button?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleDefaultButton">RoleDefaultButton</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_dialog%3F-instance-method" class="signature"><strong>#role_dialog?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleDialog">RoleDialog</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_image%3F-instance-method" class="signature"><strong>#role_image?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleImage">RoleImage</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_link%3F-instance-method" class="signature"><strong>#role_link?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleLink">RoleLink</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_list%3F-instance-method" class="signature"><strong>#role_list?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleList">RoleList</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_list_box%3F-instance-method" class="signature"><strong>#role_list_box?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleListBox">RoleListBox</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_list_box_option%3F-instance-method" class="signature"><strong>#role_list_box_option?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleListBoxOption">RoleListBoxOption</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_list_item%3F-instance-method" class="signature"><strong>#role_list_item?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleListItem">RoleListItem</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_menu%3F-instance-method" class="signature"><strong>#role_menu?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleMenu">RoleMenu</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_menu_bar%3F-instance-method" class="signature"><strong>#role_menu_bar?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleMenuBar">RoleMenuBar</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_menu_item%3F-instance-method" class="signature"><strong>#role_menu_item?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleMenuItem">RoleMenuItem</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_menu_item_check_box%3F-instance-method" class="signature"><strong>#role_menu_item_check_box?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleMenuItemCheckBox">RoleMenuItemCheckBox</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_menu_item_radio%3F-instance-method" class="signature"><strong>#role_menu_item_radio?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleMenuItemRadio">RoleMenuItemRadio</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_multiline_text_field%3F-instance-method" class="signature"><strong>#role_multiline_text_field?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleMultilineTextField">RoleMultilineTextField</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_panel%3F-instance-method" class="signature"><strong>#role_panel?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RolePanel">RolePanel</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_progress_indicator%3F-instance-method" class="signature"><strong>#role_progress_indicator?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleProgressIndicator">RoleProgressIndicator</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_radio_button%3F-instance-method" class="signature"><strong>#role_radio_button?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleRadioButton">RoleRadioButton</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_region%3F-instance-method" class="signature"><strong>#role_region?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleRegion">RoleRegion</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_row%3F-instance-method" class="signature"><strong>#role_row?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleRow">RoleRow</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_row_group%3F-instance-method" class="signature"><strong>#role_row_group?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleRowGroup">RoleRowGroup</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_row_header%3F-instance-method" class="signature"><strong>#role_row_header?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleRowHeader">RoleRowHeader</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_scroll_bar%3F-instance-method" class="signature"><strong>#role_scroll_bar?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleScrollBar">RoleScrollBar</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_scroll_view%3F-instance-method" class="signature"><strong>#role_scroll_view?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleScrollView">RoleScrollView</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_slider%3F-instance-method" class="signature"><strong>#role_slider?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleSlider">RoleSlider</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_spin_button%3F-instance-method" class="signature"><strong>#role_spin_button?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleSpinButton">RoleSpinButton</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_splitter%3F-instance-method" class="signature"><strong>#role_splitter?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleSplitter">RoleSplitter</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_static_text%3F-instance-method" class="signature"><strong>#role_static_text?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleStaticText">RoleStaticText</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_tab%3F-instance-method" class="signature"><strong>#role_tab?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTab">RoleTab</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_tab_bar%3F-instance-method" class="signature"><strong>#role_tab_bar?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTabBar">RoleTabBar</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_tab_panel%3F-instance-method" class="signature"><strong>#role_tab_panel?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTabPanel">RoleTabPanel</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_table%3F-instance-method" class="signature"><strong>#role_table?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTable">RoleTable</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_text_field%3F-instance-method" class="signature"><strong>#role_text_field?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTextField">RoleTextField</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_text_run%3F-instance-method" class="signature"><strong>#role_text_run?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTextRun">RoleTextRun</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_title_bar%3F-instance-method" class="signature"><strong>#role_title_bar?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTitleBar">RoleTitleBar</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_tooltip%3F-instance-method" class="signature"><strong>#role_tooltip?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTooltip">RoleTooltip</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_tree%3F-instance-method" class="signature"><strong>#role_tree?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTree">RoleTree</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_tree_item%3F-instance-method" class="signature"><strong>#role_tree_item?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTreeItem">RoleTreeItem</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_unknown%3F-instance-method" class="signature"><strong>#role_unknown?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleUnknown">RoleUnknown</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_video%3F-instance-method" class="signature"><strong>#role_video?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleVideo">RoleVideo</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role_window%3F-instance-method" class="signature"><strong>#role_window?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleWindow">RoleWindow</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="role_audio?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_audio?</strong>
+
+        <a class="method-permalink" href="#role_audio%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleAudio">RoleAudio</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_button?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_button?</strong>
+
+        <a class="method-permalink" href="#role_button%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleButton">RoleButton</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_cell?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_cell?</strong>
+
+        <a class="method-permalink" href="#role_cell%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleCell">RoleCell</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_check_box?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_check_box?</strong>
+
+        <a class="method-permalink" href="#role_check_box%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleCheckBox">RoleCheckBox</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_check_button?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_check_button?</strong>
+
+        <a class="method-permalink" href="#role_check_button%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleCheckButton">RoleCheckButton</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_color_picker?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_color_picker?</strong>
+
+        <a class="method-permalink" href="#role_color_picker%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleColorPicker">RoleColorPicker</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_column_header?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_column_header?</strong>
+
+        <a class="method-permalink" href="#role_column_header%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleColumnHeader">RoleColumnHeader</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_container?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_container?</strong>
+
+        <a class="method-permalink" href="#role_container%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleContainer">RoleContainer</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_default_button?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_default_button?</strong>
+
+        <a class="method-permalink" href="#role_default_button%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleDefaultButton">RoleDefaultButton</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_dialog?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_dialog?</strong>
+
+        <a class="method-permalink" href="#role_dialog%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleDialog">RoleDialog</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_image?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_image?</strong>
+
+        <a class="method-permalink" href="#role_image%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleImage">RoleImage</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_link?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_link?</strong>
+
+        <a class="method-permalink" href="#role_link%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleLink">RoleLink</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_list?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_list?</strong>
+
+        <a class="method-permalink" href="#role_list%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleList">RoleList</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_list_box?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_list_box?</strong>
+
+        <a class="method-permalink" href="#role_list_box%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleListBox">RoleListBox</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_list_box_option?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_list_box_option?</strong>
+
+        <a class="method-permalink" href="#role_list_box_option%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleListBoxOption">RoleListBoxOption</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_list_item?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_list_item?</strong>
+
+        <a class="method-permalink" href="#role_list_item%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleListItem">RoleListItem</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_menu?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_menu?</strong>
+
+        <a class="method-permalink" href="#role_menu%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleMenu">RoleMenu</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_menu_bar?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_menu_bar?</strong>
+
+        <a class="method-permalink" href="#role_menu_bar%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleMenuBar">RoleMenuBar</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_menu_item?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_menu_item?</strong>
+
+        <a class="method-permalink" href="#role_menu_item%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleMenuItem">RoleMenuItem</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_menu_item_check_box?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_menu_item_check_box?</strong>
+
+        <a class="method-permalink" href="#role_menu_item_check_box%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleMenuItemCheckBox">RoleMenuItemCheckBox</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_menu_item_radio?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_menu_item_radio?</strong>
+
+        <a class="method-permalink" href="#role_menu_item_radio%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleMenuItemRadio">RoleMenuItemRadio</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_multiline_text_field?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_multiline_text_field?</strong>
+
+        <a class="method-permalink" href="#role_multiline_text_field%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleMultilineTextField">RoleMultilineTextField</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_panel?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_panel?</strong>
+
+        <a class="method-permalink" href="#role_panel%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RolePanel">RolePanel</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_progress_indicator?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_progress_indicator?</strong>
+
+        <a class="method-permalink" href="#role_progress_indicator%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleProgressIndicator">RoleProgressIndicator</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_radio_button?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_radio_button?</strong>
+
+        <a class="method-permalink" href="#role_radio_button%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleRadioButton">RoleRadioButton</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_region?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_region?</strong>
+
+        <a class="method-permalink" href="#role_region%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleRegion">RoleRegion</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_row?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_row?</strong>
+
+        <a class="method-permalink" href="#role_row%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleRow">RoleRow</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_row_group?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_row_group?</strong>
+
+        <a class="method-permalink" href="#role_row_group%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleRowGroup">RoleRowGroup</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_row_header?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_row_header?</strong>
+
+        <a class="method-permalink" href="#role_row_header%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleRowHeader">RoleRowHeader</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_scroll_bar?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_scroll_bar?</strong>
+
+        <a class="method-permalink" href="#role_scroll_bar%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleScrollBar">RoleScrollBar</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_scroll_view?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_scroll_view?</strong>
+
+        <a class="method-permalink" href="#role_scroll_view%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleScrollView">RoleScrollView</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_slider?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_slider?</strong>
+
+        <a class="method-permalink" href="#role_slider%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleSlider">RoleSlider</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_spin_button?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_spin_button?</strong>
+
+        <a class="method-permalink" href="#role_spin_button%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleSpinButton">RoleSpinButton</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_splitter?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_splitter?</strong>
+
+        <a class="method-permalink" href="#role_splitter%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleSplitter">RoleSplitter</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_static_text?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_static_text?</strong>
+
+        <a class="method-permalink" href="#role_static_text%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleStaticText">RoleStaticText</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_tab?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_tab?</strong>
+
+        <a class="method-permalink" href="#role_tab%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTab">RoleTab</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_tab_bar?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_tab_bar?</strong>
+
+        <a class="method-permalink" href="#role_tab_bar%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTabBar">RoleTabBar</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_tab_panel?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_tab_panel?</strong>
+
+        <a class="method-permalink" href="#role_tab_panel%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTabPanel">RoleTabPanel</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_table?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_table?</strong>
+
+        <a class="method-permalink" href="#role_table%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTable">RoleTable</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_text_field?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_text_field?</strong>
+
+        <a class="method-permalink" href="#role_text_field%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTextField">RoleTextField</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_text_run?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_text_run?</strong>
+
+        <a class="method-permalink" href="#role_text_run%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTextRun">RoleTextRun</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_title_bar?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_title_bar?</strong>
+
+        <a class="method-permalink" href="#role_title_bar%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTitleBar">RoleTitleBar</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_tooltip?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_tooltip?</strong>
+
+        <a class="method-permalink" href="#role_tooltip%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTooltip">RoleTooltip</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_tree?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_tree?</strong>
+
+        <a class="method-permalink" href="#role_tree%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTree">RoleTree</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_tree_item?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_tree_item?</strong>
+
+        <a class="method-permalink" href="#role_tree_item%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleTreeItem">RoleTreeItem</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_unknown?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_unknown?</strong>
+
+        <a class="method-permalink" href="#role_unknown%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleUnknown">RoleUnknown</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_video?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_video?</strong>
+
+        <a class="method-permalink" href="#role_video%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleVideo">RoleVideo</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role_window?-instance-method">
+      <div class="signature">
+        
+        def <strong>role_window?</strong>
+
+        <a class="method-permalink" href="#role_window%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/DisplayServer/AccessibilityRole.html#RoleWindow">RoleWindow</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

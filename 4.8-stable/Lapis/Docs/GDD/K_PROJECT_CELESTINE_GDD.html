@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::GDD::K_PROJECT_CELESTINE_GDD - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>GDD::<wbr>K_PROJECT_CELESTINE_GDD
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="project-celestine-canonical-game-design-document" class="anchor" href="#project-celestine-canonical-game-design-document">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Project Celestine: Canonical Game Design Document</h1>
+<p>Master GDD detailing the narrative, GoldSrc-style kinematics, 4-pip stamina economy,
+the Celestine War Hammer mechanics, TrenchBroom/FuncGodot entity schemas, and Two-Tier DSL architecture.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>High Concept & Narrative Pillars</strong></td>
+      <td><code>.topic_00_high_concept</code></td>
+      <td>The myth of Menoitios and the upward odyssey through the nine shattered layers of Tartarus.</td>
+    </tr>
+    <tr>
+      <td><strong>GoldSrc Air Acceleration & Momentum Physics</strong></td>
+      <td><code>.topic_01_kinematics_and_movement</code></td>
+      <td>Deterministic vector math driving strafe-jumping, ramp surfing, and fall damage mitigation.</td>
+    </tr>
+    <tr>
+      <td><strong>Hammer Actions & The 4-Pip Stamina Economy</strong></td>
+      <td><code>.topic_02_hammer_and_stamina</code></td>
+      <td>Balanced resource allocation across dashes, uppercuts, ground slams, and chain tethers.</td>
+    </tr>
+    <tr>
+      <td><strong>Two-Tier Crystal Architecture</strong></td>
+      <td><code>.topic_03_two_tier_dsl_codex</code></td>
+      <td>Separation of pure high-throughput math structs from declarative node macros.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Canonical GDD Document</strong>: <code>docs/gdd/PROJECT_CELESTINE_GDD.md</code></li>
+<li><strong>Core Kinematics Engine</strong>: <code>src/celestine/core/kinematics.cr</code></li>
+<li><strong>Stamina Resource Manager</strong>: <code>src/celestine/core/stamina_pool.cr</code></li>
+<li><strong>Declarative DSL Builders</strong>: <code>src/celestine/dsl/builder.cr</code></li>
+<li><strong>Verification Specifications</strong>: <code>spec/celestine_spec.cr</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/gdd/k_project_celestine_gdd.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_high_concept%3ANil-class-method" class="signature"><strong>.topic_00_high_concept</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>High Concept &amp; Narrative Pillars</strong>: The myth of Menoitios and the upward odyssey through the nine shattered layers of Tartarus.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_kinematics_and_movement%3ANil-class-method" class="signature"><strong>.topic_01_kinematics_and_movement</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>GoldSrc Air Acceleration &amp; Momentum Physics</strong>: Deterministic vector math driving strafe-jumping, ramp surfing, and fall damage mitigation.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_hammer_and_stamina%3ANil-class-method" class="signature"><strong>.topic_02_hammer_and_stamina</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Hammer Actions &amp; The 4-Pip Stamina Economy</strong>: Balanced resource allocation across dashes, uppercuts, ground slams, and chain tethers.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_two_tier_dsl_codex%3ANil-class-method" class="signature"><strong>.topic_03_two_tier_dsl_codex</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Two-Tier Crystal Architecture</strong>: Separation of pure high-throughput math structs from declarative node macros.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_high_concept:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_high_concept</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_high_concept%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>High Concept &amp; Narrative Pillars</strong>: The myth of Menoitios and the upward odyssey through the nine shattered layers of Tartarus.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Protagonist: Menoitios, breaker of the Gates of Tartarus, cast into the 9th layer for 1,000 days.</li>
+<li>World state: Gods slain by liberated wraiths, leaving Tartarus as an autonomous mechanical ruin.</li>
+<li>Structure: 9 vertical biomes ascending from Layer 9 (Treachery) to Layer 1 (Limbo).</li>
+<li>Core Tool: The Celestine War Hammer with adamantine tether chain.</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_kinematics_and_movement:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_kinematics_and_movement</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_kinematics_and_movement%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>GoldSrc Air Acceleration &amp; Momentum Physics</strong>: Deterministic vector math driving strafe-jumping, ramp surfing, and fall damage mitigation.</p>
+<p>Kinematic motion calculations in Celestine execute at 60Hz and adhere to the Quake/GoldSrc vector projection:</p>
+<pre><code class="language-crystal"><span class="c"># Air acceleration step (Core Engine Tier)</span>
+current_speed <span class="o">=</span> velocity.dot(wish_dir)
+add_speed <span class="o">=</span> (<span class="t">AIR_CAP</span> <span class="o">-</span> current_speed).clamp(<span class="n">0.0_f32</span>, <span class="t">AIR_ACCEL</span> <span class="o">*</span> wish_speed <span class="o">*</span> dt)
+velocity <span class="o">+=</span> wish_dir <span class="o">*</span> add_speed</code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_hammer_and_stamina:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_hammer_and_stamina</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_hammer_and_stamina%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Hammer Actions &amp; The 4-Pip Stamina Economy</strong>: Balanced resource allocation across dashes, uppercuts, ground slams, and chain tethers.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Left-Click Ground: Standard Swing (45 dmg, projectile parry)</li>
+<li>Left-Click Airborne: Red Dash (1 pip, 22 m/s) or Blue Hyper Dash (2 pips, 34 m/s)</li>
+<li>Right-Click Ground: Seismic Bonk (25 dmg, AoE stun wave, 4 m/s upward bounce)</li>
+<li>Right-Click Airborne: Downward Hammer Throw (25-55 degree pitch, chain slingshot reel-in)</li>
+<li>Ground Contact: 100% immediate stamina refill across all 4 pips</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_two_tier_dsl_codex:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_two_tier_dsl_codex</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_two_tier_dsl_codex%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Two-Tier Crystal Architecture</strong>: Separation of pure high-throughput math structs from declarative node macros.</p>
+<pre><code class="language-crystal"><span class="k">require</span> <span class="s">&quot;celestine&quot;</span>
+
+<span class="c"># Tier 1: Pure Core Engine struct (zero GC allocations)</span>
+pool <span class="o">=</span> <span class="t">Celestine</span><span class="t">::</span><span class="t">Core</span><span class="t">::</span><span class="t">StaminaPool</span>.new
+pool.consume(<span class="n">2</span>) <span class="c"># Consumes 2 pips for blue dash</span>
+
+<span class="c"># Tier 2: Declarative DSL Builder</span>
+character <span class="o">=</span> <span class="t">Celestine</span>.character <span class="k">do</span> <span class="o">|</span>c<span class="o">|</span>
+  c.name <span class="o">=</span> <span class="s">&quot;Menoitios&quot;</span>
+  c.base_walk_speed <span class="o">=</span> <span class="n">8.0_f32</span>
+  c.wish_speed <span class="o">=</span> <span class="n">14.0_f32</span>
+  c.hammer_damage <span class="o">=</span> <span class="n">45</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

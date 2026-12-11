@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Core::StaticSignalTable - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Lapis::<wbr>Core::<wbr>StaticSignalTable
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/Core/StaticSignalTable.html">Lapis::Core::StaticSignalTable</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Zero-allocation static signal dispatch table.</p>
+<p>Stores all signal slots and listener records in pre-allocated flat <code>Slice</code>
+pools with an intrusive free-list for recycled listener records.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      lapis/core/static_signal_table.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="DEFAULT_MAX_LISTENERS">
+        <strong>DEFAULT_MAX_LISTENERS</strong> = <code><span class="n">4096</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="DEFAULT_MAX_SLOTS">
+        <strong>DEFAULT_MAX_SLOTS</strong> = <code><span class="n">1024</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FNV_OFFSET_BASIS">
+        <strong>FNV_OFFSET_BASIS</strong> = <code><span class="n">14695981039346656037_u64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FNV_PRIME">
+        <strong>FNV_PRIME</strong> = <code><span class="n">1099511628211_u64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="MAX_STACK_SNAPSHOT">
+        <strong>MAX_STACK_SNAPSHOT</strong> = <code><span class="n">64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#current%3AStaticSignalTable-class-method" class="signature"><strong>.current</strong> : StaticSignalTable</a>
+        
+          <div class="summary"><p>Alias for <code><a href="../../Lapis/Core/StaticSignalTable.html#global%3AStaticSignalTable-class-method">StaticSignalTable.global</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#global%3AStaticSignalTable-class-method" class="signature"><strong>.global</strong> : StaticSignalTable</a>
+        
+          <div class="summary"><p>Global singleton dispatch table used by Lapis <code><a href="../../Godot/TypedSignal.html">TypedSignal</a></code> and <code><a href="../../toplevel.html#signal%28name_or_decl%2C%2Aextra_types%29-macro">signal</a></code> macros.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28max_slots%3AInt32%3DDEFAULT_MAX_SLOTS%2Cmax_listeners%3AInt32%3DDEFAULT_MAX_LISTENERS%29-class-method" class="signature"><strong>.new</strong>(max_slots : Int32 = <span class="t">DEFAULT_MAX_SLOTS</span>, max_listeners : Int32 = <span class="t">DEFAULT_MAX_LISTENERS</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#combine_key%28emitter_id%3AUInt64%2Csignal_hash%3AUInt64%29%3AUInt64-class-method" class="signature"><strong>.combine_key</strong>(emitter_id : UInt64, signal_hash : UInt64) : UInt64</a>
+        
+          <div class="summary"><p>Mixes <code>(emitter_id, signal_hash)</code> into a well-distributed 64-bit probe key.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#fnv1a_64%28name%3AString%29%3AUInt64-class-method" class="signature"><strong>.fnv1a_64</strong>(name : String) : UInt64</a>
+        
+          <div class="summary"><p>Computes the 64-bit FNV-1a hash of a signal name with zero heap allocations.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hash_signal_name%28name%3AString%29%3AUInt64-class-method" class="signature"><strong>.hash_signal_name</strong>(name : String) : UInt64</a>
+        
+          <div class="summary"><p>Alias for <code><a href="../../Lapis/Core/StaticSignalTable.html#fnv1a_64%28name%3AString%29%3AUInt64-class-method">.fnv1a_64</a></code> used by synthesized <code><a href="../../toplevel.html#signal%28name_or_decl%2C%2Aextra_types%29-macro">signal</a></code> and <code><a href="../../toplevel.html#on_signal%28sig_or_target%2C%2Aargs%2Conce%3Dfalse%2C%26block%29-macro">on_signal</a></code> macros.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#next_anonymous_emitter_id%3AUInt64-class-method" class="signature"><strong>.next_anonymous_emitter_id</strong> : UInt64</a>
+        
+          <div class="summary"><p>Generates a unique monotonic emitter ID for standalone <code><a href="../../Lapis/Core/StaticSignalSlot.html">StaticSignalSlot</a></code> instances.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#reset_global%21%3AVoid-class-method" class="signature"><strong>.reset_global!</strong> : Void</a>
+        
+          <div class="summary"><p>Resets the global dispatch table state in-place without reallocating backing slices.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#active_listener_count%28emitter_id%3AUInt64%2Csignal_name%3AString%29%3AInt32-instance-method" class="signature"><strong>#active_listener_count</strong>(emitter_id : UInt64, signal_name : String) : Int32</a>
+        
+          <div class="summary"><p>Returns the number of active listeners for <code>(emitter_id, signal_name)</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#active_listener_count_by_hash%28emitter_id%3AUInt64%2Csignal_hash%3AUInt64%29%3AInt32-instance-method" class="signature"><strong>#active_listener_count_by_hash</strong>(emitter_id : UInt64, signal_hash : UInt64) : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#active_listeners%3AInt32-instance-method" class="signature"><strong>#active_listeners</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#active_slots%3AInt32-instance-method" class="signature"><strong>#active_slots</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bind%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ccallback%3AProc%28%2AT%2CR%29%2Conce%3ABool%3Dfalse%2Csubscription%3AGodot%3A%3ASignalSubscription%7CNil%3Dnil%2Cmatch_proc_pointer%3APointer%28Void%29%3DPointer%28Void%29.null%2Cmatch_closure_data%3APointer%28Void%29%3DPointer%28Void%29.null%29%3AUInt64forallT%2CR-instance-method" class="signature"><strong>#bind</strong>(emitter_id : UInt64, signal_name : String, callback : Proc(<span class="o">*</span><span class="t">T</span>, R), once : Bool = <span class="n">false</span>, subscription : Godot::SignalSubscription | Nil = <span class="n">nil</span>, match_proc_pointer : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null, match_closure_data : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null) : UInt64 forall T, R</a>
+        
+          <div class="summary"><p>Binds a compile-time typed <code>Proc(*T, R)</code> to <code>(emitter_id, signal_name)</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bind_by_hash%28emitter_id%3AUInt64%2Csignal_hash%3AUInt64%2Ccallback%3AProc%28%2AT%2CR%29%2Conce%3ABool%3Dfalse%2Csubscription%3AGodot%3A%3ASignalSubscription%7CNil%3Dnil%2Cmatch_proc_pointer%3APointer%28Void%29%3DPointer%28Void%29.null%2Cmatch_closure_data%3APointer%28Void%29%3DPointer%28Void%29.null%29%3AUInt64forallT%2CR-instance-method" class="signature"><strong>#bind_by_hash</strong>(emitter_id : UInt64, signal_hash : UInt64, callback : Proc(<span class="o">*</span><span class="t">T</span>, R), once : Bool = <span class="n">false</span>, subscription : Godot::SignalSubscription | Nil = <span class="n">nil</span>, match_proc_pointer : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null, match_closure_data : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null) : UInt64 forall T, R</a>
+        
+          <div class="summary"><p>Binds a compile-time typed <code>Proc(*T, R)</code> using a precomputed <code>signal_hash</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bind_raw%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ccallback%3AProc%28UInt64%2CPointer%28Void%29%2CInt32%2CR%29%2Conce%3ABool%3Dfalse%29%3AUInt64forallR-instance-method" class="signature"><strong>#bind_raw</strong>(emitter_id : UInt64, signal_name : String, callback : Proc(UInt64, Pointer(Void), Int32, R), once : Bool = <span class="n">false</span>) : UInt64 forall R</a>
+        
+          <div class="summary"><p>Binds a raw C-ABI / arena-staged callback <code>Proc(UInt64, Pointer(Void), Int32, R)</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clear%21%3AVoid-instance-method" class="signature"><strong>#clear!</strong> : Void</a>
+        
+          <div class="summary"><p>Resets the entire table in-place with zero heap allocations.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clear_emitter%28emitter_id%3AUInt64%29%3AInt32-instance-method" class="signature"><strong>#clear_emitter</strong>(emitter_id : UInt64) : Int32</a>
+        
+          <div class="summary"><p>Clears all signal slots and listeners associated with <code>emitter_id</code> (as emitter or receiver).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clear_signal%28emitter_id%3AUInt64%2Csignal_name%3AString%29%3AInt32-instance-method" class="signature"><strong>#clear_signal</strong>(emitter_id : UInt64, signal_name : String) : Int32</a>
+        
+          <div class="summary"><p>Clears all listeners registered for <code>(emitter_id, signal_name)</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#connect%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2Ctype1%3AT1.class%2Ctype2%3AT2.class%2Ctype3%3AT3.class%2Conce%3ABool%3Dfalse%2C%26block%3AT0%2CT1%2CT2%2CT3-%3EVoid%29%3AUInt64forallT0%2CT1%2CT2%2CT3-instance-method" class="signature"><strong>#connect</strong>(emitter_id : UInt64, signal_name : String, type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, type2 : <span class="t">T2</span>.<span class="k">class</span>, type3 : <span class="t">T3</span>.<span class="k">class</span>, once : Bool = <span class="n">false</span>, &block : T0, T1, T2, T3 -> Void) : UInt64 forall T0, T1, T2, T3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#connect%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2Ctype1%3AT1.class%2Conce%3ABool%3Dfalse%2C%26block%3AT0%2CT1-%3EVoid%29%3AUInt64forallT0%2CT1-instance-method" class="signature"><strong>#connect</strong>(emitter_id : UInt64, signal_name : String, type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, once : Bool = <span class="n">false</span>, &block : T0, T1 -> Void) : UInt64 forall T0, T1</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#connect%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2Ctype1%3AT1.class%2Ctype2%3AT2.class%2Conce%3ABool%3Dfalse%2C%26block%3AT0%2CT1%2CT2-%3EVoid%29%3AUInt64forallT0%2CT1%2CT2-instance-method" class="signature"><strong>#connect</strong>(emitter_id : UInt64, signal_name : String, type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, type2 : <span class="t">T2</span>.<span class="k">class</span>, once : Bool = <span class="n">false</span>, &block : T0, T1, T2 -> Void) : UInt64 forall T0, T1, T2</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#connect%28emitter_id%3AUInt64%2Csignal_name%3AString%2Conce%3ABool%3Dfalse%2C%26block%3A-%3EVoid%29%3AUInt64-instance-method" class="signature"><strong>#connect</strong>(emitter_id : UInt64, signal_name : String, once : Bool = <span class="n">false</span>, &block :  -> Void) : UInt64</a>
+        
+          <div class="summary"><p>Block-based typed connection helpers (0..4 arguments).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#connect%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2Conce%3ABool%3Dfalse%2C%26block%3AT0-%3EVoid%29%3AUInt64forallT0-instance-method" class="signature"><strong>#connect</strong>(emitter_id : UInt64, signal_name : String, type0 : <span class="t">T0</span>.<span class="k">class</span>, once : Bool = <span class="n">false</span>, &block : T0 -> Void) : UInt64 forall T0</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emission_count%28emitter_id%3AUInt64%2Csignal_name%3AString%29%3AUInt64-instance-method" class="signature"><strong>#emission_count</strong>(emitter_id : UInt64, signal_name : String) : UInt64</a>
+        
+          <div class="summary"><p>Returns the total number of emissions recorded for <code>(emitter_id, signal_name)</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emission_count_by_hash%28emitter_id%3AUInt64%2Csignal_hash%3AUInt64%29%3AUInt64-instance-method" class="signature"><strong>#emission_count_by_hash</strong>(emitter_id : UInt64, signal_hash : UInt64) : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emit%28emitter_id%3AUInt64%2Csignal_name%3AString%2C%2Aargs%3A%2AT%29%3AInt32forallT-instance-method" class="signature"><strong>#emit</strong>(emitter_id : UInt64, signal_name : String, *args : <span class="o">*</span><span class="t">T</span>) : Int32 forall T</a>
+        
+          <div class="summary"><p>Emits a strongly-typed signal by name with strictly ZERO GC heap allocations.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emit_by_hash%28emitter_id%3AUInt64%2Csignal_hash%3AUInt64%2C%2Aargs%3A%2AT%29%3AInt32forallT-instance-method" class="signature"><strong>#emit_by_hash</strong>(emitter_id : UInt64, signal_hash : UInt64, *args : <span class="o">*</span><span class="t">T</span>) : Int32 forall T</a>
+        
+          <div class="summary"><p>Emits a strongly-typed signal using a precomputed 64-bit <code>signal_hash</code> with strictly ZERO GC heap allocations.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emit_payload%28emitter_id%3AUInt64%2Csignal_name%3AString%2Cvalue%3AT%2Carena%3AFrameArena%3DFrameArena.current%29%3AInt32forallT-instance-method" class="signature"><strong>#emit_payload</strong>(emitter_id : UInt64, signal_name : String, value : T, arena : FrameArena = <span class="t">FrameArena</span>.current) : Int32 forall T</a>
+        
+          <div class="summary"><p>Stages <code>value : T</code> into <code><a href="../../Lapis/Core/FrameArena.html">FrameArena</a></code> (linear frame scratchpad) and dispatches both typed <code>Proc(T, Void)</code> listeners and raw <code><a href="../../Lapis/Core/RawSignalCallback.html">RawSignalCallback</a></code> listeners receiving the arena-allocated pointer and <code>sizeof(T)</code> with zero GC heap allocations.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emit_raw%28emitter_id%3AUInt64%2Csignal_name%3AString%2Cpayload_ptr%3APointer%28Void%29%3DPointer%28Void%29.null%2Cpayload_bytes%3AInt32%3D0%29%3AInt32-instance-method" class="signature"><strong>#emit_raw</strong>(emitter_id : UInt64, signal_name : String, payload_ptr : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null, payload_bytes : Int32 = <span class="n">0</span>) : Int32</a>
+        
+          <div class="summary"><p>Emits a raw pointer / byte-sized payload to all <code><a href="../../Lapis/Core/RawSignalCallback.html">RawSignalCallback</a></code> listeners registered on <code>(emitter_id, signal_name)</code> with zero GC heap allocations.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emit_standalone_zero_arg%28emitter_id%3AUInt64%2Csignal_name%3AString%29%3AInt32-instance-method" class="signature"><strong>#emit_standalone_zero_arg</strong>(emitter_id : UInt64, signal_name : String) : Int32</a>
+        
+          <div class="summary"><p>Dispatches 0-arg listeners bound directly to <code><a href="../../Lapis/Core/StaticSignalTable.html">StaticSignalTable</a></code> (without a mirroring <code><a href="../../Godot/SignalSubscription.html">SignalSubscription</a></code>) when a signal is emitted via dynamic <code><a href="../../Godot/Object.html#emit_signal%28name%3AString%29%3AVoid-instance-method">Object#emit_signal(name)</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_listeners%3F%28emitter_id%3AUInt64%2Csignal_name%3AString%29%3ABool-instance-method" class="signature"><strong>#has_listeners?</strong>(emitter_id : UInt64, signal_name : String) : Bool</a>
+        
+          <div class="summary"><p>Returns <code>true</code> if <code>(emitter_id, signal_name)</code> has at least one active listener.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#listener_capacity%3AInt32-instance-method" class="signature"><strong>#listener_capacity</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#once%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2Ctype1%3AT1.class%2Ctype2%3AT2.class%2Ctype3%3AT3.class%2C%26block%3AT0%2CT1%2CT2%2CT3-%3EVoid%29%3AUInt64forallT0%2CT1%2CT2%2CT3-instance-method" class="signature"><strong>#once</strong>(emitter_id : UInt64, signal_name : String, type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, type2 : <span class="t">T2</span>.<span class="k">class</span>, type3 : <span class="t">T3</span>.<span class="k">class</span>, &block : T0, T1, T2, T3 -> Void) : UInt64 forall T0, T1, T2, T3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#once%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2Ctype1%3AT1.class%2Ctype2%3AT2.class%2C%26block%3AT0%2CT1%2CT2-%3EVoid%29%3AUInt64forallT0%2CT1%2CT2-instance-method" class="signature"><strong>#once</strong>(emitter_id : UInt64, signal_name : String, type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, type2 : <span class="t">T2</span>.<span class="k">class</span>, &block : T0, T1, T2 -> Void) : UInt64 forall T0, T1, T2</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#once%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2Ctype1%3AT1.class%2C%26block%3AT0%2CT1-%3EVoid%29%3AUInt64forallT0%2CT1-instance-method" class="signature"><strong>#once</strong>(emitter_id : UInt64, signal_name : String, type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, &block : T0, T1 -> Void) : UInt64 forall T0, T1</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#once%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2C%26block%3AT0-%3EVoid%29%3AUInt64forallT0-instance-method" class="signature"><strong>#once</strong>(emitter_id : UInt64, signal_name : String, type0 : <span class="t">T0</span>.<span class="k">class</span>, &block : T0 -> Void) : UInt64 forall T0</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#once%28emitter_id%3AUInt64%2Csignal_name%3AString%2C%26block%3A-%3EVoid%29%3AUInt64-instance-method" class="signature"><strong>#once</strong>(emitter_id : UInt64, signal_name : String, &block :  -> Void) : UInt64</a>
+        
+          <div class="summary"><p>One-shot block connection helpers (0..4 arguments).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#slot%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ct0%3AT0.class%2Ct1%3AT1.class%2Ct2%3AT2.class%2Ct3%3AT3.class%29%3AStaticSignalSlot%28T0%2CT1%2CT2%2CT3%29forallT0%2CT1%2CT2%2CT3-instance-method" class="signature"><strong>#slot</strong>(emitter_id : UInt64, signal_name : String, t0 : <span class="t">T0</span>.<span class="k">class</span>, t1 : <span class="t">T1</span>.<span class="k">class</span>, t2 : <span class="t">T2</span>.<span class="k">class</span>, t3 : <span class="t">T3</span>.<span class="k">class</span>) : StaticSignalSlot(T0, T1, T2, T3) forall T0, T1, T2, T3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#slot%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ct0%3AT0.class%2Ct1%3AT1.class%2Ct2%3AT2.class%29%3AStaticSignalSlot%28T0%2CT1%2CT2%29forallT0%2CT1%2CT2-instance-method" class="signature"><strong>#slot</strong>(emitter_id : UInt64, signal_name : String, t0 : <span class="t">T0</span>.<span class="k">class</span>, t1 : <span class="t">T1</span>.<span class="k">class</span>, t2 : <span class="t">T2</span>.<span class="k">class</span>) : StaticSignalSlot(T0, T1, T2) forall T0, T1, T2</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#slot%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ct0%3AT0.class%2Ct1%3AT1.class%29%3AStaticSignalSlot%28T0%2CT1%29forallT0%2CT1-instance-method" class="signature"><strong>#slot</strong>(emitter_id : UInt64, signal_name : String, t0 : <span class="t">T0</span>.<span class="k">class</span>, t1 : <span class="t">T1</span>.<span class="k">class</span>) : StaticSignalSlot(T0, T1) forall T0, T1</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#slot%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ct0%3AT0.class%29%3AStaticSignalSlot%28T0%29forallT0-instance-method" class="signature"><strong>#slot</strong>(emitter_id : UInt64, signal_name : String, t0 : <span class="t">T0</span>.<span class="k">class</span>) : StaticSignalSlot(T0) forall T0</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#slot%28emitter_id%3AUInt64%2Csignal_name%3AString%29%3AStaticSignalSlot%28%29-instance-method" class="signature"><strong>#slot</strong>(emitter_id : UInt64, signal_name : String) : StaticSignalSlot()</a>
+        
+          <div class="summary"><p>Returns a typed <code><a href="../../Lapis/Core/StaticSignalSlot.html">StaticSignalSlot</a>(*T)</code> handle bound to <code>(emitter_id, signal_name)</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#slot_capacity%3AInt32-instance-method" class="signature"><strong>#slot_capacity</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#standalone_listener_count%28emitter_id%3AUInt64%2Csignal_name%3AString%29%3AInt32-instance-method" class="signature"><strong>#standalone_listener_count</strong>(emitter_id : UInt64, signal_name : String) : Int32</a>
+        
+          <div class="summary"><p>Returns the count of active listeners bound directly to <code><a href="../../Lapis/Core/StaticSignalTable.html">StaticSignalTable</a></code> without a mirroring <code><a href="../../Godot/SignalSubscription.html">Godot::SignalSubscription</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#stats%3AStaticSignalTableStats-instance-method" class="signature"><strong>#stats</strong> : StaticSignalTableStats</a>
+        
+          <div class="summary"><p>Captures a value-type telemetry snapshot of the table.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#total_emissions%3AUInt64-instance-method" class="signature"><strong>#total_emissions</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unbind%28token%3AUInt64%29%3ABool-instance-method" class="signature"><strong>#unbind</strong>(token : UInt64) : Bool</a>
+        
+          <div class="summary"><p>Unbinds a listener by its 64-bit registration token.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unbind_proc%28emitter_id%3AUInt64%2Csignal_name%3AString%2Cproc_ptr%3APointer%28Void%29%2Cclosure_ptr%3APointer%28Void%29%29%3ABool-instance-method" class="signature"><strong>#unbind_proc</strong>(emitter_id : UInt64, signal_name : String, proc_ptr : Pointer(Void), closure_ptr : Pointer(Void)) : Bool</a>
+        
+          <div class="summary"><p>Unbinds the most recently registered active listener matching <code>(proc_ptr, closure_ptr)</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unbind_proc%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ccallback%3AProc%28%2AT%2CR%29%29%3ABoolforallT%2CR-instance-method" class="signature"><strong>#unbind_proc</strong>(emitter_id : UInt64, signal_name : String, callback : Proc(<span class="o">*</span><span class="t">T</span>, R)) : Bool forall T, R</a>
+        
+          <div class="summary"><p>Unbinds the most recently registered active listener matching <code>callback</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unbind_proc_by_hash%28emitter_id%3AUInt64%2Csignal_hash%3AUInt64%2Cproc_ptr%3APointer%28Void%29%2Cclosure_ptr%3APointer%28Void%29%29%3ABool-instance-method" class="signature"><strong>#unbind_proc_by_hash</strong>(emitter_id : UInt64, signal_hash : UInt64, proc_ptr : Pointer(Void), closure_ptr : Pointer(Void)) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unbind_proc_by_hash%28emitter_id%3AUInt64%2Csignal_hash%3AUInt64%2Ccallback%3AProc%28%2AT%2CR%29%29%3ABoolforallT%2CR-instance-method" class="signature"><strong>#unbind_proc_by_hash</strong>(emitter_id : UInt64, signal_hash : UInt64, callback : Proc(<span class="o">*</span><span class="t">T</span>, R)) : Bool forall T, R</a>
+        
+          <div class="summary"><p>Unbinds the most recently registered active listener matching <code>callback</code> by precomputed hash.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unbind_subscription%28sub%3AGodot%3A%3ASignalSubscription%29%3ABool-instance-method" class="signature"><strong>#unbind_subscription</strong>(sub : Godot::SignalSubscription) : Bool</a>
+        
+          <div class="summary"><p>Unbinds any listener associated with the given <code><a href="../../Godot/SignalSubscription.html">Godot::SignalSubscription</a></code>.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="current:StaticSignalTable-class-method">
+      <div class="signature">
+        
+        def self.<strong>current</strong> : <a href="../../Lapis/Core/StaticSignalTable.html">StaticSignalTable</a>
+
+        <a class="method-permalink" href="#current%3AStaticSignalTable-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Alias for <code><a href="../../Lapis/Core/StaticSignalTable.html#global%3AStaticSignalTable-class-method">StaticSignalTable.global</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="global:StaticSignalTable-class-method">
+      <div class="signature">
+        
+        def self.<strong>global</strong> : <a href="../../Lapis/Core/StaticSignalTable.html">StaticSignalTable</a>
+
+        <a class="method-permalink" href="#global%3AStaticSignalTable-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Global singleton dispatch table used by Lapis <code><a href="../../Godot/TypedSignal.html">TypedSignal</a></code> and <code><a href="../../toplevel.html#signal%28name_or_decl%2C%2Aextra_types%29-macro">signal</a></code> macros.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(max_slots:Int32=DEFAULT_MAX_SLOTS,max_listeners:Int32=DEFAULT_MAX_LISTENERS)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(max_slots : Int32 = <span class="t">DEFAULT_MAX_SLOTS</span>, max_listeners : Int32 = <span class="t">DEFAULT_MAX_LISTENERS</span>)
+
+        <a class="method-permalink" href="#new%28max_slots%3AInt32%3DDEFAULT_MAX_SLOTS%2Cmax_listeners%3AInt32%3DDEFAULT_MAX_LISTENERS%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="combine_key(emitter_id:UInt64,signal_hash:UInt64):UInt64-class-method">
+      <div class="signature">
+        
+        def self.<strong>combine_key</strong>(emitter_id : UInt64, signal_hash : UInt64) : UInt64
+
+        <a class="method-permalink" href="#combine_key%28emitter_id%3AUInt64%2Csignal_hash%3AUInt64%29%3AUInt64-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Mixes <code>(emitter_id, signal_hash)</code> into a well-distributed 64-bit probe key.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="fnv1a_64(name:String):UInt64-class-method">
+      <div class="signature">
+        
+        def self.<strong>fnv1a_64</strong>(name : <a href="../../String.html">String</a>) : UInt64
+
+        <a class="method-permalink" href="#fnv1a_64%28name%3AString%29%3AUInt64-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Computes the 64-bit FNV-1a hash of a signal name with zero heap allocations.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hash_signal_name(name:String):UInt64-class-method">
+      <div class="signature">
+        
+        def self.<strong>hash_signal_name</strong>(name : <a href="../../String.html">String</a>) : UInt64
+
+        <a class="method-permalink" href="#hash_signal_name%28name%3AString%29%3AUInt64-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Alias for <code><a href="../../Lapis/Core/StaticSignalTable.html#fnv1a_64%28name%3AString%29%3AUInt64-class-method">.fnv1a_64</a></code> used by synthesized <code><a href="../../toplevel.html#signal%28name_or_decl%2C%2Aextra_types%29-macro">signal</a></code> and <code><a href="../../toplevel.html#on_signal%28sig_or_target%2C%2Aargs%2Conce%3Dfalse%2C%26block%29-macro">on_signal</a></code> macros.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="next_anonymous_emitter_id:UInt64-class-method">
+      <div class="signature">
+        
+        def self.<strong>next_anonymous_emitter_id</strong> : UInt64
+
+        <a class="method-permalink" href="#next_anonymous_emitter_id%3AUInt64-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Generates a unique monotonic emitter ID for standalone <code><a href="../../Lapis/Core/StaticSignalSlot.html">StaticSignalSlot</a></code> instances.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="reset_global!:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>reset_global!</strong> : Void
+
+        <a class="method-permalink" href="#reset_global%21%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resets the global dispatch table state in-place without reallocating backing slices.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="active_listener_count(emitter_id:UInt64,signal_name:String):Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>active_listener_count</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>) : Int32
+
+        <a class="method-permalink" href="#active_listener_count%28emitter_id%3AUInt64%2Csignal_name%3AString%29%3AInt32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the number of active listeners for <code>(emitter_id, signal_name)</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="active_listener_count_by_hash(emitter_id:UInt64,signal_hash:UInt64):Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>active_listener_count_by_hash</strong>(emitter_id : UInt64, signal_hash : UInt64) : Int32
+
+        <a class="method-permalink" href="#active_listener_count_by_hash%28emitter_id%3AUInt64%2Csignal_hash%3AUInt64%29%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="active_listeners:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>active_listeners</strong> : Int32
+
+        <a class="method-permalink" href="#active_listeners%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="active_slots:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>active_slots</strong> : Int32
+
+        <a class="method-permalink" href="#active_slots%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bind(emitter_id:UInt64,signal_name:String,callback:Proc(*T,R),once:Bool=false,subscription:Godot::SignalSubscription|Nil=nil,match_proc_pointer:Pointer(Void)=Pointer(Void).null,match_closure_data:Pointer(Void)=Pointer(Void).null):UInt64forallT,R-instance-method">
+      <div class="signature">
+        
+        def <strong>bind</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, callback : Proc(<span class="o">*</span><span class="t">T</span>, R), once : Bool = <span class="n">false</span>, subscription : <a href="../../Godot/SignalSubscription.html">Godot::SignalSubscription</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, match_proc_pointer : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null, match_closure_data : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null) : UInt64 forall T, R
+
+        <a class="method-permalink" href="#bind%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ccallback%3AProc%28%2AT%2CR%29%2Conce%3ABool%3Dfalse%2Csubscription%3AGodot%3A%3ASignalSubscription%7CNil%3Dnil%2Cmatch_proc_pointer%3APointer%28Void%29%3DPointer%28Void%29.null%2Cmatch_closure_data%3APointer%28Void%29%3DPointer%28Void%29.null%29%3AUInt64forallT%2CR-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Binds a compile-time typed <code>Proc(*T, R)</code> to <code>(emitter_id, signal_name)</code>.
+Returns a unique 64-bit listener token that can be passed to <code><a href="../../Lapis/Core/StaticSignalTable.html#unbind%28token%3AUInt64%29%3ABool-instance-method">#unbind</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bind_by_hash(emitter_id:UInt64,signal_hash:UInt64,callback:Proc(*T,R),once:Bool=false,subscription:Godot::SignalSubscription|Nil=nil,match_proc_pointer:Pointer(Void)=Pointer(Void).null,match_closure_data:Pointer(Void)=Pointer(Void).null):UInt64forallT,R-instance-method">
+      <div class="signature">
+        
+        def <strong>bind_by_hash</strong>(emitter_id : UInt64, signal_hash : UInt64, callback : Proc(<span class="o">*</span><span class="t">T</span>, R), once : Bool = <span class="n">false</span>, subscription : <a href="../../Godot/SignalSubscription.html">Godot::SignalSubscription</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, match_proc_pointer : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null, match_closure_data : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null) : UInt64 forall T, R
+
+        <a class="method-permalink" href="#bind_by_hash%28emitter_id%3AUInt64%2Csignal_hash%3AUInt64%2Ccallback%3AProc%28%2AT%2CR%29%2Conce%3ABool%3Dfalse%2Csubscription%3AGodot%3A%3ASignalSubscription%7CNil%3Dnil%2Cmatch_proc_pointer%3APointer%28Void%29%3DPointer%28Void%29.null%2Cmatch_closure_data%3APointer%28Void%29%3DPointer%28Void%29.null%29%3AUInt64forallT%2CR-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Binds a compile-time typed <code>Proc(*T, R)</code> using a precomputed <code>signal_hash</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bind_raw(emitter_id:UInt64,signal_name:String,callback:Proc(UInt64,Pointer(Void),Int32,R),once:Bool=false):UInt64forallR-instance-method">
+      <div class="signature">
+        
+        def <strong>bind_raw</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, callback : Proc(UInt64, Pointer(Void), Int32, R), once : Bool = <span class="n">false</span>) : UInt64 forall R
+
+        <a class="method-permalink" href="#bind_raw%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ccallback%3AProc%28UInt64%2CPointer%28Void%29%2CInt32%2CR%29%2Conce%3ABool%3Dfalse%29%3AUInt64forallR-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Binds a raw C-ABI / arena-staged callback <code>Proc(UInt64, Pointer(Void), Int32, R)</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clear!:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>clear!</strong> : Void
+
+        <a class="method-permalink" href="#clear%21%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resets the entire table in-place with zero heap allocations.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clear_emitter(emitter_id:UInt64):Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>clear_emitter</strong>(emitter_id : UInt64) : Int32
+
+        <a class="method-permalink" href="#clear_emitter%28emitter_id%3AUInt64%29%3AInt32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Clears all signal slots and listeners associated with <code>emitter_id</code> (as emitter or receiver).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clear_signal(emitter_id:UInt64,signal_name:String):Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>clear_signal</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>) : Int32
+
+        <a class="method-permalink" href="#clear_signal%28emitter_id%3AUInt64%2Csignal_name%3AString%29%3AInt32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Clears all listeners registered for <code>(emitter_id, signal_name)</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="connect(emitter_id:UInt64,signal_name:String,type0:T0.class,type1:T1.class,type2:T2.class,type3:T3.class,once:Bool=false,&amp;block:T0,T1,T2,T3-&gt;Void):UInt64forallT0,T1,T2,T3-instance-method">
+      <div class="signature">
+        
+        def <strong>connect</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, type2 : <span class="t">T2</span>.<span class="k">class</span>, type3 : <span class="t">T3</span>.<span class="k">class</span>, once : Bool = <span class="n">false</span>, &block : T0, T1, T2, T3 -> Void) : UInt64 forall T0, T1, T2, T3
+
+        <a class="method-permalink" href="#connect%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2Ctype1%3AT1.class%2Ctype2%3AT2.class%2Ctype3%3AT3.class%2Conce%3ABool%3Dfalse%2C%26block%3AT0%2CT1%2CT2%2CT3-%3EVoid%29%3AUInt64forallT0%2CT1%2CT2%2CT3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="connect(emitter_id:UInt64,signal_name:String,type0:T0.class,type1:T1.class,once:Bool=false,&amp;block:T0,T1-&gt;Void):UInt64forallT0,T1-instance-method">
+      <div class="signature">
+        
+        def <strong>connect</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, once : Bool = <span class="n">false</span>, &block : T0, T1 -> Void) : UInt64 forall T0, T1
+
+        <a class="method-permalink" href="#connect%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2Ctype1%3AT1.class%2Conce%3ABool%3Dfalse%2C%26block%3AT0%2CT1-%3EVoid%29%3AUInt64forallT0%2CT1-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="connect(emitter_id:UInt64,signal_name:String,type0:T0.class,type1:T1.class,type2:T2.class,once:Bool=false,&amp;block:T0,T1,T2-&gt;Void):UInt64forallT0,T1,T2-instance-method">
+      <div class="signature">
+        
+        def <strong>connect</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, type2 : <span class="t">T2</span>.<span class="k">class</span>, once : Bool = <span class="n">false</span>, &block : T0, T1, T2 -> Void) : UInt64 forall T0, T1, T2
+
+        <a class="method-permalink" href="#connect%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2Ctype1%3AT1.class%2Ctype2%3AT2.class%2Conce%3ABool%3Dfalse%2C%26block%3AT0%2CT1%2CT2-%3EVoid%29%3AUInt64forallT0%2CT1%2CT2-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="connect(emitter_id:UInt64,signal_name:String,once:Bool=false,&amp;block:-&gt;Void):UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>connect</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, once : Bool = <span class="n">false</span>, &block :  -> Void) : UInt64
+
+        <a class="method-permalink" href="#connect%28emitter_id%3AUInt64%2Csignal_name%3AString%2Conce%3ABool%3Dfalse%2C%26block%3A-%3EVoid%29%3AUInt64-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Block-based typed connection helpers (0..4 arguments).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="connect(emitter_id:UInt64,signal_name:String,type0:T0.class,once:Bool=false,&amp;block:T0-&gt;Void):UInt64forallT0-instance-method">
+      <div class="signature">
+        
+        def <strong>connect</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, type0 : <span class="t">T0</span>.<span class="k">class</span>, once : Bool = <span class="n">false</span>, &block : T0 -> Void) : UInt64 forall T0
+
+        <a class="method-permalink" href="#connect%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2Conce%3ABool%3Dfalse%2C%26block%3AT0-%3EVoid%29%3AUInt64forallT0-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emission_count(emitter_id:UInt64,signal_name:String):UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>emission_count</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>) : UInt64
+
+        <a class="method-permalink" href="#emission_count%28emitter_id%3AUInt64%2Csignal_name%3AString%29%3AUInt64-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the total number of emissions recorded for <code>(emitter_id, signal_name)</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emission_count_by_hash(emitter_id:UInt64,signal_hash:UInt64):UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>emission_count_by_hash</strong>(emitter_id : UInt64, signal_hash : UInt64) : UInt64
+
+        <a class="method-permalink" href="#emission_count_by_hash%28emitter_id%3AUInt64%2Csignal_hash%3AUInt64%29%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emit(emitter_id:UInt64,signal_name:String,*args:*T):Int32forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>emit</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, *args : <span class="o">*</span><span class="t">T</span>) : Int32 forall T
+
+        <a class="method-permalink" href="#emit%28emitter_id%3AUInt64%2Csignal_name%3AString%2C%2Aargs%3A%2AT%29%3AInt32forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Emits a strongly-typed signal by name with strictly ZERO GC heap allocations.
+Returns the number of active listeners invoked.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emit_by_hash(emitter_id:UInt64,signal_hash:UInt64,*args:*T):Int32forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>emit_by_hash</strong>(emitter_id : UInt64, signal_hash : UInt64, *args : <span class="o">*</span><span class="t">T</span>) : Int32 forall T
+
+        <a class="method-permalink" href="#emit_by_hash%28emitter_id%3AUInt64%2Csignal_hash%3AUInt64%2C%2Aargs%3A%2AT%29%3AInt32forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Emits a strongly-typed signal using a precomputed 64-bit <code>signal_hash</code>
+with strictly ZERO GC heap allocations.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emit_payload(emitter_id:UInt64,signal_name:String,value:T,arena:FrameArena=FrameArena.current):Int32forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>emit_payload</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, value : T, arena : <a href="../../Lapis/Core/FrameArena.html">FrameArena</a> = <span class="t">FrameArena</span>.current) : Int32 forall T
+
+        <a class="method-permalink" href="#emit_payload%28emitter_id%3AUInt64%2Csignal_name%3AString%2Cvalue%3AT%2Carena%3AFrameArena%3DFrameArena.current%29%3AInt32forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Stages <code>value : T</code> into <code><a href="../../Lapis/Core/FrameArena.html">FrameArena</a></code> (linear frame scratchpad) and dispatches
+both typed <code>Proc(T, Void)</code> listeners and raw <code><a href="../../Lapis/Core/RawSignalCallback.html">RawSignalCallback</a></code> listeners
+receiving the arena-allocated pointer and <code>sizeof(T)</code> with zero GC heap allocations.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emit_raw(emitter_id:UInt64,signal_name:String,payload_ptr:Pointer(Void)=Pointer(Void).null,payload_bytes:Int32=0):Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>emit_raw</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, payload_ptr : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null, payload_bytes : Int32 = <span class="n">0</span>) : Int32
+
+        <a class="method-permalink" href="#emit_raw%28emitter_id%3AUInt64%2Csignal_name%3AString%2Cpayload_ptr%3APointer%28Void%29%3DPointer%28Void%29.null%2Cpayload_bytes%3AInt32%3D0%29%3AInt32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Emits a raw pointer / byte-sized payload to all <code><a href="../../Lapis/Core/RawSignalCallback.html">RawSignalCallback</a></code> listeners
+registered on <code>(emitter_id, signal_name)</code> with zero GC heap allocations.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emit_standalone_zero_arg(emitter_id:UInt64,signal_name:String):Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>emit_standalone_zero_arg</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>) : Int32
+
+        <a class="method-permalink" href="#emit_standalone_zero_arg%28emitter_id%3AUInt64%2Csignal_name%3AString%29%3AInt32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Dispatches 0-arg listeners bound directly to <code><a href="../../Lapis/Core/StaticSignalTable.html">StaticSignalTable</a></code> (without a mirroring
+<code><a href="../../Godot/SignalSubscription.html">SignalSubscription</a></code>) when a signal is emitted via dynamic <code><a href="../../Godot/Object.html#emit_signal%28name%3AString%29%3AVoid-instance-method">Object#emit_signal(name)</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_listeners?(emitter_id:UInt64,signal_name:String):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_listeners?</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#has_listeners%3F%28emitter_id%3AUInt64%2Csignal_name%3AString%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if <code>(emitter_id, signal_name)</code> has at least one active listener.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="listener_capacity:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>listener_capacity</strong> : Int32
+
+        <a class="method-permalink" href="#listener_capacity%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="once(emitter_id:UInt64,signal_name:String,type0:T0.class,type1:T1.class,type2:T2.class,type3:T3.class,&amp;block:T0,T1,T2,T3-&gt;Void):UInt64forallT0,T1,T2,T3-instance-method">
+      <div class="signature">
+        
+        def <strong>once</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, type2 : <span class="t">T2</span>.<span class="k">class</span>, type3 : <span class="t">T3</span>.<span class="k">class</span>, &block : T0, T1, T2, T3 -> Void) : UInt64 forall T0, T1, T2, T3
+
+        <a class="method-permalink" href="#once%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2Ctype1%3AT1.class%2Ctype2%3AT2.class%2Ctype3%3AT3.class%2C%26block%3AT0%2CT1%2CT2%2CT3-%3EVoid%29%3AUInt64forallT0%2CT1%2CT2%2CT3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="once(emitter_id:UInt64,signal_name:String,type0:T0.class,type1:T1.class,type2:T2.class,&amp;block:T0,T1,T2-&gt;Void):UInt64forallT0,T1,T2-instance-method">
+      <div class="signature">
+        
+        def <strong>once</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, type2 : <span class="t">T2</span>.<span class="k">class</span>, &block : T0, T1, T2 -> Void) : UInt64 forall T0, T1, T2
+
+        <a class="method-permalink" href="#once%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2Ctype1%3AT1.class%2Ctype2%3AT2.class%2C%26block%3AT0%2CT1%2CT2-%3EVoid%29%3AUInt64forallT0%2CT1%2CT2-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="once(emitter_id:UInt64,signal_name:String,type0:T0.class,type1:T1.class,&amp;block:T0,T1-&gt;Void):UInt64forallT0,T1-instance-method">
+      <div class="signature">
+        
+        def <strong>once</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, &block : T0, T1 -> Void) : UInt64 forall T0, T1
+
+        <a class="method-permalink" href="#once%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2Ctype1%3AT1.class%2C%26block%3AT0%2CT1-%3EVoid%29%3AUInt64forallT0%2CT1-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="once(emitter_id:UInt64,signal_name:String,type0:T0.class,&amp;block:T0-&gt;Void):UInt64forallT0-instance-method">
+      <div class="signature">
+        
+        def <strong>once</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, type0 : <span class="t">T0</span>.<span class="k">class</span>, &block : T0 -> Void) : UInt64 forall T0
+
+        <a class="method-permalink" href="#once%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ctype0%3AT0.class%2C%26block%3AT0-%3EVoid%29%3AUInt64forallT0-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="once(emitter_id:UInt64,signal_name:String,&amp;block:-&gt;Void):UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>once</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, &block :  -> Void) : UInt64
+
+        <a class="method-permalink" href="#once%28emitter_id%3AUInt64%2Csignal_name%3AString%2C%26block%3A-%3EVoid%29%3AUInt64-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>One-shot block connection helpers (0..4 arguments).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="slot(emitter_id:UInt64,signal_name:String,t0:T0.class,t1:T1.class,t2:T2.class,t3:T3.class):StaticSignalSlot(T0,T1,T2,T3)forallT0,T1,T2,T3-instance-method">
+      <div class="signature">
+        
+        def <strong>slot</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, t0 : <span class="t">T0</span>.<span class="k">class</span>, t1 : <span class="t">T1</span>.<span class="k">class</span>, t2 : <span class="t">T2</span>.<span class="k">class</span>, t3 : <span class="t">T3</span>.<span class="k">class</span>) : <a href="../../Lapis/Core/StaticSignalSlot.html">StaticSignalSlot</a>(T0, T1, T2, T3) forall T0, T1, T2, T3
+
+        <a class="method-permalink" href="#slot%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ct0%3AT0.class%2Ct1%3AT1.class%2Ct2%3AT2.class%2Ct3%3AT3.class%29%3AStaticSignalSlot%28T0%2CT1%2CT2%2CT3%29forallT0%2CT1%2CT2%2CT3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="slot(emitter_id:UInt64,signal_name:String,t0:T0.class,t1:T1.class,t2:T2.class):StaticSignalSlot(T0,T1,T2)forallT0,T1,T2-instance-method">
+      <div class="signature">
+        
+        def <strong>slot</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, t0 : <span class="t">T0</span>.<span class="k">class</span>, t1 : <span class="t">T1</span>.<span class="k">class</span>, t2 : <span class="t">T2</span>.<span class="k">class</span>) : <a href="../../Lapis/Core/StaticSignalSlot.html">StaticSignalSlot</a>(T0, T1, T2) forall T0, T1, T2
+
+        <a class="method-permalink" href="#slot%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ct0%3AT0.class%2Ct1%3AT1.class%2Ct2%3AT2.class%29%3AStaticSignalSlot%28T0%2CT1%2CT2%29forallT0%2CT1%2CT2-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="slot(emitter_id:UInt64,signal_name:String,t0:T0.class,t1:T1.class):StaticSignalSlot(T0,T1)forallT0,T1-instance-method">
+      <div class="signature">
+        
+        def <strong>slot</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, t0 : <span class="t">T0</span>.<span class="k">class</span>, t1 : <span class="t">T1</span>.<span class="k">class</span>) : <a href="../../Lapis/Core/StaticSignalSlot.html">StaticSignalSlot</a>(T0, T1) forall T0, T1
+
+        <a class="method-permalink" href="#slot%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ct0%3AT0.class%2Ct1%3AT1.class%29%3AStaticSignalSlot%28T0%2CT1%29forallT0%2CT1-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="slot(emitter_id:UInt64,signal_name:String,t0:T0.class):StaticSignalSlot(T0)forallT0-instance-method">
+      <div class="signature">
+        
+        def <strong>slot</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, t0 : <span class="t">T0</span>.<span class="k">class</span>) : <a href="../../Lapis/Core/StaticSignalSlot.html">StaticSignalSlot</a>(T0) forall T0
+
+        <a class="method-permalink" href="#slot%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ct0%3AT0.class%29%3AStaticSignalSlot%28T0%29forallT0-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="slot(emitter_id:UInt64,signal_name:String):StaticSignalSlot()-instance-method">
+      <div class="signature">
+        
+        def <strong>slot</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>) : <a href="../../Lapis/Core/StaticSignalSlot.html">StaticSignalSlot</a>()
+
+        <a class="method-permalink" href="#slot%28emitter_id%3AUInt64%2Csignal_name%3AString%29%3AStaticSignalSlot%28%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a typed <code><a href="../../Lapis/Core/StaticSignalSlot.html">StaticSignalSlot</a>(*T)</code> handle bound to <code>(emitter_id, signal_name)</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="slot_capacity:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>slot_capacity</strong> : Int32
+
+        <a class="method-permalink" href="#slot_capacity%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="standalone_listener_count(emitter_id:UInt64,signal_name:String):Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>standalone_listener_count</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>) : Int32
+
+        <a class="method-permalink" href="#standalone_listener_count%28emitter_id%3AUInt64%2Csignal_name%3AString%29%3AInt32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the count of active listeners bound directly to <code><a href="../../Lapis/Core/StaticSignalTable.html">StaticSignalTable</a></code>
+without a mirroring <code><a href="../../Godot/SignalSubscription.html">Godot::SignalSubscription</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="stats:StaticSignalTableStats-instance-method">
+      <div class="signature">
+        
+        def <strong>stats</strong> : <a href="../../Lapis/Core/StaticSignalTableStats.html">StaticSignalTableStats</a>
+
+        <a class="method-permalink" href="#stats%3AStaticSignalTableStats-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Captures a value-type telemetry snapshot of the table.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="total_emissions:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>total_emissions</strong> : UInt64
+
+        <a class="method-permalink" href="#total_emissions%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unbind(token:UInt64):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>unbind</strong>(token : UInt64) : Bool
+
+        <a class="method-permalink" href="#unbind%28token%3AUInt64%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Unbinds a listener by its 64-bit registration token.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unbind_proc(emitter_id:UInt64,signal_name:String,proc_ptr:Pointer(Void),closure_ptr:Pointer(Void)):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>unbind_proc</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, proc_ptr : Pointer(Void), closure_ptr : Pointer(Void)) : Bool
+
+        <a class="method-permalink" href="#unbind_proc%28emitter_id%3AUInt64%2Csignal_name%3AString%2Cproc_ptr%3APointer%28Void%29%2Cclosure_ptr%3APointer%28Void%29%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Unbinds the most recently registered active listener matching <code>(proc_ptr, closure_ptr)</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unbind_proc(emitter_id:UInt64,signal_name:String,callback:Proc(*T,R)):BoolforallT,R-instance-method">
+      <div class="signature">
+        
+        def <strong>unbind_proc</strong>(emitter_id : UInt64, signal_name : <a href="../../String.html">String</a>, callback : Proc(<span class="o">*</span><span class="t">T</span>, R)) : Bool forall T, R
+
+        <a class="method-permalink" href="#unbind_proc%28emitter_id%3AUInt64%2Csignal_name%3AString%2Ccallback%3AProc%28%2AT%2CR%29%29%3ABoolforallT%2CR-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Unbinds the most recently registered active listener matching <code>callback</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unbind_proc_by_hash(emitter_id:UInt64,signal_hash:UInt64,proc_ptr:Pointer(Void),closure_ptr:Pointer(Void)):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>unbind_proc_by_hash</strong>(emitter_id : UInt64, signal_hash : UInt64, proc_ptr : Pointer(Void), closure_ptr : Pointer(Void)) : Bool
+
+        <a class="method-permalink" href="#unbind_proc_by_hash%28emitter_id%3AUInt64%2Csignal_hash%3AUInt64%2Cproc_ptr%3APointer%28Void%29%2Cclosure_ptr%3APointer%28Void%29%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unbind_proc_by_hash(emitter_id:UInt64,signal_hash:UInt64,callback:Proc(*T,R)):BoolforallT,R-instance-method">
+      <div class="signature">
+        
+        def <strong>unbind_proc_by_hash</strong>(emitter_id : UInt64, signal_hash : UInt64, callback : Proc(<span class="o">*</span><span class="t">T</span>, R)) : Bool forall T, R
+
+        <a class="method-permalink" href="#unbind_proc_by_hash%28emitter_id%3AUInt64%2Csignal_hash%3AUInt64%2Ccallback%3AProc%28%2AT%2CR%29%29%3ABoolforallT%2CR-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Unbinds the most recently registered active listener matching <code>callback</code> by precomputed hash.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unbind_subscription(sub:Godot::SignalSubscription):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>unbind_subscription</strong>(sub : <a href="../../Godot/SignalSubscription.html">Godot::SignalSubscription</a>) : Bool
+
+        <a class="method-permalink" href="#unbind_subscription%28sub%3AGodot%3A%3ASignalSubscription%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Unbinds any listener associated with the given <code><a href="../../Godot/SignalSubscription.html">Godot::SignalSubscription</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

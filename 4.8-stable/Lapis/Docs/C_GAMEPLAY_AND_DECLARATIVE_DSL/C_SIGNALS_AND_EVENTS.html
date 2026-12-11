@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::C_GAMEPLAY_AND_DECLARATIVE_DSL::C_SIGNALS_AND_EVENTS - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>C_GAMEPLAY_AND_DECLARATIVE_DSL::<wbr>C_SIGNALS_AND_EVENTS
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="signals-event-driven-architecture" class="anchor" href="#signals-event-driven-architecture">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Signals &amp; Event-Driven Architecture</h1>
+<p>Comprehensive guide to Godot's reactive event system in Crystal, covering declaration,
+emission, inter-language connections, and cooperative signal awaiting with <code><a href="../../../toplevel.html#await%28target%2Csignal_name%3Dnil%2Ctimeout_sec%3Dnil%29-macro">await</a></code>.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Signal Capabilities</strong></td>
+      <td><code>.topic_00_signal_features</code></td>
+      <td>Type-safe signal emission, reflection, and cooperative fiber suspension.</td>
+    </tr>
+    <tr>
+      <td><strong>Declaring & Emitting Signals</strong></td>
+      <td><code>.topic_01_signal_declaration</code></td>
+      <td>Declaring signals and calling generated type-safe emit methods.</td>
+    </tr>
+    <tr>
+      <td><strong>Connecting Signals in Crystal & GDScript</strong></td>
+      <td><code>.topic_02_connecting_signals</code></td>
+      <td>Subscribing to signals across Crystal nodes and GDScript scripts.</td>
+    </tr>
+    <tr>
+      <td><strong>Cooperative Signal Awaiting (await)</strong></td>
+      <td><code>.topic_03_awaiting_signals</code></td>
+      <td>Suspending gameplay fibers non-blockingly until a signal arrives or times out.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Signal Macros</strong>: <code>src/libgodot/macros/signals.cr</code></li>
+<li><strong>Live Specs</strong>: <code>spec/suites/test_signals.cr</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/c_signals_and_events.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_signal_features%3ANil-class-method" class="signature"><strong>.topic_00_signal_features</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Signal Capabilities</strong>: Type-safe signal emission, reflection, and cooperative fiber suspension.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_signal_declaration%3ANil-class-method" class="signature"><strong>.topic_01_signal_declaration</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Declaring &amp; Emitting Signals</strong>: Declaring signals and calling generated type-safe emit methods.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_connecting_signals%3ANil-class-method" class="signature"><strong>.topic_02_connecting_signals</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Connecting Signals in Crystal &amp; GDScript</strong>: Subscribing to signals across Crystal nodes and GDScript scripts.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_awaiting_signals%3ANil-class-method" class="signature"><strong>.topic_03_awaiting_signals</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Cooperative Signal Awaiting (await)</strong>: Suspending gameplay fibers non-blockingly until a signal arrives or times out.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_signal_features:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_signal_features</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_signal_features%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Signal Capabilities</strong>: Type-safe signal emission, reflection, and cooperative fiber suspension.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Declarative syntax: signal name(arg1 : Type1, arg2 : Type2)</li>
+<li>Synthesized type-safe emission helpers: emit_name(arg1, arg2)</li>
+<li>First-class signal awaiting: await(node.signal_name, timeout_sec: 5.0)</li>
+<li>Full ClassDB reflection for Godot connections dialog and GDScript interop</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_signal_declaration:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_signal_declaration</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_signal_declaration%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Declaring &amp; Emitting Signals</strong>: Declaring signals and calling generated type-safe emit methods.</p>
+<p>Declare signals using the <code><a href="../../../toplevel.html#signal%28name_or_decl%2C%2Aextra_types%29-macro">signal</a></code> macro inside any <code><a href="../../../toplevel.html#node%28decl%2C%26block%29-macro">node</a></code>:</p>
+<pre><code class="language-crystal">node <span class="t">HealthSystem</span> <span class="o">&lt;</span> <span class="t">Node</span> <span class="k">do</span>
+  <span class="c"># Signal with typed parameters</span>
+  signal health_changed(current : <span class="t">Int32</span>, max : <span class="t">Int32</span>)
+
+  <span class="c"># Parameterless signal</span>
+  signal died
+
+  property current_hp : <span class="t">Int32</span> <span class="o">=</span> <span class="n">100</span>
+  property max_hp : <span class="t">Int32</span> <span class="o">=</span> <span class="n">100</span>
+
+  <span class="k">def</span> <span class="m">take_damage</span>(amount : <span class="t">Int32</span>) : <span class="t">Void</span>
+    @current_hp <span class="o">=</span> (@current_hp <span class="o">-</span> amount).clamp(<span class="n">0</span>, @max_hp)
+
+    <span class="c"># Call ergonomic emit helper (or synthesized emit_&lt;name&gt;):</span>
+    emit(health_changed, @current_hp, @max_hp)
+
+    <span class="k">if</span> @current_hp <span class="o">&lt;=</span> <span class="n">0</span>
+      emit(died)
+    <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_connecting_signals:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_connecting_signals</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_connecting_signals%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Connecting Signals in Crystal &amp; GDScript</strong>: Subscribing to signals across Crystal nodes and GDScript scripts.</p>
+<h4><a id="connecting-in-crystal" class="anchor" href="#connecting-in-crystal">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Connecting in Crystal:</h4>
+<pre><code class="language-crystal"><span class="c"># Connect with a block directly on first-class bound signals:</span>
+player.died.connect <span class="k">do</span>
+  <span class="t">Godot</span>.print(<span class="s">&quot;Player has perished!&quot;</span>)
+<span class="k">end</span>
+
+<span class="c"># Typed signal callbacks receive arguments:</span>
+player.health_changed.connect <span class="k">do</span> <span class="o">|</span>args<span class="o">|</span>
+  <span class="t">Godot</span>.print(<span class="s">&quot;Health updated: </span><span class="i">#{</span>args[<span class="n">0</span>]<span class="i">}</span><span class="s"> / </span><span class="i">#{</span>args[<span class="n">1</span>]<span class="i">}</span><span class="s">&quot;</span>)
+<span class="k">end</span></code></pre>
+<h4><a id="connecting-in-gd-script" class="anchor" href="#connecting-in-gd-script">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Connecting in GDScript:</h4>
+<pre><code class="language-gdscript">func _ready():
+    var player = $Player
+    player.health_changed.connect(_on_health_changed)
+
+func _on_health_changed(current: int, max_hp: int):
+    print(&quot;Player health: &quot;, current, &quot;/&quot;, max_hp)</code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_awaiting_signals:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_awaiting_signals</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_awaiting_signals%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Cooperative Signal Awaiting (await)</strong>: Suspending gameplay fibers non-blockingly until a signal arrives or times out.</p>
+<p>Lapis supports first-class cooperative signal awaiting without blocking the engine main loop:</p>
+<pre><code class="language-crystal"><span class="c"># Suspend until enemy dies:</span>
+await(enemy.died)
+
+<span class="c"># Await with timeout (raises TimeoutError or returns nil):</span>
+await(boss.defeated, timeout_sec: <span class="n">10.0</span>)
+
+<span class="c"># Awaiting a timer:</span>
+timer <span class="o">=</span> get_tree.create_timer(<span class="n">2.0</span>)
+await(timer.timeout)</code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

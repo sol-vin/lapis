@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="included-modules" class="anchor" href="#included-modules">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Included Modules
+  </h2>
+  <ul class="other-types-list">
+    
+      <li class="other-type"><a href="Godot.html">Godot</a></li>
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      editor/benchmark_graph_control.cr
+    
+    <br/>
+  
+    
+      editor/compile_progress_dialog.cr
+    
+    <br/>
+  
+    
+      editor/crystal_console_dock.cr
+    
+    <br/>
+  
+    
+      editor/crystal_panel.cr
+    
+    <br/>
+  
+    
+      lapis.cr
+    
+    <br/>
+  
+    
+      lapis/core/frame_arena.cr
+    
+    <br/>
+  
+    
+      lapis/core/static_signal_table.cr
+    
+    <br/>
+  
+    
+      lapis/dsl/frame_arena_dsl.cr
+    
+    <br/>
+  
+    
+      lapis/gd_extras/match.cr
+    
+    <br/>
+  
+    
+      libgodot/benchmarks.cr
+    
+    <br/>
+  
+    
+      libgodot/debugger/agent.cr
+    
+    <br/>
+  
+    
+      libgodot/debugger/decompiler.cr
+    
+    <br/>
+  
+    
+      libgodot/debugger/plugin_forensics.cr
+    
+    <br/>
+  
+    
+      libgodot/debugger/r2_classdb_reconstructor.cr
+    
+    <br/>
+  
+    
+      libgodot/debugger/r2_godot_plugin.cr
+    
+    <br/>
+  
+    
+      libgodot/debugger/r2_godot_types.cr
+    
+    <br/>
+  
+    
+      libgodot/debugger/r2_source_indexer.cr
+    
+    <br/>
+  
+    
+      libgodot/debugger/radare_driver.cr
+    
+    <br/>
+  
+    
+      libgodot/docs.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/a_getting_started/a_installation.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/a_getting_started/b_compilation.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/a_getting_started/c_quick_start_tutorial.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/a_getting_started/d_crystal_basics_for_godot.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/a_overview.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/b_doctor.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/c_init_and_scaffold.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/d_build_and_sync.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/e_test_and_benchmarks.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/f_clean_and_maintenance.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/g_addon_and_shard_management.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/h_ide_and_lsp.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/i_packaging_and_distribution.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/j_common_pitfalls_and_faq.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/k_logging_and_telemetry.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/l_compile_flags_and_optimization.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/m_addon_store_and_security.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/a_node_dsl.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/b_exports_and_inspector.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/c_signals_and_events.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/d_low_latency_input.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/e_scene_tree_and_lifecycle.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/f_gameplay_logging_and_sensors.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/g_ergonomic_node_access.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/h_modules_and_mixins.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/i_multiplayer_and_networking.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/j_gdscript_to_crystal_cheatsheet.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/d_concurrency_and_fibers/a_fibers_and_cooperative_await.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/d_concurrency_and_fibers/b_os_threads_and_channels.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/d_concurrency_and_fibers/c_main_thread_dispatch.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/e_memory_safety_and_engine_internals/a_objectdb_and_monotonic_ids.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/e_memory_safety_and_engine_internals/b_dead_pointer_protection.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/e_memory_safety_and_engine_internals/c_boehm_gc_vs_refcounting.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/f_scripting_and_interoperability/a_first_class_crystal_scripts.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/f_scripting_and_interoperability/b_gdscript_interop.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/f_scripting_and_interoperability/c_doc_comments_and_f1_help.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/g_debugging_and_diagnostics/a_radare2_native_debugging.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/g_debugging_and_diagnostics/b_crash_handler_and_watchpoints.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/g_debugging_and_diagnostics/c_leak_and_dispatch_diagnostics.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/gdd/k_project_celestine_gdd.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/h_testing_and_benchmarks/a_testing_framework.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/h_testing_and_benchmarks/b_performance_benchmarks.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/h_testing_and_benchmarks/c_testing_architecture.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/i_architecture_and_extensions/a_dual_paradigm_model.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/i_architecture_and_extensions/b_cpp_bridge_loader.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/i_architecture_and_extensions/c_addons_and_multi_plugin_isolation.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/i_architecture_and_extensions/d_godot_version_upgrade.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/j_modern_cli_and_tui/a_interactive_command_center.cr
+    
+    <br/>
+  
+    
+      libgodot/docs/j_modern_cli_and_tui/b_tui_hub_and_specialized_views.cr
+    
+    <br/>
+  
+    
+      libgodot/editor.cr
+    
+    <br/>
+  
+    
+      libgodot/editor/action_driver.cr
+    
+    <br/>
+  
+    
+      libgodot/editor/action_driver_ipc.cr
+    
+    <br/>
+  
+    
+      libgodot/editor/action_driver_vision.cr
+    
+    <br/>
+  
+    
+      libgodot/editor/async_command_runner.cr
+    
+    <br/>
+  
+    
+      libgodot/editor/compile_progress_controller.cr
+    
+    <br/>
+  
+    
+      libgodot/editor/embedded_compiler_client.cr
+    
+    <br/>
+  
+    
+      libgodot/editor/state_preserver.cr
+    
+    <br/>
+  
+    
+      libgodot/editor/toolchain.cr
+    
+    <br/>
+  
+    
+      libgodot/editor_script_creation.cr
+    
+    <br/>
+  
+    
+      libgodot/multiplayer/harness.cr
+    
+    <br/>
+  
+    
+      libgodot/platform.cr
+    
+    <br/>
+  
+    
+      libgodot/profiler/core/probe.cr
+    
+    <br/>
+  
+    
+      libgodot/profiler/core/report.cr
+    
+    <br/>
+  
+    
+      libgodot/profiler/core/snapshot.cr
+    
+    <br/>
+  
+    
+      libgodot/profiler/dsl/builder.cr
+    
+    <br/>
+  
+    
+      libgodot/profiler/dsl/macros.cr
+    
+    <br/>
+  
+    
+      libgodot/script.cr
+    
+    <br/>
+  
+    
+      libgodot/script/highlighter.cr
+    
+    <br/>
+  
+    
+      libgodot/script/language.cr
+    
+    <br/>
+  
+    
+      libgodot/script/lsp.cr
+    
+    <br/>
+  
+    
+      libgodot/script/resource_format.cr
+    
+    <br/>
+  
+    
+      libgodot/script/script.cr
+    
+    <br/>
+  
+    
+      libgodot/script/validator.cr
+    
+    <br/>
+  
+    
+      libgodot/testing.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/cold_boot_context.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/errors.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/input_sender.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/junit_exporter.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/registry.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/scenario_step_context.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/signal_spy.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/test_case.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="VERSION">
+        <strong>VERSION</strong> = <code><span class="t">Godot</span><span class="t">::</span><span class="t">VERSION</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#android%3F%3ABool-class-method" class="signature"><strong>.android?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bind%28val%3AT%2C%26block%3AT-%3ER%29%3ARforallT%2CR-class-method" class="signature"><strong>.bind</strong>(val : T, &block : T -> R) : R forall T, R</a>
+        
+          <div class="summary"><p>Inlined binding helper for zero-allocation variable shadowing</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#desktop%3F%3ABool-class-method" class="signature"><strong>.desktop?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#frame_arena%28%26block%3ADSL%3A%3AFrameArenaBuilder-%3E_%29-class-method" class="signature"><strong>.frame_arena</strong>(&block : DSL::FrameArenaBuilder -> _)</a>
+        
+          <div class="summary"><p>Yields a declarative <code>FrameArenaBuilder</code> for the current thread's <code><a href="Lapis/FrameArena.html">FrameArena</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#frame_arena%3ACore%3A%3AFrameArena-class-method" class="signature"><strong>.frame_arena</strong> : Core::FrameArena</a>
+        
+          <div class="summary"><p>Returns the current thread's <code><a href="Lapis/Core/FrameArena.html">Lapis::Core::FrameArena</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#frame_scope%28%26block%3ACore%3A%3AFrameArena-%3E_%29-class-method" class="signature"><strong>.frame_scope</strong>(&block : Core::FrameArena -> _)</a>
+        
+          <div class="summary"><p>Executes a scoped scratchpad block on <code><a href="Lapis/Core/FrameArena.html#current%3AFrameArena-class-method">Lapis::Core::FrameArena.current</a></code>, rewinding the arena cursor to its previous mark when the block exits.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#linux%3F%3ABool-class-method" class="signature"><strong>.linux?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#macos%3F%3ABool-class-method" class="signature"><strong>.macos?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#match_cast%3F%28target%2Ctype%3AT.class%29%3AT%7CNilforallT-class-method" class="signature"><strong>.match_cast?</strong>(target, type : <span class="t">T</span>.<span class="k">class</span>) : T | Nil forall T</a>
+        
+          <div class="summary"><p>Type-safe casting helper for match expressions</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#match_cast%3F%28target%2Cother%29%3ANil-class-method" class="signature"><strong>.match_cast?</strong>(target, other) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#match_eq%3F%28target%2Cpattern%29%3ABool-class-method" class="signature"><strong>.match_eq?</strong>(target, pattern) : Bool</a>
+        
+          <div class="summary"><p>Value equality helper supporting symbol/string equivalence</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#mobile%3F%3ABool-class-method" class="signature"><strong>.mobile?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#scoped%28obj%2C%26%29-class-method" class="signature"><strong>.scoped</strong>(obj, &)</a>
+        
+          <div class="summary"><p>Scoping helper for receiver-scoped blocks</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#static_signals%28table%3ACore%3A%3AStaticSignalTable%3DCore%3A%3AStaticSignalTable.global%2C%26block%3ADSL%3A%3AStaticSignalBuilder-%3E_%29-class-method" class="signature"><strong>.static_signals</strong>(table : Core::StaticSignalTable = <span class="t">Core</span><span class="t">::</span><span class="t">StaticSignalTable</span>.global, &block : DSL::StaticSignalBuilder -> _)</a>
+        
+          <div class="summary"><p>Yields a declarative <code>StaticSignalBuilder</code> wrapping <code><a href="Lapis/Core/StaticSignalTable.html">Lapis::Core::StaticSignalTable</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#static_signals%3ACore%3A%3AStaticSignalTable-class-method" class="signature"><strong>.static_signals</strong> : Core::StaticSignalTable</a>
+        
+          <div class="summary"><p>Returns the global <code><a href="Lapis/Core/StaticSignalTable.html">Lapis::Core::StaticSignalTable</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#threads_available%3F%3ABool-class-method" class="signature"><strong>.threads_available?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tick_frame_arena%21%3ACore%3A%3AFrameArena-class-method" class="signature"><strong>.tick_frame_arena!</strong> : Core::FrameArena</a>
+        
+          <div class="summary"><p>Advances the global <code><a href="Lapis/FrameArena.html">FrameArena</a></code> tick (resets cursor to 0 and increments <code>frame_id</code>).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#wasm%3F%3ABool-class-method" class="signature"><strong>.wasm?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#web%3F%3ABool-class-method" class="signature"><strong>.web?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#windows%3F%3ABool-class-method" class="signature"><strong>.windows?</strong> : Bool</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+  <h3>Class methods inherited from module <code><a href="Godot.html">Godot</a></code></h3>
+  
+  
+    <a href="Godot.html#accessibility_server%3AAccessibilityServer-class-method" class="tooltip">
+      <span>accessibility_server : AccessibilityServer</span>
+    accessibility_server</a>, 
+    
+  
+    <a href="Godot.html#after%28delay%3A%3A%3ATime%3A%3ASpan%7CNumber%2Cnode%3AGodot%3A%3ANode%7CNil%3Dnil%2C%26block%3ATimerHandle-%3EVoid%29%3ATimerHandle-class-method" class="tooltip">
+      <span>after(delay : ::Time::Span | Number, node : Godot::Node | Nil = <span class="n">nil</span>, &block : TimerHandle -> Void) : TimerHandle</span>
+    after</a>, 
+    
+  
+    <a href="Godot.html#audio_server%3AAudioServer-class-method" class="tooltip">
+      <span>audio_server : AudioServer</span>
+    audio_server</a>, 
+    
+  
+    <a href="Godot.html#autoload%28type%3AT.class%29%3ATforallT-class-method" class="tooltip">
+      <span>autoload(type : <span class="t">T</span>.<span class="k">class</span>) : T forall T<br/>autoload(name : String) : Godot::Node | Nil</span>
+    autoload</a>, 
+    
+  
+    <a href="Godot.html#await%28target%3AGodot%3A%3AObject%2Csignal_name%3AString%2Ctimeout_sec%3AFloat64%7CNil%3Dnil%29%3AAwaitStatus%28Array%28Variant%29%29-class-method" class="tooltip">
+      <span>await(target : Godot::Object, signal_name : String, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : AwaitStatus(Array(Variant))<br/>await(target : Godot::Object, signal_name : String, timeout_sec : Number) : AwaitStatus(Array(Variant))<br/>await(signal : Godot::TypedSignal(<span class="o">*</span><span class="t">T</span>), timeout_sec : Float64 | Nil = <span class="n">nil</span>) forall T<br/>await(seconds : Number, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : AwaitStatus(Nil)<br/>await(signal : Godot::TypedSignal(<span class="o">*</span><span class="t">T</span>), timeout_sec : Number) forall T<br/>await(seconds : Number, timeout_sec : Number) : AwaitStatus(Nil)<br/>await(span : ::Time::Span, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : AwaitStatus(Nil)<br/>await(span : ::Time::Span, timeout_sec : Number) : AwaitStatus(Nil)<br/>await(signal : Godot::BoundSignal, timeout_sec : Float64 | Nil = <span class="n">nil</span>)<br/>await(signal : Godot::BoundSignal, timeout_sec : Number)<br/>await(timer : SceneTreeTimer, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : AwaitStatus(Nil)<br/>await(timer : SceneTreeTimer, timeout_sec : Number) : AwaitStatus(Nil)</span>
+    await</a>, 
+    
+  
+    <a href="Godot.html#await%21%28target%3AGodot%3A%3AObject%2Csignal_name%3AString%2Ctimeout_sec%3AFloat64%7CNil%3Dnil%29%3AArray%28Variant%29-class-method" class="tooltip">
+      <span>await!(target : Godot::Object, signal_name : String, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : Array(Variant)<br/>await!(target : Godot::Object, signal_name : String, timeout_sec : Number) : Array(Variant)<br/>await!(signal : Godot::TypedSignal(<span class="o">*</span><span class="t">T</span>), timeout_sec : Float64 | Nil = <span class="n">nil</span>) forall T<br/>await!(seconds : Number, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : Void<br/>await!(signal : Godot::TypedSignal(<span class="o">*</span><span class="t">T</span>), timeout_sec : Number) forall T<br/>await!(seconds : Number, timeout_sec : Number) : Void<br/>await!(span : ::Time::Span, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : Void<br/>await!(span : ::Time::Span, timeout_sec : Number) : Void<br/>await!(signal : Godot::BoundSignal, timeout_sec : Float64 | Nil = <span class="n">nil</span>)<br/>await!(signal : Godot::BoundSignal, timeout_sec : Number)<br/>await!(timer : SceneTreeTimer, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : Void<br/>await!(timer : SceneTreeTimer, timeout_sec : Number) : Void</span>
+    await!</a>, 
+    
+  
+    <a href="Godot.html#await%3F%28target%3AGodot%3A%3AObject%2Csignal_name%3AString%2Ctimeout_sec%3AFloat64%7CNil%3Dnil%29%3AArray%28Variant%29%7CNil-class-method" class="tooltip">
+      <span>await?(target : Godot::Object, signal_name : String, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : Array(Variant) | Nil<br/>await?(target : Godot::Object, signal_name : String, timeout_sec : Number) : Array(Variant) | Nil<br/>await?(signal : Godot::TypedSignal(<span class="o">*</span><span class="t">T</span>), timeout_sec : Float64 | Nil = <span class="n">nil</span>) forall T<br/>await?(seconds : Number, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : Bool<br/>await?(signal : Godot::TypedSignal(<span class="o">*</span><span class="t">T</span>), timeout_sec : Number) forall T<br/>await?(seconds : Number, timeout_sec : Number) : Bool<br/>await?(span : ::Time::Span, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : Bool<br/>await?(span : ::Time::Span, timeout_sec : Number) : Bool<br/>await?(signal : Godot::BoundSignal, timeout_sec : Float64 | Nil = <span class="n">nil</span>)<br/>await?(signal : Godot::BoundSignal, timeout_sec : Number)<br/>await?(timer : SceneTreeTimer, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : Bool | Nil<br/>await?(timer : SceneTreeTimer, timeout_sec : Number) : Bool | Nil</span>
+    await?</a>, 
+    
+  
+    <a href="Godot.html#awaiting_fiber_count%3AInt32-class-method" class="tooltip">
+      <span>awaiting_fiber_count : Int32</span>
+    awaiting_fiber_count</a>, 
+    
+  
+    <a href="Godot.html#awaiting_fiber_count%3D%28awaiting_fiber_count%3AInt32%29-class-method" class="tooltip">
+      <span>awaiting_fiber_count=(awaiting_fiber_count : Int32)</span>
+    awaiting_fiber_count=</a>, 
+    
+  
+    <a href="Godot.html#breakpoint%28can_continue%3ABool%3Dtrue%29%3AVoid-class-method" class="tooltip">
+      <span>breakpoint(can_continue : Bool = <span class="n">true</span>) : Void</span>
+    breakpoint</a>, 
+    
+  
+    <a href="Godot.html#camera_server%3ACameraServer-class-method" class="tooltip">
+      <span>camera_server : CameraServer</span>
+    camera_server</a>, 
+    
+  
+    <a href="Godot.html#channel%28name%3AString%29%3ALogChannel-class-method" class="tooltip">
+      <span>channel(name : String) : LogChannel</span>
+    channel</a>, 
+    
+  
+    <a href="Godot.html#class_db%3AClassDB-class-method" class="tooltip">
+      <span>class_db : ClassDB</span>
+    class_db</a>, 
+    
+  
+    <a href="Godot.html#clear_all_signal_subscriptions_on_shutdown%21%3AVoid-class-method" class="tooltip">
+      <span>clear_all_signal_subscriptions_on_shutdown! : Void</span>
+    clear_all_signal_subscriptions_on_shutdown!</a>, 
+    
+  
+    <a href="Godot.html#clear_signal_subscriptions%28target_id%3AUInt64%2Cyield_awaiters%3ABool%3Dtrue%29%3AVoid-class-method" class="tooltip">
+      <span>clear_signal_subscriptions(target_id : UInt64, yield_awaiters : Bool = <span class="n">true</span>) : Void</span>
+    clear_signal_subscriptions</a>, 
+    
+  
+    <a href="Godot.html#configure_channel%28name%3AString%2Cstatus%3AString%3D%22active%22%2Cmin_level%3ALogLevel%7CNil%3Dnil%2C%26block%3ALogChannel-%3E%29%3ALogChannel-class-method" class="tooltip">
+      <span>configure_channel(name : String, status : String = <span class="s">&quot;active&quot;</span>, min_level : LogLevel | Nil = <span class="n">nil</span>, &block : LogChannel -> ) : LogChannel</span>
+    configure_channel</a>, 
+    
+  
+    <a href="Godot.html#create%28class_name%3AString%29%3ANode%7CNil-class-method" class="tooltip">
+      <span>create(class_name : String) : Node | Nil<br/>create(type : <span class="t">T</span>.<span class="k">class</span>) : T forall T<br/>create(type : <span class="t">T</span>.<span class="k">class</span>, &block : T -> ) : T forall T<br/>create(type : <span class="t">T</span>.<span class="k">class</span>, *, for context : Godot::Object | Nil) : T forall T<br/>create(type : <span class="t">T</span>.<span class="k">class</span>, *, for context : Godot::Object | Nil, &block : T -> ) : T forall T</span>
+    create</a>, 
+    
+  
+    <a href="Godot.html#debug%28%2Aargs%29-class-method" class="tooltip">
+      <span>debug(*args)</span>
+    debug</a>, 
+    
+  
+    <a href="Godot.html#delay%28seconds%3ANumber%2Ctimeout_sec%3AFloat64%7CNil%3Dnil%29%3AAwaitStatus%28Nil%29-class-method" class="tooltip">
+      <span>delay(seconds : Number, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : AwaitStatus(Nil)<br/>delay(seconds : Number, timeout_sec : Number) : AwaitStatus(Nil)<br/>delay(span : ::Time::Span, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : AwaitStatus(Nil)<br/>delay(span : ::Time::Span, timeout_sec : Number) : AwaitStatus(Nil)</span>
+    delay</a>, 
+    
+  
+    <a href="Godot.html#delay%21%28seconds%3ANumber%2Ctimeout_sec%3AFloat64%7CNil%3Dnil%29%3AVoid-class-method" class="tooltip">
+      <span>delay!(seconds : Number, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : Void<br/>delay!(seconds : Number, timeout_sec : Number) : Void<br/>delay!(span : ::Time::Span, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : Void<br/>delay!(span : ::Time::Span, timeout_sec : Number) : Void</span>
+    delay!</a>, 
+    
+  
+    <a href="Godot.html#delay%3F%28seconds%3ANumber%2Ctimeout_sec%3AFloat64%7CNil%3Dnil%29%3ABool-class-method" class="tooltip">
+      <span>delay?(seconds : Number, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : Bool<br/>delay?(seconds : Number, timeout_sec : Number) : Bool<br/>delay?(span : ::Time::Span, timeout_sec : Float64 | Nil = <span class="n">nil</span>) : Bool<br/>delay?(span : ::Time::Span, timeout_sec : Number) : Bool</span>
+    delay?</a>, 
+    
+  
+    <a href="Godot.html#dispatch_profiler-class-method" class="tooltip">
+      <span>dispatch_profiler</span>
+    dispatch_profiler</a>, 
+    
+  
+    <a href="Godot.html#display_server%3ADisplayServer-class-method" class="tooltip">
+      <span>display_server : DisplayServer</span>
+    display_server</a>, 
+    
+  
+    <a href="Godot.html#dump_dispatch_profile%28io%3AIO%3DSTDOUT%2Ctop_n%3AInt32%3D20%29%3AVoid-class-method" class="tooltip">
+      <span>dump_dispatch_profile(io : IO = <span class="t">STDOUT</span>, top_n : Int32 = <span class="n">20</span>) : Void</span>
+    dump_dispatch_profile</a>, 
+    
+  
+    <a href="Godot.html#dump_leaks%28io%3AIO%3DSTDERR%29%3AInt32-class-method" class="tooltip">
+      <span>dump_leaks(io : IO = <span class="t">STDERR</span>) : Int32</span>
+    dump_leaks</a>, 
+    
+  
+    <a href="Godot.html#editor_hint%3F%3ABool-class-method" class="tooltip">
+      <span>editor_hint? : Bool</span>
+    editor_hint?</a>, 
+    
+  
+    <a href="Godot.html#editor_interface%3AEditorInterface-class-method" class="tooltip">
+      <span>editor_interface : EditorInterface</span>
+    editor_interface</a>, 
+    
+  
+    <a href="Godot.html#editor_text_input_focused%3F%3ABool-class-method" class="tooltip">
+      <span>editor_text_input_focused? : Bool</span>
+    editor_text_input_focused?</a>, 
+    
+  
+    <a href="Godot.html#emit%28signal%3AGodot%3A%3ATypedSignal%28%2AT%29%2C%2Aargs%3A%2AT%29%3AVoidforallT-class-method" class="tooltip">
+      <span>emit(signal : Godot::TypedSignal(<span class="o">*</span><span class="t">T</span>), *args : <span class="o">*</span><span class="t">T</span>) : Void forall T<br/>emit(signal : Godot::BoundSignal, *args) : Void</span>
+    emit</a>, 
+    
+  
+    <a href="Godot.html#engine%3AEngine-class-method" class="tooltip">
+      <span>engine : Engine</span>
+    engine</a>, 
+    
+  
+    <a href="Godot.html#engine_debugger%3AEngineDebugger-class-method" class="tooltip">
+      <span>engine_debugger : EngineDebugger</span>
+    engine_debugger</a>, 
+    
+  
+    <a href="Godot.html#engine_ready%3F%3ABool-class-method" class="tooltip">
+      <span>engine_ready? : Bool</span>
+    engine_ready?</a>, 
+    
+  
+    <a href="Godot.html#every%28interval%3A%3A%3ATime%3A%3ASpan%7CNumber%2Cnode%3AGodot%3A%3ANode%7CNil%3Dnil%2C%26block%3ATimerHandle-%3EVoid%29%3ATimerHandle-class-method" class="tooltip">
+      <span>every(interval : ::Time::Span | Number, node : Godot::Node | Nil = <span class="n">nil</span>, &block : TimerHandle -> Void) : TimerHandle</span>
+    every</a>, 
+    
+  
+    <a href="Godot.html#gd_extension_manager%3AGDExtensionManager-class-method" class="tooltip">
+      <span>gd_extension_manager : GDExtensionManager</span>
+    gd_extension_manager</a>, 
+    
+  
+    <a href="Godot.html#gd_script_language_protocol%3AGDScriptLanguageProtocol-class-method" class="tooltip">
+      <span>gd_script_language_protocol : GDScriptLanguageProtocol</span>
+    gd_script_language_protocol</a>, 
+    
+  
+    <a href="Godot.html#geometry2_d%3AGeometry2D-class-method" class="tooltip">
+      <span>geometry2_d : Geometry2D</span>
+    geometry2_d</a>, 
+    
+  
+    <a href="Godot.html#geometry3_d%3AGeometry3D-class-method" class="tooltip">
+      <span>geometry3_d : Geometry3D</span>
+    geometry3_d</a>, 
+    
+  
+    <a href="Godot.html#get_tree%3ASceneTree-class-method" class="tooltip">
+      <span>get_tree : SceneTree</span>
+    get_tree</a>, 
+    
+  
+    <a href="Godot.html#get_tree%3F%3ASceneTree%7CNil-class-method" class="tooltip">
+      <span>get_tree? : SceneTree | Nil</span>
+    get_tree?</a>, 
+    
+  
+    <a href="Godot.html#has_signal_subscribers%3F%28target_id%3AUInt64%2Csignal_name%3AString%29%3ABool-class-method" class="tooltip">
+      <span>has_signal_subscribers?(target_id : UInt64, signal_name : String) : Bool</span>
+    has_signal_subscribers?</a>, 
+    
+  
+    <a href="Godot.html#has_untyped_signal_subscribers%3F%28target_id%3AUInt64%2Csignal_name%3AString%29%3ABool-class-method" class="tooltip">
+      <span>has_untyped_signal_subscribers?(target_id : UInt64, signal_name : String) : Bool</span>
+    has_untyped_signal_subscribers?</a>, 
+    
+  
+    <a href="Godot.html#in_typed_emit%3D%28in_typed_emit%3ABool%29-class-method" class="tooltip">
+      <span>in_typed_emit=(in_typed_emit : Bool)</span>
+    in_typed_emit=</a>, 
+    
+  
+    <a href="Godot.html#in_typed_emit%3F%3ABool-class-method" class="tooltip">
+      <span>in_typed_emit? : Bool</span>
+    in_typed_emit?</a>, 
+    
+  
+    <a href="Godot.html#input%3AInput-class-method" class="tooltip">
+      <span>input : Input</span>
+    input</a>, 
+    
+  
+    <a href="Godot.html#input_map%3AInputMap-class-method" class="tooltip">
+      <span>input_map : InputMap</span>
+    input_map</a>, 
+    
+  
+    <a href="Godot.html#instantiate_scene%28path%3AString%2Ctype%3AT.class%29%3ATforallT-class-method" class="tooltip">
+      <span>instantiate_scene(path : String, type : <span class="t">T</span>.<span class="k">class</span>) : T forall T<br/>instantiate_scene(path : String) : Godot::Node</span>
+    instantiate_scene</a>, 
+    
+  
+    <a href="Godot.html#instantiate_scene%3F%28path%3AString%2Ctype%3AT.class%29%3AT%7CNilforallT-class-method" class="tooltip">
+      <span>instantiate_scene?(path : String, type : <span class="t">T</span>.<span class="k">class</span>) : T | Nil forall T<br/>instantiate_scene?(path : String) : Godot::Node | Nil</span>
+    instantiate_scene?</a>, 
+    
+  
+    <a href="Godot.html#ip%3AIP-class-method" class="tooltip">
+      <span>ip : IP</span>
+    ip</a>, 
+    
+  
+    <a href="Godot.html#java_class_wrapper%3AJavaClassWrapper-class-method" class="tooltip">
+      <span>java_class_wrapper : JavaClassWrapper</span>
+    java_class_wrapper</a>, 
+    
+  
+    <a href="Godot.html#java_script_bridge%3AJavaScriptBridge-class-method" class="tooltip">
+      <span>java_script_bridge : JavaScriptBridge</span>
+    java_script_bridge</a>, 
+    
+  
+    <a href="Godot.html#leak_tracker-class-method" class="tooltip">
+      <span>leak_tracker</span>
+    leak_tracker</a>, 
+    
+  
+    <a href="Godot.html#load%28path%3AString%2Ctype_hint%3AString%3D%22%22%2Ccache_mode%3AInt64%3D0_i64%29%3AResource-class-method" class="tooltip">
+      <span>load(path : String, type_hint : String = <span class="s">&quot;&quot;</span>, cache_mode : Int64 = <span class="n">0_i64</span>) : Resource<br/>load(path : String, type : <span class="t">T</span>.<span class="k">class</span>, type_hint : String = <span class="s">&quot;&quot;</span>, cache_mode : Int64 = <span class="n">0_i64</span>) : T forall T<br/>load(path : String, *, as type : <span class="t">T</span>.<span class="k">class</span>, type_hint : String = <span class="s">&quot;&quot;</span>, cache_mode : Int64 = <span class="n">0_i64</span>) : T forall T</span>
+    load</a>, 
+    
+  
+    <a href="Godot.html#load%3F%28path%3AString%2Ctype_hint%3AString%3D%22%22%2Ccache_mode%3AInt64%3D0_i64%29%3AResource%7CNil-class-method" class="tooltip">
+      <span>load?(path : String, type_hint : String = <span class="s">&quot;&quot;</span>, cache_mode : Int64 = <span class="n">0_i64</span>) : Resource | Nil<br/>load?(path : String, type : <span class="t">T</span>.<span class="k">class</span>, type_hint : String = <span class="s">&quot;&quot;</span>, cache_mode : Int64 = <span class="n">0_i64</span>) : T | Nil forall T</span>
+    load?</a>, 
+    
+  
+    <a href="Godot.html#load_as%28type%3AT.class%2Cpath%3AString%2Ctype_hint%3AString%3D%22%22%2Ccache_mode%3AInt64%3D0_i64%29%3ATforallT-class-method" class="tooltip">
+      <span>load_as(type : <span class="t">T</span>.<span class="k">class</span>, path : String, type_hint : String = <span class="s">&quot;&quot;</span>, cache_mode : Int64 = <span class="n">0_i64</span>) : T forall T</span>
+    load_as</a>, 
+    
+  
+    <a href="Godot.html#load_scene%28path%3AString%29%3APackedScene-class-method" class="tooltip">
+      <span>load_scene(path : String) : PackedScene</span>
+    load_scene</a>, 
+    
+  
+    <a href="Godot.html#load_scene%3F%28path%3AString%29%3APackedScene%7CNil-class-method" class="tooltip">
+      <span>load_scene?(path : String) : PackedScene | Nil</span>
+    load_scene?</a>, 
+    
+  
+    <a href="Godot.html#log_history%3AArray%28LogRecord%29-class-method" class="tooltip">
+      <span>log_history : Array(LogRecord)</span>
+    log_history</a>, 
+    
+  
+    <a href="Godot.html#logger%3ADiagnosticLogger-class-method" class="tooltip">
+      <span>logger : DiagnosticLogger</span>
+    logger</a>, 
+    
+  
+    <a href="Godot.html#marshalls%3AMarshalls-class-method" class="tooltip">
+      <span>marshalls : Marshalls</span>
+    marshalls</a>, 
+    
+  
+    <a href="Godot.html#native_menu%3ANativeMenu-class-method" class="tooltip">
+      <span>native_menu : NativeMenu</span>
+    native_menu</a>, 
+    
+  
+    <a href="Godot.html#navigation_mesh_generator%3ANavigationMeshGenerator-class-method" class="tooltip">
+      <span>navigation_mesh_generator : NavigationMeshGenerator</span>
+    navigation_mesh_generator</a>, 
+    
+  
+    <a href="Godot.html#navigation_server2_d%3ANavigationServer2D-class-method" class="tooltip">
+      <span>navigation_server2_d : NavigationServer2D</span>
+    navigation_server2_d</a>, 
+    
+  
+    <a href="Godot.html#navigation_server2_d_manager%3ANavigationServer2DManager-class-method" class="tooltip">
+      <span>navigation_server2_d_manager : NavigationServer2DManager</span>
+    navigation_server2_d_manager</a>, 
+    
+  
+    <a href="Godot.html#navigation_server3_d%3ANavigationServer3D-class-method" class="tooltip">
+      <span>navigation_server3_d : NavigationServer3D</span>
+    navigation_server3_d</a>, 
+    
+  
+    <a href="Godot.html#navigation_server3_d_manager%3ANavigationServer3DManager-class-method" class="tooltip">
+      <span>navigation_server3_d_manager : NavigationServer3DManager</span>
+    navigation_server3_d_manager</a>, 
+    
+  
+    <a href="Godot.html#next_frame%28timeout_sec%3AFloat64%7CNil%3D5.0%29%3AVoid-class-method" class="tooltip">
+      <span>next_frame(timeout_sec : Float64 | Nil = <span class="n">5.0</span>) : Void</span>
+    next_frame</a>, 
+    
+  
+    <a href="Godot.html#notify_object_queued_for_deletion%28target_id%3AUInt64%2Cyield_awaiters%3ABool%3Dtrue%29%3AVoid-class-method" class="tooltip">
+      <span>notify_object_queued_for_deletion(target_id : UInt64, yield_awaiters : Bool = <span class="n">true</span>) : Void</span>
+    notify_object_queued_for_deletion</a>, 
+    
+  
+    <a href="Godot.html#notify_signal%28target_id%3AUInt64%2Csignal_name%3AString%2Cargs%3AArray%28Variant%29%3DEMPTY_VARIANT_ARGS%29%3AVoid-class-method" class="tooltip">
+      <span>notify_signal(target_id : UInt64, signal_name : String, args : Array(Variant) = <span class="t">EMPTY_VARIANT_ARGS</span>) : Void</span>
+    notify_signal</a>, 
+    
+  
+    <a href="Godot.html#notify_untyped_signal%28target_id%3AUInt64%2Csignal_name%3AString%2Cargs%3AArray%28Variant%29%3DEMPTY_VARIANT_ARGS%29%3AVoid-class-method" class="tooltip">
+      <span>notify_untyped_signal(target_id : UInt64, signal_name : String, args : Array(Variant) = <span class="t">EMPTY_VARIANT_ARGS</span>) : Void</span>
+    notify_untyped_signal</a>, 
+    
+  
+    <a href="Godot.html#on_main_thread%28%26block%3A-%3EVoid%29%3AVoid-class-method" class="tooltip">
+      <span>on_main_thread(&block :  -> Void) : Void</span>
+    on_main_thread</a>, 
+    
+  
+    <a href="Godot.html#os%3AOS-class-method" class="tooltip">
+      <span>os : OS</span>
+    os</a>, 
+    
+  
+    <a href="Godot.html#performance%3APerformance-class-method" class="tooltip">
+      <span>performance : Performance</span>
+    performance</a>, 
+    
+  
+    <a href="Godot.html#physics_frame%28timeout_sec%3AFloat64%7CNil%3D5.0%29%3AVoid-class-method" class="tooltip">
+      <span>physics_frame(timeout_sec : Float64 | Nil = <span class="n">5.0</span>) : Void</span>
+    physics_frame</a>, 
+    
+  
+    <a href="Godot.html#physics_frame_count%3AInt64-class-method" class="tooltip">
+      <span>physics_frame_count : Int64</span>
+    physics_frame_count</a>, 
+    
+  
+    <a href="Godot.html#physics_server2_d%3APhysicsServer2D-class-method" class="tooltip">
+      <span>physics_server2_d : PhysicsServer2D</span>
+    physics_server2_d</a>, 
+    
+  
+    <a href="Godot.html#physics_server2_d_manager%3APhysicsServer2DManager-class-method" class="tooltip">
+      <span>physics_server2_d_manager : PhysicsServer2DManager</span>
+    physics_server2_d_manager</a>, 
+    
+  
+    <a href="Godot.html#physics_server3_d%3APhysicsServer3D-class-method" class="tooltip">
+      <span>physics_server3_d : PhysicsServer3D</span>
+    physics_server3_d</a>, 
+    
+  
+    <a href="Godot.html#physics_server3_d_manager%3APhysicsServer3DManager-class-method" class="tooltip">
+      <span>physics_server3_d_manager : PhysicsServer3DManager</span>
+    physics_server3_d_manager</a>, 
+    
+  
+    <a href="Godot.html#preload%28path%3AString%2Castype%3AT.class%29%3ATforallT-class-method" class="tooltip">
+      <span>preload(path : String, as type : <span class="t">T</span>.<span class="k">class</span>) : T forall T<br/>preload(path : String) : Resource</span>
+    preload</a>, 
+    
+  
+    <a href="Godot.html#preload%3F%28path%3AString%2Castype%3AT.class%29%3AT%7CNilforallT-class-method" class="tooltip">
+      <span>preload?(path : String, as type : <span class="t">T</span>.<span class="k">class</span>) : T | Nil forall T<br/>preload?(path : String) : Resource | Nil</span>
+    preload?</a>, 
+    
+  
+    <a href="Godot.html#print%28%2Aargs%29-class-method" class="tooltip">
+      <span>print(*args)</span>
+    print</a>, 
+    
+  
+    <a href="Godot.html#print_error%28msg%3AString%2Cfunc%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-class-method" class="tooltip">
+      <span>print_error(msg : String, func : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</span>
+    print_error</a>, 
+    
+  
+    <a href="Godot.html#print_verbose%28%2Aargs%29-class-method" class="tooltip">
+      <span>print_verbose(*args)</span>
+    print_verbose</a>, 
+    
+  
+    <a href="Godot.html#print_warning%28msg%3AString%2Cfunc%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-class-method" class="tooltip">
+      <span>print_warning(msg : String, func : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</span>
+    print_warning</a>, 
+    
+  
+    <a href="Godot.html#printerr%28%2Aargs%29-class-method" class="tooltip">
+      <span>printerr(*args)</span>
+    printerr</a>, 
+    
+  
+    <a href="Godot.html#process_frame_count%3AInt64-class-method" class="tooltip">
+      <span>process_frame_count : Int64</span>
+    process_frame_count</a>, 
+    
+  
+    <a href="Godot.html#project_settings%3AProjectSettings-class-method" class="tooltip">
+      <span>project_settings : ProjectSettings</span>
+    project_settings</a>, 
+    
+  
+    <a href="Godot.html#pump_awaiting_fibers_once_per_frame%21%3AVoid-class-method" class="tooltip">
+      <span>pump_awaiting_fibers_once_per_frame! : Void</span>
+    pump_awaiting_fibers_once_per_frame!</a>, 
+    
+  
+    <a href="Godot.html#register_filter%28name%3AString%2C%26block%3ALogFilterProc%29%3AVoid-class-method" class="tooltip">
+      <span>register_filter(name : String, &block : LogFilterProc) : Void</span>
+    register_filter</a>, 
+    
+  
+    <a href="Godot.html#rendering_server%3ARenderingServer-class-method" class="tooltip">
+      <span>rendering_server : RenderingServer</span>
+    rendering_server</a>, 
+    
+  
+    <a href="Godot.html#resolve_path%28path%3AString%29%3AString-class-method" class="tooltip">
+      <span>resolve_path(path : String) : String</span>
+    resolve_path</a>, 
+    
+  
+    <a href="Godot.html#resource_loader%3AResourceLoader-class-method" class="tooltip">
+      <span>resource_loader : ResourceLoader</span>
+    resource_loader</a>, 
+    
+  
+    <a href="Godot.html#resource_saver%3AResourceSaver-class-method" class="tooltip">
+      <span>resource_saver : ResourceSaver</span>
+    resource_saver</a>, 
+    
+  
+    <a href="Godot.html#resource_uid%3AResourceUID-class-method" class="tooltip">
+      <span>resource_uid : ResourceUID</span>
+    resource_uid</a>, 
+    
+  
+    <a href="Godot.html#signal_spy-class-method" class="tooltip">
+      <span>signal_spy</span>
+    signal_spy</a>, 
+    
+  
+    <a href="Godot.html#signal_subs-class-method" class="tooltip">
+      <span>signal_subs</span>
+    signal_subs</a>, 
+    
+  
+    <a href="Godot.html#signal_subs_mutex-class-method" class="tooltip">
+      <span>signal_subs_mutex</span>
+    signal_subs_mutex</a>, 
+    
+  
+    <a href="Godot.html#spawn%28%26block%3A-%3EVoid%29%3AFiber-class-method" class="tooltip">
+      <span>spawn(&block :  -> Void) : Fiber</span>
+    spawn</a>, 
+    
+  
+    <a href="Godot.html#subscribe_signal%28target_id%3AUInt64%2Csignal_name%3AString%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscription-class-method" class="tooltip">
+      <span>subscribe_signal(target_id : UInt64, signal_name : String, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, callback : Proc(Array(Variant), Void) | Nil = <span class="n">nil</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>) : SignalSubscription</span>
+    subscribe_signal</a>, 
+    
+  
+    <a href="Godot.html#text_server_manager%3ATextServerManager-class-method" class="tooltip">
+      <span>text_server_manager : TextServerManager</span>
+    text_server_manager</a>, 
+    
+  
+    <a href="Godot.html#texture_streaming%3ATextureStreaming-class-method" class="tooltip">
+      <span>texture_streaming : TextureStreaming</span>
+    texture_streaming</a>, 
+    
+  
+    <a href="Godot.html#theme_db%3AThemeDB-class-method" class="tooltip">
+      <span>theme_db : ThemeDB</span>
+    theme_db</a>, 
+    
+  
+    <a href="Godot.html#time%3ATime-class-method" class="tooltip">
+      <span>time : Time</span>
+    time</a>, 
+    
+  
+    <a href="Godot.html#to_godot_res_path%28path%3AString%29%3AString-class-method" class="tooltip">
+      <span>to_godot_res_path(path : String) : String</span>
+    to_godot_res_path</a>, 
+    
+  
+    <a href="Godot.html#tombstone_tracker-class-method" class="tooltip">
+      <span>tombstone_tracker</span>
+    tombstone_tracker</a>, 
+    
+  
+    <a href="Godot.html#translation_server%3ATranslationServer-class-method" class="tooltip">
+      <span>translation_server : TranslationServer</span>
+    translation_server</a>, 
+    
+  
+    <a href="Godot.html#unsubscribe_signal%28sub%3ASignalSubscription%29%3AVoid-class-method" class="tooltip">
+      <span>unsubscribe_signal(sub : SignalSubscription) : Void</span>
+    unsubscribe_signal</a>, 
+    
+  
+    <a href="Godot.html#verbose%3F%3ABool-class-method" class="tooltip">
+      <span>verbose? : Bool</span>
+    verbose?</a>, 
+    
+  
+    <a href="Godot.html#wake_freed_awaiters%21%3AVoid-class-method" class="tooltip">
+      <span>wake_freed_awaiters! : Void</span>
+    wake_freed_awaiters!</a>, 
+    
+  
+    <a href="Godot.html#worker_thread_pool%3AWorkerThreadPool-class-method" class="tooltip">
+      <span>worker_thread_pool : WorkerThreadPool</span>
+    worker_thread_pool</a>, 
+    
+  
+    <a href="Godot.html#xr_server%3AXRServer-class-method" class="tooltip">
+      <span>xr_server : XRServer</span>
+    xr_server</a>
+    
+  
+
+
+      
+
+  <h3>Macros inherited from module <code><a href="Godot.html">Godot</a></code></h3>
+  
+  
+    <a href="Godot.html#define_log_filter%28name%2Ctag%3Dnil%2Cname_tag%3Dnil%2Ccolor%3Dnil%2Cansi%3Dnil%2Clevel%3Dnil%29-macro" class="tooltip">
+      <span>define_log_filter(name, tag = <span class="n">nil</span>, name_tag = <span class="n">nil</span>, color = <span class="n">nil</span>, ansi = <span class="n">nil</span>, level = <span class="n">nil</span>)</span>
+    define_log_filter</a>, 
+    
+  
+    <a href="Godot.html#define_log_filters%28%26block%29-macro" class="tooltip">
+      <span>define_log_filters(&block)</span>
+    define_log_filters</a>, 
+    
+  
+    <a href="Godot.html#define_packed_array%28name%2Celem_type%2Cdefault_val%2Cvtype%29-macro" class="tooltip">
+      <span>define_packed_array(name, elem_type, default_val, vtype)</span>
+    define_packed_array</a>, 
+    
+  
+    <a href="Godot.html#log%28level%2C%2Aargs%2C%2A%2Akwargs%29-macro" class="tooltip">
+      <span>log(level, *args, **kwargs)</span>
+    log</a>, 
+    
+  
+    <a href="Godot.html#log_channel%28channel%2Clevel%2Cmessage%2C%2A%2Akwargs%29-macro" class="tooltip">
+      <span>log_channel(channel, level, message, **kwargs)</span>
+    log_channel</a>, 
+    
+  
+    <a href="Godot.html#log_debug%28category%2Cmessage%3Dnil%2C%2A%2Akwargs%29-macro" class="tooltip">
+      <span>log_debug(category, message = <span class="n">nil</span>, **kwargs)</span>
+    log_debug</a>, 
+    
+  
+    <a href="Godot.html#log_error%28category%2Cmessage%3Dnil%2C%2A%2Akwargs%29-macro" class="tooltip">
+      <span>log_error(category, message = <span class="n">nil</span>, **kwargs)</span>
+    log_error</a>, 
+    
+  
+    <a href="Godot.html#log_filter%28name%2Ctag%3Dnil%2Cname_tag%3Dnil%2Ccolor%3Dnil%2Cansi%3Dnil%2Clevel%3Dnil%29-macro" class="tooltip">
+      <span>log_filter(name, tag = <span class="n">nil</span>, name_tag = <span class="n">nil</span>, color = <span class="n">nil</span>, ansi = <span class="n">nil</span>, level = <span class="n">nil</span>)</span>
+    log_filter</a>, 
+    
+  
+    <a href="Godot.html#log_info%28category%2Cmessage%3Dnil%2C%2A%2Akwargs%29-macro" class="tooltip">
+      <span>log_info(category, message = <span class="n">nil</span>, **kwargs)</span>
+    log_info</a>, 
+    
+  
+    <a href="Godot.html#log_internal%28category%2Cmessage%3Dnil%2C%2A%2Akwargs%29-macro" class="tooltip">
+      <span>log_internal(category, message = <span class="n">nil</span>, **kwargs)</span>
+    log_internal</a>, 
+    
+  
+    <a href="Godot.html#log_public%28level%2Ccategory%2Cmessage%2C%2A%2Akwargs%29-macro" class="tooltip">
+      <span>log_public(level, category, message, **kwargs)</span>
+    log_public</a>, 
+    
+  
+    <a href="Godot.html#log_public_error%28category%2Cmessage%3Dnil%2C%2A%2Akwargs%29-macro" class="tooltip">
+      <span>log_public_error(category, message = <span class="n">nil</span>, **kwargs)</span>
+    log_public_error</a>, 
+    
+  
+    <a href="Godot.html#log_public_info%28category%2Cmessage%3Dnil%2C%2A%2Akwargs%29-macro" class="tooltip">
+      <span>log_public_info(category, message = <span class="n">nil</span>, **kwargs)</span>
+    log_public_info</a>, 
+    
+  
+    <a href="Godot.html#log_public_warn%28category%2Cmessage%3Dnil%2C%2A%2Akwargs%29-macro" class="tooltip">
+      <span>log_public_warn(category, message = <span class="n">nil</span>, **kwargs)</span>
+    log_public_warn</a>, 
+    
+  
+    <a href="Godot.html#log_secret%28level%2Ccategory%2Cmessage%2C%2A%2Akwargs%29-macro" class="tooltip">
+      <span>log_secret(level, category, message, **kwargs)</span>
+    log_secret</a>, 
+    
+  
+    <a href="Godot.html#log_trace%28category%2Cmessage%3Dnil%2C%2A%2Akwargs%29-macro" class="tooltip">
+      <span>log_trace(category, message = <span class="n">nil</span>, **kwargs)</span>
+    log_trace</a>, 
+    
+  
+    <a href="Godot.html#log_warn%28category%2Cmessage%3Dnil%2C%2A%2Akwargs%29-macro" class="tooltip">
+      <span>log_warn(category, message = <span class="n">nil</span>, **kwargs)</span>
+    log_warn</a>
+    
+  
+
+
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="android?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>android?</strong> : Bool
+
+        <a class="method-permalink" href="#android%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bind(val:T,&amp;block:T-&gt;R):RforallT,R-class-method">
+      <div class="signature">
+        
+        def self.<strong>bind</strong>(val : T, &block : T -> R) : R forall T, R
+
+        <a class="method-permalink" href="#bind%28val%3AT%2C%26block%3AT-%3ER%29%3ARforallT%2CR-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Inlined binding helper for zero-allocation variable shadowing</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="desktop?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>desktop?</strong> : Bool
+
+        <a class="method-permalink" href="#desktop%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="frame_arena(&amp;block:DSL::FrameArenaBuilder-&gt;_)-class-method">
+      <div class="signature">
+        
+        def self.<strong>frame_arena</strong>(&block : <a href="Lapis/DSL/FrameArenaBuilder.html">DSL::FrameArenaBuilder</a> -> _)
+
+        <a class="method-permalink" href="#frame_arena%28%26block%3ADSL%3A%3AFrameArenaBuilder-%3E_%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Yields a declarative <code>FrameArenaBuilder</code> for the current thread's <code><a href="Lapis/FrameArena.html">FrameArena</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="frame_arena:Core::FrameArena-class-method">
+      <div class="signature">
+        
+        def self.<strong>frame_arena</strong> : <a href="Lapis/Core/FrameArena.html">Core::FrameArena</a>
+
+        <a class="method-permalink" href="#frame_arena%3ACore%3A%3AFrameArena-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the current thread's <code><a href="Lapis/Core/FrameArena.html">Lapis::Core::FrameArena</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="frame_scope(&amp;block:Core::FrameArena-&gt;_)-class-method">
+      <div class="signature">
+        
+        def self.<strong>frame_scope</strong>(&block : <a href="Lapis/Core/FrameArena.html">Core::FrameArena</a> -> _)
+
+        <a class="method-permalink" href="#frame_scope%28%26block%3ACore%3A%3AFrameArena-%3E_%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Executes a scoped scratchpad block on <code><a href="Lapis/Core/FrameArena.html#current%3AFrameArena-class-method">Lapis::Core::FrameArena.current</a></code>,
+rewinding the arena cursor to its previous mark when the block exits.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="linux?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>linux?</strong> : Bool
+
+        <a class="method-permalink" href="#linux%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="macos?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>macos?</strong> : Bool
+
+        <a class="method-permalink" href="#macos%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="match_cast?(target,type:T.class):T|NilforallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>match_cast?</strong>(target, type : <span class="t">T</span>.<span class="k">class</span>) : T | <a href="Nil.html">Nil</a> forall T
+
+        <a class="method-permalink" href="#match_cast%3F%28target%2Ctype%3AT.class%29%3AT%7CNilforallT-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Type-safe casting helper for match expressions</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="match_cast?(target,other):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>match_cast?</strong>(target, other) : <a href="Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#match_cast%3F%28target%2Cother%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="match_eq?(target,pattern):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>match_eq?</strong>(target, pattern) : Bool
+
+        <a class="method-permalink" href="#match_eq%3F%28target%2Cpattern%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Value equality helper supporting symbol/string equivalence</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="mobile?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>mobile?</strong> : Bool
+
+        <a class="method-permalink" href="#mobile%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="scoped(obj,&amp;)-class-method">
+      <div class="signature">
+        
+        def self.<strong>scoped</strong>(obj, &)
+
+        <a class="method-permalink" href="#scoped%28obj%2C%26%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Scoping helper for receiver-scoped blocks</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="static_signals(table:Core::StaticSignalTable=Core::StaticSignalTable.global,&amp;block:DSL::StaticSignalBuilder-&gt;_)-class-method">
+      <div class="signature">
+        
+        def self.<strong>static_signals</strong>(table : <a href="Lapis/Core/StaticSignalTable.html">Core::StaticSignalTable</a> = <span class="t">Core</span><span class="t">::</span><span class="t">StaticSignalTable</span>.global, &block : <a href="Lapis/DSL/StaticSignalBuilder.html">DSL::StaticSignalBuilder</a> -> _)
+
+        <a class="method-permalink" href="#static_signals%28table%3ACore%3A%3AStaticSignalTable%3DCore%3A%3AStaticSignalTable.global%2C%26block%3ADSL%3A%3AStaticSignalBuilder-%3E_%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Yields a declarative <code>StaticSignalBuilder</code> wrapping <code><a href="Lapis/Core/StaticSignalTable.html">Lapis::Core::StaticSignalTable</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="static_signals:Core::StaticSignalTable-class-method">
+      <div class="signature">
+        
+        def self.<strong>static_signals</strong> : <a href="Lapis/Core/StaticSignalTable.html">Core::StaticSignalTable</a>
+
+        <a class="method-permalink" href="#static_signals%3ACore%3A%3AStaticSignalTable-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the global <code><a href="Lapis/Core/StaticSignalTable.html">Lapis::Core::StaticSignalTable</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="threads_available?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>threads_available?</strong> : Bool
+
+        <a class="method-permalink" href="#threads_available%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tick_frame_arena!:Core::FrameArena-class-method">
+      <div class="signature">
+        
+        def self.<strong>tick_frame_arena!</strong> : <a href="Lapis/Core/FrameArena.html">Core::FrameArena</a>
+
+        <a class="method-permalink" href="#tick_frame_arena%21%3ACore%3A%3AFrameArena-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Advances the global <code><a href="Lapis/FrameArena.html">FrameArena</a></code> tick (resets cursor to 0 and increments <code>frame_id</code>).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="wasm?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>wasm?</strong> : Bool
+
+        <a class="method-permalink" href="#wasm%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="web?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>web?</strong> : Bool
+
+        <a class="method-permalink" href="#web%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="windows?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>windows?</strong> : Bool
+
+        <a class="method-permalink" href="#windows%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

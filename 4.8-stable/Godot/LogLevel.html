@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::LogLevel - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>LogLevel
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p><strong>LogLevel</strong>: Unified typed enum containing core severity levels and user-defined log categories.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/logging/filter.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="Off">
+        <strong>Off</strong> = <code><span class="n">0_u8</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Error">
+        <strong>Error</strong> = <code><span class="n">1_u8</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Warn">
+        <strong>Warn</strong> = <code><span class="n">2_u8</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Info">
+        <strong>Info</strong> = <code><span class="n">3_u8</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Debug">
+        <strong>Debug</strong> = <code><span class="n">4_u8</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Trace">
+        <strong>Trace</strong> = <code><span class="n">5_u8</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Internal">
+        <strong>Internal</strong> = <code><span class="n">6_u8</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#all_name_tags%3AArray%28String%29-class-method" class="signature"><strong>.all_name_tags</strong> : Array(String)</a>
+        
+          <div class="summary"><p>Returns all registered clean uppercase name tags</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#all_tags%3AArray%28String%29-class-method" class="signature"><strong>.all_tags</strong> : Array(String)</a>
+        
+          <div class="summary"><p>Returns all registered bracketed tag strings</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_line%28line%3AString%2Cdefault%3ALogLevel%7CNil%3Dnil%29%3ALogLevel%7CNil-class-method" class="signature"><strong>.from_line</strong>(line : String, default : LogLevel | Nil = <span class="n">nil</span>) : LogLevel | Nil</a>
+        
+          <div class="summary"><p>Scans a raw log line string and extracts the matching enum category if present.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#parse%3F%28str%3AString%29%3ALogLevel%7CNil-class-method" class="signature"><strong>.parse?</strong>(str : String) : LogLevel | Nil</a>
+        
+          <div class="summary"><p>Case-insensitive parser supporting names, tags, numbers, and aliases</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#%3C%28other%3ALogLevel%29%3ABool-instance-method" class="signature"><strong>#<</strong>(other : LogLevel) : Bool</a>
+        
+          <div class="summary"><p>Compares this object to <em>other</em> based on the receiver’s <code>&lt;=&gt;</code> method, returning <code>true</code> if it returns a negative number.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3C%3D%28other%3ALogLevel%29%3ABool-instance-method" class="signature"><strong>#<=</strong>(other : LogLevel) : Bool</a>
+        
+          <div class="summary"><p>Compares this object to <em>other</em> based on the receiver’s <code>&lt;=&gt;</code> method, returning <code>true</code> if it returns a value equal or less then <code>0</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3C%3D%3E%28other%3ALogLevel%29%3AInt32-instance-method" class="signature"><strong>#<=></strong>(other : LogLevel) : Int32</a>
+        
+          <div class="summary"><p>The comparison operator.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3E%28other%3ALogLevel%29%3ABool-instance-method" class="signature"><strong>#></strong>(other : LogLevel) : Bool</a>
+        
+          <div class="summary"><p>Compares this object to <em>other</em> based on the receiver’s <code>&lt;=&gt;</code> method, returning <code>true</code> if it returns a value greater then <code>0</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3E%3D%28other%3ALogLevel%29%3ABool-instance-method" class="signature"><strong>#>=</strong>(other : LogLevel) : Bool</a>
+        
+          <div class="summary"><p>Compares this object to <em>other</em> based on the receiver’s <code>&lt;=&gt;</code> method, returning <code>true</code> if it returns a value equal or greater than <code>0</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ansi_color%3AString-instance-method" class="signature"><strong>#ansi_color</strong> : String</a>
+        
+          <div class="summary"><p>Returns the ANSI color escape sequence for terminal output</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#color_bbcode%3AString-instance-method" class="signature"><strong>#color_bbcode</strong> : String</a>
+        
+          <div class="summary"><p>Returns the BBCode color string for rich UI display (e.g.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#debug%3F-instance-method" class="signature"><strong>#debug?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/LogLevel.html#Debug">Debug</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#error%3F-instance-method" class="signature"><strong>#error?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/LogLevel.html#Error">Error</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#info%3F-instance-method" class="signature"><strong>#info?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/LogLevel.html#Info">Info</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#internal%3F-instance-method" class="signature"><strong>#internal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/LogLevel.html#Internal">Internal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#name_tag%3AString-instance-method" class="signature"><strong>#name_tag</strong> : String</a>
+        
+          <div class="summary"><p>Returns the clean uppercase identifier tag (e.g.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#off%3F-instance-method" class="signature"><strong>#off?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/LogLevel.html#Off">Off</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#severity%3AInt32-instance-method" class="signature"><strong>#severity</strong> : Int32</a>
+        
+          <div class="summary"><p>Returns the numeric severity level (1: Error, 2: Warn, 3: Info, 4: Debug, 5: Trace, etc.)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tag%3AString-instance-method" class="signature"><strong>#tag</strong> : String</a>
+        
+          <div class="summary"><p>Returns the bracketed log tag (e.g.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trace%3F-instance-method" class="signature"><strong>#trace?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/LogLevel.html#Trace">Trace</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#warn%3F-instance-method" class="signature"><strong>#warn?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/LogLevel.html#Warn">Warn</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="all_name_tags:Array(String)-class-method">
+      <div class="signature">
+        
+        def self.<strong>all_name_tags</strong> : <a href="../Array.html">Array</a>(<a href="../String.html">String</a>)
+
+        <a class="method-permalink" href="#all_name_tags%3AArray%28String%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns all registered clean uppercase name tags</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="all_tags:Array(String)-class-method">
+      <div class="signature">
+        
+        def self.<strong>all_tags</strong> : <a href="../Array.html">Array</a>(<a href="../String.html">String</a>)
+
+        <a class="method-permalink" href="#all_tags%3AArray%28String%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns all registered bracketed tag strings</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_line(line:String,default:LogLevel|Nil=nil):LogLevel|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_line</strong>(line : <a href="../String.html">String</a>, default : <a href="../Godot/LogLevel.html">LogLevel</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Godot/LogLevel.html">LogLevel</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#from_line%28line%3AString%2Cdefault%3ALogLevel%7CNil%3Dnil%29%3ALogLevel%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Scans a raw log line string and extracts the matching enum category if present.
+User-defined custom tags are evaluated first so specific categories (like {spoiler})
+take precedence over generic severity tags (like [INFO]).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="parse?(str:String):LogLevel|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>parse?</strong>(str : <a href="../String.html">String</a>) : <a href="../Godot/LogLevel.html">LogLevel</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#parse%3F%28str%3AString%29%3ALogLevel%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Case-insensitive parser supporting names, tags, numbers, and aliases</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="&lt;(other:LogLevel):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong><</strong>(other : <a href="../Godot/LogLevel.html">LogLevel</a>) : Bool
+
+        <a class="method-permalink" href="#%3C%28other%3ALogLevel%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from module Comparable(<a href="../Enum.html">Enum</a>)
+            </div>
+          
+          <p>Compares this object to <em>other</em> based on the receiver’s <code>&lt;=&gt;</code> method,
+returning <code>true</code> if it returns a negative number.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="&lt;=(other:LogLevel):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong><=</strong>(other : <a href="../Godot/LogLevel.html">LogLevel</a>) : Bool
+
+        <a class="method-permalink" href="#%3C%3D%28other%3ALogLevel%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from module Comparable(<a href="../Enum.html">Enum</a>)
+            </div>
+          
+          <p>Compares this object to <em>other</em> based on the receiver’s <code>&lt;=&gt;</code> method,
+returning <code>true</code> if it returns a value equal or less then <code>0</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="&lt;=&gt;(other:LogLevel):Int32-instance-method">
+      <div class="signature">
+        
+        def <strong><=></strong>(other : <a href="../Godot/LogLevel.html">LogLevel</a>) : Int32
+
+        <a class="method-permalink" href="#%3C%3D%3E%28other%3ALogLevel%29%3AInt32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from module Comparable(<a href="../Enum.html">Enum</a>)
+            </div>
+          
+          <p>The comparison operator. Returns <code>0</code> if the two objects are equal,
+a negative number if this object is considered less than <em>other</em>,
+a positive number if this object is considered greater than <em>other</em>,
+or <code>nil</code> if the two objects are not comparable.</p>
+<p>Subclasses define this method to provide class-specific ordering.</p>
+<p>The comparison operator is usually used to sort values:</p>
+<pre><code class="language-crystal"><span class="c"># Sort in a descending way:</span>
+[<span class="n">3</span>, <span class="n">1</span>, <span class="n">2</span>].sort { <span class="o">|</span>x, y<span class="o">|</span> y <span class="o">&lt;=&gt;</span> x } <span class="c"># =&gt; [3, 2, 1]</span>
+
+<span class="c"># Sort in an ascending way:</span>
+[<span class="n">3</span>, <span class="n">1</span>, <span class="n">2</span>].sort { <span class="o">|</span>x, y<span class="o">|</span> x <span class="o">&lt;=&gt;</span> y } <span class="c"># =&gt; [1, 2, 3]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="&gt;(other:LogLevel):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>></strong>(other : <a href="../Godot/LogLevel.html">LogLevel</a>) : Bool
+
+        <a class="method-permalink" href="#%3E%28other%3ALogLevel%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from module Comparable(<a href="../Enum.html">Enum</a>)
+            </div>
+          
+          <p>Compares this object to <em>other</em> based on the receiver’s <code>&lt;=&gt;</code> method,
+returning <code>true</code> if it returns a value greater then <code>0</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="&gt;=(other:LogLevel):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>>=</strong>(other : <a href="../Godot/LogLevel.html">LogLevel</a>) : Bool
+
+        <a class="method-permalink" href="#%3E%3D%28other%3ALogLevel%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from module Comparable(<a href="../Enum.html">Enum</a>)
+            </div>
+          
+          <p>Compares this object to <em>other</em> based on the receiver’s <code>&lt;=&gt;</code> method,
+returning <code>true</code> if it returns a value equal or greater than <code>0</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ansi_color:String-instance-method">
+      <div class="signature">
+        
+        def <strong>ansi_color</strong> : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#ansi_color%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the ANSI color escape sequence for terminal output</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="color_bbcode:String-instance-method">
+      <div class="signature">
+        
+        def <strong>color_bbcode</strong> : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#color_bbcode%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the BBCode color string for rich UI display (e.g. &quot;#ff5555&quot;)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="debug?-instance-method">
+      <div class="signature">
+        
+        def <strong>debug?</strong>
+
+        <a class="method-permalink" href="#debug%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/LogLevel.html#Debug">Debug</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="error?-instance-method">
+      <div class="signature">
+        
+        def <strong>error?</strong>
+
+        <a class="method-permalink" href="#error%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/LogLevel.html#Error">Error</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="info?-instance-method">
+      <div class="signature">
+        
+        def <strong>info?</strong>
+
+        <a class="method-permalink" href="#info%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/LogLevel.html#Info">Info</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="internal?-instance-method">
+      <div class="signature">
+        
+        def <strong>internal?</strong>
+
+        <a class="method-permalink" href="#internal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/LogLevel.html#Internal">Internal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="name_tag:String-instance-method">
+      <div class="signature">
+        
+        def <strong>name_tag</strong> : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#name_tag%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the clean uppercase identifier tag (e.g. &quot;ERROR&quot;, &quot;SPOILER&quot;)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="off?-instance-method">
+      <div class="signature">
+        
+        def <strong>off?</strong>
+
+        <a class="method-permalink" href="#off%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/LogLevel.html#Off">Off</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="severity:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>severity</strong> : Int32
+
+        <a class="method-permalink" href="#severity%3AInt32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the numeric severity level (1: Error, 2: Warn, 3: Info, 4: Debug, 5: Trace, etc.)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tag:String-instance-method">
+      <div class="signature">
+        
+        def <strong>tag</strong> : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#tag%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the bracketed log tag (e.g. &quot;[ERROR]&quot;, &quot;{spoiler}&quot;)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trace?-instance-method">
+      <div class="signature">
+        
+        def <strong>trace?</strong>
+
+        <a class="method-permalink" href="#trace%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/LogLevel.html#Trace">Trace</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="warn?-instance-method">
+      <div class="signature">
+        
+        def <strong>warn?</strong>
+
+        <a class="method-permalink" href="#warn%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/LogLevel.html#Warn">Warn</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

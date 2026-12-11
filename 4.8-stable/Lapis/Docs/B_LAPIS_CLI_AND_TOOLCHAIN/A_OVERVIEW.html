@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::B_LAPIS_CLI_AND_TOOLCHAIN::A_OVERVIEW - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>B_LAPIS_CLI_AND_TOOLCHAIN::<wbr>A_OVERVIEW
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="cli-architecture-global-options" class="anchor" href="#cli-architecture-global-options">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>CLI Architecture &amp; Global Options</h1>
+<p>The <code>lapis</code> CLI is a single, zero-dependency native executable that manages the entire lifecycle
+of Crystal game development in Godot.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Primary Command Categories</strong></td>
+      <td><code>.topic_00_core_commands</code></td>
+      <td>Listing of build, testing, scaffolding, and distribution command groups.</td>
+    </tr>
+    <tr>
+      <td><strong>Global Command-Line Flags</strong></td>
+      <td><code>.topic_01_global_flags</code></td>
+      <td>Flags accepted by all subcommands across the lapis CLI.</td>
+    </tr>
+    <tr>
+      <td><strong>Dynamic Shell Autocompletion</strong></td>
+      <td><code>.topic_02_shell_completion</code></td>
+      <td>Generating autocompletion scripts for PowerShell, Bash, Zsh, and Fish.</td>
+    </tr>
+    <tr>
+      <td><strong>Fuzzy Typo Auto-Correction</strong></td>
+      <td><code>.topic_03_typo_correction</code></td>
+      <td>How Lapis detects misspelled commands and suggests corrections.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Main Entry</strong>: <code>tools/lapis/src/lapis.cr</code></li>
+<li><strong>Environment Discovery</strong>: <code>tools/lapis/src/core/env.cr</code></li>
+<li><strong>Related Submodule</strong>: <code><a href="../../../Lapis/Docs/B_LAPIS_CLI_AND_TOOLCHAIN/B_DOCTOR.html">Docs::B_LAPIS_CLI_AND_TOOLCHAIN::B_DOCTOR</a></code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/a_overview.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_core_commands%3ANil-class-method" class="signature"><strong>.topic_00_core_commands</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Primary Command Categories</strong>: Listing of build, testing, scaffolding, and distribution command groups.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_global_flags%3ANil-class-method" class="signature"><strong>.topic_01_global_flags</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Global Command-Line Flags</strong>: Flags accepted by all subcommands across the lapis CLI.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_shell_completion%3ANil-class-method" class="signature"><strong>.topic_02_shell_completion</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Dynamic Shell Autocompletion</strong>: Generating autocompletion scripts for PowerShell, Bash, Zsh, and Fish.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_typo_correction%3ANil-class-method" class="signature"><strong>.topic_03_typo_correction</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Fuzzy Typo Auto-Correction</strong>: How Lapis detects misspelled commands and suggests corrections.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_core_commands:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_core_commands</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_core_commands%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Primary Command Categories</strong>: Listing of build, testing, scaffolding, and distribution command groups.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Build &amp; Sync: build, bind, clean, sync, deps, dirs</li>
+<li>Testing &amp; Diagnostics: doctor, test, spec, editor, run, benchmarks, setup, decompile, analyze, log</li>
+<li>Scaffolding &amp; Templates: new/scaffold, init, upgrade, addon, shard, ide, template, export-templates, explore, package, docs</li>
+<li>System &amp; Maintenance: install, uninstall, update, completion, version</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_global_flags:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_global_flags</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_global_flags%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Global Command-Line Flags</strong>: Flags accepted by all subcommands across the lapis CLI.</p>
+<p>The <code>lapis</code> executable recognizes the following global flags across all subcommands:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Flag</th>
+      <th>Shorthand</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>--help</code></td>
+      <td><code>-h</code></td>
+      <td>Prints detailed help and usage instructions for the current subcommand</td>
+    </tr>
+    <tr>
+      <td><code>--version</code></td>
+      <td><code>-v</code></td>
+      <td>Displays the current Lapis toolchain release version and target Godot engine</td>
+    </tr>
+    <tr>
+      <td><code>--verbose</code></td>
+      <td></td>
+      <td>Enables verbose debug logging, process commands, and timing metrics</td>
+    </tr>
+    <tr>
+      <td><code>--quiet</code></td>
+      <td><code>-q</code></td>
+      <td>Suppresses non-essential terminal output for silent CI execution</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_shell_completion:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_shell_completion</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_shell_completion%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Dynamic Shell Autocompletion</strong>: Generating autocompletion scripts for PowerShell, Bash, Zsh, and Fish.</p>
+<p>Lapis features a dynamic completion engine driven by <code>COMMAND_DESCRIPTIONS</code>:</p>
+<h4><a id="power-shell-setup" class="anchor" href="#power-shell-setup">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>PowerShell Setup:</h4>
+<pre><code class="language-powershell">lapis completion powershell | Out-String | Invoke-Expression
+# Or add permanently to your PowerShell $PROFILE:
+Add-Content $PROFILE 'lapis completion powershell | Out-String | Invoke-Expression'</code></pre>
+<h4><a id="bash-setup" class="anchor" href="#bash-setup">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Bash Setup:</h4>
+<pre><code class="language-bash">eval &quot;$(lapis completion bash)&quot;
+# Or add permanently to ~/.bashrc:
+echo 'eval &quot;$(lapis completion bash)&quot;' &gt;&gt; ~/.bashrc</code></pre>
+<h4><a id="zsh-setup" class="anchor" href="#zsh-setup">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Zsh Setup:</h4>
+<pre><code class="language-zsh">eval &quot;$(lapis completion zsh)&quot;
+# Or add permanently to ~/.zshrc:
+echo 'eval &quot;$(lapis completion zsh)&quot;' &gt;&gt; ~/.zshrc</code></pre>
+<h4><a id="fish-setup" class="anchor" href="#fish-setup">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Fish Setup:</h4>
+<pre><code class="language-fish">lapis completion fish | source
+# Or add permanently to ~/.config/fish/completions/lapis.fish:
+lapis completion fish &gt; ~/.config/fish/completions/lapis.fish</code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_typo_correction:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_typo_correction</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_typo_correction%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Fuzzy Typo Auto-Correction</strong>: How Lapis detects misspelled commands and suggests corrections.</p>
+<p>If you mistype a command (e.g. <code>lapis bild</code> instead of <code>lapis build</code>), Lapis computes the Levenshtein distance against known commands and provides helpful suggestions:</p>
+<pre><code class="language-text">[Lapis:ERROR] Unknown command: 'bild'
+  Did you mean 'build'?</code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

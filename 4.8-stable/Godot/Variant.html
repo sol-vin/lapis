@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::Variant - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    struct
+  </span> Godot::<wbr>Variant
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../Godot/Variant.html">Godot::Variant</a></li><li class="superclass">Struct</li><li class="superclass">Value</li><li class="superclass"><a href="../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Represents a dynamically typed Godot Variant value in Crystal with zero-allocation
+unboxing for primitive and engine math types.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/variant.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#from_arg%28arg%3ALibBridge%3A%3AVariantArg%29%3AVariant-class-method" class="signature"><strong>.from_arg</strong>(arg : LibBridge::VariantArg) : Variant</a>
+        
+          <div class="summary"><p>Constructs a Variant directly from a native C-bridge VariantArg.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28val%3AGodotArray%28T%29%29forallT-class-method" class="signature"><strong>.new</strong>(val : GodotArray(T)) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28val%3AArray%28T%29%29forallT-class-method" class="signature"><strong>.new</strong>(val : Array(T)) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28val%3AHash%28K%2CV%29%29forallK%2CV-class-method" class="signature"><strong>.new</strong>(val : Hash(K, V)) forall K, V</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28raw%3AVariantValue%3Dnil%29-class-method" class="signature"><strong>.new</strong>(raw : VariantValue = <span class="n">nil</span>)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28val%3AVariant%29-class-method" class="signature"><strong>.new</strong>(val : Variant)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28val%3AInt32%29-class-method" class="signature"><strong>.new</strong>(val : Int32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28val%3AUInt32%29-class-method" class="signature"><strong>.new</strong>(val : UInt32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28val%3AUInt64%29-class-method" class="signature"><strong>.new</strong>(val : UInt64)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28val%3AFloat32%29-class-method" class="signature"><strong>.new</strong>(val : Float32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28val%3ASymbol%29-class-method" class="signature"><strong>.new</strong>(val : Symbol)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28val%3AEnum%29-class-method" class="signature"><strong>.new</strong>(val : Enum)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28val%3ANodePath%29-class-method" class="signature"><strong>.new</strong>(val : NodePath)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#default_for%28type%3AT.class%29%3ATforallT-class-method" class="signature"><strong>.default_for</strong>(type : <span class="t">T</span>.<span class="k">class</span>) : T forall T</a>
+        
+          <div class="summary"><p>Returns safe default value for target type T</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_any%3F%28val%29%3AVariant%7CNil-class-method" class="signature"><strong>.from_any?</strong>(val) : Variant | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#value_to_arg%28val%2Carena%3AVariantPackArena%7CNil%3Dnil%2Celem_vtype_override%3AInt32%3D0%29%3ALibBridge%3A%3AVariantArg-class-method" class="signature"><strong>.value_to_arg</strong>(val, arena : VariantPackArena | Nil = <span class="n">nil</span>, elem_vtype_override : Int32 = <span class="n">0</span>) : LibBridge::VariantArg</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3AVariant%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : Variant) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3AString%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : String) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3ANumber%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : Number) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3ABool%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : Bool) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3AGodot%3A%3AObject%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : Godot::Object) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#array%3F%3ABool-instance-method" class="signature"><strong>#array?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_a%3AGodotArray%28Variant%29-instance-method" class="signature"><strong>#as_a</strong> : GodotArray(Variant)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_aabb%3AAABB-instance-method" class="signature"><strong>#as_aabb</strong> : AABB</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_array%3AGodotArray%28Variant%29-instance-method" class="signature"><strong>#as_array</strong> : GodotArray(Variant)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_array_of%28type%3AT.class%29%3AGodotArray%28T%29forallT-instance-method" class="signature"><strong>#as_array_of</strong>(type : <span class="t">T</span>.<span class="k">class</span>) : GodotArray(T) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_basis%3ABasis-instance-method" class="signature"><strong>#as_basis</strong> : Basis</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_bool%28default%3ABool%3Dfalse%29%3ABool-instance-method" class="signature"><strong>#as_bool</strong>(default : Bool = <span class="n">false</span>) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_bool%3F%3ABool%7CNil-instance-method" class="signature"><strong>#as_bool?</strong> : Bool | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_color%28default%3AColor%3DColor.new%29%3AColor-instance-method" class="signature"><strong>#as_color</strong>(default : Color = <span class="t">Color</span>.new) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_color_coerce%28default%3AColor%3DColor.new%29%3AColor-instance-method" class="signature"><strong>#as_color_coerce</strong>(default : Color = <span class="t">Color</span>.new) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_dict%3AGodot%3A%3ADictionary-instance-method" class="signature"><strong>#as_dict</strong> : Godot::Dictionary</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_dictionary%3AGodot%3A%3ADictionary-instance-method" class="signature"><strong>#as_dictionary</strong> : Godot::Dictionary</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_f%28default%3AFloat32%3D0.0_f32%29%3AFloat32-instance-method" class="signature"><strong>#as_f</strong>(default : Float32 = <span class="n">0.0_f32</span>) : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_f32%28default%3AFloat32%3D0.0_f32%29%3AFloat32-instance-method" class="signature"><strong>#as_f32</strong>(default : Float32 = <span class="n">0.0_f32</span>) : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_f64%28default%3AFloat64%3D0.0%29%3AFloat64-instance-method" class="signature"><strong>#as_f64</strong>(default : Float64 = <span class="n">0.0</span>) : Float64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_i%28default%3AInt32%3D0%29%3AInt32-instance-method" class="signature"><strong>#as_i</strong>(default : Int32 = <span class="n">0</span>) : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_i32%28default%3AInt32%3D0%29%3AInt32-instance-method" class="signature"><strong>#as_i32</strong>(default : Int32 = <span class="n">0</span>) : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_i64%28default%3AInt64%3D0_i64%29%3AInt64-instance-method" class="signature"><strong>#as_i64</strong>(default : Int64 = <span class="n">0_i64</span>) : Int64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_node%3AGodot%3A%3ANode%7CNil-instance-method" class="signature"><strong>#as_node</strong> : Godot::Node | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_obj%3AGodot%3A%3AObject%7CNil-instance-method" class="signature"><strong>#as_obj</strong> : Godot::Object | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_byte_array%3APackedByteArray-instance-method" class="signature"><strong>#as_packed_byte_array</strong> : PackedByteArray</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_color_array%3APackedColorArray-instance-method" class="signature"><strong>#as_packed_color_array</strong> : PackedColorArray</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_float32_array%3APackedFloat32Array-instance-method" class="signature"><strong>#as_packed_float32_array</strong> : PackedFloat32Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_float64_array%3APackedFloat64Array-instance-method" class="signature"><strong>#as_packed_float64_array</strong> : PackedFloat64Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_int32_array%3APackedInt32Array-instance-method" class="signature"><strong>#as_packed_int32_array</strong> : PackedInt32Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_int64_array%3APackedInt64Array-instance-method" class="signature"><strong>#as_packed_int64_array</strong> : PackedInt64Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_string_array%3APackedStringArray-instance-method" class="signature"><strong>#as_packed_string_array</strong> : PackedStringArray</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_vector2_array%3APackedVector2Array-instance-method" class="signature"><strong>#as_packed_vector2_array</strong> : PackedVector2Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_vector3_array%3APackedVector3Array-instance-method" class="signature"><strong>#as_packed_vector3_array</strong> : PackedVector3Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_packed_vector4_array%3APackedVector4Array-instance-method" class="signature"><strong>#as_packed_vector4_array</strong> : PackedVector4Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_plane%3APlane-instance-method" class="signature"><strong>#as_plane</strong> : Plane</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_projection%3AProjection-instance-method" class="signature"><strong>#as_projection</strong> : Projection</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_quat%3AQuaternion-instance-method" class="signature"><strong>#as_quat</strong> : Quaternion</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_rect2%3ARect2-instance-method" class="signature"><strong>#as_rect2</strong> : Rect2</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_rect2i%3ARect2i-instance-method" class="signature"><strong>#as_rect2i</strong> : Rect2i</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_rid%3ARID-instance-method" class="signature"><strong>#as_rid</strong> : RID</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_s%28default%3AString%3D%22%22%29%3AString-instance-method" class="signature"><strong>#as_s</strong>(default : String = <span class="s">&quot;&quot;</span>) : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_s%3F%3AString%7CNil-instance-method" class="signature"><strong>#as_s?</strong> : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_str%28default%3AString%3D%22%22%29%3AString-instance-method" class="signature"><strong>#as_str</strong>(default : String = <span class="s">&quot;&quot;</span>) : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_t%28type%3AT.class%29%3ATforallT-instance-method" class="signature"><strong>#as_t</strong>(type : <span class="t">T</span>.<span class="k">class</span>) : T forall T</a>
+        
+          <div class="summary"><p>Unboxes the Variant to target type T at compile time.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_transform2d%3ATransform2D-instance-method" class="signature"><strong>#as_transform2d</strong> : Transform2D</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_transform3d%3ATransform3D-instance-method" class="signature"><strong>#as_transform3d</strong> : Transform3D</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_u32%28default%3AUInt32%3D0_u32%29%3AUInt32-instance-method" class="signature"><strong>#as_u32</strong>(default : UInt32 = <span class="n">0_u32</span>) : UInt32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_u64%28default%3AUInt64%3D0_u64%29%3AUInt64-instance-method" class="signature"><strong>#as_u64</strong>(default : UInt64 = <span class="n">0_u64</span>) : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_v2%28default%3AVector2%3DVector2.new%29%3AVector2-instance-method" class="signature"><strong>#as_v2</strong>(default : Vector2 = <span class="t">Vector2</span>.new) : Vector2</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_v2_coerce%28default%3AVector2%3DVector2.new%29%3AVector2-instance-method" class="signature"><strong>#as_v2_coerce</strong>(default : Vector2 = <span class="t">Vector2</span>.new) : Vector2</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_v2i%3AVector2i-instance-method" class="signature"><strong>#as_v2i</strong> : Vector2i</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_v3%28default%3AVector3%3DVector3.new%29%3AVector3-instance-method" class="signature"><strong>#as_v3</strong>(default : Vector3 = <span class="t">Vector3</span>.new) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_v3_coerce%28default%3AVector3%3DVector3.new%29%3AVector3-instance-method" class="signature"><strong>#as_v3_coerce</strong>(default : Vector3 = <span class="t">Vector3</span>.new) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_v3i%3AVector3i-instance-method" class="signature"><strong>#as_v3i</strong> : Vector3i</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_v4%3AVector4-instance-method" class="signature"><strong>#as_v4</strong> : Vector4</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_v4i%3AVector4i-instance-method" class="signature"><strong>#as_v4i</strong> : Vector4i</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_vector2%28default%3AVector2%3DVector2.new%29%3AVector2-instance-method" class="signature"><strong>#as_vector2</strong>(default : Vector2 = <span class="t">Vector2</span>.new) : Vector2</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_vector2i%3AVector2i-instance-method" class="signature"><strong>#as_vector2i</strong> : Vector2i</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_vector3%28default%3AVector3%3DVector3.new%29%3AVector3-instance-method" class="signature"><strong>#as_vector3</strong>(default : Vector3 = <span class="t">Vector3</span>.new) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#as_vector3i%3AVector3i-instance-method" class="signature"><strong>#as_vector3i</strong> : Vector3i</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bool%3F%3ABool-instance-method" class="signature"><strong>#bool?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#dict%3F%3ABool-instance-method" class="signature"><strong>#dict?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#dictionary%3F%3ABool-instance-method" class="signature"><strong>#dictionary?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#empty%3F%3ABool-instance-method" class="signature"><strong>#empty?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#float%3F%3ABool-instance-method" class="signature"><strong>#float?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#int%3F%3ABool-instance-method" class="signature"><strong>#int?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_nil%3F%3ABool-instance-method" class="signature"><strong>#is_nil?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object%3F%3ABool-instance-method" class="signature"><strong>#object?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#raw%3AVariantValue-instance-method" class="signature"><strong>#raw</strong> : VariantValue</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#string%3F%3ABool-instance-method" class="signature"><strong>#string?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_arg%28arena%3AVariantPackArena%7CNil%3Dnil%2Celem_vtype_override%3AInt32%3D0%29%3ALibBridge%3A%3AVariantArg-instance-method" class="signature"><strong>#to_arg</strong>(arena : VariantPackArena | Nil = <span class="n">nil</span>, elem_vtype_override : Int32 = <span class="n">0</span>) : LibBridge::VariantArg</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_s%28io%3AIO%29%3AVoid-instance-method" class="signature"><strong>#to_s</strong>(io : IO) : Void</a>
+        
+          <div class="summary"><p>Same as <code>#inspect(io)</code>.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="from_arg(arg:LibBridge::VariantArg):Variant-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_arg</strong>(arg : LibBridge::VariantArg) : <a href="../Godot/Variant.html">Variant</a>
+
+        <a class="method-permalink" href="#from_arg%28arg%3ALibBridge%3A%3AVariantArg%29%3AVariant-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Constructs a Variant directly from a native C-bridge VariantArg.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(val:GodotArray(T))forallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(val : <a href="../Godot/GodotArray.html">GodotArray</a>(T)) forall T
+
+        <a class="method-permalink" href="#new%28val%3AGodotArray%28T%29%29forallT-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(val:Array(T))forallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(val : <a href="../Array.html">Array</a>(T)) forall T
+
+        <a class="method-permalink" href="#new%28val%3AArray%28T%29%29forallT-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(val:Hash(K,V))forallK,V-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(val : <a href="../Hash.html">Hash</a>(K, V)) forall K, V
+
+        <a class="method-permalink" href="#new%28val%3AHash%28K%2CV%29%29forallK%2CV-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(raw:VariantValue=nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(raw : <a href="../Godot/VariantValue.html">VariantValue</a> = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#new%28raw%3AVariantValue%3Dnil%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(val:Variant)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(val : <a href="../Godot/Variant.html">Variant</a>)
+
+        <a class="method-permalink" href="#new%28val%3AVariant%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(val:Int32)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(val : Int32)
+
+        <a class="method-permalink" href="#new%28val%3AInt32%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(val:UInt32)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(val : UInt32)
+
+        <a class="method-permalink" href="#new%28val%3AUInt32%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(val:UInt64)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(val : UInt64)
+
+        <a class="method-permalink" href="#new%28val%3AUInt64%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(val:Float32)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(val : <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#new%28val%3AFloat32%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(val:Symbol)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(val : Symbol)
+
+        <a class="method-permalink" href="#new%28val%3ASymbol%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(val:Enum)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(val : <a href="../Enum.html">Enum</a>)
+
+        <a class="method-permalink" href="#new%28val%3AEnum%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(val:NodePath)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(val : <a href="../Godot/NodePath.html">NodePath</a>)
+
+        <a class="method-permalink" href="#new%28val%3ANodePath%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="default_for(type:T.class):TforallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>default_for</strong>(type : <span class="t">T</span>.<span class="k">class</span>) : T forall T
+
+        <a class="method-permalink" href="#default_for%28type%3AT.class%29%3ATforallT-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns safe default value for target type T</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_any?(val):Variant|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_any?</strong>(val) : <a href="../Godot/Variant.html">Variant</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#from_any%3F%28val%29%3AVariant%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="value_to_arg(val,arena:VariantPackArena|Nil=nil,elem_vtype_override:Int32=0):LibBridge::VariantArg-class-method">
+      <div class="signature">
+        
+        def self.<strong>value_to_arg</strong>(val, arena : <a href="../Godot/VariantPackArena.html">VariantPackArena</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, elem_vtype_override : Int32 = <span class="n">0</span>) : LibBridge::VariantArg
+
+        <a class="method-permalink" href="#value_to_arg%28val%2Carena%3AVariantPackArena%7CNil%3Dnil%2Celem_vtype_override%3AInt32%3D0%29%3ALibBridge%3A%3AVariantArg-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="==(other:Variant):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : <a href="../Godot/Variant.html">Variant</a>) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3AVariant%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:String):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3AString%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:Number):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : <a href="../Number.html">Number</a>) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3ANumber%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:Bool):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : Bool) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3ABool%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:Godot::Object):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : <a href="../Godot/Object.html">Godot::Object</a>) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3AGodot%3A%3AObject%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="array?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>array?</strong> : Bool
+
+        <a class="method-permalink" href="#array%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_a:GodotArray(Variant)-instance-method">
+      <div class="signature">
+        
+        def <strong>as_a</strong> : <a href="../Godot/GodotArray.html">GodotArray</a>(<a href="../Godot/Variant.html">Variant</a>)
+
+        <a class="method-permalink" href="#as_a%3AGodotArray%28Variant%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_aabb:AABB-instance-method">
+      <div class="signature">
+        
+        def <strong>as_aabb</strong> : <a href="../Godot/AABB.html">AABB</a>
+
+        <a class="method-permalink" href="#as_aabb%3AAABB-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_array:GodotArray(Variant)-instance-method">
+      <div class="signature">
+        
+        def <strong>as_array</strong> : <a href="../Godot/GodotArray.html">GodotArray</a>(<a href="../Godot/Variant.html">Variant</a>)
+
+        <a class="method-permalink" href="#as_array%3AGodotArray%28Variant%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_array_of(type:T.class):GodotArray(T)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>as_array_of</strong>(type : <span class="t">T</span>.<span class="k">class</span>) : <a href="../Godot/GodotArray.html">GodotArray</a>(T) forall T
+
+        <a class="method-permalink" href="#as_array_of%28type%3AT.class%29%3AGodotArray%28T%29forallT-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_basis:Basis-instance-method">
+      <div class="signature">
+        
+        def <strong>as_basis</strong> : <a href="../Godot/Basis.html">Basis</a>
+
+        <a class="method-permalink" href="#as_basis%3ABasis-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_bool(default:Bool=false):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>as_bool</strong>(default : Bool = <span class="n">false</span>) : Bool
+
+        <a class="method-permalink" href="#as_bool%28default%3ABool%3Dfalse%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_bool?:Bool|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>as_bool?</strong> : Bool | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#as_bool%3F%3ABool%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_color(default:Color=Color.new):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>as_color</strong>(default : <a href="../Godot/Color.html">Color</a> = <span class="t">Color</span>.new) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#as_color%28default%3AColor%3DColor.new%29%3AColor-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_color_coerce(default:Color=Color.new):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>as_color_coerce</strong>(default : <a href="../Godot/Color.html">Color</a> = <span class="t">Color</span>.new) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#as_color_coerce%28default%3AColor%3DColor.new%29%3AColor-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_dict:Godot::Dictionary-instance-method">
+      <div class="signature">
+        
+        def <strong>as_dict</strong> : <a href="../Godot/Dictionary.html">Godot::Dictionary</a>
+
+        <a class="method-permalink" href="#as_dict%3AGodot%3A%3ADictionary-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_dictionary:Godot::Dictionary-instance-method">
+      <div class="signature">
+        
+        def <strong>as_dictionary</strong> : <a href="../Godot/Dictionary.html">Godot::Dictionary</a>
+
+        <a class="method-permalink" href="#as_dictionary%3AGodot%3A%3ADictionary-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_f(default:Float32=0.0_f32):Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>as_f</strong>(default : <a href="../Float32.html">Float32</a> = <span class="n">0.0_f32</span>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#as_f%28default%3AFloat32%3D0.0_f32%29%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_f32(default:Float32=0.0_f32):Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>as_f32</strong>(default : <a href="../Float32.html">Float32</a> = <span class="n">0.0_f32</span>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#as_f32%28default%3AFloat32%3D0.0_f32%29%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_f64(default:Float64=0.0):Float64-instance-method">
+      <div class="signature">
+        
+        def <strong>as_f64</strong>(default : <a href="../Float64.html">Float64</a> = <span class="n">0.0</span>) : <a href="../Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#as_f64%28default%3AFloat64%3D0.0%29%3AFloat64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_i(default:Int32=0):Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>as_i</strong>(default : Int32 = <span class="n">0</span>) : Int32
+
+        <a class="method-permalink" href="#as_i%28default%3AInt32%3D0%29%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_i32(default:Int32=0):Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>as_i32</strong>(default : Int32 = <span class="n">0</span>) : Int32
+
+        <a class="method-permalink" href="#as_i32%28default%3AInt32%3D0%29%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_i64(default:Int64=0_i64):Int64-instance-method">
+      <div class="signature">
+        
+        def <strong>as_i64</strong>(default : Int64 = <span class="n">0_i64</span>) : Int64
+
+        <a class="method-permalink" href="#as_i64%28default%3AInt64%3D0_i64%29%3AInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_node:Godot::Node|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>as_node</strong> : <a href="../Godot/Node.html">Godot::Node</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#as_node%3AGodot%3A%3ANode%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_obj:Godot::Object|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>as_obj</strong> : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#as_obj%3AGodot%3A%3AObject%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_byte_array:PackedByteArray-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_byte_array</strong> : <a href="../Godot/PackedByteArray.html">PackedByteArray</a>
+
+        <a class="method-permalink" href="#as_packed_byte_array%3APackedByteArray-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_color_array:PackedColorArray-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_color_array</strong> : <a href="../Godot/PackedColorArray.html">PackedColorArray</a>
+
+        <a class="method-permalink" href="#as_packed_color_array%3APackedColorArray-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_float32_array:PackedFloat32Array-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_float32_array</strong> : <a href="../Godot/PackedFloat32Array.html">PackedFloat32Array</a>
+
+        <a class="method-permalink" href="#as_packed_float32_array%3APackedFloat32Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_float64_array:PackedFloat64Array-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_float64_array</strong> : <a href="../Godot/PackedFloat64Array.html">PackedFloat64Array</a>
+
+        <a class="method-permalink" href="#as_packed_float64_array%3APackedFloat64Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_int32_array:PackedInt32Array-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_int32_array</strong> : <a href="../Godot/PackedInt32Array.html">PackedInt32Array</a>
+
+        <a class="method-permalink" href="#as_packed_int32_array%3APackedInt32Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_int64_array:PackedInt64Array-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_int64_array</strong> : <a href="../Godot/PackedInt64Array.html">PackedInt64Array</a>
+
+        <a class="method-permalink" href="#as_packed_int64_array%3APackedInt64Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_string_array:PackedStringArray-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_string_array</strong> : <a href="../Godot/PackedStringArray.html">PackedStringArray</a>
+
+        <a class="method-permalink" href="#as_packed_string_array%3APackedStringArray-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_vector2_array:PackedVector2Array-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_vector2_array</strong> : <a href="../Godot/PackedVector2Array.html">PackedVector2Array</a>
+
+        <a class="method-permalink" href="#as_packed_vector2_array%3APackedVector2Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_vector3_array:PackedVector3Array-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_vector3_array</strong> : <a href="../Godot/PackedVector3Array.html">PackedVector3Array</a>
+
+        <a class="method-permalink" href="#as_packed_vector3_array%3APackedVector3Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_packed_vector4_array:PackedVector4Array-instance-method">
+      <div class="signature">
+        
+        def <strong>as_packed_vector4_array</strong> : <a href="../Godot/PackedVector4Array.html">PackedVector4Array</a>
+
+        <a class="method-permalink" href="#as_packed_vector4_array%3APackedVector4Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_plane:Plane-instance-method">
+      <div class="signature">
+        
+        def <strong>as_plane</strong> : <a href="../Godot/Plane.html">Plane</a>
+
+        <a class="method-permalink" href="#as_plane%3APlane-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_projection:Projection-instance-method">
+      <div class="signature">
+        
+        def <strong>as_projection</strong> : <a href="../Godot/Projection.html">Projection</a>
+
+        <a class="method-permalink" href="#as_projection%3AProjection-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_quat:Quaternion-instance-method">
+      <div class="signature">
+        
+        def <strong>as_quat</strong> : <a href="../Godot/Quaternion.html">Quaternion</a>
+
+        <a class="method-permalink" href="#as_quat%3AQuaternion-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_rect2:Rect2-instance-method">
+      <div class="signature">
+        
+        def <strong>as_rect2</strong> : <a href="../Godot/Rect2.html">Rect2</a>
+
+        <a class="method-permalink" href="#as_rect2%3ARect2-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_rect2i:Rect2i-instance-method">
+      <div class="signature">
+        
+        def <strong>as_rect2i</strong> : <a href="../Godot/Rect2i.html">Rect2i</a>
+
+        <a class="method-permalink" href="#as_rect2i%3ARect2i-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_rid:RID-instance-method">
+      <div class="signature">
+        
+        def <strong>as_rid</strong> : <a href="../Godot/RID.html">RID</a>
+
+        <a class="method-permalink" href="#as_rid%3ARID-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_s(default:String=&quot;&quot;):String-instance-method">
+      <div class="signature">
+        
+        def <strong>as_s</strong>(default : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#as_s%28default%3AString%3D%22%22%29%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_s?:String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>as_s?</strong> : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#as_s%3F%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_str(default:String=&quot;&quot;):String-instance-method">
+      <div class="signature">
+        
+        def <strong>as_str</strong>(default : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#as_str%28default%3AString%3D%22%22%29%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_t(type:T.class):TforallT-instance-method">
+      <div class="signature">
+        
+        def <strong>as_t</strong>(type : <span class="t">T</span>.<span class="k">class</span>) : T forall T
+
+        <a class="method-permalink" href="#as_t%28type%3AT.class%29%3ATforallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Unboxes the Variant to target type T at compile time.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_transform2d:Transform2D-instance-method">
+      <div class="signature">
+        
+        def <strong>as_transform2d</strong> : <a href="../Godot/Transform2D.html">Transform2D</a>
+
+        <a class="method-permalink" href="#as_transform2d%3ATransform2D-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_transform3d:Transform3D-instance-method">
+      <div class="signature">
+        
+        def <strong>as_transform3d</strong> : <a href="../Godot/Transform3D.html">Transform3D</a>
+
+        <a class="method-permalink" href="#as_transform3d%3ATransform3D-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_u32(default:UInt32=0_u32):UInt32-instance-method">
+      <div class="signature">
+        
+        def <strong>as_u32</strong>(default : UInt32 = <span class="n">0_u32</span>) : UInt32
+
+        <a class="method-permalink" href="#as_u32%28default%3AUInt32%3D0_u32%29%3AUInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_u64(default:UInt64=0_u64):UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>as_u64</strong>(default : UInt64 = <span class="n">0_u64</span>) : UInt64
+
+        <a class="method-permalink" href="#as_u64%28default%3AUInt64%3D0_u64%29%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_v2(default:Vector2=Vector2.new):Vector2-instance-method">
+      <div class="signature">
+        
+        def <strong>as_v2</strong>(default : <a href="../Godot/Vector2.html">Vector2</a> = <span class="t">Vector2</span>.new) : <a href="../Godot/Vector2.html">Vector2</a>
+
+        <a class="method-permalink" href="#as_v2%28default%3AVector2%3DVector2.new%29%3AVector2-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_v2_coerce(default:Vector2=Vector2.new):Vector2-instance-method">
+      <div class="signature">
+        
+        def <strong>as_v2_coerce</strong>(default : <a href="../Godot/Vector2.html">Vector2</a> = <span class="t">Vector2</span>.new) : <a href="../Godot/Vector2.html">Vector2</a>
+
+        <a class="method-permalink" href="#as_v2_coerce%28default%3AVector2%3DVector2.new%29%3AVector2-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_v2i:Vector2i-instance-method">
+      <div class="signature">
+        
+        def <strong>as_v2i</strong> : <a href="../Godot/Vector2i.html">Vector2i</a>
+
+        <a class="method-permalink" href="#as_v2i%3AVector2i-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_v3(default:Vector3=Vector3.new):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>as_v3</strong>(default : <a href="../Godot/Vector3.html">Vector3</a> = <span class="t">Vector3</span>.new) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#as_v3%28default%3AVector3%3DVector3.new%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_v3_coerce(default:Vector3=Vector3.new):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>as_v3_coerce</strong>(default : <a href="../Godot/Vector3.html">Vector3</a> = <span class="t">Vector3</span>.new) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#as_v3_coerce%28default%3AVector3%3DVector3.new%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_v3i:Vector3i-instance-method">
+      <div class="signature">
+        
+        def <strong>as_v3i</strong> : <a href="../Godot/Vector3i.html">Vector3i</a>
+
+        <a class="method-permalink" href="#as_v3i%3AVector3i-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_v4:Vector4-instance-method">
+      <div class="signature">
+        
+        def <strong>as_v4</strong> : <a href="../Godot/Vector4.html">Vector4</a>
+
+        <a class="method-permalink" href="#as_v4%3AVector4-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_v4i:Vector4i-instance-method">
+      <div class="signature">
+        
+        def <strong>as_v4i</strong> : <a href="../Godot/Vector4i.html">Vector4i</a>
+
+        <a class="method-permalink" href="#as_v4i%3AVector4i-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_vector2(default:Vector2=Vector2.new):Vector2-instance-method">
+      <div class="signature">
+        
+        def <strong>as_vector2</strong>(default : <a href="../Godot/Vector2.html">Vector2</a> = <span class="t">Vector2</span>.new) : <a href="../Godot/Vector2.html">Vector2</a>
+
+        <a class="method-permalink" href="#as_vector2%28default%3AVector2%3DVector2.new%29%3AVector2-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_vector2i:Vector2i-instance-method">
+      <div class="signature">
+        
+        def <strong>as_vector2i</strong> : <a href="../Godot/Vector2i.html">Vector2i</a>
+
+        <a class="method-permalink" href="#as_vector2i%3AVector2i-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_vector3(default:Vector3=Vector3.new):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>as_vector3</strong>(default : <a href="../Godot/Vector3.html">Vector3</a> = <span class="t">Vector3</span>.new) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#as_vector3%28default%3AVector3%3DVector3.new%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="as_vector3i:Vector3i-instance-method">
+      <div class="signature">
+        
+        def <strong>as_vector3i</strong> : <a href="../Godot/Vector3i.html">Vector3i</a>
+
+        <a class="method-permalink" href="#as_vector3i%3AVector3i-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bool?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>bool?</strong> : Bool
+
+        <a class="method-permalink" href="#bool%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="dict?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>dict?</strong> : Bool
+
+        <a class="method-permalink" href="#dict%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="dictionary?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>dictionary?</strong> : Bool
+
+        <a class="method-permalink" href="#dictionary%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="empty?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>empty?</strong> : Bool
+
+        <a class="method-permalink" href="#empty%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="float?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>float?</strong> : Bool
+
+        <a class="method-permalink" href="#float%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="int?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>int?</strong> : Bool
+
+        <a class="method-permalink" href="#int%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_nil?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_nil?</strong> : Bool
+
+        <a class="method-permalink" href="#is_nil%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>object?</strong> : Bool
+
+        <a class="method-permalink" href="#object%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="raw:VariantValue-instance-method">
+      <div class="signature">
+        
+        def <strong>raw</strong> : <a href="../Godot/VariantValue.html">VariantValue</a>
+
+        <a class="method-permalink" href="#raw%3AVariantValue-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="string?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>string?</strong> : Bool
+
+        <a class="method-permalink" href="#string%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_arg(arena:VariantPackArena|Nil=nil,elem_vtype_override:Int32=0):LibBridge::VariantArg-instance-method">
+      <div class="signature">
+        
+        def <strong>to_arg</strong>(arena : <a href="../Godot/VariantPackArena.html">VariantPackArena</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, elem_vtype_override : Int32 = <span class="n">0</span>) : LibBridge::VariantArg
+
+        <a class="method-permalink" href="#to_arg%28arena%3AVariantPackArena%7CNil%3Dnil%2Celem_vtype_override%3AInt32%3D0%29%3ALibBridge%3A%3AVariantArg-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_s(io:IO):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>to_s</strong>(io : IO) : Void
+
+        <a class="method-permalink" href="#to_s%28io%3AIO%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from struct Struct
+            </div>
+          
+          <p>Same as <code>#inspect(io)</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

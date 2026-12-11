@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::B_LAPIS_CLI_AND_TOOLCHAIN::K_LOGGING_AND_TELEMETRY - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>B_LAPIS_CLI_AND_TOOLCHAIN::<wbr>K_LOGGING_AND_TELEMETRY
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="logging-framework-telemetry" class="anchor" href="#logging-framework-telemetry">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Logging Framework &amp; Telemetry</h1>
+<p>Comprehensive guide to the Lapis logging and telemetry apparatus, covering runtime severity levels,
+the metaprogrammed <code><a href="../../../toplevel.html#define_log_filters%28%26block%29-macro">define_log_filters</a></code> DSL, compile-time zero-cost log elision, and the <code>lapis log</code> CLI tool.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Core Logging Capabilities</strong></td>
+      <td><code>.topic_00_logging_features</code></td>
+      <td>High-performance features of the Lapis diagnostic logging system.</td>
+    </tr>
+    <tr>
+      <td><strong>Godot.log & Severity Levels</strong></td>
+      <td><code>.topic_01_godot_log_dsl</code></td>
+      <td>Writing structured log messages across standard severity levels.</td>
+    </tr>
+    <tr>
+      <td><strong>Custom Domain Filters & Tags</strong></td>
+      <td><code>.topic_02_custom_filters_and_tags</code></td>
+      <td>Declaring project-specific log categories using define_log_filters and log_filter.</td>
+    </tr>
+    <tr>
+      <td><strong>Compile-Time Log Elision & Optimization</strong></td>
+      <td><code>.topic_03_compile_time_elision</code></td>
+      <td>Stripping low-priority logs at compile time to eliminate string allocations.</td>
+    </tr>
+    <tr>
+      <td><strong>CLI Log Streaming with lapis log</strong></td>
+      <td><code>.topic_04_lapis_log_cli</code></td>
+      <td>Inspecting, streaming, and filtering game logs from the terminal.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Logging Implementation</strong>: <code>src/libgodot/logging/</code></li>
+<li><strong>Log CLI Command</strong>: <code>tools/lapis/src/commands/log.cr</code></li>
+<li><strong>Specifications</strong>: <code>spec/logging_spec.cr</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/k_logging_and_telemetry.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_logging_features%3ANil-class-method" class="signature"><strong>.topic_00_logging_features</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Core Logging Capabilities</strong>: High-performance features of the Lapis diagnostic logging system.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_godot_log_dsl%3ANil-class-method" class="signature"><strong>.topic_01_godot_log_dsl</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Godotlog &amp; Severity Levels</strong>: Writing structured log messages across standard severity levels.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_custom_filters_and_tags%3ANil-class-method" class="signature"><strong>.topic_02_custom_filters_and_tags</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Custom Domain Filters &amp; Tags</strong>: Declaring project-specific log categories using define_log_filters and log_filter.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_compile_time_elision%3ANil-class-method" class="signature"><strong>.topic_03_compile_time_elision</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Compile-Time Log Elision &amp; Optimization</strong>: Stripping low-priority logs at compile time to eliminate string allocations.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_04_lapis_log_cli%3ANil-class-method" class="signature"><strong>.topic_04_lapis_log_cli</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>CLI Log Streaming with lapis log</strong>: Inspecting, streaming, and filtering game logs from the terminal.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_logging_features:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_logging_features</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_logging_features%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Core Logging Capabilities</strong>: High-performance features of the Lapis diagnostic logging system.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Zero-Cost Compile-Time Elision: Unused logs produce 0 bytes in output binaries</li>
+<li>Metaprogrammed Filter DSL: define_log_filters creates typed enum values and dispatchers</li>
+<li>BBCode Console Formatting: Rich color highlights for Godot editor output dock</li>
+<li>Structured Records: Captures timestamp, severity, tag, channel, callsite file and line</li>
+<li>CLI Streaming &amp; Inspection: lapis log tails, filters, and formats logs with ANSI colors</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_godot_log_dsl:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_godot_log_dsl</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_godot_log_dsl%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Godotlog &amp; Severity Levels</strong>: Writing structured log messages across standard severity levels.</p>
+<p>Lapis provides built-in logging methods on <code><a href="../../../Godot.html">Godot</a></code>:</p>
+<pre><code class="language-crystal"><span class="k">require</span> <span class="s">&quot;libgodot&quot;</span>
+
+<span class="c"># Standard logging methods:</span>
+<span class="t">Godot</span>.error(<span class="s">&quot;Failed to load map data&quot;</span>, <span class="s">&quot;LevelLoader&quot;</span>)
+<span class="t">Godot</span>.warn(<span class="s">&quot;High frame time detected: </span><span class="i">#{</span>delta <span class="o">*</span> <span class="n">1000</span><span class="i">}</span><span class="s"> ms&quot;</span>)
+<span class="t">Godot</span>.info(<span class="s">&quot;Player spawned at </span><span class="i">#{</span>position<span class="i">}</span><span class="s">&quot;</span>)
+<span class="t">Godot</span>.debug(<span class="s">&quot;Velocity: </span><span class="i">#{</span>velocity<span class="i">}</span><span class="s">&quot;</span>)
+<span class="t">Godot</span>.trace(<span class="s">&quot;Sub-frame physics iteration&quot;</span>)</code></pre>
+<p>Or via <code><a href="../../../Godot.html#log%28level%2C%2Aargs%2C%2A%2Akwargs%29-macro">Godot.log</a></code> with a level symbol or enum:</p>
+<pre><code class="language-crystal"><span class="t">Godot</span>.log <span class="n">:info</span>, <span class="s">&quot;Audio bus initialized&quot;</span>
+<span class="t">Godot</span>.log <span class="t">Godot</span><span class="t">::</span><span class="t">LogLevel</span><span class="t">::</span><span class="t">Warn</span>, <span class="s">&quot;Texture cache nearing limit&quot;</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_custom_filters_and_tags:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_custom_filters_and_tags</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_custom_filters_and_tags%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Custom Domain Filters &amp; Tags</strong>: Declaring project-specific log categories using define_log_filters and log_filter.</p>
+<p>Use <code><a href="../../../toplevel.html#define_log_filters%28%26block%29-macro">define_log_filters</a></code> to register domain-specific categories with custom BBCode hex colors and tags:</p>
+<pre><code class="language-crystal">define_log_filters <span class="k">do</span>
+  filter <span class="n">:combat</span>,    tag: <span class="s">&quot;{combat}&quot;</span>,    name_tag: <span class="s">&quot;COMBAT&quot;</span>,    color: <span class="s">&quot;#ff5555&quot;</span>
+  filter <span class="n">:ai</span>,        tag: <span class="s">&quot;{ai}&quot;</span>,        name_tag: <span class="s">&quot;AI&quot;</span>,        color: <span class="s">&quot;#50fa7b&quot;</span>
+  filter <span class="n">:dialogue</span>,  tag: <span class="s">&quot;{dialogue}&quot;</span>,  name_tag: <span class="s">&quot;DIALOGUE&quot;</span>,  color: <span class="s">&quot;#bd93f9&quot;</span>
+  filter <span class="n">:net</span>,       tag: <span class="s">&quot;{net}&quot;</span>,       name_tag: <span class="s">&quot;NETWORK&quot;</span>,   color: <span class="s">&quot;#8be9fd&quot;</span>
+<span class="k">end</span>
+
+<span class="c"># In your gameplay nodes:</span>
+<span class="t">Godot</span>.log <span class="n">:combat</span>, <span class="s">&quot;Fireball dealt 45 damage to </span><span class="i">#{</span>target.name<span class="i">}</span><span class="s">&quot;</span>
+<span class="t">Godot</span>.log <span class="n">:dialogue</span>, <span class="s">&quot;NPC greeting started: &#39;Welcome stranger!&#39;&quot;</span></code></pre>
+<p>Or declare a single filter directly at the top of a file:</p>
+<pre><code class="language-crystal">log_filter <span class="n">:inventory</span>, tag: <span class="s">&quot;{inv}&quot;</span>, name_tag: <span class="s">&quot;INVENTORY&quot;</span>, color: <span class="s">&quot;#f1fa8c&quot;</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_compile_time_elision:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_compile_time_elision</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_compile_time_elision%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Compile-Time Log Elision &amp; Optimization</strong>: Stripping low-priority logs at compile time to eliminate string allocations.</p>
+<p>In production builds or performance-sensitive loops, log formatting overhead must not impact frame rate.
+Lapis evaluates log statements through Crystal macros:</p>
+<ul>
+<li>In <code>--release</code> builds, debug and trace logs are completely removed from the abstract syntax tree.</li>
+<li>Expressions passed to <code><a href="../../../Godot.html#log%28level%2C%2Aargs%2C%2A%2Akwargs%29-macro">Godot.log</a></code> (such as string interpolations <code>&quot;Value: #{expensive_calc}&quot;</code>) are never executed if the log level is disabled.</li>
+<li>You can specify a custom compile-time log threshold via compiler flag:
+<pre><code class="language-bash">crystal build src/main.cr -Dlog_level=warn</code></pre>
+</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_04_lapis_log_cli:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_04_lapis_log_cli</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_04_lapis_log_cli%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>CLI Log Streaming with lapis log</strong>: Inspecting, streaming, and filtering game logs from the terminal.</p>
+<p>Use the <code>lapis log</code> CLI command to monitor game execution:</p>
+<pre><code class="language-bash"># Follow live game log output in real time
+lapis log --tail
+
+# Filter by minimum severity level
+lapis log --level=WARN
+
+# Filter by custom tag or channel
+lapis log --filter=combat
+
+# Output formatted with ANSI terminal escape colors
+lapis log --ansi
+
+# View the last 50 log records
+lapis log --lines=50</code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

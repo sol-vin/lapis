@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::NodeContext - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Godot::<wbr>NodeContext
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="node-context-active-execution-context-for-ergonomic-node-lookups" class="anchor" href="#node-context-active-execution-context-for-ergonomic-node-lookups">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>===========================================================================
+NodeContext: Active Execution Context for Ergonomic Node Lookups</h1>
+<p>Manages the active <code><a href="../Godot/Node.html">Godot::Node</a></code> context on the calling thread/fiber,
+allowing bare/unary operators like <code>~(&quot;$<a href="../Path.html">Path</a>&quot;)</code> and <code>~(&quot;%Unique&quot;)</code>
+to resolve relative to <code>self</code> without explicit receiver notation.</p>
+<h2><a id="performance-zero-cost-guarantees" class="anchor" href="#performance-zero-cost-guarantees">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Performance &amp; Zero-Cost Guarantees:</h2>
+<ul>
+<li>Tracking uses a thread-local pointer assignment (<code>@[ThreadLocal]</code>).</li>
+<li>Zero heap allocations (0.0 B/op).</li>
+<li>Single machine instruction latency (~0.4 ns in release builds).</li>
+<li>100% thread-safe across OS threads and multi-threaded worker pools.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/node_context.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#current%3ANode%7CNil-class-method" class="signature"><strong>.current</strong> : Node | Nil</a>
+        
+          <div class="summary"><p>Returns the currently executing <code><a href="../Godot/Node.html">Godot::Node</a></code>, if any.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#current%3D%28node%3ANode%7CNil%29-class-method" class="signature"><strong>.current=</strong>(node : Node | Nil)</a>
+        
+          <div class="summary"><p>Sets the currently executing <code><a href="../Godot/Node.html">Godot::Node</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#current%3F%3ANode%7CNil-class-method" class="signature"><strong>.current?</strong> : Node | Nil</a>
+        
+          <div class="summary"><p>Nilable alias for <code><a href="../Godot/NodeContext.html#current%3ANode%7CNil-class-method">NodeContext.current</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#resolve_active_node%28path%3AString%29%3ANode-class-method" class="signature"><strong>.resolve_active_node</strong>(path : String) : Node</a>
+        
+          <div class="summary"><p>Resolves a node path against the active node context.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#resolve_active_node_as%28type%3AT.class%2Cpreferred_name%3AString%7CNil%3Dnil%29%3ATforallT-class-method" class="signature"><strong>.resolve_active_node_as</strong>(type : <span class="t">T</span>.<span class="k">class</span>, preferred_name : String | Nil = <span class="n">nil</span>) : T forall T</a>
+        
+          <div class="summary"><p>Resolves a typed node against the active node context.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#resolve_active_node_or_nil%28type%3AT.class%2Cpreferred_name%3AString%7CNil%3Dnil%29%3AT%7CNilforallT-class-method" class="signature"><strong>.resolve_active_node_or_nil</strong>(type : <span class="t">T</span>.<span class="k">class</span>, preferred_name : String | Nil = <span class="n">nil</span>) : T | Nil forall T</a>
+        
+          <div class="summary"><p>Resolves a node against the active node context or returns <code>nil</code> (<code>get_node_or_null</code> parity).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#resolve_active_node_path_as%28path%3AString%2Ctype%3AT.class%29forallT-class-method" class="signature"><strong>.resolve_active_node_path_as</strong>(path : String, type : <span class="t">T</span>.<span class="k">class</span>) forall T</a>
+        
+          <div class="summary"><p>Resolves a typed node at a specific path relative to the active node context.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#resolve_active_regex%28regex%3ARegex%29%3ANode%7CNil-class-method" class="signature"><strong>.resolve_active_regex</strong>(regex : Regex) : Node | Nil</a>
+        
+          <div class="summary"><p>Resolves a node against the active node context matching a regex pattern.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#resolve_active_regex_all%28regex%3ARegex%29%3AArray%28Node%29-class-method" class="signature"><strong>.resolve_active_regex_all</strong>(regex : Regex) : Array(Node)</a>
+        
+          <div class="summary"><p>Resolves all nodes against the active node context matching a regex pattern.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#scope%28node%3ANode%7CNil%2C%26%29-class-method" class="signature"><strong>.scope</strong>(node : Node | Nil, &)</a>
+        
+          <div class="summary"><p>Scopes execution of a block to the specified node context, restoring previous context upon exit even if an exception is raised.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#scope%28obj%3AObject%2C%26%29-class-method" class="signature"><strong>.scope</strong>(obj : Object, &)</a>
+        
+          <div class="summary"><p>Scopes execution of a block if the object is a <code><a href="../Godot/Node.html">Node</a></code>, or executes directly.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="current:Node|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>current</strong> : <a href="../Godot/Node.html">Node</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#current%3ANode%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the currently executing <code><a href="../Godot/Node.html">Godot::Node</a></code>, if any.</p>
+<p>Used internally by unary operators like <code>~&quot;<a href="../Path.html">Path</a>&quot;</code> to resolve relative paths
+without requiring an explicit receiver reference.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="current=(node:Node|Nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>current=</strong>(node : <a href="../Godot/Node.html">Node</a> | <a href="../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#current%3D%28node%3ANode%7CNil%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Sets the currently executing <code><a href="../Godot/Node.html">Godot::Node</a></code>.</p>
+<p>Prefer using <code><a href="../Godot/NodeContext.html#scope%28node%3ANode%7CNil%2C%26%29-class-method">NodeContext.scope</a></code> instead of setting this directly to ensure
+that the previous context is always restored even if an exception occurs.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="current?:Node|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>current?</strong> : <a href="../Godot/Node.html">Node</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#current%3F%3ANode%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nilable alias for <code><a href="../Godot/NodeContext.html#current%3ANode%7CNil-class-method">NodeContext.current</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="resolve_active_node(path:String):Node-class-method">
+      <div class="signature">
+        
+        def self.<strong>resolve_active_node</strong>(path : <a href="../String.html">String</a>) : <a href="../Godot/Node.html">Node</a>
+
+        <a class="method-permalink" href="#resolve_active_node%28path%3AString%29%3ANode-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resolves a node path against the active node context.</p>
+<p>Raises <code><a href="../Godot/NodeNotFoundError.html">Godot::NodeNotFoundError</a></code> if no node context is active or if the node
+cannot be found at the given relative or unique path.</p>
+<h3><a id="supported-syntax" class="anchor" href="#supported-syntax">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Supported Syntax:</h3>
+<ul>
+<li>Relative child: <code>~&quot;<a href="../Godot/Sprite2D.html">Sprite2D</a>&quot;</code> or <code>~&quot;Visuals/<a href="../Godot/MeshInstance3D.html">MeshInstance3D</a>&quot;</code></li>
+<li>Scene Unique Node: <code>~&quot;%HealthBar&quot;</code></li>
+<li>Absolute tree path: <code>~&quot;/root/Main/Player&quot;</code></li>
+<li>Parent navigation: <code>~&quot;../Sibling&quot;</code></li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="resolve_active_node_as(type:T.class,preferred_name:String|Nil=nil):TforallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>resolve_active_node_as</strong>(type : <span class="t">T</span>.<span class="k">class</span>, preferred_name : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : T forall T
+
+        <a class="method-permalink" href="#resolve_active_node_as%28type%3AT.class%2Cpreferred_name%3AString%7CNil%3Dnil%29%3ATforallT-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resolves a typed node against the active node context.</p>
+<p>Search order:</p>
+<ol>
+<li>Direct child by class name (e.g., <code>&quot;<a href="../Godot/Sprite2D.html">Sprite2D</a>&quot;</code> for <code><a href="../Godot/Sprite2D.html">Sprite2D</a></code>)</li>
+<li>Scene Unique Node by class name (e.g., <code>&quot;%<a href="../Godot/Sprite2D.html">Sprite2D</a>&quot;</code>)</li>
+<li>First child in <code>children</code> that matches type <code>T</code> (or inherits from <code>T</code> in native ClassDB)</li>
+</ol>
+<p>Raises <code><a href="../Godot/NodeNotFoundError.html">Godot::NodeNotFoundError</a></code> if no matching node is found.</p>
+<h3><a id="example" class="anchor" href="#example">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Example:</h3>
+<pre><code class="language-crystal">cam <span class="o">=</span> <span class="t">NodeContext</span>.resolve_active_node_as(<span class="t">Camera3D</span>)
+cam.fov <span class="o">=</span> <span class="n">75.0_f32</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="resolve_active_node_or_nil(type:T.class,preferred_name:String|Nil=nil):T|NilforallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>resolve_active_node_or_nil</strong>(type : <span class="t">T</span>.<span class="k">class</span>, preferred_name : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : T | <a href="../Nil.html">Nil</a> forall T
+
+        <a class="method-permalink" href="#resolve_active_node_or_nil%28type%3AT.class%2Cpreferred_name%3AString%7CNil%3Dnil%29%3AT%7CNilforallT-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resolves a node against the active node context or returns <code>nil</code> (<code>get_node_or_null</code> parity).</p>
+<p>Handles Class types and nilable union types like <code>(<a href="../Godot/Sprite2D.html">Sprite2D</a> | <a href="../Nil.html">Nil</a>)</code>, returning typed <code>T?</code>.</p>
+<p>Search order:</p>
+<ol>
+<li>Direct child by class name</li>
+<li>Scene Unique Node by class name (<code>&quot;%TypeName&quot;</code>)</li>
+<li>First child in <code>children</code> that matches type <code>T</code> (or inherits from <code>T</code> in native ClassDB)</li>
+</ol>
+<p>Returns <code>nil</code> if no matching child node exists or if no node context is active.</p>
+<h3><a id="example" class="anchor" href="#example">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Example:</h3>
+<pre><code class="language-crystal"><span class="k">if</span> weapon <span class="o">=</span> <span class="t">NodeContext</span>.resolve_active_node_or_nil(<span class="t">WeaponSlot</span>?)
+  weapon.equip(sword)
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="resolve_active_node_path_as(path:String,type:T.class)forallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>resolve_active_node_path_as</strong>(path : <a href="../String.html">String</a>, type : <span class="t">T</span>.<span class="k">class</span>) forall T
+
+        <a class="method-permalink" href="#resolve_active_node_path_as%28path%3AString%2Ctype%3AT.class%29forallT-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resolves a typed node at a specific path relative to the active node context.
+Handles nilable types (e.g., <code>MyNodeType?</code>) by returning <code>nil</code> if missing.</p>
+<h3><a id="example" class="anchor" href="#example">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Example:</h3>
+<pre><code class="language-crystal">sprite <span class="o">=</span> <span class="t">NodeContext</span>.resolve_active_node_path_as(<span class="s">&quot;Visuals/Sprite2D&quot;</span>, <span class="t">Sprite2D</span>)
+opt_cam <span class="o">=</span> <span class="t">NodeContext</span>.resolve_active_node_path_as(<span class="s">&quot;Camera3D&quot;</span>, <span class="t">Camera3D</span>?)</code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="resolve_active_regex(regex:Regex):Node|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>resolve_active_regex</strong>(regex : <a href="../Regex.html">Regex</a>) : <a href="../Godot/Node.html">Node</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#resolve_active_regex%28regex%3ARegex%29%3ANode%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resolves a node against the active node context matching a regex pattern.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="resolve_active_regex_all(regex:Regex):Array(Node)-class-method">
+      <div class="signature">
+        
+        def self.<strong>resolve_active_regex_all</strong>(regex : <a href="../Regex.html">Regex</a>) : <a href="../Array.html">Array</a>(<a href="../Godot/Node.html">Node</a>)
+
+        <a class="method-permalink" href="#resolve_active_regex_all%28regex%3ARegex%29%3AArray%28Node%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resolves all nodes against the active node context matching a regex pattern.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="scope(node:Node|Nil,&amp;)-class-method">
+      <div class="signature">
+        
+        def self.<strong>scope</strong>(node : <a href="../Godot/Node.html">Node</a> | <a href="../Nil.html">Nil</a>, &)
+
+        <a class="method-permalink" href="#scope%28node%3ANode%7CNil%2C%26%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Scopes execution of a block to the specified node context,
+restoring previous context upon exit even if an exception is raised.</p>
+<p>All virtual methods (<code>_ready</code>, <code>_process</code>, <code>_physics_process</code>, etc.) are
+automatically wrapped in this scope by <code>_godot_call_virtual</code>.</p>
+<h3><a id="example" class="anchor" href="#example">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Example:</h3>
+<pre><code class="language-crystal"><span class="t">NodeContext</span>.scope(player_node) <span class="k">do</span>
+  sprite <span class="o">=</span> <span class="o">~</span><span class="s">&quot;Sprite2D&quot;</span> <span class="c"># Resolves relative to player_node</span>
+  sprite.modulate <span class="o">=</span> <span class="t">Godot</span><span class="t">::</span><span class="t">Color</span>.new(<span class="n">1.0</span>, <span class="n">0.0</span>, <span class="n">0.0</span>)
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="scope(obj:Object,&amp;)-class-method">
+      <div class="signature">
+        
+        def self.<strong>scope</strong>(obj : <a href="../Godot/Object.html">Object</a>, &)
+
+        <a class="method-permalink" href="#scope%28obj%3AObject%2C%26%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Scopes execution of a block if the object is a <code><a href="../Godot/Node.html">Node</a></code>, or executes directly.</p>
+<p>Allows safe, uniform scoping over arbitrary <code><a href="../Godot/Object.html">Godot::Object</a></code> instances.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

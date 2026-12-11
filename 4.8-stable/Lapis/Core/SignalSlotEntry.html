@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Core::SignalSlotEntry - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    struct
+  </span> Lapis::<wbr>Core::<wbr>SignalSlotEntry
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/Core/SignalSlotEntry.html">Lapis::Core::SignalSlotEntry</a></li><li class="superclass">Struct</li><li class="superclass">Value</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Flat open-addressed hash bucket representing a unique <code>(emitter_id, signal_hash)</code> slot.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      lapis/core/static_signal_table.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#empty%3Aself-class-method" class="signature"><strong>.empty</strong> : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28emitter_id%3AUInt64%3D0_u64%2Csignal_hash%3AUInt64%3D0_u64%2Chead_index%3AInt32%3D-1%2Ctail_index%3AInt32%3D-1%2Cactive_count%3AInt32%3D0%2Cemission_count%3AUInt64%3D0_u64%2Coccupied%3ABool%3Dfalse%29-class-method" class="signature"><strong>.new</strong>(emitter_id : UInt64 = <span class="n">0_u64</span>, signal_hash : UInt64 = <span class="n">0_u64</span>, head_index : Int32 = <span class="n">-1</span>, tail_index : Int32 = <span class="n">-1</span>, active_count : Int32 = <span class="n">0</span>, emission_count : UInt64 = <span class="n">0_u64</span>, occupied : Bool = <span class="n">false</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#active_count%3AInt32-instance-method" class="signature"><strong>#active_count</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#active_count%3D%28active_count%3AInt32%29-instance-method" class="signature"><strong>#active_count=</strong>(active_count : Int32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emission_count%3AUInt64-instance-method" class="signature"><strong>#emission_count</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emission_count%3D%28emission_count%3AUInt64%29-instance-method" class="signature"><strong>#emission_count=</strong>(emission_count : UInt64)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emitter_id%3AUInt64-instance-method" class="signature"><strong>#emitter_id</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emitter_id%3D%28emitter_id%3AUInt64%29-instance-method" class="signature"><strong>#emitter_id=</strong>(emitter_id : UInt64)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#head_index%3AInt32-instance-method" class="signature"><strong>#head_index</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#head_index%3D%28head_index%3AInt32%29-instance-method" class="signature"><strong>#head_index=</strong>(head_index : Int32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#occupied%3ABool-instance-method" class="signature"><strong>#occupied</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#occupied%3D%28occupied%3ABool%29-instance-method" class="signature"><strong>#occupied=</strong>(occupied : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#signal_hash%3AUInt64-instance-method" class="signature"><strong>#signal_hash</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#signal_hash%3D%28signal_hash%3AUInt64%29-instance-method" class="signature"><strong>#signal_hash=</strong>(signal_hash : UInt64)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tail_index%3AInt32-instance-method" class="signature"><strong>#tail_index</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tail_index%3D%28tail_index%3AInt32%29-instance-method" class="signature"><strong>#tail_index=</strong>(tail_index : Int32)</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="empty:self-class-method">
+      <div class="signature">
+        
+        def self.<strong>empty</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#empty%3Aself-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(emitter_id:UInt64=0_u64,signal_hash:UInt64=0_u64,head_index:Int32=-1,tail_index:Int32=-1,active_count:Int32=0,emission_count:UInt64=0_u64,occupied:Bool=false)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(emitter_id : UInt64 = <span class="n">0_u64</span>, signal_hash : UInt64 = <span class="n">0_u64</span>, head_index : Int32 = <span class="n">-1</span>, tail_index : Int32 = <span class="n">-1</span>, active_count : Int32 = <span class="n">0</span>, emission_count : UInt64 = <span class="n">0_u64</span>, occupied : Bool = <span class="n">false</span>)
+
+        <a class="method-permalink" href="#new%28emitter_id%3AUInt64%3D0_u64%2Csignal_hash%3AUInt64%3D0_u64%2Chead_index%3AInt32%3D-1%2Ctail_index%3AInt32%3D-1%2Cactive_count%3AInt32%3D0%2Cemission_count%3AUInt64%3D0_u64%2Coccupied%3ABool%3Dfalse%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="active_count:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>active_count</strong> : Int32
+
+        <a class="method-permalink" href="#active_count%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="active_count=(active_count:Int32)-instance-method">
+      <div class="signature">
+        
+        def <strong>active_count=</strong>(active_count : Int32)
+
+        <a class="method-permalink" href="#active_count%3D%28active_count%3AInt32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emission_count:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>emission_count</strong> : UInt64
+
+        <a class="method-permalink" href="#emission_count%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emission_count=(emission_count:UInt64)-instance-method">
+      <div class="signature">
+        
+        def <strong>emission_count=</strong>(emission_count : UInt64)
+
+        <a class="method-permalink" href="#emission_count%3D%28emission_count%3AUInt64%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emitter_id:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>emitter_id</strong> : UInt64
+
+        <a class="method-permalink" href="#emitter_id%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emitter_id=(emitter_id:UInt64)-instance-method">
+      <div class="signature">
+        
+        def <strong>emitter_id=</strong>(emitter_id : UInt64)
+
+        <a class="method-permalink" href="#emitter_id%3D%28emitter_id%3AUInt64%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="head_index:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>head_index</strong> : Int32
+
+        <a class="method-permalink" href="#head_index%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="head_index=(head_index:Int32)-instance-method">
+      <div class="signature">
+        
+        def <strong>head_index=</strong>(head_index : Int32)
+
+        <a class="method-permalink" href="#head_index%3D%28head_index%3AInt32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="occupied:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>occupied</strong> : Bool
+
+        <a class="method-permalink" href="#occupied%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="occupied=(occupied:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>occupied=</strong>(occupied : Bool)
+
+        <a class="method-permalink" href="#occupied%3D%28occupied%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="signal_hash:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>signal_hash</strong> : UInt64
+
+        <a class="method-permalink" href="#signal_hash%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="signal_hash=(signal_hash:UInt64)-instance-method">
+      <div class="signature">
+        
+        def <strong>signal_hash=</strong>(signal_hash : UInt64)
+
+        <a class="method-permalink" href="#signal_hash%3D%28signal_hash%3AUInt64%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tail_index:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>tail_index</strong> : Int32
+
+        <a class="method-permalink" href="#tail_index%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tail_index=(tail_index:Int32)-instance-method">
+      <div class="signature">
+        
+        def <strong>tail_index=</strong>(tail_index : Int32)
+
+        <a class="method-permalink" href="#tail_index%3D%28tail_index%3AInt32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

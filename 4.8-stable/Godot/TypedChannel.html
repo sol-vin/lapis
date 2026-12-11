@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::TypedChannel(T) - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Godot::<wbr>TypedChannel(T)
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../Godot/TypedChannel.html">Godot::TypedChannel(T)</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Strongly-typed generic wrapper around <code><a href="../Godot/Channel.html">Godot::Channel</a></code> for type-safe Crystal gameplay code.</p>
+<pre><code class="language-crystal">channel <span class="o">=</span> <span class="t">Godot</span><span class="t">::</span><span class="t">TypedChannel</span>(<span class="t">Godot</span><span class="t">::</span><span class="t">Vector3</span>).new(<span class="n">16</span>)
+channel.send(<span class="t">Godot</span><span class="t">::</span><span class="t">Vector3</span>.new(<span class="n">1.0</span>, <span class="n">2.0</span>, <span class="n">3.0</span>))
+
+spawn <span class="k">do</span>
+  <span class="k">if</span> pos <span class="o">=</span> channel.await_receive
+    player.position <span class="o">=</span> pos
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/channel.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28capacity%3AInt32%3D16%29-class-method" class="signature"><strong>.new</strong>(capacity : Int32 = <span class="n">16</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#await_receive%28timeout_sec%3AFloat64%7CNil%3Dnil%29%3AT%7CNil-instance-method" class="signature"><strong>#await_receive</strong>(timeout_sec : Float64 | Nil = <span class="n">nil</span>) : T | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#capacity%3AInt32-instance-method" class="signature"><strong>#capacity</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#channel%3AGodot%3A%3AChannel-instance-method" class="signature"><strong>#channel</strong> : Godot::Channel</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#close%3AVoid-instance-method" class="signature"><strong>#close</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#closed%3F%3ABool-instance-method" class="signature"><strong>#closed?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#destroy%3AVoid-instance-method" class="signature"><strong>#destroy</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#drain%28%26block%3AT-%3EVoid%29%3AInt32-instance-method" class="signature"><strong>#drain</strong>(&block : T -> Void) : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#drain_all%3AArray%28T%29-instance-method" class="signature"><strong>#drain_all</strong> : Array(T)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#empty%3F%3ABool-instance-method" class="signature"><strong>#empty?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#full%3F%3ABool-instance-method" class="signature"><strong>#full?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_closed%3ABool-instance-method" class="signature"><strong>#is_closed</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_empty%3ABool-instance-method" class="signature"><strong>#is_empty</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_full%3ABool-instance-method" class="signature"><strong>#is_full</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#receive%28timeout_sec%3AFloat64%7CNil%3Dnil%29%3AT%7CNil-instance-method" class="signature"><strong>#receive</strong>(timeout_sec : Float64 | Nil = <span class="n">nil</span>) : T | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#send%28val%3AT%29%3ABool-instance-method" class="signature"><strong>#send</strong>(val : T) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#size%3AInt32-instance-method" class="signature"><strong>#size</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#try_receive%3AT%7CNil-instance-method" class="signature"><strong>#try_receive</strong> : T | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#try_send%28val%3AT%29%3ABool-instance-method" class="signature"><strong>#try_send</strong>(val : T) : Bool</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(capacity:Int32=16)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(capacity : Int32 = <span class="n">16</span>)
+
+        <a class="method-permalink" href="#new%28capacity%3AInt32%3D16%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="await_receive(timeout_sec:Float64|Nil=nil):T|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>await_receive</strong>(timeout_sec : <a href="../Float64.html">Float64</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : T | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#await_receive%28timeout_sec%3AFloat64%7CNil%3Dnil%29%3AT%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="capacity:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>capacity</strong> : Int32
+
+        <a class="method-permalink" href="#capacity%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="channel:Godot::Channel-instance-method">
+      <div class="signature">
+        
+        def <strong>channel</strong> : <a href="../Godot/Channel.html">Godot::Channel</a>
+
+        <a class="method-permalink" href="#channel%3AGodot%3A%3AChannel-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="close:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>close</strong> : Void
+
+        <a class="method-permalink" href="#close%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="closed?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>closed?</strong> : Bool
+
+        <a class="method-permalink" href="#closed%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="destroy:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>destroy</strong> : Void
+
+        <a class="method-permalink" href="#destroy%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="drain(&amp;block:T-&gt;Void):Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>drain</strong>(&block : T -> Void) : Int32
+
+        <a class="method-permalink" href="#drain%28%26block%3AT-%3EVoid%29%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="drain_all:Array(T)-instance-method">
+      <div class="signature">
+        
+        def <strong>drain_all</strong> : <a href="../Array.html">Array</a>(T)
+
+        <a class="method-permalink" href="#drain_all%3AArray%28T%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="empty?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>empty?</strong> : Bool
+
+        <a class="method-permalink" href="#empty%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="full?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>full?</strong> : Bool
+
+        <a class="method-permalink" href="#full%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_closed:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_closed</strong> : Bool
+
+        <a class="method-permalink" href="#is_closed%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_empty:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_empty</strong> : Bool
+
+        <a class="method-permalink" href="#is_empty%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_full:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_full</strong> : Bool
+
+        <a class="method-permalink" href="#is_full%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="receive(timeout_sec:Float64|Nil=nil):T|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>receive</strong>(timeout_sec : <a href="../Float64.html">Float64</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : T | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#receive%28timeout_sec%3AFloat64%7CNil%3Dnil%29%3AT%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="send(val:T):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>send</strong>(val : T) : Bool
+
+        <a class="method-permalink" href="#send%28val%3AT%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="size:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>size</strong> : Int32
+
+        <a class="method-permalink" href="#size%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="try_receive:T|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>try_receive</strong> : T | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#try_receive%3AT%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="try_send(val:T):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>try_send</strong>(val : T) : Bool
+
+        <a class="method-permalink" href="#try_send%28val%3AT%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

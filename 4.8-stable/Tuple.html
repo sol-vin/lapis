@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Tuple(*T) - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Tuple"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    struct
+  </span> Tuple(*T)
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="Tuple.html">Tuple(*T)</a></li><li class="superclass">Value</li><li class="superclass"><a href="Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>A tuple is a fixed-size, immutable, stack-allocated sequence of values
+of possibly different types.</p>
+<p>You can think of a <code><a href="Tuple.html">Tuple</a></code> as an immutable <code><a href="Array.html">Array</a></code> whose types for each position
+are known at compile time.</p>
+<p>A tuple can be created with the usual <code>new</code> method or with a tuple literal:</p>
+<pre><code class="language-crystal">tuple <span class="o">=</span> {<span class="n">1</span>, <span class="s">&quot;hello&quot;</span>, <span class="s">&#39;x&#39;</span>} <span class="c"># Tuple(Int32, String, Char)</span>
+tuple[<span class="n">0</span>]                  <span class="c"># =&gt; 1</span>
+tuple[<span class="n">1</span>]                  <span class="c"># =&gt; &quot;hello&quot;</span>
+tuple[<span class="n">2</span>]                  <span class="c"># =&gt; &#39;x&#39;</span></code></pre>
+<p>See <a href="https://crystal-lang.org/reference/syntax_and_semantics/literals/tuple.html"><code>Tuple</code> literals</a> in the language reference.</p>
+<p>The compiler knows what types are in each position, so when indexing
+a tuple with an integer literal the compiler will return
+the value in that index and with the expected type, like in the above
+snippet. Indexing with an integer literal outside the bounds of the tuple
+will give a compile-time error.</p>
+<p>Indexing with an integer value that is only known at runtime will return
+a value whose type is the union of all the types in the tuple, and might raise
+<code>IndexError</code>.</p>
+<p>Indexing with <code>#[]?</code> does not make the return value nilable if the index is
+known to be within bounds:</p>
+<pre><code class="language-crystal">tuple <span class="o">=</span> {<span class="n">1</span>, <span class="s">&quot;hello&quot;</span>, <span class="s">&#39;x&#39;</span>}
+tuple[<span class="n">0</span>]?         <span class="c"># =&gt; 1</span>
+<span class="k">typeof</span>(tuple[<span class="n">0</span>]?) <span class="c"># =&gt; Int32</span></code></pre>
+<p>Indexing with a range literal known at compile-time is also allowed, and the
+returned value will have the correct sub-tuple type:</p>
+<pre><code class="language-crystal">tuple <span class="o">=</span> {<span class="n">1</span>, <span class="s">&quot;hello&quot;</span>, <span class="s">&#39;x&#39;</span>} <span class="c"># Tuple(Int32, String, Char)</span>
+sub <span class="o">=</span> tuple[<span class="n">0</span>..<span class="n">1</span>]         <span class="c"># =&gt; {1, &quot;hello&quot;}</span>
+<span class="k">typeof</span>(sub)               <span class="c"># =&gt; Tuple(Int32, String)</span></code></pre>
+<p><code><a href="Tuple.html">Tuple</a></code>'s own instance classes may also be indexed in a similar manner,
+returning their element types instead:</p>
+<pre><code class="language-crystal">tuple <span class="o">=</span> <span class="t">Tuple</span>(<span class="t">Int32</span>, <span class="t">String</span>, <span class="t">Char</span>)
+tuple[<span class="n">0</span>]   <span class="c"># =&gt; Int32</span>
+tuple[<span class="n">3</span>]?  <span class="c"># =&gt; nil</span>
+tuple[<span class="n">1</span>..] <span class="c"># =&gt; Tuple(String, Char)</span></code></pre>
+<p>Tuples are the preferred way to return fixed-size multiple return
+values because no memory is needed to be allocated for them:</p>
+<pre><code class="language-crystal"><span class="k">def</span> <span class="m">one_and_hello</span>
+  {<span class="n">1</span>, <span class="s">&quot;hello&quot;</span>}
+<span class="k">end</span>
+
+one, hello <span class="o">=</span> one_and_hello
+one   <span class="c"># =&gt; 1</span>
+hello <span class="c"># =&gt; &quot;hello&quot;</span></code></pre>
+<p>Good examples of the above are <code>Number#divmod</code> and <code>Enumerable#minmax</code>.</p>
+<p>Tuples can be splat with the <code>*</code> operator and passed to methods:</p>
+<pre><code class="language-crystal"><span class="k">def</span> <span class="m">multiply</span>(string, value)
+  string <span class="o">*</span> value
+<span class="k">end</span>
+
+tuple <span class="o">=</span> {<span class="s">&quot;hey&quot;</span>, <span class="n">2</span>}
+value <span class="o">=</span> multiply(<span class="o">*</span>tuple) <span class="c"># same as multiply tuple[0], tuple[1]</span>
+value                    <span class="c"># =&gt; &quot;heyhey&quot;</span></code></pre>
+<p>Finally, when using a splat argument in a method definition its type
+will be a tuple of the call arguments:</p>
+<pre><code class="language-crystal"><span class="k">def</span> <span class="m">splat_test</span>(<span class="o">*</span>args)
+  args
+<span class="k">end</span>
+
+tuple <span class="o">=</span> splat_test <span class="n">1</span>, <span class="s">&quot;hello&quot;</span>, <span class="s">&#39;x&#39;</span>
+tuple.<span class="k">class</span> <span class="c"># =&gt; Tuple(Int32, String, Char)</span>
+tuple       <span class="c"># =&gt; {1, &quot;hello&quot;, &#39;x&#39;}</span></code></pre>
+
+
+
+
+
+
+
+  <h2>
+    <a id="included-modules" class="anchor" href="#included-modules">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Included Modules
+  </h2>
+  <ul class="other-types-list">
+    
+      <li class="other-type">Comparable(<a href="Tuple.html">Tuple(*T)</a>)</li>
+    
+      <li class="other-type">Indexable(Union(*T))</li>
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      lapis/gd_extras/node_queries.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#~-instance-method" class="signature"><strong>#~</strong></a>
+        
+          <div class="summary"><p>Unary tilde operator on 2-element Tuples: <code>~{&quot;$MyNode&quot;, MyNodeType}</code> or <code>~{&quot;$MyNode&quot;, MyNodeType?}</code>.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="Object.html">Object</a></code></h3>
+  
+  
+    <a href="Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="~-instance-method">
+      <div class="signature">
+        
+        def <strong>~</strong>
+
+        <a class="method-permalink" href="#~-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Unary tilde operator on 2-element Tuples: <code>~{&quot;$MyNode&quot;, MyNodeType}</code> or <code>~{&quot;$MyNode&quot;, MyNodeType?}</code>.</p>
+<p>Automatically strips a leading <code>$</code> from GDScript-style path strings, looks up the node
+against the active <code>NodeContext.current</code>, and casts to the specified static type.</p>
+<p>When given a nilable type (e.g. <code>MyNodeType?</code>), returns <code>nil</code> safely if the node is not found.</p>
+<h3><a id="examples" class="anchor" href="#examples">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Examples:</h3>
+<pre><code class="language-crystal"><span class="k">def</span> <span class="m">_ready</span> : <span class="t">Void</span>
+  sprite <span class="o">=</span> <span class="o">~</span>{<span class="s">&quot;$Sprite2D&quot;</span>, <span class="t">Sprite2D</span>}
+  camera <span class="o">=</span> <span class="o">~</span>{<span class="s">&quot;Camera3D&quot;</span>, <span class="t">Camera3D</span>}
+  unique <span class="o">=</span> <span class="o">~</span>{<span class="s">&quot;$%HealthBar&quot;</span>, <span class="t">ProgressBar</span>}
+  opt_hud <span class="o">=</span> <span class="o">~</span>{<span class="s">&quot;$HUD&quot;</span>, <span class="t">Control</span>?}
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

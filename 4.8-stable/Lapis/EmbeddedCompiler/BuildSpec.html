@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::EmbeddedCompiler::BuildSpec - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    struct
+  </span> Lapis::<wbr>EmbeddedCompiler::<wbr>BuildSpec
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/EmbeddedCompiler/BuildSpec.html">Lapis::EmbeddedCompiler::BuildSpec</a></li><li class="superclass">Struct</li><li class="superclass">Value</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="included-modules" class="anchor" href="#included-modules">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Included Modules
+  </h2>
+  <ul class="other-types-list">
+    
+      <li class="other-type">JSON::Serializable</li>
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/editor/embedded_compiler_client.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28pull%3A%3A%3AJSON%3A%3APullParser%29-class-method" class="signature"><strong>.new</strong>(pull : ::JSON::PullParser)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28entry%3AString%2Coutput%3AString%3D%22%22%2Ccache_dir%3AString%7CNil%3Dnil%2Cworking_dir%3AString%7CNil%3Dnil%2Ccrystal_paths%3AArray%28String%29%3D%5B%5DofString%2Clibrary_paths%3AArray%28String%29%3D%5B%5DofString%2Ctarget_triple%3AString%7CNil%3Dnil%2Cflags%3AArray%28String%29%3D%5B%5DofString%2Clink_flags%3AString%7CNil%3Dnil%2Clink_args%3AArray%28String%29%7CNil%3Dnil%2Cmcpu%3AString%7CNil%3Dnil%2Cmattr%3AString%7CNil%3Dnil%2Crelease%3ABool%3Dfalse%2Csingle_module%3ABool%3Dfalse%2Cno_codegen%3ABool%3Dfalse%2Cemit_obj_only%3ABool%3Dfalse%2Cdebug%3ABool%3Dtrue%2Cn_threads%3AInt32%3D1%2Cwasm_side_module%3ABool%3Dfalse%2Cweb_link_kit_dir%3AString%7CNil%3Dnil%29-class-method" class="signature"><strong>.new</strong>(entry : String, output : String = <span class="s">&quot;&quot;</span>, cache_dir : String | Nil = <span class="n">nil</span>, working_dir : String | Nil = <span class="n">nil</span>, crystal_paths : Array(String) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, library_paths : Array(String) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, target_triple : String | Nil = <span class="n">nil</span>, flags : Array(String) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, link_flags : String | Nil = <span class="n">nil</span>, link_args : Array(String) | Nil = <span class="n">nil</span>, mcpu : String | Nil = <span class="n">nil</span>, mattr : String | Nil = <span class="n">nil</span>, release : Bool = <span class="n">false</span>, single_module : Bool = <span class="n">false</span>, no_codegen : Bool = <span class="n">false</span>, emit_obj_only : Bool = <span class="n">false</span>, debug : Bool = <span class="n">true</span>, n_threads : Int32 = <span class="n">1</span>, wasm_side_module : Bool = <span class="n">false</span>, web_link_kit_dir : String | Nil = <span class="n">nil</span>)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28%2A%2C__pull_for_json_serializablepull%3A%3A%3AJSON%3A%3APullParser%29-class-method" class="signature"><strong>.new</strong>(*, __pull_for_json_serializable pull : ::JSON::PullParser)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#cache_dir%3AString%7CNil-instance-method" class="signature"><strong>#cache_dir</strong> : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cache_dir%3D%28cache_dir%3AString%7CNil%29-instance-method" class="signature"><strong>#cache_dir=</strong>(cache_dir : String | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#crystal_paths%3AArray%28String%29-instance-method" class="signature"><strong>#crystal_paths</strong> : Array(String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#crystal_paths%3D%28crystal_paths%3AArray%28String%29%29-instance-method" class="signature"><strong>#crystal_paths=</strong>(crystal_paths : Array(String))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#debug%3ABool-instance-method" class="signature"><strong>#debug</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#debug%3D%28debug%3ABool%29-instance-method" class="signature"><strong>#debug=</strong>(debug : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emit_obj_only%3ABool-instance-method" class="signature"><strong>#emit_obj_only</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emit_obj_only%3D%28emit_obj_only%3ABool%29-instance-method" class="signature"><strong>#emit_obj_only=</strong>(emit_obj_only : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#entry%3AString-instance-method" class="signature"><strong>#entry</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#entry%3D%28entry%3AString%29-instance-method" class="signature"><strong>#entry=</strong>(entry : String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#flags%3AArray%28String%29-instance-method" class="signature"><strong>#flags</strong> : Array(String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#flags%3D%28flags%3AArray%28String%29%29-instance-method" class="signature"><strong>#flags=</strong>(flags : Array(String))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#library_paths%3AArray%28String%29-instance-method" class="signature"><strong>#library_paths</strong> : Array(String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#library_paths%3D%28library_paths%3AArray%28String%29%29-instance-method" class="signature"><strong>#library_paths=</strong>(library_paths : Array(String))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#link_args%3AArray%28String%29%7CNil-instance-method" class="signature"><strong>#link_args</strong> : Array(String) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#link_args%3D%28link_args%3AArray%28String%29%7CNil%29-instance-method" class="signature"><strong>#link_args=</strong>(link_args : Array(String) | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#link_flags%3AString%7CNil-instance-method" class="signature"><strong>#link_flags</strong> : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#link_flags%3D%28link_flags%3AString%7CNil%29-instance-method" class="signature"><strong>#link_flags=</strong>(link_flags : String | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#mattr%3AString%7CNil-instance-method" class="signature"><strong>#mattr</strong> : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#mattr%3D%28mattr%3AString%7CNil%29-instance-method" class="signature"><strong>#mattr=</strong>(mattr : String | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#mcpu%3AString%7CNil-instance-method" class="signature"><strong>#mcpu</strong> : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#mcpu%3D%28mcpu%3AString%7CNil%29-instance-method" class="signature"><strong>#mcpu=</strong>(mcpu : String | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#n_threads%3AInt32-instance-method" class="signature"><strong>#n_threads</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#n_threads%3D%28n_threads%3AInt32%29-instance-method" class="signature"><strong>#n_threads=</strong>(n_threads : Int32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#no_codegen%3ABool-instance-method" class="signature"><strong>#no_codegen</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#no_codegen%3D%28no_codegen%3ABool%29-instance-method" class="signature"><strong>#no_codegen=</strong>(no_codegen : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#output%3AString-instance-method" class="signature"><strong>#output</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#output%3D%28output%3AString%29-instance-method" class="signature"><strong>#output=</strong>(output : String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#release%3ABool-instance-method" class="signature"><strong>#release</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#release%3D%28release%3ABool%29-instance-method" class="signature"><strong>#release=</strong>(release : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#single_module%3ABool-instance-method" class="signature"><strong>#single_module</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#single_module%3D%28single_module%3ABool%29-instance-method" class="signature"><strong>#single_module=</strong>(single_module : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#target_triple%3AString%7CNil-instance-method" class="signature"><strong>#target_triple</strong> : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#target_triple%3D%28target_triple%3AString%7CNil%29-instance-method" class="signature"><strong>#target_triple=</strong>(target_triple : String | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#wasm_side_module%3ABool-instance-method" class="signature"><strong>#wasm_side_module</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#wasm_side_module%3D%28wasm_side_module%3ABool%29-instance-method" class="signature"><strong>#wasm_side_module=</strong>(wasm_side_module : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#web_link_kit_dir%3AString%7CNil-instance-method" class="signature"><strong>#web_link_kit_dir</strong> : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#web_link_kit_dir%3D%28web_link_kit_dir%3AString%7CNil%29-instance-method" class="signature"><strong>#web_link_kit_dir=</strong>(web_link_kit_dir : String | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#working_dir%3AString%7CNil-instance-method" class="signature"><strong>#working_dir</strong> : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#working_dir%3D%28working_dir%3AString%7CNil%29-instance-method" class="signature"><strong>#working_dir=</strong>(working_dir : String | Nil)</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(pull:::JSON::PullParser)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(pull : ::JSON::PullParser)
+
+        <a class="method-permalink" href="#new%28pull%3A%3A%3AJSON%3A%3APullParser%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(entry:String,output:String=&quot;&quot;,cache_dir:String|Nil=nil,working_dir:String|Nil=nil,crystal_paths:Array(String)=[]ofString,library_paths:Array(String)=[]ofString,target_triple:String|Nil=nil,flags:Array(String)=[]ofString,link_flags:String|Nil=nil,link_args:Array(String)|Nil=nil,mcpu:String|Nil=nil,mattr:String|Nil=nil,release:Bool=false,single_module:Bool=false,no_codegen:Bool=false,emit_obj_only:Bool=false,debug:Bool=true,n_threads:Int32=1,wasm_side_module:Bool=false,web_link_kit_dir:String|Nil=nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(entry : <a href="../../String.html">String</a>, output : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>, cache_dir : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, working_dir : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, crystal_paths : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, library_paths : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, target_triple : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, flags : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, link_flags : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, link_args : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>) | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, mcpu : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, mattr : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, release : Bool = <span class="n">false</span>, single_module : Bool = <span class="n">false</span>, no_codegen : Bool = <span class="n">false</span>, emit_obj_only : Bool = <span class="n">false</span>, debug : Bool = <span class="n">true</span>, n_threads : Int32 = <span class="n">1</span>, wasm_side_module : Bool = <span class="n">false</span>, web_link_kit_dir : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#new%28entry%3AString%2Coutput%3AString%3D%22%22%2Ccache_dir%3AString%7CNil%3Dnil%2Cworking_dir%3AString%7CNil%3Dnil%2Ccrystal_paths%3AArray%28String%29%3D%5B%5DofString%2Clibrary_paths%3AArray%28String%29%3D%5B%5DofString%2Ctarget_triple%3AString%7CNil%3Dnil%2Cflags%3AArray%28String%29%3D%5B%5DofString%2Clink_flags%3AString%7CNil%3Dnil%2Clink_args%3AArray%28String%29%7CNil%3Dnil%2Cmcpu%3AString%7CNil%3Dnil%2Cmattr%3AString%7CNil%3Dnil%2Crelease%3ABool%3Dfalse%2Csingle_module%3ABool%3Dfalse%2Cno_codegen%3ABool%3Dfalse%2Cemit_obj_only%3ABool%3Dfalse%2Cdebug%3ABool%3Dtrue%2Cn_threads%3AInt32%3D1%2Cwasm_side_module%3ABool%3Dfalse%2Cweb_link_kit_dir%3AString%7CNil%3Dnil%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(*,__pull_for_json_serializablepull:::JSON::PullParser)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(*, __pull_for_json_serializable pull : ::JSON::PullParser)
+
+        <a class="method-permalink" href="#new%28%2A%2C__pull_for_json_serializablepull%3A%3A%3AJSON%3A%3APullParser%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="cache_dir:String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>cache_dir</strong> : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#cache_dir%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cache_dir=(cache_dir:String|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>cache_dir=</strong>(cache_dir : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#cache_dir%3D%28cache_dir%3AString%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="crystal_paths:Array(String)-instance-method">
+      <div class="signature">
+        
+        def <strong>crystal_paths</strong> : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#crystal_paths%3AArray%28String%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="crystal_paths=(crystal_paths:Array(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>crystal_paths=</strong>(crystal_paths : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>))
+
+        <a class="method-permalink" href="#crystal_paths%3D%28crystal_paths%3AArray%28String%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="debug:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>debug</strong> : Bool
+
+        <a class="method-permalink" href="#debug%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="debug=(debug:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>debug=</strong>(debug : Bool)
+
+        <a class="method-permalink" href="#debug%3D%28debug%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emit_obj_only:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>emit_obj_only</strong> : Bool
+
+        <a class="method-permalink" href="#emit_obj_only%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emit_obj_only=(emit_obj_only:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>emit_obj_only=</strong>(emit_obj_only : Bool)
+
+        <a class="method-permalink" href="#emit_obj_only%3D%28emit_obj_only%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="entry:String-instance-method">
+      <div class="signature">
+        
+        def <strong>entry</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#entry%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="entry=(entry:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>entry=</strong>(entry : <a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#entry%3D%28entry%3AString%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="flags:Array(String)-instance-method">
+      <div class="signature">
+        
+        def <strong>flags</strong> : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#flags%3AArray%28String%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="flags=(flags:Array(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>flags=</strong>(flags : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>))
+
+        <a class="method-permalink" href="#flags%3D%28flags%3AArray%28String%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="library_paths:Array(String)-instance-method">
+      <div class="signature">
+        
+        def <strong>library_paths</strong> : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#library_paths%3AArray%28String%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="library_paths=(library_paths:Array(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>library_paths=</strong>(library_paths : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>))
+
+        <a class="method-permalink" href="#library_paths%3D%28library_paths%3AArray%28String%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="link_args:Array(String)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>link_args</strong> : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>) | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#link_args%3AArray%28String%29%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="link_args=(link_args:Array(String)|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>link_args=</strong>(link_args : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>) | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#link_args%3D%28link_args%3AArray%28String%29%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="link_flags:String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>link_flags</strong> : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#link_flags%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="link_flags=(link_flags:String|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>link_flags=</strong>(link_flags : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#link_flags%3D%28link_flags%3AString%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="mattr:String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>mattr</strong> : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#mattr%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="mattr=(mattr:String|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>mattr=</strong>(mattr : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#mattr%3D%28mattr%3AString%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="mcpu:String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>mcpu</strong> : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#mcpu%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="mcpu=(mcpu:String|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>mcpu=</strong>(mcpu : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#mcpu%3D%28mcpu%3AString%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="n_threads:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>n_threads</strong> : Int32
+
+        <a class="method-permalink" href="#n_threads%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="n_threads=(n_threads:Int32)-instance-method">
+      <div class="signature">
+        
+        def <strong>n_threads=</strong>(n_threads : Int32)
+
+        <a class="method-permalink" href="#n_threads%3D%28n_threads%3AInt32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="no_codegen:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>no_codegen</strong> : Bool
+
+        <a class="method-permalink" href="#no_codegen%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="no_codegen=(no_codegen:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>no_codegen=</strong>(no_codegen : Bool)
+
+        <a class="method-permalink" href="#no_codegen%3D%28no_codegen%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="output:String-instance-method">
+      <div class="signature">
+        
+        def <strong>output</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#output%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="output=(output:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>output=</strong>(output : <a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#output%3D%28output%3AString%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="release:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>release</strong> : Bool
+
+        <a class="method-permalink" href="#release%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="release=(release:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>release=</strong>(release : Bool)
+
+        <a class="method-permalink" href="#release%3D%28release%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="single_module:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>single_module</strong> : Bool
+
+        <a class="method-permalink" href="#single_module%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="single_module=(single_module:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>single_module=</strong>(single_module : Bool)
+
+        <a class="method-permalink" href="#single_module%3D%28single_module%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="target_triple:String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>target_triple</strong> : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#target_triple%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="target_triple=(target_triple:String|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>target_triple=</strong>(target_triple : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#target_triple%3D%28target_triple%3AString%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="wasm_side_module:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>wasm_side_module</strong> : Bool
+
+        <a class="method-permalink" href="#wasm_side_module%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="wasm_side_module=(wasm_side_module:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>wasm_side_module=</strong>(wasm_side_module : Bool)
+
+        <a class="method-permalink" href="#wasm_side_module%3D%28wasm_side_module%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="web_link_kit_dir:String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>web_link_kit_dir</strong> : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#web_link_kit_dir%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="web_link_kit_dir=(web_link_kit_dir:String|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>web_link_kit_dir=</strong>(web_link_kit_dir : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#web_link_kit_dir%3D%28web_link_kit_dir%3AString%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="working_dir:String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>working_dir</strong> : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#working_dir%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="working_dir=(working_dir:String|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>working_dir=</strong>(working_dir : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#working_dir%3D%28working_dir%3AString%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

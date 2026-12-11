@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::C_GAMEPLAY_AND_DECLARATIVE_DSL::E_SCENE_TREE_AND_LIFECYCLE - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>C_GAMEPLAY_AND_DECLARATIVE_DSL::<wbr>E_SCENE_TREE_AND_LIFECYCLE
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="scene-tree-manipulation-node-lifecycle" class="anchor" href="#scene-tree-manipulation-node-lifecycle">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Scene Tree Manipulation &amp; Node Lifecycle</h1>
+<p>Comprehensive guide to navigating the Godot SceneTree, instantiating nodes, understanding
+native C++ memory ownership rules, and preventing memory leaks.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>The Two Node Ownership Rules</strong></td>
+      <td><code>.topic_00_ownership_rules</code></td>
+      <td>Tree-owned nodes (queue_free) vs standalone unparented nodes (manual .destroy).</td>
+    </tr>
+    <tr>
+      <td><strong>Instantiating Nodes Programmatically</strong></td>
+      <td><code>.topic_01_creating_nodes</code></td>
+      <td>Using spawn, add_child(Type), create(Type), and Godot.create to allocate typed nodes across live engine and headless specs.</td>
+    </tr>
+    <tr>
+      <td><strong>Changing Scenes & Tree Queries</strong></td>
+      <td><code>.topic_02_changing_scenes</code></td>
+      <td>Accessing the active tree, changing scenes, and finding nodes by path.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Scene Tree Extensions</strong>: <code>src/libgodot/extensions/scene_tree.cr</code></li>
+<li><strong>Live Specs</strong>: <code>spec/suites/test_scene_tree.cr</code></li>
+<li><strong>Ergonomic Node &amp; Path Access</strong>: <code><a href="../../../Lapis/Docs/C_GAMEPLAY_AND_DECLARATIVE_DSL/G_ERGONOMIC_NODE_ACCESS.html">Lapis::Docs::C_GAMEPLAY_AND_DECLARATIVE_DSL::G_ERGONOMIC_NODE_ACCESS</a></code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/e_scene_tree_and_lifecycle.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_ownership_rules%3ANil-class-method" class="signature"><strong>.topic_00_ownership_rules</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>The Two Node Ownership Rules</strong>: Tree-owned nodes (queue_free) vs standalone unparented nodes (manual .destroy).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_creating_nodes%3ANil-class-method" class="signature"><strong>.topic_01_creating_nodes</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Instantiating Nodes Programmatically</strong>: Using spawn, add_child(Type), create(Type), and Godot.create to allocate typed nodes across live engine and headless specs.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_changing_scenes%3ANil-class-method" class="signature"><strong>.topic_02_changing_scenes</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Changing Scenes &amp; Tree Queries</strong>: Accessing the active tree, changing scenes, and finding nodes by path.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_ownership_rules:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_ownership_rules</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_ownership_rules%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>The Two Node Ownership Rules</strong>: Tree-owned nodes (queue_free) vs standalone unparented nodes (manual .destroy).</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Rule 1: Nodes added to the scene tree (add_child) are owned by Godot; call queue_free</li>
+<li>Rule 2: Standalone unparented nodes created via Godot.create are owned by Crystal; call .destroy</li>
+<li>Rule 3: RefCounted and Resource objects are managed atomically; never call .destroy</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_creating_nodes:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_creating_nodes</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_creating_nodes%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Instantiating Nodes Programmatically</strong>: Using spawn, add_child(Type), create(Type), and Godot.create to allocate typed nodes across live engine and headless specs.</p>
+<pre><code class="language-crystal"><span class="c"># 1. Context-aware child spawning (matches self.engine_backed? automatically):</span>
+bullet <span class="o">=</span> spawn(<span class="t">Godot</span><span class="t">::</span><span class="t">Sprite2D</span>) <span class="k">do</span>
+  <span class="k">self</span>.texture <span class="o">=</span> bullet_texture
+  <span class="k">self</span>.position <span class="o">=</span> spawn_pos
+<span class="k">end</span>
+
+<span class="c"># 2. Context-aware standalone / resource allocation inside any Godot::Object:</span>
+item_def <span class="o">=</span> create(is_potion ? <span class="t">PotionDef</span> : <span class="t">IngredientDef</span>)
+
+<span class="c"># 3. Direct global engine allocation (unparented nodes require .destroy if not added to tree):</span>
+marker <span class="o">=</span> <span class="t">Godot</span>.create(<span class="t">Godot</span><span class="t">::</span><span class="t">Marker2D</span>)
+add_child(marker)
+
+<span class="c"># 4. Queue deletion at end of frame once owned by SceneTree:</span>
+bullet.queue_free</code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_changing_scenes:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_changing_scenes</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_changing_scenes%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Changing Scenes &amp; Tree Queries</strong>: Accessing the active tree, changing scenes, and finding nodes by path.</p>
+<pre><code class="language-crystal"><span class="c"># Access global SceneTree:</span>
+tree <span class="o">=</span> get_tree
+
+<span class="c"># Change to another scene file:</span>
+tree.change_scene_to_file(<span class="s">&quot;res://scenes/level_02.tscn&quot;</span>)
+
+<span class="c"># Finding child nodes ergonomically:</span>
+<span class="k">if</span> hud <span class="o">=</span> <span class="k">self</span>[<span class="t">Godot</span><span class="t">::</span><span class="t">Control</span>, <span class="s">&quot;CanvasLayer/HUD&quot;</span>]?
+  hud.visible <span class="o">=</span> <span class="n">true</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

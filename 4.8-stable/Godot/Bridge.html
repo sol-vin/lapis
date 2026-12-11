@@ -1,0 +1,3188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::Bridge - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Godot::<wbr>Bridge
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/bridge.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#_set_creating_extension%28val%3ABool%29%3AVoid-class-method" class="signature"><strong>._set_creating_extension</strong>(val : Bool) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#alive_instance_count%3AInt32-class-method" class="signature"><strong>.alive_instance_count</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#alive_instances%3AHash%28Pointer%28Void%29%2CGodot%3A%3AObject%29-class-method" class="signature"><strong>.alive_instances</strong> : Hash(Pointer(Void), Godot::Object)</a>
+        
+          <div class="summary"><p>Retrieves the active Crystal instance root table for testing and diagnostics</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#alive_mutex%3A%3A%3AThread%3A%3AMutex-class-method" class="signature"><strong>.alive_mutex</strong> : ::Thread::Mutex</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#api%3APointer%28LibBridge%3A%3ABridgeAPI%29-class-method" class="signature"><strong>.api</strong> : Pointer(LibBridge::BridgeAPI)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#arg_to_string%28arg_ptr%3APointer%28Void%29%29%3AString-class-method" class="signature"><strong>.arg_to_string</strong>(arg_ptr : Pointer(Void)) : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#arg_to_string_name%28arg_ptr%3APointer%28Void%29%29%3AString-class-method" class="signature"><strong>.arg_to_string_name</strong>(arg_ptr : Pointer(Void)) : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#array_from_bridge_payload%28payload_ptr%3APointer%28Void%29%2C_elem_type%3AT.class%29%3AArray%28T%29forallT-class-method" class="signature"><strong>.array_from_bridge_payload</strong>(payload_ptr : Pointer(Void), _elem_type : <span class="t">T</span>.<span class="k">class</span>) : Array(T) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#available%3F%3ABool-class-method" class="signature"><strong>.available?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cached_string_name%28str%3AString%7CSymbol%29%3APointer%28Void%29-class-method" class="signature"><strong>.cached_string_name</strong>(str : String | Symbol) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#construct_object%28class_name%3AString%29%3APointer%28Void%29-class-method" class="signature"><strong>.construct_object</strong>(class_name : String) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#creating_extension%3F%3ABool-class-method" class="signature"><strong>.creating_extension?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#debug%28msg%3AString%29%3AVoid-class-method" class="signature"><strong>.debug</strong>(msg : String) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#deinit%3AVoid-class-method" class="signature"><strong>.deinit</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#deinitialized%3F%3ABool-class-method" class="signature"><strong>.deinitialized?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#drain_deferred_unrefs%21%28force%3ABool%3Dfalse%29%3AInt32-class-method" class="signature"><strong>.drain_deferred_unrefs!</strong>(force : Bool = <span class="n">false</span>) : Int32</a>
+        
+          <div class="summary"><p>Drains queued RefCounted finalizer unreferences on the main thread.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#editor_get_selected_node%28ed_iface%3APointer%28Void%29%29%3APointer%28Void%29-class-method" class="signature"><strong>.editor_get_selected_node</strong>(ed_iface : Pointer(Void)) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emit_signal%28godot_obj%3APointer%28Void%29%2Csignal_name%3AString%29%3AVoid-class-method" class="signature"><strong>.emit_signal</strong>(godot_obj : Pointer(Void), signal_name : String) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emit_signal%28godot_obj%3APointer%28Void%29%2Csignal_name%3AString%2C%2Aargs%29%3AVoid-class-method" class="signature"><strong>.emit_signal</strong>(godot_obj : Pointer(Void), signal_name : String, *args) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#enqueue_deferred_unref%28ptr%3APointer%28Void%29%2Cinstance_id%3AUInt64%2Ccount%3AInt32%29%3AVoid-class-method" class="signature"><strong>.enqueue_deferred_unref</strong>(ptr : Pointer(Void), instance_id : UInt64, count : Int32) : Void</a>
+        
+          <div class="summary"><p>Lock-free C-heap enqueue safe to invoke from Boehm GC finalizers on any thread.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#error%28desc%3AString%2Cmsg%3AString%3D%22%22%2Cfunc%3AString%3D%22%22%2Cfile%3AString%3D%22%22%2Cline%3AInt32%3D0%29%3AVoid-class-method" class="signature"><strong>.error</strong>(desc : String, msg : String = <span class="s">&quot;&quot;</span>, func : String = <span class="s">&quot;&quot;</span>, file : String = <span class="s">&quot;&quot;</span>, line : Int32 = <span class="n">0</span>) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_alive_instance%28godot_obj%3APointer%28Void%29%29%3AGodot%3A%3AObject%7CNil-class-method" class="signature"><strong>.find_alive_instance</strong>(godot_obj : Pointer(Void)) : Godot::Object | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#free_godot_container%28vtype%3AInt32%2Cptr%3APointer%28Void%29%7CNil%29%3AVoid-class-method" class="signature"><strong>.free_godot_container</strong>(vtype : Int32, ptr : Pointer(Void) | Nil) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#free_nodepath%28ptr%3APointer%28Void%29%7CNil%29%3AVoid-class-method" class="signature"><strong>.free_nodepath</strong>(ptr : Pointer(Void) | Nil) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#free_string%28ptr%3APointer%28Void%29%7CNil%29%3AVoid-class-method" class="signature"><strong>.free_string</strong>(ptr : Pointer(Void) | Nil) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#free_string_name%28ptr%3APointer%28Void%29%7CNil%29%3AVoid-class-method" class="signature"><strong>.free_string_name</strong>(ptr : Pointer(Void) | Nil) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_axis%28negative_action%3AString%7CSymbol%2Cpositive_action%3AString%7CSymbol%29%3AFloat32-class-method" class="signature"><strong>.get_axis</strong>(negative_action : String | Symbol, positive_action : String | Symbol) : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_language_object%3APointer%28Void%29-class-method" class="signature"><strong>.get_language_object</strong> : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_method_bind%28class_name%3AString%2Cmethod_name%3AString%2Chash%3AInt64%29%3APointer%28Void%29-class-method" class="signature"><strong>.get_method_bind</strong>(class_name : String, method_name : String, hash : Int64) : Pointer(Void)</a>
+        
+          <div class="summary"><p>Generic Engine Dispatchers</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_singleton%28name%3AString%29%3APointer%28Void%29-class-method" class="signature"><strong>.get_singleton</strong>(name : String) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_vector%28negative_x%3AString%7CSymbol%2Cpositive_x%3AString%7CSymbol%2Cnegative_y%3AString%7CSymbol%2Cpositive_y%3AString%7CSymbol%2Cdeadzone%3AFloat64%3D-1.0%29%3AVector2-class-method" class="signature"><strong>.get_vector</strong>(negative_x : String | Symbol, positive_x : String | Symbol, negative_y : String | Symbol, positive_y : String | Symbol, deadzone : Float64 = <span class="n">-1.0</span>) : Vector2</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_velocity%28godot_obj%3APointer%28Void%29%29%3AVector3-class-method" class="signature"><strong>.get_velocity</strong>(godot_obj : Pointer(Void)) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_alive_instance%3F%28boxed%3APointer%28Void%29%29%3ABool-class-method" class="signature"><strong>.has_alive_instance?</strong>(boxed : Pointer(Void)) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#highlighter_add_span%28ret%3APointer%28Void%29%2Ccol%3AInt64%2Cr%3AFloat32%2Cg%3AFloat32%2Cb%3AFloat32%2Ca%3AFloat32%3D1.0_f32%29%3AVoid-class-method" class="signature"><strong>.highlighter_add_span</strong>(ret : Pointer(Void), col : Int64, r : Float32, g : Float32, b : Float32, a : Float32 = <span class="n">1.0_f32</span>) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#image_copy_to_buffer%28img%3APointer%28Void%29%2Cdst%3APointer%28UInt8%29%2Cmax_len%3AInt64%29%3AInt64-class-method" class="signature"><strong>.image_copy_to_buffer</strong>(img : Pointer(Void), dst : Pointer(UInt8), max_len : Int64) : Int64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#image_update_buffer%28img%3APointer%28Void%29%2Cwidth%3AInt32%2Cheight%3AInt32%2Cmipmaps%3ABool%2Cformat%3AInt32%2Cpixels%3APointer%28UInt8%29%2Clen%3AInt64%29%3AVoid-class-method" class="signature"><strong>.image_update_buffer</strong>(img : Pointer(Void), width : Int32, height : Int32, mipmaps : Bool, format : Int32, pixels : Pointer(UInt8), len : Int64) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#init%28api%3APointer%28LibBridge%3A%3ABridgeAPI%29%29-class-method" class="signature"><strong>.init</strong>(api : Pointer(LibBridge::BridgeAPI))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#init_done%3D%28init_done%3ABool%29-class-method" class="signature"><strong>.init_done=</strong>(init_done : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#init_done%3F%3ABool-class-method" class="signature"><strong>.init_done?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_action_just_pressed%28action%3AString%7CSymbol%2Cexact_match%3ABool%3Dfalse%29%3ABool-class-method" class="signature"><strong>.is_action_just_pressed</strong>(action : String | Symbol, exact_match : Bool = <span class="n">false</span>) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_action_just_released%28action%3AString%7CSymbol%2Cexact_match%3ABool%3Dfalse%29%3ABool-class-method" class="signature"><strong>.is_action_just_released</strong>(action : String | Symbol, exact_match : Bool = <span class="n">false</span>) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_action_pressed%28action%3AString%7CSymbol%2Cexact_match%3ABool%3Dfalse%29%3ABool-class-method" class="signature"><strong>.is_action_pressed</strong>(action : String | Symbol, exact_match : Bool = <span class="n">false</span>) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_instance_valid%28id%3AUInt64%29%3ABool-class-method" class="signature"><strong>.is_instance_valid</strong>(id : UInt64) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_key_pressed%28key%3AInt32%29%3ABool-class-method" class="signature"><strong>.is_key_pressed</strong>(key : Int32) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_language_registered%3F%3ABool-class-method" class="signature"><strong>.is_language_registered?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_loader_registered%3F%3ABool-class-method" class="signature"><strong>.is_loader_registered?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_mouse_button_pressed%28button%3AInt64%29%3ABool-class-method" class="signature"><strong>.is_mouse_button_pressed</strong>(button : Int64) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_object_valid%28obj%3APointer%28Void%29%29%3ABool-class-method" class="signature"><strong>.is_object_valid</strong>(obj : Pointer(Void)) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_on_floor%28godot_obj%3APointer%28Void%29%29%3ABool-class-method" class="signature"><strong>.is_on_floor</strong>(godot_obj : Pointer(Void)) : Bool</a>
+        
+          <div class="summary"><p>Engine Method Calls</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_physical_key_pressed%28key%3AInt32%29%3ABool-class-method" class="signature"><strong>.is_physical_key_pressed</strong>(key : Int32) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_saver_registered%3F%3ABool-class-method" class="signature"><strong>.is_saver_registered?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#load_editor_help%28xml%3AString%29%3AVoid-class-method" class="signature"><strong>.load_editor_help</strong>(xml : String) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#make_godot_array%28items%2Celem_vtype%3AInt32%3D0%2Celem_class%3AString%3D%22%22%29%3APointer%28Void%29-class-method" class="signature"><strong>.make_godot_array</strong>(items, elem_vtype : Int32 = <span class="n">0</span>, elem_class : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#make_godot_dictionary%28dict_or_hash%29%3APointer%28Void%29-class-method" class="signature"><strong>.make_godot_dictionary</strong>(dict_or_hash) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#make_nodepath%28path%3AString%29%3APointer%28Void%29-class-method" class="signature"><strong>.make_nodepath</strong>(path : String) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#make_packed_array%28vtype%3AInt32%2Cval%29%3APointer%28Void%29-class-method" class="signature"><strong>.make_packed_array</strong>(vtype : Int32, val) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#make_string%28str%3AString%29%3APointer%28Void%29-class-method" class="signature"><strong>.make_string</strong>(str : String) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#make_string_name%28str%3AString%29%3APointer%28Void%29-class-method" class="signature"><strong>.make_string_name</strong>(str : String) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#move_and_slide%28godot_obj%3APointer%28Void%29%29%3ABool-class-method" class="signature"><strong>.move_and_slide</strong>(godot_obj : Pointer(Void)) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#node_find_child%28godot_obj%3APointer%28Void%29%2Cpattern%3AString%2Crecursive%3ABool%3Dtrue%2Cowned%3ABool%3Dfalse%29%3APointer%28Void%29-class-method" class="signature"><strong>.node_find_child</strong>(godot_obj : Pointer(Void), pattern : String, recursive : Bool = <span class="n">true</span>, owned : Bool = <span class="n">false</span>) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#node_get_name%28godot_obj%3APointer%28Void%29%29%3AString-class-method" class="signature"><strong>.node_get_name</strong>(godot_obj : Pointer(Void)) : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#node_get_node%28godot_obj%3APointer%28Void%29%2Cpath%3AString%29%3APointer%28Void%29-class-method" class="signature"><strong>.node_get_node</strong>(godot_obj : Pointer(Void), path : String) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#node_rpc_config%28godot_obj%3APointer%28Void%29%2Cmethod%3AString%2Crpc_mode%3AInt32%2Ctransfer_mode%3AInt32%2Ccall_local%3ABool%2Cchannel%3AInt32%29%3AVoid-class-method" class="signature"><strong>.node_rpc_config</strong>(godot_obj : Pointer(Void), method : String, rpc_mode : Int32, transfer_mode : Int32, call_local : Bool, channel : Int32) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_call%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%29%3AVoid-class-method" class="signature"><strong>.object_call</strong>(godot_obj : Pointer(Void), method_name : String) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_call%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AVoid-class-method" class="signature"><strong>.object_call</strong>(godot_obj : Pointer(Void), method_name : String, *args) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_call_deferred%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%29%3AVoid-class-method" class="signature"><strong>.object_call_deferred</strong>(godot_obj : Pointer(Void), method_name : String) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_call_deferred%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AVoid-class-method" class="signature"><strong>.object_call_deferred</strong>(godot_obj : Pointer(Void), method_name : String, *args) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_call_ret_bool%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3ABool-class-method" class="signature"><strong>.object_call_ret_bool</strong>(godot_obj : Pointer(Void), method_name : String, *args) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_call_ret_float%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AFloat64-class-method" class="signature"><strong>.object_call_ret_float</strong>(godot_obj : Pointer(Void), method_name : String, *args) : Float64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_call_ret_int%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AInt64-class-method" class="signature"><strong>.object_call_ret_int</strong>(godot_obj : Pointer(Void), method_name : String, *args) : Int64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_call_ret_object%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3APointer%28Void%29-class-method" class="signature"><strong>.object_call_ret_object</strong>(godot_obj : Pointer(Void), method_name : String, *args) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_call_ret_string%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AString-class-method" class="signature"><strong>.object_call_ret_string</strong>(godot_obj : Pointer(Void), method_name : String, *args) : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_call_ret_variant%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AVariant-class-method" class="signature"><strong>.object_call_ret_variant</strong>(godot_obj : Pointer(Void), method_name : String, *args) : Variant</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_class_name%28obj%3APointer%28Void%29%29%3AString-class-method" class="signature"><strong>.object_class_name</strong>(obj : Pointer(Void)) : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_connect_signal%28godot_obj%3APointer%28Void%29%2Csignal_name%3AString%2Cflags%3AUInt32%3D0_u32%29%3AVoid-class-method" class="signature"><strong>.object_connect_signal</strong>(godot_obj : Pointer(Void), signal_name : String, flags : UInt32 = <span class="n">0_u32</span>) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_destroy%28godot_obj%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.object_destroy</strong>(godot_obj : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_disconnect_signal%28godot_obj%3APointer%28Void%29%2Csignal_name%3AString%29%3AVoid-class-method" class="signature"><strong>.object_disconnect_signal</strong>(godot_obj : Pointer(Void), signal_name : String) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_get_instance_from_id%28id%3AUInt64%29%3APointer%28Void%29-class-method" class="signature"><strong>.object_get_instance_from_id</strong>(id : UInt64) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_get_instance_id%28godot_obj%3APointer%28Void%29%29%3AUInt64-class-method" class="signature"><strong>.object_get_instance_id</strong>(godot_obj : Pointer(Void)) : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_is_class%28obj%3APointer%28Void%29%2Cclass_name%3AString%29%3ABool-class-method" class="signature"><strong>.object_is_class</strong>(obj : Pointer(Void), class_name : String) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_main_loop_frame%3AVoid-class-method" class="signature"><strong>.on_main_loop_frame</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_main_loop_shutdown%3AVoid-class-method" class="signature"><strong>.on_main_loop_shutdown</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#packed_byte_array_operator_index%28pba%3APointer%28Void%29%2Cindex%3AInt64%29%3APointer%28UInt8%29-class-method" class="signature"><strong>.packed_byte_array_operator_index</strong>(pba : Pointer(Void), index : Int64) : Pointer(UInt8)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#packed_scene_instantiate%28scene_ptr%3APointer%28Void%29%2Cedit_state%3AInt64%3D0_i64%29%3APointer%28Void%29-class-method" class="signature"><strong>.packed_scene_instantiate</strong>(scene_ptr : Pointer(Void), edit_state : Int64 = <span class="n">0_i64</span>) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#placeholder_script_instance_create%28language%3APointer%28Void%29%2Cscript%3APointer%28Void%29%2Cowner%3APointer%28Void%29%29%3APointer%28Void%29-class-method" class="signature"><strong>.placeholder_script_instance_create</strong>(language : Pointer(Void), script : Pointer(Void), owner : Pointer(Void)) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#print%28msg%3AString%29%3AVoid-class-method" class="signature"><strong>.print</strong>(msg : String) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#print_verbose%28msg%3AString%29%3AVoid-class-method" class="signature"><strong>.print_verbose</strong>(msg : String) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#printerr%28msg%3AString%29%3AVoid-class-method" class="signature"><strong>.printerr</strong>(msg : String) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#prune_dead_ptr_instances%21%3AVoid-class-method" class="signature"><strong>.prune_dead_ptr_instances!</strong> : Void</a>
+        
+          <div class="summary"><p>Prunes entries from <code>@@alive_instances_by_ptr</code> whose underlying native engine object has already been freed by Godot (e.g., via <code>queue_free</code> on an ancestor node).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ptrcall%28method_bind%3APointer%28Void%29%2Cinstance%3APointer%28Void%29%2Cargs%3APointer%28Pointer%28Void%29%29%2Cret%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.ptrcall</strong>(method_bind : Pointer(Void), instance : Pointer(Void), args : Pointer(Pointer(Void)), ret : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#range_set_value%28godot_obj%3APointer%28Void%29%2Cvalue%3AFloat64%29%3AVoid-class-method" class="signature"><strong>.range_set_value</strong>(godot_obj : Pointer(Void), value : Float64) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ready%3F%3ABool-class-method" class="signature"><strong>.ready?</strong> : Bool</a>
+        
+          <div class="summary"><p>Returns true when the native C++ GDExtension bridge has completed initialization, holds a live API table pointer, and has not been torn down.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ref_get_object%28ref_ptr%3APointer%28Void%29%29%3APointer%28Void%29-class-method" class="signature"><strong>.ref_get_object</strong>(ref_ptr : Pointer(Void)) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#register_alive_instance%28boxed%3APointer%28Void%29%2Cinst%3AGodot%3A%3AObject%29%3AVoid-class-method" class="signature"><strong>.register_alive_instance</strong>(boxed : Pointer(Void), inst : Godot::Object) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#register_alive_instance_by_ptr%28godot_obj%3APointer%28Void%29%2Cinst%3AGodot%3A%3AObject%29%3AVoid-class-method" class="signature"><strong>.register_alive_instance_by_ptr</strong>(godot_obj : Pointer(Void), inst : Godot::Object) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#register_shutdown_callback%28%26block%3A-%3EVoid%29-class-method" class="signature"><strong>.register_shutdown_callback</strong>(&block :  -> Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#reloading%3F%3ABool-class-method" class="signature"><strong>.reloading?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#report_callback_exception%28context%3AString%2Cex%3AException%29%3AVoid-class-method" class="signature"><strong>.report_callback_exception</strong>(context : String, ex : Exception) : Void</a>
+        
+          <div class="summary"><p>Formats and logs an unhandled Crystal exception caught at a C-ABI callback boundary (<code>virtual_fn</code>, <code>virtual_with_data_fn</code>, <code>set_prop_fn</code>, <code>get_prop_fn</code>, <code>create_fn</code>, <code>free_fn</code>, signal/frame/deinit hooks) without ever allowing an exception to escape into C++.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#resource_get_path%28res_obj%3APointer%28Void%29%29%3AString-class-method" class="signature"><strong>.resource_get_path</strong>(res_obj : Pointer(Void)) : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#resource_loader_load%28path%3AString%2Ctype_hint%3AString%3D%22%22%2Ccache_mode%3AInt64%3D0_i64%29%3APointer%28Void%29-class-method" class="signature"><strong>.resource_loader_load</strong>(path : String, type_hint : String = <span class="s">&quot;&quot;</span>, cache_mode : Int64 = <span class="n">0_i64</span>) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_array_empty%28ret%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.ret_array_empty</strong>(ret : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_dictionary_complete_code%28ret%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.ret_dictionary_complete_code</strong>(ret : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_dictionary_complete_code_ex%28ret%3APointer%28Void%29%2Cresult%3AInt64%2Cforce%3ABool%2Ccall_hint%3AString%2Coptions%3ASlice%28BridgeCompletionOption%29%7CArray%28BridgeCompletionOption%29%29%3AVoid-class-method" class="signature"><strong>.ret_dictionary_complete_code_ex</strong>(ret : Pointer(Void), result : Int64, force : Bool, call_hint : String, options : Slice(BridgeCompletionOption) | Array(BridgeCompletionOption)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_dictionary_empty%28ret%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.ret_dictionary_empty</strong>(ret : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_dictionary_global_class%28ret%3APointer%28Void%29%2Cclass_name%3AString%2Cbase_type%3AString%3D%22Node%22%2Cicon_path%3AString%3D%22%22%29%3AVoid-class-method" class="signature"><strong>.ret_dictionary_global_class</strong>(ret : Pointer(Void), class_name : String, base_type : String = <span class="s">&quot;Node&quot;</span>, icon_path : String = <span class="s">&quot;&quot;</span>) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_dictionary_lookup_code%28ret%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.ret_dictionary_lookup_code</strong>(ret : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_dictionary_lookup_code_ex%28ret%3APointer%28Void%29%2Cresult%3AInt64%2Ctype%3AInt64%2Cclass_name%3AString%2Cclass_member%3AString%2Cdescription%3AString%2Cscript_path%3AString%2Clocation%3AInt64%29%3AVoid-class-method" class="signature"><strong>.ret_dictionary_lookup_code_ex</strong>(ret : Pointer(Void), result : Int64, type : Int64, class_name : String, class_member : String, description : String, script_path : String, location : Int64) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_dictionary_validate%28ret%3APointer%28Void%29%2Cvalid%3ABool%29%3AVoid-class-method" class="signature"><strong>.ret_dictionary_validate</strong>(ret : Pointer(Void), valid : Bool) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_dictionary_validate_ex%28ret%3APointer%28Void%29%2Cvalid%3ABool%2Cerrors%3ASlice%28BridgeValidationError%29%7CArray%28BridgeValidationError%29%3D%5B%5DofBridgeValidationError%2Cwarnings%3ASlice%28BridgeValidationWarning%29%7CArray%28BridgeValidationWarning%29%3D%5B%5DofBridgeValidationWarning%29%3AVoid-class-method" class="signature"><strong>.ret_dictionary_validate_ex</strong>(ret : Pointer(Void), valid : Bool, errors : Slice(BridgeValidationError) | Array(BridgeValidationError) = <span class="o">[]</span> <span class="k">of</span> <span class="t">BridgeValidationError</span>, warnings : Slice(BridgeValidationWarning) | Array(BridgeValidationWarning) = <span class="o">[]</span> <span class="k">of</span> <span class="t">BridgeValidationWarning</span>) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_object%28ret%3APointer%28Void%29%2Cobj_ptr%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.ret_object</strong>(ret : Pointer(Void), obj_ptr : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_packed_string_array%28ret%3APointer%28Void%29%2Cstrings%3AArray%28String%29%29%3AVoid-class-method" class="signature"><strong>.ret_packed_string_array</strong>(ret : Pointer(Void), strings : Array(String)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_property_list%28ret%3APointer%28Void%29%2Cprops%3ASlice%28LibBridge%3A%3ACrystalPropertyDesc%29%7CArray%28LibBridge%3A%3ACrystalPropertyDesc%29%29%3AVoid-class-method" class="signature"><strong>.ret_property_list</strong>(ret : Pointer(Void), props : Slice(LibBridge::CrystalPropertyDesc) | Array(LibBridge::CrystalPropertyDesc)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_ref%28ret%3APointer%28Void%29%2Cobj_ptr%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.ret_ref</strong>(ret : Pointer(Void), obj_ptr : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_script_templates%28ret%3APointer%28Void%29%2Ctemplates%3ASlice%28BridgeScriptTemplate%29%7CArray%28BridgeScriptTemplate%29%29%3AVoid-class-method" class="signature"><strong>.ret_script_templates</strong>(ret : Pointer(Void), templates : Slice(BridgeScriptTemplate) | Array(BridgeScriptTemplate)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_signal_list%28ret%3APointer%28Void%29%2Csignals%3ASlice%28LibBridge%3A%3ACrystalSignalDesc%29%7CArray%28LibBridge%3A%3ACrystalSignalDesc%29%29%3AVoid-class-method" class="signature"><strong>.ret_signal_list</strong>(ret : Pointer(Void), signals : Slice(LibBridge::CrystalSignalDesc) | Array(LibBridge::CrystalSignalDesc)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_string%28ret%3APointer%28Void%29%2Cstr%3AString%29%3AVoid-class-method" class="signature"><strong>.ret_string</strong>(ret : Pointer(Void), str : String) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_string_name%28ret%3APointer%28Void%29%2Cstr%3AString%29%3AVoid-class-method" class="signature"><strong>.ret_string_name</strong>(ret : Pointer(Void), str : String) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_variant_nil%28ret%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.ret_variant_nil</strong>(ret : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ret_variant_object%28ret%3APointer%28Void%29%2Cobj_ptr%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.ret_variant_object</strong>(ret : Pointer(Void), obj_ptr : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#run_pre_objectdb_teardown%21%3AVoid-class-method" class="signature"><strong>.run_pre_objectdb_teardown!</strong> : Void</a>
+        
+          <div class="summary"><p>Executes all Crystal-side cache, singleton, loader, saver, and RefCounted teardown BEFORE Godot runs <code>ResourceCache::clear()</code> and <code>ObjectDB::cleanup()</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#script_get_source_code%28script_obj%3APointer%28Void%29%29%3AString-class-method" class="signature"><strong>.script_get_source_code</strong>(script_obj : Pointer(Void)) : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#scrub_c_stack_for_gc%21%3AVoid-class-method" class="signature"><strong>.scrub_c_stack_for_gc!</strong> : Void</a>
+        
+          <div class="summary"><p>Scrubs residual stack words so conservative Boehm GC does not falsely pin dead wrappers on the stack.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_debugger_cleanup%28callback%3A-%3EVoid%29%3AVoid-class-method" class="signature"><strong>.set_debugger_cleanup</strong>(callback :  -> Void) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_language_object%28obj%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.set_language_object</strong>(obj : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_language_registered%28registered%3ABool%29%3AVoid-class-method" class="signature"><strong>.set_language_registered</strong>(registered : Bool) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_loader_registered%28registered%3ABool%29%3AVoid-class-method" class="signature"><strong>.set_loader_registered</strong>(registered : Bool) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_reloading%28reloading%3ABool%29%3AVoid-class-method" class="signature"><strong>.set_reloading</strong>(reloading : Bool) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_saver_registered%28registered%3ABool%29%3AVoid-class-method" class="signature"><strong>.set_saver_registered</strong>(registered : Bool) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_velocity%28godot_obj%3APointer%28Void%29%2Cv%3AVector3%29%3AVoid-class-method" class="signature"><strong>.set_velocity</strong>(godot_obj : Pointer(Void), v : Vector3) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#static_ptrcall%28method_bind%3APointer%28Void%29%2Cargs%3APointer%28Pointer%28Void%29%29%2Cret%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.static_ptrcall</strong>(method_bind : Pointer(Void), args : Pointer(Pointer(Void)), ret : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#text_edit_get_line%28text_edit%3APointer%28Void%29%2Cline%3AInt64%29%3AString-class-method" class="signature"><strong>.text_edit_get_line</strong>(text_edit : Pointer(Void), line : Int64) : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trigger_debugger_cleanup%3AVoid-class-method" class="signature"><strong>.trigger_debugger_cleanup</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#type_from_variant%28type%3AInt32%2Cdst%3APointer%28Void%29%2Cvariant_ptr%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.type_from_variant</strong>(type : Int32, dst : Pointer(Void), variant_ptr : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unpack_godot_array%28ptr%3APointer%28Void%29%2Celem_type%3AT.class%2Cdestroy%3ABool%3Dtrue%29%3AGodotArray%28T%29forallT-class-method" class="signature"><strong>.unpack_godot_array</strong>(ptr : Pointer(Void), elem_type : <span class="t">T</span>.<span class="k">class</span>, destroy : Bool = <span class="n">true</span>) : GodotArray(T) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unpack_godot_array_store%28ptr%3APointer%28Void%29%2C_elem_type%3AT.class%2Cdestroy%3ABool%3Dtrue%29%3AArray%28T%29forallT-class-method" class="signature"><strong>.unpack_godot_array_store</strong>(ptr : Pointer(Void), _elem_type : <span class="t">T</span>.<span class="k">class</span>, destroy : Bool = <span class="n">true</span>) : Array(T) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unpack_godot_dictionary%28ptr%3APointer%28Void%29%2Cdestroy%3ABool%3Dtrue%29%3AGodot%3A%3ADictionary-class-method" class="signature"><strong>.unpack_godot_dictionary</strong>(ptr : Pointer(Void), destroy : Bool = <span class="n">true</span>) : Godot::Dictionary</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unpack_packed_array%28vtype%3AInt32%2Cptr%3APointer%28Void%29%2C_type%3AP.class%2Cdestroy%3ABool%3Dtrue%29%3APforallP-class-method" class="signature"><strong>.unpack_packed_array</strong>(vtype : Int32, ptr : Pointer(Void), _type : <span class="t">P</span>.<span class="k">class</span>, destroy : Bool = <span class="n">true</span>) : P forall P</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unpack_variant_return_ptr%28variant_ptr%3APointer%28Void%29%29%3APointer%28Void%29-class-method" class="signature"><strong>.unpack_variant_return_ptr</strong>(variant_ptr : Pointer(Void)) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unref_raw_n%28ptr%3APointer%28Void%29%2Cinstance_id%3AUInt64%3D0_u64%2Ccount%3AInt32%3D1%29%3AVoid-class-method" class="signature"><strong>.unref_raw_n</strong>(ptr : Pointer(Void), instance_id : UInt64 = <span class="n">0_u64</span>, count : Int32 = <span class="n">1</span>) : Void</a>
+        
+          <div class="summary"><p>Decrements <code><a href="../Godot/RefCounted.html">RefCounted</a></code> C++ reference count <code>count</code> times, destroying the object if <code>unreference()</code> returns true (<code>should_free</code>).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unref_raw_once%28ptr%3APointer%28Void%29%2Cinstance_id%3AUInt64%3D0_u64%29%3AVoid-class-method" class="signature"><strong>.unref_raw_once</strong>(ptr : Pointer(Void), instance_id : UInt64 = <span class="n">0_u64</span>) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unregister_alive_instance%28boxed%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.unregister_alive_instance</strong>(boxed : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unregister_alive_instance_by_ptr%28godot_obj%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.unregister_alive_instance_by_ptr</strong>(godot_obj : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#use_accumulated_input%3ABool-class-method" class="signature"><strong>.use_accumulated_input</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#use_accumulated_input%3D%28enable%3ABool%29%3AVoid-class-method" class="signature"><strong>.use_accumulated_input=</strong>(enable : Bool) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#variant_destroy%28variant_ptr%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.variant_destroy</strong>(variant_ptr : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#variant_from_type%28type%3AInt32%2Cvariant_ptr%3APointer%28Void%29%2Csrc%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.variant_from_type</strong>(type : Int32, variant_ptr : Pointer(Void), src : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#verbose%3F%3ABool-class-method" class="signature"><strong>.verbose?</strong> : Bool</a>
+        
+          <div class="summary"><p>Engine Logging Helpers</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#warning%28desc%3AString%2Cmsg%3AString%3D%22%22%2Cfunc%3AString%3D%22%22%2Cfile%3AString%3D%22%22%2Cline%3AInt32%3D0%29%3AVoid-class-method" class="signature"><strong>.warning</strong>(desc : String, msg : String = <span class="s">&quot;&quot;</span>, func : String = <span class="s">&quot;&quot;</span>, file : String = <span class="s">&quot;&quot;</span>, line : Int32 = <span class="n">0</span>) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#with_wasm_fiber_boundary%28%26%3A-%3ENil%29%3ANil-class-method" class="signature"><strong>.with_wasm_fiber_boundary</strong>(& :  -> Nil) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#with_wasm_fiber_boundary_ptr%28%26%3A-%3EPointer%28Void%29%29%3APointer%28Void%29-class-method" class="signature"><strong>.with_wasm_fiber_boundary_ptr</strong>(& :  -> Pointer(Void)) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#write_array_bridge_payload%28arr%3AArray%28T%29%2Cret_ptr%3APointer%28Void%29%29%3AVoidforallT-class-method" class="signature"><strong>.write_array_bridge_payload</strong>(arr : Array(T), ret_ptr : Pointer(Void)) : Void forall T</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+  <h2>
+    <a id="macro-summary" class="anchor" href="#macro-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Macro Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#early_register_component%28class_name%29-macro" class="signature"><strong>early_register_component</strong>(class_name)</a>
+        
+          <div class="summary"><p>Early-registers an engine component if it is defined in the current compilation unit</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unregister_component%28class_name%2Cdisplay_name%3Dnil%29-macro" class="signature"><strong>unregister_component</strong>(class_name, display_name = <span class="n">nil</span>)</a>
+        
+          <div class="summary"><p>Unregisters an engine component during bridge deinitialization if defined in the current compilation unit</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="_set_creating_extension(val:Bool):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>_set_creating_extension</strong>(val : Bool) : Void
+
+        <a class="method-permalink" href="#_set_creating_extension%28val%3ABool%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="alive_instance_count:Int32-class-method">
+      <div class="signature">
+        
+        def self.<strong>alive_instance_count</strong> : Int32
+
+        <a class="method-permalink" href="#alive_instance_count%3AInt32-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="alive_instances:Hash(Pointer(Void),Godot::Object)-class-method">
+      <div class="signature">
+        
+        def self.<strong>alive_instances</strong> : <a href="../Hash.html">Hash</a>(Pointer(Void), <a href="../Godot/Object.html">Godot::Object</a>)
+
+        <a class="method-permalink" href="#alive_instances%3AHash%28Pointer%28Void%29%2CGodot%3A%3AObject%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Retrieves the active Crystal instance root table for testing and diagnostics</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="alive_mutex:::Thread::Mutex-class-method">
+      <div class="signature">
+        
+        def self.<strong>alive_mutex</strong> : ::Thread::Mutex
+
+        <a class="method-permalink" href="#alive_mutex%3A%3A%3AThread%3A%3AMutex-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="api:Pointer(LibBridge::BridgeAPI)-class-method">
+      <div class="signature">
+        
+        def self.<strong>api</strong> : Pointer(LibBridge::BridgeAPI)
+
+        <a class="method-permalink" href="#api%3APointer%28LibBridge%3A%3ABridgeAPI%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="arg_to_string(arg_ptr:Pointer(Void)):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>arg_to_string</strong>(arg_ptr : Pointer(Void)) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#arg_to_string%28arg_ptr%3APointer%28Void%29%29%3AString-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="arg_to_string_name(arg_ptr:Pointer(Void)):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>arg_to_string_name</strong>(arg_ptr : Pointer(Void)) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#arg_to_string_name%28arg_ptr%3APointer%28Void%29%29%3AString-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="array_from_bridge_payload(payload_ptr:Pointer(Void),_elem_type:T.class):Array(T)forallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>array_from_bridge_payload</strong>(payload_ptr : Pointer(Void), _elem_type : <span class="t">T</span>.<span class="k">class</span>) : <a href="../Array.html">Array</a>(T) forall T
+
+        <a class="method-permalink" href="#array_from_bridge_payload%28payload_ptr%3APointer%28Void%29%2C_elem_type%3AT.class%29%3AArray%28T%29forallT-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="available?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>available?</strong> : Bool
+
+        <a class="method-permalink" href="#available%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cached_string_name(str:String|Symbol):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>cached_string_name</strong>(str : <a href="../String.html">String</a> | Symbol) : Pointer(Void)
+
+        <a class="method-permalink" href="#cached_string_name%28str%3AString%7CSymbol%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="construct_object(class_name:String):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>construct_object</strong>(class_name : <a href="../String.html">String</a>) : Pointer(Void)
+
+        <a class="method-permalink" href="#construct_object%28class_name%3AString%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="creating_extension?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>creating_extension?</strong> : Bool
+
+        <a class="method-permalink" href="#creating_extension%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="debug(msg:String):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>debug</strong>(msg : <a href="../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#debug%28msg%3AString%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="deinit:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>deinit</strong> : Void
+
+        <a class="method-permalink" href="#deinit%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="deinitialized?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>deinitialized?</strong> : Bool
+
+        <a class="method-permalink" href="#deinitialized%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="drain_deferred_unrefs!(force:Bool=false):Int32-class-method">
+      <div class="signature">
+        
+        def self.<strong>drain_deferred_unrefs!</strong>(force : Bool = <span class="n">false</span>) : Int32
+
+        <a class="method-permalink" href="#drain_deferred_unrefs%21%28force%3ABool%3Dfalse%29%3AInt32-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Drains queued RefCounted finalizer unreferences on the main thread.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="editor_get_selected_node(ed_iface:Pointer(Void)):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>editor_get_selected_node</strong>(ed_iface : Pointer(Void)) : Pointer(Void)
+
+        <a class="method-permalink" href="#editor_get_selected_node%28ed_iface%3APointer%28Void%29%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emit_signal(godot_obj:Pointer(Void),signal_name:String):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>emit_signal</strong>(godot_obj : Pointer(Void), signal_name : <a href="../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#emit_signal%28godot_obj%3APointer%28Void%29%2Csignal_name%3AString%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emit_signal(godot_obj:Pointer(Void),signal_name:String,*args):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>emit_signal</strong>(godot_obj : Pointer(Void), signal_name : <a href="../String.html">String</a>, *args) : Void
+
+        <a class="method-permalink" href="#emit_signal%28godot_obj%3APointer%28Void%29%2Csignal_name%3AString%2C%2Aargs%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="enqueue_deferred_unref(ptr:Pointer(Void),instance_id:UInt64,count:Int32):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>enqueue_deferred_unref</strong>(ptr : Pointer(Void), instance_id : UInt64, count : Int32) : Void
+
+        <a class="method-permalink" href="#enqueue_deferred_unref%28ptr%3APointer%28Void%29%2Cinstance_id%3AUInt64%2Ccount%3AInt32%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Lock-free C-heap enqueue safe to invoke from Boehm GC finalizers on any thread.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="error(desc:String,msg:String=&quot;&quot;,func:String=&quot;&quot;,file:String=&quot;&quot;,line:Int32=0):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>error</strong>(desc : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, func : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, line : Int32 = <span class="n">0</span>) : Void
+
+        <a class="method-permalink" href="#error%28desc%3AString%2Cmsg%3AString%3D%22%22%2Cfunc%3AString%3D%22%22%2Cfile%3AString%3D%22%22%2Cline%3AInt32%3D0%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_alive_instance(godot_obj:Pointer(Void)):Godot::Object|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>find_alive_instance</strong>(godot_obj : Pointer(Void)) : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_alive_instance%28godot_obj%3APointer%28Void%29%29%3AGodot%3A%3AObject%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="free_godot_container(vtype:Int32,ptr:Pointer(Void)|Nil):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>free_godot_container</strong>(vtype : Int32, ptr : Pointer(Void) | <a href="../Nil.html">Nil</a>) : Void
+
+        <a class="method-permalink" href="#free_godot_container%28vtype%3AInt32%2Cptr%3APointer%28Void%29%7CNil%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="free_nodepath(ptr:Pointer(Void)|Nil):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>free_nodepath</strong>(ptr : Pointer(Void) | <a href="../Nil.html">Nil</a>) : Void
+
+        <a class="method-permalink" href="#free_nodepath%28ptr%3APointer%28Void%29%7CNil%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="free_string(ptr:Pointer(Void)|Nil):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>free_string</strong>(ptr : Pointer(Void) | <a href="../Nil.html">Nil</a>) : Void
+
+        <a class="method-permalink" href="#free_string%28ptr%3APointer%28Void%29%7CNil%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="free_string_name(ptr:Pointer(Void)|Nil):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>free_string_name</strong>(ptr : Pointer(Void) | <a href="../Nil.html">Nil</a>) : Void
+
+        <a class="method-permalink" href="#free_string_name%28ptr%3APointer%28Void%29%7CNil%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_axis(negative_action:String|Symbol,positive_action:String|Symbol):Float32-class-method">
+      <div class="signature">
+        
+        def self.<strong>get_axis</strong>(negative_action : <a href="../String.html">String</a> | Symbol, positive_action : <a href="../String.html">String</a> | Symbol) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#get_axis%28negative_action%3AString%7CSymbol%2Cpositive_action%3AString%7CSymbol%29%3AFloat32-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_language_object:Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>get_language_object</strong> : Pointer(Void)
+
+        <a class="method-permalink" href="#get_language_object%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_method_bind(class_name:String,method_name:String,hash:Int64):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>get_method_bind</strong>(class_name : <a href="../String.html">String</a>, method_name : <a href="../String.html">String</a>, hash : Int64) : Pointer(Void)
+
+        <a class="method-permalink" href="#get_method_bind%28class_name%3AString%2Cmethod_name%3AString%2Chash%3AInt64%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Generic Engine Dispatchers</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_singleton(name:String):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>get_singleton</strong>(name : <a href="../String.html">String</a>) : Pointer(Void)
+
+        <a class="method-permalink" href="#get_singleton%28name%3AString%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_vector(negative_x:String|Symbol,positive_x:String|Symbol,negative_y:String|Symbol,positive_y:String|Symbol,deadzone:Float64=-1.0):Vector2-class-method">
+      <div class="signature">
+        
+        def self.<strong>get_vector</strong>(negative_x : <a href="../String.html">String</a> | Symbol, positive_x : <a href="../String.html">String</a> | Symbol, negative_y : <a href="../String.html">String</a> | Symbol, positive_y : <a href="../String.html">String</a> | Symbol, deadzone : <a href="../Float64.html">Float64</a> = <span class="n">-1.0</span>) : <a href="../Godot/Vector2.html">Vector2</a>
+
+        <a class="method-permalink" href="#get_vector%28negative_x%3AString%7CSymbol%2Cpositive_x%3AString%7CSymbol%2Cnegative_y%3AString%7CSymbol%2Cpositive_y%3AString%7CSymbol%2Cdeadzone%3AFloat64%3D-1.0%29%3AVector2-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_velocity(godot_obj:Pointer(Void)):Vector3-class-method">
+      <div class="signature">
+        
+        def self.<strong>get_velocity</strong>(godot_obj : Pointer(Void)) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#get_velocity%28godot_obj%3APointer%28Void%29%29%3AVector3-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_alive_instance?(boxed:Pointer(Void)):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>has_alive_instance?</strong>(boxed : Pointer(Void)) : Bool
+
+        <a class="method-permalink" href="#has_alive_instance%3F%28boxed%3APointer%28Void%29%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="highlighter_add_span(ret:Pointer(Void),col:Int64,r:Float32,g:Float32,b:Float32,a:Float32=1.0_f32):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>highlighter_add_span</strong>(ret : Pointer(Void), col : Int64, r : <a href="../Float32.html">Float32</a>, g : <a href="../Float32.html">Float32</a>, b : <a href="../Float32.html">Float32</a>, a : <a href="../Float32.html">Float32</a> = <span class="n">1.0_f32</span>) : Void
+
+        <a class="method-permalink" href="#highlighter_add_span%28ret%3APointer%28Void%29%2Ccol%3AInt64%2Cr%3AFloat32%2Cg%3AFloat32%2Cb%3AFloat32%2Ca%3AFloat32%3D1.0_f32%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="image_copy_to_buffer(img:Pointer(Void),dst:Pointer(UInt8),max_len:Int64):Int64-class-method">
+      <div class="signature">
+        
+        def self.<strong>image_copy_to_buffer</strong>(img : Pointer(Void), dst : Pointer(UInt8), max_len : Int64) : Int64
+
+        <a class="method-permalink" href="#image_copy_to_buffer%28img%3APointer%28Void%29%2Cdst%3APointer%28UInt8%29%2Cmax_len%3AInt64%29%3AInt64-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="image_update_buffer(img:Pointer(Void),width:Int32,height:Int32,mipmaps:Bool,format:Int32,pixels:Pointer(UInt8),len:Int64):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>image_update_buffer</strong>(img : Pointer(Void), width : Int32, height : Int32, mipmaps : Bool, format : Int32, pixels : Pointer(UInt8), len : Int64) : Void
+
+        <a class="method-permalink" href="#image_update_buffer%28img%3APointer%28Void%29%2Cwidth%3AInt32%2Cheight%3AInt32%2Cmipmaps%3ABool%2Cformat%3AInt32%2Cpixels%3APointer%28UInt8%29%2Clen%3AInt64%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="init(api:Pointer(LibBridge::BridgeAPI))-class-method">
+      <div class="signature">
+        
+        def self.<strong>init</strong>(api : Pointer(LibBridge::BridgeAPI))
+
+        <a class="method-permalink" href="#init%28api%3APointer%28LibBridge%3A%3ABridgeAPI%29%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="init_done=(init_done:Bool)-class-method">
+      <div class="signature">
+        
+        def self.<strong>init_done=</strong>(init_done : Bool)
+
+        <a class="method-permalink" href="#init_done%3D%28init_done%3ABool%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="init_done?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>init_done?</strong> : Bool
+
+        <a class="method-permalink" href="#init_done%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_action_just_pressed(action:String|Symbol,exact_match:Bool=false):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_action_just_pressed</strong>(action : <a href="../String.html">String</a> | Symbol, exact_match : Bool = <span class="n">false</span>) : Bool
+
+        <a class="method-permalink" href="#is_action_just_pressed%28action%3AString%7CSymbol%2Cexact_match%3ABool%3Dfalse%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_action_just_released(action:String|Symbol,exact_match:Bool=false):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_action_just_released</strong>(action : <a href="../String.html">String</a> | Symbol, exact_match : Bool = <span class="n">false</span>) : Bool
+
+        <a class="method-permalink" href="#is_action_just_released%28action%3AString%7CSymbol%2Cexact_match%3ABool%3Dfalse%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_action_pressed(action:String|Symbol,exact_match:Bool=false):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_action_pressed</strong>(action : <a href="../String.html">String</a> | Symbol, exact_match : Bool = <span class="n">false</span>) : Bool
+
+        <a class="method-permalink" href="#is_action_pressed%28action%3AString%7CSymbol%2Cexact_match%3ABool%3Dfalse%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_instance_valid(id:UInt64):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_instance_valid</strong>(id : UInt64) : Bool
+
+        <a class="method-permalink" href="#is_instance_valid%28id%3AUInt64%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_key_pressed(key:Int32):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_key_pressed</strong>(key : Int32) : Bool
+
+        <a class="method-permalink" href="#is_key_pressed%28key%3AInt32%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_language_registered?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_language_registered?</strong> : Bool
+
+        <a class="method-permalink" href="#is_language_registered%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_loader_registered?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_loader_registered?</strong> : Bool
+
+        <a class="method-permalink" href="#is_loader_registered%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_mouse_button_pressed(button:Int64):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_mouse_button_pressed</strong>(button : Int64) : Bool
+
+        <a class="method-permalink" href="#is_mouse_button_pressed%28button%3AInt64%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_object_valid(obj:Pointer(Void)):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_object_valid</strong>(obj : Pointer(Void)) : Bool
+
+        <a class="method-permalink" href="#is_object_valid%28obj%3APointer%28Void%29%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_on_floor(godot_obj:Pointer(Void)):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_on_floor</strong>(godot_obj : Pointer(Void)) : Bool
+
+        <a class="method-permalink" href="#is_on_floor%28godot_obj%3APointer%28Void%29%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Engine Method Calls</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_physical_key_pressed(key:Int32):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_physical_key_pressed</strong>(key : Int32) : Bool
+
+        <a class="method-permalink" href="#is_physical_key_pressed%28key%3AInt32%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_saver_registered?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_saver_registered?</strong> : Bool
+
+        <a class="method-permalink" href="#is_saver_registered%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="load_editor_help(xml:String):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>load_editor_help</strong>(xml : <a href="../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#load_editor_help%28xml%3AString%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="make_godot_array(items,elem_vtype:Int32=0,elem_class:String=&quot;&quot;):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>make_godot_array</strong>(items, elem_vtype : Int32 = <span class="n">0</span>, elem_class : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : Pointer(Void)
+
+        <a class="method-permalink" href="#make_godot_array%28items%2Celem_vtype%3AInt32%3D0%2Celem_class%3AString%3D%22%22%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="make_godot_dictionary(dict_or_hash):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>make_godot_dictionary</strong>(dict_or_hash) : Pointer(Void)
+
+        <a class="method-permalink" href="#make_godot_dictionary%28dict_or_hash%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="make_nodepath(path:String):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>make_nodepath</strong>(path : <a href="../String.html">String</a>) : Pointer(Void)
+
+        <a class="method-permalink" href="#make_nodepath%28path%3AString%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="make_packed_array(vtype:Int32,val):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>make_packed_array</strong>(vtype : Int32, val) : Pointer(Void)
+
+        <a class="method-permalink" href="#make_packed_array%28vtype%3AInt32%2Cval%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="make_string(str:String):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>make_string</strong>(str : <a href="../String.html">String</a>) : Pointer(Void)
+
+        <a class="method-permalink" href="#make_string%28str%3AString%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="make_string_name(str:String):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>make_string_name</strong>(str : <a href="../String.html">String</a>) : Pointer(Void)
+
+        <a class="method-permalink" href="#make_string_name%28str%3AString%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="move_and_slide(godot_obj:Pointer(Void)):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>move_and_slide</strong>(godot_obj : Pointer(Void)) : Bool
+
+        <a class="method-permalink" href="#move_and_slide%28godot_obj%3APointer%28Void%29%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="node_find_child(godot_obj:Pointer(Void),pattern:String,recursive:Bool=true,owned:Bool=false):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>node_find_child</strong>(godot_obj : Pointer(Void), pattern : <a href="../String.html">String</a>, recursive : Bool = <span class="n">true</span>, owned : Bool = <span class="n">false</span>) : Pointer(Void)
+
+        <a class="method-permalink" href="#node_find_child%28godot_obj%3APointer%28Void%29%2Cpattern%3AString%2Crecursive%3ABool%3Dtrue%2Cowned%3ABool%3Dfalse%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="node_get_name(godot_obj:Pointer(Void)):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>node_get_name</strong>(godot_obj : Pointer(Void)) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#node_get_name%28godot_obj%3APointer%28Void%29%29%3AString-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="node_get_node(godot_obj:Pointer(Void),path:String):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>node_get_node</strong>(godot_obj : Pointer(Void), path : <a href="../String.html">String</a>) : Pointer(Void)
+
+        <a class="method-permalink" href="#node_get_node%28godot_obj%3APointer%28Void%29%2Cpath%3AString%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="node_rpc_config(godot_obj:Pointer(Void),method:String,rpc_mode:Int32,transfer_mode:Int32,call_local:Bool,channel:Int32):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>node_rpc_config</strong>(godot_obj : Pointer(Void), method : <a href="../String.html">String</a>, rpc_mode : Int32, transfer_mode : Int32, call_local : Bool, channel : Int32) : Void
+
+        <a class="method-permalink" href="#node_rpc_config%28godot_obj%3APointer%28Void%29%2Cmethod%3AString%2Crpc_mode%3AInt32%2Ctransfer_mode%3AInt32%2Ccall_local%3ABool%2Cchannel%3AInt32%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_call(godot_obj:Pointer(Void),method_name:String):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_call</strong>(godot_obj : Pointer(Void), method_name : <a href="../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#object_call%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_call(godot_obj:Pointer(Void),method_name:String,*args):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_call</strong>(godot_obj : Pointer(Void), method_name : <a href="../String.html">String</a>, *args) : Void
+
+        <a class="method-permalink" href="#object_call%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_call_deferred(godot_obj:Pointer(Void),method_name:String):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_call_deferred</strong>(godot_obj : Pointer(Void), method_name : <a href="../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#object_call_deferred%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_call_deferred(godot_obj:Pointer(Void),method_name:String,*args):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_call_deferred</strong>(godot_obj : Pointer(Void), method_name : <a href="../String.html">String</a>, *args) : Void
+
+        <a class="method-permalink" href="#object_call_deferred%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_call_ret_bool(godot_obj:Pointer(Void),method_name:String,*args):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_call_ret_bool</strong>(godot_obj : Pointer(Void), method_name : <a href="../String.html">String</a>, *args) : Bool
+
+        <a class="method-permalink" href="#object_call_ret_bool%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_call_ret_float(godot_obj:Pointer(Void),method_name:String,*args):Float64-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_call_ret_float</strong>(godot_obj : Pointer(Void), method_name : <a href="../String.html">String</a>, *args) : <a href="../Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#object_call_ret_float%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AFloat64-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_call_ret_int(godot_obj:Pointer(Void),method_name:String,*args):Int64-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_call_ret_int</strong>(godot_obj : Pointer(Void), method_name : <a href="../String.html">String</a>, *args) : Int64
+
+        <a class="method-permalink" href="#object_call_ret_int%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AInt64-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_call_ret_object(godot_obj:Pointer(Void),method_name:String,*args):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_call_ret_object</strong>(godot_obj : Pointer(Void), method_name : <a href="../String.html">String</a>, *args) : Pointer(Void)
+
+        <a class="method-permalink" href="#object_call_ret_object%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_call_ret_string(godot_obj:Pointer(Void),method_name:String,*args):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_call_ret_string</strong>(godot_obj : Pointer(Void), method_name : <a href="../String.html">String</a>, *args) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#object_call_ret_string%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AString-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_call_ret_variant(godot_obj:Pointer(Void),method_name:String,*args):Variant-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_call_ret_variant</strong>(godot_obj : Pointer(Void), method_name : <a href="../String.html">String</a>, *args) : <a href="../Godot/Variant.html">Variant</a>
+
+        <a class="method-permalink" href="#object_call_ret_variant%28godot_obj%3APointer%28Void%29%2Cmethod_name%3AString%2C%2Aargs%29%3AVariant-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_class_name(obj:Pointer(Void)):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_class_name</strong>(obj : Pointer(Void)) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#object_class_name%28obj%3APointer%28Void%29%29%3AString-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_connect_signal(godot_obj:Pointer(Void),signal_name:String,flags:UInt32=0_u32):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_connect_signal</strong>(godot_obj : Pointer(Void), signal_name : <a href="../String.html">String</a>, flags : UInt32 = <span class="n">0_u32</span>) : Void
+
+        <a class="method-permalink" href="#object_connect_signal%28godot_obj%3APointer%28Void%29%2Csignal_name%3AString%2Cflags%3AUInt32%3D0_u32%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_destroy(godot_obj:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_destroy</strong>(godot_obj : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#object_destroy%28godot_obj%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_disconnect_signal(godot_obj:Pointer(Void),signal_name:String):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_disconnect_signal</strong>(godot_obj : Pointer(Void), signal_name : <a href="../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#object_disconnect_signal%28godot_obj%3APointer%28Void%29%2Csignal_name%3AString%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_get_instance_from_id(id:UInt64):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_get_instance_from_id</strong>(id : UInt64) : Pointer(Void)
+
+        <a class="method-permalink" href="#object_get_instance_from_id%28id%3AUInt64%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_get_instance_id(godot_obj:Pointer(Void)):UInt64-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_get_instance_id</strong>(godot_obj : Pointer(Void)) : UInt64
+
+        <a class="method-permalink" href="#object_get_instance_id%28godot_obj%3APointer%28Void%29%29%3AUInt64-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_is_class(obj:Pointer(Void),class_name:String):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>object_is_class</strong>(obj : Pointer(Void), class_name : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#object_is_class%28obj%3APointer%28Void%29%2Cclass_name%3AString%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_main_loop_frame:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>on_main_loop_frame</strong> : Void
+
+        <a class="method-permalink" href="#on_main_loop_frame%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_main_loop_shutdown:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>on_main_loop_shutdown</strong> : Void
+
+        <a class="method-permalink" href="#on_main_loop_shutdown%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="packed_byte_array_operator_index(pba:Pointer(Void),index:Int64):Pointer(UInt8)-class-method">
+      <div class="signature">
+        
+        def self.<strong>packed_byte_array_operator_index</strong>(pba : Pointer(Void), index : Int64) : Pointer(UInt8)
+
+        <a class="method-permalink" href="#packed_byte_array_operator_index%28pba%3APointer%28Void%29%2Cindex%3AInt64%29%3APointer%28UInt8%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="packed_scene_instantiate(scene_ptr:Pointer(Void),edit_state:Int64=0_i64):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>packed_scene_instantiate</strong>(scene_ptr : Pointer(Void), edit_state : Int64 = <span class="n">0_i64</span>) : Pointer(Void)
+
+        <a class="method-permalink" href="#packed_scene_instantiate%28scene_ptr%3APointer%28Void%29%2Cedit_state%3AInt64%3D0_i64%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="placeholder_script_instance_create(language:Pointer(Void),script:Pointer(Void),owner:Pointer(Void)):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>placeholder_script_instance_create</strong>(language : Pointer(Void), script : Pointer(Void), owner : Pointer(Void)) : Pointer(Void)
+
+        <a class="method-permalink" href="#placeholder_script_instance_create%28language%3APointer%28Void%29%2Cscript%3APointer%28Void%29%2Cowner%3APointer%28Void%29%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="print(msg:String):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>print</strong>(msg : <a href="../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#print%28msg%3AString%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="print_verbose(msg:String):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>print_verbose</strong>(msg : <a href="../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#print_verbose%28msg%3AString%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="printerr(msg:String):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>printerr</strong>(msg : <a href="../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#printerr%28msg%3AString%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="prune_dead_ptr_instances!:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>prune_dead_ptr_instances!</strong> : Void
+
+        <a class="method-permalink" href="#prune_dead_ptr_instances%21%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Prunes entries from <code>@@alive_instances_by_ptr</code> whose underlying native engine object
+has already been freed by Godot (e.g., via <code>queue_free</code> on an ancestor node).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ptrcall(method_bind:Pointer(Void),instance:Pointer(Void),args:Pointer(Pointer(Void)),ret:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ptrcall</strong>(method_bind : Pointer(Void), instance : Pointer(Void), args : Pointer(Pointer(Void)), ret : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#ptrcall%28method_bind%3APointer%28Void%29%2Cinstance%3APointer%28Void%29%2Cargs%3APointer%28Pointer%28Void%29%29%2Cret%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="range_set_value(godot_obj:Pointer(Void),value:Float64):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>range_set_value</strong>(godot_obj : Pointer(Void), value : <a href="../Float64.html">Float64</a>) : Void
+
+        <a class="method-permalink" href="#range_set_value%28godot_obj%3APointer%28Void%29%2Cvalue%3AFloat64%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ready?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>ready?</strong> : Bool
+
+        <a class="method-permalink" href="#ready%3F%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true when the native C++ GDExtension bridge has completed initialization,
+holds a live API table pointer, and has not been torn down.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ref_get_object(ref_ptr:Pointer(Void)):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>ref_get_object</strong>(ref_ptr : Pointer(Void)) : Pointer(Void)
+
+        <a class="method-permalink" href="#ref_get_object%28ref_ptr%3APointer%28Void%29%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="register_alive_instance(boxed:Pointer(Void),inst:Godot::Object):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>register_alive_instance</strong>(boxed : Pointer(Void), inst : <a href="../Godot/Object.html">Godot::Object</a>) : Void
+
+        <a class="method-permalink" href="#register_alive_instance%28boxed%3APointer%28Void%29%2Cinst%3AGodot%3A%3AObject%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="register_alive_instance_by_ptr(godot_obj:Pointer(Void),inst:Godot::Object):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>register_alive_instance_by_ptr</strong>(godot_obj : Pointer(Void), inst : <a href="../Godot/Object.html">Godot::Object</a>) : Void
+
+        <a class="method-permalink" href="#register_alive_instance_by_ptr%28godot_obj%3APointer%28Void%29%2Cinst%3AGodot%3A%3AObject%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="register_shutdown_callback(&amp;block:-&gt;Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>register_shutdown_callback</strong>(&block :  -> Void)
+
+        <a class="method-permalink" href="#register_shutdown_callback%28%26block%3A-%3EVoid%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="reloading?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>reloading?</strong> : Bool
+
+        <a class="method-permalink" href="#reloading%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="report_callback_exception(context:String,ex:Exception):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>report_callback_exception</strong>(context : <a href="../String.html">String</a>, ex : Exception) : Void
+
+        <a class="method-permalink" href="#report_callback_exception%28context%3AString%2Cex%3AException%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Formats and logs an unhandled Crystal exception caught at a C-ABI callback boundary
+(<code>virtual_fn</code>, <code>virtual_with_data_fn</code>, <code>set_prop_fn</code>, <code>get_prop_fn</code>, <code>create_fn</code>, <code>free_fn</code>,
+signal/frame/deinit hooks) without ever allowing an exception to escape into C++.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="resource_get_path(res_obj:Pointer(Void)):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>resource_get_path</strong>(res_obj : Pointer(Void)) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#resource_get_path%28res_obj%3APointer%28Void%29%29%3AString-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="resource_loader_load(path:String,type_hint:String=&quot;&quot;,cache_mode:Int64=0_i64):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>resource_loader_load</strong>(path : <a href="../String.html">String</a>, type_hint : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, cache_mode : Int64 = <span class="n">0_i64</span>) : Pointer(Void)
+
+        <a class="method-permalink" href="#resource_loader_load%28path%3AString%2Ctype_hint%3AString%3D%22%22%2Ccache_mode%3AInt64%3D0_i64%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_array_empty(ret:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_array_empty</strong>(ret : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#ret_array_empty%28ret%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_dictionary_complete_code(ret:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_dictionary_complete_code</strong>(ret : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#ret_dictionary_complete_code%28ret%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_dictionary_complete_code_ex(ret:Pointer(Void),result:Int64,force:Bool,call_hint:String,options:Slice(BridgeCompletionOption)|Array(BridgeCompletionOption)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_dictionary_complete_code_ex</strong>(ret : Pointer(Void), result : Int64, force : Bool, call_hint : <a href="../String.html">String</a>, options : Slice(<a href="../Godot/Bridge/BridgeCompletionOption.html">BridgeCompletionOption</a>) | <a href="../Array.html">Array</a>(<a href="../Godot/Bridge/BridgeCompletionOption.html">BridgeCompletionOption</a>)) : Void
+
+        <a class="method-permalink" href="#ret_dictionary_complete_code_ex%28ret%3APointer%28Void%29%2Cresult%3AInt64%2Cforce%3ABool%2Ccall_hint%3AString%2Coptions%3ASlice%28BridgeCompletionOption%29%7CArray%28BridgeCompletionOption%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_dictionary_empty(ret:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_dictionary_empty</strong>(ret : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#ret_dictionary_empty%28ret%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_dictionary_global_class(ret:Pointer(Void),class_name:String,base_type:String=&quot;Node&quot;,icon_path:String=&quot;&quot;):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_dictionary_global_class</strong>(ret : Pointer(Void), class_name : <a href="../String.html">String</a>, base_type : <a href="../String.html">String</a> = <span class="s">&quot;Node&quot;</span>, icon_path : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : Void
+
+        <a class="method-permalink" href="#ret_dictionary_global_class%28ret%3APointer%28Void%29%2Cclass_name%3AString%2Cbase_type%3AString%3D%22Node%22%2Cicon_path%3AString%3D%22%22%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_dictionary_lookup_code(ret:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_dictionary_lookup_code</strong>(ret : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#ret_dictionary_lookup_code%28ret%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_dictionary_lookup_code_ex(ret:Pointer(Void),result:Int64,type:Int64,class_name:String,class_member:String,description:String,script_path:String,location:Int64):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_dictionary_lookup_code_ex</strong>(ret : Pointer(Void), result : Int64, type : Int64, class_name : <a href="../String.html">String</a>, class_member : <a href="../String.html">String</a>, description : <a href="../String.html">String</a>, script_path : <a href="../String.html">String</a>, location : Int64) : Void
+
+        <a class="method-permalink" href="#ret_dictionary_lookup_code_ex%28ret%3APointer%28Void%29%2Cresult%3AInt64%2Ctype%3AInt64%2Cclass_name%3AString%2Cclass_member%3AString%2Cdescription%3AString%2Cscript_path%3AString%2Clocation%3AInt64%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_dictionary_validate(ret:Pointer(Void),valid:Bool):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_dictionary_validate</strong>(ret : Pointer(Void), valid : Bool) : Void
+
+        <a class="method-permalink" href="#ret_dictionary_validate%28ret%3APointer%28Void%29%2Cvalid%3ABool%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_dictionary_validate_ex(ret:Pointer(Void),valid:Bool,errors:Slice(BridgeValidationError)|Array(BridgeValidationError)=[]ofBridgeValidationError,warnings:Slice(BridgeValidationWarning)|Array(BridgeValidationWarning)=[]ofBridgeValidationWarning):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_dictionary_validate_ex</strong>(ret : Pointer(Void), valid : Bool, errors : Slice(<a href="../Godot/Bridge/BridgeValidationError.html">BridgeValidationError</a>) | <a href="../Array.html">Array</a>(<a href="../Godot/Bridge/BridgeValidationError.html">BridgeValidationError</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">BridgeValidationError</span>, warnings : Slice(<a href="../Godot/Bridge/BridgeValidationWarning.html">BridgeValidationWarning</a>) | <a href="../Array.html">Array</a>(<a href="../Godot/Bridge/BridgeValidationWarning.html">BridgeValidationWarning</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">BridgeValidationWarning</span>) : Void
+
+        <a class="method-permalink" href="#ret_dictionary_validate_ex%28ret%3APointer%28Void%29%2Cvalid%3ABool%2Cerrors%3ASlice%28BridgeValidationError%29%7CArray%28BridgeValidationError%29%3D%5B%5DofBridgeValidationError%2Cwarnings%3ASlice%28BridgeValidationWarning%29%7CArray%28BridgeValidationWarning%29%3D%5B%5DofBridgeValidationWarning%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_object(ret:Pointer(Void),obj_ptr:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_object</strong>(ret : Pointer(Void), obj_ptr : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#ret_object%28ret%3APointer%28Void%29%2Cobj_ptr%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_packed_string_array(ret:Pointer(Void),strings:Array(String)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_packed_string_array</strong>(ret : Pointer(Void), strings : <a href="../Array.html">Array</a>(<a href="../String.html">String</a>)) : Void
+
+        <a class="method-permalink" href="#ret_packed_string_array%28ret%3APointer%28Void%29%2Cstrings%3AArray%28String%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_property_list(ret:Pointer(Void),props:Slice(LibBridge::CrystalPropertyDesc)|Array(LibBridge::CrystalPropertyDesc)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_property_list</strong>(ret : Pointer(Void), props : Slice(LibBridge::CrystalPropertyDesc) | <a href="../Array.html">Array</a>(LibBridge::CrystalPropertyDesc)) : Void
+
+        <a class="method-permalink" href="#ret_property_list%28ret%3APointer%28Void%29%2Cprops%3ASlice%28LibBridge%3A%3ACrystalPropertyDesc%29%7CArray%28LibBridge%3A%3ACrystalPropertyDesc%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_ref(ret:Pointer(Void),obj_ptr:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_ref</strong>(ret : Pointer(Void), obj_ptr : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#ret_ref%28ret%3APointer%28Void%29%2Cobj_ptr%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_script_templates(ret:Pointer(Void),templates:Slice(BridgeScriptTemplate)|Array(BridgeScriptTemplate)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_script_templates</strong>(ret : Pointer(Void), templates : Slice(<a href="../Godot/Bridge/BridgeScriptTemplate.html">BridgeScriptTemplate</a>) | <a href="../Array.html">Array</a>(<a href="../Godot/Bridge/BridgeScriptTemplate.html">BridgeScriptTemplate</a>)) : Void
+
+        <a class="method-permalink" href="#ret_script_templates%28ret%3APointer%28Void%29%2Ctemplates%3ASlice%28BridgeScriptTemplate%29%7CArray%28BridgeScriptTemplate%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_signal_list(ret:Pointer(Void),signals:Slice(LibBridge::CrystalSignalDesc)|Array(LibBridge::CrystalSignalDesc)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_signal_list</strong>(ret : Pointer(Void), signals : Slice(LibBridge::CrystalSignalDesc) | <a href="../Array.html">Array</a>(LibBridge::CrystalSignalDesc)) : Void
+
+        <a class="method-permalink" href="#ret_signal_list%28ret%3APointer%28Void%29%2Csignals%3ASlice%28LibBridge%3A%3ACrystalSignalDesc%29%7CArray%28LibBridge%3A%3ACrystalSignalDesc%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_string(ret:Pointer(Void),str:String):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_string</strong>(ret : Pointer(Void), str : <a href="../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#ret_string%28ret%3APointer%28Void%29%2Cstr%3AString%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_string_name(ret:Pointer(Void),str:String):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_string_name</strong>(ret : Pointer(Void), str : <a href="../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#ret_string_name%28ret%3APointer%28Void%29%2Cstr%3AString%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_variant_nil(ret:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_variant_nil</strong>(ret : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#ret_variant_nil%28ret%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ret_variant_object(ret:Pointer(Void),obj_ptr:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>ret_variant_object</strong>(ret : Pointer(Void), obj_ptr : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#ret_variant_object%28ret%3APointer%28Void%29%2Cobj_ptr%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="run_pre_objectdb_teardown!:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>run_pre_objectdb_teardown!</strong> : Void
+
+        <a class="method-permalink" href="#run_pre_objectdb_teardown%21%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Executes all Crystal-side cache, singleton, loader, saver, and RefCounted teardown
+BEFORE Godot runs <code>ResourceCache::clear()</code> and <code>ObjectDB::cleanup()</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="script_get_source_code(script_obj:Pointer(Void)):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>script_get_source_code</strong>(script_obj : Pointer(Void)) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#script_get_source_code%28script_obj%3APointer%28Void%29%29%3AString-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="scrub_c_stack_for_gc!:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>scrub_c_stack_for_gc!</strong> : Void
+
+        <a class="method-permalink" href="#scrub_c_stack_for_gc%21%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Scrubs residual stack words so conservative Boehm GC does not falsely pin dead wrappers on the stack.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_debugger_cleanup(callback:-&gt;Void):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>set_debugger_cleanup</strong>(callback :  -> Void) : Void
+
+        <a class="method-permalink" href="#set_debugger_cleanup%28callback%3A-%3EVoid%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_language_object(obj:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>set_language_object</strong>(obj : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#set_language_object%28obj%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_language_registered(registered:Bool):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>set_language_registered</strong>(registered : Bool) : Void
+
+        <a class="method-permalink" href="#set_language_registered%28registered%3ABool%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_loader_registered(registered:Bool):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>set_loader_registered</strong>(registered : Bool) : Void
+
+        <a class="method-permalink" href="#set_loader_registered%28registered%3ABool%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_reloading(reloading:Bool):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>set_reloading</strong>(reloading : Bool) : Void
+
+        <a class="method-permalink" href="#set_reloading%28reloading%3ABool%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_saver_registered(registered:Bool):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>set_saver_registered</strong>(registered : Bool) : Void
+
+        <a class="method-permalink" href="#set_saver_registered%28registered%3ABool%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_velocity(godot_obj:Pointer(Void),v:Vector3):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>set_velocity</strong>(godot_obj : Pointer(Void), v : <a href="../Godot/Vector3.html">Vector3</a>) : Void
+
+        <a class="method-permalink" href="#set_velocity%28godot_obj%3APointer%28Void%29%2Cv%3AVector3%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="static_ptrcall(method_bind:Pointer(Void),args:Pointer(Pointer(Void)),ret:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>static_ptrcall</strong>(method_bind : Pointer(Void), args : Pointer(Pointer(Void)), ret : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#static_ptrcall%28method_bind%3APointer%28Void%29%2Cargs%3APointer%28Pointer%28Void%29%29%2Cret%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="text_edit_get_line(text_edit:Pointer(Void),line:Int64):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>text_edit_get_line</strong>(text_edit : Pointer(Void), line : Int64) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#text_edit_get_line%28text_edit%3APointer%28Void%29%2Cline%3AInt64%29%3AString-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trigger_debugger_cleanup:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>trigger_debugger_cleanup</strong> : Void
+
+        <a class="method-permalink" href="#trigger_debugger_cleanup%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="type_from_variant(type:Int32,dst:Pointer(Void),variant_ptr:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>type_from_variant</strong>(type : Int32, dst : Pointer(Void), variant_ptr : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#type_from_variant%28type%3AInt32%2Cdst%3APointer%28Void%29%2Cvariant_ptr%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unpack_godot_array(ptr:Pointer(Void),elem_type:T.class,destroy:Bool=true):GodotArray(T)forallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>unpack_godot_array</strong>(ptr : Pointer(Void), elem_type : <span class="t">T</span>.<span class="k">class</span>, destroy : Bool = <span class="n">true</span>) : <a href="../Godot/GodotArray.html">GodotArray</a>(T) forall T
+
+        <a class="method-permalink" href="#unpack_godot_array%28ptr%3APointer%28Void%29%2Celem_type%3AT.class%2Cdestroy%3ABool%3Dtrue%29%3AGodotArray%28T%29forallT-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unpack_godot_array_store(ptr:Pointer(Void),_elem_type:T.class,destroy:Bool=true):Array(T)forallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>unpack_godot_array_store</strong>(ptr : Pointer(Void), _elem_type : <span class="t">T</span>.<span class="k">class</span>, destroy : Bool = <span class="n">true</span>) : <a href="../Array.html">Array</a>(T) forall T
+
+        <a class="method-permalink" href="#unpack_godot_array_store%28ptr%3APointer%28Void%29%2C_elem_type%3AT.class%2Cdestroy%3ABool%3Dtrue%29%3AArray%28T%29forallT-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unpack_godot_dictionary(ptr:Pointer(Void),destroy:Bool=true):Godot::Dictionary-class-method">
+      <div class="signature">
+        
+        def self.<strong>unpack_godot_dictionary</strong>(ptr : Pointer(Void), destroy : Bool = <span class="n">true</span>) : <a href="../Godot/Dictionary.html">Godot::Dictionary</a>
+
+        <a class="method-permalink" href="#unpack_godot_dictionary%28ptr%3APointer%28Void%29%2Cdestroy%3ABool%3Dtrue%29%3AGodot%3A%3ADictionary-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unpack_packed_array(vtype:Int32,ptr:Pointer(Void),_type:P.class,destroy:Bool=true):PforallP-class-method">
+      <div class="signature">
+        
+        def self.<strong>unpack_packed_array</strong>(vtype : Int32, ptr : Pointer(Void), _type : <span class="t">P</span>.<span class="k">class</span>, destroy : Bool = <span class="n">true</span>) : P forall P
+
+        <a class="method-permalink" href="#unpack_packed_array%28vtype%3AInt32%2Cptr%3APointer%28Void%29%2C_type%3AP.class%2Cdestroy%3ABool%3Dtrue%29%3APforallP-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unpack_variant_return_ptr(variant_ptr:Pointer(Void)):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>unpack_variant_return_ptr</strong>(variant_ptr : Pointer(Void)) : Pointer(Void)
+
+        <a class="method-permalink" href="#unpack_variant_return_ptr%28variant_ptr%3APointer%28Void%29%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unref_raw_n(ptr:Pointer(Void),instance_id:UInt64=0_u64,count:Int32=1):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>unref_raw_n</strong>(ptr : Pointer(Void), instance_id : UInt64 = <span class="n">0_u64</span>, count : Int32 = <span class="n">1</span>) : Void
+
+        <a class="method-permalink" href="#unref_raw_n%28ptr%3APointer%28Void%29%2Cinstance_id%3AUInt64%3D0_u64%2Ccount%3AInt32%3D1%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Decrements <code><a href="../Godot/RefCounted.html">RefCounted</a></code> C++ reference count <code>count</code> times, destroying the object
+if <code>unreference()</code> returns true (<code>should_free</code>).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unref_raw_once(ptr:Pointer(Void),instance_id:UInt64=0_u64):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>unref_raw_once</strong>(ptr : Pointer(Void), instance_id : UInt64 = <span class="n">0_u64</span>) : Void
+
+        <a class="method-permalink" href="#unref_raw_once%28ptr%3APointer%28Void%29%2Cinstance_id%3AUInt64%3D0_u64%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unregister_alive_instance(boxed:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>unregister_alive_instance</strong>(boxed : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#unregister_alive_instance%28boxed%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unregister_alive_instance_by_ptr(godot_obj:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>unregister_alive_instance_by_ptr</strong>(godot_obj : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#unregister_alive_instance_by_ptr%28godot_obj%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="use_accumulated_input:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>use_accumulated_input</strong> : Bool
+
+        <a class="method-permalink" href="#use_accumulated_input%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="use_accumulated_input=(enable:Bool):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>use_accumulated_input=</strong>(enable : Bool) : Void
+
+        <a class="method-permalink" href="#use_accumulated_input%3D%28enable%3ABool%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="variant_destroy(variant_ptr:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>variant_destroy</strong>(variant_ptr : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#variant_destroy%28variant_ptr%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="variant_from_type(type:Int32,variant_ptr:Pointer(Void),src:Pointer(Void)):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>variant_from_type</strong>(type : Int32, variant_ptr : Pointer(Void), src : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#variant_from_type%28type%3AInt32%2Cvariant_ptr%3APointer%28Void%29%2Csrc%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="verbose?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>verbose?</strong> : Bool
+
+        <a class="method-permalink" href="#verbose%3F%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Engine Logging Helpers</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="warning(desc:String,msg:String=&quot;&quot;,func:String=&quot;&quot;,file:String=&quot;&quot;,line:Int32=0):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>warning</strong>(desc : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, func : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, line : Int32 = <span class="n">0</span>) : Void
+
+        <a class="method-permalink" href="#warning%28desc%3AString%2Cmsg%3AString%3D%22%22%2Cfunc%3AString%3D%22%22%2Cfile%3AString%3D%22%22%2Cline%3AInt32%3D0%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="with_wasm_fiber_boundary(&amp;:-&gt;Nil):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>with_wasm_fiber_boundary</strong>(& :  -> <a href="../Nil.html">Nil</a>) : <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#with_wasm_fiber_boundary%28%26%3A-%3ENil%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="with_wasm_fiber_boundary_ptr(&amp;:-&gt;Pointer(Void)):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>with_wasm_fiber_boundary_ptr</strong>(& :  -> Pointer(Void)) : Pointer(Void)
+
+        <a class="method-permalink" href="#with_wasm_fiber_boundary_ptr%28%26%3A-%3EPointer%28Void%29%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="write_array_bridge_payload(arr:Array(T),ret_ptr:Pointer(Void)):VoidforallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>write_array_bridge_payload</strong>(arr : <a href="../Array.html">Array</a>(T), ret_ptr : Pointer(Void)) : Void forall T
+
+        <a class="method-permalink" href="#write_array_bridge_payload%28arr%3AArray%28T%29%2Cret_ptr%3APointer%28Void%29%29%3AVoidforallT-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+  <h2>
+    <a id="macro-detail" class="anchor" href="#macro-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Macro Detail
+  </h2>
+  
+    <div class="entry-detail" id="early_register_component(class_name)-macro">
+      <div class="signature">
+        
+        macro <strong>early_register_component</strong>(class_name)
+
+        <a class="method-permalink" href="#early_register_component%28class_name%29-macro">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Early-registers an engine component if it is defined in the current compilation unit</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unregister_component(class_name,display_name=nil)-macro">
+      <div class="signature">
+        
+        macro <strong>unregister_component</strong>(class_name, display_name = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#unregister_component%28class_name%2Cdisplay_name%3Dnil%29-macro">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Unregisters an engine component during bridge deinitialization if defined in the current compilation unit</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+
+</div>
+
+</body>
+</html>

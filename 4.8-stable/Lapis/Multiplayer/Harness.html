@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Multiplayer::Harness - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Lapis::<wbr>Multiplayer::<wbr>Harness
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/Multiplayer/Harness.html">Lapis::Multiplayer::Harness</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Orchestrates Server and Clients in an isolated co-process environment</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/multiplayer/harness.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28client_count%3AInt32%3D2%29-class-method" class="signature"><strong>.new</strong>(client_count : Int32 = <span class="n">2</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#cleanup%3AVoid-instance-method" class="signature"><strong>#cleanup</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#client%28index%3AInt32%29%3APeerContext-instance-method" class="signature"><strong>#client</strong>(index : Int32) : PeerContext</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clients%3AArray%28PeerContext%29-instance-method" class="signature"><strong>#clients</strong> : Array(PeerContext)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#master_root%3AGodot%3A%3ANode-instance-method" class="signature"><strong>#master_root</strong> : Godot::Node</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#peer_by_id%28id%3AInt32%29%3APeerContext%7CNil-instance-method" class="signature"><strong>#peer_by_id</strong>(id : Int32) : PeerContext | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pending_actions%3AArray%28Proc%28Nil%29%29-instance-method" class="signature"><strong>#pending_actions</strong> : Array(Proc(Nil))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#queue_action%28%26block%3A-%3ENil%29%3AVoid-instance-method" class="signature"><strong>#queue_action</strong>(&block :  -> Nil) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#server%3APeerContext-instance-method" class="signature"><strong>#server</strong> : PeerContext</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#spy%3ASpy-instance-method" class="signature"><strong>#spy</strong> : Spy</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#step_frames%28count%3AInt32%3D1%2Cdelta%3AFloat64%3D0.016667%29%3AVoid-instance-method" class="signature"><strong>#step_frames</strong>(count : Int32 = <span class="n">1</span>, delta : Float64 = <span class="n">0.016667</span>) : Void</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(client_count:Int32=2)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(client_count : Int32 = <span class="n">2</span>)
+
+        <a class="method-permalink" href="#new%28client_count%3AInt32%3D2%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="cleanup:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>cleanup</strong> : Void
+
+        <a class="method-permalink" href="#cleanup%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="client(index:Int32):PeerContext-instance-method">
+      <div class="signature">
+        
+        def <strong>client</strong>(index : Int32) : <a href="../../Lapis/Multiplayer/PeerContext.html">PeerContext</a>
+
+        <a class="method-permalink" href="#client%28index%3AInt32%29%3APeerContext-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clients:Array(PeerContext)-instance-method">
+      <div class="signature">
+        
+        def <strong>clients</strong> : <a href="../../Array.html">Array</a>(<a href="../../Lapis/Multiplayer/PeerContext.html">PeerContext</a>)
+
+        <a class="method-permalink" href="#clients%3AArray%28PeerContext%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="master_root:Godot::Node-instance-method">
+      <div class="signature">
+        
+        def <strong>master_root</strong> : <a href="../../Godot/Node.html">Godot::Node</a>
+
+        <a class="method-permalink" href="#master_root%3AGodot%3A%3ANode-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="peer_by_id(id:Int32):PeerContext|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>peer_by_id</strong>(id : Int32) : <a href="../../Lapis/Multiplayer/PeerContext.html">PeerContext</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#peer_by_id%28id%3AInt32%29%3APeerContext%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pending_actions:Array(Proc(Nil))-instance-method">
+      <div class="signature">
+        
+        def <strong>pending_actions</strong> : <a href="../../Array.html">Array</a>(Proc(<a href="../../Nil.html">Nil</a>))
+
+        <a class="method-permalink" href="#pending_actions%3AArray%28Proc%28Nil%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="queue_action(&amp;block:-&gt;Nil):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>queue_action</strong>(&block :  -> <a href="../../Nil.html">Nil</a>) : Void
+
+        <a class="method-permalink" href="#queue_action%28%26block%3A-%3ENil%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="server:PeerContext-instance-method">
+      <div class="signature">
+        
+        def <strong>server</strong> : <a href="../../Lapis/Multiplayer/PeerContext.html">PeerContext</a>
+
+        <a class="method-permalink" href="#server%3APeerContext-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="spy:Spy-instance-method">
+      <div class="signature">
+        
+        def <strong>spy</strong> : <a href="../../Lapis/Multiplayer/Spy.html">Spy</a>
+
+        <a class="method-permalink" href="#spy%3ASpy-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="step_frames(count:Int32=1,delta:Float64=0.016667):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>step_frames</strong>(count : Int32 = <span class="n">1</span>, delta : <a href="../../Float64.html">Float64</a> = <span class="n">0.016667</span>) : Void
+
+        <a class="method-permalink" href="#step_frames%28count%3AInt32%3D1%2Cdelta%3AFloat64%3D0.016667%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

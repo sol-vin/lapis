@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Multiplayer::Spy - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Lapis::<wbr>Multiplayer::<wbr>Spy
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/Multiplayer/Spy.html">Lapis::Multiplayer::Spy</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Wireshark-style packet inspector and network condition simulator</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/multiplayer/harness.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#assert_max_bandwidth%28max_kb_per_sec%3AFloat64%29%3ANil-instance-method" class="signature"><strong>#assert_max_bandwidth</strong>(max_kb_per_sec : Float64) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_rpc_sent%28from%3AInt32%2Cto%3AInt32%2Cmethod%3AString%7CSymbol%29%3ANil-instance-method" class="signature"><strong>#assert_rpc_sent</strong>(from : Int32, to : Int32, method : String | Symbol) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bandwidth_kb_per_sec%3AFloat64-instance-method" class="signature"><strong>#bandwidth_kb_per_sec</strong> : Float64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#capture_r2_forensics%21%28reason%3AString%2Cfault_address%3AUInt64%3D0_u64%29%3ALapis%3A%3ADebugger%3A%3ACrashReport%7CNil-instance-method" class="signature"><strong>#capture_r2_forensics!</strong>(reason : String, fault_address : UInt64 = <span class="n">0_u64</span>) : Lapis::Debugger::CrashReport | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clear%3AVoid-instance-method" class="signature"><strong>#clear</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#disable_r2_pipeline%21%3ANil-instance-method" class="signature"><strong>#disable_r2_pipeline!</strong> : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#enable_r2_pipeline%21%3ANil-instance-method" class="signature"><strong>#enable_r2_pipeline!</strong> : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#filter%28%26block%3APacketInfo-%3EBool%29%3AArray%28PacketInfo%29-instance-method" class="signature"><strong>#filter</strong>(&block : PacketInfo -> Bool) : Array(PacketInfo)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#forensics_snapshots%3AArray%28Lapis%3A%3ADebugger%3A%3ACrashReport%29-instance-method" class="signature"><strong>#forensics_snapshots</strong> : Array(Lapis::Debugger::CrashReport)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#latency_ms%3AFloat64-instance-method" class="signature"><strong>#latency_ms</strong> : Float64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#latency_ms%3D%28latency_ms%3AFloat64%29-instance-method" class="signature"><strong>#latency_ms=</strong>(latency_ms : Float64)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_anomaly%3AProc%28PacketInfo%2CString%2CNil%29%7CNil-instance-method" class="signature"><strong>#on_anomaly</strong> : Proc(PacketInfo, String, Nil) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_anomaly%3D%28on_anomaly%3AProc%28PacketInfo%2CString%2CNil%29%7CNil%29-instance-method" class="signature"><strong>#on_anomaly=</strong>(on_anomaly : Proc(PacketInfo, String, Nil) | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#packet_loss%3AFloat64-instance-method" class="signature"><strong>#packet_loss</strong> : Float64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#packet_loss%3D%28packet_loss%3AFloat64%29-instance-method" class="signature"><strong>#packet_loss=</strong>(packet_loss : Float64)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#packets%3AArray%28PacketInfo%29-instance-method" class="signature"><strong>#packets</strong> : Array(PacketInfo)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#r2_pipeline_enabled%3D%28r2_pipeline_enabled%3ABool%29-instance-method" class="signature"><strong>#r2_pipeline_enabled=</strong>(r2_pipeline_enabled : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#r2_pipeline_enabled%3F%3ABool-instance-method" class="signature"><strong>#r2_pipeline_enabled?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#record%28sender_id%3AInt32%2Creceiver_id%3AInt32%2Cmethod_name%3AString%7CSymbol%2Cchannel%3AInt32%3D0%2Ctransfer_mode%3AString%3D%22Reliable%22%2Cpayload_bytes%3AInt32%3D32%29%3APacketInfo-instance-method" class="signature"><strong>#record</strong>(sender_id : Int32, receiver_id : Int32, method_name : String | Symbol, channel : Int32 = <span class="n">0</span>, transfer_mode : String = <span class="s">&quot;Reliable&quot;</span>, payload_bytes : Int32 = <span class="n">32</span>) : PacketInfo</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#start_time%3A%3A%3ATime%3A%3AInstant-instance-method" class="signature"><strong>#start_time</strong> : ::Time::Instant</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#total_bytes%3AInt64-instance-method" class="signature"><strong>#total_bytes</strong> : Int64</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="assert_max_bandwidth(max_kb_per_sec:Float64):Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_max_bandwidth</strong>(max_kb_per_sec : <a href="../../Float64.html">Float64</a>) : <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#assert_max_bandwidth%28max_kb_per_sec%3AFloat64%29%3ANil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_rpc_sent(from:Int32,to:Int32,method:String|Symbol):Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_rpc_sent</strong>(from : Int32, to : Int32, method : <a href="../../String.html">String</a> | Symbol) : <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#assert_rpc_sent%28from%3AInt32%2Cto%3AInt32%2Cmethod%3AString%7CSymbol%29%3ANil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bandwidth_kb_per_sec:Float64-instance-method">
+      <div class="signature">
+        
+        def <strong>bandwidth_kb_per_sec</strong> : <a href="../../Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#bandwidth_kb_per_sec%3AFloat64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="capture_r2_forensics!(reason:String,fault_address:UInt64=0_u64):Lapis::Debugger::CrashReport|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>capture_r2_forensics!</strong>(reason : <a href="../../String.html">String</a>, fault_address : UInt64 = <span class="n">0_u64</span>) : <a href="../../Lapis/Debugger/CrashReport.html">Lapis::Debugger::CrashReport</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#capture_r2_forensics%21%28reason%3AString%2Cfault_address%3AUInt64%3D0_u64%29%3ALapis%3A%3ADebugger%3A%3ACrashReport%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clear:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>clear</strong> : Void
+
+        <a class="method-permalink" href="#clear%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="disable_r2_pipeline!:Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>disable_r2_pipeline!</strong> : <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#disable_r2_pipeline%21%3ANil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="enable_r2_pipeline!:Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>enable_r2_pipeline!</strong> : <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#enable_r2_pipeline%21%3ANil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="filter(&amp;block:PacketInfo-&gt;Bool):Array(PacketInfo)-instance-method">
+      <div class="signature">
+        
+        def <strong>filter</strong>(&block : <a href="../../Lapis/Multiplayer/PacketInfo.html">PacketInfo</a> -> Bool) : <a href="../../Array.html">Array</a>(<a href="../../Lapis/Multiplayer/PacketInfo.html">PacketInfo</a>)
+
+        <a class="method-permalink" href="#filter%28%26block%3APacketInfo-%3EBool%29%3AArray%28PacketInfo%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="forensics_snapshots:Array(Lapis::Debugger::CrashReport)-instance-method">
+      <div class="signature">
+        
+        def <strong>forensics_snapshots</strong> : <a href="../../Array.html">Array</a>(<a href="../../Lapis/Debugger/CrashReport.html">Lapis::Debugger::CrashReport</a>)
+
+        <a class="method-permalink" href="#forensics_snapshots%3AArray%28Lapis%3A%3ADebugger%3A%3ACrashReport%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="latency_ms:Float64-instance-method">
+      <div class="signature">
+        
+        def <strong>latency_ms</strong> : <a href="../../Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#latency_ms%3AFloat64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="latency_ms=(latency_ms:Float64)-instance-method">
+      <div class="signature">
+        
+        def <strong>latency_ms=</strong>(latency_ms : <a href="../../Float64.html">Float64</a>)
+
+        <a class="method-permalink" href="#latency_ms%3D%28latency_ms%3AFloat64%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_anomaly:Proc(PacketInfo,String,Nil)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>on_anomaly</strong> : Proc(<a href="../../Lapis/Multiplayer/PacketInfo.html">PacketInfo</a>, <a href="../../String.html">String</a>, <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#on_anomaly%3AProc%28PacketInfo%2CString%2CNil%29%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_anomaly=(on_anomaly:Proc(PacketInfo,String,Nil)|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>on_anomaly=</strong>(on_anomaly : Proc(<a href="../../Lapis/Multiplayer/PacketInfo.html">PacketInfo</a>, <a href="../../String.html">String</a>, <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#on_anomaly%3D%28on_anomaly%3AProc%28PacketInfo%2CString%2CNil%29%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="packet_loss:Float64-instance-method">
+      <div class="signature">
+        
+        def <strong>packet_loss</strong> : <a href="../../Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#packet_loss%3AFloat64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="packet_loss=(packet_loss:Float64)-instance-method">
+      <div class="signature">
+        
+        def <strong>packet_loss=</strong>(packet_loss : <a href="../../Float64.html">Float64</a>)
+
+        <a class="method-permalink" href="#packet_loss%3D%28packet_loss%3AFloat64%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="packets:Array(PacketInfo)-instance-method">
+      <div class="signature">
+        
+        def <strong>packets</strong> : <a href="../../Array.html">Array</a>(<a href="../../Lapis/Multiplayer/PacketInfo.html">PacketInfo</a>)
+
+        <a class="method-permalink" href="#packets%3AArray%28PacketInfo%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="r2_pipeline_enabled=(r2_pipeline_enabled:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>r2_pipeline_enabled=</strong>(r2_pipeline_enabled : Bool)
+
+        <a class="method-permalink" href="#r2_pipeline_enabled%3D%28r2_pipeline_enabled%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="r2_pipeline_enabled?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>r2_pipeline_enabled?</strong> : Bool
+
+        <a class="method-permalink" href="#r2_pipeline_enabled%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="record(sender_id:Int32,receiver_id:Int32,method_name:String|Symbol,channel:Int32=0,transfer_mode:String=&quot;Reliable&quot;,payload_bytes:Int32=32):PacketInfo-instance-method">
+      <div class="signature">
+        
+        def <strong>record</strong>(sender_id : Int32, receiver_id : Int32, method_name : <a href="../../String.html">String</a> | Symbol, channel : Int32 = <span class="n">0</span>, transfer_mode : <a href="../../String.html">String</a> = <span class="s">&quot;Reliable&quot;</span>, payload_bytes : Int32 = <span class="n">32</span>) : <a href="../../Lapis/Multiplayer/PacketInfo.html">PacketInfo</a>
+
+        <a class="method-permalink" href="#record%28sender_id%3AInt32%2Creceiver_id%3AInt32%2Cmethod_name%3AString%7CSymbol%2Cchannel%3AInt32%3D0%2Ctransfer_mode%3AString%3D%22Reliable%22%2Cpayload_bytes%3AInt32%3D32%29%3APacketInfo-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="start_time:::Time::Instant-instance-method">
+      <div class="signature">
+        
+        def <strong>start_time</strong> : ::Time::Instant
+
+        <a class="method-permalink" href="#start_time%3A%3A%3ATime%3A%3AInstant-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="total_bytes:Int64-instance-method">
+      <div class="signature">
+        
+        def <strong>total_bytes</strong> : Int64
+
+        <a class="method-permalink" href="#total_bytes%3AInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

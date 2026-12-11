@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::B_LAPIS_CLI_AND_TOOLCHAIN::M_ADDON_STORE_AND_SECURITY - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>B_LAPIS_CLI_AND_TOOLCHAIN::<wbr>M_ADDON_STORE_AND_SECURITY
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="addon-store-security-auditing" class="anchor" href="#addon-store-security-auditing">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Addon Store &amp; Security Auditing</h1>
+<p>Comprehensive guide to managing community and third-party GDExtension addons in Lapis,
+including automated security checks, Git version pinning, vendoring, and project synchronization.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Addon Management Capabilities</strong></td>
+      <td><code>.topic_00_addon_capabilities</code></td>
+      <td>Listing of features provided by lapis addon and lapis install-addon.</td>
+    </tr>
+    <tr>
+      <td><strong>Installing Addons from Git</strong></td>
+      <td><code>.topic_01_installing_from_git</code></td>
+      <td>Cloning and installing community addons with branch and tag pinning.</td>
+    </tr>
+    <tr>
+      <td><strong>Automated Security & Integrity Auditing</strong></td>
+      <td><code>.topic_02_security_auditing</code></td>
+      <td>How Lapis protects projects from untrusted third-party addon code.</td>
+    </tr>
+    <tr>
+      <td><strong>Dependency & Plugin Synchronization</strong></td>
+      <td><code>.topic_03_dependency_and_plugin_sync</code></td>
+      <td>Automatic synchronization with shard.yml and project.godot.</td>
+    </tr>
+    <tr>
+      <td><strong>Vendoring Addons for Offline Builds</strong></td>
+      <td><code>.topic_04_vendoring_and_offline_builds</code></td>
+      <td>Freezing addon source code directly in the repository.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Addon CLI Command</strong>: <code>tools/lapis/src/commands/install_addon.cr</code></li>
+<li><strong>Shard Manager</strong>: <code>tools/lapis/src/commands/shard_manager.cr</code></li>
+<li><strong>Specifications</strong>: <code>tools/lapis/spec/install_addon_spec.cr</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/m_addon_store_and_security.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_addon_capabilities%3ANil-class-method" class="signature"><strong>.topic_00_addon_capabilities</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Addon Management Capabilities</strong>: Listing of features provided by lapis addon and lapis install-addon.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_installing_from_git%3ANil-class-method" class="signature"><strong>.topic_01_installing_from_git</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Installing Addons from Git</strong>: Cloning and installing community addons with branch and tag pinning.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_security_auditing%3ANil-class-method" class="signature"><strong>.topic_02_security_auditing</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Automated Security &amp; Integrity Auditing</strong>: How Lapis protects projects from untrusted third-party addon code.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_dependency_and_plugin_sync%3ANil-class-method" class="signature"><strong>.topic_03_dependency_and_plugin_sync</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Dependency &amp; Plugin Synchronization</strong>: Automatic synchronization with shard.yml and project.godot.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_04_vendoring_and_offline_builds%3ANil-class-method" class="signature"><strong>.topic_04_vendoring_and_offline_builds</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Vendoring Addons for Offline Builds</strong>: Freezing addon source code directly in the repository.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_addon_capabilities:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_addon_capabilities</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_addon_capabilities%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Addon Management Capabilities</strong>: Listing of features provided by lapis addon and lapis install-addon.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Git URL Installation: Clone and install directly from GitHub, GitLab, or Git hosts</li>
+<li>Automated Security Audit: Blocks dangerous shell scripts, binaries, and path traversal</li>
+<li>Atomic Registration: Updates shard.yml and enables plugin in project.godot</li>
+<li>Vendoring Support: Freezes addon source code locally for self-contained repositories</li>
+<li>Clean Uninstallation: Removes files and disables plugins without leaving dangling references</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_installing_from_git:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_installing_from_git</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_installing_from_git%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Installing Addons from Git</strong>: Cloning and installing community addons with branch and tag pinning.</p>
+<p>To install an addon directly from a Git repository:</p>
+<pre><code class="language-bash"># Install latest version
+lapis addon install https://github.com/sol-vin/lapis_dialogue.git
+
+# Pin to a specific release branch or tag
+lapis addon install https://github.com/sol-vin/lapis_inventory.git --branch=v2.1.0
+
+# Install from a local folder during development
+lapis addon install ../my_local_addon</code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_security_auditing:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_security_auditing</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_security_auditing%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Automated Security &amp; Integrity Auditing</strong>: How Lapis protects projects from untrusted third-party addon code.</p>
+<p>Before copying files into <code>addons/</code>, Lapis conducts an automated security audit:</p>
+<ul>
+<li><strong>Path Traversal Protection</strong>: Ensures no archive or git symlink escapes outside the target addon folder.</li>
+<li><strong>Script Verification</strong>: Scans for unauthorized executables, obfuscated binaries, or rogue post-install shell scripts.</li>
+<li><strong>ClassDB Conflict Detection</strong>: Checks if custom node names clash with existing engine classes or installed addons.</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_dependency_and_plugin_sync:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_dependency_and_plugin_sync</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_dependency_and_plugin_sync%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Dependency &amp; Plugin Synchronization</strong>: Automatic synchronization with shard.yml and project.godot.</p>
+<p>When an addon is installed or removed, Lapis synchronizes two primary manifests:</p>
+<ol>
+<li><strong><code>project.godot</code></strong>: Automatically appends the plugin path to <code>editor_plugins/enabled</code>:
+<pre><code class="language-ini">[editor_plugins]
+enabled=[&quot;res://addons/lapis_dialogue/plugin.cfg&quot;]</code></pre>
+</li>
+<li><strong><code>shard.yml</code></strong>: Tracks the addon version or git dependency under <code>addons:</code> and runs <code>shards install</code>.</li>
+</ol>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_04_vendoring_and_offline_builds:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_04_vendoring_and_offline_builds</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_04_vendoring_and_offline_builds%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Vendoring Addons for Offline Builds</strong>: Freezing addon source code directly in the repository.</p>
+<p>For enterprise game projects or offline air-gapped CI environments:</p>
+<pre><code class="language-bash">lapis addon install https://github.com/sol-vin/lapis_dialogue.git --vendor</code></pre>
+<p>The <code>--vendor</code> flag extracts the complete source code directly into <code>addons/</code> and <code>src/</code> without depending on external Git repositories at compile time.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

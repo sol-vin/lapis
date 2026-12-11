@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::CompileProgressMath - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>CompileProgressMath
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/editor/compile_progress_controller.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="STAGE_BANDS">
+        <strong>STAGE_BANDS</strong> = <code>{<span class="s">&quot;Parse&quot;</span> <span class="o">=&gt;</span> {<span class="n">0.0</span>, <span class="n">5.0</span>}, <span class="s">&quot;Semantic (top level)&quot;</span> <span class="o">=&gt;</span> {<span class="n">5.0</span>, <span class="n">22.0</span>}, <span class="s">&quot;Semantic (new)&quot;</span> <span class="o">=&gt;</span> {<span class="n">22.0</span>, <span class="n">23.0</span>}, <span class="s">&quot;Semantic (type declarations)&quot;</span> <span class="o">=&gt;</span> {<span class="n">23.0</span>, <span class="n">25.0</span>}, <span class="s">&quot;Semantic (abstract def check)&quot;</span> <span class="o">=&gt;</span> {<span class="n">25.0</span>, <span class="n">26.0</span>}, <span class="s">&quot;Semantic (restrictions augmenter)&quot;</span> <span class="o">=&gt;</span> {<span class="n">26.0</span>, <span class="n">27.0</span>}, <span class="s">&quot;Semantic (ivars initializers)&quot;</span> <span class="o">=&gt;</span> {<span class="n">27.0</span>, <span class="n">28.0</span>}, <span class="s">&quot;Semantic (cvars initializers)&quot;</span> <span class="o">=&gt;</span> {<span class="n">28.0</span>, <span class="n">29.0</span>}, <span class="s">&quot;Semantic (main)&quot;</span> <span class="o">=&gt;</span> {<span class="n">29.0</span>, <span class="n">54.0</span>}, <span class="s">&quot;Semantic (cleanup)&quot;</span> <span class="o">=&gt;</span> {<span class="n">54.0</span>, <span class="n">56.0</span>}, <span class="s">&quot;Semantic (recursive struct check)&quot;</span> <span class="o">=&gt;</span> {<span class="n">56.0</span>, <span class="n">58.0</span>}, <span class="s">&quot;Codegen (crystal)&quot;</span> <span class="o">=&gt;</span> {<span class="n">58.0</span>, <span class="n">72.0</span>}, <span class="s">&quot;Codegen (bc+obj)&quot;</span> <span class="o">=&gt;</span> {<span class="n">72.0</span>, <span class="n">92.0</span>}, <span class="s">&quot;Codegen (linking)&quot;</span> <span class="o">=&gt;</span> {<span class="n">92.0</span>, <span class="n">99.0</span>}, <span class="s">&quot;dsymutil&quot;</span> <span class="o">=&gt;</span> {<span class="n">99.0</span>, <span class="n">99.5</span>}}</code>
+      </dt>
+      
+      <dd class="entry-const-doc">
+        <p>Empirical wall-clock percentage bands [start_pct, end_pct] for Crystal's 14 stages</p>
+      </dd>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#creep_within_band%28current_pct%3AFloat64%2Cband_lo%3AFloat64%2Cband_hi%3AFloat64%2Cdelta_sec%3AFloat64%29%3AFloat64-class-method" class="signature"><strong>.creep_within_band</strong>(current_pct : Float64, band_lo : Float64, band_hi : Float64, delta_sec : Float64) : Float64</a>
+        
+          <div class="summary"><p>Smooth asymptotic creep within a single-pass stage so the bar visibly advances alongside the timer without exceeding 88% of the current stage's band ceiling.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pipeline_percent%28task_index%3AInt32%2Ctotal_tasks%3AInt32%2Ctask_pct%3AFloat64%29%3AFloat64-class-method" class="signature"><strong>.pipeline_percent</strong>(task_index : Int32, total_tasks : Int32, task_pct : Float64) : Float64</a>
+        
+          <div class="summary"><p>Maps a task-local [0..100] percentage into a multi-task pipeline [0..100] percentage</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#stage_band%28stage_name%3AString%2Cstage_index%3AInt32%2Ctotal_stages%3AInt32%29%3ATuple%28Float64%2CFloat64%29-class-method" class="signature"><strong>.stage_band</strong>(stage_name : String, stage_index : Int32, total_stages : Int32) : Tuple(Float64, Float64)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#stage_percent%28stage_name%3AString%2Cstage_index%3AInt32%2Ctotal_stages%3AInt32%2Ccompleted%3ABool%2Csub_current%3AInt32%3D0%2Csub_total%3AInt32%3D0%29%3AFloat64-class-method" class="signature"><strong>.stage_percent</strong>(stage_name : String, stage_index : Int32, total_stages : Int32, completed : Bool, sub_current : Int32 = <span class="n">0</span>, sub_total : Int32 = <span class="n">0</span>) : Float64</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="creep_within_band(current_pct:Float64,band_lo:Float64,band_hi:Float64,delta_sec:Float64):Float64-class-method">
+      <div class="signature">
+        
+        def self.<strong>creep_within_band</strong>(current_pct : <a href="../Float64.html">Float64</a>, band_lo : <a href="../Float64.html">Float64</a>, band_hi : <a href="../Float64.html">Float64</a>, delta_sec : <a href="../Float64.html">Float64</a>) : <a href="../Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#creep_within_band%28current_pct%3AFloat64%2Cband_lo%3AFloat64%2Cband_hi%3AFloat64%2Cdelta_sec%3AFloat64%29%3AFloat64-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Smooth asymptotic creep within a single-pass stage so the bar visibly advances
+alongside the timer without exceeding 88% of the current stage's band ceiling.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pipeline_percent(task_index:Int32,total_tasks:Int32,task_pct:Float64):Float64-class-method">
+      <div class="signature">
+        
+        def self.<strong>pipeline_percent</strong>(task_index : Int32, total_tasks : Int32, task_pct : <a href="../Float64.html">Float64</a>) : <a href="../Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#pipeline_percent%28task_index%3AInt32%2Ctotal_tasks%3AInt32%2Ctask_pct%3AFloat64%29%3AFloat64-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Maps a task-local [0..100] percentage into a multi-task pipeline [0..100] percentage</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="stage_band(stage_name:String,stage_index:Int32,total_stages:Int32):Tuple(Float64,Float64)-class-method">
+      <div class="signature">
+        
+        def self.<strong>stage_band</strong>(stage_name : <a href="../String.html">String</a>, stage_index : Int32, total_stages : Int32) : <a href="../Tuple.html">Tuple</a>(<a href="../Float64.html">Float64</a>, <a href="../Float64.html">Float64</a>)
+
+        <a class="method-permalink" href="#stage_band%28stage_name%3AString%2Cstage_index%3AInt32%2Ctotal_stages%3AInt32%29%3ATuple%28Float64%2CFloat64%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="stage_percent(stage_name:String,stage_index:Int32,total_stages:Int32,completed:Bool,sub_current:Int32=0,sub_total:Int32=0):Float64-class-method">
+      <div class="signature">
+        
+        def self.<strong>stage_percent</strong>(stage_name : <a href="../String.html">String</a>, stage_index : Int32, total_stages : Int32, completed : Bool, sub_current : Int32 = <span class="n">0</span>, sub_total : Int32 = <span class="n">0</span>) : <a href="../Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#stage_percent%28stage_name%3AString%2Cstage_index%3AInt32%2Ctotal_stages%3AInt32%2Ccompleted%3ABool%2Csub_current%3AInt32%3D0%2Csub_total%3AInt32%3D0%29%3AFloat64-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::RenderingServer::LightParam - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>RenderingServer::<wbr>LightParam
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/generated/classes/classes_part5.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="LightParamEnergy">
+        <strong>LightParamEnergy</strong> = <code><span class="n">0_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamIndirectEnergy">
+        <strong>LightParamIndirectEnergy</strong> = <code><span class="n">1_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamVolumetricFogEnergy">
+        <strong>LightParamVolumetricFogEnergy</strong> = <code><span class="n">2_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamSpecular">
+        <strong>LightParamSpecular</strong> = <code><span class="n">3_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamRange">
+        <strong>LightParamRange</strong> = <code><span class="n">4_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamSize">
+        <strong>LightParamSize</strong> = <code><span class="n">5_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamAttenuation">
+        <strong>LightParamAttenuation</strong> = <code><span class="n">6_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamSpotAngle">
+        <strong>LightParamSpotAngle</strong> = <code><span class="n">7_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamSpotAttenuation">
+        <strong>LightParamSpotAttenuation</strong> = <code><span class="n">8_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamShadowMaxDistance">
+        <strong>LightParamShadowMaxDistance</strong> = <code><span class="n">9_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamShadowSplit1Offset">
+        <strong>LightParamShadowSplit1Offset</strong> = <code><span class="n">10_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamShadowSplit2Offset">
+        <strong>LightParamShadowSplit2Offset</strong> = <code><span class="n">11_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamShadowSplit3Offset">
+        <strong>LightParamShadowSplit3Offset</strong> = <code><span class="n">12_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamShadowFadeStart">
+        <strong>LightParamShadowFadeStart</strong> = <code><span class="n">13_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamShadowNormalBias">
+        <strong>LightParamShadowNormalBias</strong> = <code><span class="n">14_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamShadowBias">
+        <strong>LightParamShadowBias</strong> = <code><span class="n">15_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamShadowPancakeSize">
+        <strong>LightParamShadowPancakeSize</strong> = <code><span class="n">16_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamShadowOpacity">
+        <strong>LightParamShadowOpacity</strong> = <code><span class="n">17_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamShadowBlur">
+        <strong>LightParamShadowBlur</strong> = <code><span class="n">18_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamTransmittanceBias">
+        <strong>LightParamTransmittanceBias</strong> = <code><span class="n">19_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamIntensity">
+        <strong>LightParamIntensity</strong> = <code><span class="n">20_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamContactShadowBlur">
+        <strong>LightParamContactShadowBlur</strong> = <code><span class="n">21_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LightParamMax">
+        <strong>LightParamMax</strong> = <code><span class="n">22_i64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#light_param_attenuation%3F-instance-method" class="signature"><strong>#light_param_attenuation?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamAttenuation">LightParamAttenuation</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_contact_shadow_blur%3F-instance-method" class="signature"><strong>#light_param_contact_shadow_blur?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamContactShadowBlur">LightParamContactShadowBlur</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_energy%3F-instance-method" class="signature"><strong>#light_param_energy?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamEnergy">LightParamEnergy</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_indirect_energy%3F-instance-method" class="signature"><strong>#light_param_indirect_energy?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamIndirectEnergy">LightParamIndirectEnergy</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_intensity%3F-instance-method" class="signature"><strong>#light_param_intensity?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamIntensity">LightParamIntensity</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_max%3F-instance-method" class="signature"><strong>#light_param_max?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamMax">LightParamMax</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_range%3F-instance-method" class="signature"><strong>#light_param_range?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamRange">LightParamRange</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_shadow_bias%3F-instance-method" class="signature"><strong>#light_param_shadow_bias?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowBias">LightParamShadowBias</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_shadow_blur%3F-instance-method" class="signature"><strong>#light_param_shadow_blur?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowBlur">LightParamShadowBlur</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_shadow_fade_start%3F-instance-method" class="signature"><strong>#light_param_shadow_fade_start?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowFadeStart">LightParamShadowFadeStart</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_shadow_max_distance%3F-instance-method" class="signature"><strong>#light_param_shadow_max_distance?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowMaxDistance">LightParamShadowMaxDistance</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_shadow_normal_bias%3F-instance-method" class="signature"><strong>#light_param_shadow_normal_bias?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowNormalBias">LightParamShadowNormalBias</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_shadow_opacity%3F-instance-method" class="signature"><strong>#light_param_shadow_opacity?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowOpacity">LightParamShadowOpacity</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_shadow_pancake_size%3F-instance-method" class="signature"><strong>#light_param_shadow_pancake_size?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowPancakeSize">LightParamShadowPancakeSize</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_shadow_split1_offset%3F-instance-method" class="signature"><strong>#light_param_shadow_split1_offset?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowSplit1Offset">LightParamShadowSplit1Offset</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_shadow_split2_offset%3F-instance-method" class="signature"><strong>#light_param_shadow_split2_offset?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowSplit2Offset">LightParamShadowSplit2Offset</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_shadow_split3_offset%3F-instance-method" class="signature"><strong>#light_param_shadow_split3_offset?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowSplit3Offset">LightParamShadowSplit3Offset</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_size%3F-instance-method" class="signature"><strong>#light_param_size?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamSize">LightParamSize</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_specular%3F-instance-method" class="signature"><strong>#light_param_specular?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamSpecular">LightParamSpecular</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_spot_angle%3F-instance-method" class="signature"><strong>#light_param_spot_angle?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamSpotAngle">LightParamSpotAngle</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_spot_attenuation%3F-instance-method" class="signature"><strong>#light_param_spot_attenuation?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamSpotAttenuation">LightParamSpotAttenuation</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_transmittance_bias%3F-instance-method" class="signature"><strong>#light_param_transmittance_bias?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamTransmittanceBias">LightParamTransmittanceBias</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#light_param_volumetric_fog_energy%3F-instance-method" class="signature"><strong>#light_param_volumetric_fog_energy?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamVolumetricFogEnergy">LightParamVolumetricFogEnergy</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="light_param_attenuation?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_attenuation?</strong>
+
+        <a class="method-permalink" href="#light_param_attenuation%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamAttenuation">LightParamAttenuation</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_contact_shadow_blur?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_contact_shadow_blur?</strong>
+
+        <a class="method-permalink" href="#light_param_contact_shadow_blur%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamContactShadowBlur">LightParamContactShadowBlur</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_energy?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_energy?</strong>
+
+        <a class="method-permalink" href="#light_param_energy%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamEnergy">LightParamEnergy</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_indirect_energy?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_indirect_energy?</strong>
+
+        <a class="method-permalink" href="#light_param_indirect_energy%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamIndirectEnergy">LightParamIndirectEnergy</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_intensity?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_intensity?</strong>
+
+        <a class="method-permalink" href="#light_param_intensity%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamIntensity">LightParamIntensity</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_max?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_max?</strong>
+
+        <a class="method-permalink" href="#light_param_max%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamMax">LightParamMax</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_range?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_range?</strong>
+
+        <a class="method-permalink" href="#light_param_range%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamRange">LightParamRange</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_shadow_bias?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_shadow_bias?</strong>
+
+        <a class="method-permalink" href="#light_param_shadow_bias%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowBias">LightParamShadowBias</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_shadow_blur?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_shadow_blur?</strong>
+
+        <a class="method-permalink" href="#light_param_shadow_blur%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowBlur">LightParamShadowBlur</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_shadow_fade_start?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_shadow_fade_start?</strong>
+
+        <a class="method-permalink" href="#light_param_shadow_fade_start%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowFadeStart">LightParamShadowFadeStart</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_shadow_max_distance?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_shadow_max_distance?</strong>
+
+        <a class="method-permalink" href="#light_param_shadow_max_distance%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowMaxDistance">LightParamShadowMaxDistance</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_shadow_normal_bias?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_shadow_normal_bias?</strong>
+
+        <a class="method-permalink" href="#light_param_shadow_normal_bias%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowNormalBias">LightParamShadowNormalBias</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_shadow_opacity?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_shadow_opacity?</strong>
+
+        <a class="method-permalink" href="#light_param_shadow_opacity%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowOpacity">LightParamShadowOpacity</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_shadow_pancake_size?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_shadow_pancake_size?</strong>
+
+        <a class="method-permalink" href="#light_param_shadow_pancake_size%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowPancakeSize">LightParamShadowPancakeSize</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_shadow_split1_offset?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_shadow_split1_offset?</strong>
+
+        <a class="method-permalink" href="#light_param_shadow_split1_offset%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowSplit1Offset">LightParamShadowSplit1Offset</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_shadow_split2_offset?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_shadow_split2_offset?</strong>
+
+        <a class="method-permalink" href="#light_param_shadow_split2_offset%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowSplit2Offset">LightParamShadowSplit2Offset</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_shadow_split3_offset?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_shadow_split3_offset?</strong>
+
+        <a class="method-permalink" href="#light_param_shadow_split3_offset%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamShadowSplit3Offset">LightParamShadowSplit3Offset</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_size?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_size?</strong>
+
+        <a class="method-permalink" href="#light_param_size%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamSize">LightParamSize</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_specular?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_specular?</strong>
+
+        <a class="method-permalink" href="#light_param_specular%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamSpecular">LightParamSpecular</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_spot_angle?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_spot_angle?</strong>
+
+        <a class="method-permalink" href="#light_param_spot_angle%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamSpotAngle">LightParamSpotAngle</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_spot_attenuation?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_spot_attenuation?</strong>
+
+        <a class="method-permalink" href="#light_param_spot_attenuation%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamSpotAttenuation">LightParamSpotAttenuation</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_transmittance_bias?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_transmittance_bias?</strong>
+
+        <a class="method-permalink" href="#light_param_transmittance_bias%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamTransmittanceBias">LightParamTransmittanceBias</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="light_param_volumetric_fog_energy?-instance-method">
+      <div class="signature">
+        
+        def <strong>light_param_volumetric_fog_energy?</strong>
+
+        <a class="method-permalink" href="#light_param_volumetric_fog_energy%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/LightParam.html#LightParamVolumetricFogEnergy">LightParamVolumetricFogEnergy</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

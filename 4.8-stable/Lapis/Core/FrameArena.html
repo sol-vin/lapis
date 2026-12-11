@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Core::FrameArena - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Lapis::<wbr>Core::<wbr>FrameArena
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/Core/FrameArena.html">Lapis::Core::FrameArena</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Linear pointer-bump frame scratchpad allocator reset once per tick.</p>
+<p>All hot-path allocation methods (<code><a href="../../Lapis/Core/FrameArena.html#alloc_bytes%28size%3AInt32%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ABytes-instance-method">#alloc_bytes</a></code>, <code><a href="../../Lapis/Core/FrameArena.html#alloc_slice%28type%3AT.class%2Ccount%3AInt32%2Cvalue%3AT%2C%2A%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ASlice%28T%29forallT-instance-method">#alloc_slice</a></code>, <code><a href="../../Lapis/Core/FrameArena.html#alloc_ptr%28type%3AT.class%2Ccount%3AInt32%3D1%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3APointer%28T%29forallT-instance-method">#alloc_ptr</a></code>, <code><a href="../../Lapis/Core/FrameArena.html#push%28value%3AT%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3APointer%28T%29forallT-instance-method">#push</a></code>,
+<code><a href="../../Lapis/Core/FrameArena.html#copy_slice%28src%3ASlice%28T%29%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ASlice%28T%29forallT-instance-method">#copy_slice</a></code>, <code><a href="../../Lapis/Core/FrameArena.html#copy_array%28src%3AArray%28T%29%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ASlice%28T%29forallT-instance-method">#copy_array</a></code>, <code><a href="../../Lapis/Core/FrameArena.html#mark%3AInt32-instance-method">#mark</a></code>, <code><a href="../../Lapis/Core/FrameArena.html#rewind%28mark_offset%3AInt32%29%3Aself-instance-method">#rewind</a></code>, <code><a href="../../Lapis/Core/FrameArena.html#reset%21%3Aself-instance-method">#reset!</a></code>, <code><a href="../../Lapis/Core/FrameArena.html#tick%21%3Aself-instance-method">#tick!</a></code>) execute with
+strictly ZERO GC heap allocations.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      lapis/core/frame_arena.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="DEFAULT_ALIGNMENT">
+        <strong>DEFAULT_ALIGNMENT</strong> = <code><span class="n">8</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="DEFAULT_CAPACITY">
+        <strong>DEFAULT_CAPACITY</strong> = <code><span class="n">1048576</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#configure%28capacity%3AInt32%3DDEFAULT_CAPACITY%29%3AFrameArena-class-method" class="signature"><strong>.configure</strong>(capacity : Int32 = <span class="t">DEFAULT_CAPACITY</span>) : FrameArena</a>
+        
+          <div class="summary"><p>Replaces or reconfigures the default frame arena with the given byte capacity.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#current%3AFrameArena-class-method" class="signature"><strong>.current</strong> : FrameArena</a>
+        
+          <div class="summary"><p>Returns the default active frame arena instance.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#frame%28%26%29%3AFrameArena-class-method" class="signature"><strong>.frame</strong>(&) : FrameArena</a>
+        
+          <div class="summary"><p>Executes a block with the default frame arena and automatically calls <code><a href="../../Lapis/Core/FrameArena.html#tick%21%3Aself-instance-method">#tick!</a></code> on completion.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28capacity%3AInt32%3DDEFAULT_CAPACITY%29-class-method" class="signature"><strong>.new</strong>(capacity : Int32 = <span class="t">DEFAULT_CAPACITY</span>)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#reset%21%3AFrameArena-class-method" class="signature"><strong>.reset!</strong> : FrameArena</a>
+        
+          <div class="summary"><p>Resets the default frame arena offset to zero without advancing the frame counter.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#scope%28%26%29%3AFrameArena-class-method" class="signature"><strong>.scope</strong>(&) : FrameArena</a>
+        
+          <div class="summary"><p>Executes a scoped checkpoint block on the default frame arena, rewinding the bump pointer on exit.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tick%21%3AFrameArena-class-method" class="signature"><strong>.tick!</strong> : FrameArena</a>
+        
+          <div class="summary"><p>Resets the default frame arena for a new engine tick, incrementing its frame counter.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#align_up%28offset%3AInt32%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3AInt32-class-method" class="signature"><strong>.align_up</strong>(offset : Int32, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Int32</a>
+        
+          <div class="summary"><p>Aligns <code><a href="../../Lapis/Core/FrameArena.html#offset%3AInt32-instance-method">#offset</a></code> upward to the nearest multiple of <code>alignment</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#alloc_slice%28type%3AT.class%2Ccount%3AInt32%2C%2A%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ASlice%28T%29forallT-class-method" class="signature"><strong>.alloc_slice</strong>(type : <span class="t">T</span>.<span class="k">class</span>, count : Int32, *, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Slice(T) forall T</a>
+        
+          <div class="summary"><p>Allocates a typed slice from the default frame arena.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#buffer%28type%3AT.class%2Ccapacity%3AInt32%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3AArenaBuffer%28T%29forallT-class-method" class="signature"><strong>.buffer</strong>(type : <span class="t">T</span>.<span class="k">class</span>, capacity : Int32, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : ArenaBuffer(T) forall T</a>
+        
+          <div class="summary"><p>Allocates an appendable <code><a href="../../Lapis/Core/ArenaBuffer.html">ArenaBuffer</a>(T)</code> from the default frame arena.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#alloc_bytes%28size%3AInt32%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ABytes-instance-method" class="signature"><strong>#alloc_bytes</strong>(size : Int32, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Bytes</a>
+        
+          <div class="summary"><p>Carves a contiguous <code>Bytes</code> slice of <code>size</code> bytes aligned to <code>alignment</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#alloc_ptr%28type%3AT.class%2Ccount%3AInt32%3D1%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3APointer%28T%29forallT-instance-method" class="signature"><strong>#alloc_ptr</strong>(type : <span class="t">T</span>.<span class="k">class</span>, count : Int32 = <span class="n">1</span>, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Pointer(T) forall T</a>
+        
+          <div class="summary"><p>Carves space for <code>count</code> elements of <code>T</code> and returns a typed <code>Pointer(T)</code> (or <code>Pointer(T).null</code> if capacity is exceeded).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#alloc_slice%28type%3AT.class%2Ccount%3AInt32%2Cvalue%3AT%2C%2A%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ASlice%28T%29forallT-instance-method" class="signature"><strong>#alloc_slice</strong>(type : <span class="t">T</span>.<span class="k">class</span>, count : Int32, value : T, *, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Slice(T) forall T</a>
+        
+          <div class="summary"><p>Carves a contiguous <code>Slice(T)</code> of <code>count</code> elements and initializes every slot to <code>value</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#alloc_slice%28type%3AT.class%2Ccount%3AInt32%2C%2A%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ASlice%28T%29forallT-instance-method" class="signature"><strong>#alloc_slice</strong>(type : <span class="t">T</span>.<span class="k">class</span>, count : Int32, *, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Slice(T) forall T</a>
+        
+          <div class="summary"><p>Carves a contiguous <code>Slice(T)</code> of <code>count</code> elements from the linear scratchpad.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#allocation_count%3AInt32-instance-method" class="signature"><strong>#allocation_count</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#buffer%28type%3AT.class%2Ccapacity%3AInt32%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3AArenaBuffer%28T%29forallT-instance-method" class="signature"><strong>#buffer</strong>(type : <span class="t">T</span>.<span class="k">class</span>, capacity : Int32, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : ArenaBuffer(T) forall T</a>
+        
+          <div class="summary"><p>Carves an appendable <code><a href="../../Lapis/Core/ArenaBuffer.html">ArenaBuffer</a>(T)</code> with fixed <code><a href="../../Lapis/Core/FrameArena.html#capacity%3AInt32-instance-method">#capacity</a></code> from the frame arena.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bytes_remaining%3AInt32-instance-method" class="signature"><strong>#bytes_remaining</strong> : Int32</a>
+        
+          <div class="summary"><p>Alias for <code><a href="../../Lapis/Core/FrameArena.html#remaining%3AInt32-instance-method">#remaining</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bytes_used%3AInt32-instance-method" class="signature"><strong>#bytes_used</strong> : Int32</a>
+        
+          <div class="summary"><p>Alias for <code><a href="../../Lapis/Core/FrameArena.html#used%3AInt32-instance-method">#used</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#can_allocate%3F%28size%3AInt32%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ABool-instance-method" class="signature"><strong>#can_allocate?</strong>(size : Int32, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Bool</a>
+        
+          <div class="summary"><p>Checks whether <code>size</code> bytes with <code>alignment</code> can fit in the remaining capacity.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#capacity%3AInt32-instance-method" class="signature"><strong>#capacity</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clear%21%3Aself-instance-method" class="signature"><strong>#clear!</strong> : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Alias for <code><a href="../../Lapis/Core/FrameArena.html#reset%21%3Aself-instance-method">#reset!</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#copy_array%28src%3AArray%28T%29%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ASlice%28T%29forallT-instance-method" class="signature"><strong>#copy_array</strong>(src : Array(T), alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Slice(T) forall T</a>
+        
+          <div class="summary"><p>Copies an <code><a href="../../Array.html">Array</a>(T)</code> into the frame arena and returns the arena-backed <code>Slice(T)</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#copy_slice%28src%3ASlice%28T%29%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ASlice%28T%29forallT-instance-method" class="signature"><strong>#copy_slice</strong>(src : Slice(T), alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Slice(T) forall T</a>
+        
+          <div class="summary"><p>Copies a <code>Slice(T)</code> into the frame arena and returns the arena-backed <code>Slice(T)</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#empty%3F%3ABool-instance-method" class="signature"><strong>#empty?</strong> : Bool</a>
+        
+          <div class="summary"><p>Returns true if no bytes are currently allocated in this frame.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#frame_count%3AUInt64-instance-method" class="signature"><strong>#frame_count</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#high_water_mark%3AInt32-instance-method" class="signature"><strong>#high_water_mark</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#mark%3AInt32-instance-method" class="signature"><strong>#mark</strong> : Int32</a>
+        
+          <div class="summary"><p>Returns the current bump pointer offset for later <code><a href="../../Lapis/Core/FrameArena.html#rewind%28mark_offset%3AInt32%29%3Aself-instance-method">#rewind</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#offset%3AInt32-instance-method" class="signature"><strong>#offset</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#overflow_count%3AUInt64-instance-method" class="signature"><strong>#overflow_count</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#peak_bytes%3AInt32-instance-method" class="signature"><strong>#peak_bytes</strong> : Int32</a>
+        
+          <div class="summary"><p>Alias for <code><a href="../../Lapis/Core/FrameArena.html#high_water_mark%3AInt32-instance-method">#high_water_mark</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#push%28value%3AT%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3APointer%28T%29forallT-instance-method" class="signature"><strong>#push</strong>(value : T, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Pointer(T) forall T</a>
+        
+          <div class="summary"><p>Writes a single value <code>T</code> into the arena and returns a <code>Pointer(T)</code> to its slot.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#remaining%3AInt32-instance-method" class="signature"><strong>#remaining</strong> : Int32</a>
+        
+          <div class="summary"><p>Bytes remaining before the arena reaches capacity.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#reset%21%3Aself-instance-method" class="signature"><strong>#reset!</strong> : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Resets the linear scratchpad offset and per-frame allocation counter in O(1) time.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#reset_stats%21%3Aself-instance-method" class="signature"><strong>#reset_stats!</strong> : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Resets both the active bump pointer and all historical telemetry counters.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#rewind%28mark_offset%3AInt32%29%3Aself-instance-method" class="signature"><strong>#rewind</strong>(mark_offset : Int32) : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Rewinds the bump pointer to a previous <code>mark_offset</code> within <code>[0, @offset]</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#scope%28%26%29%3Aself-instance-method" class="signature"><strong>#scope</strong>(&) : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Executes a nested block and rewinds the arena bump pointer back to its pre-block mark.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#stats%3AFrameArenaStats-instance-method" class="signature"><strong>#stats</strong> : FrameArenaStats</a>
+        
+          <div class="summary"><p>Captures a value-struct telemetry snapshot of this arena.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tick%3Aself-instance-method" class="signature"><strong>#tick</strong> : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Alias for <code><a href="../../Lapis/Core/FrameArena.html#tick%21%3Aself-instance-method">#tick!</a></code> (scanned by the Zero-Allocation AST Linter as a hot-path tick method).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tick%21%3Aself-instance-method" class="signature"><strong>#tick!</strong> : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Advances the frame tick counter and resets the bump pointer to 0 in O(1) time.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tick_count%3AUInt64-instance-method" class="signature"><strong>#tick_count</strong> : UInt64</a>
+        
+          <div class="summary"><p>Alias for <code><a href="../../Lapis/Core/FrameArena.html#frame_count%3AUInt64-instance-method">#frame_count</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#total_allocations%3AUInt64-instance-method" class="signature"><strong>#total_allocations</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#used%3AInt32-instance-method" class="signature"><strong>#used</strong> : Int32</a>
+        
+          <div class="summary"><p>Bytes currently consumed in the active frame.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#utilization%3AFloat64-instance-method" class="signature"><strong>#utilization</strong> : Float64</a>
+        
+          <div class="summary"><p>Current frame utilization ratio (<code>0.0..1.0</code>).</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="configure(capacity:Int32=DEFAULT_CAPACITY):FrameArena-class-method">
+      <div class="signature">
+        
+        def self.<strong>configure</strong>(capacity : Int32 = <span class="t">DEFAULT_CAPACITY</span>) : <a href="../../Lapis/Core/FrameArena.html">FrameArena</a>
+
+        <a class="method-permalink" href="#configure%28capacity%3AInt32%3DDEFAULT_CAPACITY%29%3AFrameArena-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Replaces or reconfigures the default frame arena with the given byte capacity.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="current:FrameArena-class-method">
+      <div class="signature">
+        
+        def self.<strong>current</strong> : <a href="../../Lapis/Core/FrameArena.html">FrameArena</a>
+
+        <a class="method-permalink" href="#current%3AFrameArena-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the default active frame arena instance.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="frame(&amp;):FrameArena-class-method">
+      <div class="signature">
+        
+        def self.<strong>frame</strong>(&) : <a href="../../Lapis/Core/FrameArena.html">FrameArena</a>
+
+        <a class="method-permalink" href="#frame%28%26%29%3AFrameArena-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Executes a block with the default frame arena and automatically calls <code><a href="../../Lapis/Core/FrameArena.html#tick%21%3Aself-instance-method">#tick!</a></code> on completion.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(capacity:Int32=DEFAULT_CAPACITY)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(capacity : Int32 = <span class="t">DEFAULT_CAPACITY</span>)
+
+        <a class="method-permalink" href="#new%28capacity%3AInt32%3DDEFAULT_CAPACITY%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="reset!:FrameArena-class-method">
+      <div class="signature">
+        
+        def self.<strong>reset!</strong> : <a href="../../Lapis/Core/FrameArena.html">FrameArena</a>
+
+        <a class="method-permalink" href="#reset%21%3AFrameArena-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resets the default frame arena offset to zero without advancing the frame counter.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="scope(&amp;):FrameArena-class-method">
+      <div class="signature">
+        
+        def self.<strong>scope</strong>(&) : <a href="../../Lapis/Core/FrameArena.html">FrameArena</a>
+
+        <a class="method-permalink" href="#scope%28%26%29%3AFrameArena-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Executes a scoped checkpoint block on the default frame arena, rewinding the bump pointer on exit.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tick!:FrameArena-class-method">
+      <div class="signature">
+        
+        def self.<strong>tick!</strong> : <a href="../../Lapis/Core/FrameArena.html">FrameArena</a>
+
+        <a class="method-permalink" href="#tick%21%3AFrameArena-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resets the default frame arena for a new engine tick, incrementing its frame counter.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="align_up(offset:Int32,alignment:Int32=DEFAULT_ALIGNMENT):Int32-class-method">
+      <div class="signature">
+        
+        def self.<strong>align_up</strong>(offset : Int32, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Int32
+
+        <a class="method-permalink" href="#align_up%28offset%3AInt32%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3AInt32-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Aligns <code><a href="../../Lapis/Core/FrameArena.html#offset%3AInt32-instance-method">#offset</a></code> upward to the nearest multiple of <code>alignment</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="alloc_slice(type:T.class,count:Int32,*,alignment:Int32=DEFAULT_ALIGNMENT):Slice(T)forallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>alloc_slice</strong>(type : <span class="t">T</span>.<span class="k">class</span>, count : Int32, *, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Slice(T) forall T
+
+        <a class="method-permalink" href="#alloc_slice%28type%3AT.class%2Ccount%3AInt32%2C%2A%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ASlice%28T%29forallT-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Allocates a typed slice from the default frame arena.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="buffer(type:T.class,capacity:Int32,alignment:Int32=DEFAULT_ALIGNMENT):ArenaBuffer(T)forallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>buffer</strong>(type : <span class="t">T</span>.<span class="k">class</span>, capacity : Int32, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : <a href="../../Lapis/Core/ArenaBuffer.html">ArenaBuffer</a>(T) forall T
+
+        <a class="method-permalink" href="#buffer%28type%3AT.class%2Ccapacity%3AInt32%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3AArenaBuffer%28T%29forallT-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Allocates an appendable <code><a href="../../Lapis/Core/ArenaBuffer.html">ArenaBuffer</a>(T)</code> from the default frame arena.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="alloc_bytes(size:Int32,alignment:Int32=DEFAULT_ALIGNMENT):Bytes-instance-method">
+      <div class="signature">
+        
+        def <strong>alloc_bytes</strong>(size : Int32, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Bytes
+
+        <a class="method-permalink" href="#alloc_bytes%28size%3AInt32%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ABytes-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Carves a contiguous <code>Bytes</code> slice of <code>size</code> bytes aligned to <code>alignment</code>.
+Returns <code>Bytes.empty</code> and increments <code><a href="../../Lapis/Core/FrameArena.html#overflow_count%3AUInt64-instance-method">#overflow_count</a></code> if capacity is exceeded.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="alloc_ptr(type:T.class,count:Int32=1,alignment:Int32=DEFAULT_ALIGNMENT):Pointer(T)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>alloc_ptr</strong>(type : <span class="t">T</span>.<span class="k">class</span>, count : Int32 = <span class="n">1</span>, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Pointer(T) forall T
+
+        <a class="method-permalink" href="#alloc_ptr%28type%3AT.class%2Ccount%3AInt32%3D1%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3APointer%28T%29forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Carves space for <code>count</code> elements of <code>T</code> and returns a typed <code>Pointer(T)</code>
+(or <code>Pointer(T).null</code> if capacity is exceeded).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="alloc_slice(type:T.class,count:Int32,value:T,*,alignment:Int32=DEFAULT_ALIGNMENT):Slice(T)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>alloc_slice</strong>(type : <span class="t">T</span>.<span class="k">class</span>, count : Int32, value : T, *, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Slice(T) forall T
+
+        <a class="method-permalink" href="#alloc_slice%28type%3AT.class%2Ccount%3AInt32%2Cvalue%3AT%2C%2A%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ASlice%28T%29forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Carves a contiguous <code>Slice(T)</code> of <code>count</code> elements and initializes every slot to <code>value</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="alloc_slice(type:T.class,count:Int32,*,alignment:Int32=DEFAULT_ALIGNMENT):Slice(T)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>alloc_slice</strong>(type : <span class="t">T</span>.<span class="k">class</span>, count : Int32, *, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Slice(T) forall T
+
+        <a class="method-permalink" href="#alloc_slice%28type%3AT.class%2Ccount%3AInt32%2C%2A%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ASlice%28T%29forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Carves a contiguous <code>Slice(T)</code> of <code>count</code> elements from the linear scratchpad.
+Returns <code>Slice(T).empty</code> if <code>count &lt;= 0</code> or capacity is exceeded.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="allocation_count:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>allocation_count</strong> : Int32
+
+        <a class="method-permalink" href="#allocation_count%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="buffer(type:T.class,capacity:Int32,alignment:Int32=DEFAULT_ALIGNMENT):ArenaBuffer(T)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>buffer</strong>(type : <span class="t">T</span>.<span class="k">class</span>, capacity : Int32, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : <a href="../../Lapis/Core/ArenaBuffer.html">ArenaBuffer</a>(T) forall T
+
+        <a class="method-permalink" href="#buffer%28type%3AT.class%2Ccapacity%3AInt32%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3AArenaBuffer%28T%29forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Carves an appendable <code><a href="../../Lapis/Core/ArenaBuffer.html">ArenaBuffer</a>(T)</code> with fixed <code><a href="../../Lapis/Core/FrameArena.html#capacity%3AInt32-instance-method">#capacity</a></code> from the frame arena.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bytes_remaining:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>bytes_remaining</strong> : Int32
+
+        <a class="method-permalink" href="#bytes_remaining%3AInt32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Alias for <code><a href="../../Lapis/Core/FrameArena.html#remaining%3AInt32-instance-method">#remaining</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bytes_used:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>bytes_used</strong> : Int32
+
+        <a class="method-permalink" href="#bytes_used%3AInt32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Alias for <code><a href="../../Lapis/Core/FrameArena.html#used%3AInt32-instance-method">#used</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="can_allocate?(size:Int32,alignment:Int32=DEFAULT_ALIGNMENT):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>can_allocate?</strong>(size : Int32, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Bool
+
+        <a class="method-permalink" href="#can_allocate%3F%28size%3AInt32%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Checks whether <code>size</code> bytes with <code>alignment</code> can fit in the remaining capacity.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="capacity:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>capacity</strong> : Int32
+
+        <a class="method-permalink" href="#capacity%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clear!:self-instance-method">
+      <div class="signature">
+        
+        def <strong>clear!</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#clear%21%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Alias for <code><a href="../../Lapis/Core/FrameArena.html#reset%21%3Aself-instance-method">#reset!</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="copy_array(src:Array(T),alignment:Int32=DEFAULT_ALIGNMENT):Slice(T)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>copy_array</strong>(src : <a href="../../Array.html">Array</a>(T), alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Slice(T) forall T
+
+        <a class="method-permalink" href="#copy_array%28src%3AArray%28T%29%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ASlice%28T%29forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Copies an <code><a href="../../Array.html">Array</a>(T)</code> into the frame arena and returns the arena-backed <code>Slice(T)</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="copy_slice(src:Slice(T),alignment:Int32=DEFAULT_ALIGNMENT):Slice(T)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>copy_slice</strong>(src : Slice(T), alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Slice(T) forall T
+
+        <a class="method-permalink" href="#copy_slice%28src%3ASlice%28T%29%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3ASlice%28T%29forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Copies a <code>Slice(T)</code> into the frame arena and returns the arena-backed <code>Slice(T)</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="empty?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>empty?</strong> : Bool
+
+        <a class="method-permalink" href="#empty%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if no bytes are currently allocated in this frame.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="frame_count:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>frame_count</strong> : UInt64
+
+        <a class="method-permalink" href="#frame_count%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="high_water_mark:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>high_water_mark</strong> : Int32
+
+        <a class="method-permalink" href="#high_water_mark%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="mark:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>mark</strong> : Int32
+
+        <a class="method-permalink" href="#mark%3AInt32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the current bump pointer offset for later <code><a href="../../Lapis/Core/FrameArena.html#rewind%28mark_offset%3AInt32%29%3Aself-instance-method">#rewind</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="offset:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>offset</strong> : Int32
+
+        <a class="method-permalink" href="#offset%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="overflow_count:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>overflow_count</strong> : UInt64
+
+        <a class="method-permalink" href="#overflow_count%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="peak_bytes:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>peak_bytes</strong> : Int32
+
+        <a class="method-permalink" href="#peak_bytes%3AInt32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Alias for <code><a href="../../Lapis/Core/FrameArena.html#high_water_mark%3AInt32-instance-method">#high_water_mark</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="push(value:T,alignment:Int32=DEFAULT_ALIGNMENT):Pointer(T)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>push</strong>(value : T, alignment : Int32 = <span class="t">DEFAULT_ALIGNMENT</span>) : Pointer(T) forall T
+
+        <a class="method-permalink" href="#push%28value%3AT%2Calignment%3AInt32%3DDEFAULT_ALIGNMENT%29%3APointer%28T%29forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Writes a single value <code>T</code> into the arena and returns a <code>Pointer(T)</code> to its slot.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="remaining:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>remaining</strong> : Int32
+
+        <a class="method-permalink" href="#remaining%3AInt32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Bytes remaining before the arena reaches capacity.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="reset!:self-instance-method">
+      <div class="signature">
+        
+        def <strong>reset!</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#reset%21%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resets the linear scratchpad offset and per-frame allocation counter in O(1) time.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="reset_stats!:self-instance-method">
+      <div class="signature">
+        
+        def <strong>reset_stats!</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#reset_stats%21%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resets both the active bump pointer and all historical telemetry counters.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="rewind(mark_offset:Int32):self-instance-method">
+      <div class="signature">
+        
+        def <strong>rewind</strong>(mark_offset : Int32) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#rewind%28mark_offset%3AInt32%29%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Rewinds the bump pointer to a previous <code>mark_offset</code> within <code>[0, @offset]</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="scope(&amp;):self-instance-method">
+      <div class="signature">
+        
+        def <strong>scope</strong>(&) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#scope%28%26%29%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Executes a nested block and rewinds the arena bump pointer back to its pre-block mark.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="stats:FrameArenaStats-instance-method">
+      <div class="signature">
+        
+        def <strong>stats</strong> : <a href="../../Lapis/Core/FrameArenaStats.html">FrameArenaStats</a>
+
+        <a class="method-permalink" href="#stats%3AFrameArenaStats-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Captures a value-struct telemetry snapshot of this arena.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tick:self-instance-method">
+      <div class="signature">
+        
+        def <strong>tick</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#tick%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Alias for <code><a href="../../Lapis/Core/FrameArena.html#tick%21%3Aself-instance-method">#tick!</a></code> (scanned by the Zero-Allocation AST Linter as a hot-path tick method).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tick!:self-instance-method">
+      <div class="signature">
+        
+        def <strong>tick!</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#tick%21%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Advances the frame tick counter and resets the bump pointer to 0 in O(1) time.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tick_count:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>tick_count</strong> : UInt64
+
+        <a class="method-permalink" href="#tick_count%3AUInt64-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Alias for <code><a href="../../Lapis/Core/FrameArena.html#frame_count%3AUInt64-instance-method">#frame_count</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="total_allocations:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>total_allocations</strong> : UInt64
+
+        <a class="method-permalink" href="#total_allocations%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="used:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>used</strong> : Int32
+
+        <a class="method-permalink" href="#used%3AInt32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Bytes currently consumed in the active frame.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="utilization:Float64-instance-method">
+      <div class="signature">
+        
+        def <strong>utilization</strong> : <a href="../../Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#utilization%3AFloat64-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Current frame utilization ratio (<code>0.0..1.0</code>).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

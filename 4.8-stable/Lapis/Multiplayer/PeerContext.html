@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Multiplayer::PeerContext - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Lapis::<wbr>Multiplayer::<wbr>PeerContext
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/Multiplayer/PeerContext.html">Lapis::Multiplayer::PeerContext</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Context representing a single simulated peer (Server or Client)
+Represents an isolated peer context (Server or Client) within the test harness</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/multiplayer/harness.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28peer_id%3AInt32%2Crole%3AString%2Croot_node%3AGodot%3A%3ANode%2Cmultiplayer_api%3AGodot%3A%3AMultiplayerAPI%2Cspy%3ASpy%2Cpeer%3AGodot%3A%3AMultiplayerPeer%7CNil%3Dnil%29-class-method" class="signature"><strong>.new</strong>(peer_id : Int32, role : String, root_node : Godot::Node, multiplayer_api : Godot::MultiplayerAPI, spy : Spy, peer : Godot::MultiplayerPeer | Nil = <span class="n">nil</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#client%3F%3ABool-instance-method" class="signature"><strong>#client?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#dispatch_rpc%28method%3AString%7CSymbol%2C%2Aargs%29%3AVoid-instance-method" class="signature"><strong>#dispatch_rpc</strong>(method : String | Symbol, *args) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_node%28path%3AString%29%3AGodot%3A%3ANode%7CNil-instance-method" class="signature"><strong>#get_node</strong>(path : String) : Godot::Node | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#harness%3AHarness%7CNil-instance-method" class="signature"><strong>#harness</strong> : Harness | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#harness%3D%28harness%3AHarness%7CNil%29-instance-method" class="signature"><strong>#harness=</strong>(harness : Harness | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#multiplayer_api%3AGodot%3A%3AMultiplayerAPI-instance-method" class="signature"><strong>#multiplayer_api</strong> : Godot::MultiplayerAPI</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#peer%3AGodot%3A%3AMultiplayerPeer%7CNil-instance-method" class="signature"><strong>#peer</strong> : Godot::MultiplayerPeer | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#peer_id%3AInt32-instance-method" class="signature"><strong>#peer_id</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#role%3AString-instance-method" class="signature"><strong>#role</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#root_node%3AGodot%3A%3ANode-instance-method" class="signature"><strong>#root_node</strong> : Godot::Node</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#rpc%28method%3AString%7CSymbol%2C%2Aargs%29%3AGodot%3A%3AError-instance-method" class="signature"><strong>#rpc</strong>(method : String | Symbol, *args) : Godot::Error</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#rpc_id%28target_peer_id%3AInt32%7CInt64%2Cmethod%3AString%7CSymbol%2C%2Aargs%29%3AGodot%3A%3AError-instance-method" class="signature"><strong>#rpc_id</strong>(target_peer_id : Int32 | Int64, method : String | Symbol, *args) : Godot::Error</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#send_action%28action%3AString%7CSymbol%2Cpressed%3ABool%3Dtrue%2Cstrength%3AFloat32%3D1.0_f32%29%3AVoid-instance-method" class="signature"><strong>#send_action</strong>(action : String | Symbol, pressed : Bool = <span class="n">true</span>, strength : Float32 = <span class="n">1.0_f32</span>) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#server%3F%3ABool-instance-method" class="signature"><strong>#server?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#spawn%28node_class%3AT.class%2Cname%3AString%7CNil%3Dnil%29%3ATforallT-instance-method" class="signature"><strong>#spawn</strong>(node_class : <span class="t">T</span>.<span class="k">class</span>, name : String | Nil = <span class="n">nil</span>) : T forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#spawned_nodes%3AArray%28Godot%3A%3ANode%29-instance-method" class="signature"><strong>#spawned_nodes</strong> : Array(Godot::Node)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#spy%3ASpy-instance-method" class="signature"><strong>#spy</strong> : Spy</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(peer_id:Int32,role:String,root_node:Godot::Node,multiplayer_api:Godot::MultiplayerAPI,spy:Spy,peer:Godot::MultiplayerPeer|Nil=nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(peer_id : Int32, role : <a href="../../String.html">String</a>, root_node : <a href="../../Godot/Node.html">Godot::Node</a>, multiplayer_api : <a href="../../Godot/MultiplayerAPI.html">Godot::MultiplayerAPI</a>, spy : <a href="../../Lapis/Multiplayer/Spy.html">Spy</a>, peer : <a href="../../Godot/MultiplayerPeer.html">Godot::MultiplayerPeer</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#new%28peer_id%3AInt32%2Crole%3AString%2Croot_node%3AGodot%3A%3ANode%2Cmultiplayer_api%3AGodot%3A%3AMultiplayerAPI%2Cspy%3ASpy%2Cpeer%3AGodot%3A%3AMultiplayerPeer%7CNil%3Dnil%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="client?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>client?</strong> : Bool
+
+        <a class="method-permalink" href="#client%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="dispatch_rpc(method:String|Symbol,*args):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>dispatch_rpc</strong>(method : <a href="../../String.html">String</a> | Symbol, *args) : Void
+
+        <a class="method-permalink" href="#dispatch_rpc%28method%3AString%7CSymbol%2C%2Aargs%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_node(path:String):Godot::Node|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_node</strong>(path : <a href="../../String.html">String</a>) : <a href="../../Godot/Node.html">Godot::Node</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_node%28path%3AString%29%3AGodot%3A%3ANode%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="harness:Harness|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>harness</strong> : <a href="../../Lapis/Multiplayer/Harness.html">Harness</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#harness%3AHarness%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="harness=(harness:Harness|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>harness=</strong>(harness : <a href="../../Lapis/Multiplayer/Harness.html">Harness</a> | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#harness%3D%28harness%3AHarness%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="multiplayer_api:Godot::MultiplayerAPI-instance-method">
+      <div class="signature">
+        
+        def <strong>multiplayer_api</strong> : <a href="../../Godot/MultiplayerAPI.html">Godot::MultiplayerAPI</a>
+
+        <a class="method-permalink" href="#multiplayer_api%3AGodot%3A%3AMultiplayerAPI-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="peer:Godot::MultiplayerPeer|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>peer</strong> : <a href="../../Godot/MultiplayerPeer.html">Godot::MultiplayerPeer</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#peer%3AGodot%3A%3AMultiplayerPeer%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="peer_id:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>peer_id</strong> : Int32
+
+        <a class="method-permalink" href="#peer_id%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="role:String-instance-method">
+      <div class="signature">
+        
+        def <strong>role</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#role%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="root_node:Godot::Node-instance-method">
+      <div class="signature">
+        
+        def <strong>root_node</strong> : <a href="../../Godot/Node.html">Godot::Node</a>
+
+        <a class="method-permalink" href="#root_node%3AGodot%3A%3ANode-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="rpc(method:String|Symbol,*args):Godot::Error-instance-method">
+      <div class="signature">
+        
+        def <strong>rpc</strong>(method : <a href="../../String.html">String</a> | Symbol, *args) : <a href="../../Godot/Error.html">Godot::Error</a>
+
+        <a class="method-permalink" href="#rpc%28method%3AString%7CSymbol%2C%2Aargs%29%3AGodot%3A%3AError-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="rpc_id(target_peer_id:Int32|Int64,method:String|Symbol,*args):Godot::Error-instance-method">
+      <div class="signature">
+        
+        def <strong>rpc_id</strong>(target_peer_id : Int32 | Int64, method : <a href="../../String.html">String</a> | Symbol, *args) : <a href="../../Godot/Error.html">Godot::Error</a>
+
+        <a class="method-permalink" href="#rpc_id%28target_peer_id%3AInt32%7CInt64%2Cmethod%3AString%7CSymbol%2C%2Aargs%29%3AGodot%3A%3AError-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="send_action(action:String|Symbol,pressed:Bool=true,strength:Float32=1.0_f32):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>send_action</strong>(action : <a href="../../String.html">String</a> | Symbol, pressed : Bool = <span class="n">true</span>, strength : <a href="../../Float32.html">Float32</a> = <span class="n">1.0_f32</span>) : Void
+
+        <a class="method-permalink" href="#send_action%28action%3AString%7CSymbol%2Cpressed%3ABool%3Dtrue%2Cstrength%3AFloat32%3D1.0_f32%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="server?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>server?</strong> : Bool
+
+        <a class="method-permalink" href="#server%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="spawn(node_class:T.class,name:String|Nil=nil):TforallT-instance-method">
+      <div class="signature">
+        
+        def <strong>spawn</strong>(node_class : <span class="t">T</span>.<span class="k">class</span>, name : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>) : T forall T
+
+        <a class="method-permalink" href="#spawn%28node_class%3AT.class%2Cname%3AString%7CNil%3Dnil%29%3ATforallT-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="spawned_nodes:Array(Godot::Node)-instance-method">
+      <div class="signature">
+        
+        def <strong>spawned_nodes</strong> : <a href="../../Array.html">Array</a>(<a href="../../Godot/Node.html">Godot::Node</a>)
+
+        <a class="method-permalink" href="#spawned_nodes%3AArray%28Godot%3A%3ANode%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="spy:Spy-instance-method">
+      <div class="signature">
+        
+        def <strong>spy</strong> : <a href="../../Lapis/Multiplayer/Spy.html">Spy</a>
+
+        <a class="method-permalink" href="#spy%3ASpy-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

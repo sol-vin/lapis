@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::Performance::Monitor - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>Performance::<wbr>Monitor
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/generated/classes/classes_part4.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="TimeFps">
+        <strong>TimeFps</strong> = <code><span class="n">0_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="TimeProcess">
+        <strong>TimeProcess</strong> = <code><span class="n">1_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="TimePhysicsProcess">
+        <strong>TimePhysicsProcess</strong> = <code><span class="n">2_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="TimeNavigationProcess">
+        <strong>TimeNavigationProcess</strong> = <code><span class="n">3_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="MemoryStatic">
+        <strong>MemoryStatic</strong> = <code><span class="n">4_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="MemoryStaticMax">
+        <strong>MemoryStaticMax</strong> = <code><span class="n">5_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="MemoryMessageBufferMax">
+        <strong>MemoryMessageBufferMax</strong> = <code><span class="n">6_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ObjectCount">
+        <strong>ObjectCount</strong> = <code><span class="n">7_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ObjectResourceCount">
+        <strong>ObjectResourceCount</strong> = <code><span class="n">8_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ObjectNodeCount">
+        <strong>ObjectNodeCount</strong> = <code><span class="n">9_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ObjectOrphanNodeCount">
+        <strong>ObjectOrphanNodeCount</strong> = <code><span class="n">10_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RenderTotalObjectsInFrame">
+        <strong>RenderTotalObjectsInFrame</strong> = <code><span class="n">11_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RenderTotalPrimitivesInFrame">
+        <strong>RenderTotalPrimitivesInFrame</strong> = <code><span class="n">12_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RenderTotalDrawCallsInFrame">
+        <strong>RenderTotalDrawCallsInFrame</strong> = <code><span class="n">13_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RenderVideoMemUsed">
+        <strong>RenderVideoMemUsed</strong> = <code><span class="n">14_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RenderTextureMemUsed">
+        <strong>RenderTextureMemUsed</strong> = <code><span class="n">15_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RenderBufferMemUsed">
+        <strong>RenderBufferMemUsed</strong> = <code><span class="n">16_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Physics2dActiveObjects">
+        <strong>Physics2dActiveObjects</strong> = <code><span class="n">17_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Physics2dCollisionPairs">
+        <strong>Physics2dCollisionPairs</strong> = <code><span class="n">18_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Physics2dIslandCount">
+        <strong>Physics2dIslandCount</strong> = <code><span class="n">19_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Physics3dActiveObjects">
+        <strong>Physics3dActiveObjects</strong> = <code><span class="n">20_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Physics3dCollisionPairs">
+        <strong>Physics3dCollisionPairs</strong> = <code><span class="n">21_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Physics3dIslandCount">
+        <strong>Physics3dIslandCount</strong> = <code><span class="n">22_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="AudioOutputLatency">
+        <strong>AudioOutputLatency</strong> = <code><span class="n">23_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="NavigationActiveMaps">
+        <strong>NavigationActiveMaps</strong> = <code><span class="n">24_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="NavigationRegionCount">
+        <strong>NavigationRegionCount</strong> = <code><span class="n">25_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="NavigationAgentCount">
+        <strong>NavigationAgentCount</strong> = <code><span class="n">26_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="NavigationLinkCount">
+        <strong>NavigationLinkCount</strong> = <code><span class="n">27_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="NavigationPolygonCount">
+        <strong>NavigationPolygonCount</strong> = <code><span class="n">28_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="NavigationEdgeCount">
+        <strong>NavigationEdgeCount</strong> = <code><span class="n">29_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="NavigationEdgeMergeCount">
+        <strong>NavigationEdgeMergeCount</strong> = <code><span class="n">30_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="NavigationEdgeConnectionCount">
+        <strong>NavigationEdgeConnectionCount</strong> = <code><span class="n">31_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="NavigationEdgeFreeCount">
+        <strong>NavigationEdgeFreeCount</strong> = <code><span class="n">32_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="NavigationObstacleCount">
+        <strong>NavigationObstacleCount</strong> = <code><span class="n">33_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PipelineCompilationsCanvas">
+        <strong>PipelineCompilationsCanvas</strong> = <code><span class="n">34_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PipelineCompilationsMesh">
+        <strong>PipelineCompilationsMesh</strong> = <code><span class="n">35_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PipelineCompilationsSurface">
+        <strong>PipelineCompilationsSurface</strong> = <code><span class="n">36_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PipelineCompilationsDraw">
+        <strong>PipelineCompilationsDraw</strong> = <code><span class="n">37_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PipelineCompilationsSpecialization">
+        <strong>PipelineCompilationsSpecialization</strong> = <code><span class="n">38_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation2dActiveMaps">
+        <strong>Navigation2dActiveMaps</strong> = <code><span class="n">39_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation2dRegionCount">
+        <strong>Navigation2dRegionCount</strong> = <code><span class="n">40_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation2dAgentCount">
+        <strong>Navigation2dAgentCount</strong> = <code><span class="n">41_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation2dLinkCount">
+        <strong>Navigation2dLinkCount</strong> = <code><span class="n">42_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation2dPolygonCount">
+        <strong>Navigation2dPolygonCount</strong> = <code><span class="n">43_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation2dEdgeCount">
+        <strong>Navigation2dEdgeCount</strong> = <code><span class="n">44_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation2dEdgeMergeCount">
+        <strong>Navigation2dEdgeMergeCount</strong> = <code><span class="n">45_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation2dEdgeConnectionCount">
+        <strong>Navigation2dEdgeConnectionCount</strong> = <code><span class="n">46_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation2dEdgeFreeCount">
+        <strong>Navigation2dEdgeFreeCount</strong> = <code><span class="n">47_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation2dObstacleCount">
+        <strong>Navigation2dObstacleCount</strong> = <code><span class="n">48_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation3dActiveMaps">
+        <strong>Navigation3dActiveMaps</strong> = <code><span class="n">49_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation3dRegionCount">
+        <strong>Navigation3dRegionCount</strong> = <code><span class="n">50_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation3dAgentCount">
+        <strong>Navigation3dAgentCount</strong> = <code><span class="n">51_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation3dLinkCount">
+        <strong>Navigation3dLinkCount</strong> = <code><span class="n">52_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation3dPolygonCount">
+        <strong>Navigation3dPolygonCount</strong> = <code><span class="n">53_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation3dEdgeCount">
+        <strong>Navigation3dEdgeCount</strong> = <code><span class="n">54_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation3dEdgeMergeCount">
+        <strong>Navigation3dEdgeMergeCount</strong> = <code><span class="n">55_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation3dEdgeConnectionCount">
+        <strong>Navigation3dEdgeConnectionCount</strong> = <code><span class="n">56_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation3dEdgeFreeCount">
+        <strong>Navigation3dEdgeFreeCount</strong> = <code><span class="n">57_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Navigation3dObstacleCount">
+        <strong>Navigation3dObstacleCount</strong> = <code><span class="n">58_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RenderStreamingTextureMemUsed">
+        <strong>RenderStreamingTextureMemUsed</strong> = <code><span class="n">59_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="MonitorMax">
+        <strong>MonitorMax</strong> = <code><span class="n">60_i64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#audio_output_latency%3F-instance-method" class="signature"><strong>#audio_output_latency?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#AudioOutputLatency">AudioOutputLatency</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#memory_message_buffer_max%3F-instance-method" class="signature"><strong>#memory_message_buffer_max?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#MemoryMessageBufferMax">MemoryMessageBufferMax</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#memory_static%3F-instance-method" class="signature"><strong>#memory_static?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#MemoryStatic">MemoryStatic</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#memory_static_max%3F-instance-method" class="signature"><strong>#memory_static_max?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#MemoryStaticMax">MemoryStaticMax</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#monitor_max%3F-instance-method" class="signature"><strong>#monitor_max?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#MonitorMax">MonitorMax</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation2d_active_maps%3F-instance-method" class="signature"><strong>#navigation2d_active_maps?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dActiveMaps">Navigation2dActiveMaps</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation2d_agent_count%3F-instance-method" class="signature"><strong>#navigation2d_agent_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dAgentCount">Navigation2dAgentCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation2d_edge_connection_count%3F-instance-method" class="signature"><strong>#navigation2d_edge_connection_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dEdgeConnectionCount">Navigation2dEdgeConnectionCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation2d_edge_count%3F-instance-method" class="signature"><strong>#navigation2d_edge_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dEdgeCount">Navigation2dEdgeCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation2d_edge_free_count%3F-instance-method" class="signature"><strong>#navigation2d_edge_free_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dEdgeFreeCount">Navigation2dEdgeFreeCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation2d_edge_merge_count%3F-instance-method" class="signature"><strong>#navigation2d_edge_merge_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dEdgeMergeCount">Navigation2dEdgeMergeCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation2d_link_count%3F-instance-method" class="signature"><strong>#navigation2d_link_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dLinkCount">Navigation2dLinkCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation2d_obstacle_count%3F-instance-method" class="signature"><strong>#navigation2d_obstacle_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dObstacleCount">Navigation2dObstacleCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation2d_polygon_count%3F-instance-method" class="signature"><strong>#navigation2d_polygon_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dPolygonCount">Navigation2dPolygonCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation2d_region_count%3F-instance-method" class="signature"><strong>#navigation2d_region_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dRegionCount">Navigation2dRegionCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation3d_active_maps%3F-instance-method" class="signature"><strong>#navigation3d_active_maps?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dActiveMaps">Navigation3dActiveMaps</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation3d_agent_count%3F-instance-method" class="signature"><strong>#navigation3d_agent_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dAgentCount">Navigation3dAgentCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation3d_edge_connection_count%3F-instance-method" class="signature"><strong>#navigation3d_edge_connection_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dEdgeConnectionCount">Navigation3dEdgeConnectionCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation3d_edge_count%3F-instance-method" class="signature"><strong>#navigation3d_edge_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dEdgeCount">Navigation3dEdgeCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation3d_edge_free_count%3F-instance-method" class="signature"><strong>#navigation3d_edge_free_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dEdgeFreeCount">Navigation3dEdgeFreeCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation3d_edge_merge_count%3F-instance-method" class="signature"><strong>#navigation3d_edge_merge_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dEdgeMergeCount">Navigation3dEdgeMergeCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation3d_link_count%3F-instance-method" class="signature"><strong>#navigation3d_link_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dLinkCount">Navigation3dLinkCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation3d_obstacle_count%3F-instance-method" class="signature"><strong>#navigation3d_obstacle_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dObstacleCount">Navigation3dObstacleCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation3d_polygon_count%3F-instance-method" class="signature"><strong>#navigation3d_polygon_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dPolygonCount">Navigation3dPolygonCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation3d_region_count%3F-instance-method" class="signature"><strong>#navigation3d_region_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dRegionCount">Navigation3dRegionCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation_active_maps%3F-instance-method" class="signature"><strong>#navigation_active_maps?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationActiveMaps">NavigationActiveMaps</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation_agent_count%3F-instance-method" class="signature"><strong>#navigation_agent_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationAgentCount">NavigationAgentCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation_edge_connection_count%3F-instance-method" class="signature"><strong>#navigation_edge_connection_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationEdgeConnectionCount">NavigationEdgeConnectionCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation_edge_count%3F-instance-method" class="signature"><strong>#navigation_edge_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationEdgeCount">NavigationEdgeCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation_edge_free_count%3F-instance-method" class="signature"><strong>#navigation_edge_free_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationEdgeFreeCount">NavigationEdgeFreeCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation_edge_merge_count%3F-instance-method" class="signature"><strong>#navigation_edge_merge_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationEdgeMergeCount">NavigationEdgeMergeCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation_link_count%3F-instance-method" class="signature"><strong>#navigation_link_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationLinkCount">NavigationLinkCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation_obstacle_count%3F-instance-method" class="signature"><strong>#navigation_obstacle_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationObstacleCount">NavigationObstacleCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation_polygon_count%3F-instance-method" class="signature"><strong>#navigation_polygon_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationPolygonCount">NavigationPolygonCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#navigation_region_count%3F-instance-method" class="signature"><strong>#navigation_region_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationRegionCount">NavigationRegionCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_count%3F-instance-method" class="signature"><strong>#object_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#ObjectCount">ObjectCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_node_count%3F-instance-method" class="signature"><strong>#object_node_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#ObjectNodeCount">ObjectNodeCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_orphan_node_count%3F-instance-method" class="signature"><strong>#object_orphan_node_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#ObjectOrphanNodeCount">ObjectOrphanNodeCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_resource_count%3F-instance-method" class="signature"><strong>#object_resource_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#ObjectResourceCount">ObjectResourceCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#physics2d_active_objects%3F-instance-method" class="signature"><strong>#physics2d_active_objects?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Physics2dActiveObjects">Physics2dActiveObjects</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#physics2d_collision_pairs%3F-instance-method" class="signature"><strong>#physics2d_collision_pairs?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Physics2dCollisionPairs">Physics2dCollisionPairs</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#physics2d_island_count%3F-instance-method" class="signature"><strong>#physics2d_island_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Physics2dIslandCount">Physics2dIslandCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#physics3d_active_objects%3F-instance-method" class="signature"><strong>#physics3d_active_objects?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Physics3dActiveObjects">Physics3dActiveObjects</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#physics3d_collision_pairs%3F-instance-method" class="signature"><strong>#physics3d_collision_pairs?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Physics3dCollisionPairs">Physics3dCollisionPairs</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#physics3d_island_count%3F-instance-method" class="signature"><strong>#physics3d_island_count?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Physics3dIslandCount">Physics3dIslandCount</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pipeline_compilations_canvas%3F-instance-method" class="signature"><strong>#pipeline_compilations_canvas?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#PipelineCompilationsCanvas">PipelineCompilationsCanvas</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pipeline_compilations_draw%3F-instance-method" class="signature"><strong>#pipeline_compilations_draw?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#PipelineCompilationsDraw">PipelineCompilationsDraw</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pipeline_compilations_mesh%3F-instance-method" class="signature"><strong>#pipeline_compilations_mesh?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#PipelineCompilationsMesh">PipelineCompilationsMesh</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pipeline_compilations_specialization%3F-instance-method" class="signature"><strong>#pipeline_compilations_specialization?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#PipelineCompilationsSpecialization">PipelineCompilationsSpecialization</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pipeline_compilations_surface%3F-instance-method" class="signature"><strong>#pipeline_compilations_surface?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#PipelineCompilationsSurface">PipelineCompilationsSurface</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#render_buffer_mem_used%3F-instance-method" class="signature"><strong>#render_buffer_mem_used?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#RenderBufferMemUsed">RenderBufferMemUsed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#render_streaming_texture_mem_used%3F-instance-method" class="signature"><strong>#render_streaming_texture_mem_used?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#RenderStreamingTextureMemUsed">RenderStreamingTextureMemUsed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#render_texture_mem_used%3F-instance-method" class="signature"><strong>#render_texture_mem_used?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#RenderTextureMemUsed">RenderTextureMemUsed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#render_total_draw_calls_in_frame%3F-instance-method" class="signature"><strong>#render_total_draw_calls_in_frame?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#RenderTotalDrawCallsInFrame">RenderTotalDrawCallsInFrame</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#render_total_objects_in_frame%3F-instance-method" class="signature"><strong>#render_total_objects_in_frame?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#RenderTotalObjectsInFrame">RenderTotalObjectsInFrame</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#render_total_primitives_in_frame%3F-instance-method" class="signature"><strong>#render_total_primitives_in_frame?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#RenderTotalPrimitivesInFrame">RenderTotalPrimitivesInFrame</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#render_video_mem_used%3F-instance-method" class="signature"><strong>#render_video_mem_used?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#RenderVideoMemUsed">RenderVideoMemUsed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#time_fps%3F-instance-method" class="signature"><strong>#time_fps?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#TimeFps">TimeFps</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#time_navigation_process%3F-instance-method" class="signature"><strong>#time_navigation_process?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#TimeNavigationProcess">TimeNavigationProcess</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#time_physics_process%3F-instance-method" class="signature"><strong>#time_physics_process?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#TimePhysicsProcess">TimePhysicsProcess</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#time_process%3F-instance-method" class="signature"><strong>#time_process?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#TimeProcess">TimeProcess</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="audio_output_latency?-instance-method">
+      <div class="signature">
+        
+        def <strong>audio_output_latency?</strong>
+
+        <a class="method-permalink" href="#audio_output_latency%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#AudioOutputLatency">AudioOutputLatency</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="memory_message_buffer_max?-instance-method">
+      <div class="signature">
+        
+        def <strong>memory_message_buffer_max?</strong>
+
+        <a class="method-permalink" href="#memory_message_buffer_max%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#MemoryMessageBufferMax">MemoryMessageBufferMax</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="memory_static?-instance-method">
+      <div class="signature">
+        
+        def <strong>memory_static?</strong>
+
+        <a class="method-permalink" href="#memory_static%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#MemoryStatic">MemoryStatic</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="memory_static_max?-instance-method">
+      <div class="signature">
+        
+        def <strong>memory_static_max?</strong>
+
+        <a class="method-permalink" href="#memory_static_max%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#MemoryStaticMax">MemoryStaticMax</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="monitor_max?-instance-method">
+      <div class="signature">
+        
+        def <strong>monitor_max?</strong>
+
+        <a class="method-permalink" href="#monitor_max%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#MonitorMax">MonitorMax</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation2d_active_maps?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation2d_active_maps?</strong>
+
+        <a class="method-permalink" href="#navigation2d_active_maps%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dActiveMaps">Navigation2dActiveMaps</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation2d_agent_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation2d_agent_count?</strong>
+
+        <a class="method-permalink" href="#navigation2d_agent_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dAgentCount">Navigation2dAgentCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation2d_edge_connection_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation2d_edge_connection_count?</strong>
+
+        <a class="method-permalink" href="#navigation2d_edge_connection_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dEdgeConnectionCount">Navigation2dEdgeConnectionCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation2d_edge_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation2d_edge_count?</strong>
+
+        <a class="method-permalink" href="#navigation2d_edge_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dEdgeCount">Navigation2dEdgeCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation2d_edge_free_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation2d_edge_free_count?</strong>
+
+        <a class="method-permalink" href="#navigation2d_edge_free_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dEdgeFreeCount">Navigation2dEdgeFreeCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation2d_edge_merge_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation2d_edge_merge_count?</strong>
+
+        <a class="method-permalink" href="#navigation2d_edge_merge_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dEdgeMergeCount">Navigation2dEdgeMergeCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation2d_link_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation2d_link_count?</strong>
+
+        <a class="method-permalink" href="#navigation2d_link_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dLinkCount">Navigation2dLinkCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation2d_obstacle_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation2d_obstacle_count?</strong>
+
+        <a class="method-permalink" href="#navigation2d_obstacle_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dObstacleCount">Navigation2dObstacleCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation2d_polygon_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation2d_polygon_count?</strong>
+
+        <a class="method-permalink" href="#navigation2d_polygon_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dPolygonCount">Navigation2dPolygonCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation2d_region_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation2d_region_count?</strong>
+
+        <a class="method-permalink" href="#navigation2d_region_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation2dRegionCount">Navigation2dRegionCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation3d_active_maps?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation3d_active_maps?</strong>
+
+        <a class="method-permalink" href="#navigation3d_active_maps%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dActiveMaps">Navigation3dActiveMaps</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation3d_agent_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation3d_agent_count?</strong>
+
+        <a class="method-permalink" href="#navigation3d_agent_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dAgentCount">Navigation3dAgentCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation3d_edge_connection_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation3d_edge_connection_count?</strong>
+
+        <a class="method-permalink" href="#navigation3d_edge_connection_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dEdgeConnectionCount">Navigation3dEdgeConnectionCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation3d_edge_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation3d_edge_count?</strong>
+
+        <a class="method-permalink" href="#navigation3d_edge_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dEdgeCount">Navigation3dEdgeCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation3d_edge_free_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation3d_edge_free_count?</strong>
+
+        <a class="method-permalink" href="#navigation3d_edge_free_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dEdgeFreeCount">Navigation3dEdgeFreeCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation3d_edge_merge_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation3d_edge_merge_count?</strong>
+
+        <a class="method-permalink" href="#navigation3d_edge_merge_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dEdgeMergeCount">Navigation3dEdgeMergeCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation3d_link_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation3d_link_count?</strong>
+
+        <a class="method-permalink" href="#navigation3d_link_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dLinkCount">Navigation3dLinkCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation3d_obstacle_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation3d_obstacle_count?</strong>
+
+        <a class="method-permalink" href="#navigation3d_obstacle_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dObstacleCount">Navigation3dObstacleCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation3d_polygon_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation3d_polygon_count?</strong>
+
+        <a class="method-permalink" href="#navigation3d_polygon_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dPolygonCount">Navigation3dPolygonCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation3d_region_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation3d_region_count?</strong>
+
+        <a class="method-permalink" href="#navigation3d_region_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Navigation3dRegionCount">Navigation3dRegionCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation_active_maps?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation_active_maps?</strong>
+
+        <a class="method-permalink" href="#navigation_active_maps%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationActiveMaps">NavigationActiveMaps</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation_agent_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation_agent_count?</strong>
+
+        <a class="method-permalink" href="#navigation_agent_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationAgentCount">NavigationAgentCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation_edge_connection_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation_edge_connection_count?</strong>
+
+        <a class="method-permalink" href="#navigation_edge_connection_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationEdgeConnectionCount">NavigationEdgeConnectionCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation_edge_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation_edge_count?</strong>
+
+        <a class="method-permalink" href="#navigation_edge_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationEdgeCount">NavigationEdgeCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation_edge_free_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation_edge_free_count?</strong>
+
+        <a class="method-permalink" href="#navigation_edge_free_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationEdgeFreeCount">NavigationEdgeFreeCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation_edge_merge_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation_edge_merge_count?</strong>
+
+        <a class="method-permalink" href="#navigation_edge_merge_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationEdgeMergeCount">NavigationEdgeMergeCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation_link_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation_link_count?</strong>
+
+        <a class="method-permalink" href="#navigation_link_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationLinkCount">NavigationLinkCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation_obstacle_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation_obstacle_count?</strong>
+
+        <a class="method-permalink" href="#navigation_obstacle_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationObstacleCount">NavigationObstacleCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation_polygon_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation_polygon_count?</strong>
+
+        <a class="method-permalink" href="#navigation_polygon_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationPolygonCount">NavigationPolygonCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="navigation_region_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>navigation_region_count?</strong>
+
+        <a class="method-permalink" href="#navigation_region_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#NavigationRegionCount">NavigationRegionCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>object_count?</strong>
+
+        <a class="method-permalink" href="#object_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#ObjectCount">ObjectCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_node_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>object_node_count?</strong>
+
+        <a class="method-permalink" href="#object_node_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#ObjectNodeCount">ObjectNodeCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_orphan_node_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>object_orphan_node_count?</strong>
+
+        <a class="method-permalink" href="#object_orphan_node_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#ObjectOrphanNodeCount">ObjectOrphanNodeCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_resource_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>object_resource_count?</strong>
+
+        <a class="method-permalink" href="#object_resource_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#ObjectResourceCount">ObjectResourceCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="physics2d_active_objects?-instance-method">
+      <div class="signature">
+        
+        def <strong>physics2d_active_objects?</strong>
+
+        <a class="method-permalink" href="#physics2d_active_objects%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Physics2dActiveObjects">Physics2dActiveObjects</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="physics2d_collision_pairs?-instance-method">
+      <div class="signature">
+        
+        def <strong>physics2d_collision_pairs?</strong>
+
+        <a class="method-permalink" href="#physics2d_collision_pairs%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Physics2dCollisionPairs">Physics2dCollisionPairs</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="physics2d_island_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>physics2d_island_count?</strong>
+
+        <a class="method-permalink" href="#physics2d_island_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Physics2dIslandCount">Physics2dIslandCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="physics3d_active_objects?-instance-method">
+      <div class="signature">
+        
+        def <strong>physics3d_active_objects?</strong>
+
+        <a class="method-permalink" href="#physics3d_active_objects%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Physics3dActiveObjects">Physics3dActiveObjects</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="physics3d_collision_pairs?-instance-method">
+      <div class="signature">
+        
+        def <strong>physics3d_collision_pairs?</strong>
+
+        <a class="method-permalink" href="#physics3d_collision_pairs%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Physics3dCollisionPairs">Physics3dCollisionPairs</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="physics3d_island_count?-instance-method">
+      <div class="signature">
+        
+        def <strong>physics3d_island_count?</strong>
+
+        <a class="method-permalink" href="#physics3d_island_count%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#Physics3dIslandCount">Physics3dIslandCount</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pipeline_compilations_canvas?-instance-method">
+      <div class="signature">
+        
+        def <strong>pipeline_compilations_canvas?</strong>
+
+        <a class="method-permalink" href="#pipeline_compilations_canvas%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#PipelineCompilationsCanvas">PipelineCompilationsCanvas</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pipeline_compilations_draw?-instance-method">
+      <div class="signature">
+        
+        def <strong>pipeline_compilations_draw?</strong>
+
+        <a class="method-permalink" href="#pipeline_compilations_draw%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#PipelineCompilationsDraw">PipelineCompilationsDraw</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pipeline_compilations_mesh?-instance-method">
+      <div class="signature">
+        
+        def <strong>pipeline_compilations_mesh?</strong>
+
+        <a class="method-permalink" href="#pipeline_compilations_mesh%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#PipelineCompilationsMesh">PipelineCompilationsMesh</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pipeline_compilations_specialization?-instance-method">
+      <div class="signature">
+        
+        def <strong>pipeline_compilations_specialization?</strong>
+
+        <a class="method-permalink" href="#pipeline_compilations_specialization%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#PipelineCompilationsSpecialization">PipelineCompilationsSpecialization</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pipeline_compilations_surface?-instance-method">
+      <div class="signature">
+        
+        def <strong>pipeline_compilations_surface?</strong>
+
+        <a class="method-permalink" href="#pipeline_compilations_surface%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#PipelineCompilationsSurface">PipelineCompilationsSurface</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="render_buffer_mem_used?-instance-method">
+      <div class="signature">
+        
+        def <strong>render_buffer_mem_used?</strong>
+
+        <a class="method-permalink" href="#render_buffer_mem_used%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#RenderBufferMemUsed">RenderBufferMemUsed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="render_streaming_texture_mem_used?-instance-method">
+      <div class="signature">
+        
+        def <strong>render_streaming_texture_mem_used?</strong>
+
+        <a class="method-permalink" href="#render_streaming_texture_mem_used%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#RenderStreamingTextureMemUsed">RenderStreamingTextureMemUsed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="render_texture_mem_used?-instance-method">
+      <div class="signature">
+        
+        def <strong>render_texture_mem_used?</strong>
+
+        <a class="method-permalink" href="#render_texture_mem_used%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#RenderTextureMemUsed">RenderTextureMemUsed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="render_total_draw_calls_in_frame?-instance-method">
+      <div class="signature">
+        
+        def <strong>render_total_draw_calls_in_frame?</strong>
+
+        <a class="method-permalink" href="#render_total_draw_calls_in_frame%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#RenderTotalDrawCallsInFrame">RenderTotalDrawCallsInFrame</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="render_total_objects_in_frame?-instance-method">
+      <div class="signature">
+        
+        def <strong>render_total_objects_in_frame?</strong>
+
+        <a class="method-permalink" href="#render_total_objects_in_frame%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#RenderTotalObjectsInFrame">RenderTotalObjectsInFrame</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="render_total_primitives_in_frame?-instance-method">
+      <div class="signature">
+        
+        def <strong>render_total_primitives_in_frame?</strong>
+
+        <a class="method-permalink" href="#render_total_primitives_in_frame%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#RenderTotalPrimitivesInFrame">RenderTotalPrimitivesInFrame</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="render_video_mem_used?-instance-method">
+      <div class="signature">
+        
+        def <strong>render_video_mem_used?</strong>
+
+        <a class="method-permalink" href="#render_video_mem_used%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#RenderVideoMemUsed">RenderVideoMemUsed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="time_fps?-instance-method">
+      <div class="signature">
+        
+        def <strong>time_fps?</strong>
+
+        <a class="method-permalink" href="#time_fps%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#TimeFps">TimeFps</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="time_navigation_process?-instance-method">
+      <div class="signature">
+        
+        def <strong>time_navigation_process?</strong>
+
+        <a class="method-permalink" href="#time_navigation_process%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#TimeNavigationProcess">TimeNavigationProcess</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="time_physics_process?-instance-method">
+      <div class="signature">
+        
+        def <strong>time_physics_process?</strong>
+
+        <a class="method-permalink" href="#time_physics_process%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#TimePhysicsProcess">TimePhysicsProcess</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="time_process?-instance-method">
+      <div class="signature">
+        
+        def <strong>time_process?</strong>
+
+        <a class="method-permalink" href="#time_process%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/Performance/Monitor.html#TimeProcess">TimeProcess</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

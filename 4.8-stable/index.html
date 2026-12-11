@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+  CrystalDocs.base_path = "";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list"></div>
+</div>
+
+
+<div class="main-content">
+<p align="center">
+  <img src="logo.png" alt="Lapis for Crystal" width="200">
+</p>
+<h1><a id="lapis-for-crystal" class="anchor" href="#lapis-for-crystal">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Lapis for Crystal</h1>
+<!-- carbon:badges -->
+<p><a href="https://crystal-lang.org"><img src="https://img.shields.io/badge/Crystal-1.22.3+-black.svg?logo=crystal" alt="Crystal" /></a>
+<a href="https://github.com/sol-vin/lapis/releases"><img src="https://img.shields.io/badge/Lapis-0.7.4-blueviolet.svg" alt="Lapis" /></a>
+<a href="https://godotengine.org"><img src="https://img.shields.io/badge/Godot-4.8--stable-blue.svg?logo=godotengine" alt="Godot" /></a>
+<a href="https://github.com/sol-vin/lapis/actions/workflows/test.yml"><img src="https://github.com/sol-vin/lapis/actions/workflows/test.yml/badge.svg" alt="Tests" /></a>
+<a href="https://github.com/sol-vin/lapis/actions/workflows/release.yml"><img src="https://github.com/sol-vin/lapis/actions/workflows/release.yml/badge.svg" alt="Release" /></a>
+<a href="https://sol-vin.github.io/lapis/"><img src="https://img.shields.io/badge/Docs-Online-blueviolet.svg" alt="Docs" /></a>
+<a href="https://sol-vin.github.io/lapis/benchmarks.html"><img src="https://img.shields.io/badge/Benchmarks-Interactive%20Report-success.svg" alt="Benchmarks" /></a>
+<a href="https://sol-vin.github.io/lapis_slides/"><img src="https://img.shields.io/badge/Slides-Interactive%20Tour-blueviolet.svg" alt="Slides" /></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License" /></a></p>
+<!-- /carbon:badges -->
+<p><strong>Lapis for Crystal</strong> provides high-performance Crystal bindings and a bidirectional runtime integration for <strong>Godot Engine 4.8+</strong> using LibGodot and GDExtension. It empowers developers to build Godot games with native LLVM machine speed, compile-time static type safety, and Ruby-like syntax elegance.</p>
+<p>▶️ <strong>Watch the Video Tour</strong>: <a href="https://youtu.be/EKMw_zQjovc">https://youtu.be/EKMw_zQjovc</a><br />
+📖 <strong>Official Documentation</strong>: <a href="https://sol-vin.github.io/lapis/">https://sol-vin.github.io/lapis/</a><br />
+📊 <strong>Interactive Benchmarks</strong>: <a href="https://sol-vin.github.io/lapis/benchmarks.html">https://sol-vin.github.io/lapis/benchmarks.html</a><br />
+📑 <strong>Interactive Slide Deck</strong>: <a href="https://sol-vin.github.io/lapis_slides/">https://sol-vin.github.io/lapis_slides/</a></p>
+<hr />
+<h2><a id="why-lapis" class="anchor" href="#why-lapis">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Why Lapis?</h2>
+<table>
+  <thead>
+    <tr>
+      <th align="left">Dimension</th>
+      <th align="left">Lapis (Crystal)</th>
+      <th align="left">GDScript</th>
+      <th align="left">C# (.NET)</th>
+      <th align="left">C++ (GDExtension)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Execution Speed</strong></td>
+      <td><strong>Native LLVM machine code</strong> (<code>-O3</code> auto-vectorization)</td>
+      <td>Interpreted bytecode / VM stack overhead</td>
+      <td>JIT compilation, GC pause overhead</td>
+      <td>Native C++ machine code</td>
+    </tr>
+    <tr>
+      <td><strong>Type Safety</strong></td>
+      <td><strong>Exhaustive compile-time typing</strong> &amp; nil-safety</td>
+      <td>Optional gradual typing (runtime checks)</td>
+      <td>Static typing with nullable annotations</td>
+      <td>Static typing, manual memory hazards</td>
+    </tr>
+    <tr>
+      <td><strong>Memory Model</strong></td>
+      <td>Boehm GC + <strong>64-bit ObjectDB dead-pointer guards</strong></td>
+      <td>Engine RefCounted / manual free</td>
+      <td>CLR Garbage Collector + interop wrappers</td>
+      <td>Manual allocation, dangling pointers / UB</td>
+    </tr>
+    <tr>
+      <td><strong>Syntax Elegance</strong></td>
+      <td><strong>Ruby-like expressive DSL</strong>, blocks, macros, union types</td>
+      <td>Python-like concise scripting</td>
+      <td>Verbose C-style OOP boilerplate</td>
+      <td>Verbose header/source separation &amp; macros</td>
+    </tr>
+    <tr>
+      <td><strong>Hot Reloading</strong></td>
+      <td><strong>Shadow DLL loading</strong> (bypasses Windows file locks on F5)</td>
+      <td>Native script reload</td>
+      <td>Domain reload (requires editor restart on edge cases)</td>
+      <td>File-locked on Windows without custom loader</td>
+    </tr>
+    <tr>
+      <td><strong>Native Debugger</strong></td>
+      <td><strong>In-editor radare2</strong>: pseudo-C decompilation (<code>pdc</code>) &amp; gutter sync</td>
+      <td>Engine GDScript debugger</td>
+      <td>External IDE debugger (VS Code / Rider)</td>
+      <td>External native debugger (GDB / MSVC / LLDB)</td>
+    </tr>
+    <tr>
+      <td><strong>Editor Automation</strong></td>
+      <td><strong>Action Driver</strong>: DOM inspection, REPL, and Set-of-Marks AI Vision</td>
+      <td>EditorScript (limited headless execution)</td>
+      <td>None</td>
+      <td>Custom C++ editor modules</td>
+    </tr>
+  </tbody>
+</table>
+<hr />
+<h2><a id="table-of-contents" class="anchor" href="#table-of-contents">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Table of Contents</h2>
+<ul>
+<li><a href="#architecture-dual-paradigm-integration">Architecture: Dual-Paradigm Integration</a></li>
+<li><a href="#production-gameplay-dsl--ergonomics">Production Gameplay DSL &amp; Ergonomics</a>
+<ul>
+<li><a href="#showcase-quickstart-node">Showcase Quickstart Node</a></li>
+<li><a href="#typed-scene-pipeline--queries">Typed Scene Pipeline &amp; Queries</a></li>
+<li><a href="#type-safe-tween-orchestration">Type-Safe Tween Orchestration</a></li>
+<li><a href="#pattern-matching-match">Pattern Matching (<code>match</code>)</a></li>
+<li><a href="#gameplay-patterns-fsm-signal-bus--pooling">Gameplay Patterns: FSM, Signal Bus &amp; Pooling</a></li>
+</ul>
+</li>
+<li><a href="#in-editor-action-driver-selenium-for-godot-editor">In-Editor Action Driver (&quot;Selenium for Godot Editor&quot;)</a></li>
+<li><a href="#native-in-editor-radare2-debugger--decompiler">Native In-Editor radare2 Debugger &amp; Decompiler</a></li>
+<li><a href="#interactive-opal-tui-hub-lapis-cli">Interactive Opal TUI Hub (<code>lapis cli</code>)</a></li>
+<li><a href="#memory-safety--dead-pointer-defense">Memory Safety &amp; Dead-Pointer Defense</a></li>
+<li><a href="#performance--benchmarks">Performance &amp; Benchmarks</a></li>
+<li><a href="#unified-multi-tier-test-suite">Unified Multi-Tier Test Suite</a></li>
+<li><a href="#lapis-cli-toolchain-reference">Lapis CLI Toolchain Reference</a></li>
+<li><a href="#comprehensive-in-code-documentation-lapisdocs">Comprehensive In-Code Documentation (<code>Lapis::Docs</code>)</a></li>
+<li><a href="#prerequisites--installation">Prerequisites &amp; Installation</a></li>
+<li><a href="#repository-structure">Repository Structure</a></li>
+<li><a href="#license">License</a></li>
+</ul>
+<hr />
+<h2><a id="architecture-dual-paradigm-integration" class="anchor" href="#architecture-dual-paradigm-integration">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Architecture: Dual-Paradigm Integration</h2>
+<p>Lapis provides two execution paradigms designed for both rapid in-editor iteration and lean standalone production shipping:</p>
+<pre><code class="language-mermaid">graph TD
+    subgraph Mode A: GDExtension In-Editor Workflow
+        GE[Godot Editor 4.8] --&gt;|Loads| GDX[addons/crystal_integration/crystal.gdextension]
+        GDX --&gt;|Loads| CB[bin/crystal_bridge.dll]
+        CB --&gt;|1. Initializes Boehm GC| CRT[Crystal Runtime]
+        CB --&gt;|2. Shadow loads| GDL[bin/game_loaded_pid_ts.dll]
+        GDL --&gt;|3. crystal_godot_init| REG[ClassDB &amp; EditorHelp]
+        REG --&gt;|4. Exposes Nodes &amp; Inspector| GE
+        GE --&gt;|F5 / Build Hook| EB[EditorPlugin._build]
+        EB --&gt;|Recompiles &amp; Hot-Reloads| GDL
+    end
+
+    subgraph Mode B: Standalone LibGodot Host Paradigm
+        EXE[bin/game.exe] --&gt;|1. Owns main Entry Point| CRTM[Crystal Boehm GC]
+        EXE --&gt;|2. In-Memory Boot| LGD[bin/libgodot.dll]
+        LGD --&gt;|3. libgodot_create_godot_instance| GINST[Godot Engine Instance]
+        GINST --&gt;|4. Passes GDExtension C-API Table| EXE
+        EXE --&gt;|5. Steps Main Loop &amp; Dispatches| WIN[Game Window &amp; Audio]
+    end</code></pre>
+<table>
+  <thead>
+    <tr>
+      <th align="left">Paradigm</th>
+      <th align="left">Mode A: GDExtension In-Editor</th>
+      <th align="left">Mode B: Standalone LibGodot Host</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Host Binary</strong></td>
+      <td>Godot Engine (<code>godot.exe</code>)</td>
+      <td>Crystal Executable (<code>bin/game.exe</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Primary Binaries</strong></td>
+      <td><code>bin/crystal_bridge.dll</code> + <code>bin/game.dll</code></td>
+      <td><code>bin/libgodot.dll</code> (or <code>.so</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>GC Bootstrapping</strong></td>
+      <td>Initialized by C++ loader bridge (<code>GC_init()</code>)</td>
+      <td>Initialized natively by Crystal CRT</td>
+    </tr>
+    <tr>
+      <td><strong>Hot Reloading</strong></td>
+      <td>Timestamped shadow DLL loading on <strong>F5</strong> / <strong>F6</strong></td>
+      <td>Recompilation of standalone executable required</td>
+    </tr>
+    <tr>
+      <td><strong>Primary Use Case</strong></td>
+      <td>Rapid development, tool scripts, level design</td>
+      <td>Production shipping, headless CI, embedded runners</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="windows-shadow-loading" class="anchor" href="#windows-shadow-loading">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Windows Shadow Loading</h3>
+<p>On Windows, dynamic libraries loaded via <code>LoadLibraryA</code> are locked by the OS kernel, preventing compilers from overwriting <code>game.dll</code>. In development mode, <code>crystal_bridge.cpp</code> copies <code>game.dll</code> to a timestamped shadow file (<code>game_loaded_&lt;PID&gt;_&lt;TIMESTAMP&gt;.dll</code>) and loads the shadow copy. <code>bin/game.dll</code> remains completely unlocked so Crystal can recompile freely while the Godot Editor stays open.</p>
+<hr />
+<h2><a id="production-gameplay-dsl-ergonomics" class="anchor" href="#production-gameplay-dsl-ergonomics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Production Gameplay DSL &amp; Ergonomics</h2>
+<h3><a id="showcase-quickstart-node" class="anchor" href="#showcase-quickstart-node">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Showcase Quickstart Node</h3>
+<p>Here is an idiomatic Lapis character node demonstrating property exports, <code>@onready</code> path unrolling, signals, tweening, pattern matching, direct space physics queries, and dead-pointer safety:</p>
+<pre><code class="language-crystal"><span class="k">require</span> <span class="s">&quot;lapis&quot;</span>
+
+<span class="c"># Player character with physics movement, combat raycasting, and animations</span>
+node <span class="t">Player</span> <span class="o">&lt;</span> <span class="t">CharacterBody3D</span> <span class="k">do</span>
+  <span class="c"># Scene unique node references resolved and cached during _ready</span>
+  onready visual_mesh : <span class="t">MeshInstance3D</span> <span class="o">=</span> <span class="o">~</span><span class="s">&quot;%VisualMesh&quot;</span>
+  onready collider : <span class="t">CollisionShape3D</span> <span class="o">=</span> <span class="o">~</span><span class="s">&quot;CollisionShape3D&quot;</span>
+
+  <span class="c"># Inspector export system with ranges, steps, and tooltips</span>
+  @[<span class="t">Export</span>(range: <span class="n">1.0_f32</span>..<span class="n">25.0_f32</span>, step: <span class="n">0.5_f32</span>)]
+  property move_speed : <span class="t">Float32</span> <span class="o">=</span> <span class="n">8.0_f32</span>
+
+  @[<span class="t">Export</span>(range: <span class="n">1.0_f32</span>..<span class="n">30.0_f32</span>, step: <span class="n">0.5_f32</span>)]
+  property jump_velocity : <span class="t">Float32</span> <span class="o">=</span> <span class="n">9.5_f32</span>
+
+  @[<span class="t">Export</span>(range: <span class="n">10</span>..<span class="n">500</span>, step: <span class="n">10</span>)]
+  property max_health : <span class="t">Int32</span> <span class="o">=</span> <span class="n">100</span>
+
+  <span class="c"># First-class type-safe signals</span>
+  signal health_changed(current : <span class="t">Int32</span>, max_health : <span class="t">Int32</span>)
+  signal died
+
+  @current_health : <span class="t">Int32</span> <span class="o">=</span> <span class="n">100</span>
+
+  <span class="k">def</span> <span class="m">_ready</span> : <span class="t">Void</span>
+    @current_health <span class="o">=</span> @max_health
+    <span class="t">Godot</span>.print(<span class="s">&quot;Player initialized: </span><span class="i">#{</span>name<span class="i">}</span><span class="s">&quot;</span>)
+  <span class="k">end</span>
+
+  <span class="k">def</span> <span class="m">_physics_process</span>(delta : <span class="t">Float64</span>) : <span class="t">Void</span>
+    vel <span class="o">=</span> velocity
+
+    <span class="c"># Apply gravity when airborne</span>
+    <span class="k">unless</span> is_on_floor
+      vel.y <span class="o">-=</span> <span class="n">24.0_f32</span> <span class="o">*</span> delta.to_f32
+    <span class="k">end</span>
+
+    <span class="c"># Handle jump impulse</span>
+    <span class="k">if</span> <span class="t">Input</span>.is_action_just_pressed(<span class="s">&quot;jump&quot;</span>) <span class="o">&amp;&amp;</span> is_on_floor
+      vel.y <span class="o">=</span> @jump_velocity
+    <span class="k">end</span>
+
+    <span class="c"># Vectorized movement direction</span>
+    input_dir <span class="o">=</span> <span class="t">Input</span>.get_vector(<span class="s">&quot;move_left&quot;</span>, <span class="s">&quot;move_right&quot;</span>, <span class="s">&quot;move_forward&quot;</span>, <span class="s">&quot;move_back&quot;</span>)
+    dir <span class="o">=</span> (transform.basis <span class="o">*</span> <span class="t">Vector3</span>.new(input_dir.x, <span class="n">0.0_f32</span>, input_dir.y)).normalized
+
+    <span class="k">if</span> dir.length <span class="o">&gt;</span> <span class="n">0.001_f32</span>
+      vel.x <span class="o">=</span> dir.x <span class="o">*</span> @move_speed
+      vel.z <span class="o">=</span> dir.z <span class="o">*</span> @move_speed
+    <span class="k">else</span>
+      vel.x <span class="o">=</span> <span class="t">Math</span>.move_toward(vel.x, <span class="n">0.0_f32</span>, @move_speed <span class="o">*</span> delta.to_f32)
+      vel.z <span class="o">=</span> <span class="t">Math</span>.move_toward(vel.z, <span class="n">0.0_f32</span>, @move_speed <span class="o">*</span> delta.to_f32)
+    <span class="k">end</span>
+
+    <span class="k">self</span>.velocity <span class="o">=</span> vel
+    move_and_slide
+
+    <span class="c"># Fire weapon raycast on attack action</span>
+    <span class="k">if</span> <span class="t">Input</span>.is_action_just_pressed(<span class="s">&quot;fire&quot;</span>)
+      fire_weapon
+    <span class="k">end</span>
+  <span class="k">end</span>
+
+  <span class="c"># Performs a direct space physics raycast</span>
+  <span class="k">private</span> <span class="k">def</span> <span class="m">fire_weapon</span> : <span class="t">Void</span>
+    start_pos <span class="o">=</span> global_position <span class="o">+</span> <span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">1.2_f32</span>, <span class="n">0.0_f32</span>)
+    target_pos <span class="o">=</span> start_pos <span class="o">+</span> (<span class="o">-</span>transform.basis.z <span class="o">*</span> <span class="n">50.0_f32</span>)
+
+    <span class="c"># One-liner direct space query returning typed PhysicsHit3D</span>
+    <span class="k">if</span> hit <span class="o">=</span> raycast_to(target_pos, from: start_pos)
+      <span class="c"># Expression pattern matching with dead-pointer safe downcasting</span>
+      match hit.collider <span class="k">do</span>
+        is <span class="t">Enemy</span> <span class="k">do</span> <span class="o">|</span>enemy<span class="o">|</span>
+          enemy.take_damage(<span class="n">25</span>)
+          flash_hit_marker
+        <span class="k">end</span>
+        default <span class="k">do</span>
+          <span class="t">Godot</span>.print(<span class="s">&quot;Hit scenery at </span><span class="i">#{</span>hit.position<span class="i">}</span><span class="s">&quot;</span>)
+        <span class="k">end</span>
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+
+  <span class="c"># Statement-based tween orchestration with auto call-peeling and typed identifiers</span>
+  <span class="k">private</span> <span class="k">def</span> <span class="m">flash_hit_marker</span> : <span class="t">Void</span>
+    tween(<span class="k">self</span>) <span class="k">do</span>
+      animate(visual_mesh.scale, to: <span class="t">Vector3</span>.new(<span class="n">1.15_f32</span>, <span class="n">1.15_f32</span>, <span class="n">1.15_f32</span>), <span class="k">in</span>: <span class="n">0.08</span>.seconds)
+      trans(<span class="t">Trans</span>.<span class="t">Back</span>)
+      ease(<span class="t">Ease</span>.<span class="t">Out</span>)
+      chain()
+      animate(visual_mesh.scale, to: <span class="t">Vector3</span>.new(<span class="n">1.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">1.0_f32</span>), <span class="k">in</span>: <span class="n">0.12</span>.seconds)
+      trans(<span class="t">Trans</span>.<span class="t">Cubic</span>)
+      ease(<span class="t">Ease</span>.<span class="t">In</span>)
+    <span class="k">end</span>
+  <span class="k">end</span>
+
+  <span class="c"># Inflicts damage, emits signals, and handles death</span>
+  <span class="k">def</span> <span class="m">take_damage</span>(amount : <span class="t">Int32</span>) : <span class="t">Void</span>
+    <span class="k">return</span> <span class="k">if</span> @current_health <span class="o">&lt;=</span> <span class="n">0</span>
+    @current_health <span class="o">=</span> <span class="t">Math</span>.max(<span class="n">0</span>, @current_health <span class="o">-</span> amount)
+    emit_health_changed(@current_health, @max_health)
+
+    <span class="k">if</span> @current_health <span class="o">&lt;=</span> <span class="n">0</span>
+      emit_died
+      queue_free
+    <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<hr />
+<h3><a id="typed-scene-pipeline-queries" class="anchor" href="#typed-scene-pipeline-queries">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Typed Scene Pipeline &amp; Queries</h3>
+<p>Lapis introduces expressive pipeline and query operators that eliminate boilerplate typecasts:</p>
+<pre><code class="language-crystal"><span class="c"># 1. Preload Pipeline (&gt;): Preload PackedScene, instantiate, and cast to concrete node</span>
+enemy <span class="o">=</span> <span class="s">&quot;res://scenes/enemy.tscn&quot;</span> <span class="o">&gt;</span> <span class="t">Enemy</span> <span class="k">do</span> <span class="o">|</span>e<span class="o">|</span>
+  e.position <span class="o">=</span> <span class="t">Vector3</span>.new(<span class="n">10.0</span>, <span class="n">0.0</span>, <span class="n">5.0</span>)
+<span class="k">end</span>
+
+<span class="c"># 2. Dynamic Load Pipeline (&gt;&gt;): Load dynamically at runtime without caching</span>
+boss <span class="o">=</span> <span class="s">&quot;res://scenes/boss.tscn&quot;</span> <span class="o">&gt;&gt;</span> <span class="t">Boss</span>
+
+<span class="c"># 3. Symmetrical Upward Ancestor Resolution (&lt;&lt;): Find nearest parent in hierarchy</span>
+player <span class="o">=</span> hitbox <span class="o">&lt;&lt;</span> <span class="t">Player</span>     <span class="c"># Strict: returns Player or raises NodeNotFoundError</span>
+boss <span class="o">=</span> hitbox <span class="o">&lt;&lt;</span> <span class="t">Boss</span>?        <span class="c"># Nilable: returns Boss? or nil if not found</span>
+
+<span class="c"># 4. Wildcard Scene Glob Queries (*):</span>
+all_enemies <span class="o">=</span> <span class="k">self</span> <span class="o">*</span> <span class="s">&quot;Enemies/*&quot;</span>                    <span class="c"># Array(Node)</span>
+all_lights  <span class="o">=</span> <span class="k">self</span> <span class="o">*</span> <span class="s">&quot;**/Light*&quot;</span>                    <span class="c"># Recursive globstar</span>
+all_areas   <span class="o">=</span> <span class="k">self</span> <span class="o">*</span> {<span class="s">&quot;HitBoxes/*&quot;</span>, <span class="t">Area3D</span>}         <span class="c"># Typed: Array(Area3D)</span>
+regex_boxes <span class="o">=</span> <span class="k">self</span> <span class="o">*</span> <span class="s">/^HitBox_\d+$/</span>                 <span class="c"># Regex: Array(Node)</span>
+hitbox      <span class="o">=</span> <span class="k">self</span>[<span class="s">&quot;Enemies/*/Hitbox&quot;</span>, <span class="t">Area2D</span>]?     <span class="c"># Nilable: returns nil if empty!</span>
+
+<span class="c"># 5. Zero-Allocation Streaming Iteration:</span>
+each_node(<span class="s">&quot;Enemies/*&quot;</span>, <span class="t">Enemy</span>) <span class="k">do</span> <span class="o">|</span>enemy<span class="o">|</span>
+  enemy.take_damage(<span class="n">50</span>)
+<span class="k">end</span>
+
+<span class="c"># 6. Fluent Group Queries (group):</span>
+group(<span class="n">:enemies</span>).each(<span class="k">as</span>: <span class="t">Enemy</span>) <span class="k">do</span> <span class="o">|</span>enemy<span class="o">|</span>
+  enemy.alert!(player.global_position)
+<span class="k">end</span>
+group(<span class="n">:enemies</span>).call(<span class="s">&quot;wake_up&quot;</span>)
+alive_count <span class="o">=</span> group(<span class="n">:enemies</span>).size</code></pre>
+<hr />
+<h3><a id="type-safe-tween-orchestration" class="anchor" href="#type-safe-tween-orchestration">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Type-Safe Tween Orchestration</h3>
+<p>The <code><a href="toplevel.html#tween%28%26block%29-macro">tween</a></code> macro peels apart block statements into a fluent pipeline, strictly verifying typed property identifiers at compile time:</p>
+<pre><code class="language-crystal"><span class="c"># Statement-based tween pipeline with auto call-peeling, easing curves, and typed identifiers</span>
+tw <span class="o">=</span> tween(hero) <span class="k">do</span>
+  animate(position, to: <span class="t">Vector2</span>.new(<span class="n">120</span>, <span class="n">80</span>), <span class="k">in</span>: <span class="n">4</span>.seconds)
+  chain()
+  animate(modulate, from: <span class="t">Color</span><span class="t">::</span><span class="t">RED</span>, to: <span class="t">Color</span><span class="t">::</span><span class="t">BLUE</span>, <span class="k">in</span>: <span class="n">0.3</span>.seconds)
+  parallel()
+  ease(<span class="t">Ease</span>.<span class="t">Out</span>)
+  trans(<span class="t">Trans</span>.<span class="t">Cubic</span>)
+  animate(scale, to: <span class="t">Vector2</span>.new(<span class="n">1.2</span>, <span class="n">1.2</span>), <span class="k">in</span>: <span class="n">0.3</span>.seconds)
+  chain()
+  animate(modulate.a, to: <span class="n">0.0</span>, <span class="k">in</span>: <span class="n">0.25</span>.seconds)
+<span class="k">end</span>
+
+<span class="c"># Non-blocking cooperative await on the tween&#39;s completion</span>
+await(tw.finished)</code></pre>
+<hr />
+<h3><a id="pattern-matching-match" class="anchor" href="#pattern-matching-match">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Pattern Matching (<code><a href="toplevel.html#match%28target%2C%26block%29-macro">match</a></code>)</h3>
+<p>Game development frequently deals with polymorphic nodes, dynamic <code><a href="Variant.html">Variant</a></code> payloads, and input dictionaries. The <code><a href="toplevel.html#match%28target%2C%26block%29-macro">match</a></code> macro handles these with zero-allocation inlined execution:</p>
+<pre><code class="language-crystal">match event <span class="k">do</span>
+  <span class="c"># Variant unboxing &amp; dead-pointer safe downcasting</span>
+  is <span class="t">Player</span> <span class="k">do</span> <span class="o">|</span>player<span class="o">|</span>
+    <span class="t">Godot</span>.print(<span class="s">&quot;Player HP: </span><span class="i">#{</span>player.max_health<span class="i">}</span><span class="s">&quot;</span>)
+  <span class="k">end</span>
+
+  <span class="c"># Guard clauses with if: condition</span>
+  is <span class="t">Enemy</span>, <span class="k">if</span>: event.level <span class="o">&gt;</span> <span class="n">50</span> <span class="k">do</span> <span class="o">|</span>boss<span class="o">|</span>
+    trigger_boss_music(boss)
+  <span class="k">end</span>
+
+  <span class="c"># Symbol / String equivalence</span>
+  is <span class="n">:action_jump</span>, <span class="n">:action_vault</span> <span class="k">do</span>
+    player.execute_aerial_move
+  <span class="k">end</span>
+
+  <span class="c"># Tuple destructuring</span>
+  is {state, on_floor?} <span class="k">do</span>
+    is <span class="n">:jumping</span>, <span class="n">false</span> <span class="k">do</span> apply_air_control <span class="k">end</span>
+    is <span class="n">:jumping</span>, <span class="n">true</span>  <span class="k">do</span> trigger_landing_dust <span class="k">end</span>
+  <span class="k">end</span>
+
+  default <span class="k">do</span>
+    handle_unhandled_event
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<hr />
+<h3><a id="gameplay-patterns-fsm-signal-bus-pooling" class="anchor" href="#gameplay-patterns-fsm-signal-bus-pooling">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Gameplay Patterns: FSM, Signal Bus &amp; Pooling</h3>
+<pre><code class="language-crystal"><span class="c"># 1. Zero-Allocation Typed Union FSM</span>
+<span class="k">struct</span> <span class="t">Idle</span>; <span class="k">end</span>
+<span class="k">struct</span> <span class="t">Walking</span>; getter speed : <span class="t">Float32</span> <span class="o">=</span> <span class="n">6.0_f32</span>; <span class="k">end</span>
+<span class="k">struct</span> <span class="t">Attacking</span>; getter combo : <span class="t">Int32</span> <span class="o">=</span> <span class="n">1</span>; <span class="k">end</span>
+
+<span class="k">alias</span> <span class="t">State</span> <span class="o">=</span> <span class="t">Idle</span> <span class="o">|</span> <span class="t">Walking</span> <span class="o">|</span> <span class="t">Attacking</span>
+
+node <span class="t">CombatUnit</span> <span class="o">&lt;</span> <span class="t">CharacterBody3D</span> <span class="k">do</span>
+  fsm <span class="t">State</span>, initial: <span class="t">Idle</span>.new <span class="k">do</span>
+    on_enter <span class="t">Walking</span> <span class="k">do</span> <span class="o">|</span>w<span class="o">|</span>
+      <span class="t">Godot</span>.print(<span class="s">&quot;Walking at speed </span><span class="i">#{</span>w.speed<span class="i">}</span><span class="s">&quot;</span>)
+    <span class="k">end</span>
+    on_exit <span class="t">Attacking</span> <span class="k">do</span>
+      reset_combo_timer
+    <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="c"># 2. Type-Safe Decoupled Signal Bus</span>
+signal_bus <span class="t">GameEvents</span> <span class="k">do</span>
+  signal score_changed(new_score : <span class="t">Int32</span>)
+  signal player_died
+<span class="k">end</span>
+
+<span class="c"># Emitter:</span>
+<span class="t">GameEvents</span>.instance.score_changed.emit(<span class="n">100</span>)
+
+<span class="c"># Receiver:</span>
+<span class="t">GameEvents</span>.instance.score_changed.connect <span class="k">do</span> <span class="o">|</span>score<span class="o">|</span>
+  ui_label.text <span class="o">=</span> <span class="s">&quot;Score: </span><span class="i">#{</span>score<span class="i">}</span><span class="s">&quot;</span>
+<span class="k">end</span>
+
+<span class="c"># 3. High-Performance Object Pool</span>
+<span class="k">class</span> <span class="t">Arena</span> <span class="o">&lt;</span> <span class="t">Node2D</span>
+  node_pool bullets : <span class="t">Bullet</span>, capacity: <span class="n">64</span>
+
+  <span class="k">def</span> <span class="m">fire_volley</span>(at_pos : <span class="t">Vector2</span>) : <span class="t">Void</span>
+    bullet <span class="o">=</span> bullets.acquire <span class="k">do</span> <span class="o">|</span>b<span class="o">|</span>
+      b.position <span class="o">=</span> at_pos
+      b.velocity <span class="o">=</span> <span class="t">Vector2</span>.new(<span class="n">500.0</span>, <span class="n">0.0</span>)
+    <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<hr />
+<h2><a id="in-editor-action-driver-selenium-for-godot-editor" class="anchor" href="#in-editor-action-driver-selenium-for-godot-editor">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>In-Editor Action Driver (&quot;Selenium for Godot Editor&quot;)</h2>
+<p>Lapis includes the <strong>Action Driver</strong>, a programmatic UI inspection, automation, and testing framework for the Godot Editor. It provides DOM traversal, synthetic inputs, state preservation across reloads, and Set-of-Marks AI Vision generation:</p>
+<pre><code class="language-crystal">[ Lapis Action Driver ] ──TCP:9095──&gt; [ Godot Editor 4.8 ]
+       │                                     │
+       ├─ click &quot;Build&quot;                      ├─ Finds Control via DOM predicate
+       ├─ type &quot;%SearchEdit&quot; &quot;Player&quot;        ├─ Synthesizes InputEventKey / Mouse
+       ├─ open-scene &quot;res://test.tscn&quot;       ├─ EditorInterface scene dispatch
+       └─ vision --output reports/ai         └─ Generates Set-of-Marks AI Manifest</code></pre>
+<h3><a id="cli-commands" class="anchor" href="#cli-commands">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>CLI Commands:</h3>
+<pre><code class="language-bash"># Click a button in the Godot Editor UI
+lapis driver click &quot;Build&quot;
+
+# Type text into a LineEdit or search filter
+lapis driver type &quot;%FilterEdit&quot; &quot;Player&quot;
+
+# Switch main editor screens (2D, 3D, Script, Crystal)
+lapis driver screen 3D
+
+# Generate Set-of-Marks AI Vision manifest &amp; cropped widget images
+lapis driver vision --output reports/ai_vision
+
+# Dump the live Godot Editor DOM tree hierarchy
+lapis driver dom 8
+
+# Launch interactive Action Driver REPL
+lapis driver repl</code></pre>
+<hr />
+<h2><a id="native-in-editor-radare2-debugger-decompiler" class="anchor" href="#native-in-editor-radare2-debugger-decompiler">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Native In-Editor radare2 Debugger &amp; Decompiler</h2>
+<p>Powered by <code>sol-vin/cradare2</code>, Lapis embeds a native multi-threaded debugger directly inside the Godot Editor:</p>
+<ul>
+<li><strong>Gutter Breakpoint Sync</strong>: Set breakpoints directly in Godot's Script Editor gutter (<code>F9</code>). Breakpoints are synchronized with radare2 via source line matching (<code>dbl</code>) instantly.</li>
+<li><strong>Dedicated In-Editor Tab</strong>: Docked <strong>Crystal Debugger</strong> tab featuring Continue (<code>F5</code>), Step Over (<code>F10</code>), Step Into (<code>F11</code>), Step Out (<code>Shift+F11</code>), call stack frame navigation, and CPU register inspection (<code>RAX</code>, <code>RBX</code>, <code>RIP</code>, <code>RSP</code>).</li>
+<li><strong>Live Pseudo-C Decompiler (<code>pdc</code>)</strong>: Built-in side-by-side view with native pseudo-C (<code>pdc</code>) decompilation and annotated assembly (<code>pdf</code>/<code>pdca</code>) with zero external decompiler dependencies.</li>
+<li><strong>Multiplayer Lockstep Break</strong>: When any peer hits a breakpoint, all other active instances are automatically paused via cooperative interrupt (<code>DebugBreakProcess</code> / <code>SIGINT</code>) to eliminate network heartbeat timeouts (ENet / WebRTC).</li>
+<li><strong>Dead-Pointer Forensics</strong>: Automatically inspects faulting memory addresses, classifies loaded modules, and checks 64-bit ObjectDB IDs to diagnose dead pointers.</li>
+</ul>
+<pre><code class="language-bash"># Launch test project under native radare2 debugger
+lapis run -d
+
+# Launch Godot Editor under native radare2 debugger
+lapis editor -d
+
+# Decompile symbol directly from terminal
+lapis decompile bin/game.dll &quot;*Player*physics_process*&quot; --side-by-side</code></pre>
+<hr />
+<h2><a id="interactive-opal-tui-hub-lapis-cli" class="anchor" href="#interactive-opal-tui-hub-lapis-cli">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Interactive Opal TUI Hub (<code>lapis cli</code>)</h2>
+<p>Lapis includes an interactive full-screen terminal command center powered by <strong>Opal</strong> (<code>sol-vin/opal</code>). Launch it with <code>lapis cli</code> (or <code>lapis -i</code>):</p>
+<pre><code class="language-crystal">┌── Lapis Engine Command Hub (v0.7.0) ────────────────────────── [Godot 4.8-stable] ──┐
+│                                                                                    │
+│   [+] New Project / Addon Wizard      Interactive folder &amp; template scaffold       │
+│   [#] Launch Godot Editor             Persistent launcher with log watching        │
+│   [A] Action Driver Controller        DOM automation REPL &amp; AI vision capturer     │
+│   [B] Packaging &amp; Export Center       Multi-target builds &amp; release packaging      │
+│   [D] Radare2 Native Debugger         Registers, disassembly &amp; hex memory view     │
+│   [L] Diagnostic Log Viewer           Real-time log tailing &amp; channel filters      │
+│   [#] Benchmark Visualizer            Cartesian charts, percentiles &amp; memory delta │
+│   [~] Run Game (Performance Monitor)  Live FPS/memory charts with Ctrl+K stop      │
+│   [?] Test Suites Dashboard           Multi-phase test runner with split-screen    │
+│   [+] Toolchain Doctor                Environment &amp; dependency health check        │
+│   [~] Synchronize Multi-Targets       Sync bridge DLLs and manifests across targets│
+│   [x] Clean Build Artifacts           Prune binaries &amp; unlock shadow DLLs          │
+│   [=] Generate Documentation          Build static offline HTML documentation site │
+│                                                                                    │
+├────────────────────────────────────────────────────────────────────────────────────┤
+│ [↑/↓] Navigate  │  [Enter] Launch  │  [Ctrl+P] Command Palette  │  [Q] Exit        │
+└────────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<p>Press <strong><code>Ctrl+P</code></strong> from any screen to open the global floating <strong>Command Palette</strong> for instant fuzzy search across all 35+ CLI tools and actions.</p>
+<hr />
+<h2><a id="memory-safety-dead-pointer-defense" class="anchor" href="#memory-safety-dead-pointer-defense">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Memory Safety &amp; Dead-Pointer Defense</h2>
+<p>Embedding a garbage-collected language (Crystal Boehm GC) inside a native C++ engine (Godot ObjectDB) introduces a critical hazard: when Godot frees an object (e.g. via <code>queue_free()</code>), standard C-API bindings retain a raw pointer to dead memory. Dereferencing it triggers an unrecoverable <strong>segmentation fault (<code>ACCESS_VIOLATION / SIGSEGV</code>)</strong>.</p>
+<pre><code class="language-crystal">[ <span class="t">Crystal</span> <span class="t">Runtime</span> ]                              [ <span class="t">Godot</span> <span class="t">Engine</span> <span class="o">/</span> <span class="t">GDScript</span> ]
+  enemy <span class="o">=</span> get_node(<span class="s">&quot;Enemy&quot;</span>)
+  enemy.@pointer <span class="o">=</span> <span class="n">0x7FFE_1234</span>  ────────────<span class="o">&gt;</span>     <span class="t">Node</span> instance at <span class="n">0x7FFE_1234</span>
+                                                      │
+                                                      │ <span class="t">GDScript</span>: enemy.queue_free()
+                                                      ▼
+                                                   <span class="t">ObjectDB</span> destroys <span class="t">Node</span> <span class="o">&amp;</span> frees memory!
+                                                   <span class="n">0x7FFE_1234</span> is now <span class="t">DEAD</span> <span class="o">/</span> <span class="t">UNMAPPED</span><span class="o">!</span>
+  enemy.position <span class="o">=</span> <span class="t">Vector3</span>.new(...)
+        │
+        ▼
+  [ <span class="t">Lapis</span> check_alive! ]
+        │
+        ├───── <span class="t">Query</span> <span class="t">ObjectDB</span> <span class="k">for</span> monotonic <span class="n">64</span><span class="o">-</span>bit instance <span class="t">ID</span>: <span class="t">ID</span> is <span class="t">INVALID</span><span class="o">!</span>
+        ├───── <span class="t">Marks</span> wrapper dead (@pointer <span class="o">=</span> null)
+        └───── <span class="t">Raises</span> <span class="t">Godot</span><span class="t">::</span><span class="t">DisposedObjectError</span> (<span class="t">Clean</span>, catchable <span class="t">Crystal</span> exception!)
+               [ <span class="t">ZERO</span> <span class="t">NATIVE</span> <span class="t">CRASHES</span> ]</code></pre>
+<h3><a id="safety-invariants" class="anchor" href="#safety-invariants">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Safety Invariants:</h3>
+<ol>
+<li><strong>Monotonic 64-bit Instance ID Tracking</strong>: Every <code><a href="Godot/Object.html">Godot::Object</a></code> wrapper tracks its engine-assigned ID. Godot's ObjectDB monotonic IDs never collide with recycled heap addresses.</li>
+<li><strong>Pre-Dispatch Liveness Check (<code>#check_alive!</code>)</strong>: Before dispatches or reflection calls, Lapis validates liveness in O(1) time (<code>Bridge.is_instance_valid(instance_id)</code>).</li>
+<li><strong>Graceful <code><a href="DisposedObjectError.html">DisposedObjectError</a></code></strong>: If an object is freed, Lapis marks the pointer null and raises <code><a href="Godot/DisposedObjectError.html">Godot::DisposedObjectError</a></code> instead of crashing.</li>
+<li><strong>Defensive Inspection</strong>: Check <code>node.alive?</code> or <code>node.destroyed?</code> before interacting with transient entities.</li>
+<li><strong>Main-Thread SceneTree Affinity</strong>: Scene graph mutations (<code>add_child</code>, <code>remove_child</code>, <code>queue_free</code>) enforce main-thread execution (<code>assert_main_thread!</code>) with automatic thread-safe deferral (<code>call_deferred</code> / <code>Godot.on_main_thread</code>).</li>
+<li><strong>Dead-Pointer Armor (<code>try?</code> &amp; <code>if_alive</code>)</strong>: Safely invoke methods on nilable or transient objects with <code>@heal_sfx.try?(&amp;.play)</code> or <code>@target.try?(&amp;.take_damage(spell.power))</code>. <code>try?</code> automatically queries Godot's ObjectDB monotonic ID table and returns <code>nil</code> safely if the object was freed or <code>nil</code>, eliminating C#'s <code>.NET ?.</code> <code>ObjectDisposedException</code> trap.</li>
+</ol>
+<hr />
+<h2><a id="performance-benchmarks" class="anchor" href="#performance-benchmarks">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Performance &amp; Benchmarks</h2>
+<p>Lapis features an automated 1-to-1 cross-language benchmark suite comparing native compiled <strong>Crystal (GDExtension)</strong> against <strong>GDScript (Godot 4 Bytecode)</strong>:</p>
+<blockquote>
+<p>📊 <strong>Explore the Live Dashboard</strong>: <a href="https://sol-vin.github.io/lapis/benchmarks.html">https://sol-vin.github.io/lapis/benchmarks.html</a></p>
+</blockquote>
+<table>
+  <thead>
+    <tr>
+      <th align="left">Benchmark Category</th>
+      <th align="left">Included Benchmarks</th>
+      <th align="left">Speedup vs GDScript</th>
+      <th align="left">Key Architectural Advantage</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Algorithmic &amp; Compute</strong></td>
+      <td><code>Matmul</code>, <code>Primes</code>, <code>Brainfuck</code>, <code>Base64</code>, <code>JSON</code>, <code>NBody</code>, <code>BinaryTrees</code>, <code>Mandelbrot</code>, <code>TransformMath</code></td>
+      <td><strong>3.1x – 227.6x faster</strong></td>
+      <td>LLVM <code>-O3</code> auto-vectorization, native unboxed arithmetic, zero Variant boxing.</td>
+    </tr>
+    <tr>
+      <td><strong>Godot Engine Core</strong></td>
+      <td><code>NodeLifecycle</code>, <code>MaterialResources</code>, <code>Signals</code></td>
+      <td><strong>1.1x – 307.7x faster</strong></td>
+      <td>Direct GDExtension C-API dispatch, low GC pause times, fast resource allocation.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="running-benchmarks-locally" class="anchor" href="#running-benchmarks-locally">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Running Benchmarks Locally:</h3>
+<pre><code class="language-bash"># Run all benchmarks and generate HTML/SVG reports
+lapis benchmarks [ITERATIONS=3]
+
+# Run specific categories or filters
+crystal run benchmarks/runner.cr -- -c compute
+crystal run benchmarks/runner.cr -- -c engine
+crystal run benchmarks/runner.cr -- --filter=signals</code></pre>
+<hr />
+<h2><a id="unified-multi-tier-test-suite" class="anchor" href="#unified-multi-tier-test-suite">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Unified Multi-Tier Test Suite</h2>
+<p>Lapis enforces quality through an automated test harness covering language bindings, in-editor tool execution, and standalone runtimes:</p>
+<ol>
+<li><strong>Engine Core Specs (<code>spec/</code>)</strong>: Headless unit specs covering GC object retention, dynamic scaling, Variant type round-trips, and Vector math (<code>spec/core_spec.cr</code>, <code>spec/math_spec.cr</code>, <code>spec/safety_spec.cr</code>).</li>
+<li><strong>Lapis CLI Specs (<code>tools/lapis/spec/</code>)</strong>: CLI argument parsing, standalone execution, and packaging tests (<code>tools/lapis/spec/cli_spec.cr</code>).</li>
+<li><strong>85+ Modular Runtime Suites (<code>spec/suites/</code>)</strong>: Comprehensive engine verification covering 2D/3D nodes, navigation, physics, multiplayer, shaders, audio servers, FSM, and memory lifecycle.</li>
+<li><strong>Quantitative Zero-Leak Verification</strong>: <code>Lapis::Test.assert_no_leak</code> leverages Godot's <code>Performance</code> monitors (<code>OBJECT_COUNT</code>, <code>OBJECT_NODE_COUNT</code>, <code>MEMORY_STATIC</code>) and Crystal's <code>GC.collect</code> to mathematically verify zero object or memory leaks.</li>
+</ol>
+<pre><code class="language-bash"># Run the complete test suite (interactive TUI or streaming)
+make test
+lapis test
+
+# Run headless specs only
+make spec</code></pre>
+<hr />
+<h2><a id="lapis-cli-toolchain-reference" class="anchor" href="#lapis-cli-toolchain-reference">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Lapis CLI Toolchain Reference</h2>
+<p>The <code>lapis</code> CLI (<code>bin/lapis</code> / <code>bin/lapis.exe</code>) provides a unified developer toolchain:</p>
+<table>
+  <thead>
+    <tr>
+      <th align="left">Command</th>
+      <th align="left">Category</th>
+      <th align="left">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>lapis cli</code> (or <code>lapis -i</code>)</td>
+      <td>Interactive Hub</td>
+      <td>Launches the 14-workspace Opal TUI dashboard with floating Command Palette (<code>Ctrl+P</code>).</td>
+    </tr>
+    <tr>
+      <td><code>lapis driver [cmd]</code></td>
+      <td>Editor Automation</td>
+      <td>In-Editor Action Driver controller, interactive REPL, and Set-of-Marks AI Vision generation.</td>
+    </tr>
+    <tr>
+      <td><code>lapis doctor</code></td>
+      <td>Diagnostics</td>
+      <td>Diagnoses environment health (Crystal, Godot, C++ compiler, radare2, packaging dependencies).</td>
+    </tr>
+    <tr>
+      <td><code>lapis build [target]</code></td>
+      <td>Build &amp; Sync</td>
+      <td>Compiles Crystal targets (<code>game</code>, <code>plugin</code>, <code>tests</code>, <code>bench</code>) with automatic flag resolution.</td>
+    </tr>
+    <tr>
+      <td><code>lapis sync</code></td>
+      <td>Build &amp; Sync</td>
+      <td>Synchronizes compiled binaries, runtime DLLs (GC, iconv, PCRE2, LibGodot), and manifests across targets.</td>
+    </tr>
+    <tr>
+      <td><code>lapis editor</code></td>
+      <td>Editor Launcher</td>
+      <td>Launches Godot Editor with log monitoring, build hooks, and radare2 debugger support.</td>
+    </tr>
+    <tr>
+      <td><code>lapis run</code></td>
+      <td>Runner</td>
+      <td>Runs Godot project standalone with live FPS and memory metrics.</td>
+    </tr>
+    <tr>
+      <td><code>lapis test [options]</code></td>
+      <td>Testing</td>
+      <td>Unified multi-tier test runner with interactive TUI or non-TTY streaming logs.</td>
+    </tr>
+    <tr>
+      <td><code>lapis new &lt;game|addon|example&gt; [name]</code></td>
+      <td>Scaffolding</td>
+      <td>Scaffolds a new game, redistributable GDExtension addon, or showcase example from templates.</td>
+    </tr>
+    <tr>
+      <td><code>lapis init [path]</code></td>
+      <td>Project Management</td>
+      <td>Initializes Crystal/Lapis integration into an existing Godot project.</td>
+    </tr>
+    <tr>
+      <td><code>lapis bind &lt;engine|project&gt;</code></td>
+      <td>Code Generation</td>
+      <td>Generates typed Crystal API bindings for Godot classes or custom GDScript project nodes.</td>
+    </tr>
+    <tr>
+      <td><code>lapis package [target]</code></td>
+      <td>Packaging</td>
+      <td>Packages playable standalone game executables or distribution zip archives.</td>
+    </tr>
+    <tr>
+      <td><code>lapis decompile &lt;bin&gt; &lt;sym&gt;</code></td>
+      <td>Debugging</td>
+      <td>Decompiles functions to pseudo-C (<code>pdc</code>) or disassembles binary using native radare2.</td>
+    </tr>
+    <tr>
+      <td><code>lapis analyze &lt;bin&gt;</code></td>
+      <td>Debugging</td>
+      <td>Performs deep static and dynamic radare2 binary and security analysis.</td>
+    </tr>
+    <tr>
+      <td><code>lapis log [options]</code></td>
+      <td>Logging</td>
+      <td>Views, tails, searches, exports, and filters diagnostic logs.</td>
+    </tr>
+    <tr>
+      <td><code>lapis shard &lt;cmd&gt;</code></td>
+      <td>Dependencies</td>
+      <td>Manages Crystal shard dependencies in the Godot project (list, install, uninstall, prune).</td>
+    </tr>
+    <tr>
+      <td><code>lapis addon &lt;cmd&gt;</code></td>
+      <td>Dependencies</td>
+      <td>Installs, uninstalls, or manages Godot GDExtension addons.</td>
+    </tr>
+    <tr>
+      <td><code>lapis ide [editor]</code></td>
+      <td>Tooling</td>
+      <td>Configures VS Code, Cursor, Zed, or Neovim with Crystalline LSP and radare2 debugging.</td>
+    </tr>
+    <tr>
+      <td><code>lapis template &lt;cmd&gt;</code></td>
+      <td>Templates</td>
+      <td>Manages global project templates (save, list, remove, clean, export, import).</td>
+    </tr>
+    <tr>
+      <td><code>lapis clean [options]</code></td>
+      <td>Maintenance</td>
+      <td>Prunes compiled binaries, intermediate objects, and shadow DLLs.</td>
+    </tr>
+    <tr>
+      <td><code>lapis docs</code></td>
+      <td>Documentation</td>
+      <td>Generates offline HTML API documentation via <code>crystal docs</code>.</td>
+    </tr>
+    <tr>
+      <td><code>lapis setup</code></td>
+      <td>Setup</td>
+      <td>Downloads and configures targeted Godot engine binary and dumps GDExtension API.</td>
+    </tr>
+    <tr>
+      <td><code>lapis install</code></td>
+      <td>System</td>
+      <td>Installs Lapis CLI globally into system/user <code>PATH</code>.</td>
+    </tr>
+  </tbody>
+</table>
+<hr />
+<h2><a id="comprehensive-in-code-documentation-lapisdocs" class="anchor" href="#comprehensive-in-code-documentation-lapisdocs">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Comprehensive In-Code Documentation (<code><a href="Lapis/Docs.html">Lapis::Docs</a></code>)</h2>
+<p>Lapis includes an extensive 10-track technical documentation system compiled directly into the code via <strong>Jasper</strong> (<code>sol-vin/jasper</code>):</p>
+<table>
+  <thead>
+    <tr>
+      <th align="left">Learning Track</th>
+      <th align="left">Submodule</th>
+      <th align="left">Topics Covered</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Getting Started</strong></td>
+      <td><code>Docs::A_GETTING_STARTED</code></td>
+      <td>Installation, source compilation, First Game Tutorial (Zero to Hero), Crystal syntax for Godot.</td>
+    </tr>
+    <tr>
+      <td><strong>2. CLI &amp; Toolchain</strong></td>
+      <td><code>Docs::B_LAPIS_CLI_AND_TOOLCHAIN</code></td>
+      <td>CLI architecture, doctor diagnostics, scaffolding, build &amp; sync, testing, clean, addons, shards, IDE.</td>
+    </tr>
+    <tr>
+      <td><strong>3. Gameplay DSL</strong></td>
+      <td><code>Docs::C_GAMEPLAY_AND_DECLARATIVE_DSL</code></td>
+      <td>Node DSL, exports, signals, input, scene tree, mixins (<code>gmodule</code>), multiplayer, GDScript migration.</td>
+    </tr>
+    <tr>
+      <td><strong>4. Concurrency &amp; Fibers</strong></td>
+      <td><code>Docs::D_CONCURRENCY_AND_FIBERS</code></td>
+      <td>Fibers, cooperative signal awaiting, OS background threads, actor channels, main thread dispatch.</td>
+    </tr>
+    <tr>
+      <td><strong>5. Memory Safety</strong></td>
+      <td><code>Docs::E_MEMORY_SAFETY_AND_ENGINE_INTERNALS</code></td>
+      <td>Godot ObjectDB monotonic IDs, dead-pointer defense, Boehm GC vs Godot reference counting.</td>
+    </tr>
+    <tr>
+      <td><strong>6. Scripting &amp; Interop</strong></td>
+      <td><code>Docs::F_SCRIPTING_AND_INTEROPERABILITY</code></td>
+      <td>First-class <code>.cr</code> script editing in Godot, GDScript bindings, compile-time doc comment harvesting.</td>
+    </tr>
+    <tr>
+      <td><strong>7. Debugging &amp; Diagnostics</strong></td>
+      <td><code>Docs::G_DEBUGGING_AND_DIAGNOSTICS</code></td>
+      <td>Native radare2 debugging, gutter breakpoints, pseudo-C decompilation, crash forensics, watchpoints.</td>
+    </tr>
+    <tr>
+      <td><strong>8. Testing &amp; Benchmarks</strong></td>
+      <td><code>Docs::H_TESTING_AND_BENCHMARKS</code></td>
+      <td>Testing framework, zero memory leak validation, performance profiling, benchmark architecture.</td>
+    </tr>
+    <tr>
+      <td><strong>9. Architecture &amp; Extensions</strong></td>
+      <td><code>Docs::I_ARCHITECTURE_AND_EXTENSIONS</code></td>
+      <td>Dual-paradigm execution model, C++ loader bridge, multi-addon isolation, engine upgrade guide.</td>
+    </tr>
+    <tr>
+      <td><strong>10. Modern CLI &amp; TUI</strong></td>
+      <td><code>Docs::J_MODERN_CLI_AND_TUI</code></td>
+      <td>Interactive terminal command center, Opal TUI hub, differential cell rendering, domain workspaces.</td>
+    </tr>
+  </tbody>
+</table>
+<p>Build and view documentation locally:</p>
+<pre><code class="language-bash">make docs
+# Open docs/index.html in your browser</code></pre>
+<hr />
+<h2><a id="prerequisites-installation" class="anchor" href="#prerequisites-installation">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Prerequisites &amp; Installation</h2>
+<h3><a id="system-dependencies" class="anchor" href="#system-dependencies">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>System Dependencies</h3>
+<ul>
+<li>**Crystal Compiler &amp; Linker**: **Embedded out-of-the-box** (`liblapis_compiler` ships LLVM 24 `X86`/`AArch64`/`WebAssembly`, compressed stdlib VFS, and in-process LLD — no external `crystal` or `make` installation required; standalone Crystal 1.22.3+ is only needed when building Lapis itself from source)</li>
+<li><strong>Godot Engine</strong>: 4.8-stable+ (Standard build, 64-bit)</li>
+<li><strong>radare2</strong>: 5.8+ (optional; recommended for native debugger, disassembler, and <code>pdc</code> decompiler)</li>
+<li><strong>System Linker Libraries</strong>: MSVC C++ Build Tools / Windows SDK on Windows (for Windows system <code>.lib</code> files); <code>libc6</code> &amp; `libstdc++6` on Linux; Xcode Command Line Tools on macOS</li>
+<li><strong>Git</strong>: Recommended for external shard fetching &amp; version control</li>
+</ul>
+<h3><a id="optional-companion-tools-by-platform" class="anchor" href="#optional-companion-tools-by-platform">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Optional Companion Tools by Platform</h3>
+<table>
+  <thead>
+    <tr>
+      <th align="left">Platform</th>
+      <th align="left">One-Liner Command for Companion Tools</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Windows (Scoop)</strong></td>
+      <td><code>scoop install radare2 git</code></td>
+    </tr>
+    <tr>
+      <td><strong>Windows (Winget)</strong></td>
+      <td><code>winget install Microsoft.VisualStudio.2022.BuildTools radare2.radare2 Git.Git</code></td>
+    </tr>
+    <tr>
+      <td><strong>Ubuntu / Debian</strong></td>
+      <td><code>sudo apt update &amp;&amp; sudo apt install -y radare2 git</code></td>
+    </tr>
+    <tr>
+      <td><strong>Arch Linux</strong></td>
+      <td><code>sudo pacman -S radare2 git</code></td>
+    </tr>
+    <tr>
+      <td><strong>macOS (Homebrew)</strong></td>
+      <td><code>brew install radare2 git</code></td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="official-installers" class="anchor" href="#official-installers">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Official Installers</h3>
+<ul>
+<li><strong>Windows Installer (<code>lapis-setup-windows-x86_64.exe</code>)</strong>: Installs <code>lapis.exe</code>, the self-contained <code>lapis_compiler.dll</code> embedded compiler, <code>crystal_bridge.dll</code>, <code>plugin.dll</code>, Windows runtime <code>.lib</code> archives, and <code>addons/crystal_integration</code>, and configures user <code>PATH</code> — zero external Crystal or GNU Make dependency.</li>
+<li><strong>Debian Package (<code>lapis_amd64.deb</code>)</strong>: Installs Lapis and <code>liblapis_compiler.so</code> globally with minimal system dependencies (<code>Depends: libc6, libstdc++6, zlib1g</code>) — zero external Crystal or GNU Make dependency.</li>
+</ul>
+<h3><a id="adding-to-an-existing-project-shard.yml" class="anchor" href="#adding-to-an-existing-project-shard.yml">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Adding to an Existing Project (<code>shard.yml</code>):</h3>
+<pre><code class="language-yaml">dependencies:
+  lapis:
+    github: sol-vin/lapis
+    branch: 4.8-stable</code></pre>
+<p>Run <code>shards install</code> to install dependencies.</p>
+<hr />
+<h2><a id="repository-structure" class="anchor" href="#repository-structure">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Repository Structure</h2>
+<pre><code class="language-crystal">lapis<span class="o">/</span>
+├── src<span class="o">/</span>                          <span class="c"># Reusable Lapis library &amp; root host application</span>
+│   ├── libgodot.cr               <span class="c"># Library root entry point (require &quot;libgodot&quot;)</span>
+│   ├── lapis.cr                  <span class="c"># Lapis prelude &amp; engine extensions</span>
+│   ├── main.cr                   <span class="c"># Root host game entry point &amp; test runner panel</span>
+│   ├── bridge<span class="o">/</span>crystal_bridge.cpp <span class="c"># C++ GDExtension loader bridge</span>
+│   └── libgodot<span class="o">/</span>                 <span class="c"># Core engine C-API, macros, and generated bindings</span>
+├── tools<span class="o">/</span>                        <span class="c"># Built-in CLI toolchain</span>
+│   └── lapis<span class="o">/</span>                    <span class="c"># Compiled native CLI (bin/lapis)</span>
+├── spec<span class="o">/</span>                         <span class="c"># Unified Crystal specifications &amp; test suites</span>
+│   ├── spec_helper.cr            <span class="c"># Common spec helper and test nodes</span>
+│   ├── editor_driver_spec.cr     <span class="c"># In-editor @tool and runtime tests via EditorDriver</span>
+│   ├── suites<span class="o">/</span>                   <span class="c"># 85+ modular engine test suites</span>
+│   └── fixtures<span class="o">/</span>                 <span class="c"># Spec test targets &amp; fixtures</span>
+├── scenes<span class="o">/</span>                       <span class="c"># Root Godot host project scenes (main_test_runner.tscn, etc.)</span>
+├── scripts<span class="o">/</span>                      <span class="c"># GDScript test fixtures and interop nodes</span>
+├── project.godot                 <span class="c"># Root Godot host project configuration</span>
+├── addons<span class="o">/</span>                       <span class="c"># GDExtensions &amp; Editor Plugins</span>
+│   ├── crystal_integration<span class="o">/</span>      <span class="c"># Official GDExtension manifest &amp; editor build hook</span>
+│   └── dummy_<span class="o">*</span><span class="o">/</span>                  <span class="c"># Isolated test addons for multi-addon stress tests</span>
+├── examples<span class="o">/</span>                     <span class="c"># Independent consumer showcase examples</span>
+├── template<span class="o">/</span>                     <span class="c"># Clean starter template for new games</span>
+├── template<span class="o">-</span>addon<span class="o">/</span>               <span class="c"># Starter template for redistributable addons</span>
+├── bin<span class="o">/</span>                          <span class="c"># Output binaries, bridge DLL, and dependencies</span>
+└── <span class="t">AGENTS</span>.md                     <span class="c"># Agent development guidelines</span></code></pre>
+<hr />
+<h2><a id="license" class="anchor" href="#license">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>License</h2>
+<p>Distributed under the MIT License. Copyright (c) 2026 Ian and contributors.</p>
+</div>
+</body>
+</html>

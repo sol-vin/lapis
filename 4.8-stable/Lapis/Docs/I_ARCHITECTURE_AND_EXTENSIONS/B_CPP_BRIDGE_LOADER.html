@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::I_ARCHITECTURE_AND_EXTENSIONS::B_CPP_BRIDGE_LOADER - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>I_ARCHITECTURE_AND_EXTENSIONS::<wbr>B_CPP_BRIDGE_LOADER
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="native-c-loader-bridge-architecture" class="anchor" href="#native-c-loader-bridge-architecture">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Native C++ Loader Bridge Architecture</h1>
+<p>Technical analysis of <code>src/bridge/crystal_bridge.cpp</code>, resolving Godot GDExtension interface
+tables and bridging them across flat C-ABI boundaries into Crystal.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Bridge Responsibilities</strong></td>
+      <td><code>.topic_00_bridge_responsibilities</code></td>
+      <td>GC initialization, C-ABI flattening, ClassDB dispatch, and crash isolation.</td>
+    </tr>
+    <tr>
+      <td><strong>The BridgeAPI Function Pointer Table</strong></td>
+      <td><code>.topic_01_function_pointer_table</code></td>
+      <td>How Crystal receives direct Godot engine entry points.</td>
+    </tr>
+    <tr>
+      <td><strong>Zero-Copy Video & Image Buffer Blitting</strong></td>
+      <td><code>.topic_02_zero_copy_image_buffers</code></td>
+      <td>High-performance direct memory transfer between raw pointers and Godot Image.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Bridge Source</strong>: <code>src/bridge/crystal_bridge.cpp</code></li>
+<li><strong>Module Loader</strong>: <code>src/bridge/module_loader.hpp</code></li>
+<li><strong>GDExtension API</strong>: <code>src/bridge/gdextension_api.hpp</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/i_architecture_and_extensions/b_cpp_bridge_loader.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_bridge_responsibilities%3ANil-class-method" class="signature"><strong>.topic_00_bridge_responsibilities</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Bridge Responsibilities</strong>: GC initialization, C-ABI flattening, ClassDB dispatch, and crash isolation.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_function_pointer_table%3ANil-class-method" class="signature"><strong>.topic_01_function_pointer_table</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>The BridgeAPI Function Pointer Table</strong>: How Crystal receives direct Godot engine entry points.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_zero_copy_image_buffers%3ANil-class-method" class="signature"><strong>.topic_02_zero_copy_image_buffers</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Zero-Copy Video &amp; Image Buffer Blitting</strong>: High-performance direct memory transfer between raw pointers and Godot Image.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_bridge_responsibilities:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_bridge_responsibilities</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_bridge_responsibilities%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Bridge Responsibilities</strong>: GC initialization, C-ABI flattening, ClassDB dispatch, and crash isolation.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Boehm GC initialization (GC_init) before any Crystal code runs</li>
+<li>Flattens Godot's C++ virtual dispatches into direct C function pointers</li>
+<li>Tracks loaded modules and handles shadow DLL lifecycle</li>
+<li>Guards entry points against concurrent re-initialization</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_function_pointer_table:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_function_pointer_table</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_function_pointer_table%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>The BridgeAPI Function Pointer Table</strong>: How Crystal receives direct Godot engine entry points.</p>
+<p>During initialization, <code>crystal_bridge.cpp</code> populates a flat <code>BridgeAPI</code> structure containing direct function pointers to Godot engine entry points:</p>
+<ul>
+<li><code>gd_classdb_register_extension_class</code></li>
+<li><code>gd_classdb_register_extension_class_method</code></li>
+<li><code>gd_classdb_register_extension_class_property</code></li>
+<li><code>gd_classdb_register_extension_class_signal</code></li>
+<li><code>gd_variant_get_ptr_utility_function</code></li>
+</ul>
+<p>When <code>crystal_godot_init(&amp;g_bridge_api)</code> is called, Crystal stores these function pointers in <code><a href="../../../Godot/Bridge.html">Godot::Bridge</a></code>, bypassing all C++ ABI name mangling and calling engine routines at raw C speed!</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_zero_copy_image_buffers:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_zero_copy_image_buffers</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_zero_copy_image_buffers%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Zero-Copy Video &amp; Image Buffer Blitting</strong>: High-performance direct memory transfer between raw pointers and Godot Image.</p>
+<p>To enable 30-60 FPS video decoders (LibVLC in Emerald), camera feeds, and procedural textures without memory allocation bottlenecks, <code>crystal_bridge</code> provides dedicated fast-path buffer operations:</p>
+<ul>
+<li><code>bridge_image_update_buffer</code>: Stack-allocates a 16-byte <code><a href="../../../Godot/PackedByteArray.html">PackedByteArray</a></code>, resizes it, copies pixels directly via <code>gd_packed_byte_array_operator_index</code>, and updates <code><a href="../../../Godot/Image.html">Image</a>::set_data</code> in a single native step.</li>
+<li><code>bridge_image_copy_to_buffer</code>: Reads back native <code><a href="../../../Godot/Image.html">Image</a>::get_data</code> memory directly into a destination buffer without allocating intermediate objects.</li>
+<li><code>packed_byte_array_operator_index</code>: Direct pointer indexing into native Godot byte arrays.</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

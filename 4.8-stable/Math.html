@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Math - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Math"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Math
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="extended-modules" class="anchor" href="#extended-modules">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Extended Modules
+  </h2>
+  <ul class="other-types-list">
+    
+      <li class="other-type"><a href="Math.html">Math</a></li>
+    
+  </ul>
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/types/math.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#clamp%28val%3AFloat32%2Cmin_val%3AFloat32%2Cmax_val%3AFloat32%29%3AFloat32-class-method" class="signature"><strong>.clamp</strong>(val : Float32, min_val : Float32, max_val : Float32) : Float32</a>
+        
+          <div class="summary"><p>Clamps a value between min and max.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clamp%28val%3AFloat64%2Cmin_val%3AFloat64%2Cmax_val%3AFloat64%29%3AFloat64-class-method" class="signature"><strong>.clamp</strong>(val : Float64, min_val : Float64, max_val : Float64) : Float64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#deg_to_rad%28deg%3ANumber%29%3AFloat64-class-method" class="signature"><strong>.deg_to_rad</strong>(deg : Number) : Float64</a>
+        
+          <div class="summary"><p>Converts degrees to radians.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_equal_approx%28a%3AFloat64%2Cb%3AFloat64%2Ctolerance%3AFloat64%3D0.00001%29%3ABool-class-method" class="signature"><strong>.is_equal_approx</strong>(a : Float64, b : Float64, tolerance : Float64 = <span class="n">0.00001</span>) : Bool</a>
+        
+          <div class="summary"><p>Returns true if two floating point values are approximately equal within tolerance.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_zero_approx%28a%3AFloat64%2Ctolerance%3AFloat64%3D0.00001%29%3ABool-class-method" class="signature"><strong>.is_zero_approx</strong>(a : Float64, tolerance : Float64 = <span class="n">0.00001</span>) : Bool</a>
+        
+          <div class="summary"><p>Returns true if a floating point value is approximately zero within tolerance.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#lerp%28from%3AFloat32%2Cto%3AFloat32%2Cweight%3AFloat32%29%3AFloat32-class-method" class="signature"><strong>.lerp</strong>(from : Float32, to : Float32, weight : Float32) : Float32</a>
+        
+          <div class="summary"><p>Linearly interpolates between from and to by weight.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#lerp%28from%3AFloat64%2Cto%3AFloat64%2Cweight%3AFloat64%29%3AFloat64-class-method" class="signature"><strong>.lerp</strong>(from : Float64, to : Float64, weight : Float64) : Float64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#max%28a%3AFloat64%2Cb%3AFloat32%29%3AFloat64-class-method" class="signature"><strong>.max</strong>(a : Float64, b : Float32) : Float64</a>
+        
+          <div class="summary"><p>Mixed Float32 / Float64 min and max overloads to prevent Float32 | Float64 union inference</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#max%28a%3AFloat32%2Cb%3AFloat64%29%3AFloat64-class-method" class="signature"><strong>.max</strong>(a : Float32, b : Float64) : Float64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#min%28a%3AFloat64%2Cb%3AFloat32%29%3AFloat64-class-method" class="signature"><strong>.min</strong>(a : Float64, b : Float32) : Float64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#min%28a%3AFloat32%2Cb%3AFloat64%29%3AFloat64-class-method" class="signature"><strong>.min</strong>(a : Float32, b : Float64) : Float64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#move_toward%28from%3AFloat32%2Cto%3AFloat32%2Cdelta%3AFloat32%29%3AFloat32-class-method" class="signature"><strong>.move_toward</strong>(from : Float32, to : Float32, delta : Float32) : Float32</a>
+        
+          <div class="summary"><p>Moves <code>from</code> toward <code>to</code> by the given <code>delta</code> amount, never exceeding <code>to</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#move_toward%28from%3AFloat64%2Cto%3AFloat64%2Cdelta%3AFloat64%29%3AFloat64-class-method" class="signature"><strong>.move_toward</strong>(from : Float64, to : Float64, delta : Float64) : Float64</a>
+        
+          <div class="summary"><p>Moves <code>from</code> toward <code>to</code> by the given <code>delta</code> amount with 64-bit precision, never exceeding <code>to</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#rad_to_deg%28rad%3ANumber%29%3AFloat64-class-method" class="signature"><strong>.rad_to_deg</strong>(rad : Number) : Float64</a>
+        
+          <div class="summary"><p>Converts radians to degrees.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#snapped%28val%3AFloat64%2Cstep%3AFloat64%29%3AFloat64-class-method" class="signature"><strong>.snapped</strong>(val : Float64, step : Float64) : Float64</a>
+        
+          <div class="summary"><p>Snaps a floating point value to the nearest multiple of step.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#wrapf%28value%3AFloat64%2Cmin_val%3AFloat64%2Cmax_val%3AFloat64%29%3AFloat64-class-method" class="signature"><strong>.wrapf</strong>(value : Float64, min_val : Float64, max_val : Float64) : Float64</a>
+        
+          <div class="summary"><p>Wraps a floating point number between min and max.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="clamp(val:Float32,min_val:Float32,max_val:Float32):Float32-class-method">
+      <div class="signature">
+        
+        def self.<strong>clamp</strong>(val : <a href="Float32.html">Float32</a>, min_val : <a href="Float32.html">Float32</a>, max_val : <a href="Float32.html">Float32</a>) : <a href="Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#clamp%28val%3AFloat32%2Cmin_val%3AFloat32%2Cmax_val%3AFloat32%29%3AFloat32-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Clamps a value between min and max.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clamp(val:Float64,min_val:Float64,max_val:Float64):Float64-class-method">
+      <div class="signature">
+        
+        def self.<strong>clamp</strong>(val : <a href="Float64.html">Float64</a>, min_val : <a href="Float64.html">Float64</a>, max_val : <a href="Float64.html">Float64</a>) : <a href="Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#clamp%28val%3AFloat64%2Cmin_val%3AFloat64%2Cmax_val%3AFloat64%29%3AFloat64-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="deg_to_rad(deg:Number):Float64-class-method">
+      <div class="signature">
+        
+        def self.<strong>deg_to_rad</strong>(deg : <a href="Number.html">Number</a>) : <a href="Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#deg_to_rad%28deg%3ANumber%29%3AFloat64-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Converts degrees to radians.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_equal_approx(a:Float64,b:Float64,tolerance:Float64=0.00001):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_equal_approx</strong>(a : <a href="Float64.html">Float64</a>, b : <a href="Float64.html">Float64</a>, tolerance : <a href="Float64.html">Float64</a> = <span class="n">0.00001</span>) : Bool
+
+        <a class="method-permalink" href="#is_equal_approx%28a%3AFloat64%2Cb%3AFloat64%2Ctolerance%3AFloat64%3D0.00001%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if two floating point values are approximately equal within tolerance.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_zero_approx(a:Float64,tolerance:Float64=0.00001):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_zero_approx</strong>(a : <a href="Float64.html">Float64</a>, tolerance : <a href="Float64.html">Float64</a> = <span class="n">0.00001</span>) : Bool
+
+        <a class="method-permalink" href="#is_zero_approx%28a%3AFloat64%2Ctolerance%3AFloat64%3D0.00001%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if a floating point value is approximately zero within tolerance.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="lerp(from:Float32,to:Float32,weight:Float32):Float32-class-method">
+      <div class="signature">
+        
+        def self.<strong>lerp</strong>(from : <a href="Float32.html">Float32</a>, to : <a href="Float32.html">Float32</a>, weight : <a href="Float32.html">Float32</a>) : <a href="Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#lerp%28from%3AFloat32%2Cto%3AFloat32%2Cweight%3AFloat32%29%3AFloat32-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Linearly interpolates between from and to by weight.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="lerp(from:Float64,to:Float64,weight:Float64):Float64-class-method">
+      <div class="signature">
+        
+        def self.<strong>lerp</strong>(from : <a href="Float64.html">Float64</a>, to : <a href="Float64.html">Float64</a>, weight : <a href="Float64.html">Float64</a>) : <a href="Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#lerp%28from%3AFloat64%2Cto%3AFloat64%2Cweight%3AFloat64%29%3AFloat64-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="max(a:Float64,b:Float32):Float64-class-method">
+      <div class="signature">
+        
+        def self.<strong>max</strong>(a : <a href="Float64.html">Float64</a>, b : <a href="Float32.html">Float32</a>) : <a href="Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#max%28a%3AFloat64%2Cb%3AFloat32%29%3AFloat64-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Mixed Float32 / Float64 min and max overloads to prevent Float32 | Float64 union inference</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="max(a:Float32,b:Float64):Float64-class-method">
+      <div class="signature">
+        
+        def self.<strong>max</strong>(a : <a href="Float32.html">Float32</a>, b : <a href="Float64.html">Float64</a>) : <a href="Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#max%28a%3AFloat32%2Cb%3AFloat64%29%3AFloat64-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="min(a:Float64,b:Float32):Float64-class-method">
+      <div class="signature">
+        
+        def self.<strong>min</strong>(a : <a href="Float64.html">Float64</a>, b : <a href="Float32.html">Float32</a>) : <a href="Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#min%28a%3AFloat64%2Cb%3AFloat32%29%3AFloat64-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="min(a:Float32,b:Float64):Float64-class-method">
+      <div class="signature">
+        
+        def self.<strong>min</strong>(a : <a href="Float32.html">Float32</a>, b : <a href="Float64.html">Float64</a>) : <a href="Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#min%28a%3AFloat32%2Cb%3AFloat64%29%3AFloat64-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="move_toward(from:Float32,to:Float32,delta:Float32):Float32-class-method">
+      <div class="signature">
+        
+        def self.<strong>move_toward</strong>(from : <a href="Float32.html">Float32</a>, to : <a href="Float32.html">Float32</a>, delta : <a href="Float32.html">Float32</a>) : <a href="Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#move_toward%28from%3AFloat32%2Cto%3AFloat32%2Cdelta%3AFloat32%29%3AFloat32-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Moves <code>from</code> toward <code>to</code> by the given <code>delta</code> amount, never exceeding <code>to</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="move_toward(from:Float64,to:Float64,delta:Float64):Float64-class-method">
+      <div class="signature">
+        
+        def self.<strong>move_toward</strong>(from : <a href="Float64.html">Float64</a>, to : <a href="Float64.html">Float64</a>, delta : <a href="Float64.html">Float64</a>) : <a href="Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#move_toward%28from%3AFloat64%2Cto%3AFloat64%2Cdelta%3AFloat64%29%3AFloat64-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Moves <code>from</code> toward <code>to</code> by the given <code>delta</code> amount with 64-bit precision, never exceeding <code>to</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="rad_to_deg(rad:Number):Float64-class-method">
+      <div class="signature">
+        
+        def self.<strong>rad_to_deg</strong>(rad : <a href="Number.html">Number</a>) : <a href="Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#rad_to_deg%28rad%3ANumber%29%3AFloat64-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Converts radians to degrees.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="snapped(val:Float64,step:Float64):Float64-class-method">
+      <div class="signature">
+        
+        def self.<strong>snapped</strong>(val : <a href="Float64.html">Float64</a>, step : <a href="Float64.html">Float64</a>) : <a href="Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#snapped%28val%3AFloat64%2Cstep%3AFloat64%29%3AFloat64-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Snaps a floating point value to the nearest multiple of step.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="wrapf(value:Float64,min_val:Float64,max_val:Float64):Float64-class-method">
+      <div class="signature">
+        
+        def self.<strong>wrapf</strong>(value : <a href="Float64.html">Float64</a>, min_val : <a href="Float64.html">Float64</a>, max_val : <a href="Float64.html">Float64</a>) : <a href="Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#wrapf%28value%3AFloat64%2Cmin_val%3AFloat64%2Cmax_val%3AFloat64%29%3AFloat64-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Wraps a floating point number between min and max.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

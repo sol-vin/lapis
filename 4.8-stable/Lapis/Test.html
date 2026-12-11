@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Test - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Test
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="extended-modules" class="anchor" href="#extended-modules">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Extended Modules
+  </h2>
+  <ul class="other-types-list">
+    
+      <li class="other-type"><a href="../Lapis/Test.html">Lapis::Test</a></li>
+    
+  </ul>
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/testing.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/cold_boot_context.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/errors.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/input_sender.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/junit_exporter.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/registry.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/scenario_step_context.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/signal_spy.cr
+    
+    <br/>
+  
+    
+      libgodot/testing/test_case.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#autofree_objects-class-method" class="signature"><strong>.autofree_objects</strong></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#autoqfree_nodes-class-method" class="signature"><strong>.autoqfree_nodes</strong></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tracked_nodes-class-method" class="signature"><strong>.tracked_nodes</strong></a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#add_child_autofree%28parent%3AGodot%3A%3ANode%2Cchild%3AT%29%3ATforallT-instance-method" class="signature"><strong>#add_child_autofree</strong>(parent : Godot::Node, child : T) : T forall T</a>
+        
+          <div class="summary"><p>Adds a child node to the parent and registers it for automatic queue_free</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#add_child_autofree%28child%3AT%29%3ATforallT-instance-method" class="signature"><strong>#add_child_autofree</strong>(child : T) : T forall T</a>
+        
+          <div class="summary"><p>Overload when called in test_suite where single argument node is registered</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_alive%28object%3AGodot%3A%3AObject%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_alive</strong>(object : Godot::Object, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that the Godot object is alive in ObjectDB and has not been destroyed</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_approx%28actual%3ANumber%2Cexpected%3ANumber%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_approx</strong>(actual : Number, expected : Number, delta : Number = <span class="n">0.001</span>, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Alias for <code><a href="../Lapis/Test.html#assert_in_delta%28actual%3ANumber%2Cexpected%3ANumber%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#assert_in_delta</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_approx_eq%28actual%3AFloat32%7CFloat64%2Cexpected%3AFloat32%7CFloat64%2Cepsilon%3AFloat64%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_approx_eq</strong>(actual : Float32 | Float64, expected : Float32 | Float64, epsilon : Float64 = <span class="n">0.001</span>, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that two floating-point values are approximately equal within a tolerance epsilon</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_between%28actual%3ANumber%2Cmin%3ANumber%2Cmax%3ANumber%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_between</strong>(actual : Number, min : Number, max : Number, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a numeric value falls within the inclusive range [min, max]</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_bytes_per_iteration%28max_rate%3AFloat64%7CNumber%2Cname%3AString%3D%22Operation%22%2Citerations%3AInt32%3D1000%2Cwarmup%3AInt32%3D10%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29%3ALapis%3A%3AProfiler%3A%3AAllocationReport-instance-method" class="signature"><strong>#assert_bytes_per_iteration</strong>(max_rate : Float64 | Number, name : String = <span class="s">&quot;Operation&quot;</span>, iterations : Int32 = <span class="n">1000</span>, warmup : Int32 = <span class="n">10</span>, file : String = __FILE__, line : Int32 = __LINE__, &) : Lapis::Profiler::AllocationReport</a>
+        
+          <div class="summary"><p>Asserts that the average allocation rate does not exceed <code>max_rate</code> bytes per iteration.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_child_count%28node%3AGodot%3A%3ANode%2Cexpected%3AInt32%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29%3AVoid-instance-method" class="signature"><strong>#assert_child_count</strong>(node : Godot::Node, expected : Int32, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__) : Void</a>
+        
+          <div class="summary"><p>Asserts that the node has exactly expected number of children</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_close%28actual%3ANumber%2Cexpected%3ANumber%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_close</strong>(actual : Number, expected : Number, delta : Number = <span class="n">0.001</span>, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Alias for <code><a href="../Lapis/Test.html#assert_in_delta%28actual%3ANumber%2Cexpected%3ANumber%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#assert_in_delta</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_connected%28emitter%3AGodot%3A%3AObject%2Csignal_name%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_connected</strong>(emitter : Godot::Object, signal_name : String, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that emitter's signal has active connections</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_disposed%28object%3AGodot%3A%3AObject%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_disposed</strong>(object : Godot::Object, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that the Godot object has been destroyed/freed</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_emits%28emitter%3AGodot%3A%3AObject%2Csignal_name%3AString%2Ctimeout_sec%3AFloat64%3D2.0%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29%3AArray%28Variant%29-instance-method" class="signature"><strong>#assert_emits</strong>(emitter : Godot::Object, signal_name : String, timeout_sec : Float64 = <span class="n">2.0</span>, file : String = __FILE__, line : Int32 = __LINE__, &) : Array(Variant)</a>
+        
+          <div class="summary"><p>Executes the provided block and asserts that the specified signal is emitted within <code>timeout_sec</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_empty%28collection%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_empty</strong>(collection, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a collection is empty</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_eq%28actual%2Cexpected%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_eq</strong>(actual, expected, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that two values are equal using Crystal's == operator</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_false%28cond%3ABool%7CNil%2Cmsg%3AString%3D%22Expectedfalse%2Cgottrue%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_false</strong>(cond : Bool | Nil, msg : String = <span class="s">&quot;Expected false, got true&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that the boolean condition evaluates to false</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_file_does_not_exist%28path%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_file_does_not_exist</strong>(path : String, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a file does not exist on disk</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_file_empty%28path%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_file_empty</strong>(path : String, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a file is empty (0 bytes)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_file_exists%28path%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_file_exists</strong>(path : String, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a file exists on disk</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_file_not_empty%28path%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_file_not_empty</strong>(path : String, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a file is not empty (&gt; 0 bytes)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_freed%28object%3AGodot%3A%3AObject%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_freed</strong>(object : Godot::Object, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that an object has been freed / disposed (alias to assert_disposed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_gt%28actual%3AComparable%2Cexpected%3AComparable%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_gt</strong>(actual : Comparable, expected : Comparable, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that actual &gt; expected</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_gte%28actual%3AComparable%2Cexpected%3AComparable%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_gte</strong>(actual : Comparable, expected : Comparable, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that actual &gt;= expected</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_has_child%28node%3AGodot%3A%3ANode%2Cname%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29%3AVoid-instance-method" class="signature"><strong>#assert_has_child</strong>(node : Godot::Node, name : String, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__) : Void</a>
+        
+          <div class="summary"><p>Asserts that the node contains a child with the given name</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_has_method%28obj%3AGodot%3A%3AObject%2Cmethod_name%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_has_method</strong>(obj : Godot::Object, method_name : String, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a Godot object has a defined method</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_has_node%28parent%3AGodot%3A%3ANode%2Cpath%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_has_node</strong>(parent : Godot::Node, path : String, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a Godot node has a child node at path</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_has_signal%28emitter%3AGodot%3A%3AObject%2Csignal_name%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_has_signal</strong>(emitter : Godot::Object, signal_name : String, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a Godot object has declared a signal</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_in_delta%28actual%3ANumber%2Cexpected%3ANumber%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_in_delta</strong>(actual : Number, expected : Number, delta : Number = <span class="n">0.001</span>, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a numeric value is within delta of the expected value</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_includes%28collection%2Citem%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_includes</strong>(collection, item, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a collection contains the specified item</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_invalid_id%28instance_id%3AUInt64%7CInt64%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_invalid_id</strong>(instance_id : UInt64 | Int64, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that an instance ID is no longer valid in Godot's ObjectDB</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_is_a%28obj%2Cklass%3AT.class%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29forallT-instance-method" class="signature"><strong>#assert_is_a</strong>(obj, klass : <span class="t">T</span>.<span class="k">class</span>, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__) forall T</a>
+        
+          <div class="summary"><p>Asserts that object is an instance of the given class</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_lt%28actual%3AComparable%2Cexpected%3AComparable%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_lt</strong>(actual : Comparable, expected : Comparable, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that actual &lt; expected</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_lte%28actual%3AComparable%2Cexpected%3AComparable%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_lte</strong>(actual : Comparable, expected : Comparable, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that actual &lt;= expected</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_max_allocations%28max_bytes%3AInt64%7CInt32%2Cname%3AString%3D%22Operation%22%2Citerations%3AInt32%3D1000%2Cwarmup%3AInt32%3D10%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29%3ALapis%3A%3AProfiler%3A%3AAllocationReport-instance-method" class="signature"><strong>#assert_max_allocations</strong>(max_bytes : Int64 | Int32, name : String = <span class="s">&quot;Operation&quot;</span>, iterations : Int32 = <span class="n">1000</span>, warmup : Int32 = <span class="n">10</span>, file : String = __FILE__, line : Int32 = __LINE__, &) : Lapis::Profiler::AllocationReport</a>
+        
+          <div class="summary"><p>Asserts that total allocations during the hot loop do not exceed <code>max_bytes</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_memory_stable%28cycles%3AInt32%3D1%2Cmax_delta%3AInt32%3D2%2Cname%3AString%3D%22MemoryStability%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26block%29-instance-method" class="signature"><strong>#assert_memory_stable</strong>(cycles : Int32 = <span class="n">1</span>, max_delta : Int32 = <span class="n">2</span>, name : String = <span class="s">&quot;Memory Stability&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__, &block)</a>
+        
+          <div class="summary"><p>Asserts that executing the block does not result in unexpected ObjectDB or Node leaks across cycles</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_ne%28actual%2Cexpected%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_ne</strong>(actual, expected, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that two values are not equal using Crystal's != operator</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_nil%28val%2Cmsg%3AString%3D%22Expectednilvalue%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_nil</strong>(val, msg : String = <span class="s">&quot;Expected nil value&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a value is nil</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_no_emit%28emitter%3AGodot%3A%3AObject%2Csignal_name%3AString%2Cduration_sec%3AFloat64%3D0.5%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29%3AVoid-instance-method" class="signature"><strong>#assert_no_emit</strong>(emitter : Godot::Object, signal_name : String, duration_sec : Float64 = <span class="n">0.5</span>, file : String = __FILE__, line : Int32 = __LINE__, &) : Void</a>
+        
+          <div class="summary"><p>Executes the provided block and verifies that the specified signal is NOT emitted during <code>duration_sec</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_no_leak%28max_delta_objects%3AInt32%3D0%2Cname%3AString%3D%22Operation%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26block%3A-%3ET%29forallT-instance-method" class="signature"><strong>#assert_no_leak</strong>(max_delta_objects : Int32 = <span class="n">0</span>, name : String = <span class="s">&quot;Operation&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__, &block :  -> T) forall T</a>
+        
+          <div class="summary"><p>Executes the provided block and asserts that Godot ObjectDB object and node counts return to baseline after Boehm GC collection and frame draining.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_no_new_orphans%28msg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29-instance-method" class="signature"><strong>#assert_no_new_orphans</strong>(msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__, &)</a>
+        
+          <div class="summary"><p>Asserts that the block does not introduce any orphan nodes (Performance::ObjectOrphanNodeCount)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_no_signal%28target%3AGodot%3A%3AObject%2Csignal_name%3AString%2Cduring_frames%3AInt32%3D10%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29%3AVoid-instance-method" class="signature"><strong>#assert_no_signal</strong>(target : Godot::Object, signal_name : String, during_frames : Int32 = <span class="n">10</span>, file : String = __FILE__, line : Int32 = __LINE__) : Void</a>
+        
+          <div class="summary"><p>Asserts that the specified signal was NOT emitted during a frame slice</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_no_signal%28target%3AGodot%3A%3AObject%2Csignal_name%3AString%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26block%3A-%3EVoid%29%3AVoid-instance-method" class="signature"><strong>#assert_no_signal</strong>(target : Godot::Object, signal_name : String, file : String = __FILE__, line : Int32 = __LINE__, &block :  -> Void) : Void</a>
+        
+          <div class="summary"><p>Asserts that the specified signal was NOT emitted during block execution</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_node_path_exists%28root%3AGodot%3A%3ANode%2Cpath%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29%3AVoid-instance-method" class="signature"><strong>#assert_node_path_exists</strong>(root : Godot::Node, path : String, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__) : Void</a>
+        
+          <div class="summary"><p>Asserts that a node exists at the given NodePath relative to root</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_not_between%28actual%3ANumber%2Cmin%3ANumber%2Cmax%3ANumber%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_not_between</strong>(actual : Number, min : Number, max : Number, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a numeric value does NOT fall within the inclusive range [min, max]</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_not_connected%28emitter%3AGodot%3A%3AObject%2Csignal_name%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_not_connected</strong>(emitter : Godot::Object, signal_name : String, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that emitter's signal has NO active connections</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_not_empty%28collection%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_not_empty</strong>(collection, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a collection is not empty</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_not_freed%28object%3AGodot%3A%3AObject%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_not_freed</strong>(object : Godot::Object, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that an object has NOT been freed / is alive (alias to assert_alive)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_not_nil%28val%2Cmsg%3AString%3D%22Expectednon-nilvalue%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_not_nil</strong>(val, msg : String = <span class="s">&quot;Expected non-nil value&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a value is non-nil</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_not_same%28actual%3AReference%2Cexpected%3AReference%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_not_same</strong>(actual : Reference, expected : Reference, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that actual and expected do not reference the exact same object</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_raises%28klass%3AT.class%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29forallT-instance-method" class="signature"><strong>#assert_raises</strong>(klass : <span class="t">T</span>.<span class="k">class</span>, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__, &) forall T</a>
+        
+          <div class="summary"><p>Asserts that evaluating the block raises an exception of the expected class T</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_refcount%28refcounted%3AGodot%3A%3ARefCounted%2Cexpected%3AInt32%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_refcount</strong>(refcounted : Godot::RefCounted, expected : Int32, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a RefCounted instance has the expected reference count</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_same%28actual%3AReference%2Cexpected%3AReference%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_same</strong>(actual : Reference, expected : Reference, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that actual and expected reference the exact same object</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_settled%28body%3AGodot%3A%3AObject%2Cmax_frames%3AInt32%3D60%2Clinear_epsilon%3AFloat64%3D0.05%2Cangular_epsilon%3AFloat64%3D0.05%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29%3AVoid-instance-method" class="signature"><strong>#assert_settled</strong>(body : Godot::Object, max_frames : Int32 = <span class="n">60</span>, linear_epsilon : Float64 = <span class="n">0.05</span>, angular_epsilon : Float64 = <span class="n">0.05</span>, file : String = __FILE__, line : Int32 = __LINE__) : Void</a>
+        
+          <div class="summary"><p>Simulates physics frames until a 2D or 3D rigid body has settled below velocity epsilon</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_signal_count%28spy%3ASignalSpy%2Ccount%3AInt32%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_signal_count</strong>(spy : SignalSpy, count : Int32, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a SignalSpy recorded exactly the expected number of emissions (backwards compatibility)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_signal_emit_count%28spy%3ASignalSpy%2Ccount%3AInt32%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_signal_emit_count</strong>(spy : SignalSpy, count : Int32, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a SignalSpy recorded exactly count emissions</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_signal_emitted%28spy%3ASignalSpy%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_signal_emitted</strong>(spy : SignalSpy, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a SignalSpy recorded at least one emission</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_signal_not_emitted%28spy%3ASignalSpy%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_signal_not_emitted</strong>(spy : SignalSpy, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that a SignalSpy did NOT record any emissions</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_string_contains%28str%3AString%2Csubstr%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_string_contains</strong>(str : String, substr : String, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that string contains the specified substring</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_string_ends_with%28str%3AString%2Csuffix%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_string_ends_with</strong>(str : String, suffix : String, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that string ends with the specified suffix</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_string_starts_with%28str%3AString%2Cprefix%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_string_starts_with</strong>(str : String, prefix : String, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that string starts with the specified prefix</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_true%28cond%3ABool%7CNil%2Cmsg%3AString%3D%22Expectedtrue%2Cgotfalse%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_true</strong>(cond : Bool | Nil, msg : String = <span class="s">&quot;Expected true, got false&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that the boolean condition evaluates to true</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_valid_id%28instance_id%3AUInt64%7CInt64%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_valid_id</strong>(instance_id : UInt64 | Int64, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that an instance ID is currently valid in Godot's ObjectDB</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_vec_approx%28actual%3AGodot%3A%3AVector2%2Cexpected%3AGodot%3A%3AVector2%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_vec_approx</strong>(actual : Godot::Vector2, expected : Godot::Vector2, delta : Number = <span class="n">0.001</span>, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that two Vector2 values are component-wise within delta</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_vec_approx%28actual%3AGodot%3A%3AVector3%2Cexpected%3AGodot%3A%3AVector3%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_vec_approx</strong>(actual : Godot::Vector3, expected : Godot::Vector3, delta : Number = <span class="n">0.001</span>, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that two Vector3 values are component-wise within delta</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_vec_approx%28actual%3AGodot%3A%3AVector4%2Cexpected%3AGodot%3A%3AVector4%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_vec_approx</strong>(actual : Godot::Vector4, expected : Godot::Vector4, delta : Number = <span class="n">0.001</span>, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that two Vector4 values are component-wise within delta</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_vec_approx%28actual%3AGodot%3A%3AColor%2Cexpected%3AGodot%3A%3AColor%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_vec_approx</strong>(actual : Godot::Color, expected : Godot::Color, delta : Number = <span class="n">0.001</span>, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that two Color values are channel-wise within delta</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_vec_approx%28actual%3AGodot%3A%3AQuaternion%2Cexpected%3AGodot%3A%3AQuaternion%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_vec_approx</strong>(actual : Godot::Quaternion, expected : Godot::Quaternion, delta : Number = <span class="n">0.001</span>, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that two Quaternion values are component-wise within delta</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_vector_approx%28actual%3AGodot%3A%3AVector2%2Cexpected%3AGodot%3A%3AVector2%2Cepsilon%3AFloat64%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_vector_approx</strong>(actual : Godot::Vector2, expected : Godot::Vector2, epsilon : Float64 = <span class="n">0.001</span>, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that two Vector2 values are approximately equal within epsilon</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_vector_approx%28actual%3AGodot%3A%3AVector3%2Cexpected%3AGodot%3A%3AVector3%2Cepsilon%3AFloat64%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_vector_approx</strong>(actual : Godot::Vector3, expected : Godot::Vector3, epsilon : Float64 = <span class="n">0.001</span>, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that two Vector3 values are approximately equal within epsilon</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_vector_approx%28actual%3AGodot%3A%3AColor%2Cexpected%3AGodot%3A%3AColor%2Cepsilon%3AFloat64%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method" class="signature"><strong>#assert_vector_approx</strong>(actual : Godot::Color, expected : Godot::Color, epsilon : Float64 = <span class="n">0.001</span>, msg : String = <span class="s">&quot;&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__)</a>
+        
+          <div class="summary"><p>Asserts that two Color values are approximately equal within epsilon</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#assert_zero_allocation%28name%3AString%3D%22HotLoop%22%2Citerations%3AInt32%3D1000%2Cwarmup%3AInt32%3D10%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29%3ALapis%3A%3AProfiler%3A%3AAllocationReport-instance-method" class="signature"><strong>#assert_zero_allocation</strong>(name : String = <span class="s">&quot;Hot Loop&quot;</span>, iterations : Int32 = <span class="n">1000</span>, warmup : Int32 = <span class="n">10</span>, file : String = __FILE__, line : Int32 = __LINE__, &) : Lapis::Profiler::AllocationReport</a>
+        
+          <div class="summary"><p>Asserts that evaluating the block executes with ZERO heap allocations across <code>iterations</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#autofree%28obj%3AT%29%3ATforallT-instance-method" class="signature"><strong>#autofree</strong>(obj : T) : T forall T</a>
+        
+          <div class="summary"><p>Registers an object to be safely disposed at the end of the test</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#autofree_all%3AVoid-instance-method" class="signature"><strong>#autofree_all</strong> : Void</a>
+        
+          <div class="summary"><p>Alias for cleanup_autofree</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#autoqfree%28node%3AT%29%3ATforallT-instance-method" class="signature"><strong>#autoqfree</strong>(node : T) : T forall T</a>
+        
+          <div class="summary"><p>Registers a node to be queue_freed at the end of the test</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#await_signal%28emitter%3AGodot%3A%3AObject%2Csignal_name%3AString%2Ctimeout_sec%3AFloat64%3D2.0%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29%3AArray%28Variant%29-instance-method" class="signature"><strong>#await_signal</strong>(emitter : Godot::Object, signal_name : String, timeout_sec : Float64 = <span class="n">2.0</span>, file : String = __FILE__, line : Int32 = __LINE__) : Array(Variant)</a>
+        
+          <div class="summary"><p>Cooperatively awaits a signal on the target emitter.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cleanup_autofree%3AVoid-instance-method" class="signature"><strong>#cleanup_autofree</strong> : Void</a>
+        
+          <div class="summary"><p>Cleans up all auto-freed objects and nodes created during a test</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cleanup_tracked_nodes%3AVoid-instance-method" class="signature"><strong>#cleanup_tracked_nodes</strong> : Void</a>
+        
+          <div class="summary"><p>Cleans up all tracked nodes created during a test</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#input_sender%3AInputSender-instance-method" class="signature"><strong>#input_sender</strong> : InputSender</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pending%28reason%3AString%3D%22Testpendingimplementation%22%29%3ANil-instance-method" class="signature"><strong>#pending</strong>(reason : String = <span class="s">&quot;Test pending implementation&quot;</span>) : Nil</a>
+        
+          <div class="summary"><p>Marks the currently running test as pending implementation</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#profile_allocations%28name%3AString%3D%22Operation%22%2Citerations%3AInt32%3D1000%2Cwarmup%3AInt32%3D10%2C%26%29%3ALapis%3A%3AProfiler%3A%3AAllocationReport-instance-method" class="signature"><strong>#profile_allocations</strong>(name : String = <span class="s">&quot;Operation&quot;</span>, iterations : Int32 = <span class="n">1000</span>, warmup : Int32 = <span class="n">10</span>, &) : Lapis::Profiler::AllocationReport</a>
+        
+          <div class="summary"><p>Profiles the block across <code>iterations</code> and returns the resulting AllocationReport without asserting.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#scenario%28root%3AGodot%3A%3ANode%2Cname%3AString%2C%26block%3AScenarioStepContext-%3EVoid%29%3AVoid-instance-method" class="signature"><strong>#scenario</strong>(root : Godot::Node, name : String, &block : ScenarioStepContext -> Void) : Void</a>
+        
+          <div class="summary"><p>Defines a multi-step behavioral test scenario scoped with root node</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#scenario%28name%3AString%2C%26block%3AScenarioStepContext-%3EVoid%29%3AVoid-instance-method" class="signature"><strong>#scenario</strong>(name : String, &block : ScenarioStepContext -> Void) : Void</a>
+        
+          <div class="summary"><p>Defines a multi-step behavioral test scenario with step tracking and isolation</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#simulate%28node%3AGodot%3A%3ANode%2Cframes%3AInt32%3D1%2Cdelta%3AFloat64%3D0.016666666666666666%2Cphysics%3ABool%3Dfalse%29%3AVoid-instance-method" class="signature"><strong>#simulate</strong>(node : Godot::Node, frames : Int32 = <span class="n">1</span>, delta : Float64 = <span class="n">0.016666666666666666</span>, physics : Bool = <span class="n">false</span>) : Void</a>
+        
+          <div class="summary"><p>Deterministically simulates frames of processing on a node and its recursive children</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#skip_frames%28count%3AInt32%3D1%29%3AVoid-instance-method" class="signature"><strong>#skip_frames</strong>(count : Int32 = <span class="n">1</span>) : Void</a>
+        
+          <div class="summary"><p>Cooperatively yields until the specified number of process (render/idle) frames have elapsed</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#skip_if%28condition%3ABool%2Creason%3AString%3D%22Testskipped%22%29%3ANil-instance-method" class="signature"><strong>#skip_if</strong>(condition : Bool, reason : String = <span class="s">&quot;Test skipped&quot;</span>) : Nil</a>
+        
+          <div class="summary"><p>Conditionally skips the currently running test if condition evaluates to true</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#skip_physics_frames%28count%3AInt32%3D1%29%3AVoid-instance-method" class="signature"><strong>#skip_physics_frames</strong>(count : Int32 = <span class="n">1</span>) : Void</a>
+        
+          <div class="summary"><p>Cooperatively yields until the specified number of fixed physics frames have elapsed</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#suppress_errors%28%26%29-instance-method" class="signature"><strong>#suppress_errors</strong>(&)</a>
+        
+          <div class="summary"><p>Temporarily suppresses engine error printing to stdout/stderr while evaluating the block</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#track_node%28node%3AGodot%3A%3ANode%29%3AGodot%3A%3ANode-instance-method" class="signature"><strong>#track_node</strong>(node : Godot::Node) : Godot::Node</a>
+        
+          <div class="summary"><p>Registers a node to be automatically destroyed and cleaned up in after_each</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#with_node%28klass%3AT.class%2Cparent%3AGodot%3A%3ANode%7CNil%3Dnil%2C%26block%3AT-%3EVoid%29forallT-instance-method" class="signature"><strong>#with_node</strong>(klass : <span class="t">T</span>.<span class="k">class</span>, parent : Godot::Node | Nil = <span class="n">nil</span>, &block : T -> Void) forall T</a>
+        
+          <div class="summary"><p>Safely creates a node of type T, yields it to the block, and guarantees destruction</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#with_timeout%28timeout_sec%3AFloat64%3D5.0%2Coperation_name%3AString%3D%22Operation%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29-instance-method" class="signature"><strong>#with_timeout</strong>(timeout_sec : Float64 = <span class="n">5.0</span>, operation_name : String = <span class="s">&quot;Operation&quot;</span>, file : String = __FILE__, line : Int32 = __LINE__, &)</a>
+        
+          <div class="summary"><p>Executes a block with an active timeout watchdog, raising <code><a href="../Lapis/Test/TimeoutError.html">TimeoutError</a></code> if it fails to finish in time</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="autofree_objects-class-method">
+      <div class="signature">
+        
+        def self.<strong>autofree_objects</strong>
+
+        <a class="method-permalink" href="#autofree_objects-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="autoqfree_nodes-class-method">
+      <div class="signature">
+        
+        def self.<strong>autoqfree_nodes</strong>
+
+        <a class="method-permalink" href="#autoqfree_nodes-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tracked_nodes-class-method">
+      <div class="signature">
+        
+        def self.<strong>tracked_nodes</strong>
+
+        <a class="method-permalink" href="#tracked_nodes-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="add_child_autofree(parent:Godot::Node,child:T):TforallT-instance-method">
+      <div class="signature">
+        
+        def <strong>add_child_autofree</strong>(parent : <a href="../Godot/Node.html">Godot::Node</a>, child : T) : T forall T
+
+        <a class="method-permalink" href="#add_child_autofree%28parent%3AGodot%3A%3ANode%2Cchild%3AT%29%3ATforallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Adds a child node to the parent and registers it for automatic queue_free</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="add_child_autofree(child:T):TforallT-instance-method">
+      <div class="signature">
+        
+        def <strong>add_child_autofree</strong>(child : T) : T forall T
+
+        <a class="method-permalink" href="#add_child_autofree%28child%3AT%29%3ATforallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Overload when called in test_suite where single argument node is registered</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_alive(object:Godot::Object,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_alive</strong>(object : <a href="../Godot/Object.html">Godot::Object</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_alive%28object%3AGodot%3A%3AObject%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that the Godot object is alive in ObjectDB and has not been destroyed</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_approx(actual:Number,expected:Number,delta:Number=0.001,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_approx</strong>(actual : <a href="../Number.html">Number</a>, expected : <a href="../Number.html">Number</a>, delta : <a href="../Number.html">Number</a> = <span class="n">0.001</span>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_approx%28actual%3ANumber%2Cexpected%3ANumber%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Alias for <code><a href="../Lapis/Test.html#assert_in_delta%28actual%3ANumber%2Cexpected%3ANumber%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#assert_in_delta</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_approx_eq(actual:Float32|Float64,expected:Float32|Float64,epsilon:Float64=0.001,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_approx_eq</strong>(actual : <a href="../Float32.html">Float32</a> | <a href="../Float64.html">Float64</a>, expected : <a href="../Float32.html">Float32</a> | <a href="../Float64.html">Float64</a>, epsilon : <a href="../Float64.html">Float64</a> = <span class="n">0.001</span>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_approx_eq%28actual%3AFloat32%7CFloat64%2Cexpected%3AFloat32%7CFloat64%2Cepsilon%3AFloat64%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that two floating-point values are approximately equal within a tolerance epsilon</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_between(actual:Number,min:Number,max:Number,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_between</strong>(actual : <a href="../Number.html">Number</a>, min : <a href="../Number.html">Number</a>, max : <a href="../Number.html">Number</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_between%28actual%3ANumber%2Cmin%3ANumber%2Cmax%3ANumber%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a numeric value falls within the inclusive range [min, max]</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_bytes_per_iteration(max_rate:Float64|Number,name:String=&quot;Operation&quot;,iterations:Int32=1000,warmup:Int32=10,file:String=__FILE__,line:Int32=__LINE__,&amp;):Lapis::Profiler::AllocationReport-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_bytes_per_iteration</strong>(max_rate : <a href="../Float64.html">Float64</a> | <a href="../Number.html">Number</a>, name : <a href="../String.html">String</a> = <span class="s">&quot;Operation&quot;</span>, iterations : Int32 = <span class="n">1000</span>, warmup : Int32 = <span class="n">10</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__, &) : <a href="../Lapis/Profiler/AllocationReport.html">Lapis::Profiler::AllocationReport</a>
+
+        <a class="method-permalink" href="#assert_bytes_per_iteration%28max_rate%3AFloat64%7CNumber%2Cname%3AString%3D%22Operation%22%2Citerations%3AInt32%3D1000%2Cwarmup%3AInt32%3D10%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29%3ALapis%3A%3AProfiler%3A%3AAllocationReport-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that the average allocation rate does not exceed <code>max_rate</code> bytes per iteration.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_child_count(node:Godot::Node,expected:Int32,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_child_count</strong>(node : <a href="../Godot/Node.html">Godot::Node</a>, expected : Int32, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__) : Void
+
+        <a class="method-permalink" href="#assert_child_count%28node%3AGodot%3A%3ANode%2Cexpected%3AInt32%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that the node has exactly expected number of children</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_close(actual:Number,expected:Number,delta:Number=0.001,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_close</strong>(actual : <a href="../Number.html">Number</a>, expected : <a href="../Number.html">Number</a>, delta : <a href="../Number.html">Number</a> = <span class="n">0.001</span>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_close%28actual%3ANumber%2Cexpected%3ANumber%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Alias for <code><a href="../Lapis/Test.html#assert_in_delta%28actual%3ANumber%2Cexpected%3ANumber%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#assert_in_delta</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_connected(emitter:Godot::Object,signal_name:String,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_connected</strong>(emitter : <a href="../Godot/Object.html">Godot::Object</a>, signal_name : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_connected%28emitter%3AGodot%3A%3AObject%2Csignal_name%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that emitter's signal has active connections</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_disposed(object:Godot::Object,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_disposed</strong>(object : <a href="../Godot/Object.html">Godot::Object</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_disposed%28object%3AGodot%3A%3AObject%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that the Godot object has been destroyed/freed</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_emits(emitter:Godot::Object,signal_name:String,timeout_sec:Float64=2.0,file:String=__FILE__,line:Int32=__LINE__,&amp;):Array(Variant)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_emits</strong>(emitter : <a href="../Godot/Object.html">Godot::Object</a>, signal_name : <a href="../String.html">String</a>, timeout_sec : <a href="../Float64.html">Float64</a> = <span class="n">2.0</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__, &) : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>)
+
+        <a class="method-permalink" href="#assert_emits%28emitter%3AGodot%3A%3AObject%2Csignal_name%3AString%2Ctimeout_sec%3AFloat64%3D2.0%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29%3AArray%28Variant%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Executes the provided block and asserts that the specified signal is emitted within <code>timeout_sec</code>.
+Returns the emitted arguments. Raises AssertionError if the signal fails to emit.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_empty(collection,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_empty</strong>(collection, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_empty%28collection%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a collection is empty</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_eq(actual,expected,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_eq</strong>(actual, expected, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_eq%28actual%2Cexpected%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that two values are equal using Crystal's == operator</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_false(cond:Bool|Nil,msg:String=&quot;Expectedfalse,gottrue&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_false</strong>(cond : Bool | <a href="../Nil.html">Nil</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;Expected false, got true&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_false%28cond%3ABool%7CNil%2Cmsg%3AString%3D%22Expectedfalse%2Cgottrue%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that the boolean condition evaluates to false</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_file_does_not_exist(path:String,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_file_does_not_exist</strong>(path : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_file_does_not_exist%28path%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a file does not exist on disk</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_file_empty(path:String,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_file_empty</strong>(path : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_file_empty%28path%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a file is empty (0 bytes)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_file_exists(path:String,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_file_exists</strong>(path : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_file_exists%28path%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a file exists on disk</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_file_not_empty(path:String,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_file_not_empty</strong>(path : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_file_not_empty%28path%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a file is not empty (&gt; 0 bytes)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_freed(object:Godot::Object,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_freed</strong>(object : <a href="../Godot/Object.html">Godot::Object</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_freed%28object%3AGodot%3A%3AObject%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that an object has been freed / disposed (alias to assert_disposed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_gt(actual:Comparable,expected:Comparable,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_gt</strong>(actual : Comparable, expected : Comparable, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_gt%28actual%3AComparable%2Cexpected%3AComparable%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that actual &gt; expected</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_gte(actual:Comparable,expected:Comparable,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_gte</strong>(actual : Comparable, expected : Comparable, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_gte%28actual%3AComparable%2Cexpected%3AComparable%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that actual &gt;= expected</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_has_child(node:Godot::Node,name:String,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_has_child</strong>(node : <a href="../Godot/Node.html">Godot::Node</a>, name : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__) : Void
+
+        <a class="method-permalink" href="#assert_has_child%28node%3AGodot%3A%3ANode%2Cname%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that the node contains a child with the given name</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_has_method(obj:Godot::Object,method_name:String,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_has_method</strong>(obj : <a href="../Godot/Object.html">Godot::Object</a>, method_name : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_has_method%28obj%3AGodot%3A%3AObject%2Cmethod_name%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a Godot object has a defined method</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_has_node(parent:Godot::Node,path:String,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_has_node</strong>(parent : <a href="../Godot/Node.html">Godot::Node</a>, path : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_has_node%28parent%3AGodot%3A%3ANode%2Cpath%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a Godot node has a child node at path</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_has_signal(emitter:Godot::Object,signal_name:String,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_has_signal</strong>(emitter : <a href="../Godot/Object.html">Godot::Object</a>, signal_name : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_has_signal%28emitter%3AGodot%3A%3AObject%2Csignal_name%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a Godot object has declared a signal</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_in_delta(actual:Number,expected:Number,delta:Number=0.001,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_in_delta</strong>(actual : <a href="../Number.html">Number</a>, expected : <a href="../Number.html">Number</a>, delta : <a href="../Number.html">Number</a> = <span class="n">0.001</span>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_in_delta%28actual%3ANumber%2Cexpected%3ANumber%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a numeric value is within delta of the expected value</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_includes(collection,item,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_includes</strong>(collection, item, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_includes%28collection%2Citem%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a collection contains the specified item</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_invalid_id(instance_id:UInt64|Int64,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_invalid_id</strong>(instance_id : UInt64 | Int64, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_invalid_id%28instance_id%3AUInt64%7CInt64%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that an instance ID is no longer valid in Godot's ObjectDB</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_is_a(obj,klass:T.class,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_is_a</strong>(obj, klass : <span class="t">T</span>.<span class="k">class</span>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__) forall T
+
+        <a class="method-permalink" href="#assert_is_a%28obj%2Cklass%3AT.class%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that object is an instance of the given class</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_lt(actual:Comparable,expected:Comparable,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_lt</strong>(actual : Comparable, expected : Comparable, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_lt%28actual%3AComparable%2Cexpected%3AComparable%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that actual &lt; expected</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_lte(actual:Comparable,expected:Comparable,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_lte</strong>(actual : Comparable, expected : Comparable, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_lte%28actual%3AComparable%2Cexpected%3AComparable%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that actual &lt;= expected</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_max_allocations(max_bytes:Int64|Int32,name:String=&quot;Operation&quot;,iterations:Int32=1000,warmup:Int32=10,file:String=__FILE__,line:Int32=__LINE__,&amp;):Lapis::Profiler::AllocationReport-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_max_allocations</strong>(max_bytes : Int64 | Int32, name : <a href="../String.html">String</a> = <span class="s">&quot;Operation&quot;</span>, iterations : Int32 = <span class="n">1000</span>, warmup : Int32 = <span class="n">10</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__, &) : <a href="../Lapis/Profiler/AllocationReport.html">Lapis::Profiler::AllocationReport</a>
+
+        <a class="method-permalink" href="#assert_max_allocations%28max_bytes%3AInt64%7CInt32%2Cname%3AString%3D%22Operation%22%2Citerations%3AInt32%3D1000%2Cwarmup%3AInt32%3D10%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29%3ALapis%3A%3AProfiler%3A%3AAllocationReport-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that total allocations during the hot loop do not exceed <code>max_bytes</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_memory_stable(cycles:Int32=1,max_delta:Int32=2,name:String=&quot;MemoryStability&quot;,file:String=__FILE__,line:Int32=__LINE__,&amp;block)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_memory_stable</strong>(cycles : Int32 = <span class="n">1</span>, max_delta : Int32 = <span class="n">2</span>, name : <a href="../String.html">String</a> = <span class="s">&quot;Memory Stability&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__, &block)
+
+        <a class="method-permalink" href="#assert_memory_stable%28cycles%3AInt32%3D1%2Cmax_delta%3AInt32%3D2%2Cname%3AString%3D%22MemoryStability%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26block%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that executing the block does not result in unexpected ObjectDB or Node leaks across cycles</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_ne(actual,expected,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_ne</strong>(actual, expected, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_ne%28actual%2Cexpected%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that two values are not equal using Crystal's != operator</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_nil(val,msg:String=&quot;Expectednilvalue&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_nil</strong>(val, msg : <a href="../String.html">String</a> = <span class="s">&quot;Expected nil value&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_nil%28val%2Cmsg%3AString%3D%22Expectednilvalue%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a value is nil</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_no_emit(emitter:Godot::Object,signal_name:String,duration_sec:Float64=0.5,file:String=__FILE__,line:Int32=__LINE__,&amp;):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_no_emit</strong>(emitter : <a href="../Godot/Object.html">Godot::Object</a>, signal_name : <a href="../String.html">String</a>, duration_sec : <a href="../Float64.html">Float64</a> = <span class="n">0.5</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__, &) : Void
+
+        <a class="method-permalink" href="#assert_no_emit%28emitter%3AGodot%3A%3AObject%2Csignal_name%3AString%2Cduration_sec%3AFloat64%3D0.5%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Executes the provided block and verifies that the specified signal is NOT emitted during <code>duration_sec</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_no_leak(max_delta_objects:Int32=0,name:String=&quot;Operation&quot;,file:String=__FILE__,line:Int32=__LINE__,&amp;block:-&gt;T)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_no_leak</strong>(max_delta_objects : Int32 = <span class="n">0</span>, name : <a href="../String.html">String</a> = <span class="s">&quot;Operation&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__, &block :  -> T) forall T
+
+        <a class="method-permalink" href="#assert_no_leak%28max_delta_objects%3AInt32%3D0%2Cname%3AString%3D%22Operation%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26block%3A-%3ET%29forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Executes the provided block and asserts that Godot ObjectDB object and node counts
+return to baseline after Boehm GC collection and frame draining.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_no_new_orphans(msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__,&amp;)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_no_new_orphans</strong>(msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__, &)
+
+        <a class="method-permalink" href="#assert_no_new_orphans%28msg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that the block does not introduce any orphan nodes (Performance::ObjectOrphanNodeCount)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_no_signal(target:Godot::Object,signal_name:String,during_frames:Int32=10,file:String=__FILE__,line:Int32=__LINE__):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_no_signal</strong>(target : <a href="../Godot/Object.html">Godot::Object</a>, signal_name : <a href="../String.html">String</a>, during_frames : Int32 = <span class="n">10</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__) : Void
+
+        <a class="method-permalink" href="#assert_no_signal%28target%3AGodot%3A%3AObject%2Csignal_name%3AString%2Cduring_frames%3AInt32%3D10%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that the specified signal was NOT emitted during a frame slice</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_no_signal(target:Godot::Object,signal_name:String,file:String=__FILE__,line:Int32=__LINE__,&amp;block:-&gt;Void):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_no_signal</strong>(target : <a href="../Godot/Object.html">Godot::Object</a>, signal_name : <a href="../String.html">String</a>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__, &block :  -> Void) : Void
+
+        <a class="method-permalink" href="#assert_no_signal%28target%3AGodot%3A%3AObject%2Csignal_name%3AString%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26block%3A-%3EVoid%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that the specified signal was NOT emitted during block execution</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_node_path_exists(root:Godot::Node,path:String,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_node_path_exists</strong>(root : <a href="../Godot/Node.html">Godot::Node</a>, path : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__) : Void
+
+        <a class="method-permalink" href="#assert_node_path_exists%28root%3AGodot%3A%3ANode%2Cpath%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a node exists at the given NodePath relative to root</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_not_between(actual:Number,min:Number,max:Number,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_not_between</strong>(actual : <a href="../Number.html">Number</a>, min : <a href="../Number.html">Number</a>, max : <a href="../Number.html">Number</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_not_between%28actual%3ANumber%2Cmin%3ANumber%2Cmax%3ANumber%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a numeric value does NOT fall within the inclusive range [min, max]</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_not_connected(emitter:Godot::Object,signal_name:String,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_not_connected</strong>(emitter : <a href="../Godot/Object.html">Godot::Object</a>, signal_name : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_not_connected%28emitter%3AGodot%3A%3AObject%2Csignal_name%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that emitter's signal has NO active connections</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_not_empty(collection,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_not_empty</strong>(collection, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_not_empty%28collection%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a collection is not empty</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_not_freed(object:Godot::Object,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_not_freed</strong>(object : <a href="../Godot/Object.html">Godot::Object</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_not_freed%28object%3AGodot%3A%3AObject%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that an object has NOT been freed / is alive (alias to assert_alive)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_not_nil(val,msg:String=&quot;Expectednon-nilvalue&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_not_nil</strong>(val, msg : <a href="../String.html">String</a> = <span class="s">&quot;Expected non-nil value&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_not_nil%28val%2Cmsg%3AString%3D%22Expectednon-nilvalue%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a value is non-nil</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_not_same(actual:Reference,expected:Reference,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_not_same</strong>(actual : Reference, expected : Reference, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_not_same%28actual%3AReference%2Cexpected%3AReference%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that actual and expected do not reference the exact same object</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_raises(klass:T.class,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__,&amp;)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_raises</strong>(klass : <span class="t">T</span>.<span class="k">class</span>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__, &) forall T
+
+        <a class="method-permalink" href="#assert_raises%28klass%3AT.class%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that evaluating the block raises an exception of the expected class T</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_refcount(refcounted:Godot::RefCounted,expected:Int32,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_refcount</strong>(refcounted : <a href="../Godot/RefCounted.html">Godot::RefCounted</a>, expected : Int32, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_refcount%28refcounted%3AGodot%3A%3ARefCounted%2Cexpected%3AInt32%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a RefCounted instance has the expected reference count</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_same(actual:Reference,expected:Reference,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_same</strong>(actual : Reference, expected : Reference, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_same%28actual%3AReference%2Cexpected%3AReference%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that actual and expected reference the exact same object</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_settled(body:Godot::Object,max_frames:Int32=60,linear_epsilon:Float64=0.05,angular_epsilon:Float64=0.05,file:String=__FILE__,line:Int32=__LINE__):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_settled</strong>(body : <a href="../Godot/Object.html">Godot::Object</a>, max_frames : Int32 = <span class="n">60</span>, linear_epsilon : <a href="../Float64.html">Float64</a> = <span class="n">0.05</span>, angular_epsilon : <a href="../Float64.html">Float64</a> = <span class="n">0.05</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__) : Void
+
+        <a class="method-permalink" href="#assert_settled%28body%3AGodot%3A%3AObject%2Cmax_frames%3AInt32%3D60%2Clinear_epsilon%3AFloat64%3D0.05%2Cangular_epsilon%3AFloat64%3D0.05%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Simulates physics frames until a 2D or 3D rigid body has settled below velocity epsilon</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_signal_count(spy:SignalSpy,count:Int32,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_signal_count</strong>(spy : <a href="../Lapis/Test/SignalSpy.html">SignalSpy</a>, count : Int32, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_signal_count%28spy%3ASignalSpy%2Ccount%3AInt32%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a SignalSpy recorded exactly the expected number of emissions (backwards compatibility)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_signal_emit_count(spy:SignalSpy,count:Int32,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_signal_emit_count</strong>(spy : <a href="../Lapis/Test/SignalSpy.html">SignalSpy</a>, count : Int32, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_signal_emit_count%28spy%3ASignalSpy%2Ccount%3AInt32%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a SignalSpy recorded exactly count emissions</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_signal_emitted(spy:SignalSpy,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_signal_emitted</strong>(spy : <a href="../Lapis/Test/SignalSpy.html">SignalSpy</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_signal_emitted%28spy%3ASignalSpy%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a SignalSpy recorded at least one emission</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_signal_not_emitted(spy:SignalSpy,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_signal_not_emitted</strong>(spy : <a href="../Lapis/Test/SignalSpy.html">SignalSpy</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_signal_not_emitted%28spy%3ASignalSpy%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that a SignalSpy did NOT record any emissions</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_string_contains(str:String,substr:String,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_string_contains</strong>(str : <a href="../String.html">String</a>, substr : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_string_contains%28str%3AString%2Csubstr%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that string contains the specified substring</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_string_ends_with(str:String,suffix:String,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_string_ends_with</strong>(str : <a href="../String.html">String</a>, suffix : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_string_ends_with%28str%3AString%2Csuffix%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that string ends with the specified suffix</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_string_starts_with(str:String,prefix:String,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_string_starts_with</strong>(str : <a href="../String.html">String</a>, prefix : <a href="../String.html">String</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_string_starts_with%28str%3AString%2Cprefix%3AString%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that string starts with the specified prefix</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_true(cond:Bool|Nil,msg:String=&quot;Expectedtrue,gotfalse&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_true</strong>(cond : Bool | <a href="../Nil.html">Nil</a>, msg : <a href="../String.html">String</a> = <span class="s">&quot;Expected true, got false&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_true%28cond%3ABool%7CNil%2Cmsg%3AString%3D%22Expectedtrue%2Cgotfalse%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that the boolean condition evaluates to true</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_valid_id(instance_id:UInt64|Int64,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_valid_id</strong>(instance_id : UInt64 | Int64, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_valid_id%28instance_id%3AUInt64%7CInt64%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that an instance ID is currently valid in Godot's ObjectDB</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_vec_approx(actual:Godot::Vector2,expected:Godot::Vector2,delta:Number=0.001,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_vec_approx</strong>(actual : <a href="../Godot/Vector2.html">Godot::Vector2</a>, expected : <a href="../Godot/Vector2.html">Godot::Vector2</a>, delta : <a href="../Number.html">Number</a> = <span class="n">0.001</span>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_vec_approx%28actual%3AGodot%3A%3AVector2%2Cexpected%3AGodot%3A%3AVector2%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that two Vector2 values are component-wise within delta</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_vec_approx(actual:Godot::Vector3,expected:Godot::Vector3,delta:Number=0.001,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_vec_approx</strong>(actual : <a href="../Godot/Vector3.html">Godot::Vector3</a>, expected : <a href="../Godot/Vector3.html">Godot::Vector3</a>, delta : <a href="../Number.html">Number</a> = <span class="n">0.001</span>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_vec_approx%28actual%3AGodot%3A%3AVector3%2Cexpected%3AGodot%3A%3AVector3%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that two Vector3 values are component-wise within delta</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_vec_approx(actual:Godot::Vector4,expected:Godot::Vector4,delta:Number=0.001,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_vec_approx</strong>(actual : <a href="../Godot/Vector4.html">Godot::Vector4</a>, expected : <a href="../Godot/Vector4.html">Godot::Vector4</a>, delta : <a href="../Number.html">Number</a> = <span class="n">0.001</span>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_vec_approx%28actual%3AGodot%3A%3AVector4%2Cexpected%3AGodot%3A%3AVector4%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that two Vector4 values are component-wise within delta</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_vec_approx(actual:Godot::Color,expected:Godot::Color,delta:Number=0.001,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_vec_approx</strong>(actual : <a href="../Godot/Color.html">Godot::Color</a>, expected : <a href="../Godot/Color.html">Godot::Color</a>, delta : <a href="../Number.html">Number</a> = <span class="n">0.001</span>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_vec_approx%28actual%3AGodot%3A%3AColor%2Cexpected%3AGodot%3A%3AColor%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that two Color values are channel-wise within delta</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_vec_approx(actual:Godot::Quaternion,expected:Godot::Quaternion,delta:Number=0.001,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_vec_approx</strong>(actual : <a href="../Godot/Quaternion.html">Godot::Quaternion</a>, expected : <a href="../Godot/Quaternion.html">Godot::Quaternion</a>, delta : <a href="../Number.html">Number</a> = <span class="n">0.001</span>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_vec_approx%28actual%3AGodot%3A%3AQuaternion%2Cexpected%3AGodot%3A%3AQuaternion%2Cdelta%3ANumber%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that two Quaternion values are component-wise within delta</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_vector_approx(actual:Godot::Vector2,expected:Godot::Vector2,epsilon:Float64=0.001,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_vector_approx</strong>(actual : <a href="../Godot/Vector2.html">Godot::Vector2</a>, expected : <a href="../Godot/Vector2.html">Godot::Vector2</a>, epsilon : <a href="../Float64.html">Float64</a> = <span class="n">0.001</span>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_vector_approx%28actual%3AGodot%3A%3AVector2%2Cexpected%3AGodot%3A%3AVector2%2Cepsilon%3AFloat64%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that two Vector2 values are approximately equal within epsilon</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_vector_approx(actual:Godot::Vector3,expected:Godot::Vector3,epsilon:Float64=0.001,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_vector_approx</strong>(actual : <a href="../Godot/Vector3.html">Godot::Vector3</a>, expected : <a href="../Godot/Vector3.html">Godot::Vector3</a>, epsilon : <a href="../Float64.html">Float64</a> = <span class="n">0.001</span>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_vector_approx%28actual%3AGodot%3A%3AVector3%2Cexpected%3AGodot%3A%3AVector3%2Cepsilon%3AFloat64%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that two Vector3 values are approximately equal within epsilon</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_vector_approx(actual:Godot::Color,expected:Godot::Color,epsilon:Float64=0.001,msg:String=&quot;&quot;,file:String=__FILE__,line:Int32=__LINE__)-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_vector_approx</strong>(actual : <a href="../Godot/Color.html">Godot::Color</a>, expected : <a href="../Godot/Color.html">Godot::Color</a>, epsilon : <a href="../Float64.html">Float64</a> = <span class="n">0.001</span>, msg : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__)
+
+        <a class="method-permalink" href="#assert_vector_approx%28actual%3AGodot%3A%3AColor%2Cexpected%3AGodot%3A%3AColor%2Cepsilon%3AFloat64%3D0.001%2Cmsg%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that two Color values are approximately equal within epsilon</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="assert_zero_allocation(name:String=&quot;HotLoop&quot;,iterations:Int32=1000,warmup:Int32=10,file:String=__FILE__,line:Int32=__LINE__,&amp;):Lapis::Profiler::AllocationReport-instance-method">
+      <div class="signature">
+        
+        def <strong>assert_zero_allocation</strong>(name : <a href="../String.html">String</a> = <span class="s">&quot;Hot Loop&quot;</span>, iterations : Int32 = <span class="n">1000</span>, warmup : Int32 = <span class="n">10</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__, &) : <a href="../Lapis/Profiler/AllocationReport.html">Lapis::Profiler::AllocationReport</a>
+
+        <a class="method-permalink" href="#assert_zero_allocation%28name%3AString%3D%22HotLoop%22%2Citerations%3AInt32%3D1000%2Cwarmup%3AInt32%3D10%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29%3ALapis%3A%3AProfiler%3A%3AAllocationReport-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Asserts that evaluating the block executes with ZERO heap allocations across <code>iterations</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="autofree(obj:T):TforallT-instance-method">
+      <div class="signature">
+        
+        def <strong>autofree</strong>(obj : T) : T forall T
+
+        <a class="method-permalink" href="#autofree%28obj%3AT%29%3ATforallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Registers an object to be safely disposed at the end of the test</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="autofree_all:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>autofree_all</strong> : Void
+
+        <a class="method-permalink" href="#autofree_all%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Alias for cleanup_autofree</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="autoqfree(node:T):TforallT-instance-method">
+      <div class="signature">
+        
+        def <strong>autoqfree</strong>(node : T) : T forall T
+
+        <a class="method-permalink" href="#autoqfree%28node%3AT%29%3ATforallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Registers a node to be queue_freed at the end of the test</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="await_signal(emitter:Godot::Object,signal_name:String,timeout_sec:Float64=2.0,file:String=__FILE__,line:Int32=__LINE__):Array(Variant)-instance-method">
+      <div class="signature">
+        
+        def <strong>await_signal</strong>(emitter : <a href="../Godot/Object.html">Godot::Object</a>, signal_name : <a href="../String.html">String</a>, timeout_sec : <a href="../Float64.html">Float64</a> = <span class="n">2.0</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__) : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>)
+
+        <a class="method-permalink" href="#await_signal%28emitter%3AGodot%3A%3AObject%2Csignal_name%3AString%2Ctimeout_sec%3AFloat64%3D2.0%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29%3AArray%28Variant%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Cooperatively awaits a signal on the target emitter.
+If the signal is not received within <code>timeout_sec</code>, raises a descriptive <code><a href="../Lapis/Test/TimeoutError.html">TimeoutError</a></code>.
+Returns the emitted arguments as an Array(Variant).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cleanup_autofree:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>cleanup_autofree</strong> : Void
+
+        <a class="method-permalink" href="#cleanup_autofree%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Cleans up all auto-freed objects and nodes created during a test</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cleanup_tracked_nodes:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>cleanup_tracked_nodes</strong> : Void
+
+        <a class="method-permalink" href="#cleanup_tracked_nodes%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Cleans up all tracked nodes created during a test</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="input_sender:InputSender-instance-method">
+      <div class="signature">
+        
+        def <strong>input_sender</strong> : <a href="../Lapis/Test/InputSender.html">InputSender</a>
+
+        <a class="method-permalink" href="#input_sender%3AInputSender-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pending(reason:String=&quot;Testpendingimplementation&quot;):Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>pending</strong>(reason : <a href="../String.html">String</a> = <span class="s">&quot;Test pending implementation&quot;</span>) : <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#pending%28reason%3AString%3D%22Testpendingimplementation%22%29%3ANil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Marks the currently running test as pending implementation</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="profile_allocations(name:String=&quot;Operation&quot;,iterations:Int32=1000,warmup:Int32=10,&amp;):Lapis::Profiler::AllocationReport-instance-method">
+      <div class="signature">
+        
+        def <strong>profile_allocations</strong>(name : <a href="../String.html">String</a> = <span class="s">&quot;Operation&quot;</span>, iterations : Int32 = <span class="n">1000</span>, warmup : Int32 = <span class="n">10</span>, &) : <a href="../Lapis/Profiler/AllocationReport.html">Lapis::Profiler::AllocationReport</a>
+
+        <a class="method-permalink" href="#profile_allocations%28name%3AString%3D%22Operation%22%2Citerations%3AInt32%3D1000%2Cwarmup%3AInt32%3D10%2C%26%29%3ALapis%3A%3AProfiler%3A%3AAllocationReport-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Profiles the block across <code>iterations</code> and returns the resulting AllocationReport without asserting.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="scenario(root:Godot::Node,name:String,&amp;block:ScenarioStepContext-&gt;Void):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>scenario</strong>(root : <a href="../Godot/Node.html">Godot::Node</a>, name : <a href="../String.html">String</a>, &block : <a href="../Lapis/Test/ScenarioStepContext.html">ScenarioStepContext</a> -> Void) : Void
+
+        <a class="method-permalink" href="#scenario%28root%3AGodot%3A%3ANode%2Cname%3AString%2C%26block%3AScenarioStepContext-%3EVoid%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Defines a multi-step behavioral test scenario scoped with root node</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="scenario(name:String,&amp;block:ScenarioStepContext-&gt;Void):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>scenario</strong>(name : <a href="../String.html">String</a>, &block : <a href="../Lapis/Test/ScenarioStepContext.html">ScenarioStepContext</a> -> Void) : Void
+
+        <a class="method-permalink" href="#scenario%28name%3AString%2C%26block%3AScenarioStepContext-%3EVoid%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Defines a multi-step behavioral test scenario with step tracking and isolation</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="simulate(node:Godot::Node,frames:Int32=1,delta:Float64=0.016666666666666666,physics:Bool=false):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>simulate</strong>(node : <a href="../Godot/Node.html">Godot::Node</a>, frames : Int32 = <span class="n">1</span>, delta : <a href="../Float64.html">Float64</a> = <span class="n">0.016666666666666666</span>, physics : Bool = <span class="n">false</span>) : Void
+
+        <a class="method-permalink" href="#simulate%28node%3AGodot%3A%3ANode%2Cframes%3AInt32%3D1%2Cdelta%3AFloat64%3D0.016666666666666666%2Cphysics%3ABool%3Dfalse%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Deterministically simulates frames of processing on a node and its recursive children</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="skip_frames(count:Int32=1):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>skip_frames</strong>(count : Int32 = <span class="n">1</span>) : Void
+
+        <a class="method-permalink" href="#skip_frames%28count%3AInt32%3D1%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Cooperatively yields until the specified number of process (render/idle) frames have elapsed</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="skip_if(condition:Bool,reason:String=&quot;Testskipped&quot;):Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>skip_if</strong>(condition : Bool, reason : <a href="../String.html">String</a> = <span class="s">&quot;Test skipped&quot;</span>) : <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#skip_if%28condition%3ABool%2Creason%3AString%3D%22Testskipped%22%29%3ANil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Conditionally skips the currently running test if condition evaluates to true</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="skip_physics_frames(count:Int32=1):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>skip_physics_frames</strong>(count : Int32 = <span class="n">1</span>) : Void
+
+        <a class="method-permalink" href="#skip_physics_frames%28count%3AInt32%3D1%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Cooperatively yields until the specified number of fixed physics frames have elapsed</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="suppress_errors(&amp;)-instance-method">
+      <div class="signature">
+        
+        def <strong>suppress_errors</strong>(&)
+
+        <a class="method-permalink" href="#suppress_errors%28%26%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Temporarily suppresses engine error printing to stdout/stderr while evaluating the block</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="track_node(node:Godot::Node):Godot::Node-instance-method">
+      <div class="signature">
+        
+        def <strong>track_node</strong>(node : <a href="../Godot/Node.html">Godot::Node</a>) : <a href="../Godot/Node.html">Godot::Node</a>
+
+        <a class="method-permalink" href="#track_node%28node%3AGodot%3A%3ANode%29%3AGodot%3A%3ANode-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Registers a node to be automatically destroyed and cleaned up in after_each</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="with_node(klass:T.class,parent:Godot::Node|Nil=nil,&amp;block:T-&gt;Void)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>with_node</strong>(klass : <span class="t">T</span>.<span class="k">class</span>, parent : <a href="../Godot/Node.html">Godot::Node</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, &block : T -> Void) forall T
+
+        <a class="method-permalink" href="#with_node%28klass%3AT.class%2Cparent%3AGodot%3A%3ANode%7CNil%3Dnil%2C%26block%3AT-%3EVoid%29forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Safely creates a node of type T, yields it to the block, and guarantees destruction</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="with_timeout(timeout_sec:Float64=5.0,operation_name:String=&quot;Operation&quot;,file:String=__FILE__,line:Int32=__LINE__,&amp;)-instance-method">
+      <div class="signature">
+        
+        def <strong>with_timeout</strong>(timeout_sec : <a href="../Float64.html">Float64</a> = <span class="n">5.0</span>, operation_name : <a href="../String.html">String</a> = <span class="s">&quot;Operation&quot;</span>, file : <a href="../String.html">String</a> = __FILE__, line : Int32 = __LINE__, &)
+
+        <a class="method-permalink" href="#with_timeout%28timeout_sec%3AFloat64%3D5.0%2Coperation_name%3AString%3D%22Operation%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Executes a block with an active timeout watchdog, raising <code><a href="../Lapis/Test/TimeoutError.html">TimeoutError</a></code> if it fails to finish in time</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

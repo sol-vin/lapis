@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::ThreadSafety - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Godot::<wbr>ThreadSafety
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/thread_safety.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#assert_main_thread%21%28operation%3AString%2Ctarget_class%3AString%2Cnode%3AGodot%3A%3ANode%7CNil%3Dnil%2Cchild%3AGodot%3A%3ANode%7CNil%3Dnil%29%3AVoid-class-method" class="signature"><strong>.assert_main_thread!</strong>(operation : String, target_class : String, node : Godot::Node | Nil = <span class="n">nil</span>, child : Godot::Node | Nil = <span class="n">nil</span>) : Void</a>
+        
+          <div class="summary"><p>Master assertion called before thread-sensitive operations</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#context_description%3AString-class-method" class="signature"><strong>.context_description</strong> : String</a>
+        
+          <div class="summary"><p>Detailed human-readable description of current thread &amp; execution context</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#current_thread_id%3AUInt64-class-method" class="signature"><strong>.current_thread_id</strong> : UInt64</a>
+        
+          <div class="summary"><p>Fast query for native OS thread ID (~1ns, TLS segment register read)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#flush_main_thread_queue%21%3AVoid-class-method" class="signature"><strong>.flush_main_thread_queue!</strong> : Void</a>
+        
+          <div class="summary"><p>Flushes and executes all enqueued main thread actions.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_scheduler_context%3F%28fiber%3AFiber%3DFiber.current%29%3ABool-class-method" class="signature"><strong>.has_scheduler_context?</strong>(fiber : Fiber = <span class="t">Fiber</span>.current) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#main_thread%3F%3ABool-class-method" class="signature"><strong>.main_thread?</strong> : Bool</a>
+        
+          <div class="summary"><p>Returns true if current execution is on Godot's Main Thread</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#main_thread_id%3AUInt64-class-method" class="signature"><strong>.main_thread_id</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#main_thread_id%3D%28id%3AUInt64%29-class-method" class="signature"><strong>.main_thread_id=</strong>(id : UInt64)</a>
+        
+          <div class="summary"><p>Explicitly overrides the main thread ID (for test fixtures).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#policy%3APolicy-class-method" class="signature"><strong>.policy</strong> : Policy</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#policy%3D%28policy%3APolicy%29-class-method" class="signature"><strong>.policy=</strong>(policy : Policy)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#record_main_thread%21%3AUInt64-class-method" class="signature"><strong>.record_main_thread!</strong> : UInt64</a>
+        
+          <div class="summary"><p>Records the current thread as Godot's Main Thread.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#reset%21%3AVoid-class-method" class="signature"><strong>.reset!</strong> : Void</a>
+        
+          <div class="summary"><p>Resets main thread tracking (primarily for isolated test fixtures).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#run_on_main_thread%28%26block%3A-%3EVoid%29%3AVoid-class-method" class="signature"><strong>.run_on_main_thread</strong>(&block :  -> Void) : Void</a>
+        
+          <div class="summary"><p>Schedules a block to execute on the Main Thread.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#scope%3AScope-class-method" class="signature"><strong>.scope</strong> : Scope</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#scope%3D%28scope%3AScope%29-class-method" class="signature"><strong>.scope=</strong>(scope : Scope)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="assert_main_thread!(operation:String,target_class:String,node:Godot::Node|Nil=nil,child:Godot::Node|Nil=nil):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>assert_main_thread!</strong>(operation : <a href="../String.html">String</a>, target_class : <a href="../String.html">String</a>, node : <a href="../Godot/Node.html">Godot::Node</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, child : <a href="../Godot/Node.html">Godot::Node</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : Void
+
+        <a class="method-permalink" href="#assert_main_thread%21%28operation%3AString%2Ctarget_class%3AString%2Cnode%3AGodot%3A%3ANode%7CNil%3Dnil%2Cchild%3AGodot%3A%3ANode%7CNil%3Dnil%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Master assertion called before thread-sensitive operations</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="context_description:String-class-method">
+      <div class="signature">
+        
+        def self.<strong>context_description</strong> : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#context_description%3AString-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Detailed human-readable description of current thread &amp; execution context</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="current_thread_id:UInt64-class-method">
+      <div class="signature">
+        
+        def self.<strong>current_thread_id</strong> : UInt64
+
+        <a class="method-permalink" href="#current_thread_id%3AUInt64-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Fast query for native OS thread ID (~1ns, TLS segment register read)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="flush_main_thread_queue!:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>flush_main_thread_queue!</strong> : Void
+
+        <a class="method-permalink" href="#flush_main_thread_queue%21%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Flushes and executes all enqueued main thread actions.
+Called by the main loop during frame updates.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_scheduler_context?(fiber:Fiber=Fiber.current):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>has_scheduler_context?</strong>(fiber : <a href="../Fiber.html">Fiber</a> = <span class="t">Fiber</span>.current) : Bool
+
+        <a class="method-permalink" href="#has_scheduler_context%3F%28fiber%3AFiber%3DFiber.current%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="main_thread?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>main_thread?</strong> : Bool
+
+        <a class="method-permalink" href="#main_thread%3F%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if current execution is on Godot's Main Thread</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="main_thread_id:UInt64-class-method">
+      <div class="signature">
+        
+        def self.<strong>main_thread_id</strong> : UInt64
+
+        <a class="method-permalink" href="#main_thread_id%3AUInt64-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="main_thread_id=(id:UInt64)-class-method">
+      <div class="signature">
+        
+        def self.<strong>main_thread_id=</strong>(id : UInt64)
+
+        <a class="method-permalink" href="#main_thread_id%3D%28id%3AUInt64%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Explicitly overrides the main thread ID (for test fixtures).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="policy:Policy-class-method">
+      <div class="signature">
+        
+        def self.<strong>policy</strong> : <a href="../Godot/ThreadSafety/Policy.html">Policy</a>
+
+        <a class="method-permalink" href="#policy%3APolicy-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="policy=(policy:Policy)-class-method">
+      <div class="signature">
+        
+        def self.<strong>policy=</strong>(policy : <a href="../Godot/ThreadSafety/Policy.html">Policy</a>)
+
+        <a class="method-permalink" href="#policy%3D%28policy%3APolicy%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="record_main_thread!:UInt64-class-method">
+      <div class="signature">
+        
+        def self.<strong>record_main_thread!</strong> : UInt64
+
+        <a class="method-permalink" href="#record_main_thread%21%3AUInt64-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Records the current thread as Godot's Main Thread.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="reset!:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>reset!</strong> : Void
+
+        <a class="method-permalink" href="#reset%21%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resets main thread tracking (primarily for isolated test fixtures).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="run_on_main_thread(&amp;block:-&gt;Void):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>run_on_main_thread</strong>(&block :  -> Void) : Void
+
+        <a class="method-permalink" href="#run_on_main_thread%28%26block%3A-%3EVoid%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Schedules a block to execute on the Main Thread.
+If already on the Main Thread, executes immediately.
+If on a background thread, enqueues to the thread-safe dispatch queue.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="scope:Scope-class-method">
+      <div class="signature">
+        
+        def self.<strong>scope</strong> : <a href="../Godot/ThreadSafety/Scope.html">Scope</a>
+
+        <a class="method-permalink" href="#scope%3AScope-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="scope=(scope:Scope)-class-method">
+      <div class="signature">
+        
+        def self.<strong>scope=</strong>(scope : <a href="../Godot/ThreadSafety/Scope.html">Scope</a>)
+
+        <a class="method-permalink" href="#scope%3D%28scope%3AScope%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

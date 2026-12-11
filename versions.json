@@ -1,7 +1,8 @@
 {
-  "latest_master": "4.8-rc1",
-  "updated_version": "4.8-rc1",
+  "latest_master": "4.8-stable",
+  "updated_version": "4.8-stable",
   "versions": [
-    "4.8-rc1"
+    "4.8-rc1",
+    "4.8-stable"
   ]
 }

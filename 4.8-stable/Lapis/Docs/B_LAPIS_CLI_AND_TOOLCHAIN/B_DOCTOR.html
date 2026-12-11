@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::B_LAPIS_CLI_AND_TOOLCHAIN::B_DOCTOR - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>B_LAPIS_CLI_AND_TOOLCHAIN::<wbr>B_DOCTOR
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="doctor-diagnostic-checker" class="anchor" href="#doctor-diagnostic-checker">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Doctor Diagnostic Checker</h1>
+<p><code>lapis doctor</code> audits your system configuration and validates every dependency required
+for high-performance Crystal game development in Godot.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>The 11 Diagnostic Checks</strong></td>
+      <td><code>.topic_00_diagnostic_checks</code></td>
+      <td>Listing of all 11 system and project components validated by doctor.</td>
+    </tr>
+    <tr>
+      <td><strong>Command Usage & Options</strong></td>
+      <td><code>.topic_01_running_doctor</code></td>
+      <td>How to run doctor and interpret diagnostic markers.</td>
+    </tr>
+    <tr>
+      <td><strong>Interpreting Diagnostic Output</strong></td>
+      <td><code>.topic_02_interpreting_results</code></td>
+      <td>Understanding check markers [✓], [!], and [✗].</td>
+    </tr>
+    <tr>
+      <td><strong>Resolving Doctor Failures</strong></td>
+      <td><code>.topic_03_troubleshooting_failures</code></td>
+      <td>Step-by-step instructions for fixing common doctor diagnostic failures.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Command Implementation</strong>: <code>tools/lapis/src/commands/doctor.cr</code></li>
+<li><strong>Environment Evaluator</strong>: <code>tools/lapis/src/core/env.cr</code></li>
+<li><strong>Live Spec</strong>: <code>tools/lapis/spec/commands/doctor_spec.cr</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/b_doctor.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_diagnostic_checks%3ANil-class-method" class="signature"><strong>.topic_00_diagnostic_checks</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>The 11 Diagnostic Checks</strong>: Listing of all 11 system and project components validated by doctor.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_running_doctor%3ANil-class-method" class="signature"><strong>.topic_01_running_doctor</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Command Usage &amp; Options</strong>: How to run doctor and interpret diagnostic markers.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_interpreting_results%3ANil-class-method" class="signature"><strong>.topic_02_interpreting_results</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Interpreting Diagnostic Output</strong>: Understanding check markers [✓], [!], and [✗].</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_troubleshooting_failures%3ANil-class-method" class="signature"><strong>.topic_03_troubleshooting_failures</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Resolving Doctor Failures</strong>: Step-by-step instructions for fixing common doctor diagnostic failures.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_diagnostic_checks:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_diagnostic_checks</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_diagnostic_checks%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>The 11 Diagnostic Checks</strong>: Listing of all 11 system and project components validated by doctor.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>
+<ol>
+<li>Crystal Compiler: Version &gt;= 1.22.3</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Godot Engine Executable: Target version 4.8-stable</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>C++ Bridge Compiler: MinGW-w64 g++, MSVC cl, or clang</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Native Debugger: radare2 executable</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Build System: GNU Make &gt;= 4.4</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Version Control: Git executable</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Crystal Shards: Package manager</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Language Server: Built-in Lapis Ameba &amp; Security LSP (<code>lapis lsp --stdio</code>)</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>Windows Packaging: Built-in Lapis native Windows GUI installer stub</li>
+</ol>
+</li>
+<li>
+<ol start="10">
+<li>Runtime Libraries: gc.dll, pcre2-8.dll, iconv-2.dll, libgodot.dll</li>
+</ol>
+</li>
+<li>
+<ol start="11">
+<li>Project Configuration: project.godot GDExtension integration</li>
+</ol>
+</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_running_doctor:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_running_doctor</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_running_doctor%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Command Usage &amp; Options</strong>: How to run doctor and interpret diagnostic markers.</p>
+<p>Run doctor at any time from your project root:</p>
+<pre><code class="language-bash">lapis doctor</code></pre>
+<h4><a id="options" class="anchor" href="#options">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Options:</h4>
+<ul>
+<li><code>autofix, -f, --fix</code>: Automatically triage and remediate detectable warnings, missing tools &amp; gaps.</li>
+<li><code>-v, --verbose</code>: Display extended diagnostic information.</li>
+<li><code>-h, --help</code>: Show help screen.</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_interpreting_results:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_interpreting_results</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_interpreting_results%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Interpreting Diagnostic Output</strong>: Understanding check markers [✓], [!], and [✗].</p>
+<table>
+  <thead>
+    <tr>
+      <th>Marker</th>
+      <th>Status</th>
+      <th>Meaning</th>
+      <th>Action Required</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>[✓]</code></td>
+      <td><strong>Passed</strong></td>
+      <td>Component verified and operational</td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code>[!]</code></td>
+      <td><strong>Warning</strong></td>
+      <td>Optional component missing or outdated</td>
+      <td>Install for enhanced features (e.g. radare2 debugger)</td>
+    </tr>
+    <tr>
+      <td><code>[✗]</code></td>
+      <td><strong>Failure</strong></td>
+      <td>Required component missing or broken</td>
+      <td>Must be resolved before building games</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_troubleshooting_failures:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_troubleshooting_failures</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_troubleshooting_failures%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Resolving Doctor Failures</strong>: Step-by-step instructions for fixing common doctor diagnostic failures.</p>
+<h4><a id="1.-failure-missing-c-bridge-compiler" class="anchor" href="#1.-failure-missing-c-bridge-compiler">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>1. Failure: Missing C++ Bridge Compiler</h4>
+<ul>
+<li><strong>Cause</strong>: <code>g++</code> is not present in your system <code>PATH</code>.</li>
+<li><strong>Solution</strong>: Install MinGW-w64 via Scoop (<code>scoop install gcc</code>) or MSYS2, then verify with <code>g++ --version</code>.</li>
+</ul>
+<h4><a id="2.-failure-missing-native-debugger-radare2" class="anchor" href="#2.-failure-missing-native-debugger-radare2">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>2. Failure: Missing Native Debugger (radare2)</h4>
+<ul>
+<li><strong>Cause</strong>: radare2 is missing from PATH.</li>
+<li><strong>Solution</strong>: Install radare2 (<code>scoop install radare2</code> or <code>winget install radare2.radare2</code>).</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

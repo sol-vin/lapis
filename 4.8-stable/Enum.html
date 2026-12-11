@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Enum - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Enum"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    abstract struct
+  </span> Enum
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="Enum.html">Enum</a></li><li class="superclass">Value</li><li class="superclass"><a href="Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Enum is the base type of all enums.</p>
+<p>An enum is a set of integer values, where each value has an associated name. For example:</p>
+<pre><code class="language-crystal"><span class="k">enum</span> <span class="t">Color</span>
+  <span class="t">Red</span>   <span class="c"># 0</span>
+  <span class="t">Green</span> <span class="c"># 1</span>
+  <span class="t">Blue</span>  <span class="c"># 2</span>
+<span class="k">end</span></code></pre>
+<p>Values start with the value <code>0</code> and are incremented by one, but can be overwritten.</p>
+<p>To get the underlying value you invoke value on it:</p>
+<pre><code class="language-crystal"><span class="t">Color</span><span class="t">::</span><span class="t">Green</span>.value <span class="c"># =&gt; 1</span></code></pre>
+<p>Each constant (member) in the enum has the type of the enum:</p>
+<pre><code class="language-crystal"><span class="k">typeof</span>(<span class="t">Color</span><span class="t">::</span><span class="t">Red</span>) <span class="c"># =&gt; Color</span></code></pre>
+<h3><a id="flags-enum" class="anchor" href="#flags-enum">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Flags enum</h3>
+<p>An enum can be marked with the <code>@[Flags]</code> annotation. This changes the default values:</p>
+<pre><code class="language-crystal">@[<span class="t">Flags</span>]
+<span class="k">enum</span> <span class="t">IOMode</span>
+  <span class="t">Read</span>  <span class="c"># 1</span>
+  <span class="t">Write</span> <span class="c"># 2</span>
+  <span class="t">Async</span> <span class="c"># 4</span>
+<span class="k">end</span></code></pre>
+<p>Additionally, some methods change their behaviour.</p>
+<h3><a id="enums-from-integers" class="anchor" href="#enums-from-integers">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Enums from integers</h3>
+<p>An enum can be created from an integer:</p>
+<pre><code class="language-crystal"><span class="t">Color</span>.new(<span class="n">1</span>).to_s <span class="c"># =&gt; &quot;Green&quot;</span></code></pre>
+<p>Values that don't correspond to enum's constants are allowed: the value
+will still be of type Color, but when printed you will get the underlying value:</p>
+<pre><code class="language-crystal"><span class="t">Color</span>.new(<span class="n">10</span>).to_s <span class="c"># =&gt; &quot;10&quot;</span></code></pre>
+<p>This method is mainly intended to convert integers from C to enums in Crystal.</p>
+<h3><a id="question-methods" class="anchor" href="#question-methods">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Question methods</h3>
+<p>An enum automatically defines question methods for each member, using
+<code>String#underscore</code> for the method name.</p>
+<ul>
+<li>In the case of regular enums, this compares by equality (<code><a href="Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method">#==</a></code>).</li>
+<li>In the case of flags enums, this invokes <code>includes?</code>.</li>
+</ul>
+<p>For example:</p>
+<pre><code class="language-crystal">color <span class="o">=</span> <span class="t">Color</span><span class="t">::</span><span class="t">Blue</span>
+color.red?  <span class="c"># =&gt; false</span>
+color.blue? <span class="c"># =&gt; true</span>
+
+mode <span class="o">=</span> <span class="t">IOMode</span><span class="t">::</span><span class="t">Read</span> <span class="o">|</span> <span class="t">IOMode</span><span class="t">::</span><span class="t">Async</span>
+mode.read?  <span class="c"># =&gt; true</span>
+mode.write? <span class="c"># =&gt; false</span>
+mode.async? <span class="c"># =&gt; true</span></code></pre>
+<p>This is very convenient in <code>case</code> expressions:</p>
+<pre><code class="language-crystal"><span class="k">case</span> color
+<span class="k">when</span> .red?
+  puts <span class="s">&quot;Got red&quot;</span>
+<span class="k">when</span> .blue?
+  puts <span class="s">&quot;Got blue&quot;</span>
+<span class="k">end</span></code></pre>
+<h3><a id="changing-the-base-type" class="anchor" href="#changing-the-base-type">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Changing the Base Type</h3>
+<p>The type of the underlying enum value is <code>Int32</code> by default, but it can be changed to any type in <code>Int::Primitive</code>.</p>
+<pre><code class="language-crystal"><span class="k">enum</span> <span class="t">Color</span> : <span class="t">UInt8</span>
+  <span class="t">Red</span>
+  <span class="t">Green</span>
+  <span class="t">Blue</span>
+<span class="k">end</span>
+
+<span class="t">Color</span><span class="t">::</span><span class="t">Red</span>.value <span class="c"># : UInt8</span></code></pre>
+
+
+
+
+
+
+
+  <h2>
+    <a id="included-modules" class="anchor" href="#included-modules">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Included Modules
+  </h2>
+  <ul class="other-types-list">
+    
+      <li class="other-type">Comparable(<a href="Enum.html">Enum</a>)</li>
+    
+  </ul>
+
+
+
+
+
+  <h2>
+    <a id="direct-known-subclasses" class="anchor" href="#direct-known-subclasses">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Direct Known Subclasses
+  </h2>
+  <ul class="other-types-list">
+    
+      <li class="other-type"><a href="Godot/AccessibilityServer/AccessibilityAction.html">Godot::AccessibilityServer::AccessibilityAction</a></li>
+    
+      <li class="other-type"><a href="Godot/AccessibilityServer/AccessibilityFlags.html">Godot::AccessibilityServer::AccessibilityFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/AccessibilityServer/AccessibilityLiveMode.html">Godot::AccessibilityServer::AccessibilityLiveMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AccessibilityServer/AccessibilityPopupType.html">Godot::AccessibilityServer::AccessibilityPopupType</a></li>
+    
+      <li class="other-type"><a href="Godot/AccessibilityServer/AccessibilityRole.html">Godot::AccessibilityServer::AccessibilityRole</a></li>
+    
+      <li class="other-type"><a href="Godot/AccessibilityServer/AccessibilityScrollHint.html">Godot::AccessibilityServer::AccessibilityScrollHint</a></li>
+    
+      <li class="other-type"><a href="Godot/AccessibilityServer/AccessibilityScrollUnit.html">Godot::AccessibilityServer::AccessibilityScrollUnit</a></li>
+    
+      <li class="other-type"><a href="Godot/AESContext/Mode.html">Godot::AESContext::Mode</a></li>
+    
+      <li class="other-type"><a href="Godot/Animation/FindMode.html">Godot::Animation::FindMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Animation/InterpolationType.html">Godot::Animation::InterpolationType</a></li>
+    
+      <li class="other-type"><a href="Godot/Animation/LoopedFlag.html">Godot::Animation::LoopedFlag</a></li>
+    
+      <li class="other-type"><a href="Godot/Animation/LoopMode.html">Godot::Animation::LoopMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Animation/TrackType.html">Godot::Animation::TrackType</a></li>
+    
+      <li class="other-type"><a href="Godot/Animation/UpdateMode.html">Godot::Animation::UpdateMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationMixer/AnimationCallbackModeDiscrete.html">Godot::AnimationMixer::AnimationCallbackModeDiscrete</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationMixer/AnimationCallbackModeMethod.html">Godot::AnimationMixer::AnimationCallbackModeMethod</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationMixer/AnimationCallbackModeProcess.html">Godot::AnimationMixer::AnimationCallbackModeProcess</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationNode/FilterAction.html">Godot::AnimationNode::FilterAction</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationNodeAnimation/PlayMode.html">Godot::AnimationNodeAnimation::PlayMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationNodeBlendSpace1D/BlendMode.html">Godot::AnimationNodeBlendSpace1D::BlendMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationNodeBlendSpace1D/SyncMode.html">Godot::AnimationNodeBlendSpace1D::SyncMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationNodeBlendSpace2D/BlendMode.html">Godot::AnimationNodeBlendSpace2D::BlendMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationNodeBlendSpace2D/SyncMode.html">Godot::AnimationNodeBlendSpace2D::SyncMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationNodeOneShot/MixMode.html">Godot::AnimationNodeOneShot::MixMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationNodeOneShot/OneShotRequest.html">Godot::AnimationNodeOneShot::OneShotRequest</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationNodeStateMachine/StateMachineType.html">Godot::AnimationNodeStateMachine::StateMachineType</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationNodeStateMachineTransition/AdvanceMode.html">Godot::AnimationNodeStateMachineTransition::AdvanceMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationNodeStateMachineTransition/SwitchMode.html">Godot::AnimationNodeStateMachineTransition::SwitchMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationPlayer/AnimationMethodCallMode.html">Godot::AnimationPlayer::AnimationMethodCallMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationPlayer/AnimationProcessCallback.html">Godot::AnimationPlayer::AnimationProcessCallback</a></li>
+    
+      <li class="other-type"><a href="Godot/AnimationTree/AnimationProcessCallback.html">Godot::AnimationTree::AnimationProcessCallback</a></li>
+    
+      <li class="other-type"><a href="Godot/Area2D/SpaceOverride.html">Godot::Area2D::SpaceOverride</a></li>
+    
+      <li class="other-type"><a href="Godot/Area3D/SpaceOverride.html">Godot::Area3D::SpaceOverride</a></li>
+    
+      <li class="other-type"><a href="Godot/AspectRatioContainer/AlignmentMode.html">Godot::AspectRatioContainer::AlignmentMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AspectRatioContainer/StretchMode.html">Godot::AspectRatioContainer::StretchMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AStarGrid2D/CellShape.html">Godot::AStarGrid2D::CellShape</a></li>
+    
+      <li class="other-type"><a href="Godot/AStarGrid2D/DiagonalMode.html">Godot::AStarGrid2D::DiagonalMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AStarGrid2D/Heuristic.html">Godot::AStarGrid2D::Heuristic</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioEffectDistortion/Mode.html">Godot::AudioEffectDistortion::Mode</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioEffectFilter/FilterDB.html">Godot::AudioEffectFilter::FilterDB</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioEffectPitchShift/FFTSize.html">Godot::AudioEffectPitchShift::FFTSize</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioEffectSpectrumAnalyzer/FFTSize.html">Godot::AudioEffectSpectrumAnalyzer::FFTSize</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioEffectSpectrumAnalyzerInstance/MagnitudeMode.html">Godot::AudioEffectSpectrumAnalyzerInstance::MagnitudeMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioListener3D/DopplerTracking.html">Godot::AudioListener3D::DopplerTracking</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioServer/PlaybackType.html">Godot::AudioServer::PlaybackType</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioServer/SpeakerMode.html">Godot::AudioServer::SpeakerMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioStreamGenerator/AudioStreamGeneratorMixRate.html">Godot::AudioStreamGenerator::AudioStreamGeneratorMixRate</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioStreamInteractive/AutoAdvanceMode.html">Godot::AudioStreamInteractive::AutoAdvanceMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioStreamInteractive/FadeMode.html">Godot::AudioStreamInteractive::FadeMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioStreamInteractive/TransitionFromTime.html">Godot::AudioStreamInteractive::TransitionFromTime</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioStreamInteractive/TransitionToTime.html">Godot::AudioStreamInteractive::TransitionToTime</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioStreamPlayer3D/AttenuationModel.html">Godot::AudioStreamPlayer3D::AttenuationModel</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioStreamPlayer3D/DopplerTracking.html">Godot::AudioStreamPlayer3D::DopplerTracking</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioStreamPlayer/MixTarget.html">Godot::AudioStreamPlayer::MixTarget</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioStreamRandomizer/PlaybackMode.html">Godot::AudioStreamRandomizer::PlaybackMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioStreamWAV/Format.html">Godot::AudioStreamWAV::Format</a></li>
+    
+      <li class="other-type"><a href="Godot/AudioStreamWAV/LoopMode.html">Godot::AudioStreamWAV::LoopMode</a></li>
+    
+      <li class="other-type"><a href="Godot/AwaitState.html">Godot::AwaitState</a></li>
+    
+      <li class="other-type"><a href="Godot/BackBufferCopy/CopyMode.html">Godot::BackBufferCopy::CopyMode</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseButton/ActionMode.html">Godot::BaseButton::ActionMode</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseButton/DrawMode.html">Godot::BaseButton::DrawMode</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/AlphaAntiAliasing.html">Godot::BaseMaterial3D::AlphaAntiAliasing</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/BillboardMode.html">Godot::BaseMaterial3D::BillboardMode</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/BlendMode.html">Godot::BaseMaterial3D::BlendMode</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/CullMode.html">Godot::BaseMaterial3D::CullMode</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/DepthDrawMode.html">Godot::BaseMaterial3D::DepthDrawMode</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/DepthTest.html">Godot::BaseMaterial3D::DepthTest</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/DetailUV.html">Godot::BaseMaterial3D::DetailUV</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/DiffuseMode.html">Godot::BaseMaterial3D::DiffuseMode</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/DistanceFadeMode.html">Godot::BaseMaterial3D::DistanceFadeMode</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/EmissionOperator.html">Godot::BaseMaterial3D::EmissionOperator</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/Feature.html">Godot::BaseMaterial3D::Feature</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/Flags.html">Godot::BaseMaterial3D::Flags</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/ShadingMode.html">Godot::BaseMaterial3D::ShadingMode</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/SpecularMode.html">Godot::BaseMaterial3D::SpecularMode</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/StencilCompare.html">Godot::BaseMaterial3D::StencilCompare</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/StencilFlags.html">Godot::BaseMaterial3D::StencilFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/StencilMode.html">Godot::BaseMaterial3D::StencilMode</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/TextureChannel.html">Godot::BaseMaterial3D::TextureChannel</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/TextureFilter.html">Godot::BaseMaterial3D::TextureFilter</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/TextureParam.html">Godot::BaseMaterial3D::TextureParam</a></li>
+    
+      <li class="other-type"><a href="Godot/BaseMaterial3D/Transparency.html">Godot::BaseMaterial3D::Transparency</a></li>
+    
+      <li class="other-type"><a href="Godot/BlitMaterial/BlendMode.html">Godot::BlitMaterial::BlendMode</a></li>
+    
+      <li class="other-type"><a href="Godot/BoneConstraint3D/ReferenceType.html">Godot::BoneConstraint3D::ReferenceType</a></li>
+    
+      <li class="other-type"><a href="Godot/BoneTwistDisperser3D/DisperseMode.html">Godot::BoneTwistDisperser3D::DisperseMode</a></li>
+    
+      <li class="other-type"><a href="Godot/BoxContainer/AlignmentMode.html">Godot::BoxContainer::AlignmentMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Camera2D/AnchorMode.html">Godot::Camera2D::AnchorMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Camera2D/Camera2DProcessCallback.html">Godot::Camera2D::Camera2DProcessCallback</a></li>
+    
+      <li class="other-type"><a href="Godot/Camera3D/DopplerTracking.html">Godot::Camera3D::DopplerTracking</a></li>
+    
+      <li class="other-type"><a href="Godot/Camera3D/KeepAspect.html">Godot::Camera3D::KeepAspect</a></li>
+    
+      <li class="other-type"><a href="Godot/Camera3D/ProjectionType.html">Godot::Camera3D::ProjectionType</a></li>
+    
+      <li class="other-type"><a href="Godot/CameraFeed/FeedDataType.html">Godot::CameraFeed::FeedDataType</a></li>
+    
+      <li class="other-type"><a href="Godot/CameraFeed/FeedPosition.html">Godot::CameraFeed::FeedPosition</a></li>
+    
+      <li class="other-type"><a href="Godot/CameraServer/FeedImage.html">Godot::CameraServer::FeedImage</a></li>
+    
+      <li class="other-type"><a href="Godot/CanvasItem/ClipChildrenMode.html">Godot::CanvasItem::ClipChildrenMode</a></li>
+    
+      <li class="other-type"><a href="Godot/CanvasItem/OversamplingWithScale.html">Godot::CanvasItem::OversamplingWithScale</a></li>
+    
+      <li class="other-type"><a href="Godot/CanvasItem/TextureFilter.html">Godot::CanvasItem::TextureFilter</a></li>
+    
+      <li class="other-type"><a href="Godot/CanvasItem/TextureRepeat.html">Godot::CanvasItem::TextureRepeat</a></li>
+    
+      <li class="other-type"><a href="Godot/CanvasItemMaterial/BlendMode.html">Godot::CanvasItemMaterial::BlendMode</a></li>
+    
+      <li class="other-type"><a href="Godot/CanvasItemMaterial/LightMode.html">Godot::CanvasItemMaterial::LightMode</a></li>
+    
+      <li class="other-type"><a href="Godot/CharacterBody2D/MotionMode.html">Godot::CharacterBody2D::MotionMode</a></li>
+    
+      <li class="other-type"><a href="Godot/CharacterBody2D/PlatformOnLeave.html">Godot::CharacterBody2D::PlatformOnLeave</a></li>
+    
+      <li class="other-type"><a href="Godot/CharacterBody3D/MotionMode.html">Godot::CharacterBody3D::MotionMode</a></li>
+    
+      <li class="other-type"><a href="Godot/CharacterBody3D/PlatformOnLeave.html">Godot::CharacterBody3D::PlatformOnLeave</a></li>
+    
+      <li class="other-type"><a href="Godot/ClassDB/APIType.html">Godot::ClassDB::APIType</a></li>
+    
+      <li class="other-type"><a href="Godot/ClockDirection.html">Godot::ClockDirection</a></li>
+    
+      <li class="other-type"><a href="Godot/CodeEdit/CodeCompletionKind.html">Godot::CodeEdit::CodeCompletionKind</a></li>
+    
+      <li class="other-type"><a href="Godot/CodeEdit/CodeCompletionLocation.html">Godot::CodeEdit::CodeCompletionLocation</a></li>
+    
+      <li class="other-type"><a href="Godot/CollisionObject2D/DisableMode.html">Godot::CollisionObject2D::DisableMode</a></li>
+    
+      <li class="other-type"><a href="Godot/CollisionObject3D/DisableMode.html">Godot::CollisionObject3D::DisableMode</a></li>
+    
+      <li class="other-type"><a href="Godot/CollisionPolygon2D/BuildMode.html">Godot::CollisionPolygon2D::BuildMode</a></li>
+    
+      <li class="other-type"><a href="Godot/ColorPicker/ColorModeType.html">Godot::ColorPicker::ColorModeType</a></li>
+    
+      <li class="other-type"><a href="Godot/ColorPicker/PickerShapeType.html">Godot::ColorPicker::PickerShapeType</a></li>
+    
+      <li class="other-type"><a href="Godot/CompositorEffect/EffectCallbackType.html">Godot::CompositorEffect::EffectCallbackType</a></li>
+    
+      <li class="other-type"><a href="Godot/ConeTwistJoint3D/Param.html">Godot::ConeTwistJoint3D::Param</a></li>
+    
+      <li class="other-type"><a href="Godot/ConnectFlags.html">Godot::ConnectFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/Control/Anchor.html">Godot::Control::Anchor</a></li>
+    
+      <li class="other-type"><a href="Godot/Control/CursorShape.html">Godot::Control::CursorShape</a></li>
+    
+      <li class="other-type"><a href="Godot/Control/FocusBehaviorRecursive.html">Godot::Control::FocusBehaviorRecursive</a></li>
+    
+      <li class="other-type"><a href="Godot/Control/FocusMode.html">Godot::Control::FocusMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Control/GrowDirection.html">Godot::Control::GrowDirection</a></li>
+    
+      <li class="other-type"><a href="Godot/Control/LayoutDirection.html">Godot::Control::LayoutDirection</a></li>
+    
+      <li class="other-type"><a href="Godot/Control/LayoutPreset.html">Godot::Control::LayoutPreset</a></li>
+    
+      <li class="other-type"><a href="Godot/Control/LayoutPresetMode.html">Godot::Control::LayoutPresetMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Control/MouseBehaviorRecursive.html">Godot::Control::MouseBehaviorRecursive</a></li>
+    
+      <li class="other-type"><a href="Godot/Control/MouseFilter.html">Godot::Control::MouseFilter</a></li>
+    
+      <li class="other-type"><a href="Godot/Control/SizeFlags.html">Godot::Control::SizeFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/Control/TextDirection.html">Godot::Control::TextDirection</a></li>
+    
+      <li class="other-type"><a href="Godot/ConvertTransformModifier3D/TransformMode.html">Godot::ConvertTransformModifier3D::TransformMode</a></li>
+    
+      <li class="other-type"><a href="Godot/CopyTransformModifier3D/AxisFlag.html">Godot::CopyTransformModifier3D::AxisFlag</a></li>
+    
+      <li class="other-type"><a href="Godot/CopyTransformModifier3D/TransformFlag.html">Godot::CopyTransformModifier3D::TransformFlag</a></li>
+    
+      <li class="other-type"><a href="Godot/Corner.html">Godot::Corner</a></li>
+    
+      <li class="other-type"><a href="Godot/CPUParticles2D/DrawOrder.html">Godot::CPUParticles2D::DrawOrder</a></li>
+    
+      <li class="other-type"><a href="Godot/CPUParticles2D/EmissionShape.html">Godot::CPUParticles2D::EmissionShape</a></li>
+    
+      <li class="other-type"><a href="Godot/CPUParticles2D/Parameter.html">Godot::CPUParticles2D::Parameter</a></li>
+    
+      <li class="other-type"><a href="Godot/CPUParticles2D/ParticleFlags.html">Godot::CPUParticles2D::ParticleFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/CPUParticles3D/DrawOrder.html">Godot::CPUParticles3D::DrawOrder</a></li>
+    
+      <li class="other-type"><a href="Godot/CPUParticles3D/EmissionShape.html">Godot::CPUParticles3D::EmissionShape</a></li>
+    
+      <li class="other-type"><a href="Godot/CPUParticles3D/Parameter.html">Godot::CPUParticles3D::Parameter</a></li>
+    
+      <li class="other-type"><a href="Godot/CPUParticles3D/ParticleFlags.html">Godot::CPUParticles3D::ParticleFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/CSGPolygon3D/Mode.html">Godot::CSGPolygon3D::Mode</a></li>
+    
+      <li class="other-type"><a href="Godot/CSGPolygon3D/PathIntervalType.html">Godot::CSGPolygon3D::PathIntervalType</a></li>
+    
+      <li class="other-type"><a href="Godot/CSGPolygon3D/PathRotation.html">Godot::CSGPolygon3D::PathRotation</a></li>
+    
+      <li class="other-type"><a href="Godot/CSGShape3D/Operation.html">Godot::CSGShape3D::Operation</a></li>
+    
+      <li class="other-type"><a href="Godot/Curve/TangentMode.html">Godot::Curve::TangentMode</a></li>
+    
+      <li class="other-type"><a href="Godot/CurveTexture/TextureMode.html">Godot::CurveTexture::TextureMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Decal/DecalTexture.html">Godot::Decal::DecalTexture</a></li>
+    
+      <li class="other-type"><a href="Godot/DirectionalLight3D/ShadowMode.html">Godot::DirectionalLight3D::ShadowMode</a></li>
+    
+      <li class="other-type"><a href="Godot/DirectionalLight3D/SkyMode.html">Godot::DirectionalLight3D::SkyMode</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/AccessibilityAction.html">Godot::DisplayServer::AccessibilityAction</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/AccessibilityFlags.html">Godot::DisplayServer::AccessibilityFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/AccessibilityLiveMode.html">Godot::DisplayServer::AccessibilityLiveMode</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/AccessibilityPopupType.html">Godot::DisplayServer::AccessibilityPopupType</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/AccessibilityRole.html">Godot::DisplayServer::AccessibilityRole</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/AccessibilityScrollHint.html">Godot::DisplayServer::AccessibilityScrollHint</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/AccessibilityScrollUnit.html">Godot::DisplayServer::AccessibilityScrollUnit</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/CursorShape.html">Godot::DisplayServer::CursorShape</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/Feature.html">Godot::DisplayServer::Feature</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/FileDialogMode.html">Godot::DisplayServer::FileDialogMode</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/HandleType.html">Godot::DisplayServer::HandleType</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/MouseMode.html">Godot::DisplayServer::MouseMode</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/NotificationStatus.html">Godot::DisplayServer::NotificationStatus</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/ProgressState.html">Godot::DisplayServer::ProgressState</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/ScreenOrientation.html">Godot::DisplayServer::ScreenOrientation</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/SensorOrientation.html">Godot::DisplayServer::SensorOrientation</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/TTSUtteranceEvent.html">Godot::DisplayServer::TTSUtteranceEvent</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/VirtualKeyboardType.html">Godot::DisplayServer::VirtualKeyboardType</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/VSyncMode.html">Godot::DisplayServer::VSyncMode</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/WindowEvent.html">Godot::DisplayServer::WindowEvent</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/WindowFlags.html">Godot::DisplayServer::WindowFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/WindowMode.html">Godot::DisplayServer::WindowMode</a></li>
+    
+      <li class="other-type"><a href="Godot/DisplayServer/WindowResizeEdge.html">Godot::DisplayServer::WindowResizeEdge</a></li>
+    
+      <li class="other-type"><a href="Godot/DrawableTexture2D/DrawableFormat.html">Godot::DrawableTexture2D::DrawableFormat</a></li>
+    
+      <li class="other-type"><a href="Godot/Ease.html">Godot::Ease</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorContextMenuPlugin/ContextMenuSlot.html">Godot::EditorContextMenuPlugin::ContextMenuSlot</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorDock/DockLayout.html">Godot::EditorDock::DockLayout</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorDock/DockSlot.html">Godot::EditorDock::DockSlot</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorExportPlatform/DebugFlags.html">Godot::EditorExportPlatform::DebugFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorExportPlatform/ExportMessageType.html">Godot::EditorExportPlatform::ExportMessageType</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorExportPreset/ExportFilter.html">Godot::EditorExportPreset::ExportFilter</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorExportPreset/FileExportMode.html">Godot::EditorExportPreset::FileExportMode</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorExportPreset/ScriptExportMode.html">Godot::EditorExportPreset::ScriptExportMode</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorFeatureProfile/Feature.html">Godot::EditorFeatureProfile::Feature</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorPlugin/AfterGUIInput.html">Godot::EditorPlugin::AfterGUIInput</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorPlugin/CustomControlContainer.html">Godot::EditorPlugin::CustomControlContainer</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorPlugin/DockSlot.html">Godot::EditorPlugin::DockSlot</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorSceneFormatImporter/ImportFlags.html">Godot::EditorSceneFormatImporter::ImportFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorScenePostImportPlugin/InternalImportCategory.html">Godot::EditorScenePostImportPlugin::InternalImportCategory</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorSpinSlider/ControlState.html">Godot::EditorSpinSlider::ControlState</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorToaster/Severity.html">Godot::EditorToaster::Severity</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorUndoRedoManager/SpecialHistory.html">Godot::EditorUndoRedoManager::SpecialHistory</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorVCSInterface/ChangeType.html">Godot::EditorVCSInterface::ChangeType</a></li>
+    
+      <li class="other-type"><a href="Godot/EditorVCSInterface/TreeArea.html">Godot::EditorVCSInterface::TreeArea</a></li>
+    
+      <li class="other-type"><a href="Godot/ENetConnection/CompressionMode.html">Godot::ENetConnection::CompressionMode</a></li>
+    
+      <li class="other-type"><a href="Godot/ENetConnection/EventType.html">Godot::ENetConnection::EventType</a></li>
+    
+      <li class="other-type"><a href="Godot/ENetConnection/HostStatistic.html">Godot::ENetConnection::HostStatistic</a></li>
+    
+      <li class="other-type"><a href="Godot/ENetPacketPeer/PeerState.html">Godot::ENetPacketPeer::PeerState</a></li>
+    
+      <li class="other-type"><a href="Godot/ENetPacketPeer/PeerStatistic.html">Godot::ENetPacketPeer::PeerStatistic</a></li>
+    
+      <li class="other-type"><a href="Godot/Environment/AmbientSource.html">Godot::Environment::AmbientSource</a></li>
+    
+      <li class="other-type"><a href="Godot/Environment/BGMode.html">Godot::Environment::BGMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Environment/FogMode.html">Godot::Environment::FogMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Environment/GlowBlendMode.html">Godot::Environment::GlowBlendMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Environment/ReflectionSource.html">Godot::Environment::ReflectionSource</a></li>
+    
+      <li class="other-type"><a href="Godot/Environment/SDFGIYScale.html">Godot::Environment::SDFGIYScale</a></li>
+    
+      <li class="other-type"><a href="Godot/Environment/ToneMapper.html">Godot::Environment::ToneMapper</a></li>
+    
+      <li class="other-type"><a href="Godot/Error.html">Godot::Error</a></li>
+    
+      <li class="other-type"><a href="Godot/EulerOrder.html">Godot::EulerOrder</a></li>
+    
+      <li class="other-type"><a href="Godot/FastNoiseLite/CellularDistanceFunction.html">Godot::FastNoiseLite::CellularDistanceFunction</a></li>
+    
+      <li class="other-type"><a href="Godot/FastNoiseLite/CellularReturnType.html">Godot::FastNoiseLite::CellularReturnType</a></li>
+    
+      <li class="other-type"><a href="Godot/FastNoiseLite/DomainWarpFractalType.html">Godot::FastNoiseLite::DomainWarpFractalType</a></li>
+    
+      <li class="other-type"><a href="Godot/FastNoiseLite/DomainWarpType.html">Godot::FastNoiseLite::DomainWarpType</a></li>
+    
+      <li class="other-type"><a href="Godot/FastNoiseLite/FractalType.html">Godot::FastNoiseLite::FractalType</a></li>
+    
+      <li class="other-type"><a href="Godot/FastNoiseLite/NoiseType.html">Godot::FastNoiseLite::NoiseType</a></li>
+    
+      <li class="other-type"><a href="Godot/FileAccess/CompressionMode.html">Godot::FileAccess::CompressionMode</a></li>
+    
+      <li class="other-type"><a href="Godot/FileAccess/ModeFlags.html">Godot::FileAccess::ModeFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/FileAccess/UnixPermissionFlags.html">Godot::FileAccess::UnixPermissionFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/FileDialog/Access.html">Godot::FileDialog::Access</a></li>
+    
+      <li class="other-type"><a href="Godot/FileDialog/Customization.html">Godot::FileDialog::Customization</a></li>
+    
+      <li class="other-type"><a href="Godot/FileDialog/DisplayMode.html">Godot::FileDialog::DisplayMode</a></li>
+    
+      <li class="other-type"><a href="Godot/FileDialog/FileMode.html">Godot::FileDialog::FileMode</a></li>
+    
+      <li class="other-type"><a href="Godot/FlowContainer/AlignmentMode.html">Godot::FlowContainer::AlignmentMode</a></li>
+    
+      <li class="other-type"><a href="Godot/FlowContainer/LastWrapAlignmentMode.html">Godot::FlowContainer::LastWrapAlignmentMode</a></li>
+    
+      <li class="other-type"><a href="Godot/FoldableContainer/TitlePosition.html">Godot::FoldableContainer::TitlePosition</a></li>
+    
+      <li class="other-type"><a href="Godot/GDExtension/InitializationLevel.html">Godot::GDExtension::InitializationLevel</a></li>
+    
+      <li class="other-type"><a href="Godot/GDExtensionManager/LoadStatus.html">Godot::GDExtensionManager::LoadStatus</a></li>
+    
+      <li class="other-type"><a href="Godot/Generic6DOFJoint3D/Flag.html">Godot::Generic6DOFJoint3D::Flag</a></li>
+    
+      <li class="other-type"><a href="Godot/Generic6DOFJoint3D/Param.html">Godot::Generic6DOFJoint3D::Param</a></li>
+    
+      <li class="other-type"><a href="Godot/Geometry2D/PolyBooleanOperation.html">Godot::Geometry2D::PolyBooleanOperation</a></li>
+    
+      <li class="other-type"><a href="Godot/Geometry2D/PolyEndType.html">Godot::Geometry2D::PolyEndType</a></li>
+    
+      <li class="other-type"><a href="Godot/Geometry2D/PolyJoinType.html">Godot::Geometry2D::PolyJoinType</a></li>
+    
+      <li class="other-type"><a href="Godot/GeometryInstance3D/GIMode.html">Godot::GeometryInstance3D::GIMode</a></li>
+    
+      <li class="other-type"><a href="Godot/GeometryInstance3D/LightmapScale.html">Godot::GeometryInstance3D::LightmapScale</a></li>
+    
+      <li class="other-type"><a href="Godot/GeometryInstance3D/ShadowCastingSetting.html">Godot::GeometryInstance3D::ShadowCastingSetting</a></li>
+    
+      <li class="other-type"><a href="Godot/GeometryInstance3D/VisibilityRangeFadeMode.html">Godot::GeometryInstance3D::VisibilityRangeFadeMode</a></li>
+    
+      <li class="other-type"><a href="Godot/GLTFAccessor/GLTFAccessorType.html">Godot::GLTFAccessor::GLTFAccessorType</a></li>
+    
+      <li class="other-type"><a href="Godot/GLTFAccessor/GLTFComponentType.html">Godot::GLTFAccessor::GLTFComponentType</a></li>
+    
+      <li class="other-type"><a href="Godot/GLTFDocument/ImportFlags.html">Godot::GLTFDocument::ImportFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/GLTFDocument/RootNodeMode.html">Godot::GLTFDocument::RootNodeMode</a></li>
+    
+      <li class="other-type"><a href="Godot/GLTFDocument/TextureMapMode.html">Godot::GLTFDocument::TextureMapMode</a></li>
+    
+      <li class="other-type"><a href="Godot/GLTFDocument/VisibilityMode.html">Godot::GLTFDocument::VisibilityMode</a></li>
+    
+      <li class="other-type"><a href="Godot/GLTFObjectModelProperty/GLTFObjectModelType.html">Godot::GLTFObjectModelProperty::GLTFObjectModelType</a></li>
+    
+      <li class="other-type"><a href="Godot/GLTFState/HandleBinaryImageMode.html">Godot::GLTFState::HandleBinaryImageMode</a></li>
+    
+      <li class="other-type"><a href="Godot/GPUParticles2D/DrawOrder.html">Godot::GPUParticles2D::DrawOrder</a></li>
+    
+      <li class="other-type"><a href="Godot/GPUParticles2D/EmitFlags.html">Godot::GPUParticles2D::EmitFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/GPUParticles3D/DrawOrder.html">Godot::GPUParticles3D::DrawOrder</a></li>
+    
+      <li class="other-type"><a href="Godot/GPUParticles3D/EmitFlags.html">Godot::GPUParticles3D::EmitFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/GPUParticles3D/TransformAlign.html">Godot::GPUParticles3D::TransformAlign</a></li>
+    
+      <li class="other-type"><a href="Godot/GPUParticlesCollisionHeightField3D/Resolution.html">Godot::GPUParticlesCollisionHeightField3D::Resolution</a></li>
+    
+      <li class="other-type"><a href="Godot/GPUParticlesCollisionHeightField3D/UpdateMode.html">Godot::GPUParticlesCollisionHeightField3D::UpdateMode</a></li>
+    
+      <li class="other-type"><a href="Godot/GPUParticlesCollisionSDF3D/Resolution.html">Godot::GPUParticlesCollisionSDF3D::Resolution</a></li>
+    
+      <li class="other-type"><a href="Godot/Gradient/ColorSpace.html">Godot::Gradient::ColorSpace</a></li>
+    
+      <li class="other-type"><a href="Godot/Gradient/InterpolationMode.html">Godot::Gradient::InterpolationMode</a></li>
+    
+      <li class="other-type"><a href="Godot/GradientTexture2D/Fill.html">Godot::GradientTexture2D::Fill</a></li>
+    
+      <li class="other-type"><a href="Godot/GradientTexture2D/Repeat.html">Godot::GradientTexture2D::Repeat</a></li>
+    
+      <li class="other-type"><a href="Godot/GraphEdit/GridPattern.html">Godot::GraphEdit::GridPattern</a></li>
+    
+      <li class="other-type"><a href="Godot/GraphEdit/PanningScheme.html">Godot::GraphEdit::PanningScheme</a></li>
+    
+      <li class="other-type"><a href="Godot/GridMap/DebugVisibilityMode.html">Godot::GridMap::DebugVisibilityMode</a></li>
+    
+      <li class="other-type"><a href="Godot/HashingContext/HashType.html">Godot::HashingContext::HashType</a></li>
+    
+      <li class="other-type"><a href="Godot/HingeJoint3D/Flag.html">Godot::HingeJoint3D::Flag</a></li>
+    
+      <li class="other-type"><a href="Godot/HingeJoint3D/Param.html">Godot::HingeJoint3D::Param</a></li>
+    
+      <li class="other-type"><a href="Godot/HorizontalAlignment.html">Godot::HorizontalAlignment</a></li>
+    
+      <li class="other-type"><a href="Godot/HTTPClient/Method.html">Godot::HTTPClient::Method</a></li>
+    
+      <li class="other-type"><a href="Godot/HTTPClient/ResponseCode.html">Godot::HTTPClient::ResponseCode</a></li>
+    
+      <li class="other-type"><a href="Godot/HTTPClient/Status.html">Godot::HTTPClient::Status</a></li>
+    
+      <li class="other-type"><a href="Godot/HTTPRequest/Result.html">Godot::HTTPRequest::Result</a></li>
+    
+      <li class="other-type"><a href="Godot/Image/AlphaMode.html">Godot::Image::AlphaMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Image/ASTCFormat.html">Godot::Image::ASTCFormat</a></li>
+    
+      <li class="other-type"><a href="Godot/Image/CompressMode.html">Godot::Image::CompressMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Image/CompressProfile.html">Godot::Image::CompressProfile</a></li>
+    
+      <li class="other-type"><a href="Godot/Image/CompressSource.html">Godot::Image::CompressSource</a></li>
+    
+      <li class="other-type"><a href="Godot/Image/Format.html">Godot::Image::Format</a></li>
+    
+      <li class="other-type"><a href="Godot/Image/Interpolation.html">Godot::Image::Interpolation</a></li>
+    
+      <li class="other-type"><a href="Godot/Image/UsedChannels.html">Godot::Image::UsedChannels</a></li>
+    
+      <li class="other-type"><a href="Godot/ImageFormatLoader/LoaderFlags.html">Godot::ImageFormatLoader::LoaderFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/InlineAlignment.html">Godot::InlineAlignment</a></li>
+    
+      <li class="other-type"><a href="Godot/Input/CursorShape.html">Godot::Input::CursorShape</a></li>
+    
+      <li class="other-type"><a href="Godot/Input/MouseMode.html">Godot::Input::MouseMode</a></li>
+    
+      <li class="other-type"><a href="Godot/IP/ResolverStatus.html">Godot::IP::ResolverStatus</a></li>
+    
+      <li class="other-type"><a href="Godot/IP/Type.html">Godot::IP::Type</a></li>
+    
+      <li class="other-type"><a href="Godot/ItemList/IconMode.html">Godot::ItemList::IconMode</a></li>
+    
+      <li class="other-type"><a href="Godot/ItemList/ScrollHintMode.html">Godot::ItemList::ScrollHintMode</a></li>
+    
+      <li class="other-type"><a href="Godot/ItemList/SelectMode.html">Godot::ItemList::SelectMode</a></li>
+    
+      <li class="other-type"><a href="Godot/JoyAxis.html">Godot::JoyAxis</a></li>
+    
+      <li class="other-type"><a href="Godot/JoyButton.html">Godot::JoyButton</a></li>
+    
+      <li class="other-type"><a href="Godot/JSONRPC/ErrorCode.html">Godot::JSONRPC::ErrorCode</a></li>
+    
+      <li class="other-type"><a href="Godot/Key.html">Godot::Key</a></li>
+    
+      <li class="other-type"><a href="Godot/KeyLocation.html">Godot::KeyLocation</a></li>
+    
+      <li class="other-type"><a href="Godot/KeyModifierMask.html">Godot::KeyModifierMask</a></li>
+    
+      <li class="other-type"><a href="Godot/Label3D/AlphaCutMode.html">Godot::Label3D::AlphaCutMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Label3D/DrawFlags.html">Godot::Label3D::DrawFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/Light2D/BlendMode.html">Godot::Light2D::BlendMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Light2D/ShadowFilter.html">Godot::Light2D::ShadowFilter</a></li>
+    
+      <li class="other-type"><a href="Godot/Light3D/BakeMode.html">Godot::Light3D::BakeMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Light3D/Param.html">Godot::Light3D::Param</a></li>
+    
+      <li class="other-type"><a href="Godot/LightmapGI/BakeError.html">Godot::LightmapGI::BakeError</a></li>
+    
+      <li class="other-type"><a href="Godot/LightmapGI/BakeQuality.html">Godot::LightmapGI::BakeQuality</a></li>
+    
+      <li class="other-type"><a href="Godot/LightmapGI/EnvironmentMode.html">Godot::LightmapGI::EnvironmentMode</a></li>
+    
+      <li class="other-type"><a href="Godot/LightmapGI/GenerateProbes.html">Godot::LightmapGI::GenerateProbes</a></li>
+    
+      <li class="other-type"><a href="Godot/LightmapGIData/ShadowmaskMode.html">Godot::LightmapGIData::ShadowmaskMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Line2D/LineCapMode.html">Godot::Line2D::LineCapMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Line2D/LineJointMode.html">Godot::Line2D::LineJointMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Line2D/LineTextureMode.html">Godot::Line2D::LineTextureMode</a></li>
+    
+      <li class="other-type"><a href="Godot/LineBase3D/MaterialMode.html">Godot::LineBase3D::MaterialMode</a></li>
+    
+      <li class="other-type"><a href="Godot/LineBase3D/MeshAlignment.html">Godot::LineBase3D::MeshAlignment</a></li>
+    
+      <li class="other-type"><a href="Godot/LineBase3D/TilingMode.html">Godot::LineBase3D::TilingMode</a></li>
+    
+      <li class="other-type"><a href="Godot/LineEdit/ExpandMode.html">Godot::LineEdit::ExpandMode</a></li>
+    
+      <li class="other-type"><a href="Godot/LineEdit/MenuItems.html">Godot::LineEdit::MenuItems</a></li>
+    
+      <li class="other-type"><a href="Godot/LineEdit/VirtualKeyboardType.html">Godot::LineEdit::VirtualKeyboardType</a></li>
+    
+      <li class="other-type"><a href="Godot/LinkButton/UnderlineMode.html">Godot::LinkButton::UnderlineMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Logger/ErrorType.html">Godot::Logger::ErrorType</a></li>
+    
+      <li class="other-type"><a href="Godot/LogLevel.html">Godot::LogLevel</a></li>
+    
+      <li class="other-type"><a href="Godot/LookAtModifier3D/OriginFrom.html">Godot::LookAtModifier3D::OriginFrom</a></li>
+    
+      <li class="other-type"><a href="Godot/Mesh/ArrayCustomFormat.html">Godot::Mesh::ArrayCustomFormat</a></li>
+    
+      <li class="other-type"><a href="Godot/Mesh/ArrayFormat.html">Godot::Mesh::ArrayFormat</a></li>
+    
+      <li class="other-type"><a href="Godot/Mesh/ArrayType.html">Godot::Mesh::ArrayType</a></li>
+    
+      <li class="other-type"><a href="Godot/Mesh/BlendShapeMode.html">Godot::Mesh::BlendShapeMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Mesh/PrimitiveType.html">Godot::Mesh::PrimitiveType</a></li>
+    
+      <li class="other-type"><a href="Godot/MeshConvexDecompositionSettings/Mode.html">Godot::MeshConvexDecompositionSettings::Mode</a></li>
+    
+      <li class="other-type"><a href="Godot/MethodFlags.html">Godot::MethodFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/MIDIMessage.html">Godot::MIDIMessage</a></li>
+    
+      <li class="other-type"><a href="Godot/MouseButton.html">Godot::MouseButton</a></li>
+    
+      <li class="other-type"><a href="Godot/MouseButtonMask.html">Godot::MouseButtonMask</a></li>
+    
+      <li class="other-type"><a href="Godot/MultiMesh/PhysicsInterpolationQuality.html">Godot::MultiMesh::PhysicsInterpolationQuality</a></li>
+    
+      <li class="other-type"><a href="Godot/MultiMesh/TransformFormat.html">Godot::MultiMesh::TransformFormat</a></li>
+    
+      <li class="other-type"><a href="Godot/MultiplayerAPI/RPCMode.html">Godot::MultiplayerAPI::RPCMode</a></li>
+    
+      <li class="other-type"><a href="Godot/MultiplayerPeer/ConnectionStatus.html">Godot::MultiplayerPeer::ConnectionStatus</a></li>
+    
+      <li class="other-type"><a href="Godot/MultiplayerPeer/TransferMode.html">Godot::MultiplayerPeer::TransferMode</a></li>
+    
+      <li class="other-type"><a href="Godot/MultiplayerSynchronizer/VisibilityUpdateMode.html">Godot::MultiplayerSynchronizer::VisibilityUpdateMode</a></li>
+    
+      <li class="other-type"><a href="Godot/NativeMenu/Feature.html">Godot::NativeMenu::Feature</a></li>
+    
+      <li class="other-type"><a href="Godot/NativeMenu/SystemMenus.html">Godot::NativeMenu::SystemMenus</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationMesh/ParsedGeometryType.html">Godot::NavigationMesh::ParsedGeometryType</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationMesh/SamplePartitionType.html">Godot::NavigationMesh::SamplePartitionType</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationMesh/SourceGeometryMode.html">Godot::NavigationMesh::SourceGeometryMode</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationPathQueryParameters2D/PathfindingAlgorithm.html">Godot::NavigationPathQueryParameters2D::PathfindingAlgorithm</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationPathQueryParameters2D/PathMetadataFlags.html">Godot::NavigationPathQueryParameters2D::PathMetadataFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationPathQueryParameters2D/PathPostProcessing.html">Godot::NavigationPathQueryParameters2D::PathPostProcessing</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationPathQueryParameters3D/PathfindingAlgorithm.html">Godot::NavigationPathQueryParameters3D::PathfindingAlgorithm</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationPathQueryParameters3D/PathMetadataFlags.html">Godot::NavigationPathQueryParameters3D::PathMetadataFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationPathQueryParameters3D/PathPostProcessing.html">Godot::NavigationPathQueryParameters3D::PathPostProcessing</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationPathQueryResult2D/PathSegmentType.html">Godot::NavigationPathQueryResult2D::PathSegmentType</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationPathQueryResult3D/PathSegmentType.html">Godot::NavigationPathQueryResult3D::PathSegmentType</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationPolygon/ParsedGeometryType.html">Godot::NavigationPolygon::ParsedGeometryType</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationPolygon/SamplePartitionType.html">Godot::NavigationPolygon::SamplePartitionType</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationPolygon/SourceGeometryMode.html">Godot::NavigationPolygon::SourceGeometryMode</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationServer2D/ProcessInfo.html">Godot::NavigationServer2D::ProcessInfo</a></li>
+    
+      <li class="other-type"><a href="Godot/NavigationServer3D/ProcessInfo.html">Godot::NavigationServer3D::ProcessInfo</a></li>
+    
+      <li class="other-type"><a href="Godot/NinePatchRect/AxisStretchMode.html">Godot::NinePatchRect::AxisStretchMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Node3D/RotationEditMode.html">Godot::Node3D::RotationEditMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Node/AutoTranslateMode.html">Godot::Node::AutoTranslateMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Node/DuplicateFlags.html">Godot::Node::DuplicateFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/Node/InternalMode.html">Godot::Node::InternalMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Node/PhysicsInterpolationMode.html">Godot::Node::PhysicsInterpolationMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Node/ProcessMode.html">Godot::Node::ProcessMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Node/ProcessThreadGroup.html">Godot::Node::ProcessThreadGroup</a></li>
+    
+      <li class="other-type"><a href="Godot/Node/ProcessThreadMessages.html">Godot::Node::ProcessThreadMessages</a></li>
+    
+      <li class="other-type"><a href="Godot/Object/ConnectFlags.html">Godot::Object::ConnectFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/OccluderPolygon2D/CullMode.html">Godot::OccluderPolygon2D::CullMode</a></li>
+    
+      <li class="other-type"><a href="Godot/OmniLight3D/ShadowMode.html">Godot::OmniLight3D::ShadowMode</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRAction/ActionType.html">Godot::OpenXRAction::ActionType</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRAndroidThreadSettingsExtension/ThreadType.html">Godot::OpenXRAndroidThreadSettingsExtension::ThreadType</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRAPIExtension/OpenXRAlphaBlendModeSupport.html">Godot::OpenXRAPIExtension::OpenXRAlphaBlendModeSupport</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRCompositionLayer/EyeVisibility.html">Godot::OpenXRCompositionLayer::EyeVisibility</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRCompositionLayer/Filter.html">Godot::OpenXRCompositionLayer::Filter</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRCompositionLayer/MipmapMode.html">Godot::OpenXRCompositionLayer::MipmapMode</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRCompositionLayer/Swizzle.html">Godot::OpenXRCompositionLayer::Swizzle</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRCompositionLayer/Wrap.html">Godot::OpenXRCompositionLayer::Wrap</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRFutureResult/ResultStatus.html">Godot::OpenXRFutureResult::ResultStatus</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRHand/BoneUpdate.html">Godot::OpenXRHand::BoneUpdate</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRHand/Hands.html">Godot::OpenXRHand::Hands</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRHand/MotionRange.html">Godot::OpenXRHand::MotionRange</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRHand/SkeletonRig.html">Godot::OpenXRHand::SkeletonRig</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRInterface/Hand.html">Godot::OpenXRInterface::Hand</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRInterface/HandJointFlags.html">Godot::OpenXRInterface::HandJointFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRInterface/HandJoints.html">Godot::OpenXRInterface::HandJoints</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRInterface/HandMotionRange.html">Godot::OpenXRInterface::HandMotionRange</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRInterface/HandTrackedSource.html">Godot::OpenXRInterface::HandTrackedSource</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRInterface/PerfSettingsLevel.html">Godot::OpenXRInterface::PerfSettingsLevel</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRInterface/PerfSettingsNotificationLevel.html">Godot::OpenXRInterface::PerfSettingsNotificationLevel</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRInterface/PerfSettingsSubDomain.html">Godot::OpenXRInterface::PerfSettingsSubDomain</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRInterface/SessionState.html">Godot::OpenXRInterface::SessionState</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRInterface/ViewConfiguration.html">Godot::OpenXRInterface::ViewConfiguration</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRRenderModelManager/RenderModelTracker.html">Godot::OpenXRRenderModelManager::RenderModelTracker</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRSpatialAnchorCapability/PersistenceScope.html">Godot::OpenXRSpatialAnchorCapability::PersistenceScope</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRSpatialCapabilityConfigurationAprilTag/AprilTagDict.html">Godot::OpenXRSpatialCapabilityConfigurationAprilTag::AprilTagDict</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRSpatialCapabilityConfigurationAruco/ArucoDict.html">Godot::OpenXRSpatialCapabilityConfigurationAruco::ArucoDict</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRSpatialComponentMarkerList/MarkerType.html">Godot::OpenXRSpatialComponentMarkerList::MarkerType</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRSpatialComponentPlaneAlignmentList/PlaneAlignment.html">Godot::OpenXRSpatialComponentPlaneAlignmentList::PlaneAlignment</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRSpatialComponentPlaneSemanticLabelList/PlaneSemanticLabel.html">Godot::OpenXRSpatialComponentPlaneSemanticLabelList::PlaneSemanticLabel</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRSpatialContainerState/BoundsMode.html">Godot::OpenXRSpatialContainerState::BoundsMode</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRSpatialEntityExtension/Capability.html">Godot::OpenXRSpatialEntityExtension::Capability</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRSpatialEntityExtension/ComponentType.html">Godot::OpenXRSpatialEntityExtension::ComponentType</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRSpatialEntityExtension/TrackingState.html">Godot::OpenXRSpatialEntityExtension::TrackingState</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRSpatialEntityTracker/EntityTrackingState.html">Godot::OpenXRSpatialEntityTracker::EntityTrackingState</a></li>
+    
+      <li class="other-type"><a href="Godot/OpenXRSpatialMarkerTrackingCapability/MarkerTypeFlags.html">Godot::OpenXRSpatialMarkerTrackingCapability::MarkerTypeFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/Operator.html">Godot::Operator</a></li>
+    
+      <li class="other-type"><a href="Godot/Orientation.html">Godot::Orientation</a></li>
+    
+      <li class="other-type"><a href="Godot/OS/RenderingDriver.html">Godot::OS::RenderingDriver</a></li>
+    
+      <li class="other-type"><a href="Godot/OS/StdHandleType.html">Godot::OS::StdHandleType</a></li>
+    
+      <li class="other-type"><a href="Godot/OS/SystemDir.html">Godot::OS::SystemDir</a></li>
+    
+      <li class="other-type"><a href="Godot/PackedScene/GenEditState.html">Godot::PackedScene::GenEditState</a></li>
+    
+      <li class="other-type"><a href="Godot/PacketPeerDTLS/Status.html">Godot::PacketPeerDTLS::Status</a></li>
+    
+      <li class="other-type"><a href="Godot/ParticleProcessMaterial/CollisionMode.html">Godot::ParticleProcessMaterial::CollisionMode</a></li>
+    
+      <li class="other-type"><a href="Godot/ParticleProcessMaterial/EmissionShape.html">Godot::ParticleProcessMaterial::EmissionShape</a></li>
+    
+      <li class="other-type"><a href="Godot/ParticleProcessMaterial/Parameter.html">Godot::ParticleProcessMaterial::Parameter</a></li>
+    
+      <li class="other-type"><a href="Godot/ParticleProcessMaterial/ParticleFlags.html">Godot::ParticleProcessMaterial::ParticleFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/ParticleProcessMaterial/SubEmitterMode.html">Godot::ParticleProcessMaterial::SubEmitterMode</a></li>
+    
+      <li class="other-type"><a href="Godot/PathFollow3D/RotationMode.html">Godot::PathFollow3D::RotationMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Performance/Monitor.html">Godot::Performance::Monitor</a></li>
+    
+      <li class="other-type"><a href="Godot/Performance/MonitorType.html">Godot::Performance::MonitorType</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicalBone3D/DampMode.html">Godot::PhysicalBone3D::DampMode</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicalBone3D/JointType.html">Godot::PhysicalBone3D::JointType</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/AreaBodyStatus.html">Godot::PhysicsServer2D::AreaBodyStatus</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/AreaParameter.html">Godot::PhysicsServer2D::AreaParameter</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/AreaSpaceOverrideMode.html">Godot::PhysicsServer2D::AreaSpaceOverrideMode</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/BodyDampMode.html">Godot::PhysicsServer2D::BodyDampMode</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/BodyMode.html">Godot::PhysicsServer2D::BodyMode</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/BodyParameter.html">Godot::PhysicsServer2D::BodyParameter</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/BodyState.html">Godot::PhysicsServer2D::BodyState</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/CCDMode.html">Godot::PhysicsServer2D::CCDMode</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/DampedSpringParam.html">Godot::PhysicsServer2D::DampedSpringParam</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/JointParam.html">Godot::PhysicsServer2D::JointParam</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/JointType.html">Godot::PhysicsServer2D::JointType</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/PinJointFlag.html">Godot::PhysicsServer2D::PinJointFlag</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/PinJointParam.html">Godot::PhysicsServer2D::PinJointParam</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/ProcessInfo.html">Godot::PhysicsServer2D::ProcessInfo</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/ShapeType.html">Godot::PhysicsServer2D::ShapeType</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer2D/SpaceParameter.html">Godot::PhysicsServer2D::SpaceParameter</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/AreaBodyStatus.html">Godot::PhysicsServer3D::AreaBodyStatus</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/AreaParameter.html">Godot::PhysicsServer3D::AreaParameter</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/AreaSpaceOverrideMode.html">Godot::PhysicsServer3D::AreaSpaceOverrideMode</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/BodyAxis.html">Godot::PhysicsServer3D::BodyAxis</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/BodyDampMode.html">Godot::PhysicsServer3D::BodyDampMode</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/BodyMode.html">Godot::PhysicsServer3D::BodyMode</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/BodyParameter.html">Godot::PhysicsServer3D::BodyParameter</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/BodyState.html">Godot::PhysicsServer3D::BodyState</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/ConeTwistJointParam.html">Godot::PhysicsServer3D::ConeTwistJointParam</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/G6DOFJointAxisFlag.html">Godot::PhysicsServer3D::G6DOFJointAxisFlag</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/G6DOFJointAxisParam.html">Godot::PhysicsServer3D::G6DOFJointAxisParam</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/HingeJointFlag.html">Godot::PhysicsServer3D::HingeJointFlag</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/HingeJointParam.html">Godot::PhysicsServer3D::HingeJointParam</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/JointType.html">Godot::PhysicsServer3D::JointType</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/PinJointParam.html">Godot::PhysicsServer3D::PinJointParam</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/ProcessInfo.html">Godot::PhysicsServer3D::ProcessInfo</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/ShapeType.html">Godot::PhysicsServer3D::ShapeType</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/SliderJointParam.html">Godot::PhysicsServer3D::SliderJointParam</a></li>
+    
+      <li class="other-type"><a href="Godot/PhysicsServer3D/SpaceParameter.html">Godot::PhysicsServer3D::SpaceParameter</a></li>
+    
+      <li class="other-type"><a href="Godot/PinJoint3D/Param.html">Godot::PinJoint3D::Param</a></li>
+    
+      <li class="other-type"><a href="Godot/PlaneMesh/Orientation.html">Godot::PlaneMesh::Orientation</a></li>
+    
+      <li class="other-type"><a href="Godot/PortableCompressedTexture2D/CompressionMode.html">Godot::PortableCompressedTexture2D::CompressionMode</a></li>
+    
+      <li class="other-type"><a href="Godot/ProgressBar/FillMode.html">Godot::ProgressBar::FillMode</a></li>
+    
+      <li class="other-type"><a href="Godot/PropertyHint.html">Godot::PropertyHint</a></li>
+    
+      <li class="other-type"><a href="Godot/PropertyUsageFlags.html">Godot::PropertyUsageFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/ReflectionProbe/AmbientMode.html">Godot::ReflectionProbe::AmbientMode</a></li>
+    
+      <li class="other-type"><a href="Godot/ReflectionProbe/UpdateMode.html">Godot::ReflectionProbe::UpdateMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/AccelerationStructureFlagBits.html">Godot::RenderingDevice::AccelerationStructureFlagBits</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/AccelerationStructureGeometryFlagBits.html">Godot::RenderingDevice::AccelerationStructureGeometryFlagBits</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/AccelerationStructureInstanceFlagBits.html">Godot::RenderingDevice::AccelerationStructureInstanceFlagBits</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/BarrierMask.html">Godot::RenderingDevice::BarrierMask</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/BlendFactor.html">Godot::RenderingDevice::BlendFactor</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/BlendOperation.html">Godot::RenderingDevice::BlendOperation</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/BreadcrumbMarker.html">Godot::RenderingDevice::BreadcrumbMarker</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/BufferCreationBits.html">Godot::RenderingDevice::BufferCreationBits</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/CompareOperator.html">Godot::RenderingDevice::CompareOperator</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/DataFormat.html">Godot::RenderingDevice::DataFormat</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/DeviceType.html">Godot::RenderingDevice::DeviceType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/DrawFlags.html">Godot::RenderingDevice::DrawFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/DriverResource.html">Godot::RenderingDevice::DriverResource</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/Features.html">Godot::RenderingDevice::Features</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/FinalAction.html">Godot::RenderingDevice::FinalAction</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/IndexBufferFormat.html">Godot::RenderingDevice::IndexBufferFormat</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/InitialAction.html">Godot::RenderingDevice::InitialAction</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/Limit.html">Godot::RenderingDevice::Limit</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/LogicOperation.html">Godot::RenderingDevice::LogicOperation</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/MemoryType.html">Godot::RenderingDevice::MemoryType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/PipelineDynamicStateFlags.html">Godot::RenderingDevice::PipelineDynamicStateFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/PipelineSpecializationConstantType.html">Godot::RenderingDevice::PipelineSpecializationConstantType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/PolygonCullMode.html">Godot::RenderingDevice::PolygonCullMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/PolygonFrontFace.html">Godot::RenderingDevice::PolygonFrontFace</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/RenderPrimitive.html">Godot::RenderingDevice::RenderPrimitive</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/SamplerBorderColor.html">Godot::RenderingDevice::SamplerBorderColor</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/SamplerFilter.html">Godot::RenderingDevice::SamplerFilter</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/SamplerRepeatMode.html">Godot::RenderingDevice::SamplerRepeatMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/ShaderLanguage.html">Godot::RenderingDevice::ShaderLanguage</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/ShaderStage.html">Godot::RenderingDevice::ShaderStage</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/StencilOperation.html">Godot::RenderingDevice::StencilOperation</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/StorageBufferUsage.html">Godot::RenderingDevice::StorageBufferUsage</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/TextureSamples.html">Godot::RenderingDevice::TextureSamples</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/TextureSliceType.html">Godot::RenderingDevice::TextureSliceType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/TextureSwizzle.html">Godot::RenderingDevice::TextureSwizzle</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/TextureType.html">Godot::RenderingDevice::TextureType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/TextureUsageBits.html">Godot::RenderingDevice::TextureUsageBits</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/UniformType.html">Godot::RenderingDevice::UniformType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingDevice/VertexFrequency.html">Godot::RenderingDevice::VertexFrequency</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ArrayCustomFormat.html">Godot::RenderingServer::ArrayCustomFormat</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ArrayFormat.html">Godot::RenderingServer::ArrayFormat</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ArrayType.html">Godot::RenderingServer::ArrayType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/BakeChannels.html">Godot::RenderingServer::BakeChannels</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/BlendShapeMode.html">Godot::RenderingServer::BlendShapeMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/CanvasGroupMode.html">Godot::RenderingServer::CanvasGroupMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/CanvasItemTextureFilter.html">Godot::RenderingServer::CanvasItemTextureFilter</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/CanvasItemTextureRepeat.html">Godot::RenderingServer::CanvasItemTextureRepeat</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/CanvasLightBlendMode.html">Godot::RenderingServer::CanvasLightBlendMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/CanvasLightMode.html">Godot::RenderingServer::CanvasLightMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/CanvasLightShadowFilter.html">Godot::RenderingServer::CanvasLightShadowFilter</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/CanvasOccluderPolygonCullMode.html">Godot::RenderingServer::CanvasOccluderPolygonCullMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/CanvasTextureChannel.html">Godot::RenderingServer::CanvasTextureChannel</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/CompositorEffectCallbackType.html">Godot::RenderingServer::CompositorEffectCallbackType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/CompositorEffectFlags.html">Godot::RenderingServer::CompositorEffectFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/CubeMapLayer.html">Godot::RenderingServer::CubeMapLayer</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/DecalFilter.html">Godot::RenderingServer::DecalFilter</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/DecalTexture.html">Godot::RenderingServer::DecalTexture</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/DOFBlurQuality.html">Godot::RenderingServer::DOFBlurQuality</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/DOFBokehShape.html">Godot::RenderingServer::DOFBokehShape</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/EnvironmentAmbientSource.html">Godot::RenderingServer::EnvironmentAmbientSource</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/EnvironmentBG.html">Godot::RenderingServer::EnvironmentBG</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/EnvironmentFogMode.html">Godot::RenderingServer::EnvironmentFogMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/EnvironmentGlowBlendMode.html">Godot::RenderingServer::EnvironmentGlowBlendMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/EnvironmentReflectionSource.html">Godot::RenderingServer::EnvironmentReflectionSource</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/EnvironmentSDFGIFramesToConverge.html">Godot::RenderingServer::EnvironmentSDFGIFramesToConverge</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/EnvironmentSDFGIFramesToUpdateLight.html">Godot::RenderingServer::EnvironmentSDFGIFramesToUpdateLight</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/EnvironmentSDFGIRayCount.html">Godot::RenderingServer::EnvironmentSDFGIRayCount</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/EnvironmentSDFGIYScale.html">Godot::RenderingServer::EnvironmentSDFGIYScale</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/EnvironmentSSAOQuality.html">Godot::RenderingServer::EnvironmentSSAOQuality</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/EnvironmentSSILQuality.html">Godot::RenderingServer::EnvironmentSSILQuality</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/EnvironmentSSRRoughnessQuality.html">Godot::RenderingServer::EnvironmentSSRRoughnessQuality</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/EnvironmentToneMapper.html">Godot::RenderingServer::EnvironmentToneMapper</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/Features.html">Godot::RenderingServer::Features</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/FogVolumeShape.html">Godot::RenderingServer::FogVolumeShape</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/GlobalShaderParameterType.html">Godot::RenderingServer::GlobalShaderParameterType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/InstanceFlags.html">Godot::RenderingServer::InstanceFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/InstanceType.html">Godot::RenderingServer::InstanceType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/LightBakeMode.html">Godot::RenderingServer::LightBakeMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/LightDirectionalShadowMode.html">Godot::RenderingServer::LightDirectionalShadowMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/LightDirectionalSkyMode.html">Godot::RenderingServer::LightDirectionalSkyMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/LightOmniShadowMode.html">Godot::RenderingServer::LightOmniShadowMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/LightParam.html">Godot::RenderingServer::LightParam</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/LightProjectorFilter.html">Godot::RenderingServer::LightProjectorFilter</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/LightType.html">Godot::RenderingServer::LightType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/MultimeshPhysicsInterpolationQuality.html">Godot::RenderingServer::MultimeshPhysicsInterpolationQuality</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/MultimeshTransformFormat.html">Godot::RenderingServer::MultimeshTransformFormat</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/NinePatchAxisMode.html">Godot::RenderingServer::NinePatchAxisMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ParticlesCollisionHeightfieldResolution.html">Godot::RenderingServer::ParticlesCollisionHeightfieldResolution</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ParticlesCollisionType.html">Godot::RenderingServer::ParticlesCollisionType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ParticlesDrawOrder.html">Godot::RenderingServer::ParticlesDrawOrder</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ParticlesMode.html">Godot::RenderingServer::ParticlesMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ParticlesTransformAlign.html">Godot::RenderingServer::ParticlesTransformAlign</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ParticlesTransformAlignAxis.html">Godot::RenderingServer::ParticlesTransformAlignAxis</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ParticlesTransformAlignCustomSrc.html">Godot::RenderingServer::ParticlesTransformAlignCustomSrc</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/PipelineSource.html">Godot::RenderingServer::PipelineSource</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/PrimitiveType.html">Godot::RenderingServer::PrimitiveType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ReflectionProbeAmbientMode.html">Godot::RenderingServer::ReflectionProbeAmbientMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ReflectionProbeUpdateMode.html">Godot::RenderingServer::ReflectionProbeUpdateMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/RenderingInfo.html">Godot::RenderingServer::RenderingInfo</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ShaderMode.html">Godot::RenderingServer::ShaderMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ShadowCastingSetting.html">Godot::RenderingServer::ShadowCastingSetting</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ShadowQuality.html">Godot::RenderingServer::ShadowQuality</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/SkyMode.html">Godot::RenderingServer::SkyMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/SplashStretchMode.html">Godot::RenderingServer::SplashStretchMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/SubSurfaceScatteringQuality.html">Godot::RenderingServer::SubSurfaceScatteringQuality</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/TextureDrawableFormat.html">Godot::RenderingServer::TextureDrawableFormat</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/TextureLayeredType.html">Godot::RenderingServer::TextureLayeredType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/TextureType.html">Godot::RenderingServer::TextureType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ViewportAnisotropicFiltering.html">Godot::RenderingServer::ViewportAnisotropicFiltering</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ViewportClearMode.html">Godot::RenderingServer::ViewportClearMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ViewportDebugDraw.html">Godot::RenderingServer::ViewportDebugDraw</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ViewportEnvironmentMode.html">Godot::RenderingServer::ViewportEnvironmentMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ViewportMSAA.html">Godot::RenderingServer::ViewportMSAA</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ViewportOcclusionCullingBuildQuality.html">Godot::RenderingServer::ViewportOcclusionCullingBuildQuality</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ViewportRenderInfo.html">Godot::RenderingServer::ViewportRenderInfo</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ViewportRenderInfoType.html">Godot::RenderingServer::ViewportRenderInfoType</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ViewportScaling3DMode.html">Godot::RenderingServer::ViewportScaling3DMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ViewportScreenSpaceAA.html">Godot::RenderingServer::ViewportScreenSpaceAA</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ViewportSDFOversize.html">Godot::RenderingServer::ViewportSDFOversize</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ViewportSDFScale.html">Godot::RenderingServer::ViewportSDFScale</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ViewportUpdateMode.html">Godot::RenderingServer::ViewportUpdateMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ViewportVRSMode.html">Godot::RenderingServer::ViewportVRSMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/ViewportVRSUpdateMode.html">Godot::RenderingServer::ViewportVRSUpdateMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/VisibilityRangeFadeMode.html">Godot::RenderingServer::VisibilityRangeFadeMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RenderingServer/VoxelGIQuality.html">Godot::RenderingServer::VoxelGIQuality</a></li>
+    
+      <li class="other-type"><a href="Godot/Resource/DeepDuplicateMode.html">Godot::Resource::DeepDuplicateMode</a></li>
+    
+      <li class="other-type"><a href="Godot/ResourceFormatLoader/CacheMode.html">Godot::ResourceFormatLoader::CacheMode</a></li>
+    
+      <li class="other-type"><a href="Godot/ResourceImporter/ImportOrder.html">Godot::ResourceImporter::ImportOrder</a></li>
+    
+      <li class="other-type"><a href="Godot/ResourceLoader/CacheMode.html">Godot::ResourceLoader::CacheMode</a></li>
+    
+      <li class="other-type"><a href="Godot/ResourceLoader/ThreadLoadStatus.html">Godot::ResourceLoader::ThreadLoadStatus</a></li>
+    
+      <li class="other-type"><a href="Godot/ResourceSaver/SaverFlags.html">Godot::ResourceSaver::SaverFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/RetargetModifier3D/TransformFlag.html">Godot::RetargetModifier3D::TransformFlag</a></li>
+    
+      <li class="other-type"><a href="Godot/RibbonTrailMesh/Shape.html">Godot::RibbonTrailMesh::Shape</a></li>
+    
+      <li class="other-type"><a href="Godot/RichTextLabel/ImageUnit.html">Godot::RichTextLabel::ImageUnit</a></li>
+    
+      <li class="other-type"><a href="Godot/RichTextLabel/ImageUpdateMask.html">Godot::RichTextLabel::ImageUpdateMask</a></li>
+    
+      <li class="other-type"><a href="Godot/RichTextLabel/ListType.html">Godot::RichTextLabel::ListType</a></li>
+    
+      <li class="other-type"><a href="Godot/RichTextLabel/MenuItems.html">Godot::RichTextLabel::MenuItems</a></li>
+    
+      <li class="other-type"><a href="Godot/RichTextLabel/MetaUnderline.html">Godot::RichTextLabel::MetaUnderline</a></li>
+    
+      <li class="other-type"><a href="Godot/RichTextLabel/ResourceAccessFlag.html">Godot::RichTextLabel::ResourceAccessFlag</a></li>
+    
+      <li class="other-type"><a href="Godot/RigidBody2D/CCDMode.html">Godot::RigidBody2D::CCDMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RigidBody2D/CenterOfMassMode.html">Godot::RigidBody2D::CenterOfMassMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RigidBody2D/DampMode.html">Godot::RigidBody2D::DampMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RigidBody2D/FreezeMode.html">Godot::RigidBody2D::FreezeMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RigidBody3D/CenterOfMassMode.html">Godot::RigidBody3D::CenterOfMassMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RigidBody3D/DampMode.html">Godot::RigidBody3D::DampMode</a></li>
+    
+      <li class="other-type"><a href="Godot/RigidBody3D/FreezeMode.html">Godot::RigidBody3D::FreezeMode</a></li>
+    
+      <li class="other-type"><a href="Godot/SceneReplicationConfig/ReplicationMode.html">Godot::SceneReplicationConfig::ReplicationMode</a></li>
+    
+      <li class="other-type"><a href="Godot/SceneState/GenEditState.html">Godot::SceneState::GenEditState</a></li>
+    
+      <li class="other-type"><a href="Godot/SceneTree/GroupCallFlags.html">Godot::SceneTree::GroupCallFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/ScriptLanguage/ScriptNameCasing.html">Godot::ScriptLanguage::ScriptNameCasing</a></li>
+    
+      <li class="other-type"><a href="Godot/ScriptLanguageExtension/CodeCompletionKind.html">Godot::ScriptLanguageExtension::CodeCompletionKind</a></li>
+    
+      <li class="other-type"><a href="Godot/ScriptLanguageExtension/CodeCompletionLocation.html">Godot::ScriptLanguageExtension::CodeCompletionLocation</a></li>
+    
+      <li class="other-type"><a href="Godot/ScriptLanguageExtension/LookupResultType.html">Godot::ScriptLanguageExtension::LookupResultType</a></li>
+    
+      <li class="other-type"><a href="Godot/ScrollContainer/ScrollHintMode.html">Godot::ScrollContainer::ScrollHintMode</a></li>
+    
+      <li class="other-type"><a href="Godot/ScrollContainer/ScrollMode.html">Godot::ScrollContainer::ScrollMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Shader/Mode.html">Godot::Shader::Mode</a></li>
+    
+      <li class="other-type"><a href="Godot/Side.html">Godot::Side</a></li>
+    
+      <li class="other-type"><a href="Godot/Skeleton3D/ModifierCallbackModeProcess.html">Godot::Skeleton3D::ModifierCallbackModeProcess</a></li>
+    
+      <li class="other-type"><a href="Godot/SkeletonModifier3D/BoneAxis.html">Godot::SkeletonModifier3D::BoneAxis</a></li>
+    
+      <li class="other-type"><a href="Godot/SkeletonModifier3D/BoneDirection.html">Godot::SkeletonModifier3D::BoneDirection</a></li>
+    
+      <li class="other-type"><a href="Godot/SkeletonModifier3D/RotationAxis.html">Godot::SkeletonModifier3D::RotationAxis</a></li>
+    
+      <li class="other-type"><a href="Godot/SkeletonModifier3D/SecondaryDirection.html">Godot::SkeletonModifier3D::SecondaryDirection</a></li>
+    
+      <li class="other-type"><a href="Godot/SkeletonProfile/TailDirection.html">Godot::SkeletonProfile::TailDirection</a></li>
+    
+      <li class="other-type"><a href="Godot/Sky/ProcessMode.html">Godot::Sky::ProcessMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Sky/RadianceSize.html">Godot::Sky::RadianceSize</a></li>
+    
+      <li class="other-type"><a href="Godot/Slider/TickPosition.html">Godot::Slider::TickPosition</a></li>
+    
+      <li class="other-type"><a href="Godot/SliderJoint3D/Param.html">Godot::SliderJoint3D::Param</a></li>
+    
+      <li class="other-type"><a href="Godot/SoftBody3D/DisableMode.html">Godot::SoftBody3D::DisableMode</a></li>
+    
+      <li class="other-type"><a href="Godot/SplitContainer/DraggerVisibility.html">Godot::SplitContainer::DraggerVisibility</a></li>
+    
+      <li class="other-type"><a href="Godot/SpringBoneSimulator3D/CenterFrom.html">Godot::SpringBoneSimulator3D::CenterFrom</a></li>
+    
+      <li class="other-type"><a href="Godot/SpriteBase3D/AlphaCutMode.html">Godot::SpriteBase3D::AlphaCutMode</a></li>
+    
+      <li class="other-type"><a href="Godot/SpriteBase3D/DrawFlags.html">Godot::SpriteBase3D::DrawFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/SpriteFrames/LoopMode.html">Godot::SpriteFrames::LoopMode</a></li>
+    
+      <li class="other-type"><a href="Godot/StreamPeerSocket/Status.html">Godot::StreamPeerSocket::Status</a></li>
+    
+      <li class="other-type"><a href="Godot/StreamPeerTLS/Status.html">Godot::StreamPeerTLS::Status</a></li>
+    
+      <li class="other-type"><a href="Godot/StyleBoxTexture/AxisStretchMode.html">Godot::StyleBoxTexture::AxisStretchMode</a></li>
+    
+      <li class="other-type"><a href="Godot/SubViewport/ClearMode.html">Godot::SubViewport::ClearMode</a></li>
+    
+      <li class="other-type"><a href="Godot/SubViewport/UpdateMode.html">Godot::SubViewport::UpdateMode</a></li>
+    
+      <li class="other-type"><a href="Godot/SurfaceTool/CustomFormat.html">Godot::SurfaceTool::CustomFormat</a></li>
+    
+      <li class="other-type"><a href="Godot/SurfaceTool/SkinWeightCount.html">Godot::SurfaceTool::SkinWeightCount</a></li>
+    
+      <li class="other-type"><a href="Godot/TabBar/AlignmentMode.html">Godot::TabBar::AlignmentMode</a></li>
+    
+      <li class="other-type"><a href="Godot/TabBar/CloseButtonDisplayPolicy.html">Godot::TabBar::CloseButtonDisplayPolicy</a></li>
+    
+      <li class="other-type"><a href="Godot/TabBar/SizingMode.html">Godot::TabBar::SizingMode</a></li>
+    
+      <li class="other-type"><a href="Godot/TabContainer/TabPosition.html">Godot::TabContainer::TabPosition</a></li>
+    
+      <li class="other-type"><a href="Godot/TextEdit/CaretType.html">Godot::TextEdit::CaretType</a></li>
+    
+      <li class="other-type"><a href="Godot/TextEdit/EditAction.html">Godot::TextEdit::EditAction</a></li>
+    
+      <li class="other-type"><a href="Godot/TextEdit/GutterType.html">Godot::TextEdit::GutterType</a></li>
+    
+      <li class="other-type"><a href="Godot/TextEdit/LineWrappingMode.html">Godot::TextEdit::LineWrappingMode</a></li>
+    
+      <li class="other-type"><a href="Godot/TextEdit/MenuItems.html">Godot::TextEdit::MenuItems</a></li>
+    
+      <li class="other-type"><a href="Godot/TextEdit/SearchFlags.html">Godot::TextEdit::SearchFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/TextEdit/SelectionMode.html">Godot::TextEdit::SelectionMode</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/AutowrapMode.html">Godot::TextServer::AutowrapMode</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/ContourPointTag.html">Godot::TextServer::ContourPointTag</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/Direction.html">Godot::TextServer::Direction</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/Feature.html">Godot::TextServer::Feature</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/FixedSizeScaleMode.html">Godot::TextServer::FixedSizeScaleMode</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/FontAntialiasing.html">Godot::TextServer::FontAntialiasing</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/FontLCDSubpixelLayout.html">Godot::TextServer::FontLCDSubpixelLayout</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/FontStyle.html">Godot::TextServer::FontStyle</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/GraphemeFlag.html">Godot::TextServer::GraphemeFlag</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/Hinting.html">Godot::TextServer::Hinting</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/JustificationFlag.html">Godot::TextServer::JustificationFlag</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/LineBreakFlag.html">Godot::TextServer::LineBreakFlag</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/Orientation.html">Godot::TextServer::Orientation</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/OverrunBehavior.html">Godot::TextServer::OverrunBehavior</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/SpacingType.html">Godot::TextServer::SpacingType</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/StructuredTextParser.html">Godot::TextServer::StructuredTextParser</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/SubpixelPositioning.html">Godot::TextServer::SubpixelPositioning</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/TextOverrunFlag.html">Godot::TextServer::TextOverrunFlag</a></li>
+    
+      <li class="other-type"><a href="Godot/TextServer/VisibleCharactersBehavior.html">Godot::TextServer::VisibleCharactersBehavior</a></li>
+    
+      <li class="other-type"><a href="Godot/TextureButton/StretchMode.html">Godot::TextureButton::StretchMode</a></li>
+    
+      <li class="other-type"><a href="Godot/TextureLayered/LayeredType.html">Godot::TextureLayered::LayeredType</a></li>
+    
+      <li class="other-type"><a href="Godot/TextureProgressBar/FillMode.html">Godot::TextureProgressBar::FillMode</a></li>
+    
+      <li class="other-type"><a href="Godot/TextureRect/ExpandMode.html">Godot::TextureRect::ExpandMode</a></li>
+    
+      <li class="other-type"><a href="Godot/TextureRect/StretchMode.html">Godot::TextureRect::StretchMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Theme/DataType.html">Godot::Theme::DataType</a></li>
+    
+      <li class="other-type"><a href="Godot/Thread/Priority.html">Godot::Thread::Priority</a></li>
+    
+      <li class="other-type"><a href="Godot/ThreadSafety/Policy.html">Godot::ThreadSafety::Policy</a></li>
+    
+      <li class="other-type"><a href="Godot/ThreadSafety/Scope.html">Godot::ThreadSafety::Scope</a></li>
+    
+      <li class="other-type"><a href="Godot/TileMap/VisibilityMode.html">Godot::TileMap::VisibilityMode</a></li>
+    
+      <li class="other-type"><a href="Godot/TileMapLayer/DebugVisibilityMode.html">Godot::TileMapLayer::DebugVisibilityMode</a></li>
+    
+      <li class="other-type"><a href="Godot/TileSet/CellNeighbor.html">Godot::TileSet::CellNeighbor</a></li>
+    
+      <li class="other-type"><a href="Godot/TileSet/TerrainMode.html">Godot::TileSet::TerrainMode</a></li>
+    
+      <li class="other-type"><a href="Godot/TileSet/TileLayout.html">Godot::TileSet::TileLayout</a></li>
+    
+      <li class="other-type"><a href="Godot/TileSet/TileOffsetAxis.html">Godot::TileSet::TileOffsetAxis</a></li>
+    
+      <li class="other-type"><a href="Godot/TileSet/TileShape.html">Godot::TileSet::TileShape</a></li>
+    
+      <li class="other-type"><a href="Godot/TileSetAtlasSource/TileAnimationMode.html">Godot::TileSetAtlasSource::TileAnimationMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Time/Month.html">Godot::Time::Month</a></li>
+    
+      <li class="other-type"><a href="Godot/Time/Weekday.html">Godot::Time::Weekday</a></li>
+    
+      <li class="other-type"><a href="Godot/Timer/TimerProcessCallback.html">Godot::Timer::TimerProcessCallback</a></li>
+    
+      <li class="other-type"><a href="Godot/TouchScreenButton/VisibilityMode.html">Godot::TouchScreenButton::VisibilityMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Trail3D/LimitMode.html">Godot::Trail3D::LimitMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Trans.html">Godot::Trans</a></li>
+    
+      <li class="other-type"><a href="Godot/Tree/DropModeFlags.html">Godot::Tree::DropModeFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/Tree/ScrollHintMode.html">Godot::Tree::ScrollHintMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Tree/SelectMode.html">Godot::Tree::SelectMode</a></li>
+    
+      <li class="other-type"><a href="Godot/TreeItem/TreeCellMode.html">Godot::TreeItem::TreeCellMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Tween/EaseType.html">Godot::Tween::EaseType</a></li>
+    
+      <li class="other-type"><a href="Godot/Tween/TransitionType.html">Godot::Tween::TransitionType</a></li>
+    
+      <li class="other-type"><a href="Godot/Tween/TweenPauseMode.html">Godot::Tween::TweenPauseMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Tween/TweenProcessMode.html">Godot::Tween::TweenProcessMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Type.html">Godot::Type</a></li>
+    
+      <li class="other-type"><a href="Godot/UndoRedo/MergeMode.html">Godot::UndoRedo::MergeMode</a></li>
+    
+      <li class="other-type"><a href="Godot/UPNP/UPNPResult.html">Godot::UPNP::UPNPResult</a></li>
+    
+      <li class="other-type"><a href="Godot/UPNPDevice/IGDStatus.html">Godot::UPNPDevice::IGDStatus</a></li>
+    
+      <li class="other-type"><a href="Godot/VerticalAlignment.html">Godot::VerticalAlignment</a></li>
+    
+      <li class="other-type"><a href="Godot/Viewport/AnisotropicFiltering.html">Godot::Viewport::AnisotropicFiltering</a></li>
+    
+      <li class="other-type"><a href="Godot/Viewport/DebugDraw.html">Godot::Viewport::DebugDraw</a></li>
+    
+      <li class="other-type"><a href="Godot/Viewport/DefaultCanvasItemTextureFilter.html">Godot::Viewport::DefaultCanvasItemTextureFilter</a></li>
+    
+      <li class="other-type"><a href="Godot/Viewport/DefaultCanvasItemTextureRepeat.html">Godot::Viewport::DefaultCanvasItemTextureRepeat</a></li>
+    
+      <li class="other-type"><a href="Godot/Viewport/MSAA.html">Godot::Viewport::MSAA</a></li>
+    
+      <li class="other-type"><a href="Godot/Viewport/PositionalShadowAtlasQuadrantSubdiv.html">Godot::Viewport::PositionalShadowAtlasQuadrantSubdiv</a></li>
+    
+      <li class="other-type"><a href="Godot/Viewport/RenderInfo.html">Godot::Viewport::RenderInfo</a></li>
+    
+      <li class="other-type"><a href="Godot/Viewport/RenderInfoType.html">Godot::Viewport::RenderInfoType</a></li>
+    
+      <li class="other-type"><a href="Godot/Viewport/Scaling3DMode.html">Godot::Viewport::Scaling3DMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Viewport/ScreenSpaceAA.html">Godot::Viewport::ScreenSpaceAA</a></li>
+    
+      <li class="other-type"><a href="Godot/Viewport/SDFOversize.html">Godot::Viewport::SDFOversize</a></li>
+    
+      <li class="other-type"><a href="Godot/Viewport/SDFScale.html">Godot::Viewport::SDFScale</a></li>
+    
+      <li class="other-type"><a href="Godot/Viewport/VRSMode.html">Godot::Viewport::VRSMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Viewport/VRSUpdateMode.html">Godot::Viewport::VRSUpdateMode</a></li>
+    
+      <li class="other-type"><a href="Godot/VirtualJoystick/JoystickMode.html">Godot::VirtualJoystick::JoystickMode</a></li>
+    
+      <li class="other-type"><a href="Godot/VirtualJoystick/VisibilityMode.html">Godot::VirtualJoystick::VisibilityMode</a></li>
+    
+      <li class="other-type"><a href="Godot/VisibleOnScreenEnabler2D/EnableMode.html">Godot::VisibleOnScreenEnabler2D::EnableMode</a></li>
+    
+      <li class="other-type"><a href="Godot/VisibleOnScreenEnabler3D/EnableMode.html">Godot::VisibleOnScreenEnabler3D::EnableMode</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShader/Type.html">Godot::VisualShader::Type</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShader/VaryingMode.html">Godot::VisualShader::VaryingMode</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShader/VaryingType.html">Godot::VisualShader::VaryingType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNode/PortType.html">Godot::VisualShaderNode::PortType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeBillboard/BillboardType.html">Godot::VisualShaderNodeBillboard::BillboardType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeClamp/OpType.html">Godot::VisualShaderNodeClamp::OpType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeColorFunc/Function.html">Godot::VisualShaderNodeColorFunc::Function</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeColorOp/Operator.html">Godot::VisualShaderNodeColorOp::Operator</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeCompare/ComparisonType.html">Godot::VisualShaderNodeCompare::ComparisonType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeCompare/Condition.html">Godot::VisualShaderNodeCompare::Condition</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeCompare/Function.html">Godot::VisualShaderNodeCompare::Function</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeCubemap/Source.html">Godot::VisualShaderNodeCubemap::Source</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeCubemap/TextureType.html">Godot::VisualShaderNodeCubemap::TextureType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeDerivativeFunc/Function.html">Godot::VisualShaderNodeDerivativeFunc::Function</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeDerivativeFunc/OpType.html">Godot::VisualShaderNodeDerivativeFunc::OpType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeDerivativeFunc/Precision.html">Godot::VisualShaderNodeDerivativeFunc::Precision</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeFloatFunc/Function.html">Godot::VisualShaderNodeFloatFunc::Function</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeFloatOp/Operator.html">Godot::VisualShaderNodeFloatOp::Operator</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeFloatParameter/Hint.html">Godot::VisualShaderNodeFloatParameter::Hint</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeIntFunc/Function.html">Godot::VisualShaderNodeIntFunc::Function</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeIntOp/Operator.html">Godot::VisualShaderNodeIntOp::Operator</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeIntParameter/Hint.html">Godot::VisualShaderNodeIntParameter::Hint</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeIs/Function.html">Godot::VisualShaderNodeIs::Function</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeMix/OpType.html">Godot::VisualShaderNodeMix::OpType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeMultiplyAdd/OpType.html">Godot::VisualShaderNodeMultiplyAdd::OpType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeParameter/Qualifier.html">Godot::VisualShaderNodeParameter::Qualifier</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeParticleAccelerator/Mode.html">Godot::VisualShaderNodeParticleAccelerator::Mode</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeParticleEmit/EmitFlags.html">Godot::VisualShaderNodeParticleEmit::EmitFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeParticleRandomness/OpType.html">Godot::VisualShaderNodeParticleRandomness::OpType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeRemap/OpType.html">Godot::VisualShaderNodeRemap::OpType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeSample3D/Source.html">Godot::VisualShaderNodeSample3D::Source</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeSmoothStep/OpType.html">Godot::VisualShaderNodeSmoothStep::OpType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeStep/OpType.html">Godot::VisualShaderNodeStep::OpType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeSwitch/OpType.html">Godot::VisualShaderNodeSwitch::OpType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeTexture/Source.html">Godot::VisualShaderNodeTexture::Source</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeTexture/TextureType.html">Godot::VisualShaderNodeTexture::TextureType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeTextureParameter/ColorDefault.html">Godot::VisualShaderNodeTextureParameter::ColorDefault</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeTextureParameter/TextureFilter.html">Godot::VisualShaderNodeTextureParameter::TextureFilter</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeTextureParameter/TextureRepeat.html">Godot::VisualShaderNodeTextureParameter::TextureRepeat</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeTextureParameter/TextureSource.html">Godot::VisualShaderNodeTextureParameter::TextureSource</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeTextureParameter/TextureType.html">Godot::VisualShaderNodeTextureParameter::TextureType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeTransformFunc/Function.html">Godot::VisualShaderNodeTransformFunc::Function</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeTransformOp/Operator.html">Godot::VisualShaderNodeTransformOp::Operator</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeTransformVecMult/Operator.html">Godot::VisualShaderNodeTransformVecMult::Operator</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeUIntFunc/Function.html">Godot::VisualShaderNodeUIntFunc::Function</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeUIntOp/Operator.html">Godot::VisualShaderNodeUIntOp::Operator</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeUVFunc/Function.html">Godot::VisualShaderNodeUVFunc::Function</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeVectorBase/OpType.html">Godot::VisualShaderNodeVectorBase::OpType</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeVectorFunc/Function.html">Godot::VisualShaderNodeVectorFunc::Function</a></li>
+    
+      <li class="other-type"><a href="Godot/VisualShaderNodeVectorOp/Operator.html">Godot::VisualShaderNodeVectorOp::Operator</a></li>
+    
+      <li class="other-type"><a href="Godot/VoxelGI/Subdiv.html">Godot::VoxelGI::Subdiv</a></li>
+    
+      <li class="other-type"><a href="Godot/WebRTCDataChannel/ChannelState.html">Godot::WebRTCDataChannel::ChannelState</a></li>
+    
+      <li class="other-type"><a href="Godot/WebRTCDataChannel/WriteMode.html">Godot::WebRTCDataChannel::WriteMode</a></li>
+    
+      <li class="other-type"><a href="Godot/WebRTCPeerConnection/ConnectionState.html">Godot::WebRTCPeerConnection::ConnectionState</a></li>
+    
+      <li class="other-type"><a href="Godot/WebRTCPeerConnection/GatheringState.html">Godot::WebRTCPeerConnection::GatheringState</a></li>
+    
+      <li class="other-type"><a href="Godot/WebRTCPeerConnection/SignalingState.html">Godot::WebRTCPeerConnection::SignalingState</a></li>
+    
+      <li class="other-type"><a href="Godot/WebSocketPeer/State.html">Godot::WebSocketPeer::State</a></li>
+    
+      <li class="other-type"><a href="Godot/WebSocketPeer/WriteMode.html">Godot::WebSocketPeer::WriteMode</a></li>
+    
+      <li class="other-type"><a href="Godot/WebXRInterface/TargetRayMode.html">Godot::WebXRInterface::TargetRayMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Window/ContentScaleAspect.html">Godot::Window::ContentScaleAspect</a></li>
+    
+      <li class="other-type"><a href="Godot/Window/ContentScaleMode.html">Godot::Window::ContentScaleMode</a></li>
+    
+      <li class="other-type"><a href="Godot/Window/ContentScaleStretch.html">Godot::Window::ContentScaleStretch</a></li>
+    
+      <li class="other-type"><a href="Godot/Window/Flags.html">Godot::Window::Flags</a></li>
+    
+      <li class="other-type"><a href="Godot/Window/LayoutDirection.html">Godot::Window::LayoutDirection</a></li>
+    
+      <li class="other-type"><a href="Godot/Window/Mode.html">Godot::Window::Mode</a></li>
+    
+      <li class="other-type"><a href="Godot/Window/WindowInitialPosition.html">Godot::Window::WindowInitialPosition</a></li>
+    
+      <li class="other-type"><a href="Godot/XMLParser/NodeType.html">Godot::XMLParser::NodeType</a></li>
+    
+      <li class="other-type"><a href="Godot/XRBodyModifier3D/BodyUpdate.html">Godot::XRBodyModifier3D::BodyUpdate</a></li>
+    
+      <li class="other-type"><a href="Godot/XRBodyModifier3D/BoneUpdate.html">Godot::XRBodyModifier3D::BoneUpdate</a></li>
+    
+      <li class="other-type"><a href="Godot/XRBodyTracker/BodyFlags.html">Godot::XRBodyTracker::BodyFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/XRBodyTracker/Joint.html">Godot::XRBodyTracker::Joint</a></li>
+    
+      <li class="other-type"><a href="Godot/XRBodyTracker/JointFlags.html">Godot::XRBodyTracker::JointFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/XRFaceTracker/BlendShapeEntry.html">Godot::XRFaceTracker::BlendShapeEntry</a></li>
+    
+      <li class="other-type"><a href="Godot/XRHandModifier3D/BoneUpdate.html">Godot::XRHandModifier3D::BoneUpdate</a></li>
+    
+      <li class="other-type"><a href="Godot/XRHandTracker/HandJoint.html">Godot::XRHandTracker::HandJoint</a></li>
+    
+      <li class="other-type"><a href="Godot/XRHandTracker/HandJointFlags.html">Godot::XRHandTracker::HandJointFlags</a></li>
+    
+      <li class="other-type"><a href="Godot/XRHandTracker/HandTrackingSource.html">Godot::XRHandTracker::HandTrackingSource</a></li>
+    
+      <li class="other-type"><a href="Godot/XRInterface/Capabilities.html">Godot::XRInterface::Capabilities</a></li>
+    
+      <li class="other-type"><a href="Godot/XRInterface/EnvironmentBlendMode.html">Godot::XRInterface::EnvironmentBlendMode</a></li>
+    
+      <li class="other-type"><a href="Godot/XRInterface/PlayAreaMode.html">Godot::XRInterface::PlayAreaMode</a></li>
+    
+      <li class="other-type"><a href="Godot/XRInterface/TrackingStatus.html">Godot::XRInterface::TrackingStatus</a></li>
+    
+      <li class="other-type"><a href="Godot/XRInterface/VRSTextureFormat.html">Godot::XRInterface::VRSTextureFormat</a></li>
+    
+      <li class="other-type"><a href="Godot/XRPose/TrackingConfidence.html">Godot::XRPose::TrackingConfidence</a></li>
+    
+      <li class="other-type"><a href="Godot/XRPositionalTracker/TrackerHand.html">Godot::XRPositionalTracker::TrackerHand</a></li>
+    
+      <li class="other-type"><a href="Godot/XRServer/RotationMode.html">Godot::XRServer::RotationMode</a></li>
+    
+      <li class="other-type"><a href="Godot/XRServer/TrackerType.html">Godot::XRServer::TrackerType</a></li>
+    
+      <li class="other-type"><a href="Godot/ZIPPacker/CompressionLevel.html">Godot::ZIPPacker::CompressionLevel</a></li>
+    
+      <li class="other-type"><a href="Godot/ZIPPacker/ZipAppend.html">Godot::ZIPPacker::ZipAppend</a></li>
+    
+      <li class="other-type"><a href="Lapis/AsyncCommandRunner/EventType.html">Lapis::AsyncCommandRunner::EventType</a></li>
+    
+      <li class="other-type"><a href="Lapis/Benchmark/Category.html">Lapis::Benchmark::Category</a></li>
+    
+      <li class="other-type"><a href="Lapis/CompileProgressController/TaskKind.html">Lapis::CompileProgressController::TaskKind</a></li>
+    
+      <li class="other-type"><a href="Lapis/CrystalIntegrationPlugin/PostBuildAction.html">Lapis::CrystalIntegrationPlugin::PostBuildAction</a></li>
+    
+      <li class="other-type"><a href="Lapis/Debugger/ContextDomain.html">Lapis::Debugger::ContextDomain</a></li>
+    
+      <li class="other-type"><a href="Lapis/Debugger/DriverState.html">Lapis::Debugger::DriverState</a></li>
+    
+      <li class="other-type"><a href="Lapis/Debugger/ModuleOrigin.html">Lapis::Debugger::ModuleOrigin</a></li>
+    
+      <li class="other-type"><a href="Lapis/Debugger/StopReason.html">Lapis::Debugger::StopReason</a></li>
+    
+      <li class="other-type"><a href="Lapis/Test/InputSender/ActionType.html">Lapis::Test::InputSender::ActionType</a></li>
+    
+      <li class="other-type"><a href="LibGodot/GDExtensionCallErrorType.html">LibGodot::GDExtensionCallErrorType</a></li>
+    
+      <li class="other-type"><a href="LibGodot/GDExtensionClassMethodArgumentMetadata.html">LibGodot::GDExtensionClassMethodArgumentMetadata</a></li>
+    
+      <li class="other-type"><a href="LibGodot/GDExtensionClassMethodFlags.html">LibGodot::GDExtensionClassMethodFlags</a></li>
+    
+      <li class="other-type"><a href="LibGodot/GDExtensionInitializationLevel.html">LibGodot::GDExtensionInitializationLevel</a></li>
+    
+      <li class="other-type"><a href="LibGodot/GDExtensionVariantType.html">LibGodot::GDExtensionVariantType</a></li>
+    
+  </ul>
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/extensions/primitives.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#%21%3D%28other%3AInt%29%3ABool-instance-method" class="signature"><strong>#!=</strong>(other : Int) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : Int) : Bool</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="Object.html">Object</a></code></h3>
+  
+  
+    <a href="Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="!=(other:Int):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>!=</strong>(other : <a href="Int.html">Int</a>) : Bool
+
+        <a class="method-permalink" href="#%21%3D%28other%3AInt%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:Int):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : <a href="Int.html">Int</a>) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3AInt%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

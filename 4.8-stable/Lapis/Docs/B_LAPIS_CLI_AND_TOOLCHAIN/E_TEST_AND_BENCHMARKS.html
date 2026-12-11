@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::B_LAPIS_CLI_AND_TOOLCHAIN::E_TEST_AND_BENCHMARKS - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>B_LAPIS_CLI_AND_TOOLCHAIN::<wbr>E_TEST_AND_BENCHMARKS
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="testing-framework-benchmark-suite" class="anchor" href="#testing-framework-benchmark-suite">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Testing Framework &amp; Benchmark Suite</h1>
+<p>Comprehensive guide to running tests and benchmarks with <code>lapis test</code> and <code>lapis bench</code>,
+including TUI controls, CI mode, memory leak verification, and SVG chart generation.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Multi-Tier Testing Architecture</strong></td>
+      <td><code>.topic_00_testing_phases</code></td>
+      <td>The four distinct test execution phases orchestrated by lapis test.</td>
+    </tr>
+    <tr>
+      <td><strong>lapis test: Options & Flags</strong></td>
+      <td><code>.topic_01_test_runner_usage</code></td>
+      <td>Command syntax, filtering by phase, CI non-TTY mode, and TUI toggles.</td>
+    </tr>
+    <tr>
+      <td><strong>Interactive TUI Navigation</strong></td>
+      <td><code>.topic_02_interactive_tui</code></td>
+      <td>Keyboard controls for the real-time test runner dashboard.</td>
+    </tr>
+    <tr>
+      <td><strong>lapis bench: Performance Profiling</strong></td>
+      <td><code>.topic_03_performance_benchmarks</code></td>
+      <td>Executing Crystal vs GDScript benchmarks and exporting interactive reports.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Test Command</strong>: <code>tools/lapis/src/commands/test.cr</code></li>
+<li><strong>Benchmarks Command</strong>: <code>tools/lapis/src/commands/benchmarks.cr</code></li>
+<li><strong>TUI Dashboard</strong>: <code>tools/lapis/src/tui/app.cr</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/e_test_and_benchmarks.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_testing_phases%3ANil-class-method" class="signature"><strong>.topic_00_testing_phases</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Multi-Tier Testing Architecture</strong>: The four distinct test execution phases orchestrated by lapis test.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_test_runner_usage%3ANil-class-method" class="signature"><strong>.topic_01_test_runner_usage</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>lapis test: Options &amp; Flags</strong>: Command syntax, filtering by phase, CI non-TTY mode, and TUI toggles.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_interactive_tui%3ANil-class-method" class="signature"><strong>.topic_02_interactive_tui</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Interactive TUI Navigation</strong>: Keyboard controls for the real-time test runner dashboard.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_performance_benchmarks%3ANil-class-method" class="signature"><strong>.topic_03_performance_benchmarks</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>lapis bench: Performance Profiling</strong>: Executing Crystal vs GDScript benchmarks and exporting interactive reports.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_testing_phases:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_testing_phases</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_testing_phases%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Multi-Tier Testing Architecture</strong>: The four distinct test execution phases orchestrated by lapis test.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Phase 1: Crystal specifications (unit specs in spec/ and tools/lapis/spec/)</li>
+<li>Phase 2: Headless in-editor @tool tests (ToolTester2D, ToolTester3D)</li>
+<li>Phase 3: Standalone runtime host suites (40+ suites in spec/suites/)</li>
+<li>Phase 4: Quantitative zero memory leak verification via assert_no_leak</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_test_runner_usage:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_test_runner_usage</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_test_runner_usage%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>lapis test: Options &amp; Flags</strong>: Command syntax, filtering by phase, CI non-TTY mode, and TUI toggles.</p>
+<h4><a id="usage" class="anchor" href="#usage">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Usage:</h4>
+<pre><code class="language-bash">lapis test [options]</code></pre>
+<h4><a id="options" class="anchor" href="#options">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Options:</h4>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>--tui</code></td>
+      <td>Force interactive ANSI double-buffered TUI dashboard</td>
+    </tr>
+    <tr>
+      <td><code>--no-tui</code></td>
+      <td>Force clean linear streaming output (standard for CI environments)</td>
+    </tr>
+    <tr>
+      <td><code>--skip-specs</code></td>
+      <td>Skip Phase 1 unit specs</td>
+    </tr>
+    <tr>
+      <td><code>--skip-editor</code>, <code>--skip-tool-tests</code></td>
+      <td>Skip Phase 2 headless in-editor tests</td>
+    </tr>
+    <tr>
+      <td><code>--skip-runtime</code>, <code>--skip-runtime-tests</code></td>
+      <td>Skip Phase 3 runtime test suites</td>
+    </tr>
+    <tr>
+      <td><code>-f, --filter=PATTERN</code></td>
+      <td>Run only test cases matching regex pattern</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_interactive_tui:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_interactive_tui</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_interactive_tui%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Interactive TUI Navigation</strong>: Keyboard controls for the real-time test runner dashboard.</p>
+<p>When running on an interactive terminal, <code>lapis test</code> launches a split-pane double-buffered dashboard:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>↑</code> / <code>k</code></td>
+      <td>Navigate to previous test phase</td>
+    </tr>
+    <tr>
+      <td><code>↓</code> / <code>j</code></td>
+      <td>Navigate to next test phase</td>
+    </tr>
+    <tr>
+      <td><code>Enter</code> / <code>Space</code></td>
+      <td>Open drill-down log inspection modal for selected phase</td>
+    </tr>
+    <tr>
+      <td><code>Ctrl+S</code></td>
+      <td>Capture VCR screenshot (.ansi & .html) and copy to clipboard</td>
+    </tr>
+    <tr>
+      <td><code>Ctrl+R</code></td>
+      <td>Toggle asciicast (.cast) screencast session recording</td>
+    </tr>
+    <tr>
+      <td><code>Esc</code> / <code>q</code></td>
+      <td>Close inspection modal or exit runner</td>
+    </tr>
+    <tr>
+      <td><code>?</code></td>
+      <td>Toggle help overlay</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_performance_benchmarks:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_performance_benchmarks</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_performance_benchmarks%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>lapis bench: Performance Profiling</strong>: Executing Crystal vs GDScript benchmarks and exporting interactive reports.</p>
+<p>Run the performance benchmark harness:</p>
+<pre><code class="language-bash">lapis bench [options]</code></pre>
+<h4><a id="benchmark-categories" class="anchor" href="#benchmark-categories">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Benchmark Categories:</h4>
+<ul>
+<li>Node Churn: 100,000 node creation, hierarchy reparenting, and destruction.</li>
+<li>Mathematical Operations: Intensive Vector3, Basis, and Quaternion transforms.</li>
+<li>Concurrency &amp; Channels: WorkerThreadPool vs Godot::Channel throughput.</li>
+<li>Signal Churn: High-frequency signal emission and dispatch.</li>
+</ul>
+<h4><a id="exporting-visual-reports" class="anchor" href="#exporting-visual-reports">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Exporting Visual Reports:</h4>
+<pre><code class="language-bash">lapis bench run html
+# Or configure formats and output path directly:
+lapis bench --format=console,html,xml,svg -o reports/</code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

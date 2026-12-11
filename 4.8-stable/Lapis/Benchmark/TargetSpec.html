@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Benchmark::TargetSpec - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Lapis::<wbr>Benchmark::<wbr>TargetSpec
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/Benchmark/TargetSpec.html">Lapis::Benchmark::TargetSpec</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Target specification within a comparison group</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/benchmarks.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28name%3AString%2Cfile%3AString%3D%22%22%2Clanguage%3ASymbol%3D%3Acrystal%2Ccommand%3AString%7CNil%3Dnil%2Cflags%3AArray%28String%29%3D%5B%5DofString%2Cdescription%3AString%3D%22%22%2Cfeature%3ASymbol%7CNil%3Dnil%2Cci_only%3ABool%3Dfalse%2Csubgroup%3AString%7CNil%3Dnil%2Cargs%3AArray%28String%29%3D%5B%5DofString%2Cblock%3AProc%28Int32%2CNil%29%7CNil%3Dnil%29-class-method" class="signature"><strong>.new</strong>(name : String, file : String = <span class="s">&quot;&quot;</span>, language : Symbol = <span class="n">:crystal</span>, command : String | Nil = <span class="n">nil</span>, flags : Array(String) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, description : String = <span class="s">&quot;&quot;</span>, feature : Symbol | Nil = <span class="n">nil</span>, ci_only : Bool = <span class="n">false</span>, subgroup : String | Nil = <span class="n">nil</span>, args : Array(String) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, block : Proc(Int32, Nil) | Nil = <span class="n">nil</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#active%3F%28enabled_features%3ASet%28Symbol%29%2Cis_ci%3ABool%29%3ABool-instance-method" class="signature"><strong>#active?</strong>(enabled_features : Set(Symbol), is_ci : Bool) : Bool</a>
+        
+          <div class="summary"><p>Determines if this target is active given the current execution context</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#args%3AArray%28String%29-instance-method" class="signature"><strong>#args</strong> : Array(String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#args%3D%28args%3AArray%28String%29%29-instance-method" class="signature"><strong>#args=</strong>(args : Array(String))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#block%3AProc%28Int32%2CNil%29%7CNil-instance-method" class="signature"><strong>#block</strong> : Proc(Int32, Nil) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#block%3D%28block%3AProc%28Int32%2CNil%29%7CNil%29-instance-method" class="signature"><strong>#block=</strong>(block : Proc(Int32, Nil) | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ci_only%3ABool-instance-method" class="signature"><strong>#ci_only</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ci_only%3D%28ci_only%3ABool%29-instance-method" class="signature"><strong>#ci_only=</strong>(ci_only : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#command%3AString%7CNil-instance-method" class="signature"><strong>#command</strong> : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#command%3D%28command%3AString%7CNil%29-instance-method" class="signature"><strong>#command=</strong>(command : String | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#description%3AString-instance-method" class="signature"><strong>#description</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#description%3D%28description%3AString%29-instance-method" class="signature"><strong>#description=</strong>(description : String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#feature%3ASymbol%7CNil-instance-method" class="signature"><strong>#feature</strong> : Symbol | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#feature%3D%28feature%3ASymbol%7CNil%29-instance-method" class="signature"><strong>#feature=</strong>(feature : Symbol | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#file%3AString-instance-method" class="signature"><strong>#file</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#file%3D%28file%3AString%29-instance-method" class="signature"><strong>#file=</strong>(file : String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#flags%3AArray%28String%29-instance-method" class="signature"><strong>#flags</strong> : Array(String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#flags%3D%28flags%3AArray%28String%29%29-instance-method" class="signature"><strong>#flags=</strong>(flags : Array(String))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#language%3ASymbol-instance-method" class="signature"><strong>#language</strong> : Symbol</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#language%3D%28language%3ASymbol%29-instance-method" class="signature"><strong>#language=</strong>(language : Symbol)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#name%3AString-instance-method" class="signature"><strong>#name</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#name%3D%28name%3AString%29-instance-method" class="signature"><strong>#name=</strong>(name : String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#subgroup%3AString%7CNil-instance-method" class="signature"><strong>#subgroup</strong> : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#subgroup%3D%28subgroup%3AString%7CNil%29-instance-method" class="signature"><strong>#subgroup=</strong>(subgroup : String | Nil)</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(name:String,file:String=&quot;&quot;,language:Symbol=:crystal,command:String|Nil=nil,flags:Array(String)=[]ofString,description:String=&quot;&quot;,feature:Symbol|Nil=nil,ci_only:Bool=false,subgroup:String|Nil=nil,args:Array(String)=[]ofString,block:Proc(Int32,Nil)|Nil=nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(name : <a href="../../String.html">String</a>, file : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>, language : Symbol = <span class="n">:crystal</span>, command : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, flags : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, description : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>, feature : Symbol | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, ci_only : Bool = <span class="n">false</span>, subgroup : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, args : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, block : Proc(Int32, <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#new%28name%3AString%2Cfile%3AString%3D%22%22%2Clanguage%3ASymbol%3D%3Acrystal%2Ccommand%3AString%7CNil%3Dnil%2Cflags%3AArray%28String%29%3D%5B%5DofString%2Cdescription%3AString%3D%22%22%2Cfeature%3ASymbol%7CNil%3Dnil%2Cci_only%3ABool%3Dfalse%2Csubgroup%3AString%7CNil%3Dnil%2Cargs%3AArray%28String%29%3D%5B%5DofString%2Cblock%3AProc%28Int32%2CNil%29%7CNil%3Dnil%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="active?(enabled_features:Set(Symbol),is_ci:Bool):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>active?</strong>(enabled_features : Set(Symbol), is_ci : Bool) : Bool
+
+        <a class="method-permalink" href="#active%3F%28enabled_features%3ASet%28Symbol%29%2Cis_ci%3ABool%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Determines if this target is active given the current execution context</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="args:Array(String)-instance-method">
+      <div class="signature">
+        
+        def <strong>args</strong> : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#args%3AArray%28String%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="args=(args:Array(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>args=</strong>(args : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>))
+
+        <a class="method-permalink" href="#args%3D%28args%3AArray%28String%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="block:Proc(Int32,Nil)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>block</strong> : Proc(Int32, <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#block%3AProc%28Int32%2CNil%29%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="block=(block:Proc(Int32,Nil)|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>block=</strong>(block : Proc(Int32, <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#block%3D%28block%3AProc%28Int32%2CNil%29%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ci_only:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>ci_only</strong> : Bool
+
+        <a class="method-permalink" href="#ci_only%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ci_only=(ci_only:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>ci_only=</strong>(ci_only : Bool)
+
+        <a class="method-permalink" href="#ci_only%3D%28ci_only%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="command:String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>command</strong> : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#command%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="command=(command:String|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>command=</strong>(command : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#command%3D%28command%3AString%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="description:String-instance-method">
+      <div class="signature">
+        
+        def <strong>description</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#description%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="description=(description:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>description=</strong>(description : <a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#description%3D%28description%3AString%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="feature:Symbol|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>feature</strong> : Symbol | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#feature%3ASymbol%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="feature=(feature:Symbol|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>feature=</strong>(feature : Symbol | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#feature%3D%28feature%3ASymbol%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="file:String-instance-method">
+      <div class="signature">
+        
+        def <strong>file</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#file%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="file=(file:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>file=</strong>(file : <a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#file%3D%28file%3AString%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="flags:Array(String)-instance-method">
+      <div class="signature">
+        
+        def <strong>flags</strong> : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#flags%3AArray%28String%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="flags=(flags:Array(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>flags=</strong>(flags : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>))
+
+        <a class="method-permalink" href="#flags%3D%28flags%3AArray%28String%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="language:Symbol-instance-method">
+      <div class="signature">
+        
+        def <strong>language</strong> : Symbol
+
+        <a class="method-permalink" href="#language%3ASymbol-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="language=(language:Symbol)-instance-method">
+      <div class="signature">
+        
+        def <strong>language=</strong>(language : Symbol)
+
+        <a class="method-permalink" href="#language%3D%28language%3ASymbol%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="name:String-instance-method">
+      <div class="signature">
+        
+        def <strong>name</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#name%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="name=(name:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>name=</strong>(name : <a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#name%3D%28name%3AString%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="subgroup:String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>subgroup</strong> : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#subgroup%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="subgroup=(subgroup:String|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>subgroup=</strong>(subgroup : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#subgroup%3D%28subgroup%3AString%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

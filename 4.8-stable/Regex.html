@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Regex - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Regex"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Regex
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="Regex.html">Regex</a></li><li class="superclass">Reference</li><li class="superclass"><a href="Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>A <code><a href="Regex.html">Regex</a></code> represents a regular expression, a pattern that describes the
+contents of strings. A <code><a href="Regex.html">Regex</a></code> can determine whether or not a string matches
+its description, and extract the parts of the string that match.</p>
+<p>A <code><a href="Regex.html">Regex</a></code> can be created using the literal syntax, in which it is delimited by
+forward slashes (<code>/</code>):</p>
+<pre><code class="language-crystal"><span class="s">/hay/</span> <span class="o">=~</span> <span class="s">&quot;haystack&quot;</span>   <span class="c"># =&gt; 0</span>
+<span class="o">/</span>y<span class="o">/</span>.match(<span class="s">&quot;haystack&quot;</span>) <span class="c"># =&gt; Regex::MatchData(&quot;y&quot;)</span></code></pre>
+<p>See <a href="https://crystal-lang.org/reference/syntax_and_semantics/literals/regex.html"><code>Regex</code> literals</a> in the language reference.</p>
+<p>Interpolation works in regular expression literals just as it does in string
+literals. Be aware that using this feature will cause an exception to be
+raised at runtime, if the resulting string would not be a valid regular
+expression.</p>
+<pre><code class="language-crystal">x <span class="o">=</span> <span class="s">&quot;a&quot;</span>
+<span class="o">/</span><span class="c">#{x}/.match(&quot;asdf&quot;) # =&gt; Regex::MatchData(&quot;a&quot;)</span>
+x <span class="o">=</span> <span class="s">&quot;(&quot;</span>
+<span class="o">/</span><span class="c">#{x}/ # raises ArgumentError</span></code></pre>
+<p>When we check to see if a particular regular expression describes a string,
+we can say that we are performing a match or matching one against the other.
+If we find that a regular expression does describe a string, we say that it
+matches, and we can refer to a part of the string that was described as
+a match.</p>
+<p>Here <code>&quot;haystack&quot;</code> does not contain the pattern <code>/needle/</code>, so it doesn't match:</p>
+<pre><code class="language-crystal"><span class="s">/needle/</span>.match(<span class="s">&quot;haystack&quot;</span>) <span class="c"># =&gt; nil</span></code></pre>
+<p>Here <code>&quot;haystack&quot;</code> contains the pattern <code>/hay/</code>, so it matches:</p>
+<pre><code class="language-crystal"><span class="s">/hay/</span>.match(<span class="s">&quot;haystack&quot;</span>) <span class="c"># =&gt; Regex::MatchData(&quot;hay&quot;)</span></code></pre>
+<p>Regex methods that perform a match usually return a truthy value if there was
+a match and <code>nil</code> if there was no match. After performing a match, the
+special variable <code>$~</code> will be an instance of <code>Regex::MatchData</code> if it matched, <code>nil</code>
+otherwise.</p>
+<p>When matching a regular expression using <code>=~</code> (either <code>String#=~</code> or
+<code>Regex#=~</code>), the returned value will be the index of the first match in the
+string if the expression matched, <code>nil</code> otherwise.</p>
+<pre><code class="language-crystal"><span class="s">/stack/</span> <span class="o">=~</span> <span class="s">&quot;haystack&quot;</span>  <span class="c"># =&gt; 3</span>
+<span class="s">&quot;haystack&quot;</span> <span class="o">=~</span> <span class="s">/stack/</span>  <span class="c"># =&gt; 3</span>
+$~                     <span class="c"># =&gt; Regex::MatchData(&quot;stack&quot;)</span>
+<span class="o">/</span>needle<span class="o">/</span> <span class="o">=~</span> <span class="s">&quot;haystack&quot;</span> <span class="c"># =&gt; nil</span>
+<span class="s">&quot;haystack&quot;</span> <span class="o">=~</span> <span class="s">/needle/</span> <span class="c"># =&gt; nil</span>
+$~                     <span class="c"># raises Exception</span></code></pre>
+<p>When matching a regular expression using <code><a href="toplevel.html#match%28target%2C%26block%29-macro">#match</a></code> (either <code><a href="toplevel.html#match%28target%2C%26block%29-macro">String#match</a></code> or
+<code><a href="toplevel.html#match%28target%2C%26block%29-macro">Regex#match</a></code>), the returned value will be a <code>Regex::MatchData</code> if the expression
+matched, <code>nil</code> otherwise.</p>
+<pre><code class="language-crystal"><span class="s">/hay/</span>.match(<span class="s">&quot;haystack&quot;</span>)    <span class="c"># =&gt; Regex::MatchData(&quot;hay&quot;)</span>
+<span class="s">&quot;haystack&quot;</span>.match(<span class="s">/hay/</span>)    <span class="c"># =&gt; Regex::MatchData(&quot;hay&quot;)</span>
+$~                         <span class="c"># =&gt; Regex::MatchData(&quot;hay&quot;)</span>
+<span class="o">/</span>needle<span class="o">/</span>.match(<span class="s">&quot;haystack&quot;</span>) <span class="c"># =&gt; nil</span>
+<span class="s">&quot;haystack&quot;</span>.match(<span class="s">/needle/</span>) <span class="c"># =&gt; nil</span>
+$~                         <span class="c"># raises Exception</span></code></pre>
+<p><a href="https://en.wikipedia.org/wiki/Regular_expression">Regular expressions</a>
+have their own language for describing strings.</p>
+<p>Many programming languages and tools implement their own regular expression
+language, but Crystal uses <a href="http://www.pcre.org/">PCRE2</a>, a popular C library, with
+<a href="http://www.pcre.org/current/doc/html/pcre2jit.html">JIT compilation</a> enabled
+for providing regular expressions. Here give a brief summary of the most
+basic features of regular expressions - grouping, repetition, and
+alternation - but the feature set of PCRE2 extends far beyond these, and we
+don't attempt to describe it in full here. For more information, refer to
+the PCRE2 documentation, especially the
+<a href="http://www.pcre.org/current/doc/html/pcre2pattern.html">full pattern syntax</a>
+or
+<a href="http://www.pcre.org/current/doc/html/pcre2syntax.html">syntax quick reference</a>.</p>
+<p><span class="flag purple">NOTE</span>  Prior to Crystal 1.8 the compiler expected regex literals to follow the
+original <a href="https://www.pcre.org/original/doc/html/pcrepattern.html">PCRE pattern syntax</a>.
+The following summary applies to both PCRE and PCRE2.</p>
+<p>The regular expression language can be used to match much more than just the
+static substrings in the above examples. Certain characters, called
+<a href="http://www.pcre.org/current/doc/html/pcre2pattern.html#SEC4">metacharacters</a>,
+are given special treatment in regular expressions, and can be used to
+describe more complex patterns. To match metacharacters literally in a
+regular expression, they must be escaped by being preceded with a backslash
+(<code>\</code>). <code>escape</code> will do this automatically for a given String.</p>
+<p>A group of characters (often called a capture group or
+<a href="http://www.pcre.org/current/doc/html/pcre2pattern.html#SEC14">subpattern</a>)
+can be identified by enclosing it in parentheses (<code>()</code>). The contents of
+each capture group can be extracted on a successful match:</p>
+<pre><code class="language-crystal"><span class="s">/a(sd)f/</span>.match(<span class="s">&quot;_asdf_&quot;</span>)                     <span class="c"># =&gt; Regex::MatchData(&quot;asdf&quot; 1:&quot;sd&quot;)</span>
+<span class="o">/</span>a(sd)f<span class="o">/</span>.match(<span class="s">&quot;_asdf_&quot;</span>).try <span class="o">&amp;</span>.[<span class="n">1</span>]           <span class="c"># =&gt; &quot;sd&quot;</span>
+<span class="o">/</span>a(?<span class="o">&lt;</span>grp<span class="o">&gt;</span>sd)f<span class="o">/</span>.match(<span class="s">&quot;_asdf_&quot;</span>)               <span class="c"># =&gt; Regex::MatchData(&quot;asdf&quot; grp:&quot;sd&quot;)</span>
+<span class="o">/</span>a(?<span class="o">&lt;</span>grp<span class="o">&gt;</span>sd)f<span class="o">/</span>.match(<span class="s">&quot;_asdf_&quot;</span>).try <span class="o">&amp;</span>.[<span class="s">&quot;grp&quot;</span>] <span class="c"># =&gt; &quot;sd&quot;</span></code></pre>
+<p>Capture groups are indexed starting from 1. Methods that accept a capture
+group index will usually also accept 0 to refer to the full match. Capture
+groups can also be given names, using the <code>(?&amp;lt;name&amp;gt;...)</code> syntax, as in the
+previous example.</p>
+<p>Following a match, the special variables $N (e.g., $1, $2, $3, ...) can be used
+to access a capture group. Trying to access an invalid capture group will raise an
+exception. Note that it is possible to have a successful match with a nil capture:</p>
+<pre><code class="language-crystal"><span class="s">/(spice)(s)?/</span>.match(<span class="s">&quot;spice&quot;</span>) <span class="c"># =&gt; Regex::MatchData(&quot;spice&quot; 1:&quot;spice&quot; 2:nil)</span>
+$1                           <span class="c"># =&gt; &quot;spice&quot;</span>
+$2                           <span class="c"># =&gt; raises Exception</span></code></pre>
+<p>This can be mitigated by using the nilable version of the above: $N?,
+(e.g., $1? $2?, $3?, ...). Changing the above to use <code>$2?</code> instead of <code>$2</code>
+would return <code>nil</code>. <code>$2?.nil?</code> would return <code>true</code>.</p>
+<p>A character or group can be
+<a href="http://www.pcre.org/current/doc/html/pcre2pattern.html#SEC17">repeated</a>
+or made optional using an asterisk (<code>*</code> - zero or more), a plus sign
+(<code>+</code> - one or more), integer bounds in curly braces
+(<code>{n,m}</code>) (at least <code>n</code>, no more than <code>m</code>), or a question mark
+(<code>?</code>) (zero or one).</p>
+<pre><code class="language-crystal"><span class="s">/fo*/</span>.match(<span class="s">&quot;_f_&quot;</span>)         <span class="c"># =&gt; Regex::MatchData(&quot;f&quot;)</span>
+<span class="o">/</span>fo<span class="o">+</span><span class="o">/</span>.match(<span class="s">&quot;_f_&quot;</span>)         <span class="c"># =&gt; nil</span>
+<span class="o">/</span>fo<span class="o">*</span><span class="o">/</span>.match(<span class="s">&quot;_foo_&quot;</span>)       <span class="c"># =&gt; Regex::MatchData(&quot;foo&quot;)</span>
+<span class="o">/</span>fo{<span class="n">3</span>,}<span class="o">/</span>.match(<span class="s">&quot;_foo_&quot;</span>)    <span class="c"># =&gt; nil</span>
+<span class="o">/</span>fo{<span class="n">1</span>,<span class="n">3</span>}<span class="o">/</span>.match(<span class="s">&quot;_foo_&quot;</span>)   <span class="c"># =&gt; Regex::MatchData(&quot;foo&quot;)</span>
+<span class="o">/</span>fo<span class="o">*</span><span class="o">/</span>.match(<span class="s">&quot;_foo_&quot;</span>)       <span class="c"># =&gt; Regex::MatchData(&quot;foo&quot;)</span>
+<span class="o">/</span>fo<span class="o">*</span><span class="o">/</span>.match(<span class="s">&quot;_foooooooo_&quot;</span>) <span class="c"># =&gt; Regex::MatchData(&quot;foooooooo&quot;)</span>
+<span class="o">/</span>fo{,<span class="n">3</span>}<span class="o">/</span>.match(<span class="s">&quot;_foooo_&quot;</span>)  <span class="c"># =&gt; nil</span>
+<span class="o">/</span>f(op)<span class="o">*</span><span class="o">/</span>.match(<span class="s">&quot;fopopo&quot;</span>)   <span class="c"># =&gt; Regex::MatchData(&quot;fopop&quot; 1:&quot;op&quot;)</span>
+<span class="o">/</span>foo?bar<span class="o">/</span>.match(<span class="s">&quot;foobar&quot;</span>)  <span class="c"># =&gt; Regex::MatchData(&quot;foobar&quot;)</span>
+<span class="o">/</span>foo?bar<span class="o">/</span>.match(<span class="s">&quot;fobar&quot;</span>)   <span class="c"># =&gt; Regex::MatchData(&quot;fobar&quot;)</span></code></pre>
+<p>Alternatives can be separated using a
+<a href="http://www.pcre.org/current/doc/html/pcre2pattern.html#SEC12">vertical bar</a>
+(<code>|</code>). Any single character can be represented by
+<a href="http://www.pcre.org/current/doc/html/pcre2pattern.html#SEC7">dot</a>
+(<code>.</code>). When matching only one character, specific
+alternatives can be expressed as a
+<a href="http://www.pcre.org/current/doc/html/pcre2pattern.html#SEC9">character class</a>,
+enclosed in square brackets (<code>[]</code>):</p>
+<pre><code class="language-crystal"><span class="s">/foo|bar/</span>.match(<span class="s">&quot;foo&quot;</span>)     <span class="c"># =&gt; Regex::MatchData(&quot;foo&quot;)</span>
+<span class="o">/</span>foo<span class="o">|</span>bar<span class="o">/</span>.match(<span class="s">&quot;bar&quot;</span>)     <span class="c"># =&gt; Regex::MatchData(&quot;bar&quot;)</span>
+<span class="o">/</span>_(x<span class="o">|</span>y)_<span class="o">/</span>.match(<span class="s">&quot;_x_&quot;</span>)     <span class="c"># =&gt; Regex::MatchData(&quot;_x_&quot; 1:&quot;x&quot;)</span>
+<span class="o">/</span>_(x<span class="o">|</span>y)_<span class="o">/</span>.match(<span class="s">&quot;_y_&quot;</span>)     <span class="c"># =&gt; Regex::MatchData(&quot;_y_&quot; 1:&quot;y&quot;)</span>
+<span class="o">/</span>_(x<span class="o">|</span>y)_<span class="o">/</span>.match(<span class="s">&quot;_(x|y)_&quot;</span>) <span class="c"># =&gt; nil</span>
+<span class="o">/</span>_(x<span class="o">|</span>y)_<span class="o">/</span>.match(<span class="s">&quot;_(x|y)_&quot;</span>) <span class="c"># =&gt; nil</span>
+<span class="o">/</span>_._<span class="o">/</span>.match(<span class="s">&quot;_x_&quot;</span>)         <span class="c"># =&gt; Regex::MatchData(&quot;_x_&quot;)</span>
+<span class="o">/</span>_[xyz]_<span class="o">/</span>.match(<span class="s">&quot;_x_&quot;</span>)     <span class="c"># =&gt; Regex::MatchData(&quot;_x_&quot;)</span>
+<span class="o">/</span>_[a<span class="o">-</span>z]_<span class="o">/</span>.match(<span class="s">&quot;_x_&quot;</span>)     <span class="c"># =&gt; Regex::MatchData(&quot;_x_&quot;)</span>
+<span class="o">/</span>_[<span class="o">^</span>a<span class="o">-</span>z]_<span class="o">/</span>.match(<span class="s">&quot;_x_&quot;</span>)    <span class="c"># =&gt; nil</span>
+<span class="o">/</span>_[<span class="o">^</span>a<span class="o">-</span>wy<span class="o">-</span>z]_<span class="o">/</span>.match(<span class="s">&quot;_x_&quot;</span>) <span class="c"># =&gt; Regex::MatchData(&quot;_x_&quot;)</span></code></pre>
+<p>Regular expressions can be defined with these 3
+<a href="http://www.pcre.org/current/doc/html/pcre2pattern.html#SEC13">optional flags</a>:</p>
+<ul>
+<li><code>i</code>: ignore case (<code>Regex::Options::IGNORE_CASE</code>)</li>
+<li><code>m</code>: multiline (<code>Regex::Options::MULTILINE</code>)</li>
+<li><code>x</code>: extended (<code>Regex::Options::EXTENDED</code>)</li>
+</ul>
+<pre><code class="language-crystal"><span class="s">/asdf/</span> <span class="o">=~</span> <span class="s">&quot;ASDF&quot;</span>    <span class="c"># =&gt; nil</span>
+<span class="o">/</span>asdf<span class="o">/</span>i <span class="o">=~</span> <span class="s">&quot;ASDF&quot;</span>   <span class="c"># =&gt; 0</span>
+<span class="o">/</span><span class="o">^</span>z<span class="o">/</span>i <span class="o">=~</span> <span class="s">&quot;ASDF\nZ&quot;</span>  <span class="c"># =&gt; nil</span>
+<span class="o">/</span><span class="o">^</span>z<span class="o">/</span>im <span class="o">=~</span> <span class="s">&quot;ASDF\nZ&quot;</span> <span class="c"># =&gt; 5</span></code></pre>
+<p>PCRE2 supports other encodings, but Crystal strings are UTF-8 only, so Crystal
+regular expressions are also UTF-8 only (by default).
+Crystal strings are expected to contain only valid UTF-8 encodings, but that's
+not guaranteed. There's a chance that a string <em>can</em> contain invalid bytes.
+Especially data read from external sources must not be trusted to be valid encoding.
+The regex engine demands valid UTF-8, so it checks the encoding for every
+match. This can be unnecessary if the string is already validated (for example
+via <code>String#valid_encoding?</code> or because it has already been used in a previous
+regex match).
+If that's the case, it's profitable to skip UTF-8 validation via <code>MatchOptions::NO_UTF_CHECK</code>
+(or <code>CompileOptions::NO_UTF_CHECK</code> for the pattern).</p>
+<p>PCRE2 optionally permits named capture groups (named subpatterns) to not be
+unique. Crystal exposes the name table of a <code><a href="Regex.html">Regex</a></code> as a
+<code><a href="Hash.html">Hash</a></code> of <code><a href="String.html">String</a></code> =&gt; <code>Int32</code>, and therefore requires named capture groups to have
+unique names within a single <code><a href="Regex.html">Regex</a></code>.</p>
+
+
+
+
+
+
+
+  <h2>
+    <a id="included-modules" class="anchor" href="#included-modules">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Included Modules
+  </h2>
+  <ul class="other-types-list">
+    
+      <li class="other-type">Regex::PCRE2</li>
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      lapis/gd_extras/node_queries.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#~%3AGodot%3A%3ANode%7CNil-instance-method" class="signature"><strong>#~</strong> : Godot::Node | Nil</a>
+        
+          <div class="summary"><p>Unary tilde operator on <code><a href="Regex.html">Regex</a></code>: <code>~/pattern/</code>.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="Object.html">Object</a></code></h3>
+  
+  
+    <a href="Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="~:Godot::Node|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>~</strong> : <a href="Godot/Node.html">Godot::Node</a> | <a href="Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#~%3AGodot%3A%3ANode%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Unary tilde operator on <code><a href="Regex.html">Regex</a></code>: <code>~/pattern/</code>.</p>
+<p>Searches the active node context for the first child or descendant whose name matches the regex.
+Returns <code><a href="Godot/Node.html">Godot::Node</a>?</code> (or <code>nil</code> if no matching node is found).</p>
+<h3><a id="example" class="anchor" href="#example">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Example:</h3>
+<pre><code class="language-crystal">def _ready : Void
+  if boss = ~/boss_\d+/i
+    boss.modulate = Godot::Color.new(1.0, 0.0, 0.0)
+  end
+end</code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::UPNP::UPNPResult - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>UPNP::<wbr>UPNPResult
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/generated/classes/classes_part6.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="UpnpResultSuccess">
+        <strong>UpnpResultSuccess</strong> = <code><span class="n">0_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultNotAuthorized">
+        <strong>UpnpResultNotAuthorized</strong> = <code><span class="n">1_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultPortMappingNotFound">
+        <strong>UpnpResultPortMappingNotFound</strong> = <code><span class="n">2_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultInconsistentParameters">
+        <strong>UpnpResultInconsistentParameters</strong> = <code><span class="n">3_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultNoSuchEntryInArray">
+        <strong>UpnpResultNoSuchEntryInArray</strong> = <code><span class="n">4_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultActionFailed">
+        <strong>UpnpResultActionFailed</strong> = <code><span class="n">5_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultSrcIpWildcardNotPermitted">
+        <strong>UpnpResultSrcIpWildcardNotPermitted</strong> = <code><span class="n">6_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultExtPortWildcardNotPermitted">
+        <strong>UpnpResultExtPortWildcardNotPermitted</strong> = <code><span class="n">7_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultIntPortWildcardNotPermitted">
+        <strong>UpnpResultIntPortWildcardNotPermitted</strong> = <code><span class="n">8_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultRemoteHostMustBeWildcard">
+        <strong>UpnpResultRemoteHostMustBeWildcard</strong> = <code><span class="n">9_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultExtPortMustBeWildcard">
+        <strong>UpnpResultExtPortMustBeWildcard</strong> = <code><span class="n">10_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultNoPortMapsAvailable">
+        <strong>UpnpResultNoPortMapsAvailable</strong> = <code><span class="n">11_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultConflictWithOtherMechanism">
+        <strong>UpnpResultConflictWithOtherMechanism</strong> = <code><span class="n">12_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultConflictWithOtherMapping">
+        <strong>UpnpResultConflictWithOtherMapping</strong> = <code><span class="n">13_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultSamePortValuesRequired">
+        <strong>UpnpResultSamePortValuesRequired</strong> = <code><span class="n">14_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultOnlyPermanentLeaseSupported">
+        <strong>UpnpResultOnlyPermanentLeaseSupported</strong> = <code><span class="n">15_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultInvalidGateway">
+        <strong>UpnpResultInvalidGateway</strong> = <code><span class="n">16_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultInvalidPort">
+        <strong>UpnpResultInvalidPort</strong> = <code><span class="n">17_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultInvalidProtocol">
+        <strong>UpnpResultInvalidProtocol</strong> = <code><span class="n">18_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultInvalidDuration">
+        <strong>UpnpResultInvalidDuration</strong> = <code><span class="n">19_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultInvalidArgs">
+        <strong>UpnpResultInvalidArgs</strong> = <code><span class="n">20_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultInvalidResponse">
+        <strong>UpnpResultInvalidResponse</strong> = <code><span class="n">21_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultInvalidParam">
+        <strong>UpnpResultInvalidParam</strong> = <code><span class="n">22_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultHttpError">
+        <strong>UpnpResultHttpError</strong> = <code><span class="n">23_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultSocketError">
+        <strong>UpnpResultSocketError</strong> = <code><span class="n">24_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultMemAllocError">
+        <strong>UpnpResultMemAllocError</strong> = <code><span class="n">25_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultNoGateway">
+        <strong>UpnpResultNoGateway</strong> = <code><span class="n">26_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultNoDevices">
+        <strong>UpnpResultNoDevices</strong> = <code><span class="n">27_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UpnpResultUnknownError">
+        <strong>UpnpResultUnknownError</strong> = <code><span class="n">28_i64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_action_failed%3F-instance-method" class="signature"><strong>#upnp_result_action_failed?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultActionFailed">UpnpResultActionFailed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_conflict_with_other_mapping%3F-instance-method" class="signature"><strong>#upnp_result_conflict_with_other_mapping?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultConflictWithOtherMapping">UpnpResultConflictWithOtherMapping</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_conflict_with_other_mechanism%3F-instance-method" class="signature"><strong>#upnp_result_conflict_with_other_mechanism?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultConflictWithOtherMechanism">UpnpResultConflictWithOtherMechanism</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_ext_port_must_be_wildcard%3F-instance-method" class="signature"><strong>#upnp_result_ext_port_must_be_wildcard?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultExtPortMustBeWildcard">UpnpResultExtPortMustBeWildcard</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_ext_port_wildcard_not_permitted%3F-instance-method" class="signature"><strong>#upnp_result_ext_port_wildcard_not_permitted?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultExtPortWildcardNotPermitted">UpnpResultExtPortWildcardNotPermitted</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_http_error%3F-instance-method" class="signature"><strong>#upnp_result_http_error?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultHttpError">UpnpResultHttpError</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_inconsistent_parameters%3F-instance-method" class="signature"><strong>#upnp_result_inconsistent_parameters?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInconsistentParameters">UpnpResultInconsistentParameters</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_int_port_wildcard_not_permitted%3F-instance-method" class="signature"><strong>#upnp_result_int_port_wildcard_not_permitted?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultIntPortWildcardNotPermitted">UpnpResultIntPortWildcardNotPermitted</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_invalid_args%3F-instance-method" class="signature"><strong>#upnp_result_invalid_args?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInvalidArgs">UpnpResultInvalidArgs</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_invalid_duration%3F-instance-method" class="signature"><strong>#upnp_result_invalid_duration?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInvalidDuration">UpnpResultInvalidDuration</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_invalid_gateway%3F-instance-method" class="signature"><strong>#upnp_result_invalid_gateway?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInvalidGateway">UpnpResultInvalidGateway</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_invalid_param%3F-instance-method" class="signature"><strong>#upnp_result_invalid_param?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInvalidParam">UpnpResultInvalidParam</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_invalid_port%3F-instance-method" class="signature"><strong>#upnp_result_invalid_port?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInvalidPort">UpnpResultInvalidPort</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_invalid_protocol%3F-instance-method" class="signature"><strong>#upnp_result_invalid_protocol?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInvalidProtocol">UpnpResultInvalidProtocol</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_invalid_response%3F-instance-method" class="signature"><strong>#upnp_result_invalid_response?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInvalidResponse">UpnpResultInvalidResponse</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_mem_alloc_error%3F-instance-method" class="signature"><strong>#upnp_result_mem_alloc_error?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultMemAllocError">UpnpResultMemAllocError</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_no_devices%3F-instance-method" class="signature"><strong>#upnp_result_no_devices?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultNoDevices">UpnpResultNoDevices</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_no_gateway%3F-instance-method" class="signature"><strong>#upnp_result_no_gateway?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultNoGateway">UpnpResultNoGateway</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_no_port_maps_available%3F-instance-method" class="signature"><strong>#upnp_result_no_port_maps_available?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultNoPortMapsAvailable">UpnpResultNoPortMapsAvailable</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_no_such_entry_in_array%3F-instance-method" class="signature"><strong>#upnp_result_no_such_entry_in_array?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultNoSuchEntryInArray">UpnpResultNoSuchEntryInArray</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_not_authorized%3F-instance-method" class="signature"><strong>#upnp_result_not_authorized?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultNotAuthorized">UpnpResultNotAuthorized</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_only_permanent_lease_supported%3F-instance-method" class="signature"><strong>#upnp_result_only_permanent_lease_supported?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultOnlyPermanentLeaseSupported">UpnpResultOnlyPermanentLeaseSupported</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_port_mapping_not_found%3F-instance-method" class="signature"><strong>#upnp_result_port_mapping_not_found?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultPortMappingNotFound">UpnpResultPortMappingNotFound</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_remote_host_must_be_wildcard%3F-instance-method" class="signature"><strong>#upnp_result_remote_host_must_be_wildcard?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultRemoteHostMustBeWildcard">UpnpResultRemoteHostMustBeWildcard</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_same_port_values_required%3F-instance-method" class="signature"><strong>#upnp_result_same_port_values_required?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultSamePortValuesRequired">UpnpResultSamePortValuesRequired</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_socket_error%3F-instance-method" class="signature"><strong>#upnp_result_socket_error?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultSocketError">UpnpResultSocketError</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_src_ip_wildcard_not_permitted%3F-instance-method" class="signature"><strong>#upnp_result_src_ip_wildcard_not_permitted?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultSrcIpWildcardNotPermitted">UpnpResultSrcIpWildcardNotPermitted</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_success%3F-instance-method" class="signature"><strong>#upnp_result_success?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultSuccess">UpnpResultSuccess</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#upnp_result_unknown_error%3F-instance-method" class="signature"><strong>#upnp_result_unknown_error?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultUnknownError">UpnpResultUnknownError</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="upnp_result_action_failed?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_action_failed?</strong>
+
+        <a class="method-permalink" href="#upnp_result_action_failed%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultActionFailed">UpnpResultActionFailed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_conflict_with_other_mapping?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_conflict_with_other_mapping?</strong>
+
+        <a class="method-permalink" href="#upnp_result_conflict_with_other_mapping%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultConflictWithOtherMapping">UpnpResultConflictWithOtherMapping</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_conflict_with_other_mechanism?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_conflict_with_other_mechanism?</strong>
+
+        <a class="method-permalink" href="#upnp_result_conflict_with_other_mechanism%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultConflictWithOtherMechanism">UpnpResultConflictWithOtherMechanism</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_ext_port_must_be_wildcard?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_ext_port_must_be_wildcard?</strong>
+
+        <a class="method-permalink" href="#upnp_result_ext_port_must_be_wildcard%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultExtPortMustBeWildcard">UpnpResultExtPortMustBeWildcard</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_ext_port_wildcard_not_permitted?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_ext_port_wildcard_not_permitted?</strong>
+
+        <a class="method-permalink" href="#upnp_result_ext_port_wildcard_not_permitted%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultExtPortWildcardNotPermitted">UpnpResultExtPortWildcardNotPermitted</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_http_error?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_http_error?</strong>
+
+        <a class="method-permalink" href="#upnp_result_http_error%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultHttpError">UpnpResultHttpError</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_inconsistent_parameters?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_inconsistent_parameters?</strong>
+
+        <a class="method-permalink" href="#upnp_result_inconsistent_parameters%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInconsistentParameters">UpnpResultInconsistentParameters</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_int_port_wildcard_not_permitted?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_int_port_wildcard_not_permitted?</strong>
+
+        <a class="method-permalink" href="#upnp_result_int_port_wildcard_not_permitted%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultIntPortWildcardNotPermitted">UpnpResultIntPortWildcardNotPermitted</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_invalid_args?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_invalid_args?</strong>
+
+        <a class="method-permalink" href="#upnp_result_invalid_args%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInvalidArgs">UpnpResultInvalidArgs</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_invalid_duration?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_invalid_duration?</strong>
+
+        <a class="method-permalink" href="#upnp_result_invalid_duration%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInvalidDuration">UpnpResultInvalidDuration</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_invalid_gateway?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_invalid_gateway?</strong>
+
+        <a class="method-permalink" href="#upnp_result_invalid_gateway%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInvalidGateway">UpnpResultInvalidGateway</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_invalid_param?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_invalid_param?</strong>
+
+        <a class="method-permalink" href="#upnp_result_invalid_param%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInvalidParam">UpnpResultInvalidParam</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_invalid_port?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_invalid_port?</strong>
+
+        <a class="method-permalink" href="#upnp_result_invalid_port%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInvalidPort">UpnpResultInvalidPort</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_invalid_protocol?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_invalid_protocol?</strong>
+
+        <a class="method-permalink" href="#upnp_result_invalid_protocol%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInvalidProtocol">UpnpResultInvalidProtocol</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_invalid_response?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_invalid_response?</strong>
+
+        <a class="method-permalink" href="#upnp_result_invalid_response%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultInvalidResponse">UpnpResultInvalidResponse</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_mem_alloc_error?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_mem_alloc_error?</strong>
+
+        <a class="method-permalink" href="#upnp_result_mem_alloc_error%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultMemAllocError">UpnpResultMemAllocError</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_no_devices?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_no_devices?</strong>
+
+        <a class="method-permalink" href="#upnp_result_no_devices%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultNoDevices">UpnpResultNoDevices</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_no_gateway?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_no_gateway?</strong>
+
+        <a class="method-permalink" href="#upnp_result_no_gateway%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultNoGateway">UpnpResultNoGateway</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_no_port_maps_available?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_no_port_maps_available?</strong>
+
+        <a class="method-permalink" href="#upnp_result_no_port_maps_available%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultNoPortMapsAvailable">UpnpResultNoPortMapsAvailable</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_no_such_entry_in_array?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_no_such_entry_in_array?</strong>
+
+        <a class="method-permalink" href="#upnp_result_no_such_entry_in_array%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultNoSuchEntryInArray">UpnpResultNoSuchEntryInArray</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_not_authorized?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_not_authorized?</strong>
+
+        <a class="method-permalink" href="#upnp_result_not_authorized%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultNotAuthorized">UpnpResultNotAuthorized</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_only_permanent_lease_supported?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_only_permanent_lease_supported?</strong>
+
+        <a class="method-permalink" href="#upnp_result_only_permanent_lease_supported%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultOnlyPermanentLeaseSupported">UpnpResultOnlyPermanentLeaseSupported</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_port_mapping_not_found?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_port_mapping_not_found?</strong>
+
+        <a class="method-permalink" href="#upnp_result_port_mapping_not_found%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultPortMappingNotFound">UpnpResultPortMappingNotFound</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_remote_host_must_be_wildcard?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_remote_host_must_be_wildcard?</strong>
+
+        <a class="method-permalink" href="#upnp_result_remote_host_must_be_wildcard%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultRemoteHostMustBeWildcard">UpnpResultRemoteHostMustBeWildcard</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_same_port_values_required?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_same_port_values_required?</strong>
+
+        <a class="method-permalink" href="#upnp_result_same_port_values_required%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultSamePortValuesRequired">UpnpResultSamePortValuesRequired</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_socket_error?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_socket_error?</strong>
+
+        <a class="method-permalink" href="#upnp_result_socket_error%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultSocketError">UpnpResultSocketError</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_src_ip_wildcard_not_permitted?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_src_ip_wildcard_not_permitted?</strong>
+
+        <a class="method-permalink" href="#upnp_result_src_ip_wildcard_not_permitted%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultSrcIpWildcardNotPermitted">UpnpResultSrcIpWildcardNotPermitted</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_success?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_success?</strong>
+
+        <a class="method-permalink" href="#upnp_result_success%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultSuccess">UpnpResultSuccess</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="upnp_result_unknown_error?-instance-method">
+      <div class="signature">
+        
+        def <strong>upnp_result_unknown_error?</strong>
+
+        <a class="method-permalink" href="#upnp_result_unknown_error%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/UPNP/UPNPResult.html#UpnpResultUnknownError">UpnpResultUnknownError</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

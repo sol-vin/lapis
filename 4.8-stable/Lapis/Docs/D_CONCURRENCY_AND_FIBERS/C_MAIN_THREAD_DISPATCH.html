@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::D_CONCURRENCY_AND_FIBERS::C_MAIN_THREAD_DISPATCH - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>D_CONCURRENCY_AND_FIBERS::<wbr>C_MAIN_THREAD_DISPATCH
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="main-thread-queue-thread-safe-dispatch" class="anchor" href="#main-thread-queue-thread-safe-dispatch">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Main Thread Queue &amp; Thread-Safe Dispatch</h1>
+<p>Comprehensive guide to dispatching closures and methods from background OS worker threads
+back onto the Godot Engine main thread.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Thread-Safe Notification Mechanisms</strong></td>
+      <td><code>.topic_00_dispatch_methods</code></td>
+      <td>Godot.on_main_thread closures vs Godot engine call_deferred.</td>
+    </tr>
+    <tr>
+      <td><strong>Scheduling Work with Godot.on_main_thread</strong></td>
+      <td><code>.topic_01_on_main_thread</code></td>
+      <td>Enqueueing Crystal closures from background workers to mutate nodes safely.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Thread Safety Engine</strong>: <code>src/libgodot/thread_safety.cr</code></li>
+<li><strong>Macros</strong>: <code>src/libgodot/macros.cr</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/d_concurrency_and_fibers/c_main_thread_dispatch.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_dispatch_methods%3ANil-class-method" class="signature"><strong>.topic_00_dispatch_methods</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Thread-Safe Notification Mechanisms</strong>: Godot.on_main_thread closures vs Godot engine call_deferred.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_on_main_thread%3ANil-class-method" class="signature"><strong>.topic_01_on_main_thread</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Scheduling Work with Godoton_main_thread</strong>: Enqueueing Crystal closures from background workers to mutate nodes safely.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_dispatch_methods:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_dispatch_methods</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_dispatch_methods%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Thread-Safe Notification Mechanisms</strong>: Godot.on_main_thread closures vs Godot engine call_deferred.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Godot.on_main_thread { ... }: Crystal closure queue flushed every frame in _process</li>
+<li>node.call_deferred(method, *args): Godot engine MessageQueue dispatch</li>
+<li>ThreadSafety.assert_main_thread!: Defensive guard against illegal background mutation</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_on_main_thread:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_on_main_thread</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_on_main_thread%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Scheduling Work with Godoton_main_thread</strong>: Enqueueing Crystal closures from background workers to mutate nodes safely.</p>
+<p>When a background worker thread needs to create nodes or update the SceneTree:</p>
+<pre><code class="language-crystal"><span class="t">Thread</span>.new <span class="k">do</span>
+  heavy_procedural_texture <span class="o">=</span> generate_terrain_noise
+
+  <span class="c"># Safely hand off to main thread:</span>
+  <span class="t">Godot</span>.on_main_thread <span class="k">do</span>
+    sprite <span class="o">=</span> <span class="t">Godot</span>.create(<span class="t">Godot</span><span class="t">::</span><span class="t">Sprite2D</span>)
+    sprite.texture <span class="o">=</span> heavy_procedural_texture
+    add_child(sprite) <span class="c"># SAFE: Dispatched on the engine main thread!</span>
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<h4><a id="how-it-works" class="anchor" href="#how-it-works">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>How It Works:</h4>
+<p>The queue is thread-safe and guarded by a <code>::Thread::Mutex</code>. On every frame during <code>_process</code> and <code>_physics_process</code>, <code><a href="../../../Godot/ThreadSafety.html#flush_main_thread_queue%21%3AVoid-class-method">Godot::ThreadSafety.flush_main_thread_queue!</a></code> drains the queue and executes the closures on the main thread.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

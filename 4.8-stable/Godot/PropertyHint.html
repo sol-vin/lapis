@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::PropertyHint - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>PropertyHint
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Godot <code><a href="../Godot/PropertyHint.html">PropertyHint</a></code> global enum.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/generated/global_enums.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="None">
+        <strong>None</strong> = <code><span class="n">0_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Range">
+        <strong>Range</strong> = <code><span class="n">1_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Enum">
+        <strong>Enum</strong> = <code><span class="n">2_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="EnumSuggestion">
+        <strong>EnumSuggestion</strong> = <code><span class="n">3_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ExpEasing">
+        <strong>ExpEasing</strong> = <code><span class="n">4_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Link">
+        <strong>Link</strong> = <code><span class="n">5_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Flags">
+        <strong>Flags</strong> = <code><span class="n">6_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Layers2dRender">
+        <strong>Layers2dRender</strong> = <code><span class="n">7_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Layers2dPhysics">
+        <strong>Layers2dPhysics</strong> = <code><span class="n">8_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Layers2dNavigation">
+        <strong>Layers2dNavigation</strong> = <code><span class="n">9_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Layers3dRender">
+        <strong>Layers3dRender</strong> = <code><span class="n">10_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Layers3dPhysics">
+        <strong>Layers3dPhysics</strong> = <code><span class="n">11_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Layers3dNavigation">
+        <strong>Layers3dNavigation</strong> = <code><span class="n">12_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LayersAvoidance">
+        <strong>LayersAvoidance</strong> = <code><span class="n">37_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="File">
+        <strong>File</strong> = <code><span class="n">13_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Dir">
+        <strong>Dir</strong> = <code><span class="n">14_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="GlobalFile">
+        <strong>GlobalFile</strong> = <code><span class="n">15_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="GlobalDir">
+        <strong>GlobalDir</strong> = <code><span class="n">16_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResourceType">
+        <strong>ResourceType</strong> = <code><span class="n">17_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="MultilineText">
+        <strong>MultilineText</strong> = <code><span class="n">18_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Expression">
+        <strong>Expression</strong> = <code><span class="n">19_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PlaceholderText">
+        <strong>PlaceholderText</strong> = <code><span class="n">20_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ColorNoAlpha">
+        <strong>ColorNoAlpha</strong> = <code><span class="n">21_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ObjectId">
+        <strong>ObjectId</strong> = <code><span class="n">22_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="TypeString">
+        <strong>TypeString</strong> = <code><span class="n">23_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="NodePathToEditedNode">
+        <strong>NodePathToEditedNode</strong> = <code><span class="n">24_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ObjectTooBig">
+        <strong>ObjectTooBig</strong> = <code><span class="n">25_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="NodePathValidTypes">
+        <strong>NodePathValidTypes</strong> = <code><span class="n">26_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="SaveFile">
+        <strong>SaveFile</strong> = <code><span class="n">27_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="GlobalSaveFile">
+        <strong>GlobalSaveFile</strong> = <code><span class="n">28_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="IntIsObjectid">
+        <strong>IntIsObjectid</strong> = <code><span class="n">29_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="IntIsPointer">
+        <strong>IntIsPointer</strong> = <code><span class="n">30_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ArrayType">
+        <strong>ArrayType</strong> = <code><span class="n">31_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="DictionaryType">
+        <strong>DictionaryType</strong> = <code><span class="n">38_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LocaleId">
+        <strong>LocaleId</strong> = <code><span class="n">32_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LocalizableString">
+        <strong>LocalizableString</strong> = <code><span class="n">33_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="NodeType">
+        <strong>NodeType</strong> = <code><span class="n">34_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="HideQuaternionEdit">
+        <strong>HideQuaternionEdit</strong> = <code><span class="n">35_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Password">
+        <strong>Password</strong> = <code><span class="n">36_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ToolButton">
+        <strong>ToolButton</strong> = <code><span class="n">39_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Oneshot">
+        <strong>Oneshot</strong> = <code><span class="n">40_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="GroupEnable">
+        <strong>GroupEnable</strong> = <code><span class="n">42_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="InputName">
+        <strong>InputName</strong> = <code><span class="n">43_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FilePath">
+        <strong>FilePath</strong> = <code><span class="n">44_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="AudioBus">
+        <strong>AudioBus</strong> = <code><span class="n">45_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Max">
+        <strong>Max</strong> = <code><span class="n">46_i64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#array_type%3F-instance-method" class="signature"><strong>#array_type?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#ArrayType">ArrayType</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#audio_bus%3F-instance-method" class="signature"><strong>#audio_bus?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#AudioBus">AudioBus</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#color_no_alpha%3F-instance-method" class="signature"><strong>#color_no_alpha?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#ColorNoAlpha">ColorNoAlpha</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#dictionary_type%3F-instance-method" class="signature"><strong>#dictionary_type?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#DictionaryType">DictionaryType</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#dir%3F-instance-method" class="signature"><strong>#dir?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Dir">Dir</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#enum%3F-instance-method" class="signature"><strong>#enum?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Enum">Enum</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#enum_suggestion%3F-instance-method" class="signature"><strong>#enum_suggestion?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#EnumSuggestion">EnumSuggestion</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#exp_easing%3F-instance-method" class="signature"><strong>#exp_easing?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#ExpEasing">ExpEasing</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#expression%3F-instance-method" class="signature"><strong>#expression?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Expression">Expression</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#file%3F-instance-method" class="signature"><strong>#file?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#File">File</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#file_path%3F-instance-method" class="signature"><strong>#file_path?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#FilePath">FilePath</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#flags%3F-instance-method" class="signature"><strong>#flags?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Flags">Flags</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#global_dir%3F-instance-method" class="signature"><strong>#global_dir?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#GlobalDir">GlobalDir</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#global_file%3F-instance-method" class="signature"><strong>#global_file?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#GlobalFile">GlobalFile</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#global_save_file%3F-instance-method" class="signature"><strong>#global_save_file?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#GlobalSaveFile">GlobalSaveFile</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#group_enable%3F-instance-method" class="signature"><strong>#group_enable?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#GroupEnable">GroupEnable</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hide_quaternion_edit%3F-instance-method" class="signature"><strong>#hide_quaternion_edit?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#HideQuaternionEdit">HideQuaternionEdit</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#input_name%3F-instance-method" class="signature"><strong>#input_name?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#InputName">InputName</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#int_is_objectid%3F-instance-method" class="signature"><strong>#int_is_objectid?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#IntIsObjectid">IntIsObjectid</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#int_is_pointer%3F-instance-method" class="signature"><strong>#int_is_pointer?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#IntIsPointer">IntIsPointer</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#layers2d_navigation%3F-instance-method" class="signature"><strong>#layers2d_navigation?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Layers2dNavigation">Layers2dNavigation</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#layers2d_physics%3F-instance-method" class="signature"><strong>#layers2d_physics?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Layers2dPhysics">Layers2dPhysics</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#layers2d_render%3F-instance-method" class="signature"><strong>#layers2d_render?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Layers2dRender">Layers2dRender</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#layers3d_navigation%3F-instance-method" class="signature"><strong>#layers3d_navigation?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Layers3dNavigation">Layers3dNavigation</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#layers3d_physics%3F-instance-method" class="signature"><strong>#layers3d_physics?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Layers3dPhysics">Layers3dPhysics</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#layers3d_render%3F-instance-method" class="signature"><strong>#layers3d_render?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Layers3dRender">Layers3dRender</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#layers_avoidance%3F-instance-method" class="signature"><strong>#layers_avoidance?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#LayersAvoidance">LayersAvoidance</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#link%3F-instance-method" class="signature"><strong>#link?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Link">Link</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#locale_id%3F-instance-method" class="signature"><strong>#locale_id?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#LocaleId">LocaleId</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#localizable_string%3F-instance-method" class="signature"><strong>#localizable_string?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#LocalizableString">LocalizableString</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#max%3F-instance-method" class="signature"><strong>#max?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Max">Max</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#multiline_text%3F-instance-method" class="signature"><strong>#multiline_text?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#MultilineText">MultilineText</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#node_path_to_edited_node%3F-instance-method" class="signature"><strong>#node_path_to_edited_node?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#NodePathToEditedNode">NodePathToEditedNode</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#node_path_valid_types%3F-instance-method" class="signature"><strong>#node_path_valid_types?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#NodePathValidTypes">NodePathValidTypes</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#node_type%3F-instance-method" class="signature"><strong>#node_type?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#NodeType">NodeType</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#none%3F-instance-method" class="signature"><strong>#none?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#None">None</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_id%3F-instance-method" class="signature"><strong>#object_id?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#ObjectId">ObjectId</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#object_too_big%3F-instance-method" class="signature"><strong>#object_too_big?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#ObjectTooBig">ObjectTooBig</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#oneshot%3F-instance-method" class="signature"><strong>#oneshot?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Oneshot">Oneshot</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#password%3F-instance-method" class="signature"><strong>#password?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Password">Password</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#placeholder_text%3F-instance-method" class="signature"><strong>#placeholder_text?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#PlaceholderText">PlaceholderText</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#range%3F-instance-method" class="signature"><strong>#range?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Range">Range</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#resource_type%3F-instance-method" class="signature"><strong>#resource_type?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#ResourceType">ResourceType</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#save_file%3F-instance-method" class="signature"><strong>#save_file?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#SaveFile">SaveFile</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tool_button%3F-instance-method" class="signature"><strong>#tool_button?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#ToolButton">ToolButton</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#type_string%3F-instance-method" class="signature"><strong>#type_string?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#TypeString">TypeString</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="array_type?-instance-method">
+      <div class="signature">
+        
+        def <strong>array_type?</strong>
+
+        <a class="method-permalink" href="#array_type%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#ArrayType">ArrayType</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="audio_bus?-instance-method">
+      <div class="signature">
+        
+        def <strong>audio_bus?</strong>
+
+        <a class="method-permalink" href="#audio_bus%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#AudioBus">AudioBus</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="color_no_alpha?-instance-method">
+      <div class="signature">
+        
+        def <strong>color_no_alpha?</strong>
+
+        <a class="method-permalink" href="#color_no_alpha%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#ColorNoAlpha">ColorNoAlpha</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="dictionary_type?-instance-method">
+      <div class="signature">
+        
+        def <strong>dictionary_type?</strong>
+
+        <a class="method-permalink" href="#dictionary_type%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#DictionaryType">DictionaryType</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="dir?-instance-method">
+      <div class="signature">
+        
+        def <strong>dir?</strong>
+
+        <a class="method-permalink" href="#dir%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Dir">Dir</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="enum?-instance-method">
+      <div class="signature">
+        
+        def <strong>enum?</strong>
+
+        <a class="method-permalink" href="#enum%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Enum">Enum</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="enum_suggestion?-instance-method">
+      <div class="signature">
+        
+        def <strong>enum_suggestion?</strong>
+
+        <a class="method-permalink" href="#enum_suggestion%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#EnumSuggestion">EnumSuggestion</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="exp_easing?-instance-method">
+      <div class="signature">
+        
+        def <strong>exp_easing?</strong>
+
+        <a class="method-permalink" href="#exp_easing%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#ExpEasing">ExpEasing</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="expression?-instance-method">
+      <div class="signature">
+        
+        def <strong>expression?</strong>
+
+        <a class="method-permalink" href="#expression%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Expression">Expression</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="file?-instance-method">
+      <div class="signature">
+        
+        def <strong>file?</strong>
+
+        <a class="method-permalink" href="#file%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#File">File</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="file_path?-instance-method">
+      <div class="signature">
+        
+        def <strong>file_path?</strong>
+
+        <a class="method-permalink" href="#file_path%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#FilePath">FilePath</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="flags?-instance-method">
+      <div class="signature">
+        
+        def <strong>flags?</strong>
+
+        <a class="method-permalink" href="#flags%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Flags">Flags</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="global_dir?-instance-method">
+      <div class="signature">
+        
+        def <strong>global_dir?</strong>
+
+        <a class="method-permalink" href="#global_dir%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#GlobalDir">GlobalDir</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="global_file?-instance-method">
+      <div class="signature">
+        
+        def <strong>global_file?</strong>
+
+        <a class="method-permalink" href="#global_file%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#GlobalFile">GlobalFile</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="global_save_file?-instance-method">
+      <div class="signature">
+        
+        def <strong>global_save_file?</strong>
+
+        <a class="method-permalink" href="#global_save_file%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#GlobalSaveFile">GlobalSaveFile</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="group_enable?-instance-method">
+      <div class="signature">
+        
+        def <strong>group_enable?</strong>
+
+        <a class="method-permalink" href="#group_enable%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#GroupEnable">GroupEnable</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hide_quaternion_edit?-instance-method">
+      <div class="signature">
+        
+        def <strong>hide_quaternion_edit?</strong>
+
+        <a class="method-permalink" href="#hide_quaternion_edit%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#HideQuaternionEdit">HideQuaternionEdit</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="input_name?-instance-method">
+      <div class="signature">
+        
+        def <strong>input_name?</strong>
+
+        <a class="method-permalink" href="#input_name%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#InputName">InputName</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="int_is_objectid?-instance-method">
+      <div class="signature">
+        
+        def <strong>int_is_objectid?</strong>
+
+        <a class="method-permalink" href="#int_is_objectid%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#IntIsObjectid">IntIsObjectid</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="int_is_pointer?-instance-method">
+      <div class="signature">
+        
+        def <strong>int_is_pointer?</strong>
+
+        <a class="method-permalink" href="#int_is_pointer%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#IntIsPointer">IntIsPointer</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="layers2d_navigation?-instance-method">
+      <div class="signature">
+        
+        def <strong>layers2d_navigation?</strong>
+
+        <a class="method-permalink" href="#layers2d_navigation%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Layers2dNavigation">Layers2dNavigation</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="layers2d_physics?-instance-method">
+      <div class="signature">
+        
+        def <strong>layers2d_physics?</strong>
+
+        <a class="method-permalink" href="#layers2d_physics%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Layers2dPhysics">Layers2dPhysics</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="layers2d_render?-instance-method">
+      <div class="signature">
+        
+        def <strong>layers2d_render?</strong>
+
+        <a class="method-permalink" href="#layers2d_render%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Layers2dRender">Layers2dRender</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="layers3d_navigation?-instance-method">
+      <div class="signature">
+        
+        def <strong>layers3d_navigation?</strong>
+
+        <a class="method-permalink" href="#layers3d_navigation%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Layers3dNavigation">Layers3dNavigation</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="layers3d_physics?-instance-method">
+      <div class="signature">
+        
+        def <strong>layers3d_physics?</strong>
+
+        <a class="method-permalink" href="#layers3d_physics%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Layers3dPhysics">Layers3dPhysics</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="layers3d_render?-instance-method">
+      <div class="signature">
+        
+        def <strong>layers3d_render?</strong>
+
+        <a class="method-permalink" href="#layers3d_render%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Layers3dRender">Layers3dRender</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="layers_avoidance?-instance-method">
+      <div class="signature">
+        
+        def <strong>layers_avoidance?</strong>
+
+        <a class="method-permalink" href="#layers_avoidance%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#LayersAvoidance">LayersAvoidance</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="link?-instance-method">
+      <div class="signature">
+        
+        def <strong>link?</strong>
+
+        <a class="method-permalink" href="#link%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Link">Link</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="locale_id?-instance-method">
+      <div class="signature">
+        
+        def <strong>locale_id?</strong>
+
+        <a class="method-permalink" href="#locale_id%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#LocaleId">LocaleId</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="localizable_string?-instance-method">
+      <div class="signature">
+        
+        def <strong>localizable_string?</strong>
+
+        <a class="method-permalink" href="#localizable_string%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#LocalizableString">LocalizableString</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="max?-instance-method">
+      <div class="signature">
+        
+        def <strong>max?</strong>
+
+        <a class="method-permalink" href="#max%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Max">Max</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="multiline_text?-instance-method">
+      <div class="signature">
+        
+        def <strong>multiline_text?</strong>
+
+        <a class="method-permalink" href="#multiline_text%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#MultilineText">MultilineText</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="node_path_to_edited_node?-instance-method">
+      <div class="signature">
+        
+        def <strong>node_path_to_edited_node?</strong>
+
+        <a class="method-permalink" href="#node_path_to_edited_node%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#NodePathToEditedNode">NodePathToEditedNode</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="node_path_valid_types?-instance-method">
+      <div class="signature">
+        
+        def <strong>node_path_valid_types?</strong>
+
+        <a class="method-permalink" href="#node_path_valid_types%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#NodePathValidTypes">NodePathValidTypes</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="node_type?-instance-method">
+      <div class="signature">
+        
+        def <strong>node_type?</strong>
+
+        <a class="method-permalink" href="#node_type%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#NodeType">NodeType</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="none?-instance-method">
+      <div class="signature">
+        
+        def <strong>none?</strong>
+
+        <a class="method-permalink" href="#none%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#None">None</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_id?-instance-method">
+      <div class="signature">
+        
+        def <strong>object_id?</strong>
+
+        <a class="method-permalink" href="#object_id%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#ObjectId">ObjectId</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="object_too_big?-instance-method">
+      <div class="signature">
+        
+        def <strong>object_too_big?</strong>
+
+        <a class="method-permalink" href="#object_too_big%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#ObjectTooBig">ObjectTooBig</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="oneshot?-instance-method">
+      <div class="signature">
+        
+        def <strong>oneshot?</strong>
+
+        <a class="method-permalink" href="#oneshot%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Oneshot">Oneshot</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="password?-instance-method">
+      <div class="signature">
+        
+        def <strong>password?</strong>
+
+        <a class="method-permalink" href="#password%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Password">Password</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="placeholder_text?-instance-method">
+      <div class="signature">
+        
+        def <strong>placeholder_text?</strong>
+
+        <a class="method-permalink" href="#placeholder_text%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#PlaceholderText">PlaceholderText</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="range?-instance-method">
+      <div class="signature">
+        
+        def <strong>range?</strong>
+
+        <a class="method-permalink" href="#range%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#Range">Range</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="resource_type?-instance-method">
+      <div class="signature">
+        
+        def <strong>resource_type?</strong>
+
+        <a class="method-permalink" href="#resource_type%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#ResourceType">ResourceType</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="save_file?-instance-method">
+      <div class="signature">
+        
+        def <strong>save_file?</strong>
+
+        <a class="method-permalink" href="#save_file%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#SaveFile">SaveFile</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tool_button?-instance-method">
+      <div class="signature">
+        
+        def <strong>tool_button?</strong>
+
+        <a class="method-permalink" href="#tool_button%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#ToolButton">ToolButton</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="type_string?-instance-method">
+      <div class="signature">
+        
+        def <strong>type_string?</strong>
+
+        <a class="method-permalink" href="#type_string%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyHint.html#TypeString">TypeString</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

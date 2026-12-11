@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::Basis - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    struct
+  </span> Godot::<wbr>Basis
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../Godot/Basis.html">Godot::Basis</a></li><li class="superclass">Struct</li><li class="superclass">Value</li><li class="superclass"><a href="../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>A 3x3 matrix used for 3D rotation and scale with 32-bit floating point precision.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/types/basis.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="FLIP_X">
+        <strong>FLIP_X</strong> = <code><span class="t">Basis</span>.new(<span class="t">Vector3</span>.new(<span class="n">-1.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>), <span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>), <span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>))</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FLIP_Y">
+        <strong>FLIP_Y</strong> = <code><span class="t">Basis</span>.new(<span class="t">Vector3</span>.new(<span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>), <span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">-1.0_f32</span>, <span class="n">0.0_f32</span>), <span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>))</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FLIP_Z">
+        <strong>FLIP_Z</strong> = <code><span class="t">Basis</span>.new(<span class="t">Vector3</span>.new(<span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>), <span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>), <span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">-1.0_f32</span>))</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="IDENTITY">
+        <strong>IDENTITY</strong> = <code><span class="t">Basis</span>.new</code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#from_axes%28col_x%3AVector3%2Ccol_y%3AVector3%2Ccol_z%3AVector3%29%3ABasis-class-method" class="signature"><strong>.from_axes</strong>(col_x : Vector3, col_y : Vector3, col_z : Vector3) : Basis</a>
+        
+          <div class="summary"><p>Constructs a Basis from 3 column basis vectors (Right, Up, Back).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_axis_angle%28p_axis%3AVector3%2Cp_angle%3ANumber%29%3ABasis-class-method" class="signature"><strong>.from_axis_angle</strong>(p_axis : Vector3, p_angle : Number) : Basis</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_euler%28euler%3AVector3%29%3ABasis-class-method" class="signature"><strong>.from_euler</strong>(euler : Vector3) : Basis</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_quaternion%28q%3AQuaternion%29%3ABasis-class-method" class="signature"><strong>.from_quaternion</strong>(q : Quaternion) : Basis</a>
+        
+          <div class="summary"><p>Constructs a rotation Basis from a Quaternion.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_scale%28scale%3AVector3%29%3ABasis-class-method" class="signature"><strong>.from_scale</strong>(scale : Vector3) : Basis</a>
+        
+          <div class="summary"><p>Constructs a pure scaling Basis from a Vector3 scale factor.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#identity%3ABasis-class-method" class="signature"><strong>.identity</strong> : Basis</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#looking_at%28target%3AVector3%2Cup%3AVector3%3DVector3%3A%3AUP%29%3ABasis-class-method" class="signature"><strong>.looking_at</strong>(target : Vector3, up : Vector3 = <span class="t">Vector3</span><span class="t">::</span><span class="t">UP</span>) : Basis</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28x%3AVector3%3DVector3.new%281.0_f32%2C0.0_f32%2C0.0_f32%29%2Cy%3AVector3%3DVector3.new%280.0_f32%2C1.0_f32%2C0.0_f32%29%2Cz%3AVector3%3DVector3.new%280.0_f32%2C0.0_f32%2C1.0_f32%29%29-class-method" class="signature"><strong>.new</strong>(x : Vector3 = <span class="t">Vector3</span>.new(<span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>), y : Vector3 = <span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>), z : Vector3 = <span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28axis%3AVector3%2Cangle%3ANumber%29-class-method" class="signature"><strong>.new</strong>(axis : Vector3, angle : Number)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28pointer%3APointer%28Void%29%29-class-method" class="signature"><strong>.new</strong>(pointer : Pointer(Void))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28q%3AQuaternion%29-class-method" class="signature"><strong>.new</strong>(q : Quaternion)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#%21%3D%28other%3ABasis%29%3ABool-instance-method" class="signature"><strong>#!=</strong>(other : Basis) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%2A%28vec%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#*</strong>(vec : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%2A%28other%3ABasis%29%3ABasis-instance-method" class="signature"><strong>#*</strong>(other : Basis) : Basis</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3ABasis%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : Basis) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#axis_x%3AVector3-instance-method" class="signature"><strong>#axis_x</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#axis_x%3D%28v%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#axis_x=</strong>(v : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#axis_y%3AVector3-instance-method" class="signature"><strong>#axis_y</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#axis_y%3D%28v%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#axis_y=</strong>(v : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#axis_z%3AVector3-instance-method" class="signature"><strong>#axis_z</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#axis_z%3D%28v%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#axis_z=</strong>(v : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#col_x%3AVector3-instance-method" class="signature"><strong>#col_x</strong> : Vector3</a>
+        
+          <div class="summary"><p>Returns column 0 (local X / Right axis), matching GDScript's <code>basis.x</code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#col_x%3D%28v%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#col_x=</strong>(v : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#col_y%3AVector3-instance-method" class="signature"><strong>#col_y</strong> : Vector3</a>
+        
+          <div class="summary"><p>Returns column 1 (local Y / Up axis), matching GDScript's <code>basis.y</code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#col_y%3D%28v%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#col_y=</strong>(v : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#col_z%3AVector3-instance-method" class="signature"><strong>#col_z</strong> : Vector3</a>
+        
+          <div class="summary"><p>Returns column 2 (local Z / Back axis), matching GDScript's <code>basis.z</code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#col_z%3D%28v%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#col_z=</strong>(v : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#determinant%3AFloat32-instance-method" class="signature"><strong>#determinant</strong> : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_euler%3AVector3-instance-method" class="signature"><strong>#get_euler</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_rotation_quaternion%3AQuaternion-instance-method" class="signature"><strong>#get_rotation_quaternion</strong> : Quaternion</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_scale%3AVector3-instance-method" class="signature"><strong>#get_scale</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#inverse%3ABasis-instance-method" class="signature"><strong>#inverse</strong> : Basis</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_equal_approx%28other%3ABasis%29%3ABool-instance-method" class="signature"><strong>#is_equal_approx</strong>(other : Basis) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#orthonormalized%3ABasis-instance-method" class="signature"><strong>#orthonormalized</strong> : Basis</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#rotated%28axis%3AVector3%2Cangle%3ANumber%29%3ABasis-instance-method" class="signature"><strong>#rotated</strong>(axis : Vector3, angle : Number) : Basis</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#scaled%28scale%3AVector3%29%3ABasis-instance-method" class="signature"><strong>#scaled</strong>(scale : Vector3) : Basis</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#slerp%28to%3ABasis%2Cweight%3ANumber%29%3ABasis-instance-method" class="signature"><strong>#slerp</strong>(to : Basis, weight : Number) : Basis</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tdotx%28v%3AVector3%29%3AFloat32-instance-method" class="signature"><strong>#tdotx</strong>(v : Vector3) : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tdoty%28v%3AVector3%29%3AFloat32-instance-method" class="signature"><strong>#tdoty</strong>(v : Vector3) : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tdotz%28v%3AVector3%29%3AFloat32-instance-method" class="signature"><strong>#tdotz</strong>(v : Vector3) : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_quaternion%3AQuaternion-instance-method" class="signature"><strong>#to_quaternion</strong> : Quaternion</a>
+        
+          <div class="summary"><p>Converts this Basis's rotation into a unit Quaternion (Shepperd's method).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_s%28io%3AIO%29%3AVoid-instance-method" class="signature"><strong>#to_s</strong>(io : IO) : Void</a>
+        
+          <div class="summary"><p>Same as <code>#inspect(io)</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#transposed%3ABasis-instance-method" class="signature"><strong>#transposed</strong> : Basis</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#x%3AVector3-instance-method" class="signature"><strong>#x</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#x%3D%28x%3AVector3%29-instance-method" class="signature"><strong>#x=</strong>(x : Vector3)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#xform%28v%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#xform</strong>(v : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#xform_inv%28v%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#xform_inv</strong>(v : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#y%3AVector3-instance-method" class="signature"><strong>#y</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#y%3D%28y%3AVector3%29-instance-method" class="signature"><strong>#y=</strong>(y : Vector3)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#z%3AVector3-instance-method" class="signature"><strong>#z</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#z%3D%28z%3AVector3%29-instance-method" class="signature"><strong>#z=</strong>(z : Vector3)</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="from_axes(col_x:Vector3,col_y:Vector3,col_z:Vector3):Basis-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_axes</strong>(col_x : <a href="../Godot/Vector3.html">Vector3</a>, col_y : <a href="../Godot/Vector3.html">Vector3</a>, col_z : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Basis.html">Basis</a>
+
+        <a class="method-permalink" href="#from_axes%28col_x%3AVector3%2Ccol_y%3AVector3%2Ccol_z%3AVector3%29%3ABasis-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Constructs a Basis from 3 column basis vectors (Right, Up, Back).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_axis_angle(p_axis:Vector3,p_angle:Number):Basis-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_axis_angle</strong>(p_axis : <a href="../Godot/Vector3.html">Vector3</a>, p_angle : <a href="../Number.html">Number</a>) : <a href="../Godot/Basis.html">Basis</a>
+
+        <a class="method-permalink" href="#from_axis_angle%28p_axis%3AVector3%2Cp_angle%3ANumber%29%3ABasis-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_euler(euler:Vector3):Basis-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_euler</strong>(euler : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Basis.html">Basis</a>
+
+        <a class="method-permalink" href="#from_euler%28euler%3AVector3%29%3ABasis-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_quaternion(q:Quaternion):Basis-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_quaternion</strong>(q : <a href="../Godot/Quaternion.html">Quaternion</a>) : <a href="../Godot/Basis.html">Basis</a>
+
+        <a class="method-permalink" href="#from_quaternion%28q%3AQuaternion%29%3ABasis-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Constructs a rotation Basis from a Quaternion.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_scale(scale:Vector3):Basis-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_scale</strong>(scale : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Basis.html">Basis</a>
+
+        <a class="method-permalink" href="#from_scale%28scale%3AVector3%29%3ABasis-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Constructs a pure scaling Basis from a Vector3 scale factor.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="identity:Basis-class-method">
+      <div class="signature">
+        
+        def self.<strong>identity</strong> : <a href="../Godot/Basis.html">Basis</a>
+
+        <a class="method-permalink" href="#identity%3ABasis-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="looking_at(target:Vector3,up:Vector3=Vector3::UP):Basis-class-method">
+      <div class="signature">
+        
+        def self.<strong>looking_at</strong>(target : <a href="../Godot/Vector3.html">Vector3</a>, up : <a href="../Godot/Vector3.html">Vector3</a> = <span class="t">Vector3</span><span class="t">::</span><span class="t">UP</span>) : <a href="../Godot/Basis.html">Basis</a>
+
+        <a class="method-permalink" href="#looking_at%28target%3AVector3%2Cup%3AVector3%3DVector3%3A%3AUP%29%3ABasis-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(x:Vector3=Vector3.new(1.0_f32,0.0_f32,0.0_f32),y:Vector3=Vector3.new(0.0_f32,1.0_f32,0.0_f32),z:Vector3=Vector3.new(0.0_f32,0.0_f32,1.0_f32))-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(x : <a href="../Godot/Vector3.html">Vector3</a> = <span class="t">Vector3</span>.new(<span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>), y : <a href="../Godot/Vector3.html">Vector3</a> = <span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>), z : <a href="../Godot/Vector3.html">Vector3</a> = <span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>))
+
+        <a class="method-permalink" href="#new%28x%3AVector3%3DVector3.new%281.0_f32%2C0.0_f32%2C0.0_f32%29%2Cy%3AVector3%3DVector3.new%280.0_f32%2C1.0_f32%2C0.0_f32%29%2Cz%3AVector3%3DVector3.new%280.0_f32%2C0.0_f32%2C1.0_f32%29%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(axis:Vector3,angle:Number)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(axis : <a href="../Godot/Vector3.html">Vector3</a>, angle : <a href="../Number.html">Number</a>)
+
+        <a class="method-permalink" href="#new%28axis%3AVector3%2Cangle%3ANumber%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(pointer:Pointer(Void))-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(pointer : Pointer(Void))
+
+        <a class="method-permalink" href="#new%28pointer%3APointer%28Void%29%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(q:Quaternion)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(q : <a href="../Godot/Quaternion.html">Quaternion</a>)
+
+        <a class="method-permalink" href="#new%28q%3AQuaternion%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="!=(other:Basis):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>!=</strong>(other : <a href="../Godot/Basis.html">Basis</a>) : Bool
+
+        <a class="method-permalink" href="#%21%3D%28other%3ABasis%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="*(vec:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>*</strong>(vec : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#%2A%28vec%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="*(other:Basis):Basis-instance-method">
+      <div class="signature">
+        
+        def <strong>*</strong>(other : <a href="../Godot/Basis.html">Basis</a>) : <a href="../Godot/Basis.html">Basis</a>
+
+        <a class="method-permalink" href="#%2A%28other%3ABasis%29%3ABasis-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:Basis):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : <a href="../Godot/Basis.html">Basis</a>) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3ABasis%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="axis_x:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>axis_x</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#axis_x%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="axis_x=(v:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>axis_x=</strong>(v : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#axis_x%3D%28v%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="axis_y:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>axis_y</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#axis_y%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="axis_y=(v:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>axis_y=</strong>(v : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#axis_y%3D%28v%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="axis_z:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>axis_z</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#axis_z%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="axis_z=(v:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>axis_z=</strong>(v : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#axis_z%3D%28v%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="col_x:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>col_x</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#col_x%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns column 0 (local X / Right axis), matching GDScript's <code>basis.x</code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="col_x=(v:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>col_x=</strong>(v : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#col_x%3D%28v%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="col_y:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>col_y</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#col_y%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns column 1 (local Y / Up axis), matching GDScript's <code>basis.y</code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="col_y=(v:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>col_y=</strong>(v : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#col_y%3D%28v%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="col_z:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>col_z</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#col_z%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns column 2 (local Z / Back axis), matching GDScript's <code>basis.z</code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="col_z=(v:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>col_z=</strong>(v : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#col_z%3D%28v%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="determinant:Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>determinant</strong> : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#determinant%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_euler:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>get_euler</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#get_euler%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_rotation_quaternion:Quaternion-instance-method">
+      <div class="signature">
+        
+        def <strong>get_rotation_quaternion</strong> : <a href="../Godot/Quaternion.html">Quaternion</a>
+
+        <a class="method-permalink" href="#get_rotation_quaternion%3AQuaternion-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_scale:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>get_scale</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#get_scale%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="inverse:Basis-instance-method">
+      <div class="signature">
+        
+        def <strong>inverse</strong> : <a href="../Godot/Basis.html">Basis</a>
+
+        <a class="method-permalink" href="#inverse%3ABasis-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_equal_approx(other:Basis):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_equal_approx</strong>(other : <a href="../Godot/Basis.html">Basis</a>) : Bool
+
+        <a class="method-permalink" href="#is_equal_approx%28other%3ABasis%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="orthonormalized:Basis-instance-method">
+      <div class="signature">
+        
+        def <strong>orthonormalized</strong> : <a href="../Godot/Basis.html">Basis</a>
+
+        <a class="method-permalink" href="#orthonormalized%3ABasis-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="rotated(axis:Vector3,angle:Number):Basis-instance-method">
+      <div class="signature">
+        
+        def <strong>rotated</strong>(axis : <a href="../Godot/Vector3.html">Vector3</a>, angle : <a href="../Number.html">Number</a>) : <a href="../Godot/Basis.html">Basis</a>
+
+        <a class="method-permalink" href="#rotated%28axis%3AVector3%2Cangle%3ANumber%29%3ABasis-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="scaled(scale:Vector3):Basis-instance-method">
+      <div class="signature">
+        
+        def <strong>scaled</strong>(scale : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Basis.html">Basis</a>
+
+        <a class="method-permalink" href="#scaled%28scale%3AVector3%29%3ABasis-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="slerp(to:Basis,weight:Number):Basis-instance-method">
+      <div class="signature">
+        
+        def <strong>slerp</strong>(to : <a href="../Godot/Basis.html">Basis</a>, weight : <a href="../Number.html">Number</a>) : <a href="../Godot/Basis.html">Basis</a>
+
+        <a class="method-permalink" href="#slerp%28to%3ABasis%2Cweight%3ANumber%29%3ABasis-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tdotx(v:Vector3):Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>tdotx</strong>(v : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#tdotx%28v%3AVector3%29%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tdoty(v:Vector3):Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>tdoty</strong>(v : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#tdoty%28v%3AVector3%29%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tdotz(v:Vector3):Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>tdotz</strong>(v : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#tdotz%28v%3AVector3%29%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_quaternion:Quaternion-instance-method">
+      <div class="signature">
+        
+        def <strong>to_quaternion</strong> : <a href="../Godot/Quaternion.html">Quaternion</a>
+
+        <a class="method-permalink" href="#to_quaternion%3AQuaternion-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Converts this Basis's rotation into a unit Quaternion (Shepperd's method).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_s(io:IO):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>to_s</strong>(io : IO) : Void
+
+        <a class="method-permalink" href="#to_s%28io%3AIO%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from struct Struct
+            </div>
+          
+          <p>Same as <code>#inspect(io)</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="transposed:Basis-instance-method">
+      <div class="signature">
+        
+        def <strong>transposed</strong> : <a href="../Godot/Basis.html">Basis</a>
+
+        <a class="method-permalink" href="#transposed%3ABasis-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="x:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>x</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#x%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="x=(x:Vector3)-instance-method">
+      <div class="signature">
+        
+        def <strong>x=</strong>(x : <a href="../Godot/Vector3.html">Vector3</a>)
+
+        <a class="method-permalink" href="#x%3D%28x%3AVector3%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="xform(v:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>xform</strong>(v : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#xform%28v%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="xform_inv(v:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>xform_inv</strong>(v : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#xform_inv%28v%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="y:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>y</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#y%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="y=(y:Vector3)-instance-method">
+      <div class="signature">
+        
+        def <strong>y=</strong>(y : <a href="../Godot/Vector3.html">Vector3</a>)
+
+        <a class="method-permalink" href="#y%3D%28y%3AVector3%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="z:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>z</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#z%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="z=(z:Vector3)-instance-method">
+      <div class="signature">
+        
+        def <strong>z=</strong>(z : <a href="../Godot/Vector3.html">Vector3</a>)
+
+        <a class="method-permalink" href="#z%3D%28z%3AVector3%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

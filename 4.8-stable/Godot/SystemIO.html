@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::SystemIO - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Godot::<wbr>SystemIO
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="system-io-low-level-crt-file-io-safety-primitive" class="anchor" href="#system-io-low-level-crt-file-io-safety-primitive">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>===========================================================================
+SystemIO: Low-Level CRT File I/O Safety Primitive</h1>
+<h2><a id="architectural-rationale-windows-iocp-thread-isolation" class="anchor" href="#architectural-rationale-windows-iocp-thread-isolation">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Architectural Rationale &amp; Windows IOCP Thread Isolation:</h2>
+<p>Standard Crystal <code>File</code> operations on Windows rely on asynchronous I/O
+completion ports (<code>Crystal::IOCP</code>) and active cooperative Fiber event loops.</p>
+<p>When Godot executes GDExtension hooks (such as <code><a href="../Godot/ResourceFormatLoader.html">ResourceFormatLoader</a></code>,
+<code><a href="../Godot/ResourceFormatSaver.html">ResourceFormatSaver</a></code>, <code><a href="../Godot/WorkerThreadPool.html">WorkerThreadPool</a></code> jobs, or audio streaming threads),
+callbacks are executed on native C++ engine threads that are <strong>not</strong> managed
+by Crystal's runtime. On these alien threads:</p>
+<ol>
+<li><code>Fiber.current.execution_context</code> is <code>nil</code>.</li>
+<li>Crystal's IOCP event loop is not pumping.</li>
+<li>Invoking standard <code>File.read</code> or <code>File.write</code> can cause deadlocks,
+<code>NilAssertionError</code> aborts, or silent engine hangs.</li>
+</ol>
+<p><code><a href="../Godot/SystemIO.html">Godot::SystemIO</a></code> solves this by bypassing Crystal's high-level runtime
+event loop entirely. It issues direct, synchronous C runtime (<code>fopen</code>,
+<code>fread</code>, <code>fwrite</code>, <code>fclose</code>, <code>_mkdir</code>) calls. It has zero dependencies on
+Fiber context, GC thread registration, or LibEvent/IOCP, making it 100%
+crash-safe across all Godot worker threads and GDExtension background hooks.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/system_io.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="SEEK_END">
+        <strong>SEEK_END</strong> = <code><span class="n">2</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="SEEK_SET">
+        <strong>SEEK_SET</strong> = <code><span class="n">0</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#append_file%28path%3AString%2Ccontent%3AString%29%3ABool-class-method" class="signature"><strong>.append_file</strong>(path : String, content : String) : Bool</a>
+        
+          <div class="summary"><p>Appends the content string to the end of a file on disk.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#copy_file%28src%3AString%2Cdst%3AString%29%3ABool-class-method" class="signature"><strong>.copy_file</strong>(src : String, dst : String) : Bool</a>
+        
+          <div class="summary"><p>Copies a file from <code>src</code> to <code>dst</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#delete_file%28path%3AString%29%3ABool-class-method" class="signature"><strong>.delete_file</strong>(path : String) : Bool</a>
+        
+          <div class="summary"><p>Deletes a file on disk.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ensure_dir%28path%3AString%29%3ABool-class-method" class="signature"><strong>.ensure_dir</strong>(path : String) : Bool</a>
+        
+          <div class="summary"><p>Ensures all parent directories for <code>path</code> exist on disk.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#file_exists%3F%28path%3AString%29%3ABool-class-method" class="signature"><strong>.file_exists?</strong>(path : String) : Bool</a>
+        
+          <div class="summary"><p>Returns true if the file exists on disk and can be opened for reading.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#file_size%28path%3AString%29%3AInt64-class-method" class="signature"><strong>.file_size</strong>(path : String) : Int64</a>
+        
+          <div class="summary"><p>Returns the size of the file in bytes, or -1 if the file cannot be opened.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#read_file%28path%3AString%29%3AString-class-method" class="signature"><strong>.read_file</strong>(path : String) : String</a>
+        
+          <div class="summary"><p>Reads the entire content of a file from disk into a Crystal String safely on any thread.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#read_lines%28path%3AString%29%3AArray%28String%29-class-method" class="signature"><strong>.read_lines</strong>(path : String) : Array(String)</a>
+        
+          <div class="summary"><p>Reads a file line-by-line into an Array of Strings.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#write_file%28path%3AString%2Ccontent%3AString%29%3ABool-class-method" class="signature"><strong>.write_file</strong>(path : String, content : String) : Bool</a>
+        
+          <div class="summary"><p>Writes the entire content string to a file on disk, overwriting existing files.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="append_file(path:String,content:String):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>append_file</strong>(path : <a href="../String.html">String</a>, content : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#append_file%28path%3AString%2Ccontent%3AString%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Appends the content string to the end of a file on disk.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="copy_file(src:String,dst:String):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>copy_file</strong>(src : <a href="../String.html">String</a>, dst : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#copy_file%28src%3AString%2Cdst%3AString%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Copies a file from <code>src</code> to <code>dst</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="delete_file(path:String):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>delete_file</strong>(path : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#delete_file%28path%3AString%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Deletes a file on disk.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ensure_dir(path:String):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>ensure_dir</strong>(path : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#ensure_dir%28path%3AString%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Ensures all parent directories for <code>path</code> exist on disk.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="file_exists?(path:String):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>file_exists?</strong>(path : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#file_exists%3F%28path%3AString%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if the file exists on disk and can be opened for reading.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="file_size(path:String):Int64-class-method">
+      <div class="signature">
+        
+        def self.<strong>file_size</strong>(path : <a href="../String.html">String</a>) : Int64
+
+        <a class="method-permalink" href="#file_size%28path%3AString%29%3AInt64-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the size of the file in bytes, or -1 if the file cannot be opened.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="read_file(path:String):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>read_file</strong>(path : <a href="../String.html">String</a>) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#read_file%28path%3AString%29%3AString-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Reads the entire content of a file from disk into a Crystal String safely on any thread.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="read_lines(path:String):Array(String)-class-method">
+      <div class="signature">
+        
+        def self.<strong>read_lines</strong>(path : <a href="../String.html">String</a>) : <a href="../Array.html">Array</a>(<a href="../String.html">String</a>)
+
+        <a class="method-permalink" href="#read_lines%28path%3AString%29%3AArray%28String%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Reads a file line-by-line into an Array of Strings.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="write_file(path:String,content:String):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>write_file</strong>(path : <a href="../String.html">String</a>, content : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#write_file%28path%3AString%2Ccontent%3AString%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Writes the entire content string to a file on disk, overwriting existing files.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

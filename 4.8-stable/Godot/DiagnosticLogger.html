@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::DiagnosticLogger - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Godot::<wbr>DiagnosticLogger
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../Godot/DiagnosticLogger.html">Godot::DiagnosticLogger</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="central-thread-safe-diagnostic-logging-dispatcher-with-user-defined-filters" class="anchor" href="#central-thread-safe-diagnostic-logging-dispatcher-with-user-defined-filters">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>===========================================================================
+Central Thread-Safe Diagnostic Logging Dispatcher with User-Defined Filters</h1>
+<h1><a id="manages-log-channels-custom-status-filtering-multi-sink-routingand-publicsafe-sanitization." class="anchor" href="#manages-log-channels-custom-status-filtering-multi-sink-routingand-publicsafe-sanitization.">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Manages log channels, custom status filtering, multi-sink routing,
+and public/safe sanitization.</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/logging/logger.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#instance%3ADiagnosticLogger-class-method" class="signature"><strong>.instance</strong> : DiagnosticLogger</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new-class-method" class="signature"><strong>.new</strong></a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#channel%28name%3AString%29%3ALogChannel-class-method" class="signature"><strong>.channel</strong>(name : String) : LogChannel</a>
+        
+          <div class="summary"><p>Access or create a named log channel</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#channel_names%3AArray%28String%29-class-method" class="signature"><strong>.channel_names</strong> : Array(String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#configure_channel%28name%3AString%2Cstatus%3AString%3D%22active%22%2Cmin_level%3ALogLevel%7CNil%3Dnil%2C%26block%3ALogChannel-%3E%29%3ALogChannel-class-method" class="signature"><strong>.configure_channel</strong>(name : String, status : String = <span class="s">&quot;active&quot;</span>, min_level : LogLevel | Nil = <span class="n">nil</span>, &block : LogChannel -> ) : LogChannel</a>
+        
+          <div class="summary"><p>Configures a channel with custom status, minimum level, and user-defined filter procs</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#dispatch%28level%3ALogLevel%2Cchannel%3AString%2Cmessage%3AString%2Cfile%3AString%3D%22%22%2Cline%3AInt32%3D0%2Cfunction%3AString%3D%22%22%2Ctags%3AArray%28String%29%3D%5B%5DofString%2Cstatus%3AString%3D%22%22%29%3AVoid-class-method" class="signature"><strong>.dispatch</strong>(level : LogLevel, channel : String, message : String, file : String = <span class="s">&quot;&quot;</span>, line : Int32 = <span class="n">0</span>, function : String = <span class="s">&quot;&quot;</span>, tags : Array(String) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, status : String = <span class="s">&quot;&quot;</span>) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#filter_names%3AArray%28String%29-class-method" class="signature"><strong>.filter_names</strong> : Array(String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#named_filter%28name%3AString%29%3ALogFilterProc%7CNil-class-method" class="signature"><strong>.named_filter</strong>(name : String) : LogFilterProc | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#register_filter%28name%3AString%2C%26block%3ALogFilterProc%29%3AVoid-class-method" class="signature"><strong>.register_filter</strong>(name : String, &block : LogFilterProc) : Void</a>
+        
+          <div class="summary"><p>Register a named filter globally (e.g.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#register_filter%28name%3AString%2Cfilter%3ALogFilterProc%29%3AVoid-class-method" class="signature"><strong>.register_filter</strong>(name : String, filter : LogFilterProc) : Void</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#add_sink%28sink%3ALogSink%29%3AVoid-instance-method" class="signature"><strong>#add_sink</strong>(sink : LogSink) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#close%3AVoid-instance-method" class="signature"><strong>#close</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#console_sink%3AGodotConsoleSink-instance-method" class="signature"><strong>#console_sink</strong> : GodotConsoleSink</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#create_channel_sink%28channel_name%3AString%2Cpath%3AString%7CPath%3D%22log/%23%7Bchannel_name%7D.log%22%2Cmin_level%3ALogLevel%3DLogLevel%3A%3ATrace%2C%26block%3AFileLogSink-%3E%29%3AFileLogSink-instance-method" class="signature"><strong>#create_channel_sink</strong>(channel_name : String, path : String | Path = <span class="s">&quot;log/</span><span class="i">#{</span>channel_name<span class="i">}</span><span class="s">.log&quot;</span>, min_level : LogLevel = <span class="t">LogLevel</span><span class="t">::</span><span class="t">Trace</span>, &block : FileLogSink -> ) : FileLogSink</a>
+        
+          <div class="summary"><p>Creates a dedicated file sink for a specific channel</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#create_public_sink%28path%3AString%7CPath%3D%22log/public.log%22%2Cmin_level%3ALogLevel%3DLogLevel%3A%3ATrace%29%3AFileLogSink-instance-method" class="signature"><strong>#create_public_sink</strong>(path : String | Path = <span class="s">&quot;log/public.log&quot;</span>, min_level : LogLevel = <span class="t">LogLevel</span><span class="t">::</span><span class="t">Trace</span>) : FileLogSink</a>
+        
+          <div class="summary"><p>Creates and registers a public log sink that only captures errors and public-tagged records, preventing leakage of secret game information.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#dispatch%28level%3ALogLevel%2Cchannel%3AString%2Cmessage%3AString%2Cfile%3AString%3D%22%22%2Cline%3AInt32%3D0%2Cfunction%3AString%3D%22%22%2Ctags%3AArray%28String%29%3D%5B%5DofString%2Cstatus%3AString%3D%22%22%29%3AVoid-instance-method" class="signature"><strong>#dispatch</strong>(level : LogLevel, channel : String, message : String, file : String = <span class="s">&quot;&quot;</span>, line : Int32 = <span class="n">0</span>, function : String = <span class="s">&quot;&quot;</span>, tags : Array(String) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, status : String = <span class="s">&quot;&quot;</span>) : Void</a>
+        
+          <div class="summary"><p>Dispatches a structured log message across registered channels and sinks</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#file_sink%3AFileLogSink%7CNil-instance-method" class="signature"><strong>#file_sink</strong> : FileLogSink | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#flush%3AVoid-instance-method" class="signature"><strong>#flush</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#min_level%3ALogLevel-instance-method" class="signature"><strong>#min_level</strong> : LogLevel</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#min_level%3D%28min_level%3ALogLevel%29-instance-method" class="signature"><strong>#min_level=</strong>(min_level : LogLevel)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#remove_sink%28sink%3ALogSink%29%3AVoid-instance-method" class="signature"><strong>#remove_sink</strong>(sink : LogSink) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ring_buffer%3AMemoryRingBufferSink-instance-method" class="signature"><strong>#ring_buffer</strong> : MemoryRingBufferSink</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_file_destination%28path%3AString%7CPath%29%3AVoid-instance-method" class="signature"><strong>#set_file_destination</strong>(path : String | Path) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sinks%3AArray%28LogSink%29-instance-method" class="signature"><strong>#sinks</strong> : Array(LogSink)</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="instance:DiagnosticLogger-class-method">
+      <div class="signature">
+        
+        def self.<strong>instance</strong> : <a href="../Godot/DiagnosticLogger.html">DiagnosticLogger</a>
+
+        <a class="method-permalink" href="#instance%3ADiagnosticLogger-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>
+
+        <a class="method-permalink" href="#new-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="channel(name:String):LogChannel-class-method">
+      <div class="signature">
+        
+        def self.<strong>channel</strong>(name : <a href="../String.html">String</a>) : <a href="../Godot/LogChannel.html">LogChannel</a>
+
+        <a class="method-permalink" href="#channel%28name%3AString%29%3ALogChannel-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Access or create a named log channel</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="channel_names:Array(String)-class-method">
+      <div class="signature">
+        
+        def self.<strong>channel_names</strong> : <a href="../Array.html">Array</a>(<a href="../String.html">String</a>)
+
+        <a class="method-permalink" href="#channel_names%3AArray%28String%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="configure_channel(name:String,status:String=&quot;active&quot;,min_level:LogLevel|Nil=nil,&amp;block:LogChannel-&gt;):LogChannel-class-method">
+      <div class="signature">
+        
+        def self.<strong>configure_channel</strong>(name : <a href="../String.html">String</a>, status : <a href="../String.html">String</a> = <span class="s">&quot;active&quot;</span>, min_level : <a href="../Godot/LogLevel.html">LogLevel</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, &block : <a href="../Godot/LogChannel.html">LogChannel</a> -> ) : <a href="../Godot/LogChannel.html">LogChannel</a>
+
+        <a class="method-permalink" href="#configure_channel%28name%3AString%2Cstatus%3AString%3D%22active%22%2Cmin_level%3ALogLevel%7CNil%3Dnil%2C%26block%3ALogChannel-%3E%29%3ALogChannel-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Configures a channel with custom status, minimum level, and user-defined filter procs</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="dispatch(level:LogLevel,channel:String,message:String,file:String=&quot;&quot;,line:Int32=0,function:String=&quot;&quot;,tags:Array(String)=[]ofString,status:String=&quot;&quot;):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>dispatch</strong>(level : <a href="../Godot/LogLevel.html">LogLevel</a>, channel : <a href="../String.html">String</a>, message : <a href="../String.html">String</a>, file : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, line : Int32 = <span class="n">0</span>, function : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, tags : <a href="../Array.html">Array</a>(<a href="../String.html">String</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, status : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : Void
+
+        <a class="method-permalink" href="#dispatch%28level%3ALogLevel%2Cchannel%3AString%2Cmessage%3AString%2Cfile%3AString%3D%22%22%2Cline%3AInt32%3D0%2Cfunction%3AString%3D%22%22%2Ctags%3AArray%28String%29%3D%5B%5DofString%2Cstatus%3AString%3D%22%22%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="filter_names:Array(String)-class-method">
+      <div class="signature">
+        
+        def self.<strong>filter_names</strong> : <a href="../Array.html">Array</a>(<a href="../String.html">String</a>)
+
+        <a class="method-permalink" href="#filter_names%3AArray%28String%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="named_filter(name:String):LogFilterProc|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>named_filter</strong>(name : <a href="../String.html">String</a>) : <a href="../Godot/LogFilterProc.html">LogFilterProc</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#named_filter%28name%3AString%29%3ALogFilterProc%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="register_filter(name:String,&amp;block:LogFilterProc):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>register_filter</strong>(name : <a href="../String.html">String</a>, &block : <a href="../Godot/LogFilterProc.html">LogFilterProc</a>) : Void
+
+        <a class="method-permalink" href="#register_filter%28name%3AString%2C%26block%3ALogFilterProc%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Register a named filter globally (e.g. &quot;public&quot;, &quot;safe&quot;, &quot;security&quot;, &quot;telemetry&quot;)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="register_filter(name:String,filter:LogFilterProc):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>register_filter</strong>(name : <a href="../String.html">String</a>, filter : <a href="../Godot/LogFilterProc.html">LogFilterProc</a>) : Void
+
+        <a class="method-permalink" href="#register_filter%28name%3AString%2Cfilter%3ALogFilterProc%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="add_sink(sink:LogSink):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>add_sink</strong>(sink : <a href="../Godot/LogSink.html">LogSink</a>) : Void
+
+        <a class="method-permalink" href="#add_sink%28sink%3ALogSink%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="close:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>close</strong> : Void
+
+        <a class="method-permalink" href="#close%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="console_sink:GodotConsoleSink-instance-method">
+      <div class="signature">
+        
+        def <strong>console_sink</strong> : <a href="../Godot/GodotConsoleSink.html">GodotConsoleSink</a>
+
+        <a class="method-permalink" href="#console_sink%3AGodotConsoleSink-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="create_channel_sink(channel_name:String,path:String|Path=&quot;log/#{channel_name}.log&quot;,min_level:LogLevel=LogLevel::Trace,&amp;block:FileLogSink-&gt;):FileLogSink-instance-method">
+      <div class="signature">
+        
+        def <strong>create_channel_sink</strong>(channel_name : <a href="../String.html">String</a>, path : <a href="../String.html">String</a> | <a href="../Path.html">Path</a> = <span class="s">&quot;log/</span><span class="i">#{</span>channel_name<span class="i">}</span><span class="s">.log&quot;</span>, min_level : <a href="../Godot/LogLevel.html">LogLevel</a> = <span class="t">LogLevel</span><span class="t">::</span><span class="t">Trace</span>, &block : <a href="../Godot/FileLogSink.html">FileLogSink</a> -> ) : <a href="../Godot/FileLogSink.html">FileLogSink</a>
+
+        <a class="method-permalink" href="#create_channel_sink%28channel_name%3AString%2Cpath%3AString%7CPath%3D%22log/%23%7Bchannel_name%7D.log%22%2Cmin_level%3ALogLevel%3DLogLevel%3A%3ATrace%2C%26block%3AFileLogSink-%3E%29%3AFileLogSink-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Creates a dedicated file sink for a specific channel</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="create_public_sink(path:String|Path=&quot;log/public.log&quot;,min_level:LogLevel=LogLevel::Trace):FileLogSink-instance-method">
+      <div class="signature">
+        
+        def <strong>create_public_sink</strong>(path : <a href="../String.html">String</a> | <a href="../Path.html">Path</a> = <span class="s">&quot;log/public.log&quot;</span>, min_level : <a href="../Godot/LogLevel.html">LogLevel</a> = <span class="t">LogLevel</span><span class="t">::</span><span class="t">Trace</span>) : <a href="../Godot/FileLogSink.html">FileLogSink</a>
+
+        <a class="method-permalink" href="#create_public_sink%28path%3AString%7CPath%3D%22log/public.log%22%2Cmin_level%3ALogLevel%3DLogLevel%3A%3ATrace%29%3AFileLogSink-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Creates and registers a public log sink that only captures errors and public-tagged records,
+preventing leakage of secret game information.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="dispatch(level:LogLevel,channel:String,message:String,file:String=&quot;&quot;,line:Int32=0,function:String=&quot;&quot;,tags:Array(String)=[]ofString,status:String=&quot;&quot;):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>dispatch</strong>(level : <a href="../Godot/LogLevel.html">LogLevel</a>, channel : <a href="../String.html">String</a>, message : <a href="../String.html">String</a>, file : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, line : Int32 = <span class="n">0</span>, function : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, tags : <a href="../Array.html">Array</a>(<a href="../String.html">String</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, status : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : Void
+
+        <a class="method-permalink" href="#dispatch%28level%3ALogLevel%2Cchannel%3AString%2Cmessage%3AString%2Cfile%3AString%3D%22%22%2Cline%3AInt32%3D0%2Cfunction%3AString%3D%22%22%2Ctags%3AArray%28String%29%3D%5B%5DofString%2Cstatus%3AString%3D%22%22%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Dispatches a structured log message across registered channels and sinks</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="file_sink:FileLogSink|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>file_sink</strong> : <a href="../Godot/FileLogSink.html">FileLogSink</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#file_sink%3AFileLogSink%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="flush:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>flush</strong> : Void
+
+        <a class="method-permalink" href="#flush%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="min_level:LogLevel-instance-method">
+      <div class="signature">
+        
+        def <strong>min_level</strong> : <a href="../Godot/LogLevel.html">LogLevel</a>
+
+        <a class="method-permalink" href="#min_level%3ALogLevel-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="min_level=(min_level:LogLevel)-instance-method">
+      <div class="signature">
+        
+        def <strong>min_level=</strong>(min_level : <a href="../Godot/LogLevel.html">LogLevel</a>)
+
+        <a class="method-permalink" href="#min_level%3D%28min_level%3ALogLevel%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="remove_sink(sink:LogSink):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>remove_sink</strong>(sink : <a href="../Godot/LogSink.html">LogSink</a>) : Void
+
+        <a class="method-permalink" href="#remove_sink%28sink%3ALogSink%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ring_buffer:MemoryRingBufferSink-instance-method">
+      <div class="signature">
+        
+        def <strong>ring_buffer</strong> : <a href="../Godot/MemoryRingBufferSink.html">MemoryRingBufferSink</a>
+
+        <a class="method-permalink" href="#ring_buffer%3AMemoryRingBufferSink-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_file_destination(path:String|Path):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>set_file_destination</strong>(path : <a href="../String.html">String</a> | <a href="../Path.html">Path</a>) : Void
+
+        <a class="method-permalink" href="#set_file_destination%28path%3AString%7CPath%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sinks:Array(LogSink)-instance-method">
+      <div class="signature">
+        
+        def <strong>sinks</strong> : <a href="../Array.html">Array</a>(<a href="../Godot/LogSink.html">LogSink</a>)
+
+        <a class="method-permalink" href="#sinks%3AArray%28LogSink%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

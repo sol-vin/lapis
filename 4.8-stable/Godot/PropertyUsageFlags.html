@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::PropertyUsageFlags - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>PropertyUsageFlags
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Godot <code><a href="../Godot/PropertyUsageFlags.html">PropertyUsageFlags</a></code> global enum.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/generated/global_enums.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="PropertyUsageNone">
+        <strong>PropertyUsageNone</strong> = <code><span class="n">0_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageStorage">
+        <strong>PropertyUsageStorage</strong> = <code><span class="n">2_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageEditor">
+        <strong>PropertyUsageEditor</strong> = <code><span class="n">4_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageInternal">
+        <strong>PropertyUsageInternal</strong> = <code><span class="n">8_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageCheckable">
+        <strong>PropertyUsageCheckable</strong> = <code><span class="n">16_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageChecked">
+        <strong>PropertyUsageChecked</strong> = <code><span class="n">32_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageGroup">
+        <strong>PropertyUsageGroup</strong> = <code><span class="n">64_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageCategory">
+        <strong>PropertyUsageCategory</strong> = <code><span class="n">128_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageSubgroup">
+        <strong>PropertyUsageSubgroup</strong> = <code><span class="n">256_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageClassIsBitfield">
+        <strong>PropertyUsageClassIsBitfield</strong> = <code><span class="n">512_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageNoInstanceState">
+        <strong>PropertyUsageNoInstanceState</strong> = <code><span class="n">1024_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageRestartIfChanged">
+        <strong>PropertyUsageRestartIfChanged</strong> = <code><span class="n">2048_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageScriptVariable">
+        <strong>PropertyUsageScriptVariable</strong> = <code><span class="n">4096_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageStoreIfNull">
+        <strong>PropertyUsageStoreIfNull</strong> = <code><span class="n">8192_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageUpdateAllIfModified">
+        <strong>PropertyUsageUpdateAllIfModified</strong> = <code><span class="n">16384_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageScriptDefaultValue">
+        <strong>PropertyUsageScriptDefaultValue</strong> = <code><span class="n">32768_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageClassIsEnum">
+        <strong>PropertyUsageClassIsEnum</strong> = <code><span class="n">65536_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageNilIsVariant">
+        <strong>PropertyUsageNilIsVariant</strong> = <code><span class="n">131072_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageArray">
+        <strong>PropertyUsageArray</strong> = <code><span class="n">262144_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageAlwaysDuplicate">
+        <strong>PropertyUsageAlwaysDuplicate</strong> = <code><span class="n">524288_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageNeverDuplicate">
+        <strong>PropertyUsageNeverDuplicate</strong> = <code><span class="n">1048576_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageHighEndGfx">
+        <strong>PropertyUsageHighEndGfx</strong> = <code><span class="n">2097152_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageNodePathFromSceneRoot">
+        <strong>PropertyUsageNodePathFromSceneRoot</strong> = <code><span class="n">4194304_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageResourceNotPersistent">
+        <strong>PropertyUsageResourceNotPersistent</strong> = <code><span class="n">8388608_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageKeyingIncrements">
+        <strong>PropertyUsageKeyingIncrements</strong> = <code><span class="n">16777216_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageDeferredSetResource">
+        <strong>PropertyUsageDeferredSetResource</strong> = <code><span class="n">33554432_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageEditorInstantiateObject">
+        <strong>PropertyUsageEditorInstantiateObject</strong> = <code><span class="n">67108864_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageEditorBasicSetting">
+        <strong>PropertyUsageEditorBasicSetting</strong> = <code><span class="n">134217728_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageReadOnly">
+        <strong>PropertyUsageReadOnly</strong> = <code><span class="n">268435456_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageSecret">
+        <strong>PropertyUsageSecret</strong> = <code><span class="n">536870912_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageDefault">
+        <strong>PropertyUsageDefault</strong> = <code><span class="n">6_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PropertyUsageNoEditor">
+        <strong>PropertyUsageNoEditor</strong> = <code><span class="n">2_i64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#property_usage_always_duplicate%3F-instance-method" class="signature"><strong>#property_usage_always_duplicate?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageAlwaysDuplicate">PropertyUsageAlwaysDuplicate</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_array%3F-instance-method" class="signature"><strong>#property_usage_array?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageArray">PropertyUsageArray</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_category%3F-instance-method" class="signature"><strong>#property_usage_category?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageCategory">PropertyUsageCategory</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_checkable%3F-instance-method" class="signature"><strong>#property_usage_checkable?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageCheckable">PropertyUsageCheckable</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_checked%3F-instance-method" class="signature"><strong>#property_usage_checked?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageChecked">PropertyUsageChecked</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_class_is_bitfield%3F-instance-method" class="signature"><strong>#property_usage_class_is_bitfield?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageClassIsBitfield">PropertyUsageClassIsBitfield</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_class_is_enum%3F-instance-method" class="signature"><strong>#property_usage_class_is_enum?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageClassIsEnum">PropertyUsageClassIsEnum</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_default%3F-instance-method" class="signature"><strong>#property_usage_default?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageDefault">PropertyUsageDefault</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_deferred_set_resource%3F-instance-method" class="signature"><strong>#property_usage_deferred_set_resource?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageDeferredSetResource">PropertyUsageDeferredSetResource</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_editor%3F-instance-method" class="signature"><strong>#property_usage_editor?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageEditor">PropertyUsageEditor</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_editor_basic_setting%3F-instance-method" class="signature"><strong>#property_usage_editor_basic_setting?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageEditorBasicSetting">PropertyUsageEditorBasicSetting</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_editor_instantiate_object%3F-instance-method" class="signature"><strong>#property_usage_editor_instantiate_object?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageEditorInstantiateObject">PropertyUsageEditorInstantiateObject</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_group%3F-instance-method" class="signature"><strong>#property_usage_group?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageGroup">PropertyUsageGroup</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_high_end_gfx%3F-instance-method" class="signature"><strong>#property_usage_high_end_gfx?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageHighEndGfx">PropertyUsageHighEndGfx</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_internal%3F-instance-method" class="signature"><strong>#property_usage_internal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageInternal">PropertyUsageInternal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_keying_increments%3F-instance-method" class="signature"><strong>#property_usage_keying_increments?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageKeyingIncrements">PropertyUsageKeyingIncrements</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_never_duplicate%3F-instance-method" class="signature"><strong>#property_usage_never_duplicate?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageNeverDuplicate">PropertyUsageNeverDuplicate</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_nil_is_variant%3F-instance-method" class="signature"><strong>#property_usage_nil_is_variant?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageNilIsVariant">PropertyUsageNilIsVariant</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_no_editor%3F-instance-method" class="signature"><strong>#property_usage_no_editor?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageNoEditor">PropertyUsageNoEditor</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_no_instance_state%3F-instance-method" class="signature"><strong>#property_usage_no_instance_state?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageNoInstanceState">PropertyUsageNoInstanceState</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_node_path_from_scene_root%3F-instance-method" class="signature"><strong>#property_usage_node_path_from_scene_root?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageNodePathFromSceneRoot">PropertyUsageNodePathFromSceneRoot</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_none%3F-instance-method" class="signature"><strong>#property_usage_none?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageNone">PropertyUsageNone</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_read_only%3F-instance-method" class="signature"><strong>#property_usage_read_only?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageReadOnly">PropertyUsageReadOnly</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_resource_not_persistent%3F-instance-method" class="signature"><strong>#property_usage_resource_not_persistent?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageResourceNotPersistent">PropertyUsageResourceNotPersistent</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_restart_if_changed%3F-instance-method" class="signature"><strong>#property_usage_restart_if_changed?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageRestartIfChanged">PropertyUsageRestartIfChanged</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_script_default_value%3F-instance-method" class="signature"><strong>#property_usage_script_default_value?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageScriptDefaultValue">PropertyUsageScriptDefaultValue</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_script_variable%3F-instance-method" class="signature"><strong>#property_usage_script_variable?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageScriptVariable">PropertyUsageScriptVariable</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_secret%3F-instance-method" class="signature"><strong>#property_usage_secret?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageSecret">PropertyUsageSecret</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_storage%3F-instance-method" class="signature"><strong>#property_usage_storage?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageStorage">PropertyUsageStorage</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_store_if_null%3F-instance-method" class="signature"><strong>#property_usage_store_if_null?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageStoreIfNull">PropertyUsageStoreIfNull</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_subgroup%3F-instance-method" class="signature"><strong>#property_usage_subgroup?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageSubgroup">PropertyUsageSubgroup</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property_usage_update_all_if_modified%3F-instance-method" class="signature"><strong>#property_usage_update_all_if_modified?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageUpdateAllIfModified">PropertyUsageUpdateAllIfModified</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="property_usage_always_duplicate?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_always_duplicate?</strong>
+
+        <a class="method-permalink" href="#property_usage_always_duplicate%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageAlwaysDuplicate">PropertyUsageAlwaysDuplicate</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_array?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_array?</strong>
+
+        <a class="method-permalink" href="#property_usage_array%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageArray">PropertyUsageArray</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_category?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_category?</strong>
+
+        <a class="method-permalink" href="#property_usage_category%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageCategory">PropertyUsageCategory</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_checkable?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_checkable?</strong>
+
+        <a class="method-permalink" href="#property_usage_checkable%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageCheckable">PropertyUsageCheckable</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_checked?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_checked?</strong>
+
+        <a class="method-permalink" href="#property_usage_checked%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageChecked">PropertyUsageChecked</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_class_is_bitfield?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_class_is_bitfield?</strong>
+
+        <a class="method-permalink" href="#property_usage_class_is_bitfield%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageClassIsBitfield">PropertyUsageClassIsBitfield</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_class_is_enum?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_class_is_enum?</strong>
+
+        <a class="method-permalink" href="#property_usage_class_is_enum%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageClassIsEnum">PropertyUsageClassIsEnum</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_default?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_default?</strong>
+
+        <a class="method-permalink" href="#property_usage_default%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageDefault">PropertyUsageDefault</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_deferred_set_resource?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_deferred_set_resource?</strong>
+
+        <a class="method-permalink" href="#property_usage_deferred_set_resource%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageDeferredSetResource">PropertyUsageDeferredSetResource</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_editor?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_editor?</strong>
+
+        <a class="method-permalink" href="#property_usage_editor%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageEditor">PropertyUsageEditor</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_editor_basic_setting?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_editor_basic_setting?</strong>
+
+        <a class="method-permalink" href="#property_usage_editor_basic_setting%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageEditorBasicSetting">PropertyUsageEditorBasicSetting</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_editor_instantiate_object?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_editor_instantiate_object?</strong>
+
+        <a class="method-permalink" href="#property_usage_editor_instantiate_object%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageEditorInstantiateObject">PropertyUsageEditorInstantiateObject</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_group?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_group?</strong>
+
+        <a class="method-permalink" href="#property_usage_group%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageGroup">PropertyUsageGroup</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_high_end_gfx?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_high_end_gfx?</strong>
+
+        <a class="method-permalink" href="#property_usage_high_end_gfx%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageHighEndGfx">PropertyUsageHighEndGfx</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_internal?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_internal?</strong>
+
+        <a class="method-permalink" href="#property_usage_internal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageInternal">PropertyUsageInternal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_keying_increments?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_keying_increments?</strong>
+
+        <a class="method-permalink" href="#property_usage_keying_increments%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageKeyingIncrements">PropertyUsageKeyingIncrements</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_never_duplicate?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_never_duplicate?</strong>
+
+        <a class="method-permalink" href="#property_usage_never_duplicate%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageNeverDuplicate">PropertyUsageNeverDuplicate</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_nil_is_variant?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_nil_is_variant?</strong>
+
+        <a class="method-permalink" href="#property_usage_nil_is_variant%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageNilIsVariant">PropertyUsageNilIsVariant</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_no_editor?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_no_editor?</strong>
+
+        <a class="method-permalink" href="#property_usage_no_editor%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageNoEditor">PropertyUsageNoEditor</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_no_instance_state?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_no_instance_state?</strong>
+
+        <a class="method-permalink" href="#property_usage_no_instance_state%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageNoInstanceState">PropertyUsageNoInstanceState</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_node_path_from_scene_root?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_node_path_from_scene_root?</strong>
+
+        <a class="method-permalink" href="#property_usage_node_path_from_scene_root%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageNodePathFromSceneRoot">PropertyUsageNodePathFromSceneRoot</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_none?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_none?</strong>
+
+        <a class="method-permalink" href="#property_usage_none%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageNone">PropertyUsageNone</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_read_only?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_read_only?</strong>
+
+        <a class="method-permalink" href="#property_usage_read_only%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageReadOnly">PropertyUsageReadOnly</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_resource_not_persistent?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_resource_not_persistent?</strong>
+
+        <a class="method-permalink" href="#property_usage_resource_not_persistent%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageResourceNotPersistent">PropertyUsageResourceNotPersistent</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_restart_if_changed?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_restart_if_changed?</strong>
+
+        <a class="method-permalink" href="#property_usage_restart_if_changed%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageRestartIfChanged">PropertyUsageRestartIfChanged</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_script_default_value?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_script_default_value?</strong>
+
+        <a class="method-permalink" href="#property_usage_script_default_value%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageScriptDefaultValue">PropertyUsageScriptDefaultValue</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_script_variable?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_script_variable?</strong>
+
+        <a class="method-permalink" href="#property_usage_script_variable%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageScriptVariable">PropertyUsageScriptVariable</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_secret?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_secret?</strong>
+
+        <a class="method-permalink" href="#property_usage_secret%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageSecret">PropertyUsageSecret</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_storage?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_storage?</strong>
+
+        <a class="method-permalink" href="#property_usage_storage%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageStorage">PropertyUsageStorage</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_store_if_null?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_store_if_null?</strong>
+
+        <a class="method-permalink" href="#property_usage_store_if_null%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageStoreIfNull">PropertyUsageStoreIfNull</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_subgroup?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_subgroup?</strong>
+
+        <a class="method-permalink" href="#property_usage_subgroup%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageSubgroup">PropertyUsageSubgroup</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property_usage_update_all_if_modified?-instance-method">
+      <div class="signature">
+        
+        def <strong>property_usage_update_all_if_modified?</strong>
+
+        <a class="method-permalink" href="#property_usage_update_all_if_modified%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/PropertyUsageFlags.html#PropertyUsageUpdateAllIfModified">PropertyUsageUpdateAllIfModified</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

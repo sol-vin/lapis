@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::MIDIMessage - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>MIDIMessage
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Godot <code><a href="../Godot/MIDIMessage.html">MIDIMessage</a></code> global enum.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/generated/global_enums.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="None">
+        <strong>None</strong> = <code><span class="n">0_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="NoteOff">
+        <strong>NoteOff</strong> = <code><span class="n">8_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="NoteOn">
+        <strong>NoteOn</strong> = <code><span class="n">9_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Aftertouch">
+        <strong>Aftertouch</strong> = <code><span class="n">10_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ControlChange">
+        <strong>ControlChange</strong> = <code><span class="n">11_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ProgramChange">
+        <strong>ProgramChange</strong> = <code><span class="n">12_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ChannelPressure">
+        <strong>ChannelPressure</strong> = <code><span class="n">13_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PitchBend">
+        <strong>PitchBend</strong> = <code><span class="n">14_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="SystemExclusive">
+        <strong>SystemExclusive</strong> = <code><span class="n">240_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="QuarterFrame">
+        <strong>QuarterFrame</strong> = <code><span class="n">241_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="SongPositionPointer">
+        <strong>SongPositionPointer</strong> = <code><span class="n">242_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="SongSelect">
+        <strong>SongSelect</strong> = <code><span class="n">243_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="TuneRequest">
+        <strong>TuneRequest</strong> = <code><span class="n">246_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="TimingClock">
+        <strong>TimingClock</strong> = <code><span class="n">248_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Start">
+        <strong>Start</strong> = <code><span class="n">250_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Continue">
+        <strong>Continue</strong> = <code><span class="n">251_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Stop">
+        <strong>Stop</strong> = <code><span class="n">252_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ActiveSensing">
+        <strong>ActiveSensing</strong> = <code><span class="n">254_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="SystemReset">
+        <strong>SystemReset</strong> = <code><span class="n">255_i64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#active_sensing%3F-instance-method" class="signature"><strong>#active_sensing?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#ActiveSensing">ActiveSensing</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#aftertouch%3F-instance-method" class="signature"><strong>#aftertouch?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#Aftertouch">Aftertouch</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#channel_pressure%3F-instance-method" class="signature"><strong>#channel_pressure?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#ChannelPressure">ChannelPressure</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#continue%3F-instance-method" class="signature"><strong>#continue?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#Continue">Continue</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#control_change%3F-instance-method" class="signature"><strong>#control_change?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#ControlChange">ControlChange</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#none%3F-instance-method" class="signature"><strong>#none?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#None">None</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#note_off%3F-instance-method" class="signature"><strong>#note_off?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#NoteOff">NoteOff</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#note_on%3F-instance-method" class="signature"><strong>#note_on?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#NoteOn">NoteOn</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pitch_bend%3F-instance-method" class="signature"><strong>#pitch_bend?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#PitchBend">PitchBend</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#program_change%3F-instance-method" class="signature"><strong>#program_change?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#ProgramChange">ProgramChange</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#quarter_frame%3F-instance-method" class="signature"><strong>#quarter_frame?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#QuarterFrame">QuarterFrame</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#song_position_pointer%3F-instance-method" class="signature"><strong>#song_position_pointer?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#SongPositionPointer">SongPositionPointer</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#song_select%3F-instance-method" class="signature"><strong>#song_select?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#SongSelect">SongSelect</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#start%3F-instance-method" class="signature"><strong>#start?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#Start">Start</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#stop%3F-instance-method" class="signature"><strong>#stop?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#Stop">Stop</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#system_exclusive%3F-instance-method" class="signature"><strong>#system_exclusive?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#SystemExclusive">SystemExclusive</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#system_reset%3F-instance-method" class="signature"><strong>#system_reset?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#SystemReset">SystemReset</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#timing_clock%3F-instance-method" class="signature"><strong>#timing_clock?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#TimingClock">TimingClock</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tune_request%3F-instance-method" class="signature"><strong>#tune_request?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#TuneRequest">TuneRequest</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="active_sensing?-instance-method">
+      <div class="signature">
+        
+        def <strong>active_sensing?</strong>
+
+        <a class="method-permalink" href="#active_sensing%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#ActiveSensing">ActiveSensing</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="aftertouch?-instance-method">
+      <div class="signature">
+        
+        def <strong>aftertouch?</strong>
+
+        <a class="method-permalink" href="#aftertouch%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#Aftertouch">Aftertouch</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="channel_pressure?-instance-method">
+      <div class="signature">
+        
+        def <strong>channel_pressure?</strong>
+
+        <a class="method-permalink" href="#channel_pressure%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#ChannelPressure">ChannelPressure</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="continue?-instance-method">
+      <div class="signature">
+        
+        def <strong>continue?</strong>
+
+        <a class="method-permalink" href="#continue%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#Continue">Continue</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="control_change?-instance-method">
+      <div class="signature">
+        
+        def <strong>control_change?</strong>
+
+        <a class="method-permalink" href="#control_change%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#ControlChange">ControlChange</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="none?-instance-method">
+      <div class="signature">
+        
+        def <strong>none?</strong>
+
+        <a class="method-permalink" href="#none%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#None">None</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="note_off?-instance-method">
+      <div class="signature">
+        
+        def <strong>note_off?</strong>
+
+        <a class="method-permalink" href="#note_off%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#NoteOff">NoteOff</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="note_on?-instance-method">
+      <div class="signature">
+        
+        def <strong>note_on?</strong>
+
+        <a class="method-permalink" href="#note_on%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#NoteOn">NoteOn</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pitch_bend?-instance-method">
+      <div class="signature">
+        
+        def <strong>pitch_bend?</strong>
+
+        <a class="method-permalink" href="#pitch_bend%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#PitchBend">PitchBend</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="program_change?-instance-method">
+      <div class="signature">
+        
+        def <strong>program_change?</strong>
+
+        <a class="method-permalink" href="#program_change%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#ProgramChange">ProgramChange</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="quarter_frame?-instance-method">
+      <div class="signature">
+        
+        def <strong>quarter_frame?</strong>
+
+        <a class="method-permalink" href="#quarter_frame%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#QuarterFrame">QuarterFrame</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="song_position_pointer?-instance-method">
+      <div class="signature">
+        
+        def <strong>song_position_pointer?</strong>
+
+        <a class="method-permalink" href="#song_position_pointer%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#SongPositionPointer">SongPositionPointer</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="song_select?-instance-method">
+      <div class="signature">
+        
+        def <strong>song_select?</strong>
+
+        <a class="method-permalink" href="#song_select%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#SongSelect">SongSelect</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="start?-instance-method">
+      <div class="signature">
+        
+        def <strong>start?</strong>
+
+        <a class="method-permalink" href="#start%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#Start">Start</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="stop?-instance-method">
+      <div class="signature">
+        
+        def <strong>stop?</strong>
+
+        <a class="method-permalink" href="#stop%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#Stop">Stop</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="system_exclusive?-instance-method">
+      <div class="signature">
+        
+        def <strong>system_exclusive?</strong>
+
+        <a class="method-permalink" href="#system_exclusive%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#SystemExclusive">SystemExclusive</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="system_reset?-instance-method">
+      <div class="signature">
+        
+        def <strong>system_reset?</strong>
+
+        <a class="method-permalink" href="#system_reset%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#SystemReset">SystemReset</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="timing_clock?-instance-method">
+      <div class="signature">
+        
+        def <strong>timing_clock?</strong>
+
+        <a class="method-permalink" href="#timing_clock%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#TimingClock">TimingClock</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tune_request?-instance-method">
+      <div class="signature">
+        
+        def <strong>tune_request?</strong>
+
+        <a class="method-permalink" href="#tune_request%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/MIDIMessage.html#TuneRequest">TuneRequest</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

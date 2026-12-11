@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::H_TESTING_AND_BENCHMARKS::C_TESTING_ARCHITECTURE - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>H_TESTING_AND_BENCHMARKS::<wbr>C_TESTING_ARCHITECTURE
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="exhaustive-multi-tier-test-suite-inventory-phase-guide" class="anchor" href="#exhaustive-multi-tier-test-suite-inventory-phase-guide">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Exhaustive Multi-Tier Test Suite Inventory &amp; Phase Guide</h1>
+<p>Comprehensive architectural inventory and reference manual for Lapis's multi-tier test infrastructure,
+spanning 1,260+ asserted test blocks across 6 execution phases, headless compiler specs, in-editor tool runners,
+standalone binary hosts, 84 modular runtime suites, and quantitative zero-leak verification.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Global Test Infrastructure Metrics</strong></td>
+      <td><code>.topic_00_inventory_metrics</code></td>
+      <td>High-level summary of total asserted tests, modular suites, spec files, and verification phases.</td>
+    </tr>
+    <tr>
+      <td><strong>The Six-Phase Verification Pipeline</strong></td>
+      <td><code>.topic_01_phases_architecture</code></td>
+      <td>Detailed overview of the 6 execution phases from pre-flight checks to multi-addon smoke testing.</td>
+    </tr>
+    <tr>
+      <td><strong>Crystal Specifications Breakdown</strong></td>
+      <td><code>.topic_02_crystal_specifications</code></td>
+      <td>Overview of the 70 engine unit specs, 19 CLI toolchain specs, and radare2 crash forensics specs.</td>
+    </tr>
+    <tr>
+      <td><strong>Headless In-Editor Tool Tests</strong></td>
+      <td><code>.topic_03_in_editor_tool_tests</code></td>
+      <td>Executing @tool scripts, live reload, and clean shutdown verification in headless Godot Editor.</td>
+    </tr>
+    <tr>
+      <td><strong>Standalone Binary Host Runners</strong></td>
+      <td><code>.topic_04_standalone_host_runners</code></td>
+      <td>Validating the pure LibGodot host paradigm with regular and portable embedded GDPC executables.</td>
+    </tr>
+    <tr>
+      <td><strong>Runtime Test Suites Comprehensive Inventory</strong></td>
+      <td><code>.topic_05_runtime_test_suites_inventory</code></td>
+      <td>Exhaustive directory of all 84 modular runtime suites in spec/suites/ across 14 engine subsystems.</td>
+    </tr>
+    <tr>
+      <td><strong>Quantitative Zero Memory Leak Verification</strong></td>
+      <td><code>.topic_06_quantitative_zero_leak_verification</code></td>
+      <td>Mathematical leak verification using Godot Performance monitors and Boehm GC.</td>
+    </tr>
+    <tr>
+      <td><strong>Developer Test Commands Reference</strong></td>
+      <td><code>.topic_07_developer_commands_and_cli</code></td>
+      <td>Reference guide for invoking tests via Make and the Lapis CLI.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Test Harness &amp; Runner</strong>: <code>src/libgodot/testing.cr</code></li>
+<li><strong>CLI Test Command</strong>: <code>tools/lapis/src/commands/test.cr</code></li>
+<li><strong>Root Host Entry &amp; Registry</strong>: <code>src/main.cr</code></li>
+<li><strong>Runtime Test Suites</strong>: <code>spec/suites/</code></li>
+<li><strong>Unit &amp; Architectural Specs</strong>: <code>spec/</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/h_testing_and_benchmarks/c_testing_architecture.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_inventory_metrics%3ANil-class-method" class="signature"><strong>.topic_00_inventory_metrics</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Global Test Infrastructure Metrics</strong>: High-level summary of total asserted tests, modular suites, spec files, and verification phases.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_phases_architecture%3ANil-class-method" class="signature"><strong>.topic_01_phases_architecture</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>The Six-Phase Verification Pipeline</strong>: Detailed overview of the 6 execution phases from pre-flight checks to multi-addon smoke testing.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_crystal_specifications%3ANil-class-method" class="signature"><strong>.topic_02_crystal_specifications</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Crystal Specifications Breakdown</strong>: Overview of the 70 engine unit specs, 19 CLI toolchain specs, and radare2 crash forensics specs.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_in_editor_tool_tests%3ANil-class-method" class="signature"><strong>.topic_03_in_editor_tool_tests</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Headless In-Editor Tool Tests</strong>: Executing @tool scripts, live reload, and clean shutdown verification in headless Godot Editor.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_04_standalone_host_runners%3ANil-class-method" class="signature"><strong>.topic_04_standalone_host_runners</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Standalone Binary Host Runners</strong>: Validating the pure LibGodot host paradigm with regular and portable embedded GDPC executables.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_05_runtime_test_suites_inventory%3ANil-class-method" class="signature"><strong>.topic_05_runtime_test_suites_inventory</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Runtime Test Suites Comprehensive Inventory</strong>: Exhaustive directory of all 84 modular runtime suites in spec/suites/ across 14 engine subsystems.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_06_quantitative_zero_leak_verification%3ANil-class-method" class="signature"><strong>.topic_06_quantitative_zero_leak_verification</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Quantitative Zero Memory Leak Verification</strong>: Mathematical leak verification using Godot Performance monitors and Boehm GC.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_07_developer_commands_and_cli%3ANil-class-method" class="signature"><strong>.topic_07_developer_commands_and_cli</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Developer Test Commands Reference</strong>: Reference guide for invoking tests via Make and the Lapis CLI.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_inventory_metrics:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_inventory_metrics</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_inventory_metrics%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Global Test Infrastructure Metrics</strong>: High-level summary of total asserted tests, modular suites, spec files, and verification phases.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Total Asserted Test Blocks: 1,260+ tests</li>
+<li>Engine &amp; Core Bindings Specs: 70 files (498 it-blocks)</li>
+<li>Toolchain &amp; CLI Specs: 19 files (217 it-blocks)</li>
+<li>Modular In-Engine Test Suites: 84 suites across 51 categories (536 test-blocks)</li>
+<li>External Ecosystem Specs: 3 files (9 it-blocks)</li>
+<li>In-Editor Tool Testers: ToolTester2D and ToolTester3D</li>
+<li>Standalone Host Runners: Regular (tests.exe) and Portable Embedded GDPC (tests_portable.exe)</li>
+<li>Verification Execution Phases: 6 distinct tiers (0 through 6)</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_phases_architecture:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_phases_architecture</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_phases_architecture%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>The Six-Phase Verification Pipeline</strong>: Detailed overview of the 6 execution phases from pre-flight checks to multi-addon smoke testing.</p>
+<p>Lapis organizes all testing into a strict 6-phase pipeline ensuring that syntax, binding generation,
+memory safety, editor tooling, standalone binary embedding, and real-time physics simulation are verified:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Phase</th>
+      <th>Name & Scope</th>
+      <th>Execution Command</th>
+      <th>Verification Criteria</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Phase 0</strong></td>
+      <td><strong>Pre-Flight & Prerequisites</strong></td>
+      <td><code>crystal run tools/update_skill_tocs.cr -- --check</code><br/><code>lapis deps && lapis sync</code></td>
+      <td>Toolchain discovery, TOC line-number parity, runtime DLL synchronization</td>
+    </tr>
+    <tr>
+      <td><strong>Phase 1</strong></td>
+      <td><strong>Crystal Unit Specifications</strong></td>
+      <td><code>crystal spec spec tools/lapis/spec</code></td>
+      <td>Language-level bindings, AST macros, CLI argument parsing, radare2 crash forensics</td>
+    </tr>
+    <tr>
+      <td><strong>Phase 2</strong></td>
+      <td><strong>Headless In-Editor @tool Tests</strong></td>
+      <td><code>godot.exe --headless --editor --path . --quit-after 10000</code></td>
+      <td>In-editor scene tree manipulation, @tool buttons, live reload, clean shutdown (0 string leaks)</td>
+    </tr>
+    <tr>
+      <td><strong>Phase 3</strong></td>
+      <td><strong>Standalone Binary Host Runners</strong></td>
+      <td><code>tests.exe --headless --quit-after 600 -- --autorun</code></td>
+      <td>Embedded LibGodot host paradigm; standalone executable with regular and embedded GDPC PCK</td>
+    </tr>
+    <tr>
+      <td><strong>Phase 4</strong></td>
+      <td><strong>In-Project Runtime Test Runner</strong></td>
+      <td><code>godot.exe --headless --path . --quit-after 600 -- --autorun</code></td>
+      <td>84 modular test suites executed in main_test_runner.tscn with quantitative zero-leak verification</td>
+    </tr>
+    <tr>
+      <td><strong>Phase 5</strong></td>
+      <td><strong>Benchmarks & Stress Suites</strong></td>
+      <td><code>make benchmarks-run</code><br/><code>make perf_run</code></td>
+      <td>Crystal vs GDScript 1-to-1 shootouts and 10,000+ entity stress benchmarking</td>
+    </tr>
+    <tr>
+      <td><strong>Phase 6</strong></td>
+      <td><strong>Addon Isolation & Consumer Smoke</strong></td>
+      <td><code>powershell -File scripts/verify_editor.ps1 -Path template</code></td>
+      <td>ClassDB multi-addon conflict isolation and template/example project smoke launches</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_crystal_specifications:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_crystal_specifications</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_crystal_specifications%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Crystal Specifications Breakdown</strong>: Overview of the 70 engine unit specs, 19 CLI toolchain specs, and radare2 crash forensics specs.</p>
+<p>Phase 1 executes headless Crystal specs validating binding mechanics, type marshaling, and CLI tools:</p>
+<h4><a id="phase-1a-engine-core-bindings-specs-spec-70-files-498-tests" class="anchor" href="#phase-1a-engine-core-bindings-specs-spec-70-files-498-tests">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Phase 1a: Engine &amp; Core Bindings Specs (spec/ - 70 files, 498 tests)</h4>
+<ul>
+<li><code>core_spec.cr</code>: Core Variant type conversions, StringName allocations, ObjectDB class lookups.</li>
+<li><code>math_spec.cr</code>: Vector2, Vector3, Vector4, Transform2D, Transform3D, Basis, Quaternion, Color math.</li>
+<li><code>features_spec.cr</code>: DSL syntax: node, @[Export], custom getters/setters, default values, signals.</li>
+<li><code>safety_spec.cr</code>: Dead pointer protection, #check_alive!, DisposedObjectError enforcement.</li>
+<li><code>safety_and_bindings_spec.cr</code>: Boehm GC lifetime retention, dynamic scaling (220+ properties), 10+ signal args.</li>
+<li><code>scene_pipeline_spec.cr</code>: Typed instantiation via &gt; operator, fluent .configure chaining.</li>
+<li><code>signal_operators_spec.cr</code>: First-class signal operators (+=, -=, &gt;&gt;, &gt;, &lt;&lt;).</li>
+<li><code>concurrency_spec.cr</code>: Cooperative fibers, Fiber.yield, non-blocking channels, mutex contention.</li>
+<li><code>thread_safety_spec.cr</code>: ThreadAffinityError when mutating SceneTree from background OS threads.</li>
+<li><code>match_spec.cr</code>: Polymorphic pattern matching over Variant instances and downcasting.</li>
+</ul>
+<h4><a id="phase-1b-lapis-toolchain-cli-specs-toolslapisspec-19-files-217-tests" class="anchor" href="#phase-1b-lapis-toolchain-cli-specs-toolslapisspec-19-files-217-tests">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Phase 1b: Lapis Toolchain &amp; CLI Specs (tools/lapis/spec/ - 19 files, 217 tests)</h4>
+<ul>
+<li><code>cli_spec.cr</code> &amp; <code>commands_spec.cr</code>: Argument parsing, subcommand dispatches, flag normalization.</li>
+<li><code>standalone_spec.cr</code>: Standalone game compilation, CRT linking, runtime DLL synchronization.</li>
+<li><code>tui_spec.cr</code> &amp; <code>tui_views_spec.cr</code>: Double-buffered ANSI terminal user interface and split views.</li>
+<li><code>analyze_spec.cr</code>: Binary auditing with radare2, ASLR/DEP hardening checks, symbol budgeting.</li>
+<li><code>export_templates_spec.cr</code>: Automated Godot export template downloading and checksum verification.</li>
+</ul>
+<h4><a id="phase-1d-debugger-crash-forensics-specs-17-files" class="anchor" href="#phase-1d-debugger-crash-forensics-specs-17-files">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Phase 1d: Debugger &amp; Crash Forensics Specs (17 files)</h4>
+<ul>
+<li><code>crash_handler_spec.cr</code>: Windows SEH / Unix SIGSEGV interception and crash dump writing.</li>
+<li><code>plugin_forensics_spec.cr</code>: Automated register extraction (RCX/RDI) and ObjectDB dead-pointer detection.</li>
+<li><code>decompiler_spec.cr</code>: Disassembly into assembly (pdf) and pseudo-C (pdc) via radare2.</li>
+</ul>
+<pre><code class="language-crystal">it <span class="s">&quot;detects freed nodes and raises DisposedObjectError defensively&quot;</span> <span class="k">do</span>
+  node <span class="o">=</span> <span class="t">Godot</span>.create(<span class="t">Godot</span><span class="t">::</span><span class="t">Node2D</span>)
+  node_id <span class="o">=</span> node.instance_id
+  node.alive?.should be_true
+
+  node.destroy
+  node.alive?.should be_false
+  node.destroyed?.should be_true
+
+  expect_raises(<span class="t">Godot</span><span class="t">::</span><span class="t">DisposedObjectError</span>) <span class="k">do</span>
+    node.set_position(<span class="t">Godot</span><span class="t">::</span><span class="t">Vector2</span>.new(<span class="n">10.0_f32</span>, <span class="n">20.0_f32</span>))
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_in_editor_tool_tests:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_in_editor_tool_tests</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_in_editor_tool_tests%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Headless In-Editor Tool Tests</strong>: Executing @tool scripts, live reload, and clean shutdown verification in headless Godot Editor.</p>
+<p>Phase 2 boots the genuine Godot Editor in headless mode with <code>CRYSTAL_TOOL_TEST=1</code> and <code>GODOT_RUN_TOOL_TESTS=1</code>.</p>
+<h4><a id="key-components" class="anchor" href="#key-components">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Components:</h4>
+<ol>
+<li><strong>ToolTester2D (<code>src/main.cr</code>)</strong>:
+Active <code>@tool</code> class derived from <code><a href="../../../Godot/Node2D.html">Godot::Node2D</a></code>. Auto-executes <code>Registry.run_category(&quot;2D&quot;, self)</code>,
+verifying 2D transform calculations, CanvasItem rendering, and in-editor tool buttons (<code><a href="../../../ExportToolButton.html">ExportToolButton</a></code>).
+Outputs <code>.tool_tests_passed</code> and <code>junit_tool_2d.xml</code>.</li>
+<li><strong>ToolTester3D (<code>src/main.cr</code>)</strong>:
+Active <code>@tool</code> class derived from <code><a href="../../../Godot/Node3D.html">Godot::Node3D</a></code>. Auto-executes <code>Registry.run_category(&quot;3D&quot;, self)</code>,
+verifying 3D transforms, MeshInstance3D generation, DirectionalLight3D, and Camera3D projections.
+Outputs <code>junit_tool_3d.xml</code>.</li>
+<li><strong>Editor Live Reload &amp; Shadow DLL Loading (<code>spec/editor_reload_spec.cr</code>)</strong>:
+Tests the Windows shadow DLL loading cycle where modified game libraries are recompiled and hot-reloaded
+via <code>crystal_bridge.cpp</code> while the editor remains open.</li>
+<li><strong>Clean Shutdown Protocol (<code>scripts/verify_editor.ps1</code>)</strong>:
+Verifies that <code><a href="../../../Lapis/ResourceFormatLoaderCrystal.html">ResourceFormatLoaderCrystal</a></code> handles <code>.cr</code> files as <code><a href="../../../Godot/Script.html">Script</a></code> resources with zero loader errors,
+and ensures upon exit that exactly ZERO <code>ERROR: BUG: Unreferenced static string to 0</code> errors occur.</li>
+</ol>
+<pre><code class="language-crystal">@[<span class="t">Tool</span>]
+node <span class="t">ToolTester2D</span> <span class="o">&lt;</span> <span class="t">Godot</span><span class="t">::</span><span class="t">Node2D</span> <span class="k">do</span>
+  @[<span class="t">ExportToolButton</span>(<span class="s">&quot;▶ Run 2D Tool Tests&quot;</span>)]
+  property run_tests_button <span class="o">=</span> <span class="o">-&gt;</span>run_tool_tests
+
+  <span class="k">def</span> <span class="m">_ready</span>
+    <span class="k">if</span> <span class="t">Godot</span>.editor_hint?
+      <span class="t">Godot</span>.print(<span class="s">&quot;[ToolTester2D] Editor detected. Auto-executing in-editor tests...&quot;</span>)
+      run_tool_tests
+    <span class="k">end</span>
+  <span class="k">end</span>
+
+  <span class="k">def</span> <span class="m">run_tool_tests</span>
+    results <span class="o">=</span> <span class="t">Registry</span>.run_category(<span class="s">&quot;2D&quot;</span>, <span class="k">self</span>)
+    <span class="c"># ... asserts results and writes .tool_tests_passed ...</span>
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_04_standalone_host_runners:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_04_standalone_host_runners</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_04_standalone_host_runners%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Standalone Binary Host Runners</strong>: Validating the pure LibGodot host paradigm with regular and portable embedded GDPC executables.</p>
+<p>Phase 3 validates the <strong>Standalone Host Execution Paradigm</strong> (Mode B), where Crystal boots first and embeds
+the Godot engine as a dynamic shared library (<code>libgodot.dll</code> / <code>libgodot.so</code>).</p>
+<h4><a id="phase-3a-regular-standalone-runner-bintests.exe" class="anchor" href="#phase-3a-regular-standalone-runner-bintests.exe">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Phase 3a: Regular Standalone Runner (bin/tests.exe)</h4>
+<ul>
+<li>Executed via: <code>tests.exe --headless --rendering-driver opengl3 --audio-driver Dummy --quit-after 600 -- --autorun</code></li>
+<li>Accompanied by external <code>tests.pck</code> on disk.</li>
+<li>Proves that Crystal's CRT and Boehm GC cleanly bootstrap the Godot C-API and main loop.</li>
+</ul>
+<h4><a id="phase-3b-portable-standalone-runner-in-isolated-sandbox-bintests-portable.exe" class="anchor" href="#phase-3b-portable-standalone-runner-in-isolated-sandbox-bintests-portable.exe">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Phase 3b: Portable Standalone Runner in Isolated Sandbox (bin/tests_portable.exe)</h4>
+<ul>
+<li>The complete virtual filesystem <code>res://</code> is appended directly to the executable using Godot's GDPC format.</li>
+<li>Tested in an isolated sandbox directory (<code>scratch/test_portable_sandbox/</code>) containing NO <code>.pck</code> file on disk.</li>
+<li>Proves that portable standalone distributions unpack and execute completely self-contained without external assets.</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_05_runtime_test_suites_inventory:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_05_runtime_test_suites_inventory</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_05_runtime_test_suites_inventory%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Runtime Test Suites Comprehensive Inventory</strong>: Exhaustive directory of all 84 modular runtime suites in spec/suites/ across 14 engine subsystems.</p>
+<p>Phase 4 executes <code>scenes/main_test_runner.tscn</code>, running all <strong>84 modular suites</strong> (536+ test cases):</p>
+<table>
+  <thead>
+    <tr>
+      <th>Subsystem</th>
+      <th>Suites Count</th>
+      <th>Representative Suites</th>
+      <th>Scope & Invariants Tested</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Core & Built-ins</strong></td>
+      <td>7 suites</td>
+      <td><code>test_core_builtins.cr</code>, <code>test_2d_nodes.cr</code>, <code>test_3d_nodes.cr</code>, <code>test_control_nodes.cr</code>, <code>test_scale_stress.cr</code></td>
+      <td>Vector2/3/4 math, transforms, Node2D/3D hierarchies, GUI containers, 5,000-node stress allocation.</td>
+    </tr>
+    <tr>
+      <td><strong>2. Graphics & Shaders</strong></td>
+      <td>5 suites</td>
+      <td><code>test_meshes_materials.cr</code>, <code>test_shaders_compilation.cr</code>, <code>test_geometry_surfacetool.cr</code></td>
+      <td>Procedural SurfaceTool meshes, custom GLSL shader compilation, materials, Viewport textures.</td>
+    </tr>
+    <tr>
+      <td><strong>3. Physics & Collision</strong></td>
+      <td>6 suites</td>
+      <td><code>test_physics_multiframe_pit_settling.cr</code>, <code>test_physics_cube_stack_stability.cr</code>, <code>test_physics_raycast_builder.cr</code></td>
+      <td>200-ball falling pit settling over 60 frames, 10-tier cube stack stability, fluent raycasting DSL.</td>
+    </tr>
+    <tr>
+      <td><strong>4. Audio & Tweens</strong></td>
+      <td>4 suites</td>
+      <td><code>test_audio_animation.cr</code>, <code>test_tween_dsl.cr</code>, <code>test_tweens_animation.cr</code></td>
+      <td>16-pillar fluent tween stepping DSL, AudioServer bus routing, AnimationPlayer keyframing.</td>
+    </tr>
+    <tr>
+      <td><strong>5. Resources & Scenes</strong></td>
+      <td>5 suites</td>
+      <td><code>test_resources_utilities.cr</code>, <code>test_scenes_persistence.cr</code>, <code>test_resource_card_lifecycle.cr</code></td>
+      <td>PackedScene serialization, custom Resource cards, ConfigFile encryption, reference counting.</td>
+    </tr>
+    <tr>
+      <td><strong>6. Memory & Safety</strong></td>
+      <td>5 suites</td>
+      <td><code>test_dead_pointer_safety.cr</code>, <code>test_lifecycle_destruction.cr</code>, <code>test_destruction_and_threads_multiframe.cr</code></td>
+      <td>Multi-wrapper aliasing dead-pointer traps, queue_free vs destroy, 50-node multi-frame cascade.</td>
+    </tr>
+    <tr>
+      <td><strong>7. Concurrency & Fibers</strong></td>
+      <td>6 suites</td>
+      <td><code>test_concurrency.cr</code>, <code>test_concurrency_actor_channel.cr</code>, <code>test_thread_safety_enforcement.cr</code></td>
+      <td>Cooperative fibers yielding across frames, Actor Pattern worker channels, thread affinity gates.</td>
+    </tr>
+    <tr>
+      <td><strong>8. Signals & Events</strong></td>
+      <td>5 suites</td>
+      <td><code>test_callable_signals_advanced.cr</code>, <code>test_signal_safety_multiframe.cr</code>, <code>test_signal_bus_advanced.cr</code></td>
+      <td>Custom Callables, dead listener auto-pruning, global decoupled signal buses, priority propagation.</td>
+    </tr>
+    <tr>
+      <td><strong>9. ClassDB & Reflection</strong></td>
+      <td>6 suites</td>
+      <td><code>test_classdb_coverage.cr</code>, <code>test_macros_dsl.cr</code>, <code>test_dsl_edge_cases_and_leaks.cr</code></td>
+      <td>ClassDB method table reflection, AST macro expansion, onready? lazy binding, dynamic properties.</td>
+    </tr>
+    <tr>
+      <td><strong>10. GDScript Interop</strong></td>
+      <td>4 suites</td>
+      <td><code>test_gdscript_channel_signal_interop.cr</code>, <code>test_gdscript_inheritance_polymorphism.cr</code></td>
+      <td>GDScript signals unboxing to Crystal channels, GDScript classes inheriting from Crystal nodes.</td>
+    </tr>
+    <tr>
+      <td><strong>11. Toolchain & Addons</strong></td>
+      <td>10 suites</td>
+      <td><code>test_multi_addon_isolation.cr</code>, <code>test_editor_plugins_comprehensive.cr</code>, <code>test_script_first_class.cr</code></td>
+      <td>5-addon ClassDB conflict isolation, EditorPlugin dock lifecycle, CrystalScript engine resource.</td>
+    </tr>
+    <tr>
+      <td><strong>12. Deep Bindings & Servers</strong></td>
+      <td>5 suites</td>
+      <td><code>test_packed_arrays_containers.cr</code>, <code>test_variant_math_deep.cr</code>, <code>test_servers_low_level_rid.cr</code></td>
+      <td>Contiguous PackedArrays, 38-variant math operators, low-level RenderingServer RID handles.</td>
+    </tr>
+    <tr>
+      <td><strong>13. Procedural & Navigation</strong></td>
+      <td>3 suites</td>
+      <td><code>test_noise_procedural_generation.cr</code>, <code>test_astar_navigation.cr</code>, <code>test_image_pixel_buffer.cr</code></td>
+      <td>FastNoiseLite fractal octaves, AStar2D/3D weighted pathfinding, raw RGBA8 image pixel buffers.</td>
+    </tr>
+    <tr>
+      <td><strong>14. Gameplay & Architecture</strong></td>
+      <td>13 suites</td>
+      <td><code>test_fsm_dsl.cr</code>, <code>test_hsm_pushdown_automata.cr</code>, <code>test_node_pool_stress.cr</code>, <code>test_combat_scenario.cr</code></td>
+      <td>Hierarchical State Machines, zero-allocation 1,000-bullet pooling, real-time combat simulation.</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_06_quantitative_zero_leak_verification:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_06_quantitative_zero_leak_verification</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_06_quantitative_zero_leak_verification%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Quantitative Zero Memory Leak Verification</strong>: Mathematical leak verification using Godot Performance monitors and Boehm GC.</p>
+<p>Memory leaks are fatal in native game development. Lapis enforces quantitative zero-leak verification
+via <code><a href="../../../Lapis/Test.html#assert_no_leak%28max_delta_objects%3AInt32%3D0%2Cname%3AString%3D%22Operation%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%2C%26block%3A-%3ET%29forallT-instance-method">Lapis::Test.assert_no_leak</a></code>, leveraging Godot's internal engine performance monitors:</p>
+<pre><code class="language-crystal"><span class="k">def</span> <span class="m">assert_no_leak</span>(max_delta_objects : <span class="t">Int32</span> <span class="o">=</span> <span class="n">0</span>, name : <span class="t">String</span> <span class="o">=</span> <span class="s">&quot;Operation&quot;</span>, <span class="o">&amp;</span>block)
+  <span class="n">5</span>.times { <span class="t">Fiber</span>.<span class="k">yield</span> }
+  <span class="t">GC</span>.collect
+
+  perf <span class="o">=</span> <span class="t">Godot</span>.performance
+  initial_objects <span class="o">=</span> perf.get_monitor(<span class="t">Godot</span><span class="t">::</span><span class="t">Performance</span><span class="t">::</span><span class="t">Monitor</span><span class="t">::</span><span class="t">ObjectCount</span>).to_i64
+  initial_nodes   <span class="o">=</span> perf.get_monitor(<span class="t">Godot</span><span class="t">::</span><span class="t">Performance</span><span class="t">::</span><span class="t">Monitor</span><span class="t">::</span><span class="t">ObjectNodeCount</span>).to_i64
+
+  <span class="k">yield</span>
+
+  <span class="n">5</span>.times { <span class="t">Fiber</span>.<span class="k">yield</span> }
+  <span class="t">GC</span>.collect
+
+  final_objects <span class="o">=</span> perf.get_monitor(<span class="t">Godot</span><span class="t">::</span><span class="t">Performance</span><span class="t">::</span><span class="t">Monitor</span><span class="t">::</span><span class="t">ObjectCount</span>).to_i64
+  final_nodes   <span class="o">=</span> perf.get_monitor(<span class="t">Godot</span><span class="t">::</span><span class="t">Performance</span><span class="t">::</span><span class="t">Monitor</span><span class="t">::</span><span class="t">ObjectNodeCount</span>).to_i64
+
+  delta_objects <span class="o">=</span> (final_objects <span class="o">-</span> initial_objects).abs
+  delta_nodes   <span class="o">=</span> (final_nodes <span class="o">-</span> initial_nodes).abs
+
+  assert_lte delta_objects, max_delta_objects, <span class="s">&quot;</span><span class="i">#{</span>name<span class="i">}</span><span class="s">: Object leak detected!&quot;</span>
+  assert_eq delta_nodes, <span class="n">0</span>, <span class="s">&quot;</span><span class="i">#{</span>name<span class="i">}</span><span class="s">: Node leak detected!&quot;</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_07_developer_commands_and_cli:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_07_developer_commands_and_cli</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_07_developer_commands_and_cli%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Developer Test Commands Reference</strong>: Reference guide for invoking tests via Make and the Lapis CLI.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Workflow</th>
+      <th>Command</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Full Test Suite</strong></td>
+      <td><code>make test</code> or <code>bin/lapis test</code></td>
+      <td>Executes Specs, Tool Tests, Standalone, and Runtime Project.</td>
+    </tr>
+    <tr>
+      <td><strong>Interactive TUI</strong></td>
+      <td><code>bin/lapis test --tui</code> (or <code>make test TUI=1</code>)</td>
+      <td>Launches double-buffered ANSI dashboard with live progress metrics.</td>
+    </tr>
+    <tr>
+      <td><strong>Crystal Specs Only</strong></td>
+      <td><code>make spec</code></td>
+      <td>Runs Phase 1a and Phase 1b unit specifications.</td>
+    </tr>
+    <tr>
+      <td><strong>Tool Tests Only</strong></td>
+      <td><code>crystal spec spec/editor_driver_spec.cr</code></td>
+      <td>Executes headless in-editor tool tests via EditorDriver.</td>
+    </tr>
+    <tr>
+      <td><strong>Filter by Category</strong></td>
+      <td><code>bin/lapis test -c "Concurrency"</code></td>
+      <td>Runs only runtime test suites in the specified category.</td>
+    </tr>
+    <tr>
+      <td><strong>Filter by Pattern</strong></td>
+      <td><code>bin/lapis test -f "Signal"</code></td>
+      <td>Runs only test cases whose names match the given regex pattern.</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::I_ARCHITECTURE_AND_EXTENSIONS::A_DUAL_PARADIGM_MODEL - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>I_ARCHITECTURE_AND_EXTENSIONS::<wbr>A_DUAL_PARADIGM_MODEL
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="the-dual-paradigm-execution-model" class="anchor" href="#the-dual-paradigm-execution-model">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>The Dual-Paradigm Execution Model</h1>
+<p>Comprehensive architectural deep dive into Lapis's dual execution paradigms, comparing
+in-editor GDExtension dynamic loading with standalone LibGodot host execution.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Comparative Architectural Matrix</strong></td>
+      <td><code>.topic_00_paradigm_comparison</code></td>
+      <td>Host binary, loading mechanics, GC init, and primary use cases.</td>
+    </tr>
+    <tr>
+      <td><strong>Mode A: GDExtension Dynamic Loading</strong></td>
+      <td><code>.topic_01_mode_a_mechanics</code></td>
+      <td>How Godot loads crystal_bridge.dll and bootstraps Crystal's runtime.</td>
+    </tr>
+    <tr>
+      <td><strong>Mode B: Standalone LibGodot Host</strong></td>
+      <td><code>.topic_02_mode_b_mechanics</code></td>
+      <td>Crystal executable hosting the Godot engine directly.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Architecture Spec</strong>: <code>AGENTS.md</code></li>
+<li><strong>Bridge Source</strong>: <code>src/bridge/crystal_bridge.cpp</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/i_architecture_and_extensions/a_dual_paradigm_model.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_paradigm_comparison%3ANil-class-method" class="signature"><strong>.topic_00_paradigm_comparison</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Comparative Architectural Matrix</strong>: Host binary, loading mechanics, GC init, and primary use cases.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_mode_a_mechanics%3ANil-class-method" class="signature"><strong>.topic_01_mode_a_mechanics</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Mode A: GDExtension Dynamic Loading</strong>: How Godot loads crystal_bridge.dll and bootstraps Crystal's runtime.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_mode_b_mechanics%3ANil-class-method" class="signature"><strong>.topic_02_mode_b_mechanics</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Mode B: Standalone LibGodot Host</strong>: Crystal executable hosting the Godot engine directly.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_paradigm_comparison:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_paradigm_comparison</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_paradigm_comparison%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Comparative Architectural Matrix</strong>: Host binary, loading mechanics, GC init, and primary use cases.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Mode A: Host is godot.exe, dynamic DLL loading via GDExtension bridge</li>
+<li>Mode B: Host is game.exe, statically or dynamically linked LibGodot host</li>
+<li>Mode A features instant F5 hot reloading via shadow copies</li>
+<li>Mode B provides minimal memory footprint and zero GDExtension loader overhead</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_mode_a_mechanics:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_mode_a_mechanics</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_mode_a_mechanics%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Mode A: GDExtension Dynamic Loading</strong>: How Godot loads crystal_bridge.dll and bootstraps Crystal's runtime.</p>
+<p>In Mode A (Development &amp; Editor):</p>
+<ol>
+<li>Godot boots and parses <code>addons/crystal_integration/crystal.gdextension</code>.</li>
+<li>Godot calls <code>crystal_library_init</code> in <code>crystal_bridge.dll</code>.</li>
+<li>The bridge initializes Boehm GC (<code>GC_init()</code>) and CRT hooks.</li>
+<li>The bridge loads <code>bin/game.dll</code> (via shadow copy on Windows).</li>
+<li>The bridge passes function pointers to <code>crystal_godot_init</code>.</li>
+<li>Custom Crystal nodes register with Godot's <code><a href="../../../Godot/ClassDB.html">ClassDB</a></code>.</li>
+</ol>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_mode_b_mechanics:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_mode_b_mechanics</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_mode_b_mechanics%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Mode B: Standalone LibGodot Host</strong>: Crystal executable hosting the Godot engine directly.</p>
+<p>In Mode B (Production Shipping &amp; Headless Runners):</p>
+<ol>
+<li>The OS executes <code>bin/game.exe</code> (a native Crystal binary).</li>
+<li>The Crystal CRT initializes Boehm GC natively.</li>
+<li>The Crystal executable dynamically links <code>bin/libgodot.dll</code>.</li>
+<li>Crystal invokes <code>libgodot_create_godot_instance</code> and drives the engine main loop.</li>
+<li>Provides a self-contained, high-performance runtime for dedicated servers and production exports.</li>
+</ol>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

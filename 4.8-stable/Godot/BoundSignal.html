@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::BoundSignal - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Godot::<wbr>BoundSignal
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../Godot/BoundSignal.html">Godot::BoundSignal</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Represents a signal bound to a specific Godot object instance.
+Enables first-class signal handling, inspection, connection, emission, and non-blocking <code><a href="../Godot/BoundSignal.html#await%28timeout_sec%3AFloat64%7CNil%3Dnil%29%3AAwaitStatus%28Array%28Variant%29%29-instance-method">#await</a></code>.</p>
+<p>Examples:</p>
+<pre><code class="language-crystal">await(enemy.died)
+await(enemy.died, timeout_sec: <span class="n">2.0</span>)
+enemy.died.await
+enemy.health_changed.connect { <span class="o">|</span>cur, max<span class="o">|</span> puts <span class="s">&quot;Health: </span><span class="i">#{</span>cur<span class="i">}</span><span class="s">/</span><span class="i">#{</span>max<span class="i">}</span><span class="s">&quot;</span> }</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="direct-known-subclasses" class="anchor" href="#direct-known-subclasses">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Direct Known Subclasses
+  </h2>
+  <ul class="other-types-list">
+    
+      <li class="other-type"><a href="../Godot/TypedSignal.html">Godot::TypedSignal(*T)</a></li>
+    
+  </ul>
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      lapis/cs_extras/signal_operators.cr
+    
+    <br/>
+  
+    
+      lapis/extras/operators.cr
+    
+    <br/>
+  
+    
+      libgodot/signals/bound_signal.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28target%3AGodot%3A%3AObject%2Cname%3AString%29-class-method" class="signature"><strong>.new</strong>(target : Godot::Object, name : String)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#%2B%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3AselfforallR-instance-method" class="signature"><strong>#+</strong>(proc : Proc(Array(Variant), R)) : <span class="k">self</span> forall R</a>
+        
+          <div class="summary"><p>Operator <code><a href="../Godot/BoundSignal.html#%2B%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3AselfforallR-instance-method">#+</a></code> syntactic sugar for <code><a href="../Godot/BoundSignal.html#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscription-instance-method">#connect</a></code> with a Proc (supports <code>sig += -&gt;handler</code>)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%2B%28proc%3AProc%28T%2CR%29%29%3AselfforallT%2CR-instance-method" class="signature"><strong>#+</strong>(proc : Proc(T, R)) : <span class="k">self</span> forall T, R</a>
+        
+          <div class="summary"><p>Operator <code><a href="../Godot/BoundSignal.html#%2B%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3AselfforallR-instance-method">#+</a></code> for 1-argument typed Proc (supports `sig += -&gt;(player : Player) { ...</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%2B%28proc%3AProc%28T0%2CT1%2CR%29%29%3AselfforallT0%2CT1%2CR-instance-method" class="signature"><strong>#+</strong>(proc : Proc(T0, T1, R)) : <span class="k">self</span> forall T0, T1, R</a>
+        
+          <div class="summary"><p>Operator <code><a href="../Godot/BoundSignal.html#%2B%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3AselfforallR-instance-method">#+</a></code> for 2-argument typed Proc (supports `sig += -&gt;(player : Player, sword : Sword) { ...</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%2B%28proc%3AProc%28R%29%29%3AselfforallR-instance-method" class="signature"><strong>#+</strong>(proc : Proc(R)) : <span class="k">self</span> forall R</a>
+        
+          <div class="summary"><p>Operator <code><a href="../Godot/BoundSignal.html#%2B%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3AselfforallR-instance-method">#+</a></code> syntactic sugar for <code><a href="../Godot/BoundSignal.html#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscription-instance-method">#connect</a></code> with a 0-argument Proc (supports <code>sig += -&gt;handler</code>)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%2B%28sub%3ASignalSubscription%29%3Aself-instance-method" class="signature"><strong>#+</strong>(sub : SignalSubscription) : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Operator <code><a href="../Godot/BoundSignal.html#%2B%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3AselfforallR-instance-method">#+</a></code> syntactic sugar accepting a SignalSubscription directly</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#-%28proc%3AProc%29%3Aself-instance-method" class="signature"><strong>#-</strong>(proc : Proc) : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Operator <code><a href="../Godot/BoundSignal.html#-%28proc%3AProc%29%3Aself-instance-method">#-</a></code> syntactic sugar for disconnecting a Proc (supports <code>sig -= -&gt;handler</code>)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#-%28sub%3ASignalSubscription%29%3Aself-instance-method" class="signature"><strong>#-</strong>(sub : SignalSubscription) : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Operator <code><a href="../Godot/BoundSignal.html#-%28proc%3AProc%29%3Aself-instance-method">#-</a></code> syntactic sugar for disconnecting a SignalSubscription (supports <code>sig -= sub</code>)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3C%3C%28%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method" class="signature"><strong>#<<</strong>(&block : Array(Variant) -> Void) : SignalSubscription</a>
+        
+          <div class="summary"><p>Operator <code>&lt;&lt;</code> syntactic sugar for <code><a href="../Godot/BoundSignal.html#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscription-instance-method">#connect</a></code> with a block</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3C%3C%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3ASignalSubscriptionforallR-instance-method" class="signature"><strong>#<<</strong>(proc : Proc(Array(Variant), R)) : SignalSubscription forall R</a>
+        
+          <div class="summary"><p>Operator <code>&lt;&lt;</code> syntactic sugar for <code><a href="../Godot/BoundSignal.html#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscription-instance-method">#connect</a></code> with a Proc</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3C%3C%28proc%3AProc%28R%29%29%3ASignalSubscriptionforallR-instance-method" class="signature"><strong>#<<</strong>(proc : Proc(R)) : SignalSubscription forall R</a>
+        
+          <div class="summary"><p>Operator <code>&lt;&lt;</code> syntactic sugar for <code><a href="../Godot/BoundSignal.html#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscription-instance-method">#connect</a></code> with a 0-argument Proc</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3E%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3ASignalSubscriptionforallR-instance-method" class="signature"><strong>#></strong>(proc : Proc(Array(Variant), R)) : SignalSubscription forall R</a>
+        
+          <div class="summary"><p>Strict pipe (&gt;) to a Proc accepting raw Variant array or 0-arg Proc</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3E%28proc%3AProc%28R%29%29%3ASignalSubscriptionforallR-instance-method" class="signature"><strong>#></strong>(proc : Proc(R)) : SignalSubscription forall R</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3E%28target_signal%3ABoundSignal%29%3ASignalSubscription-instance-method" class="signature"><strong>#></strong>(target_signal : BoundSignal) : SignalSubscription</a>
+        
+          <div class="summary"><p>Strict pipe (&gt;): Dispatches to target signal passing raw arguments</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3E%3E%28target_signal%3ATypedSignal%28%2AU%29%29%3ASignalSubscriptionforallU-instance-method" class="signature"><strong>#>></strong>(target_signal : TypedSignal(<span class="o">*</span><span class="t">U</span>)) : SignalSubscription forall U</a>
+        
+          <div class="summary"><p>Loose pipe (&gt;&gt;) to a strongly-typed TypedSignal(*U) with automatic downcasting &amp; arity adaptation</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3E%3E%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3ASignalSubscriptionforallR-instance-method" class="signature"><strong>#>></strong>(proc : Proc(Array(Variant), R)) : SignalSubscription forall R</a>
+        
+          <div class="summary"><p>Loose pipe (&gt;&gt;) to a Proc accepting raw Variant array</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3E%3E%28proc%3AProc%28%2AU%2CR%29%29%3ASignalSubscriptionforallU%2CR-instance-method" class="signature"><strong>#>></strong>(proc : Proc(<span class="o">*</span><span class="t">U</span>, R)) : SignalSubscription forall U, R</a>
+        
+          <div class="summary"><p>Loose pipe (&gt;&gt;) to any N-argument typed Proc(*U, R) with automatic arity trimming, polymorphic downcasting, and numeric coercion.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3E%3E%28target_signal%3ABoundSignal%29%3ASignalSubscription-instance-method" class="signature"><strong>#>></strong>(target_signal : BoundSignal) : SignalSubscription</a>
+        
+          <div class="summary"><p>Loose / adaptive pipe (&gt;&gt;): Dispatches with arity trimming and type downcasting</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3E%3E%28receiver_method%3ATuple%28Godot%3A%3AObject%2CString%7CSymbol%29%29%3ASignalSubscription-instance-method" class="signature"><strong>#>></strong>(receiver_method : Tuple(Godot::Object, String | Symbol)) : SignalSubscription</a>
+        
+          <div class="summary"><p>Loose pipe (&gt;&gt;) to a target object and method tuple: <code>sig &gt;&gt; {target, :on_event}</code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#active%3F%3ABool-instance-method" class="signature"><strong>#active?</strong> : Bool</a>
+        
+          <div class="summary"><p>Returns true if the bound object is active and not destroyed</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#alive%3F%3ABool-instance-method" class="signature"><strong>#alive?</strong> : Bool</a>
+        
+          <div class="summary"><p>Returns true if the bound object is still alive in ObjectDB</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#await%28timeout_sec%3AFloat64%7CNil%3Dnil%29%3AAwaitStatus%28Array%28Variant%29%29-instance-method" class="signature"><strong>#await</strong>(timeout_sec : Float64 | Nil = <span class="n">nil</span>) : AwaitStatus(Array(Variant))</a>
+        
+          <div class="summary"><p>Cooperatively awaits this signal without blocking the engine main loop.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#await%28timeout_sec%3ANumber%29%3AAwaitStatus%28Array%28Variant%29%29-instance-method" class="signature"><strong>#await</strong>(timeout_sec : Number) : AwaitStatus(Array(Variant))</a>
+        
+          <div class="summary"><p>Cooperatively awaits this signal with timeout in seconds</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#await%21%28timeout_sec%3AFloat64%7CNil%3Dnil%29%3AArray%28Variant%29-instance-method" class="signature"><strong>#await!</strong>(timeout_sec : Float64 | Nil = <span class="n">nil</span>) : Array(Variant)</a>
+        
+          <div class="summary"><p>Cooperatively awaits this signal, returning the emitted arguments as Array(Variant), or raising Godot::TimeoutError if timeout_sec expires.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#await%21%28timeout_sec%3ANumber%29%3AArray%28Variant%29-instance-method" class="signature"><strong>#await!</strong>(timeout_sec : Number) : Array(Variant)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#await%3F%28timeout_sec%3AFloat64%7CNil%3Dnil%29%3AArray%28Variant%29%7CNil-instance-method" class="signature"><strong>#await?</strong>(timeout_sec : Float64 | Nil = <span class="n">nil</span>) : Array(Variant) | Nil</a>
+        
+          <div class="summary"><p>Cooperatively awaits this signal, returning Array(Variant)?, or nil if timeout_sec expires.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#await%3F%28timeout_sec%3ANumber%29%3AArray%28Variant%29%7CNil-instance-method" class="signature"><strong>#await?</strong>(timeout_sec : Number) : Array(Variant) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clear%3Aself-instance-method" class="signature"><strong>#clear</strong> : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Fluent alias for disconnect_all</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscription-instance-method" class="signature"><strong>#connect</strong>(flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, callback : Proc(Array(Variant), Void) | Nil = <span class="n">nil</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>) : SignalSubscription</a>
+        
+          <div class="summary"><p>Connects a callback proc to this signal</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method" class="signature"><strong>#connect</strong>(flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : Array(Variant) -> Void) : SignalSubscription</a>
+        
+          <div class="summary"><p>Connects a callback block to this signal (supports 1-arg <code>|args|</code> and 0-arg blocks)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#connect%28receiver%3AGodot%3A%3AObject%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2C%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method" class="signature"><strong>#connect</strong>(receiver : Godot::Object, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, &block : Array(Variant) -> Void) : SignalSubscription</a>
+        
+          <div class="summary"><p>Connects a callback block to this signal with explicit receiver tracking as first positional argument</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#connect%28type0%3AT0.class%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2C%26block%3AT0-%3EVoid%29%3ASignalSubscriptionforallT0-instance-method" class="signature"><strong>#connect</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, &block : T0 -> Void) : SignalSubscription forall T0</a>
+        
+          <div class="summary"><p>Connects with 1 positional type filter</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#connect%28type0%3AT0.class%2Ctype1%3AT1.class%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2C%26block%3AT0%2CT1-%3EVoid%29%3ASignalSubscriptionforallT0%2CT1-instance-method" class="signature"><strong>#connect</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, &block : T0, T1 -> Void) : SignalSubscription forall T0, T1</a>
+        
+          <div class="summary"><p>Connects with 2 positional type filters</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#connect%28listener_target%3AGodot%3A%3AObject%2Cmethod_name%3ASymbol%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%29%3ASignalSubscription-instance-method" class="signature"><strong>#connect</strong>(listener_target : Godot::Object, method_name : Symbol, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>) : SignalSubscription</a>
+        
+          <div class="summary"><p>Connects this signal to a method call on a target object by symbol name</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#connect_one_shot%28%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method" class="signature"><strong>#connect_one_shot</strong>(&block : Array(Variant) -> Void) : SignalSubscription</a>
+        
+          <div class="summary"><p>Backwards-compatibility helper redirecting to ConnectFlags::OneShot</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#connected%3F%3ABool-instance-method" class="signature"><strong>#connected?</strong> : Bool</a>
+        
+          <div class="summary"><p>Returns true if this signal currently has any active subscribers</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#connection_count%3AInt32-instance-method" class="signature"><strong>#connection_count</strong> : Int32</a>
+        
+          <div class="summary"><p>Returns the count of active subscriptions for this signal</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#disconnect%3Aself-instance-method" class="signature"><strong>#disconnect</strong> : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Disconnects all active subscriptions for this signal on the target</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#disconnect_all%3Aself-instance-method" class="signature"><strong>#disconnect_all</strong> : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Disconnects all active subscriptions for this signal on the target (alias)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emit%28%2Aargs%29%3Aself-instance-method" class="signature"><strong>#emit</strong>(*args) : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Emits this signal on the target object</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_connections%3F%3ABool-instance-method" class="signature"><strong>#has_connections?</strong> : Bool</a>
+        
+          <div class="summary"><p>Alias to <code><a href="../Godot/BoundSignal.html#connected%3F%3ABool-instance-method">#connected?</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#name%3AString-instance-method" class="signature"><strong>#name</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#once%28type0%3AT0.class%2Ctype1%3AT1.class%2C%26block%3AT0%2CT1-%3EVoid%29%3ASignalSubscriptionforallT0%2CT1-instance-method" class="signature"><strong>#once</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, &block : T0, T1 -> Void) : SignalSubscription forall T0, T1</a>
+        
+          <div class="summary"><p>One-shot listener with 2 positional type filters</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#once%28type0%3AT0.class%2C%26block%3AT0-%3EVoid%29%3ASignalSubscriptionforallT0-instance-method" class="signature"><strong>#once</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, &block : T0 -> Void) : SignalSubscription forall T0</a>
+        
+          <div class="summary"><p>One-shot listener with 1 positional type filter</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#once%28%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method" class="signature"><strong>#once</strong>(&block : Array(Variant) -> Void) : SignalSubscription</a>
+        
+          <div class="summary"><p>Idiomatic shorthand alias for <code><a href="../Godot/BoundSignal.html#connect_one_shot%28%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method">#connect_one_shot</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pipe_to%28target_signal%3ABoundSignal%2Cstrict%3ABool%3Dfalse%29%3ASignalSubscription-instance-method" class="signature"><strong>#pipe_to</strong>(target_signal : BoundSignal, strict : Bool = <span class="n">false</span>) : SignalSubscription</a>
+        
+          <div class="summary"><p>Pipes this signal to target signal</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#target%3AGodot%3A%3AObject-instance-method" class="signature"><strong>#target</strong> : Godot::Object</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#target_id%3AUInt64-instance-method" class="signature"><strong>#target_id</strong> : UInt64</a>
+        
+          <div class="summary"><p>Returns the target's 64-bit instance ID (or Crystal object_id for unparented Crystal nodes)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_s%28io%3AIO%29%3AVoid-instance-method" class="signature"><strong>#to_s</strong>(io : IO) : Void</a>
+        
+          <div class="summary"><p>Appends a short String representation of this object which includes its class name and its object address.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(target:Godot::Object,name:String)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(target : <a href="../Godot/Object.html">Godot::Object</a>, name : <a href="../String.html">String</a>)
+
+        <a class="method-permalink" href="#new%28target%3AGodot%3A%3AObject%2Cname%3AString%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="+(proc:Proc(Array(Variant),R)):selfforallR-instance-method">
+      <div class="signature">
+        
+        def <strong>+</strong>(proc : Proc(<a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>), R)) : <span class="k">self</span> forall R
+
+        <a class="method-permalink" href="#%2B%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3AselfforallR-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Operator <code><a href="../Godot/BoundSignal.html#%2B%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3AselfforallR-instance-method">#+</a></code> syntactic sugar for <code><a href="../Godot/BoundSignal.html#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscription-instance-method">#connect</a></code> with a Proc (supports <code>sig += -&gt;handler</code>)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="+(proc:Proc(T,R)):selfforallT,R-instance-method">
+      <div class="signature">
+        
+        def <strong>+</strong>(proc : Proc(T, R)) : <span class="k">self</span> forall T, R
+
+        <a class="method-permalink" href="#%2B%28proc%3AProc%28T%2CR%29%29%3AselfforallT%2CR-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Operator <code><a href="../Godot/BoundSignal.html#%2B%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3AselfforallR-instance-method">#+</a></code> for 1-argument typed Proc (supports <code>sig += -&gt;(player : Player) { ... }</code>)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="+(proc:Proc(T0,T1,R)):selfforallT0,T1,R-instance-method">
+      <div class="signature">
+        
+        def <strong>+</strong>(proc : Proc(T0, T1, R)) : <span class="k">self</span> forall T0, T1, R
+
+        <a class="method-permalink" href="#%2B%28proc%3AProc%28T0%2CT1%2CR%29%29%3AselfforallT0%2CT1%2CR-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Operator <code><a href="../Godot/BoundSignal.html#%2B%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3AselfforallR-instance-method">#+</a></code> for 2-argument typed Proc (supports <code>sig += -&gt;(player : Player, sword : Sword) { ... }</code>)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="+(proc:Proc(R)):selfforallR-instance-method">
+      <div class="signature">
+        
+        def <strong>+</strong>(proc : Proc(R)) : <span class="k">self</span> forall R
+
+        <a class="method-permalink" href="#%2B%28proc%3AProc%28R%29%29%3AselfforallR-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Operator <code><a href="../Godot/BoundSignal.html#%2B%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3AselfforallR-instance-method">#+</a></code> syntactic sugar for <code><a href="../Godot/BoundSignal.html#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscription-instance-method">#connect</a></code> with a 0-argument Proc (supports <code>sig += -&gt;handler</code>)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="+(sub:SignalSubscription):self-instance-method">
+      <div class="signature">
+        
+        def <strong>+</strong>(sub : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#%2B%28sub%3ASignalSubscription%29%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Operator <code><a href="../Godot/BoundSignal.html#%2B%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3AselfforallR-instance-method">#+</a></code> syntactic sugar accepting a SignalSubscription directly</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="-(proc:Proc):self-instance-method">
+      <div class="signature">
+        
+        def <strong>-</strong>(proc : Proc) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#-%28proc%3AProc%29%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Operator <code><a href="../Godot/BoundSignal.html#-%28proc%3AProc%29%3Aself-instance-method">#-</a></code> syntactic sugar for disconnecting a Proc (supports <code>sig -= -&gt;handler</code>)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="-(sub:SignalSubscription):self-instance-method">
+      <div class="signature">
+        
+        def <strong>-</strong>(sub : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#-%28sub%3ASignalSubscription%29%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Operator <code><a href="../Godot/BoundSignal.html#-%28proc%3AProc%29%3Aself-instance-method">#-</a></code> syntactic sugar for disconnecting a SignalSubscription (supports <code>sig -= sub</code>)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="&lt;&lt;(&amp;block:Array(Variant)-&gt;Void):SignalSubscription-instance-method">
+      <div class="signature">
+        
+        def <strong><<</strong>(&block : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>) -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
+
+        <a class="method-permalink" href="#%3C%3C%28%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Operator <code>&lt;&lt;</code> syntactic sugar for <code><a href="../Godot/BoundSignal.html#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscription-instance-method">#connect</a></code> with a block</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="&lt;&lt;(proc:Proc(Array(Variant),R)):SignalSubscriptionforallR-instance-method">
+      <div class="signature">
+        
+        def <strong><<</strong>(proc : Proc(<a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>), R)) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall R
+
+        <a class="method-permalink" href="#%3C%3C%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3ASignalSubscriptionforallR-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Operator <code>&lt;&lt;</code> syntactic sugar for <code><a href="../Godot/BoundSignal.html#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscription-instance-method">#connect</a></code> with a Proc</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="&lt;&lt;(proc:Proc(R)):SignalSubscriptionforallR-instance-method">
+      <div class="signature">
+        
+        def <strong><<</strong>(proc : Proc(R)) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall R
+
+        <a class="method-permalink" href="#%3C%3C%28proc%3AProc%28R%29%29%3ASignalSubscriptionforallR-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Operator <code>&lt;&lt;</code> syntactic sugar for <code><a href="../Godot/BoundSignal.html#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscription-instance-method">#connect</a></code> with a 0-argument Proc</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="&gt;(proc:Proc(Array(Variant),R)):SignalSubscriptionforallR-instance-method">
+      <div class="signature">
+        
+        def <strong>></strong>(proc : Proc(<a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>), R)) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall R
+
+        <a class="method-permalink" href="#%3E%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3ASignalSubscriptionforallR-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Strict pipe (&gt;) to a Proc accepting raw Variant array or 0-arg Proc</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="&gt;(proc:Proc(R)):SignalSubscriptionforallR-instance-method">
+      <div class="signature">
+        
+        def <strong>></strong>(proc : Proc(R)) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall R
+
+        <a class="method-permalink" href="#%3E%28proc%3AProc%28R%29%29%3ASignalSubscriptionforallR-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="&gt;(target_signal:BoundSignal):SignalSubscription-instance-method">
+      <div class="signature">
+        
+        def <strong>></strong>(target_signal : <a href="../Godot/BoundSignal.html">BoundSignal</a>) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
+
+        <a class="method-permalink" href="#%3E%28target_signal%3ABoundSignal%29%3ASignalSubscription-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Strict pipe (&gt;): Dispatches to target signal passing raw arguments</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="&gt;&gt;(target_signal:TypedSignal(*U)):SignalSubscriptionforallU-instance-method">
+      <div class="signature">
+        
+        def <strong>>></strong>(target_signal : <a href="../Godot/TypedSignal.html">TypedSignal</a>(<span class="o">*</span><span class="t">U</span>)) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall U
+
+        <a class="method-permalink" href="#%3E%3E%28target_signal%3ATypedSignal%28%2AU%29%29%3ASignalSubscriptionforallU-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Loose pipe (&gt;&gt;) to a strongly-typed TypedSignal(*U) with automatic downcasting &amp; arity adaptation</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="&gt;&gt;(proc:Proc(Array(Variant),R)):SignalSubscriptionforallR-instance-method">
+      <div class="signature">
+        
+        def <strong>>></strong>(proc : Proc(<a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>), R)) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall R
+
+        <a class="method-permalink" href="#%3E%3E%28proc%3AProc%28Array%28Variant%29%2CR%29%29%3ASignalSubscriptionforallR-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Loose pipe (&gt;&gt;) to a Proc accepting raw Variant array</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="&gt;&gt;(proc:Proc(*U,R)):SignalSubscriptionforallU,R-instance-method">
+      <div class="signature">
+        
+        def <strong>>></strong>(proc : Proc(<span class="o">*</span><span class="t">U</span>, R)) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall U, R
+
+        <a class="method-permalink" href="#%3E%3E%28proc%3AProc%28%2AU%2CR%29%29%3ASignalSubscriptionforallU%2CR-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Loose pipe (&gt;&gt;) to any N-argument typed Proc(*U, R) with automatic
+arity trimming, polymorphic downcasting, and numeric coercion.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="&gt;&gt;(target_signal:BoundSignal):SignalSubscription-instance-method">
+      <div class="signature">
+        
+        def <strong>>></strong>(target_signal : <a href="../Godot/BoundSignal.html">BoundSignal</a>) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
+
+        <a class="method-permalink" href="#%3E%3E%28target_signal%3ABoundSignal%29%3ASignalSubscription-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Loose / adaptive pipe (&gt;&gt;): Dispatches with arity trimming and type downcasting</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="&gt;&gt;(receiver_method:Tuple(Godot::Object,String|Symbol)):SignalSubscription-instance-method">
+      <div class="signature">
+        
+        def <strong>>></strong>(receiver_method : <a href="../Tuple.html">Tuple</a>(<a href="../Godot/Object.html">Godot::Object</a>, <a href="../String.html">String</a> | Symbol)) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
+
+        <a class="method-permalink" href="#%3E%3E%28receiver_method%3ATuple%28Godot%3A%3AObject%2CString%7CSymbol%29%29%3ASignalSubscription-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Loose pipe (&gt;&gt;) to a target object and method tuple: <code>sig &gt;&gt; {target, :on_event}</code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="active?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>active?</strong> : Bool
+
+        <a class="method-permalink" href="#active%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if the bound object is active and not destroyed</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="alive?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>alive?</strong> : Bool
+
+        <a class="method-permalink" href="#alive%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if the bound object is still alive in ObjectDB</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="await(timeout_sec:Float64|Nil=nil):AwaitStatus(Array(Variant))-instance-method">
+      <div class="signature">
+        
+        def <strong>await</strong>(timeout_sec : <a href="../Float64.html">Float64</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Godot/AwaitStatus.html">AwaitStatus</a>(<a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>))
+
+        <a class="method-permalink" href="#await%28timeout_sec%3AFloat64%7CNil%3Dnil%29%3AAwaitStatus%28Array%28Variant%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Cooperatively awaits this signal without blocking the engine main loop.
+Returns an AwaitStatus(Array(Variant)) indicating completion or timeout.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="await(timeout_sec:Number):AwaitStatus(Array(Variant))-instance-method">
+      <div class="signature">
+        
+        def <strong>await</strong>(timeout_sec : <a href="../Number.html">Number</a>) : <a href="../Godot/AwaitStatus.html">AwaitStatus</a>(<a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>))
+
+        <a class="method-permalink" href="#await%28timeout_sec%3ANumber%29%3AAwaitStatus%28Array%28Variant%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Cooperatively awaits this signal with timeout in seconds</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="await!(timeout_sec:Float64|Nil=nil):Array(Variant)-instance-method">
+      <div class="signature">
+        
+        def <strong>await!</strong>(timeout_sec : <a href="../Float64.html">Float64</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>)
+
+        <a class="method-permalink" href="#await%21%28timeout_sec%3AFloat64%7CNil%3Dnil%29%3AArray%28Variant%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Cooperatively awaits this signal, returning the emitted arguments as Array(Variant),
+or raising Godot::TimeoutError if timeout_sec expires.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="await!(timeout_sec:Number):Array(Variant)-instance-method">
+      <div class="signature">
+        
+        def <strong>await!</strong>(timeout_sec : <a href="../Number.html">Number</a>) : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>)
+
+        <a class="method-permalink" href="#await%21%28timeout_sec%3ANumber%29%3AArray%28Variant%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="await?(timeout_sec:Float64|Nil=nil):Array(Variant)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>await?</strong>(timeout_sec : <a href="../Float64.html">Float64</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>) | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#await%3F%28timeout_sec%3AFloat64%7CNil%3Dnil%29%3AArray%28Variant%29%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Cooperatively awaits this signal, returning Array(Variant)?, or nil if timeout_sec expires.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="await?(timeout_sec:Number):Array(Variant)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>await?</strong>(timeout_sec : <a href="../Number.html">Number</a>) : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>) | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#await%3F%28timeout_sec%3ANumber%29%3AArray%28Variant%29%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clear:self-instance-method">
+      <div class="signature">
+        
+        def <strong>clear</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#clear%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Fluent alias for disconnect_all</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="connect(flags:ConnectFlags=ConnectFlags::None,callback:Proc(Array(Variant),Void)|Nil=nil,receiver:Godot::Object|Nil=nil):SignalSubscription-instance-method">
+      <div class="signature">
+        
+        def <strong>connect</strong>(flags : <a href="../Godot/ConnectFlags.html">ConnectFlags</a> = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, callback : Proc(<a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>), Void) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, receiver : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
+
+        <a class="method-permalink" href="#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscription-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Connects a callback proc to this signal</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="connect(flags:ConnectFlags=ConnectFlags::None,receiver:Godot::Object|Nil=nil,&amp;block:Array(Variant)-&gt;Void):SignalSubscription-instance-method">
+      <div class="signature">
+        
+        def <strong>connect</strong>(flags : <a href="../Godot/ConnectFlags.html">ConnectFlags</a> = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, receiver : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, &block : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>) -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
+
+        <a class="method-permalink" href="#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Connects a callback block to this signal (supports 1-arg <code>|args|</code> and 0-arg blocks)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="connect(receiver:Godot::Object,flags:ConnectFlags=ConnectFlags::None,&amp;block:Array(Variant)-&gt;Void):SignalSubscription-instance-method">
+      <div class="signature">
+        
+        def <strong>connect</strong>(receiver : <a href="../Godot/Object.html">Godot::Object</a>, flags : <a href="../Godot/ConnectFlags.html">ConnectFlags</a> = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, &block : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>) -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
+
+        <a class="method-permalink" href="#connect%28receiver%3AGodot%3A%3AObject%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2C%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Connects a callback block to this signal with explicit receiver tracking as first positional argument</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="connect(type0:T0.class,flags:ConnectFlags=ConnectFlags::None,&amp;block:T0-&gt;Void):SignalSubscriptionforallT0-instance-method">
+      <div class="signature">
+        
+        def <strong>connect</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, flags : <a href="../Godot/ConnectFlags.html">ConnectFlags</a> = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, &block : T0 -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall T0
+
+        <a class="method-permalink" href="#connect%28type0%3AT0.class%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2C%26block%3AT0-%3EVoid%29%3ASignalSubscriptionforallT0-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Connects with 1 positional type filter</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="connect(type0:T0.class,type1:T1.class,flags:ConnectFlags=ConnectFlags::None,&amp;block:T0,T1-&gt;Void):SignalSubscriptionforallT0,T1-instance-method">
+      <div class="signature">
+        
+        def <strong>connect</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, flags : <a href="../Godot/ConnectFlags.html">ConnectFlags</a> = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, &block : T0, T1 -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall T0, T1
+
+        <a class="method-permalink" href="#connect%28type0%3AT0.class%2Ctype1%3AT1.class%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2C%26block%3AT0%2CT1-%3EVoid%29%3ASignalSubscriptionforallT0%2CT1-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Connects with 2 positional type filters</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="connect(listener_target:Godot::Object,method_name:Symbol,flags:ConnectFlags=ConnectFlags::None):SignalSubscription-instance-method">
+      <div class="signature">
+        
+        def <strong>connect</strong>(listener_target : <a href="../Godot/Object.html">Godot::Object</a>, method_name : Symbol, flags : <a href="../Godot/ConnectFlags.html">ConnectFlags</a> = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
+
+        <a class="method-permalink" href="#connect%28listener_target%3AGodot%3A%3AObject%2Cmethod_name%3ASymbol%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%29%3ASignalSubscription-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Connects this signal to a method call on a target object by symbol name</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="connect_one_shot(&amp;block:Array(Variant)-&gt;Void):SignalSubscription-instance-method">
+      <div class="signature">
+        
+        def <strong>connect_one_shot</strong>(&block : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>) -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
+
+        <a class="method-permalink" href="#connect_one_shot%28%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Backwards-compatibility helper redirecting to ConnectFlags::OneShot</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="connected?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>connected?</strong> : Bool
+
+        <a class="method-permalink" href="#connected%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if this signal currently has any active subscribers</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="connection_count:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>connection_count</strong> : Int32
+
+        <a class="method-permalink" href="#connection_count%3AInt32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the count of active subscriptions for this signal</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="disconnect:self-instance-method">
+      <div class="signature">
+        
+        def <strong>disconnect</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#disconnect%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Disconnects all active subscriptions for this signal on the target</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="disconnect_all:self-instance-method">
+      <div class="signature">
+        
+        def <strong>disconnect_all</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#disconnect_all%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Disconnects all active subscriptions for this signal on the target (alias)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emit(*args):self-instance-method">
+      <div class="signature">
+        
+        def <strong>emit</strong>(*args) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#emit%28%2Aargs%29%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Emits this signal on the target object</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_connections?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_connections?</strong> : Bool
+
+        <a class="method-permalink" href="#has_connections%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Alias to <code><a href="../Godot/BoundSignal.html#connected%3F%3ABool-instance-method">#connected?</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="name:String-instance-method">
+      <div class="signature">
+        
+        def <strong>name</strong> : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#name%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="once(type0:T0.class,type1:T1.class,&amp;block:T0,T1-&gt;Void):SignalSubscriptionforallT0,T1-instance-method">
+      <div class="signature">
+        
+        def <strong>once</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, &block : T0, T1 -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall T0, T1
+
+        <a class="method-permalink" href="#once%28type0%3AT0.class%2Ctype1%3AT1.class%2C%26block%3AT0%2CT1-%3EVoid%29%3ASignalSubscriptionforallT0%2CT1-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>One-shot listener with 2 positional type filters</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="once(type0:T0.class,&amp;block:T0-&gt;Void):SignalSubscriptionforallT0-instance-method">
+      <div class="signature">
+        
+        def <strong>once</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, &block : T0 -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall T0
+
+        <a class="method-permalink" href="#once%28type0%3AT0.class%2C%26block%3AT0-%3EVoid%29%3ASignalSubscriptionforallT0-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>One-shot listener with 1 positional type filter</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="once(&amp;block:Array(Variant)-&gt;Void):SignalSubscription-instance-method">
+      <div class="signature">
+        
+        def <strong>once</strong>(&block : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>) -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
+
+        <a class="method-permalink" href="#once%28%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Idiomatic shorthand alias for <code><a href="../Godot/BoundSignal.html#connect_one_shot%28%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method">#connect_one_shot</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pipe_to(target_signal:BoundSignal,strict:Bool=false):SignalSubscription-instance-method">
+      <div class="signature">
+        
+        def <strong>pipe_to</strong>(target_signal : <a href="../Godot/BoundSignal.html">BoundSignal</a>, strict : Bool = <span class="n">false</span>) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
+
+        <a class="method-permalink" href="#pipe_to%28target_signal%3ABoundSignal%2Cstrict%3ABool%3Dfalse%29%3ASignalSubscription-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Pipes this signal to target signal</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="target:Godot::Object-instance-method">
+      <div class="signature">
+        
+        def <strong>target</strong> : <a href="../Godot/Object.html">Godot::Object</a>
+
+        <a class="method-permalink" href="#target%3AGodot%3A%3AObject-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="target_id:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>target_id</strong> : UInt64
+
+        <a class="method-permalink" href="#target_id%3AUInt64-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the target's 64-bit instance ID (or Crystal object_id for unparented Crystal nodes)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_s(io:IO):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>to_s</strong>(io : IO) : Void
+
+        <a class="method-permalink" href="#to_s%28io%3AIO%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from class Reference
+            </div>
+          
+          <p>Appends a short String representation of this object
+which includes its class name and its object address.</p>
+<pre><code class="language-crystal"><span class="k">class</span> <span class="t">Person</span>
+  <span class="k">def</span> <span class="m">initialize</span>(@name : <span class="t">String</span>, @age : <span class="t">Int32</span>)
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="t">Person</span>.new(<span class="s">&quot;John&quot;</span>, <span class="n">32</span>).to_s <span class="c"># =&gt; #&lt;Person:0x10a199f20&gt;</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

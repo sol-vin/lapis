@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::C_GAMEPLAY_AND_DECLARATIVE_DSL::J_GDSCRIPT_TO_CRYSTAL_CHEATSHEET - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>C_GAMEPLAY_AND_DECLARATIVE_DSL::<wbr>J_GDSCRIPT_TO_CRYSTAL_CHEATSHEET
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="gd-script-to-crystal-migration-cheatsheet" class="anchor" href="#gd-script-to-crystal-migration-cheatsheet">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>GDScript to Crystal Migration Cheatsheet</h1>
+<p>Comprehensive conversion guide and syntax cheatsheet for migrating GDScript game logic
+into idiomatic, high-performance Crystal for Lapis.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Cheatsheet Core Topics</strong></td>
+      <td><code>.topic_00_cheatsheet_features</code></td>
+      <td>Class declarations, node resolution via ~, exports, signals, and lifecycle.</td>
+    </tr>
+    <tr>
+      <td><strong>Complete Syntax Comparison Matrix</strong></td>
+      <td><code>.topic_01_syntax_matrix</code></td>
+      <td>Side-by-side mapping of GDScript patterns to Lapis Crystal.</td>
+    </tr>
+    <tr>
+      <td><strong>Class Declaration DSL Variants</strong></td>
+      <td><code>.topic_02_class_declarations</code></td>
+      <td>node, node2d, node3d, gdclass, and gmodule.</td>
+    </tr>
+    <tr>
+      <td><strong>Node Resolution with Unary ~</strong></td>
+      <td><code>.topic_03_unary_tilde_node_resolution</code></td>
+      <td>Matching GDScript's $ and % shorthands using Crystal's unary ~ operator.</td>
+    </tr>
+    <tr>
+      <td><strong>Memory Safety & Dead-Pointer Defense</strong></td>
+      <td><code>.topic_04_memory_safety</code></td>
+      <td>queue_free vs .destroy and #alive? defensive checks.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Gameplay DSL</strong>: <code>src/libgodot/macros.cr</code></li>
+<li><strong>Node Context</strong>: <code>src/libgodot/node_context.cr</code></li>
+<li><strong>Live Specs</strong>: <code>spec/suites/test_node_dsl.cr</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/j_gdscript_to_crystal_cheatsheet.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_cheatsheet_features%3ANil-class-method" class="signature"><strong>.topic_00_cheatsheet_features</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Cheatsheet Core Topics</strong>: Class declarations, node resolution via ~, exports, signals, and lifecycle.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_syntax_matrix%3ANil-class-method" class="signature"><strong>.topic_01_syntax_matrix</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Complete Syntax Comparison Matrix</strong>: Side-by-side mapping of GDScript patterns to Lapis Crystal.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_class_declarations%3ANil-class-method" class="signature"><strong>.topic_02_class_declarations</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Class Declaration DSL Variants</strong>: node, node2d, node3d, gdclass, and gmodule.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_unary_tilde_node_resolution%3ANil-class-method" class="signature"><strong>.topic_03_unary_tilde_node_resolution</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Node Resolution with Unary ~</strong>: Matching GDScript's $ and % shorthands using Crystal's unary ~ operator.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_04_memory_safety%3ANil-class-method" class="signature"><strong>.topic_04_memory_safety</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Memory Safety &amp; Dead-Pointer Defense</strong>: queue_free vs .destroy and #alive? defensive checks.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_cheatsheet_features:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_cheatsheet_features</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_cheatsheet_features%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Cheatsheet Core Topics</strong>: Class declarations, node resolution via ~, exports, signals, and lifecycle.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Class declarations: node, node2d, node3d, gdclass, gmodule</li>
+<li>Node path &amp; unique lookup: ~Sprite2D, ~&quot;path&quot;, ~&quot;%unique&quot;, ~.as(T)</li>
+<li>Exported properties: @[Export], ranges, enums, file pickers</li>
+<li>Signals: typed declarations and synthesized emit_<name> methods</li>
+<li>Non-blocking awaiting: await(signal), await(duration), await(timer)</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_syntax_matrix:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_syntax_matrix</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_syntax_matrix%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Complete Syntax Comparison Matrix</strong>: Side-by-side mapping of GDScript patterns to Lapis Crystal.</p>
+<table>
+  <thead>
+    <tr>
+      <th align="left">GDScript Pattern</th>
+      <th align="left">Crystal Equivalent</th>
+      <th align="left">Architectural Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>class_name Player extends CharacterBody2D</code></td>
+      <td><code>node Player &lt; CharacterBody2D do</code></td>
+      <td>Explicit parent class. Registers in Godot ClassDB.</td>
+    </tr>
+    <tr>
+      <td><code>class_name GameManager extends Node</code></td>
+      <td><code>node GameManager do</code></td>
+      <td>Defaults automatically to Godot::Node.</td>
+    </tr>
+    <tr>
+      <td><code>class_name Player2D extends Node2D</code></td>
+      <td><code>node2d Player2D do</code></td>
+      <td>Convenience DSL macro defaulting to Godot::Node2D.</td>
+    </tr>
+    <tr>
+      <td><code>class_name Player3D extends Node3D</code></td>
+      <td><code>node3d Player3D do</code></td>
+      <td>Convenience DSL macro defaulting to Godot::Node3D.</td>
+    </tr>
+    <tr>
+      <td><code>class_name ItemData extends Resource</code></td>
+      <td><code>resource ItemData &lt; Resource do</code></td>
+      <td>Registers custom Resource in ClassDB (defaults to Resource).</td>
+    </tr>
+    <tr>
+      <td><code>func _init():<br>&nbsp;&nbsp;is_potion = true</code></td>
+      <td><code>godot_initialize do<br>&nbsp;&nbsp;@is_potion = true<br>end</code></td>
+      <td>Chains parent &amp; engine pointer constructors without raw Void* boilerplate.</td>
+    </tr>
+    <tr>
+      <td><code>$Sprite2D</code></td>
+      <td><code>~Sprite2D</code></td>
+      <td>Typed lookup of first child matching class in NodeContext.</td>
+    </tr>
+    <tr>
+      <td><code>$&quot;Sprite2D&quot;</code></td>
+      <td><code>~&quot;Sprite2D&quot;</code></td>
+      <td>String relative path child resolution.</td>
+    </tr>
+    <tr>
+      <td><code>$&quot;../Player&quot;</code></td>
+      <td><code>~&quot;../Player&quot;</code></td>
+      <td>Parent or sibling tree navigation.</td>
+    </tr>
+    <tr>
+      <td><code>%&quot;HealthBar&quot;</code></td>
+      <td><code>~&quot;%HealthBar&quot;</code></td>
+      <td>Scene unique node resolution (% prefix).</td>
+    </tr>
+    <tr>
+      <td><code>$SomeName as Player</code></td>
+      <td><code>~&quot;SomeName&quot;.as(Player)</code></td>
+      <td>Explicit casting to custom Crystal node class.</td>
+    </tr>
+    <tr>
+      <td><code>get_node_or_null(&quot;Sprite2D&quot;)</code></td>
+      <td><code>~Sprite2D?</code></td>
+      <td>Nilable lookup returning typed Sprite2D? or nil.</td>
+    </tr>
+    <tr>
+      <td><code>@export var speed: float = 300.0</code></td>
+      <td><code>@[Export]<br>property speed : Float32 = 300.0_f32</code></td>
+      <td>Exposes typed property to editor Inspector.</td>
+    </tr>
+    <tr>
+      <td><code>@onready var sprite = $Sprite2D</code></td>
+      <td><code>onready sprite : Sprite2D = ~"Sprite2D"</code></td>
+      <td>Eager onready property initialized during _ready with dead-pointer safety.</td>
+    </tr>
+    <tr>
+      <td><code>@onready var hud = %HUD as CanvasLayer</code></td>
+      <td><code>onready hud : CanvasLayer = ~"%HUD"</code></td>
+      <td>Scene Unique Node initialized during _ready.</td>
+    </tr>
+    <tr>
+      <td><code>for enemy in get_tree().get_nodes_in_group("enemies"):<br>&nbsp;&nbsp;enemy.alert()</code></td>
+      <td><code>each_node("Enemies/*", Enemy, &.alert!)</code></td>
+      <td>Streaming traversal with receiver scoping and block-pass shorthand.</td>
+    </tr>
+    <tr>
+      <td><code>if hit and hit.collider is Enemy:<br>&nbsp;&nbsp;hit.collider.take_damage(25)</code></td>
+      <td><code>if enemy = hit.collider.as?(Enemy)<br>&nbsp;&nbsp;enemy.take_damage(25)<br>end</code></td>
+      <td>Dead-pointer safe collider lookup with standard Crystal as?(Type) downcasting.</td>
+    </tr>
+    <tr>
+      <td><code>match value:<br>&nbsp;&nbsp;int:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(value * 2)</code></td>
+      <td><code>match value do<br>&nbsp;&nbsp;is Int64 do print(value * 2) end<br>end</code></td>
+      <td>Expression pattern matching with Variant unboxing and implicit type narrowing.</td>
+    </tr>
+    <tr>
+      <td><code>signal health_changed(curr, max)</code></td>
+      <td><code>signal health_changed(current : Int32, max : Int32)</code></td>
+      <td>Synthesizes type-safe emit_health_changed method.</td>
+    </tr>
+    <tr>
+      <td><code>await get_tree().create_timer(1.0).timeout</code></td>
+      <td><code>await(1.0)</code></td>
+      <td>Non-blocking signal awaiting without stopping engine loop.</td>
+    </tr>
+    <tr>
+      <td><code>await enemy.died</code></td>
+      <td><code>await(enemy.died)</code></td>
+      <td>First-class bound signal awaiting with optional timeout.</td>
+    </tr>
+    <tr>
+      <td><code>queue_free()</code></td>
+      <td><code>queue_free</code></td>
+      <td>Deferred deletion by engine at frame end.</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_class_declarations:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_class_declarations</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_class_declarations%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Class Declaration DSL Variants</strong>: node, node2d, node3d, gdclass, and gmodule.</p>
+<p>Lapis supports 5 declarative class and module macros:</p>
+<pre><code class="language-crystal"><span class="c"># 1. Explicit inheritance from any Godot engine node</span>
+node <span class="t">Player</span> <span class="o">&lt;</span> <span class="t">CharacterBody2D</span> <span class="k">do</span>
+  @[<span class="t">Export</span>]
+  property speed : <span class="t">Float32</span> <span class="o">=</span> <span class="n">250.0_f32</span>
+<span class="k">end</span>
+
+<span class="c"># 2. Shorthand defaulting to Godot::Node</span>
+node <span class="t">GameManager</span> <span class="k">do</span>
+  property score : <span class="t">Int32</span> <span class="o">=</span> <span class="n">0</span>
+<span class="k">end</span>
+
+<span class="c"># 3. Shorthand for 2D nodes (defaults to Godot::Node2D)</span>
+node2d <span class="t">Bullet</span> <span class="k">do</span>
+  property velocity : <span class="t">Vector2</span> <span class="o">=</span> <span class="t">Vector2</span>.new(<span class="n">10.0_f32</span>, <span class="n">0.0_f32</span>)
+<span class="k">end</span>
+
+<span class="c"># 4. Shorthand for 3D spatial nodes (defaults to Godot::Node3D)</span>
+node3d <span class="t">Turret</span> <span class="k">do</span>
+  property range : <span class="t">Float32</span> <span class="o">=</span> <span class="n">15.0_f32</span>
+<span class="k">end</span>
+
+<span class="c"># 5. Non-Node ClassDB classes (Resources, RefCounted)</span>
+gdclass <span class="t">SkillData</span> <span class="o">&lt;</span> <span class="t">Godot</span><span class="t">::</span><span class="t">Resource</span> <span class="k">do</span>
+  @[<span class="t">Export</span>]
+  property cooldown : <span class="t">Float32</span> <span class="o">=</span> <span class="n">2.5_f32</span>
+<span class="k">end</span>
+
+<span class="c"># 6. Reusable mixin modules with exported properties and signals</span>
+gmodule <span class="t">DamageableMixin</span> <span class="k">do</span>
+  @[<span class="t">Export</span>]
+  property armor : <span class="t">Int32</span> <span class="o">=</span> <span class="n">5</span>
+  signal damaged(amount : <span class="t">Int32</span>)
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_unary_tilde_node_resolution:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_unary_tilde_node_resolution</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_unary_tilde_node_resolution%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Node Resolution with Unary ~</strong>: Matching GDScript's $ and % shorthands using Crystal's unary ~ operator.</p>
+<p>In GDScript, nodes are retrieved using <code>$</code> and <code>%</code>. In Lapis, use the unary <code>~</code> operator:</p>
+<pre><code class="language-crystal"><span class="k">def</span> <span class="m">_ready</span> : <span class="t">Void</span>
+  <span class="c"># Typed lookup of child node</span>
+  sprite <span class="o">=</span> <span class="o">~</span><span class="t">AnimatedSprite2D</span>
+
+  <span class="c"># Path lookup</span>
+  hitbox <span class="o">=</span> <span class="o">~</span><span class="s">&quot;HitboxArea/CollisionShape2D&quot;</span>
+
+  <span class="c"># Tree navigation</span>
+  parent_mgr <span class="o">=</span> <span class="o">~</span><span class="s">&quot;../GameManager&quot;</span>
+
+  <span class="c"># Scene unique node</span>
+  health <span class="o">=</span> <span class="o">~</span><span class="s">&quot;%HealthBar&quot;</span>
+
+  <span class="c"># Explicit downcasting to custom user class</span>
+  player <span class="o">=</span> <span class="o">~</span><span class="s">&quot;../Player&quot;</span>.<span class="k">as</span>(<span class="t">Player</span>)
+  bar <span class="o">=</span> <span class="o">~</span><span class="s">&quot;%HealthBar&quot;</span>.<span class="k">as</span>(<span class="t">ProgressBar</span>)
+
+  <span class="c"># Nilable lookup (returns nil if child absent)</span>
+  optional_light <span class="o">=</span> <span class="o">~</span><span class="t">PointLight2D</span>?
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_04_memory_safety:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_04_memory_safety</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_04_memory_safety%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Memory Safety &amp; Dead-Pointer Defense</strong>: queue_free vs .destroy and #alive? defensive checks.</p>
+<p>GDScript uses reference counting and garbage-collected variants, while Godot nodes are C++ instances.</p>
+<ol>
+<li><strong>Nodes in SceneTree</strong>: Call <code>node.queue_free</code> to let Godot deallocate them cleanly at frame end.</li>
+<li><strong>Unparented Nodes</strong>: Standalone nodes created via <code><a href="../../../Godot.html#create%28class_name%3AString%29%3ANode%7CNil-class-method">Godot.create(Node2D)</a></code> MUST be cleaned up via <code>node.destroy</code> if they are never added to the SceneTree.</li>
+<li><strong>Defensive Checks</strong>: When retaining references to enemies or bullets, check <code>#alive?</code> before accessing them to avoid segmentation faults.</li>
+</ol>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

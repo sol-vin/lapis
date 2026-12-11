@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::C_GAMEPLAY_AND_DECLARATIVE_DSL::D_LOW_LATENCY_INPUT - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>C_GAMEPLAY_AND_DECLARATIVE_DSL::<wbr>D_LOW_LATENCY_INPUT
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="low-latency-input-controls" class="anchor" href="#low-latency-input-controls">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Low-Latency Input &amp; Controls</h1>
+<p>Comprehensive guide to authoring ultra-responsive controls, FPS camera look,
+sub-frame motion sampling, and zero-allocation input polling.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Input Processing Paradigms</strong></td>
+      <td><code>.topic_00_input_methods</code></td>
+      <td>Event-driven (_unhandled_input) vs frame polling (Input singleton).</td>
+    </tr>
+    <tr>
+      <td><strong>Continuous Input Polling</strong></td>
+      <td><code>.topic_01_polling_input</code></td>
+      <td>Reading keyboard, mouse, and gamepad analog axes without heap allocations.</td>
+    </tr>
+    <tr>
+      <td><strong>Sub-Frame FPS Mouse Look</strong></td>
+      <td><code>.topic_02_mouse_look</code></td>
+      <td>Smooth 3D first-person camera rotation with InputEventMouseMotion.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Input Guide</strong>: <code>src/libgodot/extensions/input.cr</code></li>
+<li><strong>Live Specs</strong>: <code>spec/suites/test_input.cr</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/d_low_latency_input.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_input_methods%3ANil-class-method" class="signature"><strong>.topic_00_input_methods</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Input Processing Paradigms</strong>: Event-driven (_unhandled_input) vs frame polling (Input singleton).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_polling_input%3ANil-class-method" class="signature"><strong>.topic_01_polling_input</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Continuous Input Polling</strong>: Reading keyboard, mouse, and gamepad analog axes without heap allocations.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_mouse_look%3ANil-class-method" class="signature"><strong>.topic_02_mouse_look</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Sub-Frame FPS Mouse Look</strong>: Smooth 3D first-person camera rotation with InputEventMouseMotion.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_input_methods:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_input_methods</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_input_methods%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Input Processing Paradigms</strong>: Event-driven (_unhandled_input) vs frame polling (Input singleton).</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Event-driven: _unhandled_input(event : InputEvent) for discrete actions &amp; mouse motion</li>
+<li>Polling: Input.action_pressed? and Input.action_just_pressed? for responsive movement</li>
+<li>Axis queries: Input.vector and Input.axis for 2D/3D direction</li>
+<li>Sub-frame mouse look with event accumulation disabled</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_polling_input:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_polling_input</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_polling_input%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Continuous Input Polling</strong>: Reading keyboard, mouse, and gamepad analog axes without heap allocations.</p>
+<p>Inside <code>_physics_process(delta)</code>:</p>
+<pre><code class="language-crystal"><span class="k">def</span> <span class="m">_physics_process</span>(delta : <span class="t">Float64</span>) : <span class="t">Void</span>
+  <span class="c"># 1. 2D Movement vector with automatic deadzone normalization</span>
+  move_vector <span class="o">=</span> <span class="t">Input</span>.vector(<span class="s">&quot;move_left&quot;</span>, <span class="s">&quot;move_right&quot;</span>, <span class="s">&quot;move_up&quot;</span>, <span class="s">&quot;move_down&quot;</span>)
+
+  <span class="c"># 2. Discrete action checks</span>
+  <span class="k">if</span> <span class="t">Input</span>.action_just_pressed?(<span class="s">&quot;jump&quot;</span>) <span class="o">&amp;&amp;</span> on_floor?
+    cur_vel <span class="o">=</span> velocity
+    cur_vel.y <span class="o">=</span> <span class="n">-500.0_f32</span>
+    <span class="k">self</span>.velocity <span class="o">=</span> cur_vel
+  <span class="k">end</span>
+
+  <span class="c"># 3. Continuous firing</span>
+  <span class="k">if</span> <span class="t">Input</span>.action_pressed?(<span class="s">&quot;attack&quot;</span>)
+    fire_weapon!
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_mouse_look:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_mouse_look</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_mouse_look%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Sub-Frame FPS Mouse Look</strong>: Smooth 3D first-person camera rotation with InputEventMouseMotion.</p>
+<p>To achieve competitive-grade, zero-stutter camera look:</p>
+<pre><code class="language-crystal"><span class="k">def</span> <span class="m">_ready</span> : <span class="t">Void</span>
+  <span class="c"># Lock and hide mouse cursor for FPS look:</span>
+  <span class="t">Input</span>.mouse_mode <span class="o">=</span> <span class="t">Input</span><span class="t">::</span><span class="t">MouseMode</span><span class="t">::</span><span class="t">Captured</span>
+
+  <span class="c"># Disable mouse accumulation for sub-frame raw precision:</span>
+  <span class="t">Input</span>.use_accumulated_input <span class="o">=</span> <span class="n">false</span>
+<span class="k">end</span>
+
+<span class="k">def</span> <span class="m">_unhandled_input</span>(event : <span class="t">InputEvent</span>) : <span class="t">Void</span>
+  <span class="k">if</span> motion <span class="o">=</span> event.<span class="k">as?</span>(<span class="t">InputEventMouseMotion</span>)
+    rotate_y(<span class="o">-</span>motion.relative.x <span class="o">*</span> sensitivity)
+    camera.rotate_x(<span class="o">-</span>motion.relative.y <span class="o">*</span> sensitivity)
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

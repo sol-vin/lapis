@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::PackedInt32Array - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Godot::<wbr>PackedInt32Array
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../Godot/PackedInt32Array.html">Godot::PackedInt32Array</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../Object.html">Object</a></li></ul>
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="included-modules" class="anchor" href="#included-modules">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Included Modules
+  </h2>
+  <ul class="other-types-list">
+    
+      <li class="other-type">Enumerable(Int32)</li>
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/collections.cr:786
+    
+    <br/>
+  
+    
+      libgodot/collections.cr:822
+    
+    <br/>
+  
+    
+      libgodot/variant.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="VARIANT_TYPE">
+        <strong>VARIANT_TYPE</strong> = <code><span class="n">30</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#from%28items%3AArray%28Int32%29%29%3APackedInt32Array-class-method" class="signature"><strong>.from</strong>(items : Array(Int32)) : PackedInt32Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_bridge_payload%28payload_ptr%3APointer%28Void%29%29%3APackedInt32Array-class-method" class="signature"><strong>.from_bridge_payload</strong>(payload_ptr : Pointer(Void)) : PackedInt32Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_raw%28data_ptr%3APointer%28Void%29%2Ccount%3AInt64%29%3APackedInt32Array-class-method" class="signature"><strong>.from_raw</strong>(data_ptr : Pointer(Void), count : Int64) : PackedInt32Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28ptr%3APointer%28Void%29%29-class-method" class="signature"><strong>.new</strong>(ptr : Pointer(Void))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28size%3AInt%2Cinitial_value%3AInt32%3D0%29-class-method" class="signature"><strong>.new</strong>(size : Int, initial_value : Int32 = <span class="n">0</span>)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28initial_items%3AArray%28Int32%29%29-class-method" class="signature"><strong>.new</strong>(initial_items : Array(Int32))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new-class-method" class="signature"><strong>.new</strong></a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#%3C%3C%28value%3AInt32%29%3Aself-instance-method" class="signature"><strong>#<<</strong>(value : Int32) : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3APackedInt32Array%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : PackedInt32Array) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3AArray%28Int32%29%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : Array(Int32)) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%5B%5D%28index%3AInt%29%3AInt32-instance-method" class="signature"><strong>#[]</strong>(index : Int) : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%5B%5D%3D%28index%3AInt%2Cvalue%3AInt32%29%3AInt32-instance-method" class="signature"><strong>#[]=</strong>(index : Int, value : Int32) : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%5B%5D%3F%28index%3AInt%29%3AInt32%7CNil-instance-method" class="signature"><strong>#[]?</strong>(index : Int) : Int32 | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#append%28value%3AInt32%29%3Aself-instance-method" class="signature"><strong>#append</strong>(value : Int32) : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#append%28value%3AInt%29%3Aself-instance-method" class="signature"><strong>#append</strong>(value : Int) : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#append_array%28other%3APackedInt32Array%7CArray%28Int32%29%29%3Aself-instance-method" class="signature"><strong>#append_array</strong>(other : PackedInt32Array | Array(Int32)) : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clear%3AVoid-instance-method" class="signature"><strong>#clear</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clone%3APackedInt32Array-instance-method" class="signature"><strong>#clone</strong> : PackedInt32Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#count%28value%3AInt32%29%3AInt64-instance-method" class="signature"><strong>#count</strong>(value : Int32) : Int64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#dup%3APackedInt32Array-instance-method" class="signature"><strong>#dup</strong> : PackedInt32Array</a>
+        
+          <div class="summary"><p>Returns a shallow copy of this object.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#duplicate%3APackedInt32Array-instance-method" class="signature"><strong>#duplicate</strong> : PackedInt32Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#each%28%26%3AInt32-%3E%29%3AVoid-instance-method" class="signature"><strong>#each</strong>(& : Int32 -> ) : Void</a>
+        
+          <div class="summary"><p>Must yield this collection's elements to the block.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#empty%3F%3ABool-instance-method" class="signature"><strong>#empty?</strong> : Bool</a>
+        
+          <div class="summary"><p>Returns <code>true</code> if <code>self</code> does not contain any element.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#fill%28value%3AInt32%29%3Aself-instance-method" class="signature"><strong>#fill</strong>(value : Int32) : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#fill%28value%3AInt%29%3Aself-instance-method" class="signature"><strong>#fill</strong>(value : Int) : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find%28value%3AInt32%2Cfrom%3AInt%3D0%29%3AInt64-instance-method" class="signature"><strong>#find</strong>(value : Int32, from : Int = <span class="n">0</span>) : Int64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has%28value%3AInt32%29%3ABool-instance-method" class="signature"><strong>#has</strong>(value : Int32) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#insert%28index%3AInt%2Cvalue%3AInt32%29%3Aself-instance-method" class="signature"><strong>#insert</strong>(index : Int, value : Int32) : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_empty%3ABool-instance-method" class="signature"><strong>#is_empty</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#push%28value%3AInt32%29%3Aself-instance-method" class="signature"><strong>#push</strong>(value : Int32) : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#push_back%28value%3AInt32%29%3Aself-instance-method" class="signature"><strong>#push_back</strong>(value : Int32) : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#push_back%28value%3AInt%29%3Aself-instance-method" class="signature"><strong>#push_back</strong>(value : Int) : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#remove_at%28index%3AInt%29%3AInt32-instance-method" class="signature"><strong>#remove_at</strong>(index : Int) : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#resize%28new_size%3AInt%29%3AVoid-instance-method" class="signature"><strong>#resize</strong>(new_size : Int) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#reverse%3Aself-instance-method" class="signature"><strong>#reverse</strong> : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#reverse%21%3Aself-instance-method" class="signature"><strong>#reverse!</strong> : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#size%3AInt64-instance-method" class="signature"><strong>#size</strong> : Int64</a>
+        
+          <div class="summary"><p>Returns the number of elements in the collection.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#slice%28begin_idx%3AInt%2Cend_idx%3AInt%3D%40store.size%29%3APackedInt32Array-instance-method" class="signature"><strong>#slice</strong>(begin_idx : Int, end_idx : Int = @store.size) : PackedInt32Array</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_a%3AArray%28Int32%29-instance-method" class="signature"><strong>#to_a</strong> : Array(Int32)</a>
+        
+          <div class="summary"><p>Returns an <code><a href="../Array.html">Array</a></code> with all the elements in the collection.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_unsafe%3APointer%28Int32%29-instance-method" class="signature"><strong>#to_unsafe</strong> : Pointer(Int32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#write_bridge_payload%28ret_ptr%3APointer%28Void%29%29%3AVoid-instance-method" class="signature"><strong>#write_bridge_payload</strong>(ret_ptr : Pointer(Void)) : Void</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="from(items:Array(Int32)):PackedInt32Array-class-method">
+      <div class="signature">
+        
+        def self.<strong>from</strong>(items : <a href="../Array.html">Array</a>(Int32)) : <a href="../Godot/PackedInt32Array.html">PackedInt32Array</a>
+
+        <a class="method-permalink" href="#from%28items%3AArray%28Int32%29%29%3APackedInt32Array-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_bridge_payload(payload_ptr:Pointer(Void)):PackedInt32Array-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_bridge_payload</strong>(payload_ptr : Pointer(Void)) : <a href="../Godot/PackedInt32Array.html">PackedInt32Array</a>
+
+        <a class="method-permalink" href="#from_bridge_payload%28payload_ptr%3APointer%28Void%29%29%3APackedInt32Array-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_raw(data_ptr:Pointer(Void),count:Int64):PackedInt32Array-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_raw</strong>(data_ptr : Pointer(Void), count : Int64) : <a href="../Godot/PackedInt32Array.html">PackedInt32Array</a>
+
+        <a class="method-permalink" href="#from_raw%28data_ptr%3APointer%28Void%29%2Ccount%3AInt64%29%3APackedInt32Array-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(ptr:Pointer(Void))-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(ptr : Pointer(Void))
+
+        <a class="method-permalink" href="#new%28ptr%3APointer%28Void%29%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(size:Int,initial_value:Int32=0)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(size : <a href="../Int.html">Int</a>, initial_value : Int32 = <span class="n">0</span>)
+
+        <a class="method-permalink" href="#new%28size%3AInt%2Cinitial_value%3AInt32%3D0%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(initial_items:Array(Int32))-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(initial_items : <a href="../Array.html">Array</a>(Int32))
+
+        <a class="method-permalink" href="#new%28initial_items%3AArray%28Int32%29%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>
+
+        <a class="method-permalink" href="#new-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="&lt;&lt;(value:Int32):self-instance-method">
+      <div class="signature">
+        
+        def <strong><<</strong>(value : Int32) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#%3C%3C%28value%3AInt32%29%3Aself-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:PackedInt32Array):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : <a href="../Godot/PackedInt32Array.html">PackedInt32Array</a>) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3APackedInt32Array%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:Array(Int32)):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : <a href="../Array.html">Array</a>(Int32)) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3AArray%28Int32%29%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="[](index:Int):Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>[]</strong>(index : <a href="../Int.html">Int</a>) : Int32
+
+        <a class="method-permalink" href="#%5B%5D%28index%3AInt%29%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="[]=(index:Int,value:Int32):Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>[]=</strong>(index : <a href="../Int.html">Int</a>, value : Int32) : Int32
+
+        <a class="method-permalink" href="#%5B%5D%3D%28index%3AInt%2Cvalue%3AInt32%29%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="[]?(index:Int):Int32|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>[]?</strong>(index : <a href="../Int.html">Int</a>) : Int32 | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#%5B%5D%3F%28index%3AInt%29%3AInt32%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="append(value:Int32):self-instance-method">
+      <div class="signature">
+        
+        def <strong>append</strong>(value : Int32) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#append%28value%3AInt32%29%3Aself-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="append(value:Int):self-instance-method">
+      <div class="signature">
+        
+        def <strong>append</strong>(value : <a href="../Int.html">Int</a>) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#append%28value%3AInt%29%3Aself-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="append_array(other:PackedInt32Array|Array(Int32)):self-instance-method">
+      <div class="signature">
+        
+        def <strong>append_array</strong>(other : <a href="../Godot/PackedInt32Array.html">PackedInt32Array</a> | <a href="../Array.html">Array</a>(Int32)) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#append_array%28other%3APackedInt32Array%7CArray%28Int32%29%29%3Aself-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clear:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>clear</strong> : Void
+
+        <a class="method-permalink" href="#clear%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clone:PackedInt32Array-instance-method">
+      <div class="signature">
+        
+        def <strong>clone</strong> : <a href="../Godot/PackedInt32Array.html">PackedInt32Array</a>
+
+        <a class="method-permalink" href="#clone%3APackedInt32Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="count(value:Int32):Int64-instance-method">
+      <div class="signature">
+        
+        def <strong>count</strong>(value : Int32) : Int64
+
+        <a class="method-permalink" href="#count%28value%3AInt32%29%3AInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="dup:PackedInt32Array-instance-method">
+      <div class="signature">
+        
+        def <strong>dup</strong> : <a href="../Godot/PackedInt32Array.html">PackedInt32Array</a>
+
+        <a class="method-permalink" href="#dup%3APackedInt32Array-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from class Reference
+            </div>
+          
+          <p>Returns a shallow copy of this object.</p>
+<p>This allocates a new object and copies the contents of
+<code>self</code> into it.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="duplicate:PackedInt32Array-instance-method">
+      <div class="signature">
+        
+        def <strong>duplicate</strong> : <a href="../Godot/PackedInt32Array.html">PackedInt32Array</a>
+
+        <a class="method-permalink" href="#duplicate%3APackedInt32Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="each(&amp;:Int32-&gt;):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>each</strong>(& : Int32 -> ) : Void
+
+        <a class="method-permalink" href="#each%28%26%3AInt32-%3E%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from module Enumerable(Int32)
+            </div>
+          
+          <p>Must yield this collection's elements to the block.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="empty?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>empty?</strong> : Bool
+
+        <a class="method-permalink" href="#empty%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from module Enumerable(Int32)
+            </div>
+          
+          <p>Returns <code>true</code> if <code>self</code> does not contain any element.</p>
+<pre><code class="language-crystal">(<span class="o">[]</span> <span class="k">of</span> <span class="t">Int32</span>).empty? <span class="c"># =&gt; true</span>
+([<span class="n">1</span>]).empty?         <span class="c"># =&gt; false</span>
+[<span class="n">nil</span>, <span class="n">false</span>].empty?  <span class="c"># =&gt; false</span></code></pre>
+<ul>
+<li><code>#present?</code> returns the inverse.</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="fill(value:Int32):self-instance-method">
+      <div class="signature">
+        
+        def <strong>fill</strong>(value : Int32) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#fill%28value%3AInt32%29%3Aself-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="fill(value:Int):self-instance-method">
+      <div class="signature">
+        
+        def <strong>fill</strong>(value : <a href="../Int.html">Int</a>) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#fill%28value%3AInt%29%3Aself-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find(value:Int32,from:Int=0):Int64-instance-method">
+      <div class="signature">
+        
+        def <strong>find</strong>(value : Int32, from : <a href="../Int.html">Int</a> = <span class="n">0</span>) : Int64
+
+        <a class="method-permalink" href="#find%28value%3AInt32%2Cfrom%3AInt%3D0%29%3AInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has(value:Int32):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has</strong>(value : Int32) : Bool
+
+        <a class="method-permalink" href="#has%28value%3AInt32%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="insert(index:Int,value:Int32):self-instance-method">
+      <div class="signature">
+        
+        def <strong>insert</strong>(index : <a href="../Int.html">Int</a>, value : Int32) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#insert%28index%3AInt%2Cvalue%3AInt32%29%3Aself-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_empty:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_empty</strong> : Bool
+
+        <a class="method-permalink" href="#is_empty%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="push(value:Int32):self-instance-method">
+      <div class="signature">
+        
+        def <strong>push</strong>(value : Int32) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#push%28value%3AInt32%29%3Aself-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="push_back(value:Int32):self-instance-method">
+      <div class="signature">
+        
+        def <strong>push_back</strong>(value : Int32) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#push_back%28value%3AInt32%29%3Aself-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="push_back(value:Int):self-instance-method">
+      <div class="signature">
+        
+        def <strong>push_back</strong>(value : <a href="../Int.html">Int</a>) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#push_back%28value%3AInt%29%3Aself-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="remove_at(index:Int):Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>remove_at</strong>(index : <a href="../Int.html">Int</a>) : Int32
+
+        <a class="method-permalink" href="#remove_at%28index%3AInt%29%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="resize(new_size:Int):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>resize</strong>(new_size : <a href="../Int.html">Int</a>) : Void
+
+        <a class="method-permalink" href="#resize%28new_size%3AInt%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="reverse:self-instance-method">
+      <div class="signature">
+        
+        def <strong>reverse</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#reverse%3Aself-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="reverse!:self-instance-method">
+      <div class="signature">
+        
+        def <strong>reverse!</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#reverse%21%3Aself-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="size:Int64-instance-method">
+      <div class="signature">
+        
+        def <strong>size</strong> : Int64
+
+        <a class="method-permalink" href="#size%3AInt64-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from module Enumerable(Int32)
+            </div>
+          
+          <p>Returns the number of elements in the collection.</p>
+<pre><code class="language-crystal">[<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>].size <span class="c"># =&gt; 4</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="slice(begin_idx:Int,end_idx:Int=@store.size):PackedInt32Array-instance-method">
+      <div class="signature">
+        
+        def <strong>slice</strong>(begin_idx : <a href="../Int.html">Int</a>, end_idx : <a href="../Int.html">Int</a> = @store.size) : <a href="../Godot/PackedInt32Array.html">PackedInt32Array</a>
+
+        <a class="method-permalink" href="#slice%28begin_idx%3AInt%2Cend_idx%3AInt%3D%40store.size%29%3APackedInt32Array-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_a:Array(Int32)-instance-method">
+      <div class="signature">
+        
+        def <strong>to_a</strong> : <a href="../Array.html">Array</a>(Int32)
+
+        <a class="method-permalink" href="#to_a%3AArray%28Int32%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from module Enumerable(Int32)
+            </div>
+          
+          <p>Returns an <code><a href="../Array.html">Array</a></code> with all the elements in the collection.</p>
+<pre><code class="language-crystal">(<span class="n">1</span>..<span class="n">5</span>).to_a <span class="c"># =&gt; [1, 2, 3, 4, 5]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_unsafe:Pointer(Int32)-instance-method">
+      <div class="signature">
+        
+        def <strong>to_unsafe</strong> : Pointer(Int32)
+
+        <a class="method-permalink" href="#to_unsafe%3APointer%28Int32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="write_bridge_payload(ret_ptr:Pointer(Void)):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>write_bridge_payload</strong>(ret_ptr : Pointer(Void)) : Void
+
+        <a class="method-permalink" href="#write_bridge_payload%28ret_ptr%3APointer%28Void%29%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

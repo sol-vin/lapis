@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Benchmark - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Benchmark
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/benchmarks.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#after_case%28%26block%3ACase%2CResult%2CContext-%3ENil%29-class-method" class="signature"><strong>.after_case</strong>(&block : Case, Result, Context -> Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#after_group%28%26block%3AGroup%2CGroupResult%2CContext-%3ENil%29-class-method" class="signature"><strong>.after_group</strong>(&block : Group, GroupResult, Context -> Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#after_suite%28%26block%3ASummary%2CContext-%3ENil%29-class-method" class="signature"><strong>.after_suite</strong>(&block : Summary, Context -> Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#all%3AArray%28Case%29-class-method" class="signature"><strong>.all</strong> : Array(Case)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#all_groups%3AArray%28Group%29-class-method" class="signature"><strong>.all_groups</strong> : Array(Group)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#before_case%28%26block%3ACase%2CContext-%3ENil%29-class-method" class="signature"><strong>.before_case</strong>(&block : Case, Context -> Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#before_group%28%26block%3AGroup%2CContext-%3ENil%29-class-method" class="signature"><strong>.before_group</strong>(&block : Group, Context -> Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#before_suite%28%26block%3AContext-%3ENil%29-class-method" class="signature"><strong>.before_suite</strong>(&block : Context -> Nil)</a>
+        
+          <div class="summary"><p>Register lifecycle hooks</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clear%3ANil-class-method" class="signature"><strong>.clear</strong> : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_group%28name%3AString%29%3AGroup%7CNil-class-method" class="signature"><strong>.find_group</strong>(name : String) : Group | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#group%28name%3AString%2Ccategory%3ACategory%3DCategory%3A%3ACustom%2Cdescription%3AString%3D%22%22%2C%26block%3AGroup-%3ENil%29%3AGroup-class-method" class="signature"><strong>.group</strong>(name : String, category : Category = <span class="t">Category</span><span class="t">::</span><span class="t">Custom</span>, description : String = <span class="s">&quot;&quot;</span>, &block : Group -> Nil) : Group</a>
+        
+          <div class="summary"><p>Define a comparison group containing multiple benchmarks or language targets</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#register%28name%3AString%2Ccategory%3ACategory%3DCategory%3A%3ACustom%2Cdescription%3AString%3D%22%22%2C%26block%3AInt32-%3ENil%29%3ACase-class-method" class="signature"><strong>.register</strong>(name : String, category : Category = <span class="t">Category</span><span class="t">::</span><span class="t">Custom</span>, description : String = <span class="s">&quot;&quot;</span>, &block : Int32 -> Nil) : Case</a>
+        
+          <div class="summary"><p>Register a single benchmark case in Crystal</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#report_elapsed_ms%28ms%3AFloat64%29%3ANil-class-method" class="signature"><strong>.report_elapsed_ms</strong>(ms : Float64) : Nil</a>
+        
+          <div class="summary"><p>Allows a benchmark to specify its own accurate elapsed time</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#report_metric%28key%3AString%2Cvalue%3AFloat64%29%3ANil-class-method" class="signature"><strong>.report_metric</strong>(key : String, value : Float64) : Nil</a>
+        
+          <div class="summary"><p>Allows a benchmark to report secondary custom metrics (compile time, memory, throughput)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#report_output%28val%3AString%29%3ANil-class-method" class="signature"><strong>.report_output</strong>(val : String) : Nil</a>
+        
+          <div class="summary"><p>Allows a benchmark to specify its output result / checksum for parity verification</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#run_all%28iterations%3AInt32%3D3%2Cctx%3AContext%7CNil%3Dnil%29%3AArray%28Result%29-class-method" class="signature"><strong>.run_all</strong>(iterations : Int32 = <span class="n">3</span>, ctx : Context | Nil = <span class="n">nil</span>) : Array(Result)</a>
+        
+          <div class="summary"><p>Run all registered benchmarks</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#run_all_groups%28iterations%3AInt32%3D3%2Cctx%3AContext%7CNil%3Dnil%29%3AArray%28GroupResult%29-class-method" class="signature"><strong>.run_all_groups</strong>(iterations : Int32 = <span class="n">3</span>, ctx : Context | Nil = <span class="n">nil</span>) : Array(GroupResult)</a>
+        
+          <div class="summary"><p>Run all registered groups</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#run_case%28c%3ACase%2Citerations%3AInt32%3D3%29%3AResult-class-method" class="signature"><strong>.run_case</strong>(c : Case, iterations : Int32 = <span class="n">3</span>) : Result</a>
+        
+          <div class="summary"><p>Measure a single benchmark case across N iterations</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#run_group%28group%3AGroup%2Citerations%3AInt32%3D3%2Cctx%3AContext%7CNil%3Dnil%29%3AGroupResult-class-method" class="signature"><strong>.run_group</strong>(group : Group, iterations : Int32 = <span class="n">3</span>, ctx : Context | Nil = <span class="n">nil</span>) : GroupResult</a>
+        
+          <div class="summary"><p>Execute a group and return comparative results against the designated baseline</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#run_target%28target%3ATargetSpec%2Citerations%3AInt32%3D3%2Cctx%3AContext%7CNil%3Dnil%29%3ATargetResult-class-method" class="signature"><strong>.run_target</strong>(target : TargetSpec, iterations : Int32 = <span class="n">3</span>, ctx : Context | Nil = <span class="n">nil</span>) : TargetResult</a>
+        
+          <div class="summary"><p>Measure an in-engine target within a group across N iterations</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trigger_after_case%28c%3ACase%2Cr%3AResult%2Cctx%3AContext%29%3ANil-class-method" class="signature"><strong>.trigger_after_case</strong>(c : Case, r : Result, ctx : Context) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trigger_after_group%28g%3AGroup%2Cgr%3AGroupResult%2Cctx%3AContext%29%3ANil-class-method" class="signature"><strong>.trigger_after_group</strong>(g : Group, gr : GroupResult, ctx : Context) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trigger_after_suite%28sum%3ASummary%2Cctx%3AContext%29%3ANil-class-method" class="signature"><strong>.trigger_after_suite</strong>(sum : Summary, ctx : Context) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trigger_before_case%28c%3ACase%2Cctx%3AContext%29%3ANil-class-method" class="signature"><strong>.trigger_before_case</strong>(c : Case, ctx : Context) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trigger_before_group%28g%3AGroup%2Cctx%3AContext%29%3ANil-class-method" class="signature"><strong>.trigger_before_group</strong>(g : Group, ctx : Context) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trigger_before_suite%28ctx%3AContext%29%3ANil-class-method" class="signature"><strong>.trigger_before_suite</strong>(ctx : Context) : Nil</a>
+        
+          <div class="summary"><p>Trigger lifecycle hooks</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="after_case(&amp;block:Case,Result,Context-&gt;Nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>after_case</strong>(&block : <a href="../Lapis/Benchmark/Case.html">Case</a>, <a href="../Lapis/Benchmark/Result.html">Result</a>, <a href="../Lapis/Benchmark/Context.html">Context</a> -> <a href="../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#after_case%28%26block%3ACase%2CResult%2CContext-%3ENil%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="after_group(&amp;block:Group,GroupResult,Context-&gt;Nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>after_group</strong>(&block : <a href="../Lapis/Benchmark/Group.html">Group</a>, <a href="../Lapis/Benchmark/GroupResult.html">GroupResult</a>, <a href="../Lapis/Benchmark/Context.html">Context</a> -> <a href="../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#after_group%28%26block%3AGroup%2CGroupResult%2CContext-%3ENil%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="after_suite(&amp;block:Summary,Context-&gt;Nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>after_suite</strong>(&block : <a href="../Lapis/Benchmark/Summary.html">Summary</a>, <a href="../Lapis/Benchmark/Context.html">Context</a> -> <a href="../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#after_suite%28%26block%3ASummary%2CContext-%3ENil%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="all:Array(Case)-class-method">
+      <div class="signature">
+        
+        def self.<strong>all</strong> : <a href="../Array.html">Array</a>(<a href="../Lapis/Benchmark/Case.html">Case</a>)
+
+        <a class="method-permalink" href="#all%3AArray%28Case%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="all_groups:Array(Group)-class-method">
+      <div class="signature">
+        
+        def self.<strong>all_groups</strong> : <a href="../Array.html">Array</a>(<a href="../Lapis/Benchmark/Group.html">Group</a>)
+
+        <a class="method-permalink" href="#all_groups%3AArray%28Group%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="before_case(&amp;block:Case,Context-&gt;Nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>before_case</strong>(&block : <a href="../Lapis/Benchmark/Case.html">Case</a>, <a href="../Lapis/Benchmark/Context.html">Context</a> -> <a href="../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#before_case%28%26block%3ACase%2CContext-%3ENil%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="before_group(&amp;block:Group,Context-&gt;Nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>before_group</strong>(&block : <a href="../Lapis/Benchmark/Group.html">Group</a>, <a href="../Lapis/Benchmark/Context.html">Context</a> -> <a href="../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#before_group%28%26block%3AGroup%2CContext-%3ENil%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="before_suite(&amp;block:Context-&gt;Nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>before_suite</strong>(&block : <a href="../Lapis/Benchmark/Context.html">Context</a> -> <a href="../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#before_suite%28%26block%3AContext-%3ENil%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Register lifecycle hooks</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clear:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>clear</strong> : <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#clear%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_group(name:String):Group|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>find_group</strong>(name : <a href="../String.html">String</a>) : <a href="../Lapis/Benchmark/Group.html">Group</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_group%28name%3AString%29%3AGroup%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="group(name:String,category:Category=Category::Custom,description:String=&quot;&quot;,&amp;block:Group-&gt;Nil):Group-class-method">
+      <div class="signature">
+        
+        def self.<strong>group</strong>(name : <a href="../String.html">String</a>, category : <a href="../Lapis/Benchmark/Category.html">Category</a> = <span class="t">Category</span><span class="t">::</span><span class="t">Custom</span>, description : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, &block : <a href="../Lapis/Benchmark/Group.html">Group</a> -> <a href="../Nil.html">Nil</a>) : <a href="../Lapis/Benchmark/Group.html">Group</a>
+
+        <a class="method-permalink" href="#group%28name%3AString%2Ccategory%3ACategory%3DCategory%3A%3ACustom%2Cdescription%3AString%3D%22%22%2C%26block%3AGroup-%3ENil%29%3AGroup-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Define a comparison group containing multiple benchmarks or language targets</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="register(name:String,category:Category=Category::Custom,description:String=&quot;&quot;,&amp;block:Int32-&gt;Nil):Case-class-method">
+      <div class="signature">
+        
+        def self.<strong>register</strong>(name : <a href="../String.html">String</a>, category : <a href="../Lapis/Benchmark/Category.html">Category</a> = <span class="t">Category</span><span class="t">::</span><span class="t">Custom</span>, description : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, &block : Int32 -> <a href="../Nil.html">Nil</a>) : <a href="../Lapis/Benchmark/Case.html">Case</a>
+
+        <a class="method-permalink" href="#register%28name%3AString%2Ccategory%3ACategory%3DCategory%3A%3ACustom%2Cdescription%3AString%3D%22%22%2C%26block%3AInt32-%3ENil%29%3ACase-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Register a single benchmark case in Crystal</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="report_elapsed_ms(ms:Float64):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>report_elapsed_ms</strong>(ms : <a href="../Float64.html">Float64</a>) : <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#report_elapsed_ms%28ms%3AFloat64%29%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Allows a benchmark to specify its own accurate elapsed time</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="report_metric(key:String,value:Float64):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>report_metric</strong>(key : <a href="../String.html">String</a>, value : <a href="../Float64.html">Float64</a>) : <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#report_metric%28key%3AString%2Cvalue%3AFloat64%29%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Allows a benchmark to report secondary custom metrics (compile time, memory, throughput)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="report_output(val:String):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>report_output</strong>(val : <a href="../String.html">String</a>) : <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#report_output%28val%3AString%29%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Allows a benchmark to specify its output result / checksum for parity verification</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="run_all(iterations:Int32=3,ctx:Context|Nil=nil):Array(Result)-class-method">
+      <div class="signature">
+        
+        def self.<strong>run_all</strong>(iterations : Int32 = <span class="n">3</span>, ctx : <a href="../Lapis/Benchmark/Context.html">Context</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Array.html">Array</a>(<a href="../Lapis/Benchmark/Result.html">Result</a>)
+
+        <a class="method-permalink" href="#run_all%28iterations%3AInt32%3D3%2Cctx%3AContext%7CNil%3Dnil%29%3AArray%28Result%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Run all registered benchmarks</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="run_all_groups(iterations:Int32=3,ctx:Context|Nil=nil):Array(GroupResult)-class-method">
+      <div class="signature">
+        
+        def self.<strong>run_all_groups</strong>(iterations : Int32 = <span class="n">3</span>, ctx : <a href="../Lapis/Benchmark/Context.html">Context</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Array.html">Array</a>(<a href="../Lapis/Benchmark/GroupResult.html">GroupResult</a>)
+
+        <a class="method-permalink" href="#run_all_groups%28iterations%3AInt32%3D3%2Cctx%3AContext%7CNil%3Dnil%29%3AArray%28GroupResult%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Run all registered groups</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="run_case(c:Case,iterations:Int32=3):Result-class-method">
+      <div class="signature">
+        
+        def self.<strong>run_case</strong>(c : <a href="../Lapis/Benchmark/Case.html">Case</a>, iterations : Int32 = <span class="n">3</span>) : <a href="../Lapis/Benchmark/Result.html">Result</a>
+
+        <a class="method-permalink" href="#run_case%28c%3ACase%2Citerations%3AInt32%3D3%29%3AResult-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Measure a single benchmark case across N iterations</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="run_group(group:Group,iterations:Int32=3,ctx:Context|Nil=nil):GroupResult-class-method">
+      <div class="signature">
+        
+        def self.<strong>run_group</strong>(group : <a href="../Lapis/Benchmark/Group.html">Group</a>, iterations : Int32 = <span class="n">3</span>, ctx : <a href="../Lapis/Benchmark/Context.html">Context</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Lapis/Benchmark/GroupResult.html">GroupResult</a>
+
+        <a class="method-permalink" href="#run_group%28group%3AGroup%2Citerations%3AInt32%3D3%2Cctx%3AContext%7CNil%3Dnil%29%3AGroupResult-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Execute a group and return comparative results against the designated baseline</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="run_target(target:TargetSpec,iterations:Int32=3,ctx:Context|Nil=nil):TargetResult-class-method">
+      <div class="signature">
+        
+        def self.<strong>run_target</strong>(target : <a href="../Lapis/Benchmark/TargetSpec.html">TargetSpec</a>, iterations : Int32 = <span class="n">3</span>, ctx : <a href="../Lapis/Benchmark/Context.html">Context</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Lapis/Benchmark/TargetResult.html">TargetResult</a>
+
+        <a class="method-permalink" href="#run_target%28target%3ATargetSpec%2Citerations%3AInt32%3D3%2Cctx%3AContext%7CNil%3Dnil%29%3ATargetResult-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Measure an in-engine target within a group across N iterations</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trigger_after_case(c:Case,r:Result,ctx:Context):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>trigger_after_case</strong>(c : <a href="../Lapis/Benchmark/Case.html">Case</a>, r : <a href="../Lapis/Benchmark/Result.html">Result</a>, ctx : <a href="../Lapis/Benchmark/Context.html">Context</a>) : <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#trigger_after_case%28c%3ACase%2Cr%3AResult%2Cctx%3AContext%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trigger_after_group(g:Group,gr:GroupResult,ctx:Context):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>trigger_after_group</strong>(g : <a href="../Lapis/Benchmark/Group.html">Group</a>, gr : <a href="../Lapis/Benchmark/GroupResult.html">GroupResult</a>, ctx : <a href="../Lapis/Benchmark/Context.html">Context</a>) : <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#trigger_after_group%28g%3AGroup%2Cgr%3AGroupResult%2Cctx%3AContext%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trigger_after_suite(sum:Summary,ctx:Context):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>trigger_after_suite</strong>(sum : <a href="../Lapis/Benchmark/Summary.html">Summary</a>, ctx : <a href="../Lapis/Benchmark/Context.html">Context</a>) : <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#trigger_after_suite%28sum%3ASummary%2Cctx%3AContext%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trigger_before_case(c:Case,ctx:Context):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>trigger_before_case</strong>(c : <a href="../Lapis/Benchmark/Case.html">Case</a>, ctx : <a href="../Lapis/Benchmark/Context.html">Context</a>) : <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#trigger_before_case%28c%3ACase%2Cctx%3AContext%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trigger_before_group(g:Group,ctx:Context):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>trigger_before_group</strong>(g : <a href="../Lapis/Benchmark/Group.html">Group</a>, ctx : <a href="../Lapis/Benchmark/Context.html">Context</a>) : <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#trigger_before_group%28g%3AGroup%2Cctx%3AContext%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trigger_before_suite(ctx:Context):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>trigger_before_suite</strong>(ctx : <a href="../Lapis/Benchmark/Context.html">Context</a>) : <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#trigger_before_suite%28ctx%3AContext%29%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Trigger lifecycle hooks</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

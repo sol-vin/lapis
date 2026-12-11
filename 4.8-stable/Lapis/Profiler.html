@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Profiler - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Profiler
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/profiler/core/probe.cr
+    
+    <br/>
+  
+    
+      libgodot/profiler/core/report.cr
+    
+    <br/>
+  
+    
+      libgodot/profiler/core/snapshot.cr
+    
+    <br/>
+  
+    
+      libgodot/profiler/dsl/builder.cr
+    
+    <br/>
+  
+    
+      libgodot/profiler/dsl/macros.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#audit%28name%3AString%3D%22HotLoop%22%2C%26block%3AAuditBuilder-%3E%29-class-method" class="signature"><strong>.audit</strong>(name : String = <span class="s">&quot;Hot Loop&quot;</span>, &block : AuditBuilder -> )</a>
+        
+          <div class="summary"><p>Declares a fluent audit configuration block yielding an AuditBuilder context.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hot_loop%28name%3AString%3D%22HotLoop%22%2Citerations%3AInt32%3D10000%2Cwarmup%3AInt32%3D10%2Cmax_bytes%3AInt64%3D0_i64%2C%26%29%3AAllocationReport-class-method" class="signature"><strong>.hot_loop</strong>(name : String = <span class="s">&quot;Hot Loop&quot;</span>, iterations : Int32 = <span class="n">10000</span>, warmup : Int32 = <span class="n">10</span>, max_bytes : Int64 = <span class="n">0_i64</span>, &) : AllocationReport</a>
+        
+          <div class="summary"><p>Concise one-liner for measuring a hot loop with sensible defaults.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="audit(name:String=&quot;HotLoop&quot;,&amp;block:AuditBuilder-&gt;)-class-method">
+      <div class="signature">
+        
+        def self.<strong>audit</strong>(name : <a href="../String.html">String</a> = <span class="s">&quot;Hot Loop&quot;</span>, &block : <a href="../Lapis/Profiler/AuditBuilder.html">AuditBuilder</a> -> )
+
+        <a class="method-permalink" href="#audit%28name%3AString%3D%22HotLoop%22%2C%26block%3AAuditBuilder-%3E%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Declares a fluent audit configuration block yielding an AuditBuilder context.</p>
+<pre><code class="language-crystal"><span class="t">Lapis</span><span class="t">::</span><span class="t">Profiler</span>.audit(<span class="s">&quot;Vector Transformation&quot;</span>) <span class="k">do</span> <span class="o">|</span>audit<span class="o">|</span>
+  audit.iterations(<span class="n">50_000</span>)
+  audit.warmup(<span class="n">50</span>)
+  audit.assert_zero_allocation <span class="k">do</span>
+    v <span class="o">=</span> v.cross(up).normalized
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hot_loop(name:String=&quot;HotLoop&quot;,iterations:Int32=10000,warmup:Int32=10,max_bytes:Int64=0_i64,&amp;):AllocationReport-class-method">
+      <div class="signature">
+        
+        def self.<strong>hot_loop</strong>(name : <a href="../String.html">String</a> = <span class="s">&quot;Hot Loop&quot;</span>, iterations : Int32 = <span class="n">10000</span>, warmup : Int32 = <span class="n">10</span>, max_bytes : Int64 = <span class="n">0_i64</span>, &) : <a href="../Lapis/Profiler/AllocationReport.html">AllocationReport</a>
+
+        <a class="method-permalink" href="#hot_loop%28name%3AString%3D%22HotLoop%22%2Citerations%3AInt32%3D10000%2Cwarmup%3AInt32%3D10%2Cmax_bytes%3AInt64%3D0_i64%2C%26%29%3AAllocationReport-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Concise one-liner for measuring a hot loop with sensible defaults.</p>
+<pre><code class="language-crystal">report <span class="o">=</span> <span class="t">Lapis</span><span class="t">::</span><span class="t">Profiler</span>.hot_loop(<span class="s">&quot;Slerp&quot;</span>, iterations: <span class="n">10_000</span>) <span class="k">do</span> <span class="o">|</span>i<span class="o">|</span>
+  q3 <span class="o">=</span> q1.slerp(q2, <span class="n">0.5_f32</span>)
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::Vector3 - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    struct
+  </span> Godot::<wbr>Vector3
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../Godot/Vector3.html">Godot::Vector3</a></li><li class="superclass">Struct</li><li class="superclass">Value</li><li class="superclass"><a href="../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>3-element structure that can be used to represent 3D coordinates or vectors with 32-bit floating point precision.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      lapis/math.cr
+    
+    <br/>
+  
+    
+      libgodot/types/vector3.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="BACK">
+        <strong>BACK</strong> = <code><span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="DOWN">
+        <strong>DOWN</strong> = <code><span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">-1.0_f32</span>, <span class="n">0.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FORWARD">
+        <strong>FORWARD</strong> = <code><span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">-1.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="INF">
+        <strong>INF</strong> = <code><span class="t">Vector3</span>.new(<span class="t">Float32</span><span class="t">::</span><span class="t">INFINITY</span>, <span class="t">Float32</span><span class="t">::</span><span class="t">INFINITY</span>, <span class="t">Float32</span><span class="t">::</span><span class="t">INFINITY</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LEFT">
+        <strong>LEFT</strong> = <code><span class="t">Vector3</span>.new(<span class="n">-1.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="MODEL_BOTTOM">
+        <strong>MODEL_BOTTOM</strong> = <code><span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">-1.0_f32</span>, <span class="n">0.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="MODEL_FRONT">
+        <strong>MODEL_FRONT</strong> = <code><span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">-1.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="MODEL_LEFT">
+        <strong>MODEL_LEFT</strong> = <code><span class="t">Vector3</span>.new(<span class="n">-1.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="MODEL_REAR">
+        <strong>MODEL_REAR</strong> = <code><span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="MODEL_RIGHT">
+        <strong>MODEL_RIGHT</strong> = <code><span class="t">Vector3</span>.new(<span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="MODEL_TOP">
+        <strong>MODEL_TOP</strong> = <code><span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ONE">
+        <strong>ONE</strong> = <code><span class="t">Vector3</span>.new(<span class="n">1.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">1.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RIGHT">
+        <strong>RIGHT</strong> = <code><span class="t">Vector3</span>.new(<span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="UP">
+        <strong>UP</strong> = <code><span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ZERO">
+        <strong>ZERO</strong> = <code><span class="t">Vector3</span>.new(<span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>)</code>
+      </dt>
+      
+      <dd class="entry-const-doc">
+        <p>Common constants</p>
+      </dd>
+      
+    
+  </dl>
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#back%3AVector3-class-method" class="signature"><strong>.back</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#down%3AVector3-class-method" class="signature"><strong>.down</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#forward%3AVector3-class-method" class="signature"><strong>.forward</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#inf%3AVector3-class-method" class="signature"><strong>.inf</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#left%3AVector3-class-method" class="signature"><strong>.left</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28x%3AFloat32%3D0.0_f32%2Cy%3AFloat32%3D0.0_f32%2Cz%3AFloat32%3D0.0_f32%29-class-method" class="signature"><strong>.new</strong>(x : Float32 = <span class="n">0.0_f32</span>, y : Float32 = <span class="n">0.0_f32</span>, z : Float32 = <span class="n">0.0_f32</span>)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28x%3ANumber%2Cy%3ANumber%2Cz%3ANumber%29-class-method" class="signature"><strong>.new</strong>(x : Number, y : Number, z : Number)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28pointer%3APointer%28Void%29%29-class-method" class="signature"><strong>.new</strong>(pointer : Pointer(Void))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#one%3AVector3-class-method" class="signature"><strong>.one</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#random%28rx%3D0.0..1.0%2Cry%3D0.0..1.0%2Crz%3D0.0..1.0%29%3AVector3-class-method" class="signature"><strong>.random</strong>(rx = <span class="n">0.0</span>..<span class="n">1.0</span>, ry = <span class="n">0.0</span>..<span class="n">1.0</span>, rz = <span class="n">0.0</span>..<span class="n">1.0</span>) : Vector3</a>
+        
+          <div class="summary"><p>Returns a random Vector3 with components in ranges rx, ry, rz</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#random_dir%3AVector3-class-method" class="signature"><strong>.random_dir</strong> : Vector3</a>
+        
+          <div class="summary"><p>Generates a unit Vector3 pointing in a uniformly random direction on a sphere surface.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#random_direction%3AVector3-class-method" class="signature"><strong>.random_direction</strong> : Vector3</a>
+        
+          <div class="summary"><p>Returns a random normalized 3D direction vector uniformly on the unit sphere</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#random_in_sphere%28radius%3ANumber%3D1.0%29%3AVector3-class-method" class="signature"><strong>.random_in_sphere</strong>(radius : Number = <span class="n">1.0</span>) : Vector3</a>
+        
+          <div class="summary"><p>Generates a random point inside a sphere of the given radius with uniform volumetric distribution.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#right%3AVector3-class-method" class="signature"><strong>.right</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#up%3AVector3-class-method" class="signature"><strong>.up</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zero%3AVector3-class-method" class="signature"><strong>.zero</strong> : Vector3</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#%21%3D%28other%3AVector3%29%3ABool-instance-method" class="signature"><strong>#!=</strong>(other : Vector3) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%2A%28scalar%3ANumber%29%3AVector3-instance-method" class="signature"><strong>#*</strong>(scalar : Number) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%2A%28other%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#*</strong>(other : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%2B%28other%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#+</strong>(other : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#-%28other%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#-</strong>(other : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#-%3AVector3-instance-method" class="signature"><strong>#-</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#/%28scalar%3ANumber%29%3AVector3-instance-method" class="signature"><strong>#/</strong>(scalar : Number) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#/%28other%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#/</strong>(other : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3AVector3%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : Vector3) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#abs%3AVector3-instance-method" class="signature"><strong>#abs</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#angle_to%28to%3AVector3%29%3AFloat32-instance-method" class="signature"><strong>#angle_to</strong>(to : Vector3) : Float32</a>
+        
+          <div class="summary"><p>Returns the unsigned angle in radians between this vector and other.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bezier_interpolate%28control_1%3AVector3%2Ccontrol_2%3AVector3%2Cend_point%3AVector3%2Ct%3ANumber%29%3AVector3-instance-method" class="signature"><strong>#bezier_interpolate</strong>(control_1 : Vector3, control_2 : Vector3, end_point : Vector3, t : Number) : Vector3</a>
+        
+          <div class="summary"><p>Bezier interpolation through control points.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bounce%28normal%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#bounce</strong>(normal : Vector3) : Vector3</a>
+        
+          <div class="summary"><p>Returns a new vector bounced off a plane defined by the given normal.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ceil%3AVector3-instance-method" class="signature"><strong>#ceil</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clamp%28min%3AVector3%2Cmax%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#clamp</strong>(min : Vector3, max : Vector3) : Vector3</a>
+        
+          <div class="summary"><p>Clamps each component between min and max.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clampf%28min_val%3ANumber%2Cmax_val%3ANumber%29%3AVector3-instance-method" class="signature"><strong>#clampf</strong>(min_val : Number, max_val : Number) : Vector3</a>
+        
+          <div class="summary"><p>Clamps each component between scalar min and max values.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cross%28other%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#cross</strong>(other : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cubic_interpolate%28b%3AVector3%2Cpre_a%3AVector3%2Cpost_b%3AVector3%2Cweight%3ANumber%29%3AVector3-instance-method" class="signature"><strong>#cubic_interpolate</strong>(b : Vector3, pre_a : Vector3, post_b : Vector3, weight : Number) : Vector3</a>
+        
+          <div class="summary"><p>Cubic interpolation between two vectors using pre_a and post_b tangents.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#direction_to%28other%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#direction_to</strong>(other : Vector3) : Vector3</a>
+        
+          <div class="summary"><p>Returns the normalized direction from this vector toward other.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#distance_squared_to%28other%3AVector3%29%3AFloat32-instance-method" class="signature"><strong>#distance_squared_to</strong>(other : Vector3) : Float32</a>
+        
+          <div class="summary"><p>Returns the squared distance between this vector and other.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#distance_to%28other%3AVector3%29%3AFloat32-instance-method" class="signature"><strong>#distance_to</strong>(other : Vector3) : Float32</a>
+        
+          <div class="summary"><p>Returns the distance between this vector and other.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#dot%28other%3AVector3%29%3AFloat32-instance-method" class="signature"><strong>#dot</strong>(other : Vector3) : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#floor%3AVector3-instance-method" class="signature"><strong>#floor</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_equal_approx%28other%3AVector3%29%3ABool-instance-method" class="signature"><strong>#is_equal_approx</strong>(other : Vector3) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_finite%3F%3ABool-instance-method" class="signature"><strong>#is_finite?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_normalized%3F%3ABool-instance-method" class="signature"><strong>#is_normalized?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_zero_approx%3ABool-instance-method" class="signature"><strong>#is_zero_approx</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_zero_approx%3F%3ABool-instance-method" class="signature"><strong>#is_zero_approx?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#length%3AFloat32-instance-method" class="signature"><strong>#length</strong> : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#length_squared%3AFloat32-instance-method" class="signature"><strong>#length_squared</strong> : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#lerp%28to%3AVector3%2Cweight%3ANumber%29%3AVector3-instance-method" class="signature"><strong>#lerp</strong>(to : Vector3, weight : Number) : Vector3</a>
+        
+          <div class="summary"><p>Linearly interpolates between this vector and to by weight.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_length%28max_length%3ANumber%3D1.0%29%3AVector3-instance-method" class="signature"><strong>#limit_length</strong>(max_length : Number = <span class="n">1.0</span>) : Vector3</a>
+        
+          <div class="summary"><p>Clamps the vector's length to max_length.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#max%28other%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#max</strong>(other : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#min%28other%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#min</strong>(other : Vector3) : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#move_toward%28to%3AVector3%2Cdelta%3ANumber%29%3AVector3-instance-method" class="signature"><strong>#move_toward</strong>(to : Vector3, delta : Number) : Vector3</a>
+        
+          <div class="summary"><p>Moves this vector toward to by the given delta amount, never exceeding to.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#normalized%3AVector3-instance-method" class="signature"><strong>#normalized</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#posmod%28mod_val%3ANumber%29%3AVector3-instance-method" class="signature"><strong>#posmod</strong>(mod_val : Number) : Vector3</a>
+        
+          <div class="summary"><p>Returns the vector with each component modulo scalar.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#project%28b%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#project</strong>(b : Vector3) : Vector3</a>
+        
+          <div class="summary"><p>Projects this vector onto vector b.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#reflect%28normal%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#reflect</strong>(normal : Vector3) : Vector3</a>
+        
+          <div class="summary"><p>Returns a new vector reflected from a plane defined by the given normal.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#rotated%28axis%3AVector3%2Cangle%3ANumber%29%3AVector3-instance-method" class="signature"><strong>#rotated</strong>(axis : Vector3, angle : Number) : Vector3</a>
+        
+          <div class="summary"><p>Rotates this vector around the given axis by the given angle in radians.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#round%3AVector3-instance-method" class="signature"><strong>#round</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sign%3AVector3-instance-method" class="signature"><strong>#sign</strong> : Vector3</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#signed_angle_to%28to%3AVector3%2Caxis%3AVector3%29%3AFloat32-instance-method" class="signature"><strong>#signed_angle_to</strong>(to : Vector3, axis : Vector3) : Float32</a>
+        
+          <div class="summary"><p>Returns the signed angle in radians between this vector and other with respect to the given axis.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#slerp%28to%3AVector3%2Cweight%3ANumber%29%3AVector3-instance-method" class="signature"><strong>#slerp</strong>(to : Vector3, weight : Number) : Vector3</a>
+        
+          <div class="summary"><p>Spherically interpolates between this vector and to by weight.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#slide%28normal%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#slide</strong>(normal : Vector3) : Vector3</a>
+        
+          <div class="summary"><p>Returns a new vector slid along a plane defined by the given normal vector.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#snapped%28step%3AVector3%29%3AVector3-instance-method" class="signature"><strong>#snapped</strong>(step : Vector3) : Vector3</a>
+        
+          <div class="summary"><p>Snaps vector components to nearest multiple of step.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_i%3AVector3i-instance-method" class="signature"><strong>#to_i</strong> : Vector3i</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_s%28io%3AIO%29%3AVoid-instance-method" class="signature"><strong>#to_s</strong>(io : IO) : Void</a>
+        
+          <div class="summary"><p>Same as <code>#inspect(io)</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#x%3AFloat32-instance-method" class="signature"><strong>#x</strong> : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#x%3D%28x%3AFloat32%29-instance-method" class="signature"><strong>#x=</strong>(x : Float32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#xy%3AVector2-instance-method" class="signature"><strong>#xy</strong> : Vector2</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#xz%3AVector2-instance-method" class="signature"><strong>#xz</strong> : Vector2</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#y%3AFloat32-instance-method" class="signature"><strong>#y</strong> : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#y%3D%28y%3AFloat32%29-instance-method" class="signature"><strong>#y=</strong>(y : Float32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#yz%3AVector2-instance-method" class="signature"><strong>#yz</strong> : Vector2</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#z%3AFloat32-instance-method" class="signature"><strong>#z</strong> : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#z%3D%28z%3AFloat32%29-instance-method" class="signature"><strong>#z=</strong>(z : Float32)</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="back:Vector3-class-method">
+      <div class="signature">
+        
+        def self.<strong>back</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#back%3AVector3-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="down:Vector3-class-method">
+      <div class="signature">
+        
+        def self.<strong>down</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#down%3AVector3-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="forward:Vector3-class-method">
+      <div class="signature">
+        
+        def self.<strong>forward</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#forward%3AVector3-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="inf:Vector3-class-method">
+      <div class="signature">
+        
+        def self.<strong>inf</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#inf%3AVector3-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="left:Vector3-class-method">
+      <div class="signature">
+        
+        def self.<strong>left</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#left%3AVector3-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(x:Float32=0.0_f32,y:Float32=0.0_f32,z:Float32=0.0_f32)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(x : <a href="../Float32.html">Float32</a> = <span class="n">0.0_f32</span>, y : <a href="../Float32.html">Float32</a> = <span class="n">0.0_f32</span>, z : <a href="../Float32.html">Float32</a> = <span class="n">0.0_f32</span>)
+
+        <a class="method-permalink" href="#new%28x%3AFloat32%3D0.0_f32%2Cy%3AFloat32%3D0.0_f32%2Cz%3AFloat32%3D0.0_f32%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(x:Number,y:Number,z:Number)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(x : <a href="../Number.html">Number</a>, y : <a href="../Number.html">Number</a>, z : <a href="../Number.html">Number</a>)
+
+        <a class="method-permalink" href="#new%28x%3ANumber%2Cy%3ANumber%2Cz%3ANumber%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(pointer:Pointer(Void))-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(pointer : Pointer(Void))
+
+        <a class="method-permalink" href="#new%28pointer%3APointer%28Void%29%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="one:Vector3-class-method">
+      <div class="signature">
+        
+        def self.<strong>one</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#one%3AVector3-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="random(rx=0.0..1.0,ry=0.0..1.0,rz=0.0..1.0):Vector3-class-method">
+      <div class="signature">
+        
+        def self.<strong>random</strong>(rx = <span class="n">0.0</span>..<span class="n">1.0</span>, ry = <span class="n">0.0</span>..<span class="n">1.0</span>, rz = <span class="n">0.0</span>..<span class="n">1.0</span>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#random%28rx%3D0.0..1.0%2Cry%3D0.0..1.0%2Crz%3D0.0..1.0%29%3AVector3-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a random Vector3 with components in ranges rx, ry, rz</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="random_dir:Vector3-class-method">
+      <div class="signature">
+        
+        def self.<strong>random_dir</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#random_dir%3AVector3-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Generates a unit Vector3 pointing in a uniformly random direction on a sphere surface.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="random_direction:Vector3-class-method">
+      <div class="signature">
+        
+        def self.<strong>random_direction</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#random_direction%3AVector3-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a random normalized 3D direction vector uniformly on the unit sphere</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="random_in_sphere(radius:Number=1.0):Vector3-class-method">
+      <div class="signature">
+        
+        def self.<strong>random_in_sphere</strong>(radius : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#random_in_sphere%28radius%3ANumber%3D1.0%29%3AVector3-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Generates a random point inside a sphere of the given radius with uniform volumetric distribution.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="right:Vector3-class-method">
+      <div class="signature">
+        
+        def self.<strong>right</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#right%3AVector3-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="up:Vector3-class-method">
+      <div class="signature">
+        
+        def self.<strong>up</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#up%3AVector3-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zero:Vector3-class-method">
+      <div class="signature">
+        
+        def self.<strong>zero</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#zero%3AVector3-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="!=(other:Vector3):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>!=</strong>(other : <a href="../Godot/Vector3.html">Vector3</a>) : Bool
+
+        <a class="method-permalink" href="#%21%3D%28other%3AVector3%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="*(scalar:Number):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>*</strong>(scalar : <a href="../Number.html">Number</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#%2A%28scalar%3ANumber%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="*(other:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>*</strong>(other : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#%2A%28other%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="+(other:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>+</strong>(other : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#%2B%28other%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="-(other:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>-</strong>(other : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#-%28other%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="-:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>-</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#-%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="/(scalar:Number):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>/</strong>(scalar : <a href="../Number.html">Number</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#/%28scalar%3ANumber%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="/(other:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>/</strong>(other : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#/%28other%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:Vector3):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : <a href="../Godot/Vector3.html">Vector3</a>) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3AVector3%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="abs:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>abs</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#abs%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="angle_to(to:Vector3):Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>angle_to</strong>(to : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#angle_to%28to%3AVector3%29%3AFloat32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the unsigned angle in radians between this vector and other.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bezier_interpolate(control_1:Vector3,control_2:Vector3,end_point:Vector3,t:Number):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>bezier_interpolate</strong>(control_1 : <a href="../Godot/Vector3.html">Vector3</a>, control_2 : <a href="../Godot/Vector3.html">Vector3</a>, end_point : <a href="../Godot/Vector3.html">Vector3</a>, t : <a href="../Number.html">Number</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#bezier_interpolate%28control_1%3AVector3%2Ccontrol_2%3AVector3%2Cend_point%3AVector3%2Ct%3ANumber%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Bezier interpolation through control points.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bounce(normal:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>bounce</strong>(normal : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#bounce%28normal%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a new vector bounced off a plane defined by the given normal.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ceil:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>ceil</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#ceil%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clamp(min:Vector3,max:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>clamp</strong>(min : <a href="../Godot/Vector3.html">Vector3</a>, max : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#clamp%28min%3AVector3%2Cmax%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Clamps each component between min and max.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clampf(min_val:Number,max_val:Number):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>clampf</strong>(min_val : <a href="../Number.html">Number</a>, max_val : <a href="../Number.html">Number</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#clampf%28min_val%3ANumber%2Cmax_val%3ANumber%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Clamps each component between scalar min and max values.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cross(other:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>cross</strong>(other : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#cross%28other%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cubic_interpolate(b:Vector3,pre_a:Vector3,post_b:Vector3,weight:Number):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>cubic_interpolate</strong>(b : <a href="../Godot/Vector3.html">Vector3</a>, pre_a : <a href="../Godot/Vector3.html">Vector3</a>, post_b : <a href="../Godot/Vector3.html">Vector3</a>, weight : <a href="../Number.html">Number</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#cubic_interpolate%28b%3AVector3%2Cpre_a%3AVector3%2Cpost_b%3AVector3%2Cweight%3ANumber%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Cubic interpolation between two vectors using pre_a and post_b tangents.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="direction_to(other:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>direction_to</strong>(other : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#direction_to%28other%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the normalized direction from this vector toward other.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="distance_squared_to(other:Vector3):Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>distance_squared_to</strong>(other : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#distance_squared_to%28other%3AVector3%29%3AFloat32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the squared distance between this vector and other.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="distance_to(other:Vector3):Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>distance_to</strong>(other : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#distance_to%28other%3AVector3%29%3AFloat32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the distance between this vector and other.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="dot(other:Vector3):Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>dot</strong>(other : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#dot%28other%3AVector3%29%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="floor:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>floor</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#floor%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_equal_approx(other:Vector3):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_equal_approx</strong>(other : <a href="../Godot/Vector3.html">Vector3</a>) : Bool
+
+        <a class="method-permalink" href="#is_equal_approx%28other%3AVector3%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_finite?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_finite?</strong> : Bool
+
+        <a class="method-permalink" href="#is_finite%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_normalized?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_normalized?</strong> : Bool
+
+        <a class="method-permalink" href="#is_normalized%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_zero_approx:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_zero_approx</strong> : Bool
+
+        <a class="method-permalink" href="#is_zero_approx%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_zero_approx?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_zero_approx?</strong> : Bool
+
+        <a class="method-permalink" href="#is_zero_approx%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="length:Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>length</strong> : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#length%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="length_squared:Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>length_squared</strong> : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#length_squared%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="lerp(to:Vector3,weight:Number):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>lerp</strong>(to : <a href="../Godot/Vector3.html">Vector3</a>, weight : <a href="../Number.html">Number</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#lerp%28to%3AVector3%2Cweight%3ANumber%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Linearly interpolates between this vector and to by weight.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_length(max_length:Number=1.0):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_length</strong>(max_length : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#limit_length%28max_length%3ANumber%3D1.0%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Clamps the vector's length to max_length.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="max(other:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>max</strong>(other : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#max%28other%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="min(other:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>min</strong>(other : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#min%28other%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="move_toward(to:Vector3,delta:Number):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>move_toward</strong>(to : <a href="../Godot/Vector3.html">Vector3</a>, delta : <a href="../Number.html">Number</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#move_toward%28to%3AVector3%2Cdelta%3ANumber%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Moves this vector toward to by the given delta amount, never exceeding to.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="normalized:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>normalized</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#normalized%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="posmod(mod_val:Number):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>posmod</strong>(mod_val : <a href="../Number.html">Number</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#posmod%28mod_val%3ANumber%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the vector with each component modulo scalar.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="project(b:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>project</strong>(b : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#project%28b%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Projects this vector onto vector b.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="reflect(normal:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>reflect</strong>(normal : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#reflect%28normal%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a new vector reflected from a plane defined by the given normal.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="rotated(axis:Vector3,angle:Number):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>rotated</strong>(axis : <a href="../Godot/Vector3.html">Vector3</a>, angle : <a href="../Number.html">Number</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#rotated%28axis%3AVector3%2Cangle%3ANumber%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Rotates this vector around the given axis by the given angle in radians.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="round:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>round</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#round%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sign:Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>sign</strong> : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#sign%3AVector3-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="signed_angle_to(to:Vector3,axis:Vector3):Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>signed_angle_to</strong>(to : <a href="../Godot/Vector3.html">Vector3</a>, axis : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#signed_angle_to%28to%3AVector3%2Caxis%3AVector3%29%3AFloat32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the signed angle in radians between this vector and other with respect to the given axis.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="slerp(to:Vector3,weight:Number):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>slerp</strong>(to : <a href="../Godot/Vector3.html">Vector3</a>, weight : <a href="../Number.html">Number</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#slerp%28to%3AVector3%2Cweight%3ANumber%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Spherically interpolates between this vector and to by weight.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="slide(normal:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>slide</strong>(normal : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#slide%28normal%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a new vector slid along a plane defined by the given normal vector.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="snapped(step:Vector3):Vector3-instance-method">
+      <div class="signature">
+        
+        def <strong>snapped</strong>(step : <a href="../Godot/Vector3.html">Vector3</a>) : <a href="../Godot/Vector3.html">Vector3</a>
+
+        <a class="method-permalink" href="#snapped%28step%3AVector3%29%3AVector3-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Snaps vector components to nearest multiple of step.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_i:Vector3i-instance-method">
+      <div class="signature">
+        
+        def <strong>to_i</strong> : <a href="../Godot/Vector3i.html">Vector3i</a>
+
+        <a class="method-permalink" href="#to_i%3AVector3i-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_s(io:IO):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>to_s</strong>(io : IO) : Void
+
+        <a class="method-permalink" href="#to_s%28io%3AIO%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from struct Struct
+            </div>
+          
+          <p>Same as <code>#inspect(io)</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="x:Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>x</strong> : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#x%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="x=(x:Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>x=</strong>(x : <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#x%3D%28x%3AFloat32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="xy:Vector2-instance-method">
+      <div class="signature">
+        
+        def <strong>xy</strong> : <a href="../Godot/Vector2.html">Vector2</a>
+
+        <a class="method-permalink" href="#xy%3AVector2-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="xz:Vector2-instance-method">
+      <div class="signature">
+        
+        def <strong>xz</strong> : <a href="../Godot/Vector2.html">Vector2</a>
+
+        <a class="method-permalink" href="#xz%3AVector2-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="y:Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>y</strong> : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#y%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="y=(y:Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>y=</strong>(y : <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#y%3D%28y%3AFloat32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="yz:Vector2-instance-method">
+      <div class="signature">
+        
+        def <strong>yz</strong> : <a href="../Godot/Vector2.html">Vector2</a>
+
+        <a class="method-permalink" href="#yz%3AVector2-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="z:Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>z</strong> : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#z%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="z=(z:Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>z=</strong>(z : <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#z%3D%28z%3AFloat32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

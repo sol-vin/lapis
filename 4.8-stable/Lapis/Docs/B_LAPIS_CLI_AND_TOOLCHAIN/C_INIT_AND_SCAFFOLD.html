@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::B_LAPIS_CLI_AND_TOOLCHAIN::C_INIT_AND_SCAFFOLD - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>B_LAPIS_CLI_AND_TOOLCHAIN::<wbr>C_INIT_AND_SCAFFOLD
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="project-initialization-scaffolding" class="anchor" href="#project-initialization-scaffolding">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Project Initialization &amp; Scaffolding</h1>
+<p>Complete guide to scaffolding brand new Crystal Godot games, redistributable GDExtension addons,
+or integrating Crystal into an existing GDScript project.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Available Scaffolding Modes</strong></td>
+      <td><code>.topic_00_scaffolding_targets</code></td>
+      <td>Listing of project archetypes that can be generated.</td>
+    </tr>
+    <tr>
+      <td><strong>lapis init: Existing Project Integration</strong></td>
+      <td><code>.topic_01_init_command</code></td>
+      <td>Adding Crystal support to an existing Godot 4.x project without disrupting GDScript.</td>
+    </tr>
+    <tr>
+      <td><strong>lapis new game: Scaffolding a Game</strong></td>
+      <td><code>.topic_02_new_game</code></td>
+      <td>Generating a fresh, production-ready standalone game project.</td>
+    </tr>
+    <tr>
+      <td><strong>lapis new addon: Scaffolding an Addon</strong></td>
+      <td><code>.topic_03_new_addon</code></td>
+      <td>Creating a redistributable GDExtension plugin for the Godot Asset Library.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Init Implementation</strong>: <code>tools/lapis/src/commands/init.cr</code></li>
+<li><strong>Scaffold Implementation</strong>: <code>tools/lapis/src/commands/scaffold.cr</code></li>
+<li><strong>Templates</strong>: <code>template/</code>, <code>template-addon/</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/c_init_and_scaffold.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_scaffolding_targets%3ANil-class-method" class="signature"><strong>.topic_00_scaffolding_targets</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Available Scaffolding Modes</strong>: Listing of project archetypes that can be generated.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_init_command%3ANil-class-method" class="signature"><strong>.topic_01_init_command</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>lapis init: Existing Project Integration</strong>: Adding Crystal support to an existing Godot 4.x project without disrupting GDScript.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_new_game%3ANil-class-method" class="signature"><strong>.topic_02_new_game</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>lapis new game: Scaffolding a Game</strong>: Generating a fresh, production-ready standalone game project.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_new_addon%3ANil-class-method" class="signature"><strong>.topic_03_new_addon</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>lapis new addon: Scaffolding an Addon</strong>: Creating a redistributable GDExtension plugin for the Godot Asset Library.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_scaffolding_targets:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_scaffolding_targets</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_scaffolding_targets%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Available Scaffolding Modes</strong>: Listing of project archetypes that can be generated.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Standalone Game: lapis new game <name></li>
+<li>GDExtension Addon: lapis new addon <name></li>
+<li>Showcase Example: lapis new example <name></li>
+<li>Existing Project Integration: lapis init</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_init_command:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_init_command</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_init_command%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>lapis init: Existing Project Integration</strong>: Adding Crystal support to an existing Godot 4.x project without disrupting GDScript.</p>
+<p>If you already have a Godot project and want to write high-performance nodes in Crystal:</p>
+<pre><code class="language-bash">cd my_godot_project
+lapis init</code></pre>
+<h4><a id="what-lapis-init-does" class="anchor" href="#what-lapis-init-does">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>What <code>lapis init</code> Does:</h4>
+<ol>
+<li>Generates <code>shard.yml</code> with dependencies on <code>libgodot</code>.</li>
+<li>Creates <code>src/main.cr</code> with a sample node definition.</li>
+<li>Stages <code>addons/crystal_integration</code> and configures <code>project.godot</code> to load it.</li>
+<li>Staged runtime dependencies into <code>bin/</code>.</li>
+<li>Configures <code>.gdignore</code> inside <code>lib/</code> and build directories to prevent Godot from scanning Crystal dependencies.</li>
+</ol>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_new_game:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_new_game</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_new_game%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>lapis new game: Scaffolding a Game</strong>: Generating a fresh, production-ready standalone game project.</p>
+<p>To scaffold a new game project:</p>
+<pre><code class="language-bash">lapis new game space_invaders [options]</code></pre>
+<h4><a id="options" class="anchor" href="#options">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Options:</h4>
+<ul>
+<li><code>-d, --dir=PATH</code>: Custom destination directory (default: <code>./&lt;name&gt;</code>).</li>
+<li><code>--author=&quot;Name &lt;email&gt;&quot;</code>: Author metadata for <code>shard.yml</code>.</li>
+<li><code>--desc=&quot;Description&quot;</code>: Game description.</li>
+<li><code>--skip-shards</code>: Skip initial <code>shards install</code>.</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_new_addon:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_new_addon</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_new_addon%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>lapis new addon: Scaffolding an Addon</strong>: Creating a redistributable GDExtension plugin for the Godot Asset Library.</p>
+<p>To create a plugin or library intended for other Godot developers:</p>
+<pre><code class="language-bash">lapis new addon dialogue_graph</code></pre>
+<h4><a id="addon-architecture" class="anchor" href="#addon-architecture">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Addon Architecture:</h4>
+<ul>
+<li>Generates <code>addons/&lt;name&gt;/plugin.cfg</code> and <code>plugin.gd</code>.</li>
+<li>Contains a custom <code><a href="../../../Godot/EditorPlugin.html">EditorPlugin</a></code> node.</li>
+<li>Sets up isolated packaging rules so your addon can be distributed as a standalone <code>.zip</code>.</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

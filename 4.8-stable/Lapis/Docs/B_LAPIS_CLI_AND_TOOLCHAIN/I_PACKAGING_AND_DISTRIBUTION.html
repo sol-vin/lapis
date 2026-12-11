@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::B_LAPIS_CLI_AND_TOOLCHAIN::I_PACKAGING_AND_DISTRIBUTION - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>B_LAPIS_CLI_AND_TOOLCHAIN::<wbr>I_PACKAGING_AND_DISTRIBUTION
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="packaging-release-distribution" class="anchor" href="#packaging-release-distribution">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Packaging &amp; Release Distribution</h1>
+<p>Comprehensive guide to exporting and packaging your finished game or redistributable addon
+with <code>lapis package</code>.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Distribution Formats</strong></td>
+      <td><code>.topic_00_package_formats</code></td>
+      <td>Supported export targets: game, addon, installer, deb, and full release.</td>
+    </tr>
+    <tr>
+      <td><strong>lapis package game: Standalone Export</strong></td>
+      <td><code>.topic_01_package_game</code></td>
+      <td>Bundling a playable game executable for Windows, Linux, or macOS.</td>
+    </tr>
+    <tr>
+      <td><strong>lapis package installer: Windows Setup</strong></td>
+      <td><code>.topic_02_windows_installer</code></td>
+      <td>Assembling a native Windows GUI installer executable with uninstaller, registry entry, and shortcuts.</td>
+    </tr>
+    <tr>
+      <td><strong>lapis package deb: Linux Distribution</strong></td>
+      <td><code>.topic_03_debian_package</code></td>
+      <td>Generating a signed, standard .deb package for Debian, Ubuntu, and Mint.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Package Command</strong>: <code>tools/lapis/src/commands/package.cr</code></li>
+<li><strong>Windows GUI Installer Stub</strong>: <code>tools/installer/lapis_installer_stub.cr</code></li>
+<li><strong>Live Spec</strong>: <code>spec/windows_installer_spec.cr</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/b_lapis_cli_and_toolchain/i_packaging_and_distribution.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_package_formats%3ANil-class-method" class="signature"><strong>.topic_00_package_formats</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Distribution Formats</strong>: Supported export targets: game, addon, installer, deb, and full release.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_package_game%3ANil-class-method" class="signature"><strong>.topic_01_package_game</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>lapis package game: Standalone Export</strong>: Bundling a playable game executable for Windows, Linux, or macOS.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_windows_installer%3ANil-class-method" class="signature"><strong>.topic_02_windows_installer</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>lapis package installer: Windows Setup</strong>: Assembling a native Windows GUI installer executable with uninstaller, registry entry, and shortcuts.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_debian_package%3ANil-class-method" class="signature"><strong>.topic_03_debian_package</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>lapis package deb: Linux Distribution</strong>: Generating a signed, standard .deb package for Debian, Ubuntu, and Mint.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_package_formats:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_package_formats</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_package_formats%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Distribution Formats</strong>: Supported export targets: game, addon, installer, deb, and full release.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Playable Game: lapis package game (self-contained executable + embedded PCK)</li>
+<li>Addon Zip: lapis package addon (clean redistributable archive for AssetLib)</li>
+<li>Windows Installer: lapis package installer (native Lapis Win32 GUI setup &amp; uninstaller)</li>
+<li>Debian Package: lapis package deb (.deb for Ubuntu/Debian)</li>
+<li>Release Distribution: lapis package release (full distribution archives + SHA256)</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_package_game:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_package_game</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_package_game%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>lapis package game: Standalone Export</strong>: Bundling a playable game executable for Windows, Linux, or macOS.</p>
+<p>To package your game into a single playable bundle:</p>
+<pre><code class="language-bash">lapis package game [options]</code></pre>
+<h4><a id="options" class="anchor" href="#options">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Options:</h4>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Shorthand</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>--release</code></td>
+      <td><code>-r</code></td>
+      <td>Builds with release optimizations and strips debug symbols</td>
+    </tr>
+    <tr>
+      <td><code>--embedded</code></td>
+      <td></td>
+      <td>Embeds game PCK data directly into the executable binary</td>
+    </tr>
+    <tr>
+      <td><code>--output=DIR</code></td>
+      <td><code>-o</code></td>
+      <td>Destination directory (default: <code>dist/</code>)</td>
+    </tr>
+    <tr>
+      <td><code>--force</code></td>
+      <td><code>-f</code></td>
+      <td>Overwrite existing distribution files</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_windows_installer:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_windows_installer</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_windows_installer%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>lapis package installer: Windows Setup</strong>: Assembling a native Windows GUI installer executable with uninstaller, registry entry, and shortcuts.</p>
+<p>To package a standalone Windows GUI Setup wizard for your game or for the Lapis toolchain:</p>
+<pre><code class="language-bash">lapis package installer</code></pre>
+<p>Assembles a self-contained High-DPI Win32 Setup <code>.exe</code> using Lapis's built-in <code>lapis_installer_stub.exe</code> with folder selection, preselected <code>%LOCALAPPDATA%\Programs\&lt;AppName&gt;</code> path, <code>uninstall.exe</code> generation, Start Menu/Desktop shortcuts, and Windows Installed Apps registration — with zero external packaging tools required.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_debian_package:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_debian_package</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_debian_package%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>lapis package deb: Linux Distribution</strong>: Generating a signed, standard .deb package for Debian, Ubuntu, and Mint.</p>
+<p>On Linux, generate a standard <code>.deb</code> archive:</p>
+<pre><code class="language-bash">lapis package deb</code></pre>
+<p>Stages the binary into <code>/usr/bin/lapis</code>, configures man pages, and sets up package control metadata in <code>bin/release_dist/</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

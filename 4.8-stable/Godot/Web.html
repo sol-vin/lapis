@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::Web - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Godot::<wbr>Web
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Browser / HTML5 runtime helpers backed by <code><a href="../Godot/JavaScriptBridge.html">Godot::JavaScriptBridge</a></code>.
+Safe to call on all platforms (gracefully returns defaults / <code>false</code> on Desktop and Mobile).</p>
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="extended-modules" class="anchor" href="#extended-modules">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Extended Modules
+  </h2>
+  <ul class="other-types-list">
+    
+      <li class="other-type"><a href="../Godot/Web.html">Godot::Web</a></li>
+    
+  </ul>
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/extensions/web.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#active%3F%3ABool-instance-method" class="signature"><strong>#active?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cross_origin_isolated%3F%3ABool-instance-method" class="signature"><strong>#cross_origin_isolated?</strong> : Bool</a>
+        
+          <div class="summary"><p>Returns true when the browser page is cross-origin isolated (<code>COOP</code> + <code>COEP</code> headers active, required for <code>SharedArrayBuffer</code> / <code>--threads</code>).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#download_bytes%28bytes%3ABytes%7CPackedByteArray%2Cfilename%3AString%2Cmime%3AString%3D%22application/octet-stream%22%29%3ABool-instance-method" class="signature"><strong>#download_bytes</strong>(bytes : Bytes | PackedByteArray, filename : String, mime : String = <span class="s">&quot;application/octet-stream&quot;</span>) : Bool</a>
+        
+          <div class="summary"><p>Triggers a browser file download from raw bytes via <code><a href="../Godot/JavaScriptBridge.html#download_buffer%28buffer%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Cname%3AString%2Cmime%3AString%3D%22application/octet-stream%22%29%3AVoid-class-method">JavaScriptBridge.download_buffer</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#eval%28code%3AString%2Cuse_global_execution_context%3ABool%3Dtrue%29%3AVariant-instance-method" class="signature"><strong>#eval</strong>(code : String, use_global_execution_context : Bool = <span class="n">true</span>) : Variant</a>
+        
+          <div class="summary"><p>Evaluates JavaScript code and returns the result as a <code><a href="../Godot/Variant.html">Variant</a></code> (or <code><a href="../Godot/Variant.html#new%28val%3AGodotArray%28T%29%29forallT-class-method">Variant.new(nil)</a></code> off-Web).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#eval_str%28code%3AString%2Cdefault%3AString%3D%22%22%2Cuse_global_execution_context%3ABool%3Dtrue%29%3AString-instance-method" class="signature"><strong>#eval_str</strong>(code : String, default : String = <span class="s">&quot;&quot;</span>, use_global_execution_context : Bool = <span class="n">true</span>) : String</a>
+        
+          <div class="summary"><p>Evaluates JavaScript code and returns a <code><a href="../String.html">String</a></code> result (or <code>default</code> off-Web).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#js_stack_trace%3AString-instance-method" class="signature"><strong>#js_stack_trace</strong> : String</a>
+        
+          <div class="summary"><p>Captures the current browser JS / WebAssembly call stack at the call site (demangled when linked with <code>--profiling-funcs</code> in debug builds).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#open_url%28url%3AString%29%3ABool-instance-method" class="signature"><strong>#open_url</strong>(url : String) : Bool</a>
+        
+          <div class="summary"><p>Opens an external URL in a new browser tab (or OS default browser on Desktop).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pointer_locked%3F%3ABool-instance-method" class="signature"><strong>#pointer_locked?</strong> : Bool</a>
+        
+          <div class="summary"><p>Queries whether the browser document currently holds an active HTML5 Pointer Lock.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sync_userfs%21%3ABool-instance-method" class="signature"><strong>#sync_userfs!</strong> : Bool</a>
+        
+          <div class="summary"><p>Flushes Godot's Emscripten <code>user://</code> (<code>IDBFS</code>) virtual filesystem into browser <code>IndexedDB</code> so saves and settings persist immediately across tab reloads.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="active?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>active?</strong> : Bool
+
+        <a class="method-permalink" href="#active%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cross_origin_isolated?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>cross_origin_isolated?</strong> : Bool
+
+        <a class="method-permalink" href="#cross_origin_isolated%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true when the browser page is cross-origin isolated (<code>COOP</code> + <code>COEP</code> headers active,
+required for <code>SharedArrayBuffer</code> / <code>--threads</code>). Always returns <code>true</code> on native platforms.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="download_bytes(bytes:Bytes|PackedByteArray,filename:String,mime:String=&quot;application/octet-stream&quot;):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>download_bytes</strong>(bytes : Bytes | <a href="../Godot/PackedByteArray.html">PackedByteArray</a>, filename : <a href="../String.html">String</a>, mime : <a href="../String.html">String</a> = <span class="s">&quot;application/octet-stream&quot;</span>) : Bool
+
+        <a class="method-permalink" href="#download_bytes%28bytes%3ABytes%7CPackedByteArray%2Cfilename%3AString%2Cmime%3AString%3D%22application/octet-stream%22%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Triggers a browser file download from raw bytes via <code><a href="../Godot/JavaScriptBridge.html#download_buffer%28buffer%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Cname%3AString%2Cmime%3AString%3D%22application/octet-stream%22%29%3AVoid-class-method">JavaScriptBridge.download_buffer</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="eval(code:String,use_global_execution_context:Bool=true):Variant-instance-method">
+      <div class="signature">
+        
+        def <strong>eval</strong>(code : <a href="../String.html">String</a>, use_global_execution_context : Bool = <span class="n">true</span>) : <a href="../Godot/Variant.html">Variant</a>
+
+        <a class="method-permalink" href="#eval%28code%3AString%2Cuse_global_execution_context%3ABool%3Dtrue%29%3AVariant-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Evaluates JavaScript code and returns the result as a <code><a href="../Godot/Variant.html">Variant</a></code> (or <code><a href="../Godot/Variant.html#new%28val%3AGodotArray%28T%29%29forallT-class-method">Variant.new(nil)</a></code> off-Web).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="eval_str(code:String,default:String=&quot;&quot;,use_global_execution_context:Bool=true):String-instance-method">
+      <div class="signature">
+        
+        def <strong>eval_str</strong>(code : <a href="../String.html">String</a>, default : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, use_global_execution_context : Bool = <span class="n">true</span>) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#eval_str%28code%3AString%2Cdefault%3AString%3D%22%22%2Cuse_global_execution_context%3ABool%3Dtrue%29%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Evaluates JavaScript code and returns a <code><a href="../String.html">String</a></code> result (or <code>default</code> off-Web).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="js_stack_trace:String-instance-method">
+      <div class="signature">
+        
+        def <strong>js_stack_trace</strong> : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#js_stack_trace%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Captures the current browser JS / WebAssembly call stack at the call site (demangled when
+linked with <code>--profiling-funcs</code> in debug builds). Returns <code>&quot;&quot;</code> off-Web.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="open_url(url:String):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>open_url</strong>(url : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#open_url%28url%3AString%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Opens an external URL in a new browser tab (or OS default browser on Desktop).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pointer_locked?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>pointer_locked?</strong> : Bool
+
+        <a class="method-permalink" href="#pointer_locked%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Queries whether the browser document currently holds an active HTML5 Pointer Lock.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sync_userfs!:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>sync_userfs!</strong> : Bool
+
+        <a class="method-permalink" href="#sync_userfs%21%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Flushes Godot's Emscripten <code>user://</code> (<code>IDBFS</code>) virtual filesystem into browser <code>IndexedDB</code>
+so saves and settings persist immediately across tab reloads.
+Uses <code>window.__lapisSyncUserFs</code> (hooked into <code>engine.rtenv.GodotFS.sync()</code>) with an in-flight
+queue lock so rapid consecutive saves never race or warn <code>&quot;Already syncing!&quot;</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

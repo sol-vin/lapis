@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::Error - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>Error
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Godot <code><a href="../Godot/Error.html">Error</a></code> global enum.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/generated/global_enums.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="Ok">
+        <strong>Ok</strong> = <code><span class="n">0_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Failed">
+        <strong>Failed</strong> = <code><span class="n">1_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrUnavailable">
+        <strong>ErrUnavailable</strong> = <code><span class="n">2_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrUnconfigured">
+        <strong>ErrUnconfigured</strong> = <code><span class="n">3_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrUnauthorized">
+        <strong>ErrUnauthorized</strong> = <code><span class="n">4_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrParameterRangeError">
+        <strong>ErrParameterRangeError</strong> = <code><span class="n">5_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrOutOfMemory">
+        <strong>ErrOutOfMemory</strong> = <code><span class="n">6_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrFileNotFound">
+        <strong>ErrFileNotFound</strong> = <code><span class="n">7_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrFileBadDrive">
+        <strong>ErrFileBadDrive</strong> = <code><span class="n">8_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrFileBadPath">
+        <strong>ErrFileBadPath</strong> = <code><span class="n">9_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrFileNoPermission">
+        <strong>ErrFileNoPermission</strong> = <code><span class="n">10_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrFileAlreadyInUse">
+        <strong>ErrFileAlreadyInUse</strong> = <code><span class="n">11_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrFileCantOpen">
+        <strong>ErrFileCantOpen</strong> = <code><span class="n">12_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrFileCantWrite">
+        <strong>ErrFileCantWrite</strong> = <code><span class="n">13_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrFileCantRead">
+        <strong>ErrFileCantRead</strong> = <code><span class="n">14_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrFileUnrecognized">
+        <strong>ErrFileUnrecognized</strong> = <code><span class="n">15_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrFileCorrupt">
+        <strong>ErrFileCorrupt</strong> = <code><span class="n">16_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrFileMissingDependencies">
+        <strong>ErrFileMissingDependencies</strong> = <code><span class="n">17_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrFileEof">
+        <strong>ErrFileEof</strong> = <code><span class="n">18_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrCantOpen">
+        <strong>ErrCantOpen</strong> = <code><span class="n">19_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrCantCreate">
+        <strong>ErrCantCreate</strong> = <code><span class="n">20_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrQueryFailed">
+        <strong>ErrQueryFailed</strong> = <code><span class="n">21_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrAlreadyInUse">
+        <strong>ErrAlreadyInUse</strong> = <code><span class="n">22_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrLocked">
+        <strong>ErrLocked</strong> = <code><span class="n">23_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrTimeout">
+        <strong>ErrTimeout</strong> = <code><span class="n">24_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrCantConnect">
+        <strong>ErrCantConnect</strong> = <code><span class="n">25_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrCantResolve">
+        <strong>ErrCantResolve</strong> = <code><span class="n">26_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrConnectionError">
+        <strong>ErrConnectionError</strong> = <code><span class="n">27_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrCantAcquireResource">
+        <strong>ErrCantAcquireResource</strong> = <code><span class="n">28_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrCantFork">
+        <strong>ErrCantFork</strong> = <code><span class="n">29_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrInvalidData">
+        <strong>ErrInvalidData</strong> = <code><span class="n">30_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrInvalidParameter">
+        <strong>ErrInvalidParameter</strong> = <code><span class="n">31_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrAlreadyExists">
+        <strong>ErrAlreadyExists</strong> = <code><span class="n">32_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrDoesNotExist">
+        <strong>ErrDoesNotExist</strong> = <code><span class="n">33_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrDatabaseCantRead">
+        <strong>ErrDatabaseCantRead</strong> = <code><span class="n">34_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrDatabaseCantWrite">
+        <strong>ErrDatabaseCantWrite</strong> = <code><span class="n">35_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrCompilationFailed">
+        <strong>ErrCompilationFailed</strong> = <code><span class="n">36_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrMethodNotFound">
+        <strong>ErrMethodNotFound</strong> = <code><span class="n">37_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrLinkFailed">
+        <strong>ErrLinkFailed</strong> = <code><span class="n">38_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrScriptFailed">
+        <strong>ErrScriptFailed</strong> = <code><span class="n">39_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrCyclicLink">
+        <strong>ErrCyclicLink</strong> = <code><span class="n">40_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrInvalidDeclaration">
+        <strong>ErrInvalidDeclaration</strong> = <code><span class="n">41_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrDuplicateSymbol">
+        <strong>ErrDuplicateSymbol</strong> = <code><span class="n">42_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrParseError">
+        <strong>ErrParseError</strong> = <code><span class="n">43_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrBusy">
+        <strong>ErrBusy</strong> = <code><span class="n">44_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrSkip">
+        <strong>ErrSkip</strong> = <code><span class="n">45_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrHelp">
+        <strong>ErrHelp</strong> = <code><span class="n">46_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrBug">
+        <strong>ErrBug</strong> = <code><span class="n">47_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ErrPrinterOnFire">
+        <strong>ErrPrinterOnFire</strong> = <code><span class="n">48_i64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#err_already_exists%3F-instance-method" class="signature"><strong>#err_already_exists?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrAlreadyExists">ErrAlreadyExists</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_already_in_use%3F-instance-method" class="signature"><strong>#err_already_in_use?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrAlreadyInUse">ErrAlreadyInUse</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_bug%3F-instance-method" class="signature"><strong>#err_bug?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrBug">ErrBug</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_busy%3F-instance-method" class="signature"><strong>#err_busy?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrBusy">ErrBusy</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_cant_acquire_resource%3F-instance-method" class="signature"><strong>#err_cant_acquire_resource?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCantAcquireResource">ErrCantAcquireResource</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_cant_connect%3F-instance-method" class="signature"><strong>#err_cant_connect?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCantConnect">ErrCantConnect</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_cant_create%3F-instance-method" class="signature"><strong>#err_cant_create?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCantCreate">ErrCantCreate</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_cant_fork%3F-instance-method" class="signature"><strong>#err_cant_fork?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCantFork">ErrCantFork</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_cant_open%3F-instance-method" class="signature"><strong>#err_cant_open?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCantOpen">ErrCantOpen</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_cant_resolve%3F-instance-method" class="signature"><strong>#err_cant_resolve?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCantResolve">ErrCantResolve</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_compilation_failed%3F-instance-method" class="signature"><strong>#err_compilation_failed?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCompilationFailed">ErrCompilationFailed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_connection_error%3F-instance-method" class="signature"><strong>#err_connection_error?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrConnectionError">ErrConnectionError</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_cyclic_link%3F-instance-method" class="signature"><strong>#err_cyclic_link?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCyclicLink">ErrCyclicLink</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_database_cant_read%3F-instance-method" class="signature"><strong>#err_database_cant_read?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrDatabaseCantRead">ErrDatabaseCantRead</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_database_cant_write%3F-instance-method" class="signature"><strong>#err_database_cant_write?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrDatabaseCantWrite">ErrDatabaseCantWrite</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_does_not_exist%3F-instance-method" class="signature"><strong>#err_does_not_exist?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrDoesNotExist">ErrDoesNotExist</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_duplicate_symbol%3F-instance-method" class="signature"><strong>#err_duplicate_symbol?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrDuplicateSymbol">ErrDuplicateSymbol</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_file_already_in_use%3F-instance-method" class="signature"><strong>#err_file_already_in_use?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileAlreadyInUse">ErrFileAlreadyInUse</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_file_bad_drive%3F-instance-method" class="signature"><strong>#err_file_bad_drive?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileBadDrive">ErrFileBadDrive</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_file_bad_path%3F-instance-method" class="signature"><strong>#err_file_bad_path?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileBadPath">ErrFileBadPath</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_file_cant_open%3F-instance-method" class="signature"><strong>#err_file_cant_open?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileCantOpen">ErrFileCantOpen</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_file_cant_read%3F-instance-method" class="signature"><strong>#err_file_cant_read?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileCantRead">ErrFileCantRead</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_file_cant_write%3F-instance-method" class="signature"><strong>#err_file_cant_write?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileCantWrite">ErrFileCantWrite</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_file_corrupt%3F-instance-method" class="signature"><strong>#err_file_corrupt?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileCorrupt">ErrFileCorrupt</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_file_eof%3F-instance-method" class="signature"><strong>#err_file_eof?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileEof">ErrFileEof</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_file_missing_dependencies%3F-instance-method" class="signature"><strong>#err_file_missing_dependencies?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileMissingDependencies">ErrFileMissingDependencies</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_file_no_permission%3F-instance-method" class="signature"><strong>#err_file_no_permission?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileNoPermission">ErrFileNoPermission</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_file_not_found%3F-instance-method" class="signature"><strong>#err_file_not_found?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileNotFound">ErrFileNotFound</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_file_unrecognized%3F-instance-method" class="signature"><strong>#err_file_unrecognized?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileUnrecognized">ErrFileUnrecognized</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_help%3F-instance-method" class="signature"><strong>#err_help?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrHelp">ErrHelp</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_invalid_data%3F-instance-method" class="signature"><strong>#err_invalid_data?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrInvalidData">ErrInvalidData</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_invalid_declaration%3F-instance-method" class="signature"><strong>#err_invalid_declaration?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrInvalidDeclaration">ErrInvalidDeclaration</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_invalid_parameter%3F-instance-method" class="signature"><strong>#err_invalid_parameter?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrInvalidParameter">ErrInvalidParameter</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_link_failed%3F-instance-method" class="signature"><strong>#err_link_failed?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrLinkFailed">ErrLinkFailed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_locked%3F-instance-method" class="signature"><strong>#err_locked?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrLocked">ErrLocked</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_method_not_found%3F-instance-method" class="signature"><strong>#err_method_not_found?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrMethodNotFound">ErrMethodNotFound</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_out_of_memory%3F-instance-method" class="signature"><strong>#err_out_of_memory?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrOutOfMemory">ErrOutOfMemory</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_parameter_range_error%3F-instance-method" class="signature"><strong>#err_parameter_range_error?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrParameterRangeError">ErrParameterRangeError</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_parse_error%3F-instance-method" class="signature"><strong>#err_parse_error?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrParseError">ErrParseError</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_printer_on_fire%3F-instance-method" class="signature"><strong>#err_printer_on_fire?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrPrinterOnFire">ErrPrinterOnFire</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_query_failed%3F-instance-method" class="signature"><strong>#err_query_failed?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrQueryFailed">ErrQueryFailed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_script_failed%3F-instance-method" class="signature"><strong>#err_script_failed?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrScriptFailed">ErrScriptFailed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_skip%3F-instance-method" class="signature"><strong>#err_skip?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrSkip">ErrSkip</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_timeout%3F-instance-method" class="signature"><strong>#err_timeout?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrTimeout">ErrTimeout</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_unauthorized%3F-instance-method" class="signature"><strong>#err_unauthorized?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrUnauthorized">ErrUnauthorized</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_unavailable%3F-instance-method" class="signature"><strong>#err_unavailable?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrUnavailable">ErrUnavailable</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#err_unconfigured%3F-instance-method" class="signature"><strong>#err_unconfigured?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrUnconfigured">ErrUnconfigured</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#failed%3F-instance-method" class="signature"><strong>#failed?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#Failed">Failed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ok%3F-instance-method" class="signature"><strong>#ok?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#Ok">Ok</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="err_already_exists?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_already_exists?</strong>
+
+        <a class="method-permalink" href="#err_already_exists%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrAlreadyExists">ErrAlreadyExists</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_already_in_use?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_already_in_use?</strong>
+
+        <a class="method-permalink" href="#err_already_in_use%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrAlreadyInUse">ErrAlreadyInUse</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_bug?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_bug?</strong>
+
+        <a class="method-permalink" href="#err_bug%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrBug">ErrBug</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_busy?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_busy?</strong>
+
+        <a class="method-permalink" href="#err_busy%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrBusy">ErrBusy</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_cant_acquire_resource?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_cant_acquire_resource?</strong>
+
+        <a class="method-permalink" href="#err_cant_acquire_resource%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCantAcquireResource">ErrCantAcquireResource</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_cant_connect?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_cant_connect?</strong>
+
+        <a class="method-permalink" href="#err_cant_connect%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCantConnect">ErrCantConnect</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_cant_create?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_cant_create?</strong>
+
+        <a class="method-permalink" href="#err_cant_create%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCantCreate">ErrCantCreate</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_cant_fork?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_cant_fork?</strong>
+
+        <a class="method-permalink" href="#err_cant_fork%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCantFork">ErrCantFork</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_cant_open?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_cant_open?</strong>
+
+        <a class="method-permalink" href="#err_cant_open%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCantOpen">ErrCantOpen</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_cant_resolve?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_cant_resolve?</strong>
+
+        <a class="method-permalink" href="#err_cant_resolve%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCantResolve">ErrCantResolve</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_compilation_failed?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_compilation_failed?</strong>
+
+        <a class="method-permalink" href="#err_compilation_failed%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCompilationFailed">ErrCompilationFailed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_connection_error?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_connection_error?</strong>
+
+        <a class="method-permalink" href="#err_connection_error%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrConnectionError">ErrConnectionError</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_cyclic_link?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_cyclic_link?</strong>
+
+        <a class="method-permalink" href="#err_cyclic_link%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrCyclicLink">ErrCyclicLink</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_database_cant_read?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_database_cant_read?</strong>
+
+        <a class="method-permalink" href="#err_database_cant_read%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrDatabaseCantRead">ErrDatabaseCantRead</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_database_cant_write?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_database_cant_write?</strong>
+
+        <a class="method-permalink" href="#err_database_cant_write%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrDatabaseCantWrite">ErrDatabaseCantWrite</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_does_not_exist?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_does_not_exist?</strong>
+
+        <a class="method-permalink" href="#err_does_not_exist%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrDoesNotExist">ErrDoesNotExist</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_duplicate_symbol?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_duplicate_symbol?</strong>
+
+        <a class="method-permalink" href="#err_duplicate_symbol%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrDuplicateSymbol">ErrDuplicateSymbol</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_file_already_in_use?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_file_already_in_use?</strong>
+
+        <a class="method-permalink" href="#err_file_already_in_use%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileAlreadyInUse">ErrFileAlreadyInUse</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_file_bad_drive?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_file_bad_drive?</strong>
+
+        <a class="method-permalink" href="#err_file_bad_drive%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileBadDrive">ErrFileBadDrive</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_file_bad_path?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_file_bad_path?</strong>
+
+        <a class="method-permalink" href="#err_file_bad_path%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileBadPath">ErrFileBadPath</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_file_cant_open?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_file_cant_open?</strong>
+
+        <a class="method-permalink" href="#err_file_cant_open%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileCantOpen">ErrFileCantOpen</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_file_cant_read?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_file_cant_read?</strong>
+
+        <a class="method-permalink" href="#err_file_cant_read%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileCantRead">ErrFileCantRead</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_file_cant_write?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_file_cant_write?</strong>
+
+        <a class="method-permalink" href="#err_file_cant_write%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileCantWrite">ErrFileCantWrite</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_file_corrupt?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_file_corrupt?</strong>
+
+        <a class="method-permalink" href="#err_file_corrupt%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileCorrupt">ErrFileCorrupt</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_file_eof?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_file_eof?</strong>
+
+        <a class="method-permalink" href="#err_file_eof%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileEof">ErrFileEof</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_file_missing_dependencies?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_file_missing_dependencies?</strong>
+
+        <a class="method-permalink" href="#err_file_missing_dependencies%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileMissingDependencies">ErrFileMissingDependencies</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_file_no_permission?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_file_no_permission?</strong>
+
+        <a class="method-permalink" href="#err_file_no_permission%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileNoPermission">ErrFileNoPermission</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_file_not_found?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_file_not_found?</strong>
+
+        <a class="method-permalink" href="#err_file_not_found%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileNotFound">ErrFileNotFound</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_file_unrecognized?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_file_unrecognized?</strong>
+
+        <a class="method-permalink" href="#err_file_unrecognized%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrFileUnrecognized">ErrFileUnrecognized</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_help?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_help?</strong>
+
+        <a class="method-permalink" href="#err_help%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrHelp">ErrHelp</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_invalid_data?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_invalid_data?</strong>
+
+        <a class="method-permalink" href="#err_invalid_data%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrInvalidData">ErrInvalidData</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_invalid_declaration?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_invalid_declaration?</strong>
+
+        <a class="method-permalink" href="#err_invalid_declaration%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrInvalidDeclaration">ErrInvalidDeclaration</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_invalid_parameter?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_invalid_parameter?</strong>
+
+        <a class="method-permalink" href="#err_invalid_parameter%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrInvalidParameter">ErrInvalidParameter</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_link_failed?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_link_failed?</strong>
+
+        <a class="method-permalink" href="#err_link_failed%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrLinkFailed">ErrLinkFailed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_locked?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_locked?</strong>
+
+        <a class="method-permalink" href="#err_locked%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrLocked">ErrLocked</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_method_not_found?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_method_not_found?</strong>
+
+        <a class="method-permalink" href="#err_method_not_found%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrMethodNotFound">ErrMethodNotFound</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_out_of_memory?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_out_of_memory?</strong>
+
+        <a class="method-permalink" href="#err_out_of_memory%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrOutOfMemory">ErrOutOfMemory</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_parameter_range_error?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_parameter_range_error?</strong>
+
+        <a class="method-permalink" href="#err_parameter_range_error%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrParameterRangeError">ErrParameterRangeError</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_parse_error?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_parse_error?</strong>
+
+        <a class="method-permalink" href="#err_parse_error%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrParseError">ErrParseError</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_printer_on_fire?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_printer_on_fire?</strong>
+
+        <a class="method-permalink" href="#err_printer_on_fire%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrPrinterOnFire">ErrPrinterOnFire</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_query_failed?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_query_failed?</strong>
+
+        <a class="method-permalink" href="#err_query_failed%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrQueryFailed">ErrQueryFailed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_script_failed?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_script_failed?</strong>
+
+        <a class="method-permalink" href="#err_script_failed%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrScriptFailed">ErrScriptFailed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_skip?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_skip?</strong>
+
+        <a class="method-permalink" href="#err_skip%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrSkip">ErrSkip</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_timeout?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_timeout?</strong>
+
+        <a class="method-permalink" href="#err_timeout%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrTimeout">ErrTimeout</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_unauthorized?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_unauthorized?</strong>
+
+        <a class="method-permalink" href="#err_unauthorized%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrUnauthorized">ErrUnauthorized</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_unavailable?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_unavailable?</strong>
+
+        <a class="method-permalink" href="#err_unavailable%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrUnavailable">ErrUnavailable</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="err_unconfigured?-instance-method">
+      <div class="signature">
+        
+        def <strong>err_unconfigured?</strong>
+
+        <a class="method-permalink" href="#err_unconfigured%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#ErrUnconfigured">ErrUnconfigured</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="failed?-instance-method">
+      <div class="signature">
+        
+        def <strong>failed?</strong>
+
+        <a class="method-permalink" href="#failed%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#Failed">Failed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ok?-instance-method">
+      <div class="signature">
+        
+        def <strong>ok?</strong>
+
+        <a class="method-permalink" href="#ok%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../Godot/Error.html#Ok">Ok</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

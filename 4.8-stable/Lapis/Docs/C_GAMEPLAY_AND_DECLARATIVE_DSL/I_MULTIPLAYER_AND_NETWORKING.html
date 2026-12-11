@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::C_GAMEPLAY_AND_DECLARATIVE_DSL::I_MULTIPLAYER_AND_NETWORKING - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>C_GAMEPLAY_AND_DECLARATIVE_DSL::<wbr>I_MULTIPLAYER_AND_NETWORKING
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="multiplayer-and-networking" class="anchor" href="#multiplayer-and-networking">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Multiplayer and Networking</h1>
+<p>Comprehensive guide to multiplayer networking in Lapis for Crystal, covering ENetMultiplayerPeer,
+declarative @[RPC] method reflection, automated property synchronizers, multi-client testing harnesses,
+and Wireshark-style packet auditing.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Multiplayer Architecture & Topology</strong></td>
+      <td><code>.topic_00_multiplayer_architecture</code></td>
+      <td>Dedicated server and client network topology using ENetMultiplayerPeer and MultiplayerAPI.</td>
+    </tr>
+    <tr>
+      <td><strong>Declarative @[RPC] Annotations</strong></td>
+      <td><code>.topic_01_rpc_annotations</code></td>
+      <td>Declaring remote procedure calls with mode, sync, transfer_mode, and channel.</td>
+    </tr>
+    <tr>
+      <td><strong>MultiplayerSpawner and Property Synchronization DSL</strong></td>
+      <td><code>.topic_02_synchronizers_and_spawners</code></td>
+      <td>Automated scene replication and property tracking without manual packet packing.</td>
+    </tr>
+    <tr>
+      <td><strong>Multi-Client Testing Harness and Wireshark Spy</strong></td>
+      <td><code>.topic_03_multiplayer_harness_and_testing</code></td>
+      <td>Asynchronous multi-peer input pumping, frame stepping, and packet auditing.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Multiplayer Harness</strong>: <code>src/libgodot/multiplayer/harness.cr</code></li>
+<li><strong>Live Specs</strong>: <code>spec/suites/test_multiplayer.cr</code></li>
+<li><strong>Showcase</strong>: <code>examples/multiplayer_demo/src/main.cr</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/i_multiplayer_and_networking.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_multiplayer_architecture%3ANil-class-method" class="signature"><strong>.topic_00_multiplayer_architecture</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Multiplayer Architecture &amp; Topology</strong>: Dedicated server and client network topology using ENetMultiplayerPeer and MultiplayerAPI.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_rpc_annotations%3ANil-class-method" class="signature"><strong>.topic_01_rpc_annotations</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Declarative @[RPC] Annotations</strong>: Declaring remote procedure calls with mode, sync, transfer_mode, and channel.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_synchronizers_and_spawners%3ANil-class-method" class="signature"><strong>.topic_02_synchronizers_and_spawners</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>MultiplayerSpawner and Property Synchronization DSL</strong>: Automated scene replication and property tracking without manual packet packing.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_multiplayer_harness_and_testing%3ANil-class-method" class="signature"><strong>.topic_03_multiplayer_harness_and_testing</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Multi-Client Testing Harness and Wireshark Spy</strong>: Asynchronous multi-peer input pumping, frame stepping, and packet auditing.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_multiplayer_architecture:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_multiplayer_architecture</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_multiplayer_architecture%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Multiplayer Architecture &amp; Topology</strong>: Dedicated server and client network topology using ENetMultiplayerPeer and MultiplayerAPI.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>ENetMultiplayerPeer socket lifecycle, channel multiplexing, and compression</li>
+<li>MultiplayerAPI peer tracking and authority management</li>
+<li>Declarative @[RPC] annotations registered with Godot ClassDB</li>
+<li>MultiplayerSpawner and MultiplayerSynchronizer property replication</li>
+<li>Lapis::Multiplayer::Harness and Wireshark-style Spy packet auditing</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_rpc_annotations:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_rpc_annotations</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_rpc_annotations%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Declarative @[RPC] Annotations</strong>: Declaring remote procedure calls with mode, sync, transfer_mode, and channel.</p>
+<p>Methods annotated with <code>@[<a href="../../../RPC.html">RPC</a>]</code> are automatically registered in Godot's <code><a href="../../../Godot/ClassDB.html">ClassDB</a></code> with full metadata when the node class compiles.</p>
+<pre><code class="language-crystal">node <span class="t">NetworkedHero</span> <span class="o">&lt;</span> <span class="t">CharacterBody2D</span> <span class="k">do</span>
+  property hp : <span class="t">Int32</span> <span class="o">=</span> <span class="n">100</span>
+
+  <span class="c"># Broadcast damage from any peer to all peers, including caller</span>
+  @[<span class="t">RPC</span>(mode: <span class="n">:any_peer</span>, sync: <span class="n">:call_local</span>, transfer_mode: <span class="n">:reliable</span>, channel: <span class="n">0</span>)]
+  <span class="k">def</span> <span class="m">apply_damage</span>(amount : <span class="t">Int32</span>) : <span class="t">Void</span>
+    @hp <span class="o">=</span> <span class="t">Math</span>.max(<span class="n">0</span>, @hp <span class="o">-</span> amount)
+  <span class="k">end</span>
+
+  <span class="c"># Fast unreliable position updates from authority</span>
+  @[<span class="t">RPC</span>(mode: <span class="n">:authority</span>, sync: <span class="n">:call_remote</span>, transfer_mode: <span class="n">:unreliable_ordered</span>, channel: <span class="n">1</span>)]
+  <span class="k">def</span> <span class="m">update_position</span>(pos : <span class="t">Godot</span><span class="t">::</span><span class="t">Vector2</span>) : <span class="t">Void</span>
+    set_position(pos)
+  <span class="k">end</span>
+
+  <span class="c"># Direct RPC invocation via typed method or dynamic rpc helper:</span>
+  <span class="k">def</span> <span class="m">attack_target</span>(target : <span class="t">NetworkedHero</span>) : <span class="t">Void</span>
+    <span class="c"># Calls apply_damage on all peers</span>
+    target.rpc(<span class="s">&quot;apply_damage&quot;</span>, <span class="n">25</span>)
+
+    <span class="c"># Or target a specific peer ID:</span>
+    target.rpc_id(<span class="n">1_i64</span>, <span class="s">&quot;apply_damage&quot;</span>, <span class="n">10</span>)
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_synchronizers_and_spawners:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_synchronizers_and_spawners</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_synchronizers_and_spawners%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>MultiplayerSpawner and Property Synchronization DSL</strong>: Automated scene replication and property tracking without manual packet packing.</p>
+<p>Godot 4's <code><a href="../../../Godot/MultiplayerSpawner.html">MultiplayerSpawner</a></code> and <code><a href="../../../Godot/MultiplayerSynchronizer.html">MultiplayerSynchronizer</a></code> manage node instancing and continuous variable synchronization. Lapis provides a clean DSL for property watching that abstracts internal path formatting (<code>.:position</code>):</p>
+<pre><code class="language-crystal"><span class="c"># Configure replication on synchronizer:</span>
+config <span class="o">=</span> <span class="t">Godot</span><span class="t">::</span><span class="t">SceneReplicationConfig</span>.new
+config.watch(<span class="n">:position</span>)  <span class="c"># Automatically formats as internal &quot;.:position&quot;</span>
+config.watch(<span class="n">:rotation</span>)
+
+synchronizer <span class="o">=</span> <span class="t">Godot</span><span class="t">::</span><span class="t">MultiplayerSynchronizer</span>.new
+synchronizer.set_replication_config(config)
+synchronizer.set_root_path(<span class="t">Godot</span><span class="t">::</span><span class="t">NodePath</span>.new(<span class="s">&quot;.&quot;</span>))
+hero.add_child(synchronizer)</code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_multiplayer_harness_and_testing:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_multiplayer_harness_and_testing</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_multiplayer_harness_and_testing%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Multi-Client Testing Harness and Wireshark Spy</strong>: Asynchronous multi-peer input pumping, frame stepping, and packet auditing.</p>
+<p>Testing multiplayer games reliably requires running multiple simulated peers, pumping frames deterministically, and auditing network packets without physical network flakiness.</p>
+<p>Lapis provides <code><a href="../../../toplevel.html#multiplayer_test%28name%2Cclients%3D2%2C%26block%29-macro">multiplayer_test</a></code> with <code><a href="../../../Lapis/Multiplayer/Harness.html">Lapis::Multiplayer::Harness</a></code> and <code><a href="../../../Lapis/Multiplayer/Spy.html">Lapis::Multiplayer::Spy</a></code>:</p>
+<pre><code class="language-crystal">multiplayer_test <span class="s">&quot;client-server damage synchronization&quot;</span>, clients: <span class="n">2</span> <span class="k">do</span> <span class="o">|</span>harness<span class="o">|</span>
+  <span class="c"># 1. Spawn player on server and clients</span>
+  server_hero <span class="o">=</span> harness.server.spawn(<span class="t">NetworkedHero</span>, <span class="s">&quot;Hero&quot;</span>)
+  client1_hero <span class="o">=</span> harness.client(<span class="n">0</span>).spawn(<span class="t">NetworkedHero</span>, <span class="s">&quot;Hero&quot;</span>)
+  client2_hero <span class="o">=</span> harness.client(<span class="n">1</span>).spawn(<span class="t">NetworkedHero</span>, <span class="s">&quot;Hero&quot;</span>)
+
+  <span class="c"># 2. Simulate client 1 sending damage RPC</span>
+  harness.client(<span class="n">0</span>).rpc(client1_hero, <span class="s">&quot;apply_damage&quot;</span>, <span class="n">30</span>)
+
+  <span class="c"># 3. Step physics and network frames forward</span>
+  harness.step_frames(<span class="n">5</span>)
+
+  <span class="c"># 4. Verify Wireshark Spy audited the packet</span>
+  harness.spy.assert_rpc_sent(from: <span class="n">2</span>, to: <span class="n">0</span>, method: <span class="s">&quot;apply_damage&quot;</span>)
+  harness.spy.assert_max_bandwidth(<span class="n">50.0</span>) <span class="c"># KB/s</span>
+
+  <span class="c"># 5. Assert game state synchronized across peers</span>
+  client1_hero.hp.should eq(<span class="n">70</span>)
+  server_hero.hp.should eq(<span class="n">70</span>)
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

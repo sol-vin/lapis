@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Debugger::RadareDriver - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Lapis::<wbr>Debugger::<wbr>RadareDriver
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/Debugger/RadareDriver.html">Lapis::Debugger::RadareDriver</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/debugger/radare_driver.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28r2_path%3AString%3D%22r2%22%29-class-method" class="signature"><strong>.new</strong>(r2_path : String = <span class="s">&quot;r2&quot;</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#available%3F%28custom_path%3AString%7CNil%3Dnil%29%3ABool-class-method" class="signature"><strong>.available?</strong>(custom_path : String | Nil = <span class="n">nil</span>) : Bool</a>
+        
+          <div class="summary"><p>Returns true if radare2 is installed and functional</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_radare2%28custom_path%3AString%7CNil%3Dnil%29%3AString%7CNil-class-method" class="signature"><strong>.find_radare2</strong>(custom_path : String | Nil = <span class="n">nil</span>) : String | Nil</a>
+        
+          <div class="summary"><p>Discovers radare2 executable path on system</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#attach%28pid%3AInt64%29%3ABool-instance-method" class="signature"><strong>#attach</strong>(pid : Int64) : Bool</a>
+        
+          <div class="summary"><p>Spawns radare2 session and attaches to target process ID</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#attached_pid%3AInt64%7CNil-instance-method" class="signature"><strong>#attached_pid</strong> : Int64 | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#breakpoints%3AHash%28Int32%2CBreakpointInfo%29-instance-method" class="signature"><strong>#breakpoints</strong> : Hash(Int32, BreakpointInfo)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#classifier%3AContextClassifier-instance-method" class="signature"><strong>#classifier</strong> : ContextClassifier</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#client%3ACradare2%3A%3AClient%7CNil-instance-method" class="signature"><strong>#client</strong> : Cradare2::Client | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#continue_exec%3AVoid-instance-method" class="signature"><strong>#continue_exec</strong> : Void</a>
+        
+          <div class="summary"><p>Resumes execution in the target process asynchronously via worker thread</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#decompiler%3ADecompiler%7CNil-instance-method" class="signature"><strong>#decompiler</strong> : Decompiler | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#detach%3AVoid-instance-method" class="signature"><strong>#detach</strong> : Void</a>
+        
+          <div class="summary"><p>Detaches radare2 cleanly</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#evaluate%28expr%3AString%29%3AString-instance-method" class="signature"><strong>#evaluate</strong>(expr : String) : String</a>
+        
+          <div class="summary"><p>Evaluates an expression in radare2</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#interrupt_exec%3AVoid-instance-method" class="signature"><strong>#interrupt_exec</strong> : Void</a>
+        
+          <div class="summary"><p>Interrupts/pauses the target process</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#lockstep_paused_externally%3ABool-instance-method" class="signature"><strong>#lockstep_paused_externally</strong> : Bool</a>
+        
+          <div class="summary"><p>Indicates whether the current pause was triggered by a cooperative peer lockstep break</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#lockstep_paused_externally%3D%28lockstep_paused_externally%3ABool%29-instance-method" class="signature"><strong>#lockstep_paused_externally=</strong>(lockstep_paused_externally : Bool)</a>
+        
+          <div class="summary"><p>Indicates whether the current pause was triggered by a cooperative peer lockstep break</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_backtrace%3AProc%28Array%28StackFrame%29%2CNil%29%7CNil-instance-method" class="signature"><strong>#on_backtrace</strong> : Proc(Array(StackFrame), Nil) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_backtrace%3D%28on_backtrace%3AProc%28Array%28StackFrame%29%2CNil%29%7CNil%29-instance-method" class="signature"><strong>#on_backtrace=</strong>(on_backtrace : Proc(Array(StackFrame), Nil) | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_continue%3AProc%28Nil%29%7CNil-instance-method" class="signature"><strong>#on_continue</strong> : Proc(Nil) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_continue%3D%28on_continue%3AProc%28Nil%29%7CNil%29-instance-method" class="signature"><strong>#on_continue=</strong>(on_continue : Proc(Nil) | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_exit%3AProc%28Int32%2CNil%29%7CNil-instance-method" class="signature"><strong>#on_exit</strong> : Proc(Int32, Nil) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_exit%3D%28on_exit%3AProc%28Int32%2CNil%29%7CNil%29-instance-method" class="signature"><strong>#on_exit=</strong>(on_exit : Proc(Int32, Nil) | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_output%3AProc%28String%2CNil%29%7CNil-instance-method" class="signature"><strong>#on_output</strong> : Proc(String, Nil) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_output%3D%28on_output%3AProc%28String%2CNil%29%7CNil%29-instance-method" class="signature"><strong>#on_output=</strong>(on_output : Proc(String, Nil) | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_stop%3AProc%28StopInfo%2CNil%29%7CNil-instance-method" class="signature"><strong>#on_stop</strong> : Proc(StopInfo, Nil) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_stop%3D%28on_stop%3AProc%28StopInfo%2CNil%29%7CNil%29-instance-method" class="signature"><strong>#on_stop=</strong>(on_stop : Proc(StopInfo, Nil) | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#parse_frame_line%28line%3AString%29%3AStackFrame%7CNil-instance-method" class="signature"><strong>#parse_frame_line</strong>(line : String) : StackFrame | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#parse_stop_info%28line%3AString%29%3AStopInfo-instance-method" class="signature"><strong>#parse_stop_info</strong>(line : String) : StopInfo</a>
+        
+          <div class="summary"><p>Parses stop event string for mock testing</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#parse_stop_reason%28line%3AString%29%3AStopReason-instance-method" class="signature"><strong>#parse_stop_reason</strong>(line : String) : StopReason</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#poll%3AVoid-instance-method" class="signature"><strong>#poll</strong> : Void</a>
+        
+          <div class="summary"><p>Pumps background events non-blockingly on the Godot main thread</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#process_line%28line%3AString%29%3AVoid-instance-method" class="signature"><strong>#process_line</strong>(line : String) : Void</a>
+        
+          <div class="summary"><p>Processes streaming raw text line for headless testing or mock events</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#remove_breakpoint%28file%3AString%2Cline%3AInt32%29%3ABool-instance-method" class="signature"><strong>#remove_breakpoint</strong>(file : String, line : Int32) : Bool</a>
+        
+          <div class="summary"><p>Removes a breakpoint by file and line</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#remove_breakpoint%28id%3AInt32%29%3ABool-instance-method" class="signature"><strong>#remove_breakpoint</strong>(id : Int32) : Bool</a>
+        
+          <div class="summary"><p>Removes a breakpoint by ID</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#request_backtrace%3AVoid-instance-method" class="signature"><strong>#request_backtrace</strong> : Void</a>
+        
+          <div class="summary"><p>Requests call stack frames and dispatches on_backtrace</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#request_variables%28frame_index%3AInt32%3D0%29%3AArray%28VariableInfo%29-instance-method" class="signature"><strong>#request_variables</strong>(frame_index : Int32 = <span class="n">0</span>) : Array(VariableInfo)</a>
+        
+          <div class="summary"><p>Requests local variables for active frame</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#send_command%28command%3AString%29%3AString-instance-method" class="signature"><strong>#send_command</strong>(command : String) : String</a>
+        
+          <div class="summary"><p>Sends an interactive raw command string to radare2</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_breakpoint%28file%3AString%2Cline%3AInt32%29%3ABreakpointInfo-instance-method" class="signature"><strong>#set_breakpoint</strong>(file : String, line : Int32) : BreakpointInfo</a>
+        
+          <div class="summary"><p>Sets a breakpoint at the given file and line</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#state%3ADriverState-instance-method" class="signature"><strong>#state</strong> : DriverState</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#state%3D%28state%3ADriverState%29-instance-method" class="signature"><strong>#state=</strong>(state : DriverState)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#step_instruction%3AVoid-instance-method" class="signature"><strong>#step_instruction</strong> : Void</a>
+        
+          <div class="summary"><p>Single instruction step</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#step_into%3AVoid-instance-method" class="signature"><strong>#step_into</strong> : Void</a>
+        
+          <div class="summary"><p>Step into source call</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#step_out%3AVoid-instance-method" class="signature"><strong>#step_out</strong> : Void</a>
+        
+          <div class="summary"><p>Step out of current function</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#step_over%3AVoid-instance-method" class="signature"><strong>#step_over</strong> : Void</a>
+        
+          <div class="summary"><p>Step over source call</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sync_all_breakpoints%3AVoid-instance-method" class="signature"><strong>#sync_all_breakpoints</strong> : Void</a>
+        
+          <div class="summary"><p>Synchronizes all cached breakpoints to the active radare2 process</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(r2_path:String=&quot;r2&quot;)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(r2_path : <a href="../../String.html">String</a> = <span class="s">&quot;r2&quot;</span>)
+
+        <a class="method-permalink" href="#new%28r2_path%3AString%3D%22r2%22%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="available?(custom_path:String|Nil=nil):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>available?</strong>(custom_path : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>) : Bool
+
+        <a class="method-permalink" href="#available%3F%28custom_path%3AString%7CNil%3Dnil%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if radare2 is installed and functional</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_radare2(custom_path:String|Nil=nil):String|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>find_radare2</strong>(custom_path : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_radare2%28custom_path%3AString%7CNil%3Dnil%29%3AString%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Discovers radare2 executable path on system</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="attach(pid:Int64):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>attach</strong>(pid : Int64) : Bool
+
+        <a class="method-permalink" href="#attach%28pid%3AInt64%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Spawns radare2 session and attaches to target process ID</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="attached_pid:Int64|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>attached_pid</strong> : Int64 | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#attached_pid%3AInt64%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="breakpoints:Hash(Int32,BreakpointInfo)-instance-method">
+      <div class="signature">
+        
+        def <strong>breakpoints</strong> : <a href="../../Hash.html">Hash</a>(Int32, <a href="../../Lapis/Debugger/BreakpointInfo.html">BreakpointInfo</a>)
+
+        <a class="method-permalink" href="#breakpoints%3AHash%28Int32%2CBreakpointInfo%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="classifier:ContextClassifier-instance-method">
+      <div class="signature">
+        
+        def <strong>classifier</strong> : <a href="../../Lapis/Debugger/ContextClassifier.html">ContextClassifier</a>
+
+        <a class="method-permalink" href="#classifier%3AContextClassifier-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="client:Cradare2::Client|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>client</strong> : Cradare2::Client | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#client%3ACradare2%3A%3AClient%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="continue_exec:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>continue_exec</strong> : Void
+
+        <a class="method-permalink" href="#continue_exec%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resumes execution in the target process asynchronously via worker thread</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="decompiler:Decompiler|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>decompiler</strong> : <a href="../../Lapis/Debugger/Decompiler.html">Decompiler</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#decompiler%3ADecompiler%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="detach:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>detach</strong> : Void
+
+        <a class="method-permalink" href="#detach%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Detaches radare2 cleanly</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="evaluate(expr:String):String-instance-method">
+      <div class="signature">
+        
+        def <strong>evaluate</strong>(expr : <a href="../../String.html">String</a>) : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#evaluate%28expr%3AString%29%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Evaluates an expression in radare2</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="interrupt_exec:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>interrupt_exec</strong> : Void
+
+        <a class="method-permalink" href="#interrupt_exec%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Interrupts/pauses the target process</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="lockstep_paused_externally:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>lockstep_paused_externally</strong> : Bool
+
+        <a class="method-permalink" href="#lockstep_paused_externally%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Indicates whether the current pause was triggered by a cooperative peer lockstep break</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="lockstep_paused_externally=(lockstep_paused_externally:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>lockstep_paused_externally=</strong>(lockstep_paused_externally : Bool)
+
+        <a class="method-permalink" href="#lockstep_paused_externally%3D%28lockstep_paused_externally%3ABool%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Indicates whether the current pause was triggered by a cooperative peer lockstep break</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_backtrace:Proc(Array(StackFrame),Nil)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>on_backtrace</strong> : Proc(<a href="../../Array.html">Array</a>(<a href="../../Lapis/Debugger/StackFrame.html">StackFrame</a>), <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#on_backtrace%3AProc%28Array%28StackFrame%29%2CNil%29%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_backtrace=(on_backtrace:Proc(Array(StackFrame),Nil)|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>on_backtrace=</strong>(on_backtrace : Proc(<a href="../../Array.html">Array</a>(<a href="../../Lapis/Debugger/StackFrame.html">StackFrame</a>), <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#on_backtrace%3D%28on_backtrace%3AProc%28Array%28StackFrame%29%2CNil%29%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_continue:Proc(Nil)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>on_continue</strong> : Proc(<a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#on_continue%3AProc%28Nil%29%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_continue=(on_continue:Proc(Nil)|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>on_continue=</strong>(on_continue : Proc(<a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#on_continue%3D%28on_continue%3AProc%28Nil%29%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_exit:Proc(Int32,Nil)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>on_exit</strong> : Proc(Int32, <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#on_exit%3AProc%28Int32%2CNil%29%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_exit=(on_exit:Proc(Int32,Nil)|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>on_exit=</strong>(on_exit : Proc(Int32, <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#on_exit%3D%28on_exit%3AProc%28Int32%2CNil%29%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_output:Proc(String,Nil)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>on_output</strong> : Proc(<a href="../../String.html">String</a>, <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#on_output%3AProc%28String%2CNil%29%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_output=(on_output:Proc(String,Nil)|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>on_output=</strong>(on_output : Proc(<a href="../../String.html">String</a>, <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#on_output%3D%28on_output%3AProc%28String%2CNil%29%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_stop:Proc(StopInfo,Nil)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>on_stop</strong> : Proc(<a href="../../Lapis/Debugger/StopInfo.html">StopInfo</a>, <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#on_stop%3AProc%28StopInfo%2CNil%29%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_stop=(on_stop:Proc(StopInfo,Nil)|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>on_stop=</strong>(on_stop : Proc(<a href="../../Lapis/Debugger/StopInfo.html">StopInfo</a>, <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#on_stop%3D%28on_stop%3AProc%28StopInfo%2CNil%29%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="parse_frame_line(line:String):StackFrame|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>parse_frame_line</strong>(line : <a href="../../String.html">String</a>) : <a href="../../Lapis/Debugger/StackFrame.html">StackFrame</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#parse_frame_line%28line%3AString%29%3AStackFrame%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="parse_stop_info(line:String):StopInfo-instance-method">
+      <div class="signature">
+        
+        def <strong>parse_stop_info</strong>(line : <a href="../../String.html">String</a>) : <a href="../../Lapis/Debugger/StopInfo.html">StopInfo</a>
+
+        <a class="method-permalink" href="#parse_stop_info%28line%3AString%29%3AStopInfo-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Parses stop event string for mock testing</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="parse_stop_reason(line:String):StopReason-instance-method">
+      <div class="signature">
+        
+        def <strong>parse_stop_reason</strong>(line : <a href="../../String.html">String</a>) : <a href="../../Lapis/Debugger/StopReason.html">StopReason</a>
+
+        <a class="method-permalink" href="#parse_stop_reason%28line%3AString%29%3AStopReason-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="poll:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>poll</strong> : Void
+
+        <a class="method-permalink" href="#poll%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Pumps background events non-blockingly on the Godot main thread</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="process_line(line:String):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>process_line</strong>(line : <a href="../../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#process_line%28line%3AString%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Processes streaming raw text line for headless testing or mock events</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="remove_breakpoint(file:String,line:Int32):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>remove_breakpoint</strong>(file : <a href="../../String.html">String</a>, line : Int32) : Bool
+
+        <a class="method-permalink" href="#remove_breakpoint%28file%3AString%2Cline%3AInt32%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Removes a breakpoint by file and line</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="remove_breakpoint(id:Int32):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>remove_breakpoint</strong>(id : Int32) : Bool
+
+        <a class="method-permalink" href="#remove_breakpoint%28id%3AInt32%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Removes a breakpoint by ID</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="request_backtrace:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>request_backtrace</strong> : Void
+
+        <a class="method-permalink" href="#request_backtrace%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Requests call stack frames and dispatches on_backtrace</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="request_variables(frame_index:Int32=0):Array(VariableInfo)-instance-method">
+      <div class="signature">
+        
+        def <strong>request_variables</strong>(frame_index : Int32 = <span class="n">0</span>) : <a href="../../Array.html">Array</a>(<a href="../../Lapis/Debugger/VariableInfo.html">VariableInfo</a>)
+
+        <a class="method-permalink" href="#request_variables%28frame_index%3AInt32%3D0%29%3AArray%28VariableInfo%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Requests local variables for active frame</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="send_command(command:String):String-instance-method">
+      <div class="signature">
+        
+        def <strong>send_command</strong>(command : <a href="../../String.html">String</a>) : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#send_command%28command%3AString%29%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Sends an interactive raw command string to radare2</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_breakpoint(file:String,line:Int32):BreakpointInfo-instance-method">
+      <div class="signature">
+        
+        def <strong>set_breakpoint</strong>(file : <a href="../../String.html">String</a>, line : Int32) : <a href="../../Lapis/Debugger/BreakpointInfo.html">BreakpointInfo</a>
+
+        <a class="method-permalink" href="#set_breakpoint%28file%3AString%2Cline%3AInt32%29%3ABreakpointInfo-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Sets a breakpoint at the given file and line</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="state:DriverState-instance-method">
+      <div class="signature">
+        
+        def <strong>state</strong> : <a href="../../Lapis/Debugger/DriverState.html">DriverState</a>
+
+        <a class="method-permalink" href="#state%3ADriverState-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="state=(state:DriverState)-instance-method">
+      <div class="signature">
+        
+        def <strong>state=</strong>(state : <a href="../../Lapis/Debugger/DriverState.html">DriverState</a>)
+
+        <a class="method-permalink" href="#state%3D%28state%3ADriverState%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="step_instruction:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>step_instruction</strong> : Void
+
+        <a class="method-permalink" href="#step_instruction%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Single instruction step</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="step_into:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>step_into</strong> : Void
+
+        <a class="method-permalink" href="#step_into%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Step into source call</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="step_out:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>step_out</strong> : Void
+
+        <a class="method-permalink" href="#step_out%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Step out of current function</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="step_over:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>step_over</strong> : Void
+
+        <a class="method-permalink" href="#step_over%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Step over source call</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sync_all_breakpoints:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>sync_all_breakpoints</strong> : Void
+
+        <a class="method-permalink" href="#sync_all_breakpoints%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Synchronizes all cached breakpoints to the active radare2 process</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

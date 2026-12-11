@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::TweenBuilder - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Godot::<wbr>TweenBuilder
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../Godot/TweenBuilder.html">Godot::TweenBuilder</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Expressive builder wrapper around Godot::Tween</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/extensions/tween.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28tween%3ATween%2Cowner%3AObject%7CNil%3Dnil%29-class-method" class="signature"><strong>.new</strong>(tween : Tween, owner : Object | Nil = <span class="n">nil</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#animate%28target%3AObject%2Cprop%3AString%7CNodePath%7CSymbol%2Ctoval%3AVariant%7CObject%7CInt32%7CInt64%7CFloat32%7CFloat64%7CBool%7CString%7CVector2%7CVector3%7CVector4%7CColor%2Cduration%3AFloat64%7C%3A%3ATime%3A%3ASpan%3D0.2%2Cinin_duration%3AFloat64%7C%3A%3ATime%3A%3ASpan%7CNil%3Dnil%2Cfromfrom_val%3AVariant%7CObject%7CInt32%7CInt64%7CFloat32%7CFloat64%7CBool%7CString%7CVector2%7CVector3%7CVector4%7CColor%7CNil%3Dnil%2Ctrans%3ATween%3A%3ATransitionType%7CTrans%7CSymbol%7CInt%3D%3Alinear%2Cease%3ATween%3A%3AEaseType%7CEase%7CSymbol%7CInt%3D%3Ain_out%29%3APropertyTweenerStep-instance-method" class="signature"><strong>#animate</strong>(target : Object, prop : String | NodePath | Symbol, to val : Variant | Object | Int32 | Int64 | Float32 | Float64 | Bool | String | Vector2 | Vector3 | Vector4 | Color, duration : Float64 | ::Time::Span = <span class="n">0.2</span>, in in_duration : Float64 | ::Time::Span | Nil = <span class="n">nil</span>, from from_val : Variant | Object | Int32 | Int64 | Float32 | Float64 | Bool | String | Vector2 | Vector3 | Vector4 | Color | Nil = <span class="n">nil</span>, trans : Tween::TransitionType | Trans | Symbol | Int = <span class="n">:linear</span>, ease : Tween::EaseType | Ease | Symbol | Int = <span class="n">:in_out</span>) : PropertyTweenerStep</a>
+        
+          <div class="summary"><p>Animates specified target property to destination value with optional transition, easing, and starting value</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#animate%28prop%3AString%7CNodePath%7CSymbol%2Ctoval%3AVariant%7CObject%7CInt32%7CInt64%7CFloat32%7CFloat64%7CBool%7CString%7CVector2%7CVector3%7CVector4%7CColor%2Cduration%3AFloat64%7C%3A%3ATime%3A%3ASpan%3D0.2%2Cinin_duration%3AFloat64%7C%3A%3ATime%3A%3ASpan%7CNil%3Dnil%2Cfromfrom_val%3AVariant%7CObject%7CInt32%7CInt64%7CFloat32%7CFloat64%7CBool%7CString%7CVector2%7CVector3%7CVector4%7CColor%7CNil%3Dnil%2Ctrans%3ATween%3A%3ATransitionType%7CTrans%7CSymbol%7CInt%3D%3Alinear%2Cease%3ATween%3A%3AEaseType%7CEase%7CSymbol%7CInt%3D%3Ain_out%29%3APropertyTweenerStep-instance-method" class="signature"><strong>#animate</strong>(prop : String | NodePath | Symbol, to val : Variant | Object | Int32 | Int64 | Float32 | Float64 | Bool | String | Vector2 | Vector3 | Vector4 | Color, duration : Float64 | ::Time::Span = <span class="n">0.2</span>, in in_duration : Float64 | ::Time::Span | Nil = <span class="n">nil</span>, from from_val : Variant | Object | Int32 | Int64 | Float32 | Float64 | Bool | String | Vector2 | Vector3 | Vector4 | Color | Nil = <span class="n">nil</span>, trans : Tween::TransitionType | Trans | Symbol | Int = <span class="n">:linear</span>, ease : Tween::EaseType | Ease | Symbol | Int = <span class="n">:in_out</span>) : PropertyTweenerStep</a>
+        
+          <div class="summary"><p>Animates owner node's property to destination value (target omitted)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#animate%28prop%3ASymbol%2Csub_prop%3ASymbol%2Ctoval%3AVariant%7CObject%7CInt32%7CInt64%7CFloat32%7CFloat64%7CBool%7CString%7CVector2%7CVector3%7CVector4%7CColor%2Cduration%3AFloat64%7C%3A%3ATime%3A%3ASpan%3D0.2%2Cinin_duration%3AFloat64%7C%3A%3ATime%3A%3ASpan%7CNil%3Dnil%2Cfromfrom_val%3AVariant%7CObject%7CInt32%7CInt64%7CFloat32%7CFloat64%7CBool%7CString%7CVector2%7CVector3%7CVector4%7CColor%7CNil%3Dnil%2Ctrans%3ATween%3A%3ATransitionType%7CTrans%7CSymbol%7CInt%3D%3Alinear%2Cease%3ATween%3A%3AEaseType%7CEase%7CSymbol%7CInt%3D%3Ain_out%29%3APropertyTweenerStep-instance-method" class="signature"><strong>#animate</strong>(prop : Symbol, sub_prop : Symbol, to val : Variant | Object | Int32 | Int64 | Float32 | Float64 | Bool | String | Vector2 | Vector3 | Vector4 | Color, duration : Float64 | ::Time::Span = <span class="n">0.2</span>, in in_duration : Float64 | ::Time::Span | Nil = <span class="n">nil</span>, from from_val : Variant | Object | Int32 | Int64 | Float32 | Float64 | Bool | String | Vector2 | Vector3 | Vector4 | Color | Nil = <span class="n">nil</span>, trans : Tween::TransitionType | Trans | Symbol | Int = <span class="n">:linear</span>, ease : Tween::EaseType | Ease | Symbol | Int = <span class="n">:in_out</span>) : PropertyTweenerStep</a>
+        
+          <div class="summary"><p>Animates owner node's sub-property using symbols (e.g.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#await_signal%28sig%3ATypedSignal%7CSignalSubscription%29%3AAwaitTweener-instance-method" class="signature"><strong>#await_signal</strong>(sig : TypedSignal | SignalSubscription) : AwaitTweener</a>
+        
+          <div class="summary"><p>Pauses until the given signal is emitted</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#chain%3Aself-instance-method" class="signature"><strong>#chain</strong> : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Calls Tween#chain and returns self</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#chain%28%26block%3ATweenBuilder-%3EVoid%29%3Aself-instance-method" class="signature"><strong>#chain</strong>(&block : TweenBuilder -> Void) : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Calls Tween#chain and yields self</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#delay%28duration%3AFloat64%7C%3A%3ATime%3A%3ASpan%29%3AIntervalTweenerStep-instance-method" class="signature"><strong>#delay</strong>(duration : Float64 | ::Time::Span) : IntervalTweenerStep</a>
+        
+          <div class="summary"><p>Delays the tween execution by the specified duration in seconds or ::Time::Span</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ease%28type%3ATween%3A%3AEaseType%7CEase%7CSymbol%7CInt%29%3Aself-instance-method" class="signature"><strong>#ease</strong>(type : Tween::EaseType | Ease | Symbol | Int) : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Sets default easing curve type on the tween</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#kill%3Aself-instance-method" class="signature"><strong>#kill</strong> : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Terminates the tween</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#loops%28count%3AInt%3D0%29%3Aself-instance-method" class="signature"><strong>#loops</strong>(count : Int = <span class="n">0</span>) : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Configures loop iterations (0 = infinite)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#owner%3AObject%7CNil-instance-method" class="signature"><strong>#owner</strong> : Object | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#parallel%3Aself-instance-method" class="signature"><strong>#parallel</strong> : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Calls Tween#parallel and returns self</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#parallel%28%26block%3ATweenBuilder-%3EVoid%29%3Aself-instance-method" class="signature"><strong>#parallel</strong>(&block : TweenBuilder -> Void) : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Calls Tween#parallel and yields self</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pause%3Aself-instance-method" class="signature"><strong>#pause</strong> : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Pauses the tween</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#play%3Aself-instance-method" class="signature"><strong>#play</strong> : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Resumes the tween</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#speed_scale%28scale%3AFloat64%29%3Aself-instance-method" class="signature"><strong>#speed_scale</strong>(scale : Float64) : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Sets tween speed multiplier</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trans%28type%3ATween%3A%3ATransitionType%7CTrans%7CSymbol%7CInt%29%3Aself-instance-method" class="signature"><strong>#trans</strong>(type : Tween::TransitionType | Trans | Symbol | Int) : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Sets default transition type on the tween</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tween%3ATween-instance-method" class="signature"><strong>#tween</strong> : Tween</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(tween:Tween,owner:Object|Nil=nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(tween : <a href="../Godot/Tween.html">Tween</a>, owner : <a href="../Godot/Object.html">Object</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#new%28tween%3ATween%2Cowner%3AObject%7CNil%3Dnil%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="animate(target:Object,prop:String|NodePath|Symbol,toval:Variant|Object|Int32|Int64|Float32|Float64|Bool|String|Vector2|Vector3|Vector4|Color,duration:Float64|::Time::Span=0.2,inin_duration:Float64|::Time::Span|Nil=nil,fromfrom_val:Variant|Object|Int32|Int64|Float32|Float64|Bool|String|Vector2|Vector3|Vector4|Color|Nil=nil,trans:Tween::TransitionType|Trans|Symbol|Int=:linear,ease:Tween::EaseType|Ease|Symbol|Int=:in_out):PropertyTweenerStep-instance-method">
+      <div class="signature">
+        
+        def <strong>animate</strong>(target : <a href="../Godot/Object.html">Object</a>, prop : <a href="../String.html">String</a> | <a href="../Godot/NodePath.html">NodePath</a> | Symbol, to val : <a href="../Godot/Variant.html">Variant</a> | <a href="../Godot/Object.html">Object</a> | Int32 | Int64 | <a href="../Float32.html">Float32</a> | <a href="../Float64.html">Float64</a> | Bool | <a href="../String.html">String</a> | <a href="../Godot/Vector2.html">Vector2</a> | <a href="../Godot/Vector3.html">Vector3</a> | <a href="../Godot/Vector4.html">Vector4</a> | <a href="../Godot/Color.html">Color</a>, duration : <a href="../Float64.html">Float64</a> | ::Time::Span = <span class="n">0.2</span>, in in_duration : <a href="../Float64.html">Float64</a> | ::Time::Span | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, from from_val : <a href="../Godot/Variant.html">Variant</a> | <a href="../Godot/Object.html">Object</a> | Int32 | Int64 | <a href="../Float32.html">Float32</a> | <a href="../Float64.html">Float64</a> | Bool | <a href="../String.html">String</a> | <a href="../Godot/Vector2.html">Vector2</a> | <a href="../Godot/Vector3.html">Vector3</a> | <a href="../Godot/Vector4.html">Vector4</a> | <a href="../Godot/Color.html">Color</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, trans : <a href="../Godot/Tween/TransitionType.html">Tween::TransitionType</a> | <a href="../Godot/Trans.html">Trans</a> | Symbol | <a href="../Int.html">Int</a> = <span class="n">:linear</span>, ease : <a href="../Godot/Tween/EaseType.html">Tween::EaseType</a> | <a href="../Godot/Ease.html">Ease</a> | Symbol | <a href="../Int.html">Int</a> = <span class="n">:in_out</span>) : <a href="../Godot/PropertyTweenerStep.html">PropertyTweenerStep</a>
+
+        <a class="method-permalink" href="#animate%28target%3AObject%2Cprop%3AString%7CNodePath%7CSymbol%2Ctoval%3AVariant%7CObject%7CInt32%7CInt64%7CFloat32%7CFloat64%7CBool%7CString%7CVector2%7CVector3%7CVector4%7CColor%2Cduration%3AFloat64%7C%3A%3ATime%3A%3ASpan%3D0.2%2Cinin_duration%3AFloat64%7C%3A%3ATime%3A%3ASpan%7CNil%3Dnil%2Cfromfrom_val%3AVariant%7CObject%7CInt32%7CInt64%7CFloat32%7CFloat64%7CBool%7CString%7CVector2%7CVector3%7CVector4%7CColor%7CNil%3Dnil%2Ctrans%3ATween%3A%3ATransitionType%7CTrans%7CSymbol%7CInt%3D%3Alinear%2Cease%3ATween%3A%3AEaseType%7CEase%7CSymbol%7CInt%3D%3Ain_out%29%3APropertyTweenerStep-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Animates specified target property to destination value with optional transition, easing, and starting value</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="animate(prop:String|NodePath|Symbol,toval:Variant|Object|Int32|Int64|Float32|Float64|Bool|String|Vector2|Vector3|Vector4|Color,duration:Float64|::Time::Span=0.2,inin_duration:Float64|::Time::Span|Nil=nil,fromfrom_val:Variant|Object|Int32|Int64|Float32|Float64|Bool|String|Vector2|Vector3|Vector4|Color|Nil=nil,trans:Tween::TransitionType|Trans|Symbol|Int=:linear,ease:Tween::EaseType|Ease|Symbol|Int=:in_out):PropertyTweenerStep-instance-method">
+      <div class="signature">
+        
+        def <strong>animate</strong>(prop : <a href="../String.html">String</a> | <a href="../Godot/NodePath.html">NodePath</a> | Symbol, to val : <a href="../Godot/Variant.html">Variant</a> | <a href="../Godot/Object.html">Object</a> | Int32 | Int64 | <a href="../Float32.html">Float32</a> | <a href="../Float64.html">Float64</a> | Bool | <a href="../String.html">String</a> | <a href="../Godot/Vector2.html">Vector2</a> | <a href="../Godot/Vector3.html">Vector3</a> | <a href="../Godot/Vector4.html">Vector4</a> | <a href="../Godot/Color.html">Color</a>, duration : <a href="../Float64.html">Float64</a> | ::Time::Span = <span class="n">0.2</span>, in in_duration : <a href="../Float64.html">Float64</a> | ::Time::Span | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, from from_val : <a href="../Godot/Variant.html">Variant</a> | <a href="../Godot/Object.html">Object</a> | Int32 | Int64 | <a href="../Float32.html">Float32</a> | <a href="../Float64.html">Float64</a> | Bool | <a href="../String.html">String</a> | <a href="../Godot/Vector2.html">Vector2</a> | <a href="../Godot/Vector3.html">Vector3</a> | <a href="../Godot/Vector4.html">Vector4</a> | <a href="../Godot/Color.html">Color</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, trans : <a href="../Godot/Tween/TransitionType.html">Tween::TransitionType</a> | <a href="../Godot/Trans.html">Trans</a> | Symbol | <a href="../Int.html">Int</a> = <span class="n">:linear</span>, ease : <a href="../Godot/Tween/EaseType.html">Tween::EaseType</a> | <a href="../Godot/Ease.html">Ease</a> | Symbol | <a href="../Int.html">Int</a> = <span class="n">:in_out</span>) : <a href="../Godot/PropertyTweenerStep.html">PropertyTweenerStep</a>
+
+        <a class="method-permalink" href="#animate%28prop%3AString%7CNodePath%7CSymbol%2Ctoval%3AVariant%7CObject%7CInt32%7CInt64%7CFloat32%7CFloat64%7CBool%7CString%7CVector2%7CVector3%7CVector4%7CColor%2Cduration%3AFloat64%7C%3A%3ATime%3A%3ASpan%3D0.2%2Cinin_duration%3AFloat64%7C%3A%3ATime%3A%3ASpan%7CNil%3Dnil%2Cfromfrom_val%3AVariant%7CObject%7CInt32%7CInt64%7CFloat32%7CFloat64%7CBool%7CString%7CVector2%7CVector3%7CVector4%7CColor%7CNil%3Dnil%2Ctrans%3ATween%3A%3ATransitionType%7CTrans%7CSymbol%7CInt%3D%3Alinear%2Cease%3ATween%3A%3AEaseType%7CEase%7CSymbol%7CInt%3D%3Ain_out%29%3APropertyTweenerStep-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Animates owner node's property to destination value (target omitted)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="animate(prop:Symbol,sub_prop:Symbol,toval:Variant|Object|Int32|Int64|Float32|Float64|Bool|String|Vector2|Vector3|Vector4|Color,duration:Float64|::Time::Span=0.2,inin_duration:Float64|::Time::Span|Nil=nil,fromfrom_val:Variant|Object|Int32|Int64|Float32|Float64|Bool|String|Vector2|Vector3|Vector4|Color|Nil=nil,trans:Tween::TransitionType|Trans|Symbol|Int=:linear,ease:Tween::EaseType|Ease|Symbol|Int=:in_out):PropertyTweenerStep-instance-method">
+      <div class="signature">
+        
+        def <strong>animate</strong>(prop : Symbol, sub_prop : Symbol, to val : <a href="../Godot/Variant.html">Variant</a> | <a href="../Godot/Object.html">Object</a> | Int32 | Int64 | <a href="../Float32.html">Float32</a> | <a href="../Float64.html">Float64</a> | Bool | <a href="../String.html">String</a> | <a href="../Godot/Vector2.html">Vector2</a> | <a href="../Godot/Vector3.html">Vector3</a> | <a href="../Godot/Vector4.html">Vector4</a> | <a href="../Godot/Color.html">Color</a>, duration : <a href="../Float64.html">Float64</a> | ::Time::Span = <span class="n">0.2</span>, in in_duration : <a href="../Float64.html">Float64</a> | ::Time::Span | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, from from_val : <a href="../Godot/Variant.html">Variant</a> | <a href="../Godot/Object.html">Object</a> | Int32 | Int64 | <a href="../Float32.html">Float32</a> | <a href="../Float64.html">Float64</a> | Bool | <a href="../String.html">String</a> | <a href="../Godot/Vector2.html">Vector2</a> | <a href="../Godot/Vector3.html">Vector3</a> | <a href="../Godot/Vector4.html">Vector4</a> | <a href="../Godot/Color.html">Color</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, trans : <a href="../Godot/Tween/TransitionType.html">Tween::TransitionType</a> | <a href="../Godot/Trans.html">Trans</a> | Symbol | <a href="../Int.html">Int</a> = <span class="n">:linear</span>, ease : <a href="../Godot/Tween/EaseType.html">Tween::EaseType</a> | <a href="../Godot/Ease.html">Ease</a> | Symbol | <a href="../Int.html">Int</a> = <span class="n">:in_out</span>) : <a href="../Godot/PropertyTweenerStep.html">PropertyTweenerStep</a>
+
+        <a class="method-permalink" href="#animate%28prop%3ASymbol%2Csub_prop%3ASymbol%2Ctoval%3AVariant%7CObject%7CInt32%7CInt64%7CFloat32%7CFloat64%7CBool%7CString%7CVector2%7CVector3%7CVector4%7CColor%2Cduration%3AFloat64%7C%3A%3ATime%3A%3ASpan%3D0.2%2Cinin_duration%3AFloat64%7C%3A%3ATime%3A%3ASpan%7CNil%3Dnil%2Cfromfrom_val%3AVariant%7CObject%7CInt32%7CInt64%7CFloat32%7CFloat64%7CBool%7CString%7CVector2%7CVector3%7CVector4%7CColor%7CNil%3Dnil%2Ctrans%3ATween%3A%3ATransitionType%7CTrans%7CSymbol%7CInt%3D%3Alinear%2Cease%3ATween%3A%3AEaseType%7CEase%7CSymbol%7CInt%3D%3Ain_out%29%3APropertyTweenerStep-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Animates owner node's sub-property using symbols (e.g. animate :position, :y, to: 150.0)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="await_signal(sig:TypedSignal|SignalSubscription):AwaitTweener-instance-method">
+      <div class="signature">
+        
+        def <strong>await_signal</strong>(sig : <a href="../Godot/TypedSignal.html">TypedSignal</a> | <a href="../Godot/SignalSubscription.html">SignalSubscription</a>) : <a href="../Godot/AwaitTweener.html">AwaitTweener</a>
+
+        <a class="method-permalink" href="#await_signal%28sig%3ATypedSignal%7CSignalSubscription%29%3AAwaitTweener-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Pauses until the given signal is emitted</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="chain:self-instance-method">
+      <div class="signature">
+        
+        def <strong>chain</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#chain%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Calls Tween#chain and returns self</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="chain(&amp;block:TweenBuilder-&gt;Void):self-instance-method">
+      <div class="signature">
+        
+        def <strong>chain</strong>(&block : <a href="../Godot/TweenBuilder.html">TweenBuilder</a> -> Void) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#chain%28%26block%3ATweenBuilder-%3EVoid%29%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Calls Tween#chain and yields self</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="delay(duration:Float64|::Time::Span):IntervalTweenerStep-instance-method">
+      <div class="signature">
+        
+        def <strong>delay</strong>(duration : <a href="../Float64.html">Float64</a> | ::Time::Span) : <a href="../Godot/IntervalTweenerStep.html">IntervalTweenerStep</a>
+
+        <a class="method-permalink" href="#delay%28duration%3AFloat64%7C%3A%3ATime%3A%3ASpan%29%3AIntervalTweenerStep-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Delays the tween execution by the specified duration in seconds or ::Time::Span</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ease(type:Tween::EaseType|Ease|Symbol|Int):self-instance-method">
+      <div class="signature">
+        
+        def <strong>ease</strong>(type : <a href="../Godot/Tween/EaseType.html">Tween::EaseType</a> | <a href="../Godot/Ease.html">Ease</a> | Symbol | <a href="../Int.html">Int</a>) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#ease%28type%3ATween%3A%3AEaseType%7CEase%7CSymbol%7CInt%29%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Sets default easing curve type on the tween</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="kill:self-instance-method">
+      <div class="signature">
+        
+        def <strong>kill</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#kill%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Terminates the tween</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="loops(count:Int=0):self-instance-method">
+      <div class="signature">
+        
+        def <strong>loops</strong>(count : <a href="../Int.html">Int</a> = <span class="n">0</span>) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#loops%28count%3AInt%3D0%29%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Configures loop iterations (0 = infinite)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="owner:Object|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>owner</strong> : <a href="../Godot/Object.html">Object</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#owner%3AObject%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="parallel:self-instance-method">
+      <div class="signature">
+        
+        def <strong>parallel</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#parallel%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Calls Tween#parallel and returns self</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="parallel(&amp;block:TweenBuilder-&gt;Void):self-instance-method">
+      <div class="signature">
+        
+        def <strong>parallel</strong>(&block : <a href="../Godot/TweenBuilder.html">TweenBuilder</a> -> Void) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#parallel%28%26block%3ATweenBuilder-%3EVoid%29%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Calls Tween#parallel and yields self</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pause:self-instance-method">
+      <div class="signature">
+        
+        def <strong>pause</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#pause%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Pauses the tween</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="play:self-instance-method">
+      <div class="signature">
+        
+        def <strong>play</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#play%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resumes the tween</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="speed_scale(scale:Float64):self-instance-method">
+      <div class="signature">
+        
+        def <strong>speed_scale</strong>(scale : <a href="../Float64.html">Float64</a>) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#speed_scale%28scale%3AFloat64%29%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Sets tween speed multiplier</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trans(type:Tween::TransitionType|Trans|Symbol|Int):self-instance-method">
+      <div class="signature">
+        
+        def <strong>trans</strong>(type : <a href="../Godot/Tween/TransitionType.html">Tween::TransitionType</a> | <a href="../Godot/Trans.html">Trans</a> | Symbol | <a href="../Int.html">Int</a>) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#trans%28type%3ATween%3A%3ATransitionType%7CTrans%7CSymbol%7CInt%29%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Sets default transition type on the tween</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tween:Tween-instance-method">
+      <div class="signature">
+        
+        def <strong>tween</strong> : <a href="../Godot/Tween.html">Tween</a>
+
+        <a class="method-permalink" href="#tween%3ATween-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

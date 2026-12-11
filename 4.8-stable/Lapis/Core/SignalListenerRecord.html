@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Core::SignalListenerRecord - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    struct
+  </span> Lapis::<wbr>Core::<wbr>SignalListenerRecord
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/Core/SignalListenerRecord.html">Lapis::Core::SignalListenerRecord</a></li><li class="superclass">Struct</li><li class="superclass">Value</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Pre-allocated listener record stored in the flat listener pool of <code><a href="../../Lapis/Core/StaticSignalTable.html">StaticSignalTable</a></code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      lapis/core/static_signal_table.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#empty%3Aself-class-method" class="signature"><strong>.empty</strong> : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28emitter_id%3AUInt64%3D0_u64%2Csignal_hash%3AUInt64%3D0_u64%2Cproc_pointer%3APointer%28Void%29%3DPointer%28Void%29.null%2Cproc_closure_data%3APointer%28Void%29%3DPointer%28Void%29.null%2Cmatch_proc_pointer%3APointer%28Void%29%3DPointer%28Void%29.null%2Cmatch_closure_data%3APointer%28Void%29%3DPointer%28Void%29.null%2Craw_callback%3ARawSignalCallback%7CNil%3Dnil%2Csubscription%3AGodot%3A%3ASignalSubscription%7CNil%3Dnil%2Ctoken%3AUInt64%3D0_u64%2Cslot_index%3AInt32%3D-1%2Cnext_index%3AInt32%3D-1%2Carity%3AInt32%3D0%2Conce%3ABool%3Dfalse%2Cactive%3ABool%3Dfalse%29-class-method" class="signature"><strong>.new</strong>(emitter_id : UInt64 = <span class="n">0_u64</span>, signal_hash : UInt64 = <span class="n">0_u64</span>, proc_pointer : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null, proc_closure_data : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null, match_proc_pointer : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null, match_closure_data : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null, raw_callback : RawSignalCallback | Nil = <span class="n">nil</span>, subscription : Godot::SignalSubscription | Nil = <span class="n">nil</span>, token : UInt64 = <span class="n">0_u64</span>, slot_index : Int32 = <span class="n">-1</span>, next_index : Int32 = <span class="n">-1</span>, arity : Int32 = <span class="n">0</span>, once : Bool = <span class="n">false</span>, active : Bool = <span class="n">false</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#active%3ABool-instance-method" class="signature"><strong>#active</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#active%3D%28active%3ABool%29-instance-method" class="signature"><strong>#active=</strong>(active : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#arity%3AInt32-instance-method" class="signature"><strong>#arity</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#arity%3D%28arity%3AInt32%29-instance-method" class="signature"><strong>#arity=</strong>(arity : Int32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emitter_id%3AUInt64-instance-method" class="signature"><strong>#emitter_id</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#emitter_id%3D%28emitter_id%3AUInt64%29-instance-method" class="signature"><strong>#emitter_id=</strong>(emitter_id : UInt64)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#match_closure_data%3APointer%28Void%29-instance-method" class="signature"><strong>#match_closure_data</strong> : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#match_closure_data%3D%28match_closure_data%3APointer%28Void%29%29-instance-method" class="signature"><strong>#match_closure_data=</strong>(match_closure_data : Pointer(Void))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#match_proc_pointer%3APointer%28Void%29-instance-method" class="signature"><strong>#match_proc_pointer</strong> : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#match_proc_pointer%3D%28match_proc_pointer%3APointer%28Void%29%29-instance-method" class="signature"><strong>#match_proc_pointer=</strong>(match_proc_pointer : Pointer(Void))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#next_index%3AInt32-instance-method" class="signature"><strong>#next_index</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#next_index%3D%28next_index%3AInt32%29-instance-method" class="signature"><strong>#next_index=</strong>(next_index : Int32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#once%3ABool-instance-method" class="signature"><strong>#once</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#once%3D%28once%3ABool%29-instance-method" class="signature"><strong>#once=</strong>(once : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#proc_closure_data%3APointer%28Void%29-instance-method" class="signature"><strong>#proc_closure_data</strong> : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#proc_closure_data%3D%28proc_closure_data%3APointer%28Void%29%29-instance-method" class="signature"><strong>#proc_closure_data=</strong>(proc_closure_data : Pointer(Void))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#proc_pointer%3APointer%28Void%29-instance-method" class="signature"><strong>#proc_pointer</strong> : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#proc_pointer%3D%28proc_pointer%3APointer%28Void%29%29-instance-method" class="signature"><strong>#proc_pointer=</strong>(proc_pointer : Pointer(Void))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#raw_callback%3ARawSignalCallback%7CNil-instance-method" class="signature"><strong>#raw_callback</strong> : RawSignalCallback | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#raw_callback%3D%28raw_callback%3ARawSignalCallback%7CNil%29-instance-method" class="signature"><strong>#raw_callback=</strong>(raw_callback : RawSignalCallback | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#signal_hash%3AUInt64-instance-method" class="signature"><strong>#signal_hash</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#signal_hash%3D%28signal_hash%3AUInt64%29-instance-method" class="signature"><strong>#signal_hash=</strong>(signal_hash : UInt64)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#slot_index%3AInt32-instance-method" class="signature"><strong>#slot_index</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#slot_index%3D%28slot_index%3AInt32%29-instance-method" class="signature"><strong>#slot_index=</strong>(slot_index : Int32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#subscription%3AGodot%3A%3ASignalSubscription%7CNil-instance-method" class="signature"><strong>#subscription</strong> : Godot::SignalSubscription | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#subscription%3D%28subscription%3AGodot%3A%3ASignalSubscription%7CNil%29-instance-method" class="signature"><strong>#subscription=</strong>(subscription : Godot::SignalSubscription | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#token%3AUInt64-instance-method" class="signature"><strong>#token</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#token%3D%28token%3AUInt64%29-instance-method" class="signature"><strong>#token=</strong>(token : UInt64)</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="empty:self-class-method">
+      <div class="signature">
+        
+        def self.<strong>empty</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#empty%3Aself-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(emitter_id:UInt64=0_u64,signal_hash:UInt64=0_u64,proc_pointer:Pointer(Void)=Pointer(Void).null,proc_closure_data:Pointer(Void)=Pointer(Void).null,match_proc_pointer:Pointer(Void)=Pointer(Void).null,match_closure_data:Pointer(Void)=Pointer(Void).null,raw_callback:RawSignalCallback|Nil=nil,subscription:Godot::SignalSubscription|Nil=nil,token:UInt64=0_u64,slot_index:Int32=-1,next_index:Int32=-1,arity:Int32=0,once:Bool=false,active:Bool=false)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(emitter_id : UInt64 = <span class="n">0_u64</span>, signal_hash : UInt64 = <span class="n">0_u64</span>, proc_pointer : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null, proc_closure_data : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null, match_proc_pointer : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null, match_closure_data : Pointer(Void) = <span class="t">Pointer</span>(<span class="t">Void</span>).null, raw_callback : <a href="../../Lapis/Core/RawSignalCallback.html">RawSignalCallback</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, subscription : <a href="../../Godot/SignalSubscription.html">Godot::SignalSubscription</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, token : UInt64 = <span class="n">0_u64</span>, slot_index : Int32 = <span class="n">-1</span>, next_index : Int32 = <span class="n">-1</span>, arity : Int32 = <span class="n">0</span>, once : Bool = <span class="n">false</span>, active : Bool = <span class="n">false</span>)
+
+        <a class="method-permalink" href="#new%28emitter_id%3AUInt64%3D0_u64%2Csignal_hash%3AUInt64%3D0_u64%2Cproc_pointer%3APointer%28Void%29%3DPointer%28Void%29.null%2Cproc_closure_data%3APointer%28Void%29%3DPointer%28Void%29.null%2Cmatch_proc_pointer%3APointer%28Void%29%3DPointer%28Void%29.null%2Cmatch_closure_data%3APointer%28Void%29%3DPointer%28Void%29.null%2Craw_callback%3ARawSignalCallback%7CNil%3Dnil%2Csubscription%3AGodot%3A%3ASignalSubscription%7CNil%3Dnil%2Ctoken%3AUInt64%3D0_u64%2Cslot_index%3AInt32%3D-1%2Cnext_index%3AInt32%3D-1%2Carity%3AInt32%3D0%2Conce%3ABool%3Dfalse%2Cactive%3ABool%3Dfalse%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="active:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>active</strong> : Bool
+
+        <a class="method-permalink" href="#active%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="active=(active:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>active=</strong>(active : Bool)
+
+        <a class="method-permalink" href="#active%3D%28active%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="arity:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>arity</strong> : Int32
+
+        <a class="method-permalink" href="#arity%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="arity=(arity:Int32)-instance-method">
+      <div class="signature">
+        
+        def <strong>arity=</strong>(arity : Int32)
+
+        <a class="method-permalink" href="#arity%3D%28arity%3AInt32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emitter_id:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>emitter_id</strong> : UInt64
+
+        <a class="method-permalink" href="#emitter_id%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="emitter_id=(emitter_id:UInt64)-instance-method">
+      <div class="signature">
+        
+        def <strong>emitter_id=</strong>(emitter_id : UInt64)
+
+        <a class="method-permalink" href="#emitter_id%3D%28emitter_id%3AUInt64%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="match_closure_data:Pointer(Void)-instance-method">
+      <div class="signature">
+        
+        def <strong>match_closure_data</strong> : Pointer(Void)
+
+        <a class="method-permalink" href="#match_closure_data%3APointer%28Void%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="match_closure_data=(match_closure_data:Pointer(Void))-instance-method">
+      <div class="signature">
+        
+        def <strong>match_closure_data=</strong>(match_closure_data : Pointer(Void))
+
+        <a class="method-permalink" href="#match_closure_data%3D%28match_closure_data%3APointer%28Void%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="match_proc_pointer:Pointer(Void)-instance-method">
+      <div class="signature">
+        
+        def <strong>match_proc_pointer</strong> : Pointer(Void)
+
+        <a class="method-permalink" href="#match_proc_pointer%3APointer%28Void%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="match_proc_pointer=(match_proc_pointer:Pointer(Void))-instance-method">
+      <div class="signature">
+        
+        def <strong>match_proc_pointer=</strong>(match_proc_pointer : Pointer(Void))
+
+        <a class="method-permalink" href="#match_proc_pointer%3D%28match_proc_pointer%3APointer%28Void%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="next_index:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>next_index</strong> : Int32
+
+        <a class="method-permalink" href="#next_index%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="next_index=(next_index:Int32)-instance-method">
+      <div class="signature">
+        
+        def <strong>next_index=</strong>(next_index : Int32)
+
+        <a class="method-permalink" href="#next_index%3D%28next_index%3AInt32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="once:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>once</strong> : Bool
+
+        <a class="method-permalink" href="#once%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="once=(once:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>once=</strong>(once : Bool)
+
+        <a class="method-permalink" href="#once%3D%28once%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="proc_closure_data:Pointer(Void)-instance-method">
+      <div class="signature">
+        
+        def <strong>proc_closure_data</strong> : Pointer(Void)
+
+        <a class="method-permalink" href="#proc_closure_data%3APointer%28Void%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="proc_closure_data=(proc_closure_data:Pointer(Void))-instance-method">
+      <div class="signature">
+        
+        def <strong>proc_closure_data=</strong>(proc_closure_data : Pointer(Void))
+
+        <a class="method-permalink" href="#proc_closure_data%3D%28proc_closure_data%3APointer%28Void%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="proc_pointer:Pointer(Void)-instance-method">
+      <div class="signature">
+        
+        def <strong>proc_pointer</strong> : Pointer(Void)
+
+        <a class="method-permalink" href="#proc_pointer%3APointer%28Void%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="proc_pointer=(proc_pointer:Pointer(Void))-instance-method">
+      <div class="signature">
+        
+        def <strong>proc_pointer=</strong>(proc_pointer : Pointer(Void))
+
+        <a class="method-permalink" href="#proc_pointer%3D%28proc_pointer%3APointer%28Void%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="raw_callback:RawSignalCallback|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>raw_callback</strong> : <a href="../../Lapis/Core/RawSignalCallback.html">RawSignalCallback</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#raw_callback%3ARawSignalCallback%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="raw_callback=(raw_callback:RawSignalCallback|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>raw_callback=</strong>(raw_callback : <a href="../../Lapis/Core/RawSignalCallback.html">RawSignalCallback</a> | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#raw_callback%3D%28raw_callback%3ARawSignalCallback%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="signal_hash:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>signal_hash</strong> : UInt64
+
+        <a class="method-permalink" href="#signal_hash%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="signal_hash=(signal_hash:UInt64)-instance-method">
+      <div class="signature">
+        
+        def <strong>signal_hash=</strong>(signal_hash : UInt64)
+
+        <a class="method-permalink" href="#signal_hash%3D%28signal_hash%3AUInt64%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="slot_index:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>slot_index</strong> : Int32
+
+        <a class="method-permalink" href="#slot_index%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="slot_index=(slot_index:Int32)-instance-method">
+      <div class="signature">
+        
+        def <strong>slot_index=</strong>(slot_index : Int32)
+
+        <a class="method-permalink" href="#slot_index%3D%28slot_index%3AInt32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="subscription:Godot::SignalSubscription|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>subscription</strong> : <a href="../../Godot/SignalSubscription.html">Godot::SignalSubscription</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#subscription%3AGodot%3A%3ASignalSubscription%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="subscription=(subscription:Godot::SignalSubscription|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>subscription=</strong>(subscription : <a href="../../Godot/SignalSubscription.html">Godot::SignalSubscription</a> | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#subscription%3D%28subscription%3AGodot%3A%3ASignalSubscription%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="token:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>token</strong> : UInt64
+
+        <a class="method-permalink" href="#token%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="token=(token:UInt64)-instance-method">
+      <div class="signature">
+        
+        def <strong>token=</strong>(token : UInt64)
+
+        <a class="method-permalink" href="#token%3D%28token%3AUInt64%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

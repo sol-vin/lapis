@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Benchmark::TargetResult - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    struct
+  </span> Lapis::<wbr>Benchmark::<wbr>TargetResult
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/Benchmark/TargetResult.html">Lapis::Benchmark::TargetResult</a></li><li class="superclass">Struct</li><li class="superclass">Value</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28name%3AString%2Clanguage%3ASymbol%2Csamples_ms%3AArray%28Float64%29%2Cmedian_ms%3AFloat64%2Cmin_ms%3AFloat64%2Cmax_ms%3AFloat64%2Cspeedup_vs_baseline%3AFloat64%2Ccustom_metrics%3AHash%28String%2CFloat64%29%2Coutput_result%3AString%7CNil%3Dnil%2Cstatus%3ASymbol%3D%3Apassed%2Cskip_reason%3AString%7CNil%3Dnil%2Csubgroup%3AString%7CNil%3Dnil%29-class-method" class="signature"><strong>.new</strong>(name : String, language : Symbol, samples_ms : Array(Float64), median_ms : Float64, min_ms : Float64, max_ms : Float64, speedup_vs_baseline : Float64, custom_metrics : Hash(String, Float64), output_result : String | Nil = <span class="n">nil</span>, status : Symbol = <span class="n">:passed</span>, skip_reason : String | Nil = <span class="n">nil</span>, subgroup : String | Nil = <span class="n">nil</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#clone-instance-method" class="signature"><strong>#clone</strong></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#copy_with%28name_name%3D%40name%2Clanguage_language%3D%40language%2Csamples_ms_samples_ms%3D%40samples_ms%2Cmedian_ms_median_ms%3D%40median_ms%2Cmin_ms_min_ms%3D%40min_ms%2Cmax_ms_max_ms%3D%40max_ms%2Cspeedup_vs_baseline_speedup_vs_baseline%3D%40speedup_vs_baseline%2Ccustom_metrics_custom_metrics%3D%40custom_metrics%2Coutput_result_output_result%3D%40output_result%2Cstatus_status%3D%40status%2Cskip_reason_skip_reason%3D%40skip_reason%2Csubgroup_subgroup%3D%40subgroup%29-instance-method" class="signature"><strong>#copy_with</strong>(name _name = @name, language _language = @language, samples_ms _samples_ms = @samples_ms, median_ms _median_ms = @median_ms, min_ms _min_ms = @min_ms, max_ms _max_ms = @max_ms, speedup_vs_baseline _speedup_vs_baseline = @speedup_vs_baseline, custom_metrics _custom_metrics = @custom_metrics, output_result _output_result = @output_result, status _status = @status, skip_reason _skip_reason = @skip_reason, subgroup _subgroup = @subgroup)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#custom_metrics%3AHash%28String%2CFloat64%29-instance-method" class="signature"><strong>#custom_metrics</strong> : Hash(String, Float64)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#language%3ASymbol-instance-method" class="signature"><strong>#language</strong> : Symbol</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#max_ms%3AFloat64-instance-method" class="signature"><strong>#max_ms</strong> : Float64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#median_ms%3AFloat64-instance-method" class="signature"><strong>#median_ms</strong> : Float64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#min_ms%3AFloat64-instance-method" class="signature"><strong>#min_ms</strong> : Float64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#name%3AString-instance-method" class="signature"><strong>#name</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#output_result%3AString%7CNil-instance-method" class="signature"><strong>#output_result</strong> : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#samples_ms%3AArray%28Float64%29-instance-method" class="signature"><strong>#samples_ms</strong> : Array(Float64)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#skip_reason%3AString%7CNil-instance-method" class="signature"><strong>#skip_reason</strong> : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#speedup_vs_baseline%3AFloat64-instance-method" class="signature"><strong>#speedup_vs_baseline</strong> : Float64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#status%3ASymbol-instance-method" class="signature"><strong>#status</strong> : Symbol</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#subgroup%3AString%7CNil-instance-method" class="signature"><strong>#subgroup</strong> : String | Nil</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(name:String,language:Symbol,samples_ms:Array(Float64),median_ms:Float64,min_ms:Float64,max_ms:Float64,speedup_vs_baseline:Float64,custom_metrics:Hash(String,Float64),output_result:String|Nil=nil,status:Symbol=:passed,skip_reason:String|Nil=nil,subgroup:String|Nil=nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(name : <a href="../../String.html">String</a>, language : Symbol, samples_ms : <a href="../../Array.html">Array</a>(<a href="../../Float64.html">Float64</a>), median_ms : <a href="../../Float64.html">Float64</a>, min_ms : <a href="../../Float64.html">Float64</a>, max_ms : <a href="../../Float64.html">Float64</a>, speedup_vs_baseline : <a href="../../Float64.html">Float64</a>, custom_metrics : <a href="../../Hash.html">Hash</a>(<a href="../../String.html">String</a>, <a href="../../Float64.html">Float64</a>), output_result : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, status : Symbol = <span class="n">:passed</span>, skip_reason : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, subgroup : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#new%28name%3AString%2Clanguage%3ASymbol%2Csamples_ms%3AArray%28Float64%29%2Cmedian_ms%3AFloat64%2Cmin_ms%3AFloat64%2Cmax_ms%3AFloat64%2Cspeedup_vs_baseline%3AFloat64%2Ccustom_metrics%3AHash%28String%2CFloat64%29%2Coutput_result%3AString%7CNil%3Dnil%2Cstatus%3ASymbol%3D%3Apassed%2Cskip_reason%3AString%7CNil%3Dnil%2Csubgroup%3AString%7CNil%3Dnil%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="clone-instance-method">
+      <div class="signature">
+        
+        def <strong>clone</strong>
+
+        <a class="method-permalink" href="#clone-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="copy_with(name_name=@name,language_language=@language,samples_ms_samples_ms=@samples_ms,median_ms_median_ms=@median_ms,min_ms_min_ms=@min_ms,max_ms_max_ms=@max_ms,speedup_vs_baseline_speedup_vs_baseline=@speedup_vs_baseline,custom_metrics_custom_metrics=@custom_metrics,output_result_output_result=@output_result,status_status=@status,skip_reason_skip_reason=@skip_reason,subgroup_subgroup=@subgroup)-instance-method">
+      <div class="signature">
+        
+        def <strong>copy_with</strong>(name _name = @name, language _language = @language, samples_ms _samples_ms = @samples_ms, median_ms _median_ms = @median_ms, min_ms _min_ms = @min_ms, max_ms _max_ms = @max_ms, speedup_vs_baseline _speedup_vs_baseline = @speedup_vs_baseline, custom_metrics _custom_metrics = @custom_metrics, output_result _output_result = @output_result, status _status = @status, skip_reason _skip_reason = @skip_reason, subgroup _subgroup = @subgroup)
+
+        <a class="method-permalink" href="#copy_with%28name_name%3D%40name%2Clanguage_language%3D%40language%2Csamples_ms_samples_ms%3D%40samples_ms%2Cmedian_ms_median_ms%3D%40median_ms%2Cmin_ms_min_ms%3D%40min_ms%2Cmax_ms_max_ms%3D%40max_ms%2Cspeedup_vs_baseline_speedup_vs_baseline%3D%40speedup_vs_baseline%2Ccustom_metrics_custom_metrics%3D%40custom_metrics%2Coutput_result_output_result%3D%40output_result%2Cstatus_status%3D%40status%2Cskip_reason_skip_reason%3D%40skip_reason%2Csubgroup_subgroup%3D%40subgroup%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="custom_metrics:Hash(String,Float64)-instance-method">
+      <div class="signature">
+        
+        def <strong>custom_metrics</strong> : <a href="../../Hash.html">Hash</a>(<a href="../../String.html">String</a>, <a href="../../Float64.html">Float64</a>)
+
+        <a class="method-permalink" href="#custom_metrics%3AHash%28String%2CFloat64%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="language:Symbol-instance-method">
+      <div class="signature">
+        
+        def <strong>language</strong> : Symbol
+
+        <a class="method-permalink" href="#language%3ASymbol-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="max_ms:Float64-instance-method">
+      <div class="signature">
+        
+        def <strong>max_ms</strong> : <a href="../../Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#max_ms%3AFloat64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="median_ms:Float64-instance-method">
+      <div class="signature">
+        
+        def <strong>median_ms</strong> : <a href="../../Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#median_ms%3AFloat64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="min_ms:Float64-instance-method">
+      <div class="signature">
+        
+        def <strong>min_ms</strong> : <a href="../../Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#min_ms%3AFloat64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="name:String-instance-method">
+      <div class="signature">
+        
+        def <strong>name</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#name%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="output_result:String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>output_result</strong> : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#output_result%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="samples_ms:Array(Float64)-instance-method">
+      <div class="signature">
+        
+        def <strong>samples_ms</strong> : <a href="../../Array.html">Array</a>(<a href="../../Float64.html">Float64</a>)
+
+        <a class="method-permalink" href="#samples_ms%3AArray%28Float64%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="skip_reason:String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>skip_reason</strong> : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#skip_reason%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="speedup_vs_baseline:Float64-instance-method">
+      <div class="signature">
+        
+        def <strong>speedup_vs_baseline</strong> : <a href="../../Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#speedup_vs_baseline%3AFloat64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="status:Symbol-instance-method">
+      <div class="signature">
+        
+        def <strong>status</strong> : Symbol
+
+        <a class="method-permalink" href="#status%3ASymbol-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="subgroup:String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>subgroup</strong> : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#subgroup%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

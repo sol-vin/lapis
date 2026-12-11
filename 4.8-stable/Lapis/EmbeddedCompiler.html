@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::EmbeddedCompiler - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>EmbeddedCompiler
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/editor/embedded_compiler_client.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="EXIT_CANCELLED">
+        <strong>EXIT_CANCELLED</strong> = <code><span class="n">130</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#android_app_cache_dir%3AString%7CNil-class-method" class="signature"><strong>.android_app_cache_dir</strong> : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#available%3F%28search_hint%3AString%7CNil%3Dnil%29%3ABool-class-method" class="signature"><strong>.available?</strong>(search_hint : String | Nil = <span class="n">nil</span>) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#build%28spec%3ABuildSpec%2Csearch_hint%3AString%7CNil%3Dnil%2Con_progress%3AProc%28StageEvent%2CNil%29%7CNil%3Dnil%2Con_diagnostic%3AProc%28Diagnostic%2CNil%29%7CNil%3Dnil%29%3ACompileResult-class-method" class="signature"><strong>.build</strong>(spec : BuildSpec, search_hint : String | Nil = <span class="n">nil</span>, on_progress : Proc(StageEvent, Nil) | Nil = <span class="n">nil</span>, on_diagnostic : Proc(Diagnostic, Nil) | Nil = <span class="n">nil</span>) : CompileResult</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#build_async%28spec%3ABuildSpec%2Csearch_hint%3AString%7CNil%3Dnil%2Con_progress%3AProc%28StageEvent%2CNil%29%7CNil%3Dnil%2Con_diagnostic%3AProc%28Diagnostic%2CNil%29%7CNil%3Dnil%2Con_complete%3AProc%28CompileResult%2CNil%29%7CNil%3Dnil%29%3ABool-class-method" class="signature"><strong>.build_async</strong>(spec : BuildSpec, search_hint : String | Nil = <span class="n">nil</span>, on_progress : Proc(StageEvent, Nil) | Nil = <span class="n">nil</span>, on_diagnostic : Proc(Diagnostic, Nil) | Nil = <span class="n">nil</span>, on_complete : Proc(CompileResult, Nil) | Nil = <span class="n">nil</span>) : Bool</a>
+        
+          <div class="summary"><p>Launches an embedded build asynchronously on a native Crystal thread so Godot Editor's main UI loop stays responsive while streaming live progress.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cancel%3AVoid-class-method" class="signature"><strong>.cancel</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cancel_requested%3F%3ABool-class-method" class="signature"><strong>.cancel_requested?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#default_cache_dir%3AString-class-method" class="signature"><strong>.default_cache_dir</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ensure_loaded%21%28cache_dir%3AString%7CNil%3Dnil%2Csearch_hint%3AString%7CNil%3Dnil%29%3ABool-class-method" class="signature"><strong>.ensure_loaded!</strong>(cache_dir : String | Nil = <span class="n">nil</span>, search_hint : String | Nil = <span class="n">nil</span>) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_library_path%28search_hint%3AString%7CNil%3Dnil%29%3AString%7CNil-class-method" class="signature"><strong>.find_library_path</strong>(search_hint : String | Nil = <span class="n">nil</span>) : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#library_filename%3AString-class-method" class="signature"><strong>.library_filename</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#link%28args%3AArray%28String%29%2Csearch_hint%3AString%7CNil%3Dnil%29%3ATuple%28Int32%2CString%29-class-method" class="signature"><strong>.link</strong>(args : Array(String), search_hint : String | Nil = <span class="n">nil</span>) : Tuple(Int32, String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#parse_stage_event%28idx%3AInt32%2Ctotal%3AInt32%2Craw_name%3AString%2Celapsed_ms%3AFloat64%2Cheap_mb%3AFloat64%29%3AStageEvent-class-method" class="signature"><strong>.parse_stage_event</strong>(idx : Int32, total : Int32, raw_name : String, elapsed_ms : Float64, heap_mb : Float64) : StageEvent</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#poll_async%21%3AVoid-class-method" class="signature"><strong>.poll_async!</strong> : Void</a>
+        
+          <div class="summary"><p>Drains any queued stage/diagnostic events on the caller's main thread without blocking.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#start_async_pollable%28spec%3ABuildSpec%2Csearch_hint%3AString%7CNil%3Dnil%2Con_progress%3AProc%28StageEvent%2CNil%29%7CNil%3Dnil%2Con_diagnostic%3AProc%28Diagnostic%2CNil%29%7CNil%3Dnil%2Con_complete%3AProc%28CompileResult%2CNil%29%7CNil%3Dnil%29%3ABool-class-method" class="signature"><strong>.start_async_pollable</strong>(spec : BuildSpec, search_hint : String | Nil = <span class="n">nil</span>, on_progress : Proc(StageEvent, Nil) | Nil = <span class="n">nil</span>, on_diagnostic : Proc(Diagnostic, Nil) | Nil = <span class="n">nil</span>, on_complete : Proc(CompileResult, Nil) | Nil = <span class="n">nil</span>) : Bool</a>
+        
+          <div class="summary"><p>Zero-thread non-blocking dispatch + main-thread poll (<code>_process</code>): Wakes the persistent 32 MB C++ compiler thread directly without spawning any secondary Crystal/BoehmGC thread inside <code>plugin.dll</code> / <code>libplugin.so</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#version%28search_hint%3AString%7CNil%3Dnil%29%3AString%7CNil-class-method" class="signature"><strong>.version</strong>(search_hint : String | Nil = <span class="n">nil</span>) : String | Nil</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="android_app_cache_dir:String|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>android_app_cache_dir</strong> : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#android_app_cache_dir%3AString%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="available?(search_hint:String|Nil=nil):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>available?</strong>(search_hint : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : Bool
+
+        <a class="method-permalink" href="#available%3F%28search_hint%3AString%7CNil%3Dnil%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="build(spec:BuildSpec,search_hint:String|Nil=nil,on_progress:Proc(StageEvent,Nil)|Nil=nil,on_diagnostic:Proc(Diagnostic,Nil)|Nil=nil):CompileResult-class-method">
+      <div class="signature">
+        
+        def self.<strong>build</strong>(spec : <a href="../Lapis/EmbeddedCompiler/BuildSpec.html">BuildSpec</a>, search_hint : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, on_progress : Proc(<a href="../Lapis/EmbeddedCompiler/StageEvent.html">StageEvent</a>, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, on_diagnostic : Proc(<a href="../Lapis/EmbeddedCompiler/Diagnostic.html">Diagnostic</a>, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Lapis/EmbeddedCompiler/CompileResult.html">CompileResult</a>
+
+        <a class="method-permalink" href="#build%28spec%3ABuildSpec%2Csearch_hint%3AString%7CNil%3Dnil%2Con_progress%3AProc%28StageEvent%2CNil%29%7CNil%3Dnil%2Con_diagnostic%3AProc%28Diagnostic%2CNil%29%7CNil%3Dnil%29%3ACompileResult-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="build_async(spec:BuildSpec,search_hint:String|Nil=nil,on_progress:Proc(StageEvent,Nil)|Nil=nil,on_diagnostic:Proc(Diagnostic,Nil)|Nil=nil,on_complete:Proc(CompileResult,Nil)|Nil=nil):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>build_async</strong>(spec : <a href="../Lapis/EmbeddedCompiler/BuildSpec.html">BuildSpec</a>, search_hint : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, on_progress : Proc(<a href="../Lapis/EmbeddedCompiler/StageEvent.html">StageEvent</a>, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, on_diagnostic : Proc(<a href="../Lapis/EmbeddedCompiler/Diagnostic.html">Diagnostic</a>, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, on_complete : Proc(<a href="../Lapis/EmbeddedCompiler/CompileResult.html">CompileResult</a>, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : Bool
+
+        <a class="method-permalink" href="#build_async%28spec%3ABuildSpec%2Csearch_hint%3AString%7CNil%3Dnil%2Con_progress%3AProc%28StageEvent%2CNil%29%7CNil%3Dnil%2Con_diagnostic%3AProc%28Diagnostic%2CNil%29%7CNil%3Dnil%2Con_complete%3AProc%28CompileResult%2CNil%29%7CNil%3Dnil%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Launches an embedded build asynchronously on a native Crystal thread so
+Godot Editor's main UI loop stays responsive while streaming live progress.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cancel:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>cancel</strong> : Void
+
+        <a class="method-permalink" href="#cancel%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cancel_requested?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>cancel_requested?</strong> : Bool
+
+        <a class="method-permalink" href="#cancel_requested%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="default_cache_dir:String-class-method">
+      <div class="signature">
+        
+        def self.<strong>default_cache_dir</strong> : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#default_cache_dir%3AString-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ensure_loaded!(cache_dir:String|Nil=nil,search_hint:String|Nil=nil):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>ensure_loaded!</strong>(cache_dir : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, search_hint : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : Bool
+
+        <a class="method-permalink" href="#ensure_loaded%21%28cache_dir%3AString%7CNil%3Dnil%2Csearch_hint%3AString%7CNil%3Dnil%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_library_path(search_hint:String|Nil=nil):String|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>find_library_path</strong>(search_hint : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_library_path%28search_hint%3AString%7CNil%3Dnil%29%3AString%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="library_filename:String-class-method">
+      <div class="signature">
+        
+        def self.<strong>library_filename</strong> : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#library_filename%3AString-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="link(args:Array(String),search_hint:String|Nil=nil):Tuple(Int32,String)-class-method">
+      <div class="signature">
+        
+        def self.<strong>link</strong>(args : <a href="../Array.html">Array</a>(<a href="../String.html">String</a>), search_hint : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Tuple.html">Tuple</a>(Int32, <a href="../String.html">String</a>)
+
+        <a class="method-permalink" href="#link%28args%3AArray%28String%29%2Csearch_hint%3AString%7CNil%3Dnil%29%3ATuple%28Int32%2CString%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="parse_stage_event(idx:Int32,total:Int32,raw_name:String,elapsed_ms:Float64,heap_mb:Float64):StageEvent-class-method">
+      <div class="signature">
+        
+        def self.<strong>parse_stage_event</strong>(idx : Int32, total : Int32, raw_name : <a href="../String.html">String</a>, elapsed_ms : <a href="../Float64.html">Float64</a>, heap_mb : <a href="../Float64.html">Float64</a>) : <a href="../Lapis/EmbeddedCompiler/StageEvent.html">StageEvent</a>
+
+        <a class="method-permalink" href="#parse_stage_event%28idx%3AInt32%2Ctotal%3AInt32%2Craw_name%3AString%2Celapsed_ms%3AFloat64%2Cheap_mb%3AFloat64%29%3AStageEvent-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="poll_async!:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>poll_async!</strong> : Void
+
+        <a class="method-permalink" href="#poll_async%21%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Drains any queued stage/diagnostic events on the caller's main thread without blocking.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="start_async_pollable(spec:BuildSpec,search_hint:String|Nil=nil,on_progress:Proc(StageEvent,Nil)|Nil=nil,on_diagnostic:Proc(Diagnostic,Nil)|Nil=nil,on_complete:Proc(CompileResult,Nil)|Nil=nil):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>start_async_pollable</strong>(spec : <a href="../Lapis/EmbeddedCompiler/BuildSpec.html">BuildSpec</a>, search_hint : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, on_progress : Proc(<a href="../Lapis/EmbeddedCompiler/StageEvent.html">StageEvent</a>, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, on_diagnostic : Proc(<a href="../Lapis/EmbeddedCompiler/Diagnostic.html">Diagnostic</a>, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, on_complete : Proc(<a href="../Lapis/EmbeddedCompiler/CompileResult.html">CompileResult</a>, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : Bool
+
+        <a class="method-permalink" href="#start_async_pollable%28spec%3ABuildSpec%2Csearch_hint%3AString%7CNil%3Dnil%2Con_progress%3AProc%28StageEvent%2CNil%29%7CNil%3Dnil%2Con_diagnostic%3AProc%28Diagnostic%2CNil%29%7CNil%3Dnil%2Con_complete%3AProc%28CompileResult%2CNil%29%7CNil%3Dnil%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Zero-thread non-blocking dispatch + main-thread poll (<code>_process</code>):
+Wakes the persistent 32 MB C++ compiler thread directly without spawning any
+secondary Crystal/BoehmGC thread inside <code>plugin.dll</code> / <code>libplugin.so</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="version(search_hint:String|Nil=nil):String|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>version</strong>(search_hint : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#version%28search_hint%3AString%7CNil%3Dnil%29%3AString%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

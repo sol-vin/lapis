@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::HTTPRequest::Result - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>HTTPRequest::<wbr>Result
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/generated/classes/classes_part3.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="ResultSuccess">
+        <strong>ResultSuccess</strong> = <code><span class="n">0_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResultChunkedBodySizeMismatch">
+        <strong>ResultChunkedBodySizeMismatch</strong> = <code><span class="n">1_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResultCantConnect">
+        <strong>ResultCantConnect</strong> = <code><span class="n">2_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResultCantResolve">
+        <strong>ResultCantResolve</strong> = <code><span class="n">3_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResultConnectionError">
+        <strong>ResultConnectionError</strong> = <code><span class="n">4_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResultTlsHandshakeError">
+        <strong>ResultTlsHandshakeError</strong> = <code><span class="n">5_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResultNoResponse">
+        <strong>ResultNoResponse</strong> = <code><span class="n">6_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResultBodySizeLimitExceeded">
+        <strong>ResultBodySizeLimitExceeded</strong> = <code><span class="n">7_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResultBodyDecompressFailed">
+        <strong>ResultBodyDecompressFailed</strong> = <code><span class="n">8_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResultRequestFailed">
+        <strong>ResultRequestFailed</strong> = <code><span class="n">9_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResultDownloadFileCantOpen">
+        <strong>ResultDownloadFileCantOpen</strong> = <code><span class="n">10_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResultDownloadFileWriteError">
+        <strong>ResultDownloadFileWriteError</strong> = <code><span class="n">11_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResultRedirectLimitReached">
+        <strong>ResultRedirectLimitReached</strong> = <code><span class="n">12_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResultTimeout">
+        <strong>ResultTimeout</strong> = <code><span class="n">13_i64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#result_body_decompress_failed%3F-instance-method" class="signature"><strong>#result_body_decompress_failed?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultBodyDecompressFailed">ResultBodyDecompressFailed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#result_body_size_limit_exceeded%3F-instance-method" class="signature"><strong>#result_body_size_limit_exceeded?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultBodySizeLimitExceeded">ResultBodySizeLimitExceeded</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#result_cant_connect%3F-instance-method" class="signature"><strong>#result_cant_connect?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultCantConnect">ResultCantConnect</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#result_cant_resolve%3F-instance-method" class="signature"><strong>#result_cant_resolve?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultCantResolve">ResultCantResolve</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#result_chunked_body_size_mismatch%3F-instance-method" class="signature"><strong>#result_chunked_body_size_mismatch?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultChunkedBodySizeMismatch">ResultChunkedBodySizeMismatch</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#result_connection_error%3F-instance-method" class="signature"><strong>#result_connection_error?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultConnectionError">ResultConnectionError</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#result_download_file_cant_open%3F-instance-method" class="signature"><strong>#result_download_file_cant_open?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultDownloadFileCantOpen">ResultDownloadFileCantOpen</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#result_download_file_write_error%3F-instance-method" class="signature"><strong>#result_download_file_write_error?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultDownloadFileWriteError">ResultDownloadFileWriteError</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#result_no_response%3F-instance-method" class="signature"><strong>#result_no_response?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultNoResponse">ResultNoResponse</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#result_redirect_limit_reached%3F-instance-method" class="signature"><strong>#result_redirect_limit_reached?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultRedirectLimitReached">ResultRedirectLimitReached</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#result_request_failed%3F-instance-method" class="signature"><strong>#result_request_failed?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultRequestFailed">ResultRequestFailed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#result_success%3F-instance-method" class="signature"><strong>#result_success?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultSuccess">ResultSuccess</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#result_timeout%3F-instance-method" class="signature"><strong>#result_timeout?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultTimeout">ResultTimeout</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#result_tls_handshake_error%3F-instance-method" class="signature"><strong>#result_tls_handshake_error?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultTlsHandshakeError">ResultTlsHandshakeError</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="result_body_decompress_failed?-instance-method">
+      <div class="signature">
+        
+        def <strong>result_body_decompress_failed?</strong>
+
+        <a class="method-permalink" href="#result_body_decompress_failed%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultBodyDecompressFailed">ResultBodyDecompressFailed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="result_body_size_limit_exceeded?-instance-method">
+      <div class="signature">
+        
+        def <strong>result_body_size_limit_exceeded?</strong>
+
+        <a class="method-permalink" href="#result_body_size_limit_exceeded%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultBodySizeLimitExceeded">ResultBodySizeLimitExceeded</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="result_cant_connect?-instance-method">
+      <div class="signature">
+        
+        def <strong>result_cant_connect?</strong>
+
+        <a class="method-permalink" href="#result_cant_connect%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultCantConnect">ResultCantConnect</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="result_cant_resolve?-instance-method">
+      <div class="signature">
+        
+        def <strong>result_cant_resolve?</strong>
+
+        <a class="method-permalink" href="#result_cant_resolve%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultCantResolve">ResultCantResolve</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="result_chunked_body_size_mismatch?-instance-method">
+      <div class="signature">
+        
+        def <strong>result_chunked_body_size_mismatch?</strong>
+
+        <a class="method-permalink" href="#result_chunked_body_size_mismatch%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultChunkedBodySizeMismatch">ResultChunkedBodySizeMismatch</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="result_connection_error?-instance-method">
+      <div class="signature">
+        
+        def <strong>result_connection_error?</strong>
+
+        <a class="method-permalink" href="#result_connection_error%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultConnectionError">ResultConnectionError</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="result_download_file_cant_open?-instance-method">
+      <div class="signature">
+        
+        def <strong>result_download_file_cant_open?</strong>
+
+        <a class="method-permalink" href="#result_download_file_cant_open%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultDownloadFileCantOpen">ResultDownloadFileCantOpen</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="result_download_file_write_error?-instance-method">
+      <div class="signature">
+        
+        def <strong>result_download_file_write_error?</strong>
+
+        <a class="method-permalink" href="#result_download_file_write_error%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultDownloadFileWriteError">ResultDownloadFileWriteError</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="result_no_response?-instance-method">
+      <div class="signature">
+        
+        def <strong>result_no_response?</strong>
+
+        <a class="method-permalink" href="#result_no_response%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultNoResponse">ResultNoResponse</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="result_redirect_limit_reached?-instance-method">
+      <div class="signature">
+        
+        def <strong>result_redirect_limit_reached?</strong>
+
+        <a class="method-permalink" href="#result_redirect_limit_reached%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultRedirectLimitReached">ResultRedirectLimitReached</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="result_request_failed?-instance-method">
+      <div class="signature">
+        
+        def <strong>result_request_failed?</strong>
+
+        <a class="method-permalink" href="#result_request_failed%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultRequestFailed">ResultRequestFailed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="result_success?-instance-method">
+      <div class="signature">
+        
+        def <strong>result_success?</strong>
+
+        <a class="method-permalink" href="#result_success%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultSuccess">ResultSuccess</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="result_timeout?-instance-method">
+      <div class="signature">
+        
+        def <strong>result_timeout?</strong>
+
+        <a class="method-permalink" href="#result_timeout%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultTimeout">ResultTimeout</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="result_tls_handshake_error?-instance-method">
+      <div class="signature">
+        
+        def <strong>result_tls_handshake_error?</strong>
+
+        <a class="method-permalink" href="#result_tls_handshake_error%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPRequest/Result.html#ResultTlsHandshakeError">ResultTlsHandshakeError</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

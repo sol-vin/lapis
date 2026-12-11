@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::HTTPClient::ResponseCode - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>HTTPClient::<wbr>ResponseCode
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/generated/classes/classes_part3.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="ResponseContinue">
+        <strong>ResponseContinue</strong> = <code><span class="n">100_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseSwitchingProtocols">
+        <strong>ResponseSwitchingProtocols</strong> = <code><span class="n">101_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseProcessing">
+        <strong>ResponseProcessing</strong> = <code><span class="n">102_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseOk">
+        <strong>ResponseOk</strong> = <code><span class="n">200_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseCreated">
+        <strong>ResponseCreated</strong> = <code><span class="n">201_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseAccepted">
+        <strong>ResponseAccepted</strong> = <code><span class="n">202_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseNonAuthoritativeInformation">
+        <strong>ResponseNonAuthoritativeInformation</strong> = <code><span class="n">203_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseNoContent">
+        <strong>ResponseNoContent</strong> = <code><span class="n">204_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseResetContent">
+        <strong>ResponseResetContent</strong> = <code><span class="n">205_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponsePartialContent">
+        <strong>ResponsePartialContent</strong> = <code><span class="n">206_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseMultiStatus">
+        <strong>ResponseMultiStatus</strong> = <code><span class="n">207_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseAlreadyReported">
+        <strong>ResponseAlreadyReported</strong> = <code><span class="n">208_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseImUsed">
+        <strong>ResponseImUsed</strong> = <code><span class="n">226_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseMultipleChoices">
+        <strong>ResponseMultipleChoices</strong> = <code><span class="n">300_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseMovedPermanently">
+        <strong>ResponseMovedPermanently</strong> = <code><span class="n">301_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseFound">
+        <strong>ResponseFound</strong> = <code><span class="n">302_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseSeeOther">
+        <strong>ResponseSeeOther</strong> = <code><span class="n">303_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseNotModified">
+        <strong>ResponseNotModified</strong> = <code><span class="n">304_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseUseProxy">
+        <strong>ResponseUseProxy</strong> = <code><span class="n">305_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseSwitchProxy">
+        <strong>ResponseSwitchProxy</strong> = <code><span class="n">306_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseTemporaryRedirect">
+        <strong>ResponseTemporaryRedirect</strong> = <code><span class="n">307_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponsePermanentRedirect">
+        <strong>ResponsePermanentRedirect</strong> = <code><span class="n">308_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseBadRequest">
+        <strong>ResponseBadRequest</strong> = <code><span class="n">400_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseUnauthorized">
+        <strong>ResponseUnauthorized</strong> = <code><span class="n">401_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponsePaymentRequired">
+        <strong>ResponsePaymentRequired</strong> = <code><span class="n">402_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseForbidden">
+        <strong>ResponseForbidden</strong> = <code><span class="n">403_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseNotFound">
+        <strong>ResponseNotFound</strong> = <code><span class="n">404_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseMethodNotAllowed">
+        <strong>ResponseMethodNotAllowed</strong> = <code><span class="n">405_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseNotAcceptable">
+        <strong>ResponseNotAcceptable</strong> = <code><span class="n">406_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseProxyAuthenticationRequired">
+        <strong>ResponseProxyAuthenticationRequired</strong> = <code><span class="n">407_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseRequestTimeout">
+        <strong>ResponseRequestTimeout</strong> = <code><span class="n">408_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseConflict">
+        <strong>ResponseConflict</strong> = <code><span class="n">409_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseGone">
+        <strong>ResponseGone</strong> = <code><span class="n">410_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseLengthRequired">
+        <strong>ResponseLengthRequired</strong> = <code><span class="n">411_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponsePreconditionFailed">
+        <strong>ResponsePreconditionFailed</strong> = <code><span class="n">412_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseRequestEntityTooLarge">
+        <strong>ResponseRequestEntityTooLarge</strong> = <code><span class="n">413_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseRequestUriTooLong">
+        <strong>ResponseRequestUriTooLong</strong> = <code><span class="n">414_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseUnsupportedMediaType">
+        <strong>ResponseUnsupportedMediaType</strong> = <code><span class="n">415_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseRequestedRangeNotSatisfiable">
+        <strong>ResponseRequestedRangeNotSatisfiable</strong> = <code><span class="n">416_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseExpectationFailed">
+        <strong>ResponseExpectationFailed</strong> = <code><span class="n">417_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseImATeapot">
+        <strong>ResponseImATeapot</strong> = <code><span class="n">418_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseMisdirectedRequest">
+        <strong>ResponseMisdirectedRequest</strong> = <code><span class="n">421_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseUnprocessableEntity">
+        <strong>ResponseUnprocessableEntity</strong> = <code><span class="n">422_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseLocked">
+        <strong>ResponseLocked</strong> = <code><span class="n">423_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseFailedDependency">
+        <strong>ResponseFailedDependency</strong> = <code><span class="n">424_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseUpgradeRequired">
+        <strong>ResponseUpgradeRequired</strong> = <code><span class="n">426_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponsePreconditionRequired">
+        <strong>ResponsePreconditionRequired</strong> = <code><span class="n">428_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseTooManyRequests">
+        <strong>ResponseTooManyRequests</strong> = <code><span class="n">429_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseRequestHeaderFieldsTooLarge">
+        <strong>ResponseRequestHeaderFieldsTooLarge</strong> = <code><span class="n">431_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseUnavailableForLegalReasons">
+        <strong>ResponseUnavailableForLegalReasons</strong> = <code><span class="n">451_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseInternalServerError">
+        <strong>ResponseInternalServerError</strong> = <code><span class="n">500_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseNotImplemented">
+        <strong>ResponseNotImplemented</strong> = <code><span class="n">501_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseBadGateway">
+        <strong>ResponseBadGateway</strong> = <code><span class="n">502_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseServiceUnavailable">
+        <strong>ResponseServiceUnavailable</strong> = <code><span class="n">503_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseGatewayTimeout">
+        <strong>ResponseGatewayTimeout</strong> = <code><span class="n">504_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseHttpVersionNotSupported">
+        <strong>ResponseHttpVersionNotSupported</strong> = <code><span class="n">505_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseVariantAlsoNegotiates">
+        <strong>ResponseVariantAlsoNegotiates</strong> = <code><span class="n">506_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseInsufficientStorage">
+        <strong>ResponseInsufficientStorage</strong> = <code><span class="n">507_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseLoopDetected">
+        <strong>ResponseLoopDetected</strong> = <code><span class="n">508_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseNotExtended">
+        <strong>ResponseNotExtended</strong> = <code><span class="n">510_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ResponseNetworkAuthRequired">
+        <strong>ResponseNetworkAuthRequired</strong> = <code><span class="n">511_i64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#response_accepted%3F-instance-method" class="signature"><strong>#response_accepted?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseAccepted">ResponseAccepted</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_already_reported%3F-instance-method" class="signature"><strong>#response_already_reported?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseAlreadyReported">ResponseAlreadyReported</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_bad_gateway%3F-instance-method" class="signature"><strong>#response_bad_gateway?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseBadGateway">ResponseBadGateway</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_bad_request%3F-instance-method" class="signature"><strong>#response_bad_request?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseBadRequest">ResponseBadRequest</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_conflict%3F-instance-method" class="signature"><strong>#response_conflict?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseConflict">ResponseConflict</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_continue%3F-instance-method" class="signature"><strong>#response_continue?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseContinue">ResponseContinue</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_created%3F-instance-method" class="signature"><strong>#response_created?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseCreated">ResponseCreated</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_expectation_failed%3F-instance-method" class="signature"><strong>#response_expectation_failed?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseExpectationFailed">ResponseExpectationFailed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_failed_dependency%3F-instance-method" class="signature"><strong>#response_failed_dependency?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseFailedDependency">ResponseFailedDependency</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_forbidden%3F-instance-method" class="signature"><strong>#response_forbidden?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseForbidden">ResponseForbidden</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_found%3F-instance-method" class="signature"><strong>#response_found?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseFound">ResponseFound</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_gateway_timeout%3F-instance-method" class="signature"><strong>#response_gateway_timeout?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseGatewayTimeout">ResponseGatewayTimeout</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_gone%3F-instance-method" class="signature"><strong>#response_gone?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseGone">ResponseGone</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_http_version_not_supported%3F-instance-method" class="signature"><strong>#response_http_version_not_supported?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseHttpVersionNotSupported">ResponseHttpVersionNotSupported</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_im_a_teapot%3F-instance-method" class="signature"><strong>#response_im_a_teapot?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseImATeapot">ResponseImATeapot</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_im_used%3F-instance-method" class="signature"><strong>#response_im_used?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseImUsed">ResponseImUsed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_insufficient_storage%3F-instance-method" class="signature"><strong>#response_insufficient_storage?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseInsufficientStorage">ResponseInsufficientStorage</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_internal_server_error%3F-instance-method" class="signature"><strong>#response_internal_server_error?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseInternalServerError">ResponseInternalServerError</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_length_required%3F-instance-method" class="signature"><strong>#response_length_required?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseLengthRequired">ResponseLengthRequired</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_locked%3F-instance-method" class="signature"><strong>#response_locked?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseLocked">ResponseLocked</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_loop_detected%3F-instance-method" class="signature"><strong>#response_loop_detected?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseLoopDetected">ResponseLoopDetected</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_method_not_allowed%3F-instance-method" class="signature"><strong>#response_method_not_allowed?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseMethodNotAllowed">ResponseMethodNotAllowed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_misdirected_request%3F-instance-method" class="signature"><strong>#response_misdirected_request?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseMisdirectedRequest">ResponseMisdirectedRequest</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_moved_permanently%3F-instance-method" class="signature"><strong>#response_moved_permanently?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseMovedPermanently">ResponseMovedPermanently</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_multi_status%3F-instance-method" class="signature"><strong>#response_multi_status?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseMultiStatus">ResponseMultiStatus</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_multiple_choices%3F-instance-method" class="signature"><strong>#response_multiple_choices?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseMultipleChoices">ResponseMultipleChoices</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_network_auth_required%3F-instance-method" class="signature"><strong>#response_network_auth_required?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNetworkAuthRequired">ResponseNetworkAuthRequired</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_no_content%3F-instance-method" class="signature"><strong>#response_no_content?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNoContent">ResponseNoContent</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_non_authoritative_information%3F-instance-method" class="signature"><strong>#response_non_authoritative_information?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNonAuthoritativeInformation">ResponseNonAuthoritativeInformation</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_not_acceptable%3F-instance-method" class="signature"><strong>#response_not_acceptable?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNotAcceptable">ResponseNotAcceptable</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_not_extended%3F-instance-method" class="signature"><strong>#response_not_extended?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNotExtended">ResponseNotExtended</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_not_found%3F-instance-method" class="signature"><strong>#response_not_found?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNotFound">ResponseNotFound</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_not_implemented%3F-instance-method" class="signature"><strong>#response_not_implemented?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNotImplemented">ResponseNotImplemented</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_not_modified%3F-instance-method" class="signature"><strong>#response_not_modified?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNotModified">ResponseNotModified</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_ok%3F-instance-method" class="signature"><strong>#response_ok?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseOk">ResponseOk</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_partial_content%3F-instance-method" class="signature"><strong>#response_partial_content?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponsePartialContent">ResponsePartialContent</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_payment_required%3F-instance-method" class="signature"><strong>#response_payment_required?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponsePaymentRequired">ResponsePaymentRequired</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_permanent_redirect%3F-instance-method" class="signature"><strong>#response_permanent_redirect?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponsePermanentRedirect">ResponsePermanentRedirect</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_precondition_failed%3F-instance-method" class="signature"><strong>#response_precondition_failed?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponsePreconditionFailed">ResponsePreconditionFailed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_precondition_required%3F-instance-method" class="signature"><strong>#response_precondition_required?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponsePreconditionRequired">ResponsePreconditionRequired</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_processing%3F-instance-method" class="signature"><strong>#response_processing?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseProcessing">ResponseProcessing</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_proxy_authentication_required%3F-instance-method" class="signature"><strong>#response_proxy_authentication_required?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseProxyAuthenticationRequired">ResponseProxyAuthenticationRequired</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_request_entity_too_large%3F-instance-method" class="signature"><strong>#response_request_entity_too_large?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseRequestEntityTooLarge">ResponseRequestEntityTooLarge</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_request_header_fields_too_large%3F-instance-method" class="signature"><strong>#response_request_header_fields_too_large?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseRequestHeaderFieldsTooLarge">ResponseRequestHeaderFieldsTooLarge</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_request_timeout%3F-instance-method" class="signature"><strong>#response_request_timeout?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseRequestTimeout">ResponseRequestTimeout</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_request_uri_too_long%3F-instance-method" class="signature"><strong>#response_request_uri_too_long?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseRequestUriTooLong">ResponseRequestUriTooLong</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_requested_range_not_satisfiable%3F-instance-method" class="signature"><strong>#response_requested_range_not_satisfiable?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseRequestedRangeNotSatisfiable">ResponseRequestedRangeNotSatisfiable</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_reset_content%3F-instance-method" class="signature"><strong>#response_reset_content?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseResetContent">ResponseResetContent</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_see_other%3F-instance-method" class="signature"><strong>#response_see_other?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseSeeOther">ResponseSeeOther</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_service_unavailable%3F-instance-method" class="signature"><strong>#response_service_unavailable?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseServiceUnavailable">ResponseServiceUnavailable</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_switch_proxy%3F-instance-method" class="signature"><strong>#response_switch_proxy?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseSwitchProxy">ResponseSwitchProxy</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_switching_protocols%3F-instance-method" class="signature"><strong>#response_switching_protocols?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseSwitchingProtocols">ResponseSwitchingProtocols</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_temporary_redirect%3F-instance-method" class="signature"><strong>#response_temporary_redirect?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseTemporaryRedirect">ResponseTemporaryRedirect</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_too_many_requests%3F-instance-method" class="signature"><strong>#response_too_many_requests?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseTooManyRequests">ResponseTooManyRequests</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_unauthorized%3F-instance-method" class="signature"><strong>#response_unauthorized?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseUnauthorized">ResponseUnauthorized</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_unavailable_for_legal_reasons%3F-instance-method" class="signature"><strong>#response_unavailable_for_legal_reasons?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseUnavailableForLegalReasons">ResponseUnavailableForLegalReasons</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_unprocessable_entity%3F-instance-method" class="signature"><strong>#response_unprocessable_entity?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseUnprocessableEntity">ResponseUnprocessableEntity</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_unsupported_media_type%3F-instance-method" class="signature"><strong>#response_unsupported_media_type?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseUnsupportedMediaType">ResponseUnsupportedMediaType</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_upgrade_required%3F-instance-method" class="signature"><strong>#response_upgrade_required?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseUpgradeRequired">ResponseUpgradeRequired</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_use_proxy%3F-instance-method" class="signature"><strong>#response_use_proxy?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseUseProxy">ResponseUseProxy</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#response_variant_also_negotiates%3F-instance-method" class="signature"><strong>#response_variant_also_negotiates?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseVariantAlsoNegotiates">ResponseVariantAlsoNegotiates</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="response_accepted?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_accepted?</strong>
+
+        <a class="method-permalink" href="#response_accepted%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseAccepted">ResponseAccepted</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_already_reported?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_already_reported?</strong>
+
+        <a class="method-permalink" href="#response_already_reported%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseAlreadyReported">ResponseAlreadyReported</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_bad_gateway?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_bad_gateway?</strong>
+
+        <a class="method-permalink" href="#response_bad_gateway%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseBadGateway">ResponseBadGateway</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_bad_request?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_bad_request?</strong>
+
+        <a class="method-permalink" href="#response_bad_request%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseBadRequest">ResponseBadRequest</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_conflict?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_conflict?</strong>
+
+        <a class="method-permalink" href="#response_conflict%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseConflict">ResponseConflict</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_continue?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_continue?</strong>
+
+        <a class="method-permalink" href="#response_continue%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseContinue">ResponseContinue</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_created?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_created?</strong>
+
+        <a class="method-permalink" href="#response_created%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseCreated">ResponseCreated</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_expectation_failed?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_expectation_failed?</strong>
+
+        <a class="method-permalink" href="#response_expectation_failed%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseExpectationFailed">ResponseExpectationFailed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_failed_dependency?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_failed_dependency?</strong>
+
+        <a class="method-permalink" href="#response_failed_dependency%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseFailedDependency">ResponseFailedDependency</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_forbidden?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_forbidden?</strong>
+
+        <a class="method-permalink" href="#response_forbidden%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseForbidden">ResponseForbidden</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_found?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_found?</strong>
+
+        <a class="method-permalink" href="#response_found%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseFound">ResponseFound</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_gateway_timeout?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_gateway_timeout?</strong>
+
+        <a class="method-permalink" href="#response_gateway_timeout%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseGatewayTimeout">ResponseGatewayTimeout</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_gone?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_gone?</strong>
+
+        <a class="method-permalink" href="#response_gone%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseGone">ResponseGone</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_http_version_not_supported?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_http_version_not_supported?</strong>
+
+        <a class="method-permalink" href="#response_http_version_not_supported%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseHttpVersionNotSupported">ResponseHttpVersionNotSupported</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_im_a_teapot?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_im_a_teapot?</strong>
+
+        <a class="method-permalink" href="#response_im_a_teapot%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseImATeapot">ResponseImATeapot</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_im_used?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_im_used?</strong>
+
+        <a class="method-permalink" href="#response_im_used%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseImUsed">ResponseImUsed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_insufficient_storage?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_insufficient_storage?</strong>
+
+        <a class="method-permalink" href="#response_insufficient_storage%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseInsufficientStorage">ResponseInsufficientStorage</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_internal_server_error?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_internal_server_error?</strong>
+
+        <a class="method-permalink" href="#response_internal_server_error%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseInternalServerError">ResponseInternalServerError</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_length_required?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_length_required?</strong>
+
+        <a class="method-permalink" href="#response_length_required%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseLengthRequired">ResponseLengthRequired</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_locked?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_locked?</strong>
+
+        <a class="method-permalink" href="#response_locked%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseLocked">ResponseLocked</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_loop_detected?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_loop_detected?</strong>
+
+        <a class="method-permalink" href="#response_loop_detected%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseLoopDetected">ResponseLoopDetected</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_method_not_allowed?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_method_not_allowed?</strong>
+
+        <a class="method-permalink" href="#response_method_not_allowed%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseMethodNotAllowed">ResponseMethodNotAllowed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_misdirected_request?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_misdirected_request?</strong>
+
+        <a class="method-permalink" href="#response_misdirected_request%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseMisdirectedRequest">ResponseMisdirectedRequest</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_moved_permanently?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_moved_permanently?</strong>
+
+        <a class="method-permalink" href="#response_moved_permanently%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseMovedPermanently">ResponseMovedPermanently</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_multi_status?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_multi_status?</strong>
+
+        <a class="method-permalink" href="#response_multi_status%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseMultiStatus">ResponseMultiStatus</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_multiple_choices?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_multiple_choices?</strong>
+
+        <a class="method-permalink" href="#response_multiple_choices%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseMultipleChoices">ResponseMultipleChoices</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_network_auth_required?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_network_auth_required?</strong>
+
+        <a class="method-permalink" href="#response_network_auth_required%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNetworkAuthRequired">ResponseNetworkAuthRequired</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_no_content?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_no_content?</strong>
+
+        <a class="method-permalink" href="#response_no_content%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNoContent">ResponseNoContent</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_non_authoritative_information?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_non_authoritative_information?</strong>
+
+        <a class="method-permalink" href="#response_non_authoritative_information%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNonAuthoritativeInformation">ResponseNonAuthoritativeInformation</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_not_acceptable?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_not_acceptable?</strong>
+
+        <a class="method-permalink" href="#response_not_acceptable%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNotAcceptable">ResponseNotAcceptable</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_not_extended?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_not_extended?</strong>
+
+        <a class="method-permalink" href="#response_not_extended%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNotExtended">ResponseNotExtended</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_not_found?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_not_found?</strong>
+
+        <a class="method-permalink" href="#response_not_found%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNotFound">ResponseNotFound</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_not_implemented?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_not_implemented?</strong>
+
+        <a class="method-permalink" href="#response_not_implemented%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNotImplemented">ResponseNotImplemented</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_not_modified?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_not_modified?</strong>
+
+        <a class="method-permalink" href="#response_not_modified%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseNotModified">ResponseNotModified</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_ok?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_ok?</strong>
+
+        <a class="method-permalink" href="#response_ok%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseOk">ResponseOk</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_partial_content?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_partial_content?</strong>
+
+        <a class="method-permalink" href="#response_partial_content%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponsePartialContent">ResponsePartialContent</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_payment_required?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_payment_required?</strong>
+
+        <a class="method-permalink" href="#response_payment_required%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponsePaymentRequired">ResponsePaymentRequired</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_permanent_redirect?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_permanent_redirect?</strong>
+
+        <a class="method-permalink" href="#response_permanent_redirect%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponsePermanentRedirect">ResponsePermanentRedirect</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_precondition_failed?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_precondition_failed?</strong>
+
+        <a class="method-permalink" href="#response_precondition_failed%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponsePreconditionFailed">ResponsePreconditionFailed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_precondition_required?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_precondition_required?</strong>
+
+        <a class="method-permalink" href="#response_precondition_required%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponsePreconditionRequired">ResponsePreconditionRequired</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_processing?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_processing?</strong>
+
+        <a class="method-permalink" href="#response_processing%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseProcessing">ResponseProcessing</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_proxy_authentication_required?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_proxy_authentication_required?</strong>
+
+        <a class="method-permalink" href="#response_proxy_authentication_required%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseProxyAuthenticationRequired">ResponseProxyAuthenticationRequired</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_request_entity_too_large?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_request_entity_too_large?</strong>
+
+        <a class="method-permalink" href="#response_request_entity_too_large%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseRequestEntityTooLarge">ResponseRequestEntityTooLarge</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_request_header_fields_too_large?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_request_header_fields_too_large?</strong>
+
+        <a class="method-permalink" href="#response_request_header_fields_too_large%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseRequestHeaderFieldsTooLarge">ResponseRequestHeaderFieldsTooLarge</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_request_timeout?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_request_timeout?</strong>
+
+        <a class="method-permalink" href="#response_request_timeout%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseRequestTimeout">ResponseRequestTimeout</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_request_uri_too_long?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_request_uri_too_long?</strong>
+
+        <a class="method-permalink" href="#response_request_uri_too_long%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseRequestUriTooLong">ResponseRequestUriTooLong</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_requested_range_not_satisfiable?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_requested_range_not_satisfiable?</strong>
+
+        <a class="method-permalink" href="#response_requested_range_not_satisfiable%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseRequestedRangeNotSatisfiable">ResponseRequestedRangeNotSatisfiable</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_reset_content?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_reset_content?</strong>
+
+        <a class="method-permalink" href="#response_reset_content%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseResetContent">ResponseResetContent</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_see_other?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_see_other?</strong>
+
+        <a class="method-permalink" href="#response_see_other%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseSeeOther">ResponseSeeOther</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_service_unavailable?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_service_unavailable?</strong>
+
+        <a class="method-permalink" href="#response_service_unavailable%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseServiceUnavailable">ResponseServiceUnavailable</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_switch_proxy?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_switch_proxy?</strong>
+
+        <a class="method-permalink" href="#response_switch_proxy%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseSwitchProxy">ResponseSwitchProxy</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_switching_protocols?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_switching_protocols?</strong>
+
+        <a class="method-permalink" href="#response_switching_protocols%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseSwitchingProtocols">ResponseSwitchingProtocols</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_temporary_redirect?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_temporary_redirect?</strong>
+
+        <a class="method-permalink" href="#response_temporary_redirect%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseTemporaryRedirect">ResponseTemporaryRedirect</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_too_many_requests?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_too_many_requests?</strong>
+
+        <a class="method-permalink" href="#response_too_many_requests%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseTooManyRequests">ResponseTooManyRequests</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_unauthorized?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_unauthorized?</strong>
+
+        <a class="method-permalink" href="#response_unauthorized%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseUnauthorized">ResponseUnauthorized</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_unavailable_for_legal_reasons?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_unavailable_for_legal_reasons?</strong>
+
+        <a class="method-permalink" href="#response_unavailable_for_legal_reasons%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseUnavailableForLegalReasons">ResponseUnavailableForLegalReasons</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_unprocessable_entity?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_unprocessable_entity?</strong>
+
+        <a class="method-permalink" href="#response_unprocessable_entity%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseUnprocessableEntity">ResponseUnprocessableEntity</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_unsupported_media_type?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_unsupported_media_type?</strong>
+
+        <a class="method-permalink" href="#response_unsupported_media_type%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseUnsupportedMediaType">ResponseUnsupportedMediaType</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_upgrade_required?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_upgrade_required?</strong>
+
+        <a class="method-permalink" href="#response_upgrade_required%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseUpgradeRequired">ResponseUpgradeRequired</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_use_proxy?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_use_proxy?</strong>
+
+        <a class="method-permalink" href="#response_use_proxy%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseUseProxy">ResponseUseProxy</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="response_variant_also_negotiates?-instance-method">
+      <div class="signature">
+        
+        def <strong>response_variant_also_negotiates?</strong>
+
+        <a class="method-permalink" href="#response_variant_also_negotiates%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/HTTPClient/ResponseCode.html#ResponseVariantAlsoNegotiates">ResponseVariantAlsoNegotiates</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

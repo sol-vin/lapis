@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::ClassRegistry::Entry - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Godot::<wbr>ClassRegistry::<wbr>Entry
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Godot/ClassRegistry/Entry.html">Godot::ClassRegistry::Entry</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/macros.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28class_name%3AString%2Cparent_name%3AString%2Ccreate_proc%3APointer%28Void%29-%3EObject%2Cis_tool%3ABool%3Dfalse%2Chas_ready%3ABool%3Dfalse%2Chas_process%3ABool%3Dfalse%2Chas_physics_process%3ABool%3Dfalse%2Chas_enter_tree%3ABool%3Dfalse%2Chas_exit_tree%3ABool%3Dfalse%2Chas_input%3ABool%3Dfalse%2Chas_unhandled_input%3ABool%3Dfalse%2Chas_unhandled_key_input%3ABool%3Dfalse%2Chas_shortcut_input%3ABool%3Dfalse%2Chas_gui_input%3ABool%3Dfalse%2Cproperties%3AArray%28PropertyInfo%29%3D%5B%5DofPropertyInfo%2Csignals%3AArray%28SignalInfo%29%3D%5B%5DofSignalInfo%2Cicon_path%3AString%3D%22%22%2Cis_abstract%3ABool%3Dfalse%2Crpc_methods%3AArray%28NamedTuple%28name%3AString%2Crpc_mode%3AInt32%2Ctransfer_mode%3AInt32%2Ccall_local%3ABool%2Cchannel%3AInt32%29%29%3D%5B%5DofNamedTuple%28name%3AString%2Crpc_mode%3AInt32%2Ctransfer_mode%3AInt32%2Ccall_local%3ABool%2Cchannel%3AInt32%29%2Chas_virtual_proc%3AString-%3EBool%7CNil%3Dnil%2Cconstants%3AArray%28ConstantInfo%29%3D%5B%5DofConstantInfo%2Cmethods%3AArray%28String%29%3D%5B%5DofString%2Cscript_path%3AString%3D%22%22%2Cis_autoload%3ABool%3Dfalse%2Cautoload_name%3AString%3D%22%22%2Cautoload_singleton%3ABool%3Dtrue%2Cautoload_mount_tree%3ABool%3Dtrue%2Cset_autoload_proc%3AObject%7CNil-%3EVoid%7CNil%3Dnil%2Cinit_proc%3A-%3EVoid%7CNil%3Dnil%2Cdeinit_proc%3A-%3EVoid%7CNil%3Dnil%29-class-method" class="signature"><strong>.new</strong>(class_name : String, parent_name : String, create_proc : Pointer(Void) -> Object, is_tool : Bool = <span class="n">false</span>, has_ready : Bool = <span class="n">false</span>, has_process : Bool = <span class="n">false</span>, has_physics_process : Bool = <span class="n">false</span>, has_enter_tree : Bool = <span class="n">false</span>, has_exit_tree : Bool = <span class="n">false</span>, has_input : Bool = <span class="n">false</span>, has_unhandled_input : Bool = <span class="n">false</span>, has_unhandled_key_input : Bool = <span class="n">false</span>, has_shortcut_input : Bool = <span class="n">false</span>, has_gui_input : Bool = <span class="n">false</span>, properties : Array(PropertyInfo) = <span class="o">[]</span> <span class="k">of</span> <span class="t">PropertyInfo</span>, signals : Array(SignalInfo) = <span class="o">[]</span> <span class="k">of</span> <span class="t">SignalInfo</span>, icon_path : String = <span class="s">&quot;&quot;</span>, is_abstract : Bool = <span class="n">false</span>, rpc_methods : Array(NamedTuple(name: String, rpc_mode: Int32, transfer_mode: Int32, call_local: Bool, channel: Int32)) = <span class="o">[]</span> <span class="k">of</span> <span class="t">NamedTuple</span>(name: <span class="t">String</span>, rpc_mode: <span class="t">Int32</span>, transfer_mode: <span class="t">Int32</span>, call_local: <span class="t">Bool</span>, channel: <span class="t">Int32</span>), has_virtual_proc : String -> Bool | Nil = <span class="n">nil</span>, constants : Array(ConstantInfo) = <span class="o">[]</span> <span class="k">of</span> <span class="t">ConstantInfo</span>, methods : Array(String) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, script_path : String = <span class="s">&quot;&quot;</span>, is_autoload : Bool = <span class="n">false</span>, autoload_name : String = <span class="s">&quot;&quot;</span>, autoload_singleton : Bool = <span class="n">true</span>, autoload_mount_tree : Bool = <span class="n">true</span>, set_autoload_proc : Object | Nil -> Void | Nil = <span class="n">nil</span>, init_proc :  -> Void | Nil = <span class="n">nil</span>, deinit_proc :  -> Void | Nil = <span class="n">nil</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#autoload_mount_tree%3ABool-instance-method" class="signature"><strong>#autoload_mount_tree</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#autoload_mount_tree%3D%28autoload_mount_tree%3ABool%29-instance-method" class="signature"><strong>#autoload_mount_tree=</strong>(autoload_mount_tree : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#autoload_name%3AString-instance-method" class="signature"><strong>#autoload_name</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#autoload_name%3D%28autoload_name%3AString%29-instance-method" class="signature"><strong>#autoload_name=</strong>(autoload_name : String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#autoload_singleton%3ABool-instance-method" class="signature"><strong>#autoload_singleton</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#autoload_singleton%3D%28autoload_singleton%3ABool%29-instance-method" class="signature"><strong>#autoload_singleton=</strong>(autoload_singleton : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#class_name%3AString-instance-method" class="signature"><strong>#class_name</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#constants%3AArray%28ConstantInfo%29-instance-method" class="signature"><strong>#constants</strong> : Array(ConstantInfo)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#constants%3D%28constants%3AArray%28ConstantInfo%29%29-instance-method" class="signature"><strong>#constants=</strong>(constants : Array(ConstantInfo))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#create_proc%3APointer%28Void%29-%3EObject-instance-method" class="signature"><strong>#create_proc</strong> : Pointer(Void) -> Object</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#deinit_proc%3A-%3EVoid%7CNil-instance-method" class="signature"><strong>#deinit_proc</strong> :  -> Void | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#deinit_proc%3D%28deinit_proc%3A-%3EVoid%7CNil%29-instance-method" class="signature"><strong>#deinit_proc=</strong>(deinit_proc :  -> Void | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_enter_tree%3ABool-instance-method" class="signature"><strong>#has_enter_tree</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_enter_tree%3D%28has_enter_tree%3ABool%29-instance-method" class="signature"><strong>#has_enter_tree=</strong>(has_enter_tree : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_exit_tree%3ABool-instance-method" class="signature"><strong>#has_exit_tree</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_exit_tree%3D%28has_exit_tree%3ABool%29-instance-method" class="signature"><strong>#has_exit_tree=</strong>(has_exit_tree : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_gui_input%3ABool-instance-method" class="signature"><strong>#has_gui_input</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_gui_input%3D%28has_gui_input%3ABool%29-instance-method" class="signature"><strong>#has_gui_input=</strong>(has_gui_input : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_input%3ABool-instance-method" class="signature"><strong>#has_input</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_input%3D%28has_input%3ABool%29-instance-method" class="signature"><strong>#has_input=</strong>(has_input : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_physics_process%3ABool-instance-method" class="signature"><strong>#has_physics_process</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_physics_process%3D%28has_physics_process%3ABool%29-instance-method" class="signature"><strong>#has_physics_process=</strong>(has_physics_process : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_process%3ABool-instance-method" class="signature"><strong>#has_process</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_process%3D%28has_process%3ABool%29-instance-method" class="signature"><strong>#has_process=</strong>(has_process : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_ready%3ABool-instance-method" class="signature"><strong>#has_ready</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_ready%3D%28has_ready%3ABool%29-instance-method" class="signature"><strong>#has_ready=</strong>(has_ready : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_shortcut_input%3ABool-instance-method" class="signature"><strong>#has_shortcut_input</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_shortcut_input%3D%28has_shortcut_input%3ABool%29-instance-method" class="signature"><strong>#has_shortcut_input=</strong>(has_shortcut_input : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_unhandled_input%3ABool-instance-method" class="signature"><strong>#has_unhandled_input</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_unhandled_input%3D%28has_unhandled_input%3ABool%29-instance-method" class="signature"><strong>#has_unhandled_input=</strong>(has_unhandled_input : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_unhandled_key_input%3ABool-instance-method" class="signature"><strong>#has_unhandled_key_input</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_unhandled_key_input%3D%28has_unhandled_key_input%3ABool%29-instance-method" class="signature"><strong>#has_unhandled_key_input=</strong>(has_unhandled_key_input : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_virtual_method%3F%28name%3AString%29%3ABool-instance-method" class="signature"><strong>#has_virtual_method?</strong>(name : String) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_virtual_proc%3AString-%3EBool%7CNil-instance-method" class="signature"><strong>#has_virtual_proc</strong> : String -> Bool | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_virtual_proc%3D%28has_virtual_proc%3AString-%3EBool%7CNil%29-instance-method" class="signature"><strong>#has_virtual_proc=</strong>(has_virtual_proc : String -> Bool | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#icon_path%3AString-instance-method" class="signature"><strong>#icon_path</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#icon_path%3D%28icon_path%3AString%29-instance-method" class="signature"><strong>#icon_path=</strong>(icon_path : String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#init_proc%3A-%3EVoid%7CNil-instance-method" class="signature"><strong>#init_proc</strong> :  -> Void | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#init_proc%3D%28init_proc%3A-%3EVoid%7CNil%29-instance-method" class="signature"><strong>#init_proc=</strong>(init_proc :  -> Void | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_abstract%3ABool-instance-method" class="signature"><strong>#is_abstract</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_abstract%3D%28is_abstract%3ABool%29-instance-method" class="signature"><strong>#is_abstract=</strong>(is_abstract : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_autoload%3ABool-instance-method" class="signature"><strong>#is_autoload</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_autoload%3D%28is_autoload%3ABool%29-instance-method" class="signature"><strong>#is_autoload=</strong>(is_autoload : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_tool%3ABool-instance-method" class="signature"><strong>#is_tool</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_tool%3D%28is_tool%3ABool%29-instance-method" class="signature"><strong>#is_tool=</strong>(is_tool : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#methods%3AArray%28String%29-instance-method" class="signature"><strong>#methods</strong> : Array(String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#methods%3D%28methods%3AArray%28String%29%29-instance-method" class="signature"><strong>#methods=</strong>(methods : Array(String))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#parent_name%3AString-instance-method" class="signature"><strong>#parent_name</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#properties%3AArray%28PropertyInfo%29-instance-method" class="signature"><strong>#properties</strong> : Array(PropertyInfo)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#properties%3D%28properties%3AArray%28PropertyInfo%29%29-instance-method" class="signature"><strong>#properties=</strong>(properties : Array(PropertyInfo))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#rpc_methods%3AArray%28NamedTuple%28name%3AString%2Crpc_mode%3AInt32%2Ctransfer_mode%3AInt32%2Ccall_local%3ABool%2Cchannel%3AInt32%29%29-instance-method" class="signature"><strong>#rpc_methods</strong> : Array(NamedTuple(name: String, rpc_mode: Int32, transfer_mode: Int32, call_local: Bool, channel: Int32))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#rpc_methods%3D%28rpc_methods%3AArray%28NamedTuple%28name%3AString%2Crpc_mode%3AInt32%2Ctransfer_mode%3AInt32%2Ccall_local%3ABool%2Cchannel%3AInt32%29%29%29-instance-method" class="signature"><strong>#rpc_methods=</strong>(rpc_methods : Array(NamedTuple(name: String, rpc_mode: Int32, transfer_mode: Int32, call_local: Bool, channel: Int32)))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#script_path%3AString-instance-method" class="signature"><strong>#script_path</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#script_path%3D%28script_path%3AString%29-instance-method" class="signature"><strong>#script_path=</strong>(script_path : String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_autoload_proc%3AObject%7CNil-%3EVoid%7CNil-instance-method" class="signature"><strong>#set_autoload_proc</strong> : Object | Nil -> Void | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_autoload_proc%3D%28set_autoload_proc%3AObject%7CNil-%3EVoid%7CNil%29-instance-method" class="signature"><strong>#set_autoload_proc=</strong>(set_autoload_proc : Object | Nil -> Void | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#signals%3AArray%28SignalInfo%29-instance-method" class="signature"><strong>#signals</strong> : Array(SignalInfo)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#signals%3D%28signals%3AArray%28SignalInfo%29%29-instance-method" class="signature"><strong>#signals=</strong>(signals : Array(SignalInfo))</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(class_name:String,parent_name:String,create_proc:Pointer(Void)-&gt;Object,is_tool:Bool=false,has_ready:Bool=false,has_process:Bool=false,has_physics_process:Bool=false,has_enter_tree:Bool=false,has_exit_tree:Bool=false,has_input:Bool=false,has_unhandled_input:Bool=false,has_unhandled_key_input:Bool=false,has_shortcut_input:Bool=false,has_gui_input:Bool=false,properties:Array(PropertyInfo)=[]ofPropertyInfo,signals:Array(SignalInfo)=[]ofSignalInfo,icon_path:String=&quot;&quot;,is_abstract:Bool=false,rpc_methods:Array(NamedTuple(name:String,rpc_mode:Int32,transfer_mode:Int32,call_local:Bool,channel:Int32))=[]ofNamedTuple(name:String,rpc_mode:Int32,transfer_mode:Int32,call_local:Bool,channel:Int32),has_virtual_proc:String-&gt;Bool|Nil=nil,constants:Array(ConstantInfo)=[]ofConstantInfo,methods:Array(String)=[]ofString,script_path:String=&quot;&quot;,is_autoload:Bool=false,autoload_name:String=&quot;&quot;,autoload_singleton:Bool=true,autoload_mount_tree:Bool=true,set_autoload_proc:Object|Nil-&gt;Void|Nil=nil,init_proc:-&gt;Void|Nil=nil,deinit_proc:-&gt;Void|Nil=nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(class_name : <a href="../../String.html">String</a>, parent_name : <a href="../../String.html">String</a>, create_proc : Pointer(Void) -> <a href="../../Godot/Object.html">Object</a>, is_tool : Bool = <span class="n">false</span>, has_ready : Bool = <span class="n">false</span>, has_process : Bool = <span class="n">false</span>, has_physics_process : Bool = <span class="n">false</span>, has_enter_tree : Bool = <span class="n">false</span>, has_exit_tree : Bool = <span class="n">false</span>, has_input : Bool = <span class="n">false</span>, has_unhandled_input : Bool = <span class="n">false</span>, has_unhandled_key_input : Bool = <span class="n">false</span>, has_shortcut_input : Bool = <span class="n">false</span>, has_gui_input : Bool = <span class="n">false</span>, properties : <a href="../../Array.html">Array</a>(<a href="../../Godot/PropertyInfo.html">PropertyInfo</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">PropertyInfo</span>, signals : <a href="../../Array.html">Array</a>(<a href="../../Godot/SignalInfo.html">SignalInfo</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">SignalInfo</span>, icon_path : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>, is_abstract : Bool = <span class="n">false</span>, rpc_methods : <a href="../../Array.html">Array</a>(NamedTuple(name: <a href="../../String.html">String</a>, rpc_mode: Int32, transfer_mode: Int32, call_local: Bool, channel: Int32)) = <span class="o">[]</span> <span class="k">of</span> <span class="t">NamedTuple</span>(name: <span class="t">String</span>, rpc_mode: <span class="t">Int32</span>, transfer_mode: <span class="t">Int32</span>, call_local: <span class="t">Bool</span>, channel: <span class="t">Int32</span>), has_virtual_proc : <a href="../../String.html">String</a> -> Bool | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, constants : <a href="../../Array.html">Array</a>(<a href="../../Godot/ConstantInfo.html">ConstantInfo</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">ConstantInfo</span>, methods : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, script_path : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>, is_autoload : Bool = <span class="n">false</span>, autoload_name : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>, autoload_singleton : Bool = <span class="n">true</span>, autoload_mount_tree : Bool = <span class="n">true</span>, set_autoload_proc : <a href="../../Godot/Object.html">Object</a> | <a href="../../Nil.html">Nil</a> -> Void | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, init_proc :  -> Void | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, deinit_proc :  -> Void | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#new%28class_name%3AString%2Cparent_name%3AString%2Ccreate_proc%3APointer%28Void%29-%3EObject%2Cis_tool%3ABool%3Dfalse%2Chas_ready%3ABool%3Dfalse%2Chas_process%3ABool%3Dfalse%2Chas_physics_process%3ABool%3Dfalse%2Chas_enter_tree%3ABool%3Dfalse%2Chas_exit_tree%3ABool%3Dfalse%2Chas_input%3ABool%3Dfalse%2Chas_unhandled_input%3ABool%3Dfalse%2Chas_unhandled_key_input%3ABool%3Dfalse%2Chas_shortcut_input%3ABool%3Dfalse%2Chas_gui_input%3ABool%3Dfalse%2Cproperties%3AArray%28PropertyInfo%29%3D%5B%5DofPropertyInfo%2Csignals%3AArray%28SignalInfo%29%3D%5B%5DofSignalInfo%2Cicon_path%3AString%3D%22%22%2Cis_abstract%3ABool%3Dfalse%2Crpc_methods%3AArray%28NamedTuple%28name%3AString%2Crpc_mode%3AInt32%2Ctransfer_mode%3AInt32%2Ccall_local%3ABool%2Cchannel%3AInt32%29%29%3D%5B%5DofNamedTuple%28name%3AString%2Crpc_mode%3AInt32%2Ctransfer_mode%3AInt32%2Ccall_local%3ABool%2Cchannel%3AInt32%29%2Chas_virtual_proc%3AString-%3EBool%7CNil%3Dnil%2Cconstants%3AArray%28ConstantInfo%29%3D%5B%5DofConstantInfo%2Cmethods%3AArray%28String%29%3D%5B%5DofString%2Cscript_path%3AString%3D%22%22%2Cis_autoload%3ABool%3Dfalse%2Cautoload_name%3AString%3D%22%22%2Cautoload_singleton%3ABool%3Dtrue%2Cautoload_mount_tree%3ABool%3Dtrue%2Cset_autoload_proc%3AObject%7CNil-%3EVoid%7CNil%3Dnil%2Cinit_proc%3A-%3EVoid%7CNil%3Dnil%2Cdeinit_proc%3A-%3EVoid%7CNil%3Dnil%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="autoload_mount_tree:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>autoload_mount_tree</strong> : Bool
+
+        <a class="method-permalink" href="#autoload_mount_tree%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="autoload_mount_tree=(autoload_mount_tree:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>autoload_mount_tree=</strong>(autoload_mount_tree : Bool)
+
+        <a class="method-permalink" href="#autoload_mount_tree%3D%28autoload_mount_tree%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="autoload_name:String-instance-method">
+      <div class="signature">
+        
+        def <strong>autoload_name</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#autoload_name%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="autoload_name=(autoload_name:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>autoload_name=</strong>(autoload_name : <a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#autoload_name%3D%28autoload_name%3AString%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="autoload_singleton:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>autoload_singleton</strong> : Bool
+
+        <a class="method-permalink" href="#autoload_singleton%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="autoload_singleton=(autoload_singleton:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>autoload_singleton=</strong>(autoload_singleton : Bool)
+
+        <a class="method-permalink" href="#autoload_singleton%3D%28autoload_singleton%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="class_name:String-instance-method">
+      <div class="signature">
+        
+        def <strong>class_name</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#class_name%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="constants:Array(ConstantInfo)-instance-method">
+      <div class="signature">
+        
+        def <strong>constants</strong> : <a href="../../Array.html">Array</a>(<a href="../../Godot/ConstantInfo.html">ConstantInfo</a>)
+
+        <a class="method-permalink" href="#constants%3AArray%28ConstantInfo%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="constants=(constants:Array(ConstantInfo))-instance-method">
+      <div class="signature">
+        
+        def <strong>constants=</strong>(constants : <a href="../../Array.html">Array</a>(<a href="../../Godot/ConstantInfo.html">ConstantInfo</a>))
+
+        <a class="method-permalink" href="#constants%3D%28constants%3AArray%28ConstantInfo%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="create_proc:Pointer(Void)-&gt;Object-instance-method">
+      <div class="signature">
+        
+        def <strong>create_proc</strong> : Pointer(Void) -> <a href="../../Godot/Object.html">Object</a>
+
+        <a class="method-permalink" href="#create_proc%3APointer%28Void%29-%3EObject-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="deinit_proc:-&gt;Void|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>deinit_proc</strong> :  -> Void | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#deinit_proc%3A-%3EVoid%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="deinit_proc=(deinit_proc:-&gt;Void|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>deinit_proc=</strong>(deinit_proc :  -> Void | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#deinit_proc%3D%28deinit_proc%3A-%3EVoid%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_enter_tree:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_enter_tree</strong> : Bool
+
+        <a class="method-permalink" href="#has_enter_tree%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_enter_tree=(has_enter_tree:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>has_enter_tree=</strong>(has_enter_tree : Bool)
+
+        <a class="method-permalink" href="#has_enter_tree%3D%28has_enter_tree%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_exit_tree:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_exit_tree</strong> : Bool
+
+        <a class="method-permalink" href="#has_exit_tree%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_exit_tree=(has_exit_tree:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>has_exit_tree=</strong>(has_exit_tree : Bool)
+
+        <a class="method-permalink" href="#has_exit_tree%3D%28has_exit_tree%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_gui_input:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_gui_input</strong> : Bool
+
+        <a class="method-permalink" href="#has_gui_input%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_gui_input=(has_gui_input:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>has_gui_input=</strong>(has_gui_input : Bool)
+
+        <a class="method-permalink" href="#has_gui_input%3D%28has_gui_input%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_input:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_input</strong> : Bool
+
+        <a class="method-permalink" href="#has_input%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_input=(has_input:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>has_input=</strong>(has_input : Bool)
+
+        <a class="method-permalink" href="#has_input%3D%28has_input%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_physics_process:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_physics_process</strong> : Bool
+
+        <a class="method-permalink" href="#has_physics_process%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_physics_process=(has_physics_process:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>has_physics_process=</strong>(has_physics_process : Bool)
+
+        <a class="method-permalink" href="#has_physics_process%3D%28has_physics_process%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_process:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_process</strong> : Bool
+
+        <a class="method-permalink" href="#has_process%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_process=(has_process:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>has_process=</strong>(has_process : Bool)
+
+        <a class="method-permalink" href="#has_process%3D%28has_process%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_ready:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_ready</strong> : Bool
+
+        <a class="method-permalink" href="#has_ready%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_ready=(has_ready:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>has_ready=</strong>(has_ready : Bool)
+
+        <a class="method-permalink" href="#has_ready%3D%28has_ready%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_shortcut_input:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_shortcut_input</strong> : Bool
+
+        <a class="method-permalink" href="#has_shortcut_input%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_shortcut_input=(has_shortcut_input:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>has_shortcut_input=</strong>(has_shortcut_input : Bool)
+
+        <a class="method-permalink" href="#has_shortcut_input%3D%28has_shortcut_input%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_unhandled_input:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_unhandled_input</strong> : Bool
+
+        <a class="method-permalink" href="#has_unhandled_input%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_unhandled_input=(has_unhandled_input:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>has_unhandled_input=</strong>(has_unhandled_input : Bool)
+
+        <a class="method-permalink" href="#has_unhandled_input%3D%28has_unhandled_input%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_unhandled_key_input:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_unhandled_key_input</strong> : Bool
+
+        <a class="method-permalink" href="#has_unhandled_key_input%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_unhandled_key_input=(has_unhandled_key_input:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>has_unhandled_key_input=</strong>(has_unhandled_key_input : Bool)
+
+        <a class="method-permalink" href="#has_unhandled_key_input%3D%28has_unhandled_key_input%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_virtual_method?(name:String):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_virtual_method?</strong>(name : <a href="../../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#has_virtual_method%3F%28name%3AString%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_virtual_proc:String-&gt;Bool|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>has_virtual_proc</strong> : <a href="../../String.html">String</a> -> Bool | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#has_virtual_proc%3AString-%3EBool%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_virtual_proc=(has_virtual_proc:String-&gt;Bool|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>has_virtual_proc=</strong>(has_virtual_proc : <a href="../../String.html">String</a> -> Bool | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#has_virtual_proc%3D%28has_virtual_proc%3AString-%3EBool%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="icon_path:String-instance-method">
+      <div class="signature">
+        
+        def <strong>icon_path</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#icon_path%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="icon_path=(icon_path:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>icon_path=</strong>(icon_path : <a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#icon_path%3D%28icon_path%3AString%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="init_proc:-&gt;Void|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>init_proc</strong> :  -> Void | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#init_proc%3A-%3EVoid%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="init_proc=(init_proc:-&gt;Void|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>init_proc=</strong>(init_proc :  -> Void | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#init_proc%3D%28init_proc%3A-%3EVoid%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_abstract:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_abstract</strong> : Bool
+
+        <a class="method-permalink" href="#is_abstract%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_abstract=(is_abstract:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>is_abstract=</strong>(is_abstract : Bool)
+
+        <a class="method-permalink" href="#is_abstract%3D%28is_abstract%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_autoload:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_autoload</strong> : Bool
+
+        <a class="method-permalink" href="#is_autoload%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_autoload=(is_autoload:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>is_autoload=</strong>(is_autoload : Bool)
+
+        <a class="method-permalink" href="#is_autoload%3D%28is_autoload%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_tool:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_tool</strong> : Bool
+
+        <a class="method-permalink" href="#is_tool%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_tool=(is_tool:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>is_tool=</strong>(is_tool : Bool)
+
+        <a class="method-permalink" href="#is_tool%3D%28is_tool%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="methods:Array(String)-instance-method">
+      <div class="signature">
+        
+        def <strong>methods</strong> : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#methods%3AArray%28String%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="methods=(methods:Array(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>methods=</strong>(methods : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>))
+
+        <a class="method-permalink" href="#methods%3D%28methods%3AArray%28String%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="parent_name:String-instance-method">
+      <div class="signature">
+        
+        def <strong>parent_name</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#parent_name%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="properties:Array(PropertyInfo)-instance-method">
+      <div class="signature">
+        
+        def <strong>properties</strong> : <a href="../../Array.html">Array</a>(<a href="../../Godot/PropertyInfo.html">PropertyInfo</a>)
+
+        <a class="method-permalink" href="#properties%3AArray%28PropertyInfo%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="properties=(properties:Array(PropertyInfo))-instance-method">
+      <div class="signature">
+        
+        def <strong>properties=</strong>(properties : <a href="../../Array.html">Array</a>(<a href="../../Godot/PropertyInfo.html">PropertyInfo</a>))
+
+        <a class="method-permalink" href="#properties%3D%28properties%3AArray%28PropertyInfo%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="rpc_methods:Array(NamedTuple(name:String,rpc_mode:Int32,transfer_mode:Int32,call_local:Bool,channel:Int32))-instance-method">
+      <div class="signature">
+        
+        def <strong>rpc_methods</strong> : <a href="../../Array.html">Array</a>(NamedTuple(name: <a href="../../String.html">String</a>, rpc_mode: Int32, transfer_mode: Int32, call_local: Bool, channel: Int32))
+
+        <a class="method-permalink" href="#rpc_methods%3AArray%28NamedTuple%28name%3AString%2Crpc_mode%3AInt32%2Ctransfer_mode%3AInt32%2Ccall_local%3ABool%2Cchannel%3AInt32%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="rpc_methods=(rpc_methods:Array(NamedTuple(name:String,rpc_mode:Int32,transfer_mode:Int32,call_local:Bool,channel:Int32)))-instance-method">
+      <div class="signature">
+        
+        def <strong>rpc_methods=</strong>(rpc_methods : <a href="../../Array.html">Array</a>(NamedTuple(name: <a href="../../String.html">String</a>, rpc_mode: Int32, transfer_mode: Int32, call_local: Bool, channel: Int32)))
+
+        <a class="method-permalink" href="#rpc_methods%3D%28rpc_methods%3AArray%28NamedTuple%28name%3AString%2Crpc_mode%3AInt32%2Ctransfer_mode%3AInt32%2Ccall_local%3ABool%2Cchannel%3AInt32%29%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="script_path:String-instance-method">
+      <div class="signature">
+        
+        def <strong>script_path</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#script_path%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="script_path=(script_path:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>script_path=</strong>(script_path : <a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#script_path%3D%28script_path%3AString%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_autoload_proc:Object|Nil-&gt;Void|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>set_autoload_proc</strong> : <a href="../../Godot/Object.html">Object</a> | <a href="../../Nil.html">Nil</a> -> Void | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#set_autoload_proc%3AObject%7CNil-%3EVoid%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_autoload_proc=(set_autoload_proc:Object|Nil-&gt;Void|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>set_autoload_proc=</strong>(set_autoload_proc : <a href="../../Godot/Object.html">Object</a> | <a href="../../Nil.html">Nil</a> -> Void | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#set_autoload_proc%3D%28set_autoload_proc%3AObject%7CNil-%3EVoid%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="signals:Array(SignalInfo)-instance-method">
+      <div class="signature">
+        
+        def <strong>signals</strong> : <a href="../../Array.html">Array</a>(<a href="../../Godot/SignalInfo.html">SignalInfo</a>)
+
+        <a class="method-permalink" href="#signals%3AArray%28SignalInfo%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="signals=(signals:Array(SignalInfo))-instance-method">
+      <div class="signature">
+        
+        def <strong>signals=</strong>(signals : <a href="../../Array.html">Array</a>(<a href="../../Godot/SignalInfo.html">SignalInfo</a>))
+
+        <a class="method-permalink" href="#signals%3D%28signals%3AArray%28SignalInfo%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

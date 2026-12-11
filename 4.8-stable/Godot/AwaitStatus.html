@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::AwaitStatus(T) - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    struct
+  </span> Godot::<wbr>AwaitStatus(T)
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../Godot/AwaitStatus.html">Godot::AwaitStatus(T)</a></li><li class="superclass">Struct</li><li class="superclass">Value</li><li class="superclass"><a href="../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Zero-allocation status wrapper carrying completion state and optional unboxed value.
+Provides <code><a href="../Godot/AwaitStatus.html#completed%3F%3ABool-instance-method">.completed?</a></code>, <code><a href="../Godot/AwaitStatus.html#timed_out%3F%3ABool-instance-method">.timed_out?</a></code>, <code><a href="../Godot/AwaitStatus.html#freed%3F%3ABool-instance-method">.freed?</a></code>, <code><a href="../Godot/AwaitStatus.html#disposed%3F%3ABool-instance-method">.disposed?</a></code>, <code><a href="../Godot/AwaitStatus.html#ok%3F%3ABool-instance-method">.ok?</a></code>, <code><a href="../Godot/AwaitStatus.html#status%3AAwaitState-instance-method">.status</a></code>, <code><a href="../Godot/AwaitStatus.html#value%3AT%7CNil-instance-method">.value</a></code>, <code><a href="../Godot/AwaitStatus.html#value%21%3AT-instance-method">.value!</a></code>, <code><a href="../Godot/AwaitStatus.html#value%3F%3AT%7CNil-instance-method">.value?</a></code>,
+and delegates element access and methods to the underlying value.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/signals/subscription.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#completed%28value%3AT%7CNil%3Dnil%29%3Aself-class-method" class="signature"><strong>.completed</strong>(value : T | Nil = <span class="n">nil</span>) : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Factory constructors</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#disposed%28instance_id%3AUInt64%3D0_u64%29%3Aself-class-method" class="signature"><strong>.disposed</strong>(instance_id : UInt64 = <span class="n">0_u64</span>) : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#freed%28instance_id%3AUInt64%3D0_u64%29%3Aself-class-method" class="signature"><strong>.freed</strong>(instance_id : UInt64 = <span class="n">0_u64</span>) : <span class="k">self</span></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28status%3AAwaitState%2Cvalue%3AT%7CNil%3Dnil%2Cinstance_id%3AUInt64%3D0_u64%29-class-method" class="signature"><strong>.new</strong>(status : AwaitState, value : T | Nil = <span class="n">nil</span>, instance_id : UInt64 = <span class="n">0_u64</span>)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#timed_out%3Aself-class-method" class="signature"><strong>.timed_out</strong> : <span class="k">self</span></a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+  <h2>
+    <a id="macro-summary" class="anchor" href="#macro-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Macro Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#method_missing%28call%29-macro" class="signature"><strong>method_missing</strong>(call)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3AAwaitState%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : AwaitState) : Bool</a>
+        
+          <div class="summary"><p>Equality comparisons for state, symbols, and values</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3ASymbol%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : Symbol) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3AT%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : T) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%5B%5D%28index%3AInt%29-instance-method" class="signature"><strong>#[]</strong>(index : Int)</a>
+        
+          <div class="summary"><p>Index delegation for Tuple / Array destructuring: Allows <code>a, b = status</code> when T is an Indexable or Tuple!</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#completed%3F%3ABool-instance-method" class="signature"><strong>#completed?</strong> : Bool</a>
+        
+          <div class="summary"><p>Returns true if the operation completed successfully without timing out or being freed.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#disposed%3F%3ABool-instance-method" class="signature"><strong>#disposed?</strong> : Bool</a>
+        
+          <div class="summary"><p>Alias to <code><a href="../Godot/AwaitStatus.html#freed%3F%3ABool-instance-method">#freed?</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#freed%3F%3ABool-instance-method" class="signature"><strong>#freed?</strong> : Bool</a>
+        
+          <div class="summary"><p>Returns true if the target object was freed/disposed before or during the wait.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#instance_id%3AUInt64-instance-method" class="signature"><strong>#instance_id</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ok%3F%3ABool-instance-method" class="signature"><strong>#ok?</strong> : Bool</a>
+        
+          <div class="summary"><p>Alias to <code><a href="../Godot/AwaitStatus.html#completed%3F%3ABool-instance-method">#completed?</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#status%3AAwaitState-instance-method" class="signature"><strong>#status</strong> : AwaitState</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#timed_out%3F%3ABool-instance-method" class="signature"><strong>#timed_out?</strong> : Bool</a>
+        
+          <div class="summary"><p>Returns true if the operation timed out.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_s%28io%3AIO%29%3AVoid-instance-method" class="signature"><strong>#to_s</strong>(io : IO) : Void</a>
+        
+          <div class="summary"><p>Same as <code>#inspect(io)</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#value%3AT%7CNil-instance-method" class="signature"><strong>#value</strong> : T | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#value%21%3AT-instance-method" class="signature"><strong>#value!</strong> : T</a>
+        
+          <div class="summary"><p>Returns the unwrapped value of type T if completed, or raises <code><a href="../Godot/DisposedObjectError.html">Godot::DisposedObjectError</a></code> if freed or <code><a href="../Godot/TimeoutError.html">Godot::TimeoutError</a></code> if timed out.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#value%3F%3AT%7CNil-instance-method" class="signature"><strong>#value?</strong> : T | Nil</a>
+        
+          <div class="summary"><p>Returns the value if completed, or nil if timed out or freed.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="completed(value:T|Nil=nil):self-class-method">
+      <div class="signature">
+        
+        def self.<strong>completed</strong>(value : T | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#completed%28value%3AT%7CNil%3Dnil%29%3Aself-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Factory constructors</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="disposed(instance_id:UInt64=0_u64):self-class-method">
+      <div class="signature">
+        
+        def self.<strong>disposed</strong>(instance_id : UInt64 = <span class="n">0_u64</span>) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#disposed%28instance_id%3AUInt64%3D0_u64%29%3Aself-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="freed(instance_id:UInt64=0_u64):self-class-method">
+      <div class="signature">
+        
+        def self.<strong>freed</strong>(instance_id : UInt64 = <span class="n">0_u64</span>) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#freed%28instance_id%3AUInt64%3D0_u64%29%3Aself-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(status:AwaitState,value:T|Nil=nil,instance_id:UInt64=0_u64)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(status : <a href="../Godot/AwaitState.html">AwaitState</a>, value : T | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, instance_id : UInt64 = <span class="n">0_u64</span>)
+
+        <a class="method-permalink" href="#new%28status%3AAwaitState%2Cvalue%3AT%7CNil%3Dnil%2Cinstance_id%3AUInt64%3D0_u64%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="timed_out:self-class-method">
+      <div class="signature">
+        
+        def self.<strong>timed_out</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#timed_out%3Aself-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+  <h2>
+    <a id="macro-detail" class="anchor" href="#macro-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Macro Detail
+  </h2>
+  
+    <div class="entry-detail" id="method_missing(call)-macro">
+      <div class="signature">
+        
+        macro <strong>method_missing</strong>(call)
+
+        <a class="method-permalink" href="#method_missing%28call%29-macro">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="==(other:AwaitState):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : <a href="../Godot/AwaitState.html">AwaitState</a>) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3AAwaitState%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Equality comparisons for state, symbols, and values</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:Symbol):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : Symbol) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3ASymbol%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:T):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : T) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3AT%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="[](index:Int)-instance-method">
+      <div class="signature">
+        
+        def <strong>[]</strong>(index : <a href="../Int.html">Int</a>)
+
+        <a class="method-permalink" href="#%5B%5D%28index%3AInt%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Index delegation for Tuple / Array destructuring:
+Allows <code>a, b = status</code> when T is an Indexable or Tuple!</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="completed?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>completed?</strong> : Bool
+
+        <a class="method-permalink" href="#completed%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if the operation completed successfully without timing out or being freed.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="disposed?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>disposed?</strong> : Bool
+
+        <a class="method-permalink" href="#disposed%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Alias to <code><a href="../Godot/AwaitStatus.html#freed%3F%3ABool-instance-method">#freed?</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="freed?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>freed?</strong> : Bool
+
+        <a class="method-permalink" href="#freed%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if the target object was freed/disposed before or during the wait.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="instance_id:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>instance_id</strong> : UInt64
+
+        <a class="method-permalink" href="#instance_id%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ok?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>ok?</strong> : Bool
+
+        <a class="method-permalink" href="#ok%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Alias to <code><a href="../Godot/AwaitStatus.html#completed%3F%3ABool-instance-method">#completed?</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="status:AwaitState-instance-method">
+      <div class="signature">
+        
+        def <strong>status</strong> : <a href="../Godot/AwaitState.html">AwaitState</a>
+
+        <a class="method-permalink" href="#status%3AAwaitState-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="timed_out?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>timed_out?</strong> : Bool
+
+        <a class="method-permalink" href="#timed_out%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if the operation timed out.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_s(io:IO):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>to_s</strong>(io : IO) : Void
+
+        <a class="method-permalink" href="#to_s%28io%3AIO%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from struct Struct
+            </div>
+          
+          <p>Same as <code>#inspect(io)</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="value:T|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>value</strong> : T | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#value%3AT%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="value!:T-instance-method">
+      <div class="signature">
+        
+        def <strong>value!</strong> : T
+
+        <a class="method-permalink" href="#value%21%3AT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the unwrapped value of type T if completed, or raises <code><a href="../Godot/DisposedObjectError.html">Godot::DisposedObjectError</a></code> if freed
+or <code><a href="../Godot/TimeoutError.html">Godot::TimeoutError</a></code> if timed out.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="value?:T|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>value?</strong> : T | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#value%3F%3AT%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the value if completed, or nil if timed out or freed.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,4708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::XRFaceTracker::BlendShapeEntry - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>XRFaceTracker::<wbr>BlendShapeEntry
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/generated/classes/classes_part6.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="FtEyeLookOutRight">
+        <strong>FtEyeLookOutRight</strong> = <code><span class="n">0_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeLookInRight">
+        <strong>FtEyeLookInRight</strong> = <code><span class="n">1_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeLookUpRight">
+        <strong>FtEyeLookUpRight</strong> = <code><span class="n">2_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeLookDownRight">
+        <strong>FtEyeLookDownRight</strong> = <code><span class="n">3_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeLookOutLeft">
+        <strong>FtEyeLookOutLeft</strong> = <code><span class="n">4_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeLookInLeft">
+        <strong>FtEyeLookInLeft</strong> = <code><span class="n">5_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeLookUpLeft">
+        <strong>FtEyeLookUpLeft</strong> = <code><span class="n">6_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeLookDownLeft">
+        <strong>FtEyeLookDownLeft</strong> = <code><span class="n">7_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeClosedRight">
+        <strong>FtEyeClosedRight</strong> = <code><span class="n">8_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeClosedLeft">
+        <strong>FtEyeClosedLeft</strong> = <code><span class="n">9_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeSquintRight">
+        <strong>FtEyeSquintRight</strong> = <code><span class="n">10_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeSquintLeft">
+        <strong>FtEyeSquintLeft</strong> = <code><span class="n">11_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeWideRight">
+        <strong>FtEyeWideRight</strong> = <code><span class="n">12_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeWideLeft">
+        <strong>FtEyeWideLeft</strong> = <code><span class="n">13_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeDilationRight">
+        <strong>FtEyeDilationRight</strong> = <code><span class="n">14_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeDilationLeft">
+        <strong>FtEyeDilationLeft</strong> = <code><span class="n">15_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeConstrictRight">
+        <strong>FtEyeConstrictRight</strong> = <code><span class="n">16_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeConstrictLeft">
+        <strong>FtEyeConstrictLeft</strong> = <code><span class="n">17_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtBrowPinchRight">
+        <strong>FtBrowPinchRight</strong> = <code><span class="n">18_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtBrowPinchLeft">
+        <strong>FtBrowPinchLeft</strong> = <code><span class="n">19_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtBrowLowererRight">
+        <strong>FtBrowLowererRight</strong> = <code><span class="n">20_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtBrowLowererLeft">
+        <strong>FtBrowLowererLeft</strong> = <code><span class="n">21_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtBrowInnerUpRight">
+        <strong>FtBrowInnerUpRight</strong> = <code><span class="n">22_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtBrowInnerUpLeft">
+        <strong>FtBrowInnerUpLeft</strong> = <code><span class="n">23_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtBrowOuterUpRight">
+        <strong>FtBrowOuterUpRight</strong> = <code><span class="n">24_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtBrowOuterUpLeft">
+        <strong>FtBrowOuterUpLeft</strong> = <code><span class="n">25_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtNoseSneerRight">
+        <strong>FtNoseSneerRight</strong> = <code><span class="n">26_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtNoseSneerLeft">
+        <strong>FtNoseSneerLeft</strong> = <code><span class="n">27_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtNasalDilationRight">
+        <strong>FtNasalDilationRight</strong> = <code><span class="n">28_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtNasalDilationLeft">
+        <strong>FtNasalDilationLeft</strong> = <code><span class="n">29_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtNasalConstrictRight">
+        <strong>FtNasalConstrictRight</strong> = <code><span class="n">30_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtNasalConstrictLeft">
+        <strong>FtNasalConstrictLeft</strong> = <code><span class="n">31_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtCheekSquintRight">
+        <strong>FtCheekSquintRight</strong> = <code><span class="n">32_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtCheekSquintLeft">
+        <strong>FtCheekSquintLeft</strong> = <code><span class="n">33_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtCheekPuffRight">
+        <strong>FtCheekPuffRight</strong> = <code><span class="n">34_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtCheekPuffLeft">
+        <strong>FtCheekPuffLeft</strong> = <code><span class="n">35_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtCheekSuckRight">
+        <strong>FtCheekSuckRight</strong> = <code><span class="n">36_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtCheekSuckLeft">
+        <strong>FtCheekSuckLeft</strong> = <code><span class="n">37_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtJawOpen">
+        <strong>FtJawOpen</strong> = <code><span class="n">38_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthClosed">
+        <strong>FtMouthClosed</strong> = <code><span class="n">39_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtJawRight">
+        <strong>FtJawRight</strong> = <code><span class="n">40_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtJawLeft">
+        <strong>FtJawLeft</strong> = <code><span class="n">41_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtJawForward">
+        <strong>FtJawForward</strong> = <code><span class="n">42_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtJawBackward">
+        <strong>FtJawBackward</strong> = <code><span class="n">43_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtJawClench">
+        <strong>FtJawClench</strong> = <code><span class="n">44_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtJawMandibleRaise">
+        <strong>FtJawMandibleRaise</strong> = <code><span class="n">45_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipSuckUpperRight">
+        <strong>FtLipSuckUpperRight</strong> = <code><span class="n">46_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipSuckUpperLeft">
+        <strong>FtLipSuckUpperLeft</strong> = <code><span class="n">47_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipSuckLowerRight">
+        <strong>FtLipSuckLowerRight</strong> = <code><span class="n">48_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipSuckLowerLeft">
+        <strong>FtLipSuckLowerLeft</strong> = <code><span class="n">49_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipSuckCornerRight">
+        <strong>FtLipSuckCornerRight</strong> = <code><span class="n">50_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipSuckCornerLeft">
+        <strong>FtLipSuckCornerLeft</strong> = <code><span class="n">51_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipFunnelUpperRight">
+        <strong>FtLipFunnelUpperRight</strong> = <code><span class="n">52_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipFunnelUpperLeft">
+        <strong>FtLipFunnelUpperLeft</strong> = <code><span class="n">53_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipFunnelLowerRight">
+        <strong>FtLipFunnelLowerRight</strong> = <code><span class="n">54_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipFunnelLowerLeft">
+        <strong>FtLipFunnelLowerLeft</strong> = <code><span class="n">55_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipPuckerUpperRight">
+        <strong>FtLipPuckerUpperRight</strong> = <code><span class="n">56_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipPuckerUpperLeft">
+        <strong>FtLipPuckerUpperLeft</strong> = <code><span class="n">57_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipPuckerLowerRight">
+        <strong>FtLipPuckerLowerRight</strong> = <code><span class="n">58_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipPuckerLowerLeft">
+        <strong>FtLipPuckerLowerLeft</strong> = <code><span class="n">59_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthUpperUpRight">
+        <strong>FtMouthUpperUpRight</strong> = <code><span class="n">60_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthUpperUpLeft">
+        <strong>FtMouthUpperUpLeft</strong> = <code><span class="n">61_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthLowerDownRight">
+        <strong>FtMouthLowerDownRight</strong> = <code><span class="n">62_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthLowerDownLeft">
+        <strong>FtMouthLowerDownLeft</strong> = <code><span class="n">63_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthUpperDeepenRight">
+        <strong>FtMouthUpperDeepenRight</strong> = <code><span class="n">64_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthUpperDeepenLeft">
+        <strong>FtMouthUpperDeepenLeft</strong> = <code><span class="n">65_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthUpperRight">
+        <strong>FtMouthUpperRight</strong> = <code><span class="n">66_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthUpperLeft">
+        <strong>FtMouthUpperLeft</strong> = <code><span class="n">67_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthLowerRight">
+        <strong>FtMouthLowerRight</strong> = <code><span class="n">68_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthLowerLeft">
+        <strong>FtMouthLowerLeft</strong> = <code><span class="n">69_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthCornerPullRight">
+        <strong>FtMouthCornerPullRight</strong> = <code><span class="n">70_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthCornerPullLeft">
+        <strong>FtMouthCornerPullLeft</strong> = <code><span class="n">71_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthCornerSlantRight">
+        <strong>FtMouthCornerSlantRight</strong> = <code><span class="n">72_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthCornerSlantLeft">
+        <strong>FtMouthCornerSlantLeft</strong> = <code><span class="n">73_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthFrownRight">
+        <strong>FtMouthFrownRight</strong> = <code><span class="n">74_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthFrownLeft">
+        <strong>FtMouthFrownLeft</strong> = <code><span class="n">75_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthStretchRight">
+        <strong>FtMouthStretchRight</strong> = <code><span class="n">76_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthStretchLeft">
+        <strong>FtMouthStretchLeft</strong> = <code><span class="n">77_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthDimpleRight">
+        <strong>FtMouthDimpleRight</strong> = <code><span class="n">78_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthDimpleLeft">
+        <strong>FtMouthDimpleLeft</strong> = <code><span class="n">79_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthRaiserUpper">
+        <strong>FtMouthRaiserUpper</strong> = <code><span class="n">80_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthRaiserLower">
+        <strong>FtMouthRaiserLower</strong> = <code><span class="n">81_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthPressRight">
+        <strong>FtMouthPressRight</strong> = <code><span class="n">82_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthPressLeft">
+        <strong>FtMouthPressLeft</strong> = <code><span class="n">83_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthTightenerRight">
+        <strong>FtMouthTightenerRight</strong> = <code><span class="n">84_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthTightenerLeft">
+        <strong>FtMouthTightenerLeft</strong> = <code><span class="n">85_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtTongueOut">
+        <strong>FtTongueOut</strong> = <code><span class="n">86_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtTongueUp">
+        <strong>FtTongueUp</strong> = <code><span class="n">87_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtTongueDown">
+        <strong>FtTongueDown</strong> = <code><span class="n">88_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtTongueRight">
+        <strong>FtTongueRight</strong> = <code><span class="n">89_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtTongueLeft">
+        <strong>FtTongueLeft</strong> = <code><span class="n">90_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtTongueRoll">
+        <strong>FtTongueRoll</strong> = <code><span class="n">91_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtTongueBlendDown">
+        <strong>FtTongueBlendDown</strong> = <code><span class="n">92_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtTongueCurlUp">
+        <strong>FtTongueCurlUp</strong> = <code><span class="n">93_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtTongueSquish">
+        <strong>FtTongueSquish</strong> = <code><span class="n">94_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtTongueFlat">
+        <strong>FtTongueFlat</strong> = <code><span class="n">95_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtTongueTwistRight">
+        <strong>FtTongueTwistRight</strong> = <code><span class="n">96_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtTongueTwistLeft">
+        <strong>FtTongueTwistLeft</strong> = <code><span class="n">97_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtSoftPalateClose">
+        <strong>FtSoftPalateClose</strong> = <code><span class="n">98_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtThroatSwallow">
+        <strong>FtThroatSwallow</strong> = <code><span class="n">99_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtNeckFlexRight">
+        <strong>FtNeckFlexRight</strong> = <code><span class="n">100_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtNeckFlexLeft">
+        <strong>FtNeckFlexLeft</strong> = <code><span class="n">101_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeClosed">
+        <strong>FtEyeClosed</strong> = <code><span class="n">102_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeWide">
+        <strong>FtEyeWide</strong> = <code><span class="n">103_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeSquint">
+        <strong>FtEyeSquint</strong> = <code><span class="n">104_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeDilation">
+        <strong>FtEyeDilation</strong> = <code><span class="n">105_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtEyeConstrict">
+        <strong>FtEyeConstrict</strong> = <code><span class="n">106_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtBrowDownRight">
+        <strong>FtBrowDownRight</strong> = <code><span class="n">107_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtBrowDownLeft">
+        <strong>FtBrowDownLeft</strong> = <code><span class="n">108_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtBrowDown">
+        <strong>FtBrowDown</strong> = <code><span class="n">109_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtBrowUpRight">
+        <strong>FtBrowUpRight</strong> = <code><span class="n">110_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtBrowUpLeft">
+        <strong>FtBrowUpLeft</strong> = <code><span class="n">111_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtBrowUp">
+        <strong>FtBrowUp</strong> = <code><span class="n">112_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtNoseSneer">
+        <strong>FtNoseSneer</strong> = <code><span class="n">113_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtNasalDilation">
+        <strong>FtNasalDilation</strong> = <code><span class="n">114_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtNasalConstrict">
+        <strong>FtNasalConstrict</strong> = <code><span class="n">115_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtCheekPuff">
+        <strong>FtCheekPuff</strong> = <code><span class="n">116_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtCheekSuck">
+        <strong>FtCheekSuck</strong> = <code><span class="n">117_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtCheekSquint">
+        <strong>FtCheekSquint</strong> = <code><span class="n">118_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipSuckUpper">
+        <strong>FtLipSuckUpper</strong> = <code><span class="n">119_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipSuckLower">
+        <strong>FtLipSuckLower</strong> = <code><span class="n">120_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipSuck">
+        <strong>FtLipSuck</strong> = <code><span class="n">121_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipFunnelUpper">
+        <strong>FtLipFunnelUpper</strong> = <code><span class="n">122_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipFunnelLower">
+        <strong>FtLipFunnelLower</strong> = <code><span class="n">123_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipFunnel">
+        <strong>FtLipFunnel</strong> = <code><span class="n">124_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipPuckerUpper">
+        <strong>FtLipPuckerUpper</strong> = <code><span class="n">125_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipPuckerLower">
+        <strong>FtLipPuckerLower</strong> = <code><span class="n">126_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtLipPucker">
+        <strong>FtLipPucker</strong> = <code><span class="n">127_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthUpperUp">
+        <strong>FtMouthUpperUp</strong> = <code><span class="n">128_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthLowerDown">
+        <strong>FtMouthLowerDown</strong> = <code><span class="n">129_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthOpen">
+        <strong>FtMouthOpen</strong> = <code><span class="n">130_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthRight">
+        <strong>FtMouthRight</strong> = <code><span class="n">131_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthLeft">
+        <strong>FtMouthLeft</strong> = <code><span class="n">132_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthSmileRight">
+        <strong>FtMouthSmileRight</strong> = <code><span class="n">133_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthSmileLeft">
+        <strong>FtMouthSmileLeft</strong> = <code><span class="n">134_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthSmile">
+        <strong>FtMouthSmile</strong> = <code><span class="n">135_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthSadRight">
+        <strong>FtMouthSadRight</strong> = <code><span class="n">136_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthSadLeft">
+        <strong>FtMouthSadLeft</strong> = <code><span class="n">137_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthSad">
+        <strong>FtMouthSad</strong> = <code><span class="n">138_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthStretch">
+        <strong>FtMouthStretch</strong> = <code><span class="n">139_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthDimple">
+        <strong>FtMouthDimple</strong> = <code><span class="n">140_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthTightener">
+        <strong>FtMouthTightener</strong> = <code><span class="n">141_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMouthPress">
+        <strong>FtMouthPress</strong> = <code><span class="n">142_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FtMax">
+        <strong>FtMax</strong> = <code><span class="n">143_i64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#ft_brow_down%3F-instance-method" class="signature"><strong>#ft_brow_down?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowDown">FtBrowDown</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_brow_down_left%3F-instance-method" class="signature"><strong>#ft_brow_down_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowDownLeft">FtBrowDownLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_brow_down_right%3F-instance-method" class="signature"><strong>#ft_brow_down_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowDownRight">FtBrowDownRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_brow_inner_up_left%3F-instance-method" class="signature"><strong>#ft_brow_inner_up_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowInnerUpLeft">FtBrowInnerUpLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_brow_inner_up_right%3F-instance-method" class="signature"><strong>#ft_brow_inner_up_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowInnerUpRight">FtBrowInnerUpRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_brow_lowerer_left%3F-instance-method" class="signature"><strong>#ft_brow_lowerer_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowLowererLeft">FtBrowLowererLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_brow_lowerer_right%3F-instance-method" class="signature"><strong>#ft_brow_lowerer_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowLowererRight">FtBrowLowererRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_brow_outer_up_left%3F-instance-method" class="signature"><strong>#ft_brow_outer_up_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowOuterUpLeft">FtBrowOuterUpLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_brow_outer_up_right%3F-instance-method" class="signature"><strong>#ft_brow_outer_up_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowOuterUpRight">FtBrowOuterUpRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_brow_pinch_left%3F-instance-method" class="signature"><strong>#ft_brow_pinch_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowPinchLeft">FtBrowPinchLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_brow_pinch_right%3F-instance-method" class="signature"><strong>#ft_brow_pinch_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowPinchRight">FtBrowPinchRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_brow_up%3F-instance-method" class="signature"><strong>#ft_brow_up?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowUp">FtBrowUp</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_brow_up_left%3F-instance-method" class="signature"><strong>#ft_brow_up_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowUpLeft">FtBrowUpLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_brow_up_right%3F-instance-method" class="signature"><strong>#ft_brow_up_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowUpRight">FtBrowUpRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_cheek_puff%3F-instance-method" class="signature"><strong>#ft_cheek_puff?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekPuff">FtCheekPuff</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_cheek_puff_left%3F-instance-method" class="signature"><strong>#ft_cheek_puff_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekPuffLeft">FtCheekPuffLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_cheek_puff_right%3F-instance-method" class="signature"><strong>#ft_cheek_puff_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekPuffRight">FtCheekPuffRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_cheek_squint%3F-instance-method" class="signature"><strong>#ft_cheek_squint?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekSquint">FtCheekSquint</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_cheek_squint_left%3F-instance-method" class="signature"><strong>#ft_cheek_squint_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekSquintLeft">FtCheekSquintLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_cheek_squint_right%3F-instance-method" class="signature"><strong>#ft_cheek_squint_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekSquintRight">FtCheekSquintRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_cheek_suck%3F-instance-method" class="signature"><strong>#ft_cheek_suck?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekSuck">FtCheekSuck</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_cheek_suck_left%3F-instance-method" class="signature"><strong>#ft_cheek_suck_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekSuckLeft">FtCheekSuckLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_cheek_suck_right%3F-instance-method" class="signature"><strong>#ft_cheek_suck_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekSuckRight">FtCheekSuckRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_closed%3F-instance-method" class="signature"><strong>#ft_eye_closed?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeClosed">FtEyeClosed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_closed_left%3F-instance-method" class="signature"><strong>#ft_eye_closed_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeClosedLeft">FtEyeClosedLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_closed_right%3F-instance-method" class="signature"><strong>#ft_eye_closed_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeClosedRight">FtEyeClosedRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_constrict%3F-instance-method" class="signature"><strong>#ft_eye_constrict?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeConstrict">FtEyeConstrict</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_constrict_left%3F-instance-method" class="signature"><strong>#ft_eye_constrict_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeConstrictLeft">FtEyeConstrictLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_constrict_right%3F-instance-method" class="signature"><strong>#ft_eye_constrict_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeConstrictRight">FtEyeConstrictRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_dilation%3F-instance-method" class="signature"><strong>#ft_eye_dilation?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeDilation">FtEyeDilation</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_dilation_left%3F-instance-method" class="signature"><strong>#ft_eye_dilation_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeDilationLeft">FtEyeDilationLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_dilation_right%3F-instance-method" class="signature"><strong>#ft_eye_dilation_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeDilationRight">FtEyeDilationRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_look_down_left%3F-instance-method" class="signature"><strong>#ft_eye_look_down_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookDownLeft">FtEyeLookDownLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_look_down_right%3F-instance-method" class="signature"><strong>#ft_eye_look_down_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookDownRight">FtEyeLookDownRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_look_in_left%3F-instance-method" class="signature"><strong>#ft_eye_look_in_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookInLeft">FtEyeLookInLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_look_in_right%3F-instance-method" class="signature"><strong>#ft_eye_look_in_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookInRight">FtEyeLookInRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_look_out_left%3F-instance-method" class="signature"><strong>#ft_eye_look_out_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookOutLeft">FtEyeLookOutLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_look_out_right%3F-instance-method" class="signature"><strong>#ft_eye_look_out_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookOutRight">FtEyeLookOutRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_look_up_left%3F-instance-method" class="signature"><strong>#ft_eye_look_up_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookUpLeft">FtEyeLookUpLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_look_up_right%3F-instance-method" class="signature"><strong>#ft_eye_look_up_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookUpRight">FtEyeLookUpRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_squint%3F-instance-method" class="signature"><strong>#ft_eye_squint?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeSquint">FtEyeSquint</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_squint_left%3F-instance-method" class="signature"><strong>#ft_eye_squint_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeSquintLeft">FtEyeSquintLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_squint_right%3F-instance-method" class="signature"><strong>#ft_eye_squint_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeSquintRight">FtEyeSquintRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_wide%3F-instance-method" class="signature"><strong>#ft_eye_wide?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeWide">FtEyeWide</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_wide_left%3F-instance-method" class="signature"><strong>#ft_eye_wide_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeWideLeft">FtEyeWideLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_eye_wide_right%3F-instance-method" class="signature"><strong>#ft_eye_wide_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeWideRight">FtEyeWideRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_jaw_backward%3F-instance-method" class="signature"><strong>#ft_jaw_backward?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtJawBackward">FtJawBackward</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_jaw_clench%3F-instance-method" class="signature"><strong>#ft_jaw_clench?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtJawClench">FtJawClench</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_jaw_forward%3F-instance-method" class="signature"><strong>#ft_jaw_forward?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtJawForward">FtJawForward</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_jaw_left%3F-instance-method" class="signature"><strong>#ft_jaw_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtJawLeft">FtJawLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_jaw_mandible_raise%3F-instance-method" class="signature"><strong>#ft_jaw_mandible_raise?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtJawMandibleRaise">FtJawMandibleRaise</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_jaw_open%3F-instance-method" class="signature"><strong>#ft_jaw_open?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtJawOpen">FtJawOpen</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_jaw_right%3F-instance-method" class="signature"><strong>#ft_jaw_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtJawRight">FtJawRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_funnel%3F-instance-method" class="signature"><strong>#ft_lip_funnel?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipFunnel">FtLipFunnel</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_funnel_lower%3F-instance-method" class="signature"><strong>#ft_lip_funnel_lower?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipFunnelLower">FtLipFunnelLower</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_funnel_lower_left%3F-instance-method" class="signature"><strong>#ft_lip_funnel_lower_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipFunnelLowerLeft">FtLipFunnelLowerLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_funnel_lower_right%3F-instance-method" class="signature"><strong>#ft_lip_funnel_lower_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipFunnelLowerRight">FtLipFunnelLowerRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_funnel_upper%3F-instance-method" class="signature"><strong>#ft_lip_funnel_upper?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipFunnelUpper">FtLipFunnelUpper</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_funnel_upper_left%3F-instance-method" class="signature"><strong>#ft_lip_funnel_upper_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipFunnelUpperLeft">FtLipFunnelUpperLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_funnel_upper_right%3F-instance-method" class="signature"><strong>#ft_lip_funnel_upper_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipFunnelUpperRight">FtLipFunnelUpperRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_pucker%3F-instance-method" class="signature"><strong>#ft_lip_pucker?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipPucker">FtLipPucker</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_pucker_lower%3F-instance-method" class="signature"><strong>#ft_lip_pucker_lower?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipPuckerLower">FtLipPuckerLower</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_pucker_lower_left%3F-instance-method" class="signature"><strong>#ft_lip_pucker_lower_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipPuckerLowerLeft">FtLipPuckerLowerLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_pucker_lower_right%3F-instance-method" class="signature"><strong>#ft_lip_pucker_lower_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipPuckerLowerRight">FtLipPuckerLowerRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_pucker_upper%3F-instance-method" class="signature"><strong>#ft_lip_pucker_upper?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipPuckerUpper">FtLipPuckerUpper</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_pucker_upper_left%3F-instance-method" class="signature"><strong>#ft_lip_pucker_upper_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipPuckerUpperLeft">FtLipPuckerUpperLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_pucker_upper_right%3F-instance-method" class="signature"><strong>#ft_lip_pucker_upper_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipPuckerUpperRight">FtLipPuckerUpperRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_suck%3F-instance-method" class="signature"><strong>#ft_lip_suck?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuck">FtLipSuck</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_suck_corner_left%3F-instance-method" class="signature"><strong>#ft_lip_suck_corner_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckCornerLeft">FtLipSuckCornerLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_suck_corner_right%3F-instance-method" class="signature"><strong>#ft_lip_suck_corner_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckCornerRight">FtLipSuckCornerRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_suck_lower%3F-instance-method" class="signature"><strong>#ft_lip_suck_lower?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckLower">FtLipSuckLower</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_suck_lower_left%3F-instance-method" class="signature"><strong>#ft_lip_suck_lower_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckLowerLeft">FtLipSuckLowerLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_suck_lower_right%3F-instance-method" class="signature"><strong>#ft_lip_suck_lower_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckLowerRight">FtLipSuckLowerRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_suck_upper%3F-instance-method" class="signature"><strong>#ft_lip_suck_upper?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckUpper">FtLipSuckUpper</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_suck_upper_left%3F-instance-method" class="signature"><strong>#ft_lip_suck_upper_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckUpperLeft">FtLipSuckUpperLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_lip_suck_upper_right%3F-instance-method" class="signature"><strong>#ft_lip_suck_upper_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckUpperRight">FtLipSuckUpperRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_max%3F-instance-method" class="signature"><strong>#ft_max?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMax">FtMax</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_closed%3F-instance-method" class="signature"><strong>#ft_mouth_closed?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthClosed">FtMouthClosed</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_corner_pull_left%3F-instance-method" class="signature"><strong>#ft_mouth_corner_pull_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthCornerPullLeft">FtMouthCornerPullLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_corner_pull_right%3F-instance-method" class="signature"><strong>#ft_mouth_corner_pull_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthCornerPullRight">FtMouthCornerPullRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_corner_slant_left%3F-instance-method" class="signature"><strong>#ft_mouth_corner_slant_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthCornerSlantLeft">FtMouthCornerSlantLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_corner_slant_right%3F-instance-method" class="signature"><strong>#ft_mouth_corner_slant_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthCornerSlantRight">FtMouthCornerSlantRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_dimple%3F-instance-method" class="signature"><strong>#ft_mouth_dimple?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthDimple">FtMouthDimple</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_dimple_left%3F-instance-method" class="signature"><strong>#ft_mouth_dimple_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthDimpleLeft">FtMouthDimpleLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_dimple_right%3F-instance-method" class="signature"><strong>#ft_mouth_dimple_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthDimpleRight">FtMouthDimpleRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_frown_left%3F-instance-method" class="signature"><strong>#ft_mouth_frown_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthFrownLeft">FtMouthFrownLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_frown_right%3F-instance-method" class="signature"><strong>#ft_mouth_frown_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthFrownRight">FtMouthFrownRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_left%3F-instance-method" class="signature"><strong>#ft_mouth_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthLeft">FtMouthLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_lower_down%3F-instance-method" class="signature"><strong>#ft_mouth_lower_down?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthLowerDown">FtMouthLowerDown</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_lower_down_left%3F-instance-method" class="signature"><strong>#ft_mouth_lower_down_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthLowerDownLeft">FtMouthLowerDownLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_lower_down_right%3F-instance-method" class="signature"><strong>#ft_mouth_lower_down_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthLowerDownRight">FtMouthLowerDownRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_lower_left%3F-instance-method" class="signature"><strong>#ft_mouth_lower_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthLowerLeft">FtMouthLowerLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_lower_right%3F-instance-method" class="signature"><strong>#ft_mouth_lower_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthLowerRight">FtMouthLowerRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_open%3F-instance-method" class="signature"><strong>#ft_mouth_open?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthOpen">FtMouthOpen</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_press%3F-instance-method" class="signature"><strong>#ft_mouth_press?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthPress">FtMouthPress</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_press_left%3F-instance-method" class="signature"><strong>#ft_mouth_press_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthPressLeft">FtMouthPressLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_press_right%3F-instance-method" class="signature"><strong>#ft_mouth_press_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthPressRight">FtMouthPressRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_raiser_lower%3F-instance-method" class="signature"><strong>#ft_mouth_raiser_lower?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthRaiserLower">FtMouthRaiserLower</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_raiser_upper%3F-instance-method" class="signature"><strong>#ft_mouth_raiser_upper?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthRaiserUpper">FtMouthRaiserUpper</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_right%3F-instance-method" class="signature"><strong>#ft_mouth_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthRight">FtMouthRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_sad%3F-instance-method" class="signature"><strong>#ft_mouth_sad?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthSad">FtMouthSad</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_sad_left%3F-instance-method" class="signature"><strong>#ft_mouth_sad_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthSadLeft">FtMouthSadLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_sad_right%3F-instance-method" class="signature"><strong>#ft_mouth_sad_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthSadRight">FtMouthSadRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_smile%3F-instance-method" class="signature"><strong>#ft_mouth_smile?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthSmile">FtMouthSmile</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_smile_left%3F-instance-method" class="signature"><strong>#ft_mouth_smile_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthSmileLeft">FtMouthSmileLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_smile_right%3F-instance-method" class="signature"><strong>#ft_mouth_smile_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthSmileRight">FtMouthSmileRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_stretch%3F-instance-method" class="signature"><strong>#ft_mouth_stretch?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthStretch">FtMouthStretch</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_stretch_left%3F-instance-method" class="signature"><strong>#ft_mouth_stretch_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthStretchLeft">FtMouthStretchLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_stretch_right%3F-instance-method" class="signature"><strong>#ft_mouth_stretch_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthStretchRight">FtMouthStretchRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_tightener%3F-instance-method" class="signature"><strong>#ft_mouth_tightener?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthTightener">FtMouthTightener</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_tightener_left%3F-instance-method" class="signature"><strong>#ft_mouth_tightener_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthTightenerLeft">FtMouthTightenerLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_tightener_right%3F-instance-method" class="signature"><strong>#ft_mouth_tightener_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthTightenerRight">FtMouthTightenerRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_upper_deepen_left%3F-instance-method" class="signature"><strong>#ft_mouth_upper_deepen_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthUpperDeepenLeft">FtMouthUpperDeepenLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_upper_deepen_right%3F-instance-method" class="signature"><strong>#ft_mouth_upper_deepen_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthUpperDeepenRight">FtMouthUpperDeepenRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_upper_left%3F-instance-method" class="signature"><strong>#ft_mouth_upper_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthUpperLeft">FtMouthUpperLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_upper_right%3F-instance-method" class="signature"><strong>#ft_mouth_upper_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthUpperRight">FtMouthUpperRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_upper_up%3F-instance-method" class="signature"><strong>#ft_mouth_upper_up?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthUpperUp">FtMouthUpperUp</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_upper_up_left%3F-instance-method" class="signature"><strong>#ft_mouth_upper_up_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthUpperUpLeft">FtMouthUpperUpLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_mouth_upper_up_right%3F-instance-method" class="signature"><strong>#ft_mouth_upper_up_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthUpperUpRight">FtMouthUpperUpRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_nasal_constrict%3F-instance-method" class="signature"><strong>#ft_nasal_constrict?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNasalConstrict">FtNasalConstrict</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_nasal_constrict_left%3F-instance-method" class="signature"><strong>#ft_nasal_constrict_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNasalConstrictLeft">FtNasalConstrictLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_nasal_constrict_right%3F-instance-method" class="signature"><strong>#ft_nasal_constrict_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNasalConstrictRight">FtNasalConstrictRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_nasal_dilation%3F-instance-method" class="signature"><strong>#ft_nasal_dilation?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNasalDilation">FtNasalDilation</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_nasal_dilation_left%3F-instance-method" class="signature"><strong>#ft_nasal_dilation_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNasalDilationLeft">FtNasalDilationLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_nasal_dilation_right%3F-instance-method" class="signature"><strong>#ft_nasal_dilation_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNasalDilationRight">FtNasalDilationRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_neck_flex_left%3F-instance-method" class="signature"><strong>#ft_neck_flex_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNeckFlexLeft">FtNeckFlexLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_neck_flex_right%3F-instance-method" class="signature"><strong>#ft_neck_flex_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNeckFlexRight">FtNeckFlexRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_nose_sneer%3F-instance-method" class="signature"><strong>#ft_nose_sneer?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNoseSneer">FtNoseSneer</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_nose_sneer_left%3F-instance-method" class="signature"><strong>#ft_nose_sneer_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNoseSneerLeft">FtNoseSneerLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_nose_sneer_right%3F-instance-method" class="signature"><strong>#ft_nose_sneer_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNoseSneerRight">FtNoseSneerRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_soft_palate_close%3F-instance-method" class="signature"><strong>#ft_soft_palate_close?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtSoftPalateClose">FtSoftPalateClose</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_throat_swallow%3F-instance-method" class="signature"><strong>#ft_throat_swallow?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtThroatSwallow">FtThroatSwallow</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_tongue_blend_down%3F-instance-method" class="signature"><strong>#ft_tongue_blend_down?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueBlendDown">FtTongueBlendDown</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_tongue_curl_up%3F-instance-method" class="signature"><strong>#ft_tongue_curl_up?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueCurlUp">FtTongueCurlUp</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_tongue_down%3F-instance-method" class="signature"><strong>#ft_tongue_down?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueDown">FtTongueDown</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_tongue_flat%3F-instance-method" class="signature"><strong>#ft_tongue_flat?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueFlat">FtTongueFlat</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_tongue_left%3F-instance-method" class="signature"><strong>#ft_tongue_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueLeft">FtTongueLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_tongue_out%3F-instance-method" class="signature"><strong>#ft_tongue_out?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueOut">FtTongueOut</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_tongue_right%3F-instance-method" class="signature"><strong>#ft_tongue_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueRight">FtTongueRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_tongue_roll%3F-instance-method" class="signature"><strong>#ft_tongue_roll?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueRoll">FtTongueRoll</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_tongue_squish%3F-instance-method" class="signature"><strong>#ft_tongue_squish?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueSquish">FtTongueSquish</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_tongue_twist_left%3F-instance-method" class="signature"><strong>#ft_tongue_twist_left?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueTwistLeft">FtTongueTwistLeft</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_tongue_twist_right%3F-instance-method" class="signature"><strong>#ft_tongue_twist_right?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueTwistRight">FtTongueTwistRight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ft_tongue_up%3F-instance-method" class="signature"><strong>#ft_tongue_up?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueUp">FtTongueUp</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="ft_brow_down?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_brow_down?</strong>
+
+        <a class="method-permalink" href="#ft_brow_down%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowDown">FtBrowDown</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_brow_down_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_brow_down_left?</strong>
+
+        <a class="method-permalink" href="#ft_brow_down_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowDownLeft">FtBrowDownLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_brow_down_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_brow_down_right?</strong>
+
+        <a class="method-permalink" href="#ft_brow_down_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowDownRight">FtBrowDownRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_brow_inner_up_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_brow_inner_up_left?</strong>
+
+        <a class="method-permalink" href="#ft_brow_inner_up_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowInnerUpLeft">FtBrowInnerUpLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_brow_inner_up_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_brow_inner_up_right?</strong>
+
+        <a class="method-permalink" href="#ft_brow_inner_up_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowInnerUpRight">FtBrowInnerUpRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_brow_lowerer_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_brow_lowerer_left?</strong>
+
+        <a class="method-permalink" href="#ft_brow_lowerer_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowLowererLeft">FtBrowLowererLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_brow_lowerer_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_brow_lowerer_right?</strong>
+
+        <a class="method-permalink" href="#ft_brow_lowerer_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowLowererRight">FtBrowLowererRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_brow_outer_up_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_brow_outer_up_left?</strong>
+
+        <a class="method-permalink" href="#ft_brow_outer_up_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowOuterUpLeft">FtBrowOuterUpLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_brow_outer_up_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_brow_outer_up_right?</strong>
+
+        <a class="method-permalink" href="#ft_brow_outer_up_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowOuterUpRight">FtBrowOuterUpRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_brow_pinch_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_brow_pinch_left?</strong>
+
+        <a class="method-permalink" href="#ft_brow_pinch_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowPinchLeft">FtBrowPinchLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_brow_pinch_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_brow_pinch_right?</strong>
+
+        <a class="method-permalink" href="#ft_brow_pinch_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowPinchRight">FtBrowPinchRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_brow_up?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_brow_up?</strong>
+
+        <a class="method-permalink" href="#ft_brow_up%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowUp">FtBrowUp</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_brow_up_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_brow_up_left?</strong>
+
+        <a class="method-permalink" href="#ft_brow_up_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowUpLeft">FtBrowUpLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_brow_up_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_brow_up_right?</strong>
+
+        <a class="method-permalink" href="#ft_brow_up_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtBrowUpRight">FtBrowUpRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_cheek_puff?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_cheek_puff?</strong>
+
+        <a class="method-permalink" href="#ft_cheek_puff%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekPuff">FtCheekPuff</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_cheek_puff_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_cheek_puff_left?</strong>
+
+        <a class="method-permalink" href="#ft_cheek_puff_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekPuffLeft">FtCheekPuffLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_cheek_puff_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_cheek_puff_right?</strong>
+
+        <a class="method-permalink" href="#ft_cheek_puff_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekPuffRight">FtCheekPuffRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_cheek_squint?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_cheek_squint?</strong>
+
+        <a class="method-permalink" href="#ft_cheek_squint%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekSquint">FtCheekSquint</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_cheek_squint_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_cheek_squint_left?</strong>
+
+        <a class="method-permalink" href="#ft_cheek_squint_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekSquintLeft">FtCheekSquintLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_cheek_squint_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_cheek_squint_right?</strong>
+
+        <a class="method-permalink" href="#ft_cheek_squint_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekSquintRight">FtCheekSquintRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_cheek_suck?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_cheek_suck?</strong>
+
+        <a class="method-permalink" href="#ft_cheek_suck%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekSuck">FtCheekSuck</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_cheek_suck_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_cheek_suck_left?</strong>
+
+        <a class="method-permalink" href="#ft_cheek_suck_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekSuckLeft">FtCheekSuckLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_cheek_suck_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_cheek_suck_right?</strong>
+
+        <a class="method-permalink" href="#ft_cheek_suck_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtCheekSuckRight">FtCheekSuckRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_closed?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_closed?</strong>
+
+        <a class="method-permalink" href="#ft_eye_closed%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeClosed">FtEyeClosed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_closed_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_closed_left?</strong>
+
+        <a class="method-permalink" href="#ft_eye_closed_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeClosedLeft">FtEyeClosedLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_closed_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_closed_right?</strong>
+
+        <a class="method-permalink" href="#ft_eye_closed_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeClosedRight">FtEyeClosedRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_constrict?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_constrict?</strong>
+
+        <a class="method-permalink" href="#ft_eye_constrict%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeConstrict">FtEyeConstrict</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_constrict_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_constrict_left?</strong>
+
+        <a class="method-permalink" href="#ft_eye_constrict_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeConstrictLeft">FtEyeConstrictLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_constrict_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_constrict_right?</strong>
+
+        <a class="method-permalink" href="#ft_eye_constrict_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeConstrictRight">FtEyeConstrictRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_dilation?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_dilation?</strong>
+
+        <a class="method-permalink" href="#ft_eye_dilation%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeDilation">FtEyeDilation</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_dilation_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_dilation_left?</strong>
+
+        <a class="method-permalink" href="#ft_eye_dilation_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeDilationLeft">FtEyeDilationLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_dilation_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_dilation_right?</strong>
+
+        <a class="method-permalink" href="#ft_eye_dilation_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeDilationRight">FtEyeDilationRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_look_down_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_look_down_left?</strong>
+
+        <a class="method-permalink" href="#ft_eye_look_down_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookDownLeft">FtEyeLookDownLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_look_down_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_look_down_right?</strong>
+
+        <a class="method-permalink" href="#ft_eye_look_down_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookDownRight">FtEyeLookDownRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_look_in_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_look_in_left?</strong>
+
+        <a class="method-permalink" href="#ft_eye_look_in_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookInLeft">FtEyeLookInLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_look_in_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_look_in_right?</strong>
+
+        <a class="method-permalink" href="#ft_eye_look_in_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookInRight">FtEyeLookInRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_look_out_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_look_out_left?</strong>
+
+        <a class="method-permalink" href="#ft_eye_look_out_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookOutLeft">FtEyeLookOutLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_look_out_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_look_out_right?</strong>
+
+        <a class="method-permalink" href="#ft_eye_look_out_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookOutRight">FtEyeLookOutRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_look_up_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_look_up_left?</strong>
+
+        <a class="method-permalink" href="#ft_eye_look_up_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookUpLeft">FtEyeLookUpLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_look_up_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_look_up_right?</strong>
+
+        <a class="method-permalink" href="#ft_eye_look_up_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeLookUpRight">FtEyeLookUpRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_squint?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_squint?</strong>
+
+        <a class="method-permalink" href="#ft_eye_squint%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeSquint">FtEyeSquint</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_squint_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_squint_left?</strong>
+
+        <a class="method-permalink" href="#ft_eye_squint_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeSquintLeft">FtEyeSquintLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_squint_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_squint_right?</strong>
+
+        <a class="method-permalink" href="#ft_eye_squint_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeSquintRight">FtEyeSquintRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_wide?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_wide?</strong>
+
+        <a class="method-permalink" href="#ft_eye_wide%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeWide">FtEyeWide</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_wide_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_wide_left?</strong>
+
+        <a class="method-permalink" href="#ft_eye_wide_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeWideLeft">FtEyeWideLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_eye_wide_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_eye_wide_right?</strong>
+
+        <a class="method-permalink" href="#ft_eye_wide_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtEyeWideRight">FtEyeWideRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_jaw_backward?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_jaw_backward?</strong>
+
+        <a class="method-permalink" href="#ft_jaw_backward%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtJawBackward">FtJawBackward</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_jaw_clench?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_jaw_clench?</strong>
+
+        <a class="method-permalink" href="#ft_jaw_clench%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtJawClench">FtJawClench</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_jaw_forward?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_jaw_forward?</strong>
+
+        <a class="method-permalink" href="#ft_jaw_forward%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtJawForward">FtJawForward</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_jaw_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_jaw_left?</strong>
+
+        <a class="method-permalink" href="#ft_jaw_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtJawLeft">FtJawLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_jaw_mandible_raise?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_jaw_mandible_raise?</strong>
+
+        <a class="method-permalink" href="#ft_jaw_mandible_raise%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtJawMandibleRaise">FtJawMandibleRaise</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_jaw_open?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_jaw_open?</strong>
+
+        <a class="method-permalink" href="#ft_jaw_open%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtJawOpen">FtJawOpen</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_jaw_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_jaw_right?</strong>
+
+        <a class="method-permalink" href="#ft_jaw_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtJawRight">FtJawRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_funnel?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_funnel?</strong>
+
+        <a class="method-permalink" href="#ft_lip_funnel%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipFunnel">FtLipFunnel</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_funnel_lower?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_funnel_lower?</strong>
+
+        <a class="method-permalink" href="#ft_lip_funnel_lower%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipFunnelLower">FtLipFunnelLower</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_funnel_lower_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_funnel_lower_left?</strong>
+
+        <a class="method-permalink" href="#ft_lip_funnel_lower_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipFunnelLowerLeft">FtLipFunnelLowerLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_funnel_lower_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_funnel_lower_right?</strong>
+
+        <a class="method-permalink" href="#ft_lip_funnel_lower_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipFunnelLowerRight">FtLipFunnelLowerRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_funnel_upper?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_funnel_upper?</strong>
+
+        <a class="method-permalink" href="#ft_lip_funnel_upper%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipFunnelUpper">FtLipFunnelUpper</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_funnel_upper_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_funnel_upper_left?</strong>
+
+        <a class="method-permalink" href="#ft_lip_funnel_upper_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipFunnelUpperLeft">FtLipFunnelUpperLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_funnel_upper_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_funnel_upper_right?</strong>
+
+        <a class="method-permalink" href="#ft_lip_funnel_upper_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipFunnelUpperRight">FtLipFunnelUpperRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_pucker?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_pucker?</strong>
+
+        <a class="method-permalink" href="#ft_lip_pucker%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipPucker">FtLipPucker</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_pucker_lower?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_pucker_lower?</strong>
+
+        <a class="method-permalink" href="#ft_lip_pucker_lower%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipPuckerLower">FtLipPuckerLower</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_pucker_lower_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_pucker_lower_left?</strong>
+
+        <a class="method-permalink" href="#ft_lip_pucker_lower_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipPuckerLowerLeft">FtLipPuckerLowerLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_pucker_lower_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_pucker_lower_right?</strong>
+
+        <a class="method-permalink" href="#ft_lip_pucker_lower_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipPuckerLowerRight">FtLipPuckerLowerRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_pucker_upper?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_pucker_upper?</strong>
+
+        <a class="method-permalink" href="#ft_lip_pucker_upper%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipPuckerUpper">FtLipPuckerUpper</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_pucker_upper_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_pucker_upper_left?</strong>
+
+        <a class="method-permalink" href="#ft_lip_pucker_upper_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipPuckerUpperLeft">FtLipPuckerUpperLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_pucker_upper_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_pucker_upper_right?</strong>
+
+        <a class="method-permalink" href="#ft_lip_pucker_upper_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipPuckerUpperRight">FtLipPuckerUpperRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_suck?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_suck?</strong>
+
+        <a class="method-permalink" href="#ft_lip_suck%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuck">FtLipSuck</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_suck_corner_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_suck_corner_left?</strong>
+
+        <a class="method-permalink" href="#ft_lip_suck_corner_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckCornerLeft">FtLipSuckCornerLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_suck_corner_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_suck_corner_right?</strong>
+
+        <a class="method-permalink" href="#ft_lip_suck_corner_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckCornerRight">FtLipSuckCornerRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_suck_lower?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_suck_lower?</strong>
+
+        <a class="method-permalink" href="#ft_lip_suck_lower%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckLower">FtLipSuckLower</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_suck_lower_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_suck_lower_left?</strong>
+
+        <a class="method-permalink" href="#ft_lip_suck_lower_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckLowerLeft">FtLipSuckLowerLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_suck_lower_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_suck_lower_right?</strong>
+
+        <a class="method-permalink" href="#ft_lip_suck_lower_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckLowerRight">FtLipSuckLowerRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_suck_upper?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_suck_upper?</strong>
+
+        <a class="method-permalink" href="#ft_lip_suck_upper%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckUpper">FtLipSuckUpper</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_suck_upper_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_suck_upper_left?</strong>
+
+        <a class="method-permalink" href="#ft_lip_suck_upper_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckUpperLeft">FtLipSuckUpperLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_lip_suck_upper_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_lip_suck_upper_right?</strong>
+
+        <a class="method-permalink" href="#ft_lip_suck_upper_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtLipSuckUpperRight">FtLipSuckUpperRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_max?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_max?</strong>
+
+        <a class="method-permalink" href="#ft_max%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMax">FtMax</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_closed?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_closed?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_closed%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthClosed">FtMouthClosed</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_corner_pull_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_corner_pull_left?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_corner_pull_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthCornerPullLeft">FtMouthCornerPullLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_corner_pull_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_corner_pull_right?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_corner_pull_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthCornerPullRight">FtMouthCornerPullRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_corner_slant_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_corner_slant_left?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_corner_slant_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthCornerSlantLeft">FtMouthCornerSlantLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_corner_slant_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_corner_slant_right?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_corner_slant_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthCornerSlantRight">FtMouthCornerSlantRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_dimple?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_dimple?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_dimple%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthDimple">FtMouthDimple</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_dimple_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_dimple_left?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_dimple_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthDimpleLeft">FtMouthDimpleLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_dimple_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_dimple_right?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_dimple_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthDimpleRight">FtMouthDimpleRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_frown_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_frown_left?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_frown_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthFrownLeft">FtMouthFrownLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_frown_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_frown_right?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_frown_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthFrownRight">FtMouthFrownRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_left?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthLeft">FtMouthLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_lower_down?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_lower_down?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_lower_down%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthLowerDown">FtMouthLowerDown</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_lower_down_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_lower_down_left?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_lower_down_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthLowerDownLeft">FtMouthLowerDownLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_lower_down_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_lower_down_right?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_lower_down_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthLowerDownRight">FtMouthLowerDownRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_lower_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_lower_left?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_lower_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthLowerLeft">FtMouthLowerLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_lower_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_lower_right?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_lower_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthLowerRight">FtMouthLowerRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_open?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_open?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_open%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthOpen">FtMouthOpen</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_press?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_press?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_press%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthPress">FtMouthPress</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_press_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_press_left?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_press_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthPressLeft">FtMouthPressLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_press_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_press_right?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_press_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthPressRight">FtMouthPressRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_raiser_lower?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_raiser_lower?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_raiser_lower%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthRaiserLower">FtMouthRaiserLower</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_raiser_upper?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_raiser_upper?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_raiser_upper%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthRaiserUpper">FtMouthRaiserUpper</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_right?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthRight">FtMouthRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_sad?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_sad?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_sad%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthSad">FtMouthSad</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_sad_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_sad_left?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_sad_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthSadLeft">FtMouthSadLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_sad_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_sad_right?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_sad_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthSadRight">FtMouthSadRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_smile?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_smile?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_smile%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthSmile">FtMouthSmile</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_smile_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_smile_left?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_smile_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthSmileLeft">FtMouthSmileLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_smile_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_smile_right?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_smile_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthSmileRight">FtMouthSmileRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_stretch?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_stretch?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_stretch%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthStretch">FtMouthStretch</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_stretch_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_stretch_left?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_stretch_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthStretchLeft">FtMouthStretchLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_stretch_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_stretch_right?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_stretch_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthStretchRight">FtMouthStretchRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_tightener?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_tightener?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_tightener%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthTightener">FtMouthTightener</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_tightener_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_tightener_left?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_tightener_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthTightenerLeft">FtMouthTightenerLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_tightener_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_tightener_right?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_tightener_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthTightenerRight">FtMouthTightenerRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_upper_deepen_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_upper_deepen_left?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_upper_deepen_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthUpperDeepenLeft">FtMouthUpperDeepenLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_upper_deepen_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_upper_deepen_right?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_upper_deepen_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthUpperDeepenRight">FtMouthUpperDeepenRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_upper_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_upper_left?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_upper_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthUpperLeft">FtMouthUpperLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_upper_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_upper_right?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_upper_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthUpperRight">FtMouthUpperRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_upper_up?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_upper_up?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_upper_up%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthUpperUp">FtMouthUpperUp</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_upper_up_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_upper_up_left?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_upper_up_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthUpperUpLeft">FtMouthUpperUpLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_mouth_upper_up_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_mouth_upper_up_right?</strong>
+
+        <a class="method-permalink" href="#ft_mouth_upper_up_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtMouthUpperUpRight">FtMouthUpperUpRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_nasal_constrict?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_nasal_constrict?</strong>
+
+        <a class="method-permalink" href="#ft_nasal_constrict%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNasalConstrict">FtNasalConstrict</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_nasal_constrict_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_nasal_constrict_left?</strong>
+
+        <a class="method-permalink" href="#ft_nasal_constrict_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNasalConstrictLeft">FtNasalConstrictLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_nasal_constrict_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_nasal_constrict_right?</strong>
+
+        <a class="method-permalink" href="#ft_nasal_constrict_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNasalConstrictRight">FtNasalConstrictRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_nasal_dilation?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_nasal_dilation?</strong>
+
+        <a class="method-permalink" href="#ft_nasal_dilation%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNasalDilation">FtNasalDilation</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_nasal_dilation_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_nasal_dilation_left?</strong>
+
+        <a class="method-permalink" href="#ft_nasal_dilation_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNasalDilationLeft">FtNasalDilationLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_nasal_dilation_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_nasal_dilation_right?</strong>
+
+        <a class="method-permalink" href="#ft_nasal_dilation_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNasalDilationRight">FtNasalDilationRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_neck_flex_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_neck_flex_left?</strong>
+
+        <a class="method-permalink" href="#ft_neck_flex_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNeckFlexLeft">FtNeckFlexLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_neck_flex_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_neck_flex_right?</strong>
+
+        <a class="method-permalink" href="#ft_neck_flex_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNeckFlexRight">FtNeckFlexRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_nose_sneer?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_nose_sneer?</strong>
+
+        <a class="method-permalink" href="#ft_nose_sneer%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNoseSneer">FtNoseSneer</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_nose_sneer_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_nose_sneer_left?</strong>
+
+        <a class="method-permalink" href="#ft_nose_sneer_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNoseSneerLeft">FtNoseSneerLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_nose_sneer_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_nose_sneer_right?</strong>
+
+        <a class="method-permalink" href="#ft_nose_sneer_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtNoseSneerRight">FtNoseSneerRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_soft_palate_close?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_soft_palate_close?</strong>
+
+        <a class="method-permalink" href="#ft_soft_palate_close%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtSoftPalateClose">FtSoftPalateClose</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_throat_swallow?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_throat_swallow?</strong>
+
+        <a class="method-permalink" href="#ft_throat_swallow%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtThroatSwallow">FtThroatSwallow</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_tongue_blend_down?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_tongue_blend_down?</strong>
+
+        <a class="method-permalink" href="#ft_tongue_blend_down%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueBlendDown">FtTongueBlendDown</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_tongue_curl_up?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_tongue_curl_up?</strong>
+
+        <a class="method-permalink" href="#ft_tongue_curl_up%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueCurlUp">FtTongueCurlUp</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_tongue_down?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_tongue_down?</strong>
+
+        <a class="method-permalink" href="#ft_tongue_down%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueDown">FtTongueDown</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_tongue_flat?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_tongue_flat?</strong>
+
+        <a class="method-permalink" href="#ft_tongue_flat%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueFlat">FtTongueFlat</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_tongue_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_tongue_left?</strong>
+
+        <a class="method-permalink" href="#ft_tongue_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueLeft">FtTongueLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_tongue_out?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_tongue_out?</strong>
+
+        <a class="method-permalink" href="#ft_tongue_out%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueOut">FtTongueOut</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_tongue_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_tongue_right?</strong>
+
+        <a class="method-permalink" href="#ft_tongue_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueRight">FtTongueRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_tongue_roll?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_tongue_roll?</strong>
+
+        <a class="method-permalink" href="#ft_tongue_roll%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueRoll">FtTongueRoll</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_tongue_squish?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_tongue_squish?</strong>
+
+        <a class="method-permalink" href="#ft_tongue_squish%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueSquish">FtTongueSquish</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_tongue_twist_left?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_tongue_twist_left?</strong>
+
+        <a class="method-permalink" href="#ft_tongue_twist_left%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueTwistLeft">FtTongueTwistLeft</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_tongue_twist_right?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_tongue_twist_right?</strong>
+
+        <a class="method-permalink" href="#ft_tongue_twist_right%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueTwistRight">FtTongueTwistRight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ft_tongue_up?-instance-method">
+      <div class="signature">
+        
+        def <strong>ft_tongue_up?</strong>
+
+        <a class="method-permalink" href="#ft_tongue_up%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRFaceTracker/BlendShapeEntry.html#FtTongueUp">FtTongueUp</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

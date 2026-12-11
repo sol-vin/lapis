@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::LeakTracker - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Godot::<wbr>LeakTracker
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p><strong>LeakTracker</strong>: Tracks all active Crystal Godot object instances for leak detection.</p>
+<p>Enabled via <code>-Dleak_tracker</code> or <code>-Dtrace_allocations</code> (or <code>--leak-tracker</code> in Lapis CLI).</p>
+<p>When active, records allocation metadata (class name, source location, timestamp)
+upon object initialization, and unregisters upon object deallocation.</p>
+<p>At program exit, if any objects remain uncollected, prints a formatted report
+showing the exact allocation callsite for every leaked object.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/diagnostics/leak_tracker.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#clear%21%3AVoid-class-method" class="signature"><strong>.clear!</strong> : Void</a>
+        
+          <div class="summary"><p>Clears all tracked allocations (useful for test isolation)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#dump_leaks%28io%3AIO%3DSTDERR%29%3AInt32-class-method" class="signature"><strong>.dump_leaks</strong>(io : IO = <span class="t">STDERR</span>) : Int32</a>
+        
+          <div class="summary"><p>Dumps a formatted leak summary report to the specified IO</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#enabled%3D%28enabled%3ABool%29-class-method" class="signature"><strong>.enabled=</strong>(enabled : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#enabled%3F%3ABool-class-method" class="signature"><strong>.enabled?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#live_allocations%3AArray%28AllocationInfo%29-class-method" class="signature"><strong>.live_allocations</strong> : Array(AllocationInfo)</a>
+        
+          <div class="summary"><p>Returns all currently tracked allocations</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#live_count%3AInt32-class-method" class="signature"><strong>.live_count</strong> : Int32</a>
+        
+          <div class="summary"><p>Returns the count of currently live tracked objects</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#register%28instance_id%3AUInt64%2Cclass_name%3AString%2Cfile%3AString%2Cline%3AInt32%29%3AVoid-class-method" class="signature"><strong>.register</strong>(instance_id : UInt64, class_name : String, file : String, line : Int32) : Void</a>
+        
+          <div class="summary"><p>Registers a newly allocated Godot object instance</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unregister%28instance_id%3AUInt64%29%3AVoid-class-method" class="signature"><strong>.unregister</strong>(instance_id : UInt64) : Void</a>
+        
+          <div class="summary"><p>Unregisters a destroyed or freed object instance</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="clear!:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>clear!</strong> : Void
+
+        <a class="method-permalink" href="#clear%21%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Clears all tracked allocations (useful for test isolation)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="dump_leaks(io:IO=STDERR):Int32-class-method">
+      <div class="signature">
+        
+        def self.<strong>dump_leaks</strong>(io : IO = <span class="t">STDERR</span>) : Int32
+
+        <a class="method-permalink" href="#dump_leaks%28io%3AIO%3DSTDERR%29%3AInt32-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Dumps a formatted leak summary report to the specified IO</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="enabled=(enabled:Bool)-class-method">
+      <div class="signature">
+        
+        def self.<strong>enabled=</strong>(enabled : Bool)
+
+        <a class="method-permalink" href="#enabled%3D%28enabled%3ABool%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="enabled?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>enabled?</strong> : Bool
+
+        <a class="method-permalink" href="#enabled%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="live_allocations:Array(AllocationInfo)-class-method">
+      <div class="signature">
+        
+        def self.<strong>live_allocations</strong> : <a href="../Array.html">Array</a>(<a href="../Godot/LeakTracker/AllocationInfo.html">AllocationInfo</a>)
+
+        <a class="method-permalink" href="#live_allocations%3AArray%28AllocationInfo%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns all currently tracked allocations</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="live_count:Int32-class-method">
+      <div class="signature">
+        
+        def self.<strong>live_count</strong> : Int32
+
+        <a class="method-permalink" href="#live_count%3AInt32-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the count of currently live tracked objects</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="register(instance_id:UInt64,class_name:String,file:String,line:Int32):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>register</strong>(instance_id : UInt64, class_name : <a href="../String.html">String</a>, file : <a href="../String.html">String</a>, line : Int32) : Void
+
+        <a class="method-permalink" href="#register%28instance_id%3AUInt64%2Cclass_name%3AString%2Cfile%3AString%2Cline%3AInt32%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Registers a newly allocated Godot object instance</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unregister(instance_id:UInt64):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>unregister</strong>(instance_id : UInt64) : Void
+
+        <a class="method-permalink" href="#unregister%28instance_id%3AUInt64%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Unregisters a destroyed or freed object instance</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

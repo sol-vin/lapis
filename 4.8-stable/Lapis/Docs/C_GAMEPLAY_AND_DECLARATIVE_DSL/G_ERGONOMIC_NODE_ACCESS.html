@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::C_GAMEPLAY_AND_DECLARATIVE_DSL::G_ERGONOMIC_NODE_ACCESS - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>C_GAMEPLAY_AND_DECLARATIVE_DSL::<wbr>G_ERGONOMIC_NODE_ACCESS
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="ergonomic-node-path-access" class="anchor" href="#ergonomic-node-path-access">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Ergonomic Node &amp; Path Access</h1>
+<p>Comprehensive guide to ergonomic node retrieval in Lapis for Crystal, providing statically
+type-safe, zero-cost alternatives to GDScript's $Node and %UniqueNode syntax.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Syntax Ergonomics Comparison Matrix</strong></td>
+      <td><code>.topic_00_syntax_matrix</code></td>
+      <td>Side-by-side comparison of GDScript syntax vs Lapis ergonomic Crystal alternatives</td>
+    </tr>
+    <tr>
+      <td><strong>Type-Inferred Subscript Indexers</strong></td>
+      <td><code>.topic_01_typed_indexers</code></td>
+      <td>Using self[Type] and self["path", Type] for compile-time type-safe node lookups</td>
+    </tr>
+    <tr>
+      <td><strong>Path Traversal and Scene Unique Operators</strong></td>
+      <td><code>.topic_02_path_and_unique_operators</code></td>
+      <td>Intuitive path navigation with / and scene unique node retrieval with %</td>
+    </tr>
+    <tr>
+      <td><strong>Bare Retrieval Macros in Methods</strong></td>
+      <td><code>.topic_03_bare_macros</code></td>
+      <td>Calling n! and u! directly inside methods without prefixing self.</td>
+    </tr>
+    <tr>
+      <td><strong>Path Prefixes ($, %, $%) and NodePath Support</strong></td>
+      <td><code>.topic_04_prefixes_and_nodepath</code></td>
+      <td>Native support for GDScript $ and % prefixes, self-referencing $, and NodePath objects</td>
+    </tr>
+    <tr>
+      <td><strong>Type Safety, KeyError, and Safe Lookups</strong></td>
+      <td><code>.topic_05_safe_lookups_and_error_handling</code></td>
+      <td>Guaranteed compile-time and runtime type safety with NodeNotFoundError and TypeCastError</td>
+    </tr>
+    <tr>
+      <td><strong>Unary Tilde Operator and NodeContext Scoping</strong></td>
+      <td><code>.topic_06_tilde_and_node_context</code></td>
+      <td>Using ~("$Path").as(Type), ~("%Path").as(Type), and ~Type with zero allocation overhead</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Object &amp; Node Core</strong>: <code>src/libgodot/object.cr</code></li>
+<li><strong>Node Extensions</strong>: <code>src/libgodot/extensions/node.cr</code></li>
+<li><strong>Macro DSL</strong>: <code>src/libgodot/macros.cr</code></li>
+<li><strong>Live Specs</strong>: <code>spec/suites/test_node_hierarchy.cr</code></li>
+<li><strong>Ergonomics Specs</strong>: <code>spec/ergonomics_spec.cr</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/g_ergonomic_node_access.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_syntax_matrix%3ANil-class-method" class="signature"><strong>.topic_00_syntax_matrix</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Syntax Ergonomics Comparison Matrix</strong>: Side-by-side comparison of GDScript syntax vs Lapis ergonomic Crystal alternatives.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_typed_indexers%3ANil-class-method" class="signature"><strong>.topic_01_typed_indexers</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Type-Inferred Subscript Indexers</strong>: Using self[Type] and self[&quot;path&quot;, Type] for compile-time type-safe node lookups.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_path_and_unique_operators%3ANil-class-method" class="signature"><strong>.topic_02_path_and_unique_operators</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Path Traversal and Scene Unique Operators</strong>: Intuitive path navigation with / and scene unique node retrieval with %.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_bare_macros%3ANil-class-method" class="signature"><strong>.topic_03_bare_macros</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Bare Retrieval Macros in Methods</strong>: Calling n! and u! directly inside methods without prefixing self.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_04_prefixes_and_nodepath%3ANil-class-method" class="signature"><strong>.topic_04_prefixes_and_nodepath</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Path Prefixes ($, %, $%) and NodePath Support</strong>: Native support for GDScript $ and % prefixes, self-referencing $, and NodePath objects.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_05_safe_lookups_and_error_handling%3ANil-class-method" class="signature"><strong>.topic_05_safe_lookups_and_error_handling</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Type Safety, KeyError, and Safe Lookups</strong>: Guaranteed compile-time and runtime type safety with NodeNotFoundError and TypeCastError.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_06_tilde_and_node_context%3ANil-class-method" class="signature"><strong>.topic_06_tilde_and_node_context</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Unary Tilde Operator and NodeContext Scoping</strong>: Using ~(&quot;$Path&quot;).as(Type), ~(&quot;%Path&quot;).as(Type), and ~Type with zero allocation overhead.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_syntax_matrix:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_syntax_matrix</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_syntax_matrix%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Syntax Ergonomics Comparison Matrix</strong>: Side-by-side comparison of GDScript syntax vs Lapis ergonomic Crystal alternatives.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Intent</th>
+      <th>GDScript Syntax</th>
+      <th>Verbose Method</th>
+      <th>Lapis Ergonomic Syntax</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Child Node by Class</strong></td>
+      <td><code>$Sprite2D</code> (untyped)</td>
+      <td><code>get_node_as("Sprite2D", Sprite2D)</code></td>
+      <td><code>self[Sprite2D]</code> or <code>n!(Sprite2D)</code> (typed!)</td>
+    </tr>
+    <tr>
+      <td><strong>Child Node by Path (Typed)</strong></td>
+      <td><code>$Visuals/Sprite2D as Sprite2D</code></td>
+      <td><code>get_node_as("Visuals/Sprite2D", Sprite2D)</code></td>
+      <td><code>self["Visuals/Sprite2D", Sprite2D]</code> or <code>n!("Visuals/Sprite2D", Sprite2D)</code></td>
+    </tr>
+    <tr>
+      <td><strong>Child Node by Path (Untyped)</strong></td>
+      <td><code>$"Visuals/Sprite2D"</code></td>
+      <td><code>self["Visuals/Sprite2D"]</code></td>
+      <td><code>self["Visuals/Sprite2D"]</code> or <code>self / "Visuals/Sprite2D"</code></td>
+    </tr>
+    <tr>
+      <td><strong>Path Prefix Handling ($, %, $%)</strong></td>
+      <td><code>$"Entities/Player"</code>, <code>%"HealthBar"</code></td>
+      <td><code>get_node("Entities/Player")</code></td>
+      <td><code>self["$Entities/Player", Player]</code> or <code>self["%HealthBar", ProgressBar]</code></td>
+    </tr>
+    <tr>
+      <td><strong>Scene Unique Node (Typed)</strong></td>
+      <td><code>%HealthBar as ProgressBar</code></td>
+      <td><code>get_node_as("%HealthBar", ProgressBar)</code></td>
+      <td><code>self["%HealthBar", ProgressBar]</code>, <code>self % ProgressBar</code>, <code>unique_as("HealthBar", ProgressBar)</code>, or <code>u!("HealthBar", ProgressBar)</code></td>
+    </tr>
+    <tr>
+      <td><strong>Scene Unique Node (Untyped)</strong></td>
+      <td><code>%HealthBar</code></td>
+      <td><code>get_node("%HealthBar")</code></td>
+      <td><code>self["%HealthBar"]</code>, <code>self % "HealthBar"</code>, or <code>u!("HealthBar")</code></td>
+    </tr>
+    <tr>
+      <td><strong>Safe / Optional Node (Typed)</strong></td>
+      <td><code>get_node_or_null("Path") as Sprite2D</code></td>
+      <td><code>get_node_as?("Path", Sprite2D)</code></td>
+      <td><code>self[Sprite2D]?</code>, <code>self["path", Sprite2D]?</code>, <code>unique_as?("HealthBar", ProgressBar)</code>, or <code>n?(Sprite2D)</code></td>
+    </tr>
+    <tr>
+      <td><strong>Self-Reference Operator</strong></td>
+      <td><code>$</code> or <code>self</code></td>
+      <td><code>self</code></td>
+      <td><code>self["$"]</code> or <code>self["$."]</code> (returns <code>self</code> directly)</td>
+    </tr>
+    <tr>
+      <td><strong>Class Property Declaration</strong></td>
+      <td><code>@onready var cam = $Camera3D</code></td>
+      <td><code>onready cam, Camera3D</code></td>
+      <td><code>onready cam, Camera3D</code> (lazy-cached)</td>
+    </tr>
+    <tr>
+      <td><strong>Unary Tilde (Typed Cast)</strong></td>
+      <td><code>$Visuals/Player as Player</code></td>
+      <td><code>get_node_as("Visuals/Player", Player)</code></td>
+      <td><code>(~"$Visuals/Player").as(Player)</code> or <code>(~"%Player").as(Player)</code></td>
+    </tr>
+    <tr>
+      <td><strong>Unary Tilde (Direct Node)</strong></td>
+      <td><code>$"Visuals/Player"</code></td>
+      <td><code>get_node("Visuals/Player")</code></td>
+      <td><code>~"$Visuals/Player"</code> or <code>~"%Player"</code></td>
+    </tr>
+    <tr>
+      <td><strong>Unary Tilde on Class</strong></td>
+      <td><code>$Player as Player</code></td>
+      <td><code>get_node_as("Player", Player)</code></td>
+      <td><code>~Player</code> (typed!)</td>
+    </tr>
+    <tr>
+      <td><strong>Multi-Segment Child Traversal</strong></td>
+      <td><code>$Items/MyItem/Item3</code></td>
+      <td><code>get_node("Items/MyItem/Item3")</code></td>
+      <td><code>self / "Items/MyItem/Item3"</code></td>
+    </tr>
+    <tr>
+      <td><strong>Scene-Unique Subpath Navigation</strong></td>
+      <td><code>%Items/Item22/Mesh</code></td>
+      <td><code>get_node("%Items").get_node("Item22/Mesh")</code></td>
+      <td><code>self % "Items/Item22/Mesh"</code></td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_typed_indexers:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_typed_indexers</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_typed_indexers%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Type-Inferred Subscript Indexers</strong>: Using self[Type] and self[&quot;path&quot;, Type] for compile-time type-safe node lookups.</p>
+<pre><code class="language-crystal"><span class="c"># 1. Type-inferred lookup (matches class name):</span>
+sprite <span class="o">=</span> <span class="k">self</span>[<span class="t">Godot</span><span class="t">::</span><span class="t">Sprite2D</span>]
+<span class="c"># Equivalent to: get_node_as(&quot;Sprite2D&quot;, Godot::Sprite2D)</span>
+
+<span class="c"># 2. Path + Type lookup:</span>
+weapon <span class="o">=</span> <span class="k">self</span>[<span class="s">&quot;Visuals/WeaponMount&quot;</span>, <span class="t">Godot</span><span class="t">::</span><span class="t">Marker2D</span>]
+
+<span class="c"># 3. Path prefix lookups with $ and %:</span>
+player <span class="o">=</span> <span class="k">self</span>[<span class="s">&quot;$Entities/Player&quot;</span>, <span class="t">Player</span>]
+bar <span class="o">=</span> <span class="k">self</span>[<span class="s">&quot;%HealthBar&quot;</span>, <span class="t">Godot</span><span class="t">::</span><span class="t">ProgressBar</span>]
+
+<span class="c"># 4. Safe optional lookup (returns nil instead of raising):</span>
+<span class="k">if</span> maybe_camera <span class="o">=</span> <span class="k">self</span>[<span class="t">Godot</span><span class="t">::</span><span class="t">Camera3D</span>]?
+  maybe_camera.make_current
+<span class="k">end</span>
+
+<span class="k">if</span> maybe_marker <span class="o">=</span> <span class="k">self</span>[<span class="s">&quot;Visuals/WeaponMount&quot;</span>, <span class="t">Godot</span><span class="t">::</span><span class="t">Marker2D</span>]?
+  maybe_marker.position <span class="o">=</span> <span class="t">Godot</span><span class="t">::</span><span class="t">Vector2</span>.new(<span class="n">10.0_f32</span>, <span class="n">0.0_f32</span>)
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_path_and_unique_operators:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_path_and_unique_operators</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_path_and_unique_operators%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Path Traversal and Scene Unique Operators</strong>: Intuitive path navigation with / and scene unique node retrieval with %.</p>
+<pre><code class="language-crystal"><span class="c"># Path traversal with / (left-associative or multi-segment string):</span>
+player_marker <span class="o">=</span> <span class="k">self</span> <span class="o">/</span> <span class="s">&quot;Entities&quot;</span> <span class="o">/</span> <span class="s">&quot;Player&quot;</span> <span class="o">/</span> <span class="s">&quot;Marker2D&quot;</span>
+deep_item <span class="o">=</span> <span class="k">self</span> <span class="o">/</span> <span class="s">&quot;Items/MyItem/Item3&quot;</span>
+dollar_item <span class="o">=</span> <span class="k">self</span> <span class="o">/</span> <span class="s">&quot;$Items/MyItem/Item3&quot;</span> <span class="c"># leading $ safely ignored</span>
+
+<span class="c"># Typed path traversal:</span>
+hud_label <span class="o">=</span> (<span class="k">self</span> <span class="o">/</span> <span class="s">&quot;HUD&quot;</span>)[<span class="t">Godot</span><span class="t">::</span><span class="t">Label</span>]
+
+<span class="c"># Scene Unique Node with % (mirrors GDScript %):</span>
+health_bar <span class="o">=</span> <span class="k">self</span> <span class="o">%</span> <span class="s">&quot;HealthBar&quot;</span>
+typed_bar <span class="o">=</span> <span class="k">self</span> <span class="o">%</span> <span class="t">Godot</span><span class="t">::</span><span class="t">ProgressBar</span>
+
+<span class="c"># Scene-Unique subpath navigation (%UniqueRoot/child/subchild):</span>
+mesh <span class="o">=</span> <span class="k">self</span> <span class="o">%</span> <span class="s">&quot;Items/Item22/Mesh&quot;</span> <span class="c"># resolves %Items first, then &quot;Item22/Mesh&quot;</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_bare_macros:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_bare_macros</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_bare_macros%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Bare Retrieval Macros in Methods</strong>: Calling n! and u! directly inside methods without prefixing self.</p>
+<pre><code class="language-crystal">node <span class="t">PlayerController</span> <span class="o">&lt;</span> <span class="t">CharacterBody2D</span> <span class="k">do</span>
+  <span class="k">def</span> <span class="m">_ready</span> : <span class="t">Void</span>
+    <span class="c"># Bare typed node retrieval (GDScript $ analog):</span>
+    sprite <span class="o">=</span> n!(<span class="t">Godot</span><span class="t">::</span><span class="t">Sprite2D</span>)
+    gun <span class="o">=</span> n!(<span class="s">&quot;Visuals/GunMount&quot;</span>, <span class="t">Godot</span><span class="t">::</span><span class="t">Marker2D</span>)
+
+    <span class="c"># Bare scene unique node retrieval (GDScript % analog):</span>
+    health <span class="o">=</span> u!(<span class="t">Godot</span><span class="t">::</span><span class="t">ProgressBar</span>)
+    hud <span class="o">=</span> u!(<span class="s">&quot;PlayerHUD&quot;</span>)
+    typed_hud <span class="o">=</span> u!(<span class="s">&quot;PlayerHUD&quot;</span>, <span class="t">CanvasLayer</span>)
+
+    <span class="c"># Safe variants returning nil if missing:</span>
+    optional_cam <span class="o">=</span> n?(<span class="t">Godot</span><span class="t">::</span><span class="t">Camera2D</span>)
+    optional_gun <span class="o">=</span> n?(<span class="s">&quot;Visuals/GunMount&quot;</span>, <span class="t">Godot</span><span class="t">::</span><span class="t">Marker2D</span>)
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_04_prefixes_and_nodepath:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_04_prefixes_and_nodepath</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_04_prefixes_and_nodepath%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Path Prefixes ($, %, $%) and NodePath Support</strong>: Native support for GDScript $ and % prefixes, self-referencing $, and NodePath objects.</p>
+<pre><code class="language-crystal"><span class="c"># Standard GDScript prefix notation:</span>
+player <span class="o">=</span> <span class="k">self</span>[<span class="s">&quot;$Player&quot;</span>]               <span class="c"># leading $ safely stripped</span>
+player_typed <span class="o">=</span> <span class="k">self</span>[<span class="s">&quot;$Player&quot;</span>, <span class="t">Player</span>] <span class="c"># leading $ with typed cast</span>
+hp <span class="o">=</span> <span class="k">self</span>[<span class="s">&quot;%HealthBar&quot;</span>]                <span class="c"># scene unique node %</span>
+hp_typed <span class="o">=</span> <span class="k">self</span>[<span class="s">&quot;%HealthBar&quot;</span>, <span class="t">ProgressBar</span>]
+
+<span class="c"># Self-referencing notation ($ or $.):</span>
+same_node <span class="o">=</span> <span class="k">self</span>[<span class="s">&quot;$&quot;</span>]                  <span class="c"># returns self directly</span>
+same_node_safe <span class="o">=</span> <span class="k">self</span>[<span class="s">&quot;$&quot;</span>]?            <span class="c"># returns self directly</span>
+same_node_dot <span class="o">=</span> <span class="k">self</span>[<span class="s">&quot;$.&quot;</span>]             <span class="c"># returns self directly</span>
+
+<span class="c"># Full NodePath struct support:</span>
+np <span class="o">=</span> node_path!(<span class="s">&quot;Visuals/Sprite2D&quot;</span>)
+child <span class="o">=</span> <span class="k">self</span>[np]
+child_typed <span class="o">=</span> <span class="k">self</span>[np, <span class="t">Godot</span><span class="t">::</span><span class="t">Sprite2D</span>]</code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_05_safe_lookups_and_error_handling:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_05_safe_lookups_and_error_handling</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_05_safe_lookups_and_error_handling%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Type Safety, KeyError, and Safe Lookups</strong>: Guaranteed compile-time and runtime type safety with NodeNotFoundError and TypeCastError.</p>
+<pre><code class="language-crystal"><span class="c"># 1. Raising on missing nodes:</span>
+<span class="c"># self[&quot;Missing&quot;] raises Godot::NodeNotFoundError (inherits from KeyError)</span>
+<span class="k">begin</span>
+  cam <span class="o">=</span> <span class="k">self</span>[<span class="s">&quot;MissingCamera&quot;</span>]
+<span class="k">rescue</span> ex : <span class="t">Godot</span><span class="t">::</span><span class="t">NodeNotFoundError</span>
+  <span class="t">Godot</span>.print(<span class="s">&quot;Camera node missing from scene: </span><span class="i">#{</span>ex.message<span class="i">}</span><span class="s">&quot;</span>)
+<span class="k">end</span>
+
+<span class="c"># 2. Safe lookups returning nil instead of raising:</span>
+<span class="k">if</span> maybe_cam <span class="o">=</span> <span class="k">self</span>[<span class="s">&quot;Camera3D&quot;</span>]?
+  <span class="c"># Found</span>
+<span class="k">end</span>
+
+<span class="c"># 3. Type-safe casting with TypeCastError:</span>
+<span class="c"># self[&quot;Sprite2D&quot;, Godot::Camera3D] raises TypeCastError if node is not a Camera3D</span>
+<span class="c"># self[&quot;Sprite2D&quot;, Godot::Camera3D]? returns nil on type mismatch</span>
+<span class="k">if</span> sprite <span class="o">=</span> <span class="k">self</span>[<span class="s">&quot;Visuals/PlayerSprite&quot;</span>, <span class="t">Godot</span><span class="t">::</span><span class="t">Sprite2D</span>]?
+  sprite.visible <span class="o">=</span> <span class="n">true</span>
+<span class="k">end</span>
+
+<span class="c"># 4. Scene unique type-safe helpers:</span>
+hp <span class="o">=</span> unique_as(<span class="s">&quot;HealthBar&quot;</span>, <span class="t">Godot</span><span class="t">::</span><span class="t">ProgressBar</span>)
+maybe_hp <span class="o">=</span> unique_as?(<span class="s">&quot;NonExistent&quot;</span>, <span class="t">Godot</span><span class="t">::</span><span class="t">ProgressBar</span>) <span class="c"># returns nil</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_06_tilde_and_node_context:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_06_tilde_and_node_context</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_06_tilde_and_node_context%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Unary Tilde Operator and NodeContext Scoping</strong>: Using ~(&quot;$Path&quot;).as(Type), ~(&quot;%Path&quot;).as(Type), and ~Type with zero allocation overhead.</p>
+<pre><code class="language-crystal"><span class="c"># Enter active NodeContext scope:</span>
+<span class="k">self</span>.with_context <span class="k">do</span>
+  <span class="c"># 1. Direct Node retrieval via ~(&quot;$Path&quot;):</span>
+  camera <span class="o">=</span> <span class="o">~</span><span class="s">&quot;$Camera3D&quot;</span>
+
+  <span class="c"># 2. Typed cast via (~&quot;$Path&quot;).as(Type):</span>
+  player <span class="o">=</span> (<span class="o">~</span><span class="s">&quot;$Entities/Player&quot;</span>).<span class="k">as</span>(<span class="t">Player</span>)
+
+  <span class="c"># 3. Scene-unique typed cast via (~&quot;%Name&quot;).as(Type):</span>
+  health_bar <span class="o">=</span> (<span class="o">~</span><span class="s">&quot;%HealthBar&quot;</span>).<span class="k">as</span>(<span class="t">ProgressBar</span>)
+
+  <span class="c"># 4. Two-tier resolution via ~Type (name first, then child search; raises Godot::NodeNotFoundError if missing):</span>
+  hero <span class="o">=</span> <span class="o">~</span><span class="t">Player</span>
+
+  <span class="c"># 5. Nilable two-tier resolution via ~Type? (returns nil if missing, get_node_or_null parity):</span>
+  <span class="k">if</span> optional_sprite <span class="o">=</span> <span class="o">~</span><span class="t">Godot</span><span class="t">::</span><span class="t">Sprite2D</span>?
+    optional_sprite.visible <span class="o">=</span> <span class="n">true</span>
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

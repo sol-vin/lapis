@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::VisualShaderNodeVectorFunc::Function - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>VisualShaderNodeVectorFunc::<wbr>Function
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/generated/classes/classes_part6.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="FuncNormalize">
+        <strong>FuncNormalize</strong> = <code><span class="n">0_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncSaturate">
+        <strong>FuncSaturate</strong> = <code><span class="n">1_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncNegate">
+        <strong>FuncNegate</strong> = <code><span class="n">2_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncReciprocal">
+        <strong>FuncReciprocal</strong> = <code><span class="n">3_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncAbs">
+        <strong>FuncAbs</strong> = <code><span class="n">4_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncAcos">
+        <strong>FuncAcos</strong> = <code><span class="n">5_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncAcosh">
+        <strong>FuncAcosh</strong> = <code><span class="n">6_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncAsin">
+        <strong>FuncAsin</strong> = <code><span class="n">7_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncAsinh">
+        <strong>FuncAsinh</strong> = <code><span class="n">8_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncAtan">
+        <strong>FuncAtan</strong> = <code><span class="n">9_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncAtanh">
+        <strong>FuncAtanh</strong> = <code><span class="n">10_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncCeil">
+        <strong>FuncCeil</strong> = <code><span class="n">11_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncCos">
+        <strong>FuncCos</strong> = <code><span class="n">12_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncCosh">
+        <strong>FuncCosh</strong> = <code><span class="n">13_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncDegrees">
+        <strong>FuncDegrees</strong> = <code><span class="n">14_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncExp">
+        <strong>FuncExp</strong> = <code><span class="n">15_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncExp2">
+        <strong>FuncExp2</strong> = <code><span class="n">16_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncFloor">
+        <strong>FuncFloor</strong> = <code><span class="n">17_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncFract">
+        <strong>FuncFract</strong> = <code><span class="n">18_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncInverseSqrt">
+        <strong>FuncInverseSqrt</strong> = <code><span class="n">19_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncLog">
+        <strong>FuncLog</strong> = <code><span class="n">20_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncLog2">
+        <strong>FuncLog2</strong> = <code><span class="n">21_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncRadians">
+        <strong>FuncRadians</strong> = <code><span class="n">22_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncRound">
+        <strong>FuncRound</strong> = <code><span class="n">23_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncRoundeven">
+        <strong>FuncRoundeven</strong> = <code><span class="n">24_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncSign">
+        <strong>FuncSign</strong> = <code><span class="n">25_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncSin">
+        <strong>FuncSin</strong> = <code><span class="n">26_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncSinh">
+        <strong>FuncSinh</strong> = <code><span class="n">27_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncSqrt">
+        <strong>FuncSqrt</strong> = <code><span class="n">28_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncTan">
+        <strong>FuncTan</strong> = <code><span class="n">29_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncTanh">
+        <strong>FuncTanh</strong> = <code><span class="n">30_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncTrunc">
+        <strong>FuncTrunc</strong> = <code><span class="n">31_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncOneminus">
+        <strong>FuncOneminus</strong> = <code><span class="n">32_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FuncMax">
+        <strong>FuncMax</strong> = <code><span class="n">33_i64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#func_abs%3F-instance-method" class="signature"><strong>#func_abs?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncAbs">FuncAbs</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_acos%3F-instance-method" class="signature"><strong>#func_acos?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncAcos">FuncAcos</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_acosh%3F-instance-method" class="signature"><strong>#func_acosh?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncAcosh">FuncAcosh</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_asin%3F-instance-method" class="signature"><strong>#func_asin?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncAsin">FuncAsin</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_asinh%3F-instance-method" class="signature"><strong>#func_asinh?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncAsinh">FuncAsinh</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_atan%3F-instance-method" class="signature"><strong>#func_atan?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncAtan">FuncAtan</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_atanh%3F-instance-method" class="signature"><strong>#func_atanh?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncAtanh">FuncAtanh</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_ceil%3F-instance-method" class="signature"><strong>#func_ceil?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncCeil">FuncCeil</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_cos%3F-instance-method" class="signature"><strong>#func_cos?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncCos">FuncCos</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_cosh%3F-instance-method" class="signature"><strong>#func_cosh?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncCosh">FuncCosh</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_degrees%3F-instance-method" class="signature"><strong>#func_degrees?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncDegrees">FuncDegrees</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_exp2%3F-instance-method" class="signature"><strong>#func_exp2?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncExp2">FuncExp2</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_exp%3F-instance-method" class="signature"><strong>#func_exp?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncExp">FuncExp</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_floor%3F-instance-method" class="signature"><strong>#func_floor?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncFloor">FuncFloor</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_fract%3F-instance-method" class="signature"><strong>#func_fract?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncFract">FuncFract</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_inverse_sqrt%3F-instance-method" class="signature"><strong>#func_inverse_sqrt?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncInverseSqrt">FuncInverseSqrt</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_log2%3F-instance-method" class="signature"><strong>#func_log2?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncLog2">FuncLog2</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_log%3F-instance-method" class="signature"><strong>#func_log?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncLog">FuncLog</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_max%3F-instance-method" class="signature"><strong>#func_max?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncMax">FuncMax</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_negate%3F-instance-method" class="signature"><strong>#func_negate?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncNegate">FuncNegate</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_normalize%3F-instance-method" class="signature"><strong>#func_normalize?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncNormalize">FuncNormalize</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_oneminus%3F-instance-method" class="signature"><strong>#func_oneminus?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncOneminus">FuncOneminus</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_radians%3F-instance-method" class="signature"><strong>#func_radians?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncRadians">FuncRadians</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_reciprocal%3F-instance-method" class="signature"><strong>#func_reciprocal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncReciprocal">FuncReciprocal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_round%3F-instance-method" class="signature"><strong>#func_round?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncRound">FuncRound</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_roundeven%3F-instance-method" class="signature"><strong>#func_roundeven?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncRoundeven">FuncRoundeven</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_saturate%3F-instance-method" class="signature"><strong>#func_saturate?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncSaturate">FuncSaturate</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_sign%3F-instance-method" class="signature"><strong>#func_sign?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncSign">FuncSign</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_sin%3F-instance-method" class="signature"><strong>#func_sin?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncSin">FuncSin</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_sinh%3F-instance-method" class="signature"><strong>#func_sinh?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncSinh">FuncSinh</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_sqrt%3F-instance-method" class="signature"><strong>#func_sqrt?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncSqrt">FuncSqrt</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_tan%3F-instance-method" class="signature"><strong>#func_tan?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncTan">FuncTan</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_tanh%3F-instance-method" class="signature"><strong>#func_tanh?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncTanh">FuncTanh</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#func_trunc%3F-instance-method" class="signature"><strong>#func_trunc?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncTrunc">FuncTrunc</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="func_abs?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_abs?</strong>
+
+        <a class="method-permalink" href="#func_abs%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncAbs">FuncAbs</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_acos?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_acos?</strong>
+
+        <a class="method-permalink" href="#func_acos%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncAcos">FuncAcos</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_acosh?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_acosh?</strong>
+
+        <a class="method-permalink" href="#func_acosh%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncAcosh">FuncAcosh</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_asin?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_asin?</strong>
+
+        <a class="method-permalink" href="#func_asin%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncAsin">FuncAsin</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_asinh?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_asinh?</strong>
+
+        <a class="method-permalink" href="#func_asinh%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncAsinh">FuncAsinh</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_atan?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_atan?</strong>
+
+        <a class="method-permalink" href="#func_atan%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncAtan">FuncAtan</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_atanh?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_atanh?</strong>
+
+        <a class="method-permalink" href="#func_atanh%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncAtanh">FuncAtanh</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_ceil?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_ceil?</strong>
+
+        <a class="method-permalink" href="#func_ceil%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncCeil">FuncCeil</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_cos?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_cos?</strong>
+
+        <a class="method-permalink" href="#func_cos%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncCos">FuncCos</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_cosh?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_cosh?</strong>
+
+        <a class="method-permalink" href="#func_cosh%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncCosh">FuncCosh</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_degrees?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_degrees?</strong>
+
+        <a class="method-permalink" href="#func_degrees%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncDegrees">FuncDegrees</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_exp2?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_exp2?</strong>
+
+        <a class="method-permalink" href="#func_exp2%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncExp2">FuncExp2</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_exp?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_exp?</strong>
+
+        <a class="method-permalink" href="#func_exp%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncExp">FuncExp</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_floor?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_floor?</strong>
+
+        <a class="method-permalink" href="#func_floor%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncFloor">FuncFloor</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_fract?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_fract?</strong>
+
+        <a class="method-permalink" href="#func_fract%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncFract">FuncFract</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_inverse_sqrt?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_inverse_sqrt?</strong>
+
+        <a class="method-permalink" href="#func_inverse_sqrt%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncInverseSqrt">FuncInverseSqrt</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_log2?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_log2?</strong>
+
+        <a class="method-permalink" href="#func_log2%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncLog2">FuncLog2</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_log?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_log?</strong>
+
+        <a class="method-permalink" href="#func_log%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncLog">FuncLog</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_max?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_max?</strong>
+
+        <a class="method-permalink" href="#func_max%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncMax">FuncMax</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_negate?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_negate?</strong>
+
+        <a class="method-permalink" href="#func_negate%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncNegate">FuncNegate</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_normalize?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_normalize?</strong>
+
+        <a class="method-permalink" href="#func_normalize%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncNormalize">FuncNormalize</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_oneminus?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_oneminus?</strong>
+
+        <a class="method-permalink" href="#func_oneminus%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncOneminus">FuncOneminus</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_radians?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_radians?</strong>
+
+        <a class="method-permalink" href="#func_radians%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncRadians">FuncRadians</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_reciprocal?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_reciprocal?</strong>
+
+        <a class="method-permalink" href="#func_reciprocal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncReciprocal">FuncReciprocal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_round?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_round?</strong>
+
+        <a class="method-permalink" href="#func_round%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncRound">FuncRound</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_roundeven?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_roundeven?</strong>
+
+        <a class="method-permalink" href="#func_roundeven%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncRoundeven">FuncRoundeven</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_saturate?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_saturate?</strong>
+
+        <a class="method-permalink" href="#func_saturate%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncSaturate">FuncSaturate</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_sign?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_sign?</strong>
+
+        <a class="method-permalink" href="#func_sign%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncSign">FuncSign</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_sin?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_sin?</strong>
+
+        <a class="method-permalink" href="#func_sin%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncSin">FuncSin</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_sinh?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_sinh?</strong>
+
+        <a class="method-permalink" href="#func_sinh%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncSinh">FuncSinh</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_sqrt?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_sqrt?</strong>
+
+        <a class="method-permalink" href="#func_sqrt%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncSqrt">FuncSqrt</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_tan?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_tan?</strong>
+
+        <a class="method-permalink" href="#func_tan%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncTan">FuncTan</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_tanh?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_tanh?</strong>
+
+        <a class="method-permalink" href="#func_tanh%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncTanh">FuncTanh</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="func_trunc?-instance-method">
+      <div class="signature">
+        
+        def <strong>func_trunc?</strong>
+
+        <a class="method-permalink" href="#func_trunc%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/VisualShaderNodeVectorFunc/Function.html#FuncTrunc">FuncTrunc</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::SignalSubscription - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Godot::<wbr>SignalSubscription
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../Godot/SignalSubscription.html">Godot::SignalSubscription</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Represents an active signal subscription or awaiter</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/signals/subscription.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28target_id%3AUInt64%2Csignal_name%3AString%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29-class-method" class="signature"><strong>.new</strong>(target_id : UInt64, signal_name : String, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, callback : Proc(Array(Variant), Void) | Nil = <span class="n">nil</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#active%3F%3ABool-instance-method" class="signature"><strong>#active?</strong> : Bool</a>
+        
+          <div class="summary"><p>Returns true if this subscription is still active and listening</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#args%3AArray%28Variant%29-instance-method" class="signature"><strong>#args</strong> : Array(Variant)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#callback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil-instance-method" class="signature"><strong>#callback</strong> : Proc(Array(Variant), Void) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#completed%3F%3ABool-instance-method" class="signature"><strong>#completed?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#connected%3F%3ABool-instance-method" class="signature"><strong>#connected?</strong> : Bool</a>
+        
+          <div class="summary"><p>Idiomatic alias for <code><a href="../Godot/SignalSubscription.html#active%3F%3ABool-instance-method">#active?</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#disconnect%3AVoid-instance-method" class="signature"><strong>#disconnect</strong> : Void</a>
+        
+          <div class="summary"><p>Idiomatic alias for <code><a href="../Godot/SignalSubscription.html#unsubscribe%3AVoid-instance-method">#unsubscribe</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#flags%3AConnectFlags-instance-method" class="signature"><strong>#flags</strong> : ConnectFlags</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#freed%3F%3ABool-instance-method" class="signature"><strong>#freed?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#mark_completed%21%3AVoid-instance-method" class="signature"><strong>#mark_completed!</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#mark_freed%21%3AVoid-instance-method" class="signature"><strong>#mark_freed!</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#mark_unsubscribed%21%3AVoid-instance-method" class="signature"><strong>#mark_unsubscribed!</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#proc_closure_data%3APointer%28Void%29-instance-method" class="signature"><strong>#proc_closure_data</strong> : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#proc_closure_data%3D%28proc_closure_data%3APointer%28Void%29%29-instance-method" class="signature"><strong>#proc_closure_data=</strong>(proc_closure_data : Pointer(Void))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#proc_pointer%3APointer%28Void%29-instance-method" class="signature"><strong>#proc_pointer</strong> : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#proc_pointer%3D%28proc_pointer%3APointer%28Void%29%29-instance-method" class="signature"><strong>#proc_pointer=</strong>(proc_pointer : Pointer(Void))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#receiver%3AGodot%3A%3AObject%7CNil-instance-method" class="signature"><strong>#receiver</strong> : Godot::Object | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#receiver_id%3AUInt64%7CNil-instance-method" class="signature"><strong>#receiver_id</strong> : UInt64 | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#signal_name%3AString-instance-method" class="signature"><strong>#signal_name</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#static_slot_token%3AUInt64-instance-method" class="signature"><strong>#static_slot_token</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#static_slot_token%3D%28static_slot_token%3AUInt64%29-instance-method" class="signature"><strong>#static_slot_token=</strong>(static_slot_token : UInt64)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#string_args%3AArray%28String%29-instance-method" class="signature"><strong>#string_args</strong> : Array(String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#target_id%3AUInt64-instance-method" class="signature"><strong>#target_id</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trigger%28signal_args%3AArray%28Variant%29%29%3AVoid-instance-method" class="signature"><strong>#trigger</strong>(signal_args : Array(Variant)) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#typed_fast_path%3D%28typed_fast_path%3ABool%29-instance-method" class="signature"><strong>#typed_fast_path=</strong>(typed_fast_path : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#typed_fast_path%3F%3ABool-instance-method" class="signature"><strong>#typed_fast_path?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unsubscribe%3AVoid-instance-method" class="signature"><strong>#unsubscribe</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#unsubscribed%3F%3ABool-instance-method" class="signature"><strong>#unsubscribed?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#waiting_fiber%3AFiber%7CNil-instance-method" class="signature"><strong>#waiting_fiber</strong> : Fiber | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#waiting_fiber%3D%28waiting_fiber%3AFiber%7CNil%29-instance-method" class="signature"><strong>#waiting_fiber=</strong>(waiting_fiber : Fiber | Nil)</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(target_id:UInt64,signal_name:String,flags:ConnectFlags=ConnectFlags::None,callback:Proc(Array(Variant),Void)|Nil=nil,receiver:Godot::Object|Nil=nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(target_id : UInt64, signal_name : <a href="../String.html">String</a>, flags : <a href="../Godot/ConnectFlags.html">ConnectFlags</a> = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, callback : Proc(<a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>), Void) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, receiver : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#new%28target_id%3AUInt64%2Csignal_name%3AString%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="active?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>active?</strong> : Bool
+
+        <a class="method-permalink" href="#active%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if this subscription is still active and listening</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="args:Array(Variant)-instance-method">
+      <div class="signature">
+        
+        def <strong>args</strong> : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>)
+
+        <a class="method-permalink" href="#args%3AArray%28Variant%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="callback:Proc(Array(Variant),Void)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>callback</strong> : Proc(<a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>), Void) | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#callback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="completed?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>completed?</strong> : Bool
+
+        <a class="method-permalink" href="#completed%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="connected?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>connected?</strong> : Bool
+
+        <a class="method-permalink" href="#connected%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Idiomatic alias for <code><a href="../Godot/SignalSubscription.html#active%3F%3ABool-instance-method">#active?</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="disconnect:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>disconnect</strong> : Void
+
+        <a class="method-permalink" href="#disconnect%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Idiomatic alias for <code><a href="../Godot/SignalSubscription.html#unsubscribe%3AVoid-instance-method">#unsubscribe</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="flags:ConnectFlags-instance-method">
+      <div class="signature">
+        
+        def <strong>flags</strong> : <a href="../Godot/ConnectFlags.html">ConnectFlags</a>
+
+        <a class="method-permalink" href="#flags%3AConnectFlags-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="freed?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>freed?</strong> : Bool
+
+        <a class="method-permalink" href="#freed%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="mark_completed!:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>mark_completed!</strong> : Void
+
+        <a class="method-permalink" href="#mark_completed%21%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="mark_freed!:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>mark_freed!</strong> : Void
+
+        <a class="method-permalink" href="#mark_freed%21%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="mark_unsubscribed!:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>mark_unsubscribed!</strong> : Void
+
+        <a class="method-permalink" href="#mark_unsubscribed%21%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="proc_closure_data:Pointer(Void)-instance-method">
+      <div class="signature">
+        
+        def <strong>proc_closure_data</strong> : Pointer(Void)
+
+        <a class="method-permalink" href="#proc_closure_data%3APointer%28Void%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="proc_closure_data=(proc_closure_data:Pointer(Void))-instance-method">
+      <div class="signature">
+        
+        def <strong>proc_closure_data=</strong>(proc_closure_data : Pointer(Void))
+
+        <a class="method-permalink" href="#proc_closure_data%3D%28proc_closure_data%3APointer%28Void%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="proc_pointer:Pointer(Void)-instance-method">
+      <div class="signature">
+        
+        def <strong>proc_pointer</strong> : Pointer(Void)
+
+        <a class="method-permalink" href="#proc_pointer%3APointer%28Void%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="proc_pointer=(proc_pointer:Pointer(Void))-instance-method">
+      <div class="signature">
+        
+        def <strong>proc_pointer=</strong>(proc_pointer : Pointer(Void))
+
+        <a class="method-permalink" href="#proc_pointer%3D%28proc_pointer%3APointer%28Void%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="receiver:Godot::Object|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>receiver</strong> : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#receiver%3AGodot%3A%3AObject%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="receiver_id:UInt64|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>receiver_id</strong> : UInt64 | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#receiver_id%3AUInt64%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="signal_name:String-instance-method">
+      <div class="signature">
+        
+        def <strong>signal_name</strong> : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#signal_name%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="static_slot_token:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>static_slot_token</strong> : UInt64
+
+        <a class="method-permalink" href="#static_slot_token%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="static_slot_token=(static_slot_token:UInt64)-instance-method">
+      <div class="signature">
+        
+        def <strong>static_slot_token=</strong>(static_slot_token : UInt64)
+
+        <a class="method-permalink" href="#static_slot_token%3D%28static_slot_token%3AUInt64%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="string_args:Array(String)-instance-method">
+      <div class="signature">
+        
+        def <strong>string_args</strong> : <a href="../Array.html">Array</a>(<a href="../String.html">String</a>)
+
+        <a class="method-permalink" href="#string_args%3AArray%28String%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="target_id:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>target_id</strong> : UInt64
+
+        <a class="method-permalink" href="#target_id%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trigger(signal_args:Array(Variant)):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>trigger</strong>(signal_args : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>)) : Void
+
+        <a class="method-permalink" href="#trigger%28signal_args%3AArray%28Variant%29%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="typed_fast_path=(typed_fast_path:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>typed_fast_path=</strong>(typed_fast_path : Bool)
+
+        <a class="method-permalink" href="#typed_fast_path%3D%28typed_fast_path%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="typed_fast_path?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>typed_fast_path?</strong> : Bool
+
+        <a class="method-permalink" href="#typed_fast_path%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unsubscribe:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>unsubscribe</strong> : Void
+
+        <a class="method-permalink" href="#unsubscribe%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="unsubscribed?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>unsubscribed?</strong> : Bool
+
+        <a class="method-permalink" href="#unsubscribed%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="waiting_fiber:Fiber|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>waiting_fiber</strong> : <a href="../Fiber.html">Fiber</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#waiting_fiber%3AFiber%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="waiting_fiber=(waiting_fiber:Fiber|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>waiting_fiber=</strong>(waiting_fiber : <a href="../Fiber.html">Fiber</a> | <a href="../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#waiting_fiber%3D%28waiting_fiber%3AFiber%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

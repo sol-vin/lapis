@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::RenderingServer::ViewportDebugDraw - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>RenderingServer::<wbr>ViewportDebugDraw
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/generated/classes/classes_part5.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="ViewportDebugDrawDisabled">
+        <strong>ViewportDebugDrawDisabled</strong> = <code><span class="n">0_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawUnshaded">
+        <strong>ViewportDebugDrawUnshaded</strong> = <code><span class="n">1_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawLighting">
+        <strong>ViewportDebugDrawLighting</strong> = <code><span class="n">2_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawOverdraw">
+        <strong>ViewportDebugDrawOverdraw</strong> = <code><span class="n">3_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawWireframe">
+        <strong>ViewportDebugDrawWireframe</strong> = <code><span class="n">4_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawNormalBuffer">
+        <strong>ViewportDebugDrawNormalBuffer</strong> = <code><span class="n">5_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawVoxelGiAlbedo">
+        <strong>ViewportDebugDrawVoxelGiAlbedo</strong> = <code><span class="n">6_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawVoxelGiLighting">
+        <strong>ViewportDebugDrawVoxelGiLighting</strong> = <code><span class="n">7_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawVoxelGiEmission">
+        <strong>ViewportDebugDrawVoxelGiEmission</strong> = <code><span class="n">8_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawShadowAtlas">
+        <strong>ViewportDebugDrawShadowAtlas</strong> = <code><span class="n">9_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawDirectionalShadowAtlas">
+        <strong>ViewportDebugDrawDirectionalShadowAtlas</strong> = <code><span class="n">10_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawSceneLuminance">
+        <strong>ViewportDebugDrawSceneLuminance</strong> = <code><span class="n">11_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawSsao">
+        <strong>ViewportDebugDrawSsao</strong> = <code><span class="n">12_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawSsil">
+        <strong>ViewportDebugDrawSsil</strong> = <code><span class="n">13_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawPssmSplits">
+        <strong>ViewportDebugDrawPssmSplits</strong> = <code><span class="n">14_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawDecalAtlas">
+        <strong>ViewportDebugDrawDecalAtlas</strong> = <code><span class="n">15_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawSdfgi">
+        <strong>ViewportDebugDrawSdfgi</strong> = <code><span class="n">16_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawSdfgiProbes">
+        <strong>ViewportDebugDrawSdfgiProbes</strong> = <code><span class="n">17_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawGiBuffer">
+        <strong>ViewportDebugDrawGiBuffer</strong> = <code><span class="n">18_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawDisableLod">
+        <strong>ViewportDebugDrawDisableLod</strong> = <code><span class="n">19_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawClusterOmniLights">
+        <strong>ViewportDebugDrawClusterOmniLights</strong> = <code><span class="n">20_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawClusterSpotLights">
+        <strong>ViewportDebugDrawClusterSpotLights</strong> = <code><span class="n">21_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawClusterDecals">
+        <strong>ViewportDebugDrawClusterDecals</strong> = <code><span class="n">22_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawClusterReflectionProbes">
+        <strong>ViewportDebugDrawClusterReflectionProbes</strong> = <code><span class="n">23_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawOccluders">
+        <strong>ViewportDebugDrawOccluders</strong> = <code><span class="n">24_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawMotionVectors">
+        <strong>ViewportDebugDrawMotionVectors</strong> = <code><span class="n">25_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ViewportDebugDrawInternalBuffer">
+        <strong>ViewportDebugDrawInternalBuffer</strong> = <code><span class="n">26_i64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_cluster_decals%3F-instance-method" class="signature"><strong>#viewport_debug_draw_cluster_decals?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawClusterDecals">ViewportDebugDrawClusterDecals</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_cluster_omni_lights%3F-instance-method" class="signature"><strong>#viewport_debug_draw_cluster_omni_lights?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawClusterOmniLights">ViewportDebugDrawClusterOmniLights</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_cluster_reflection_probes%3F-instance-method" class="signature"><strong>#viewport_debug_draw_cluster_reflection_probes?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawClusterReflectionProbes">ViewportDebugDrawClusterReflectionProbes</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_cluster_spot_lights%3F-instance-method" class="signature"><strong>#viewport_debug_draw_cluster_spot_lights?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawClusterSpotLights">ViewportDebugDrawClusterSpotLights</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_decal_atlas%3F-instance-method" class="signature"><strong>#viewport_debug_draw_decal_atlas?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawDecalAtlas">ViewportDebugDrawDecalAtlas</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_directional_shadow_atlas%3F-instance-method" class="signature"><strong>#viewport_debug_draw_directional_shadow_atlas?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawDirectionalShadowAtlas">ViewportDebugDrawDirectionalShadowAtlas</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_disable_lod%3F-instance-method" class="signature"><strong>#viewport_debug_draw_disable_lod?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawDisableLod">ViewportDebugDrawDisableLod</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_disabled%3F-instance-method" class="signature"><strong>#viewport_debug_draw_disabled?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawDisabled">ViewportDebugDrawDisabled</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_gi_buffer%3F-instance-method" class="signature"><strong>#viewport_debug_draw_gi_buffer?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawGiBuffer">ViewportDebugDrawGiBuffer</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_internal_buffer%3F-instance-method" class="signature"><strong>#viewport_debug_draw_internal_buffer?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawInternalBuffer">ViewportDebugDrawInternalBuffer</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_lighting%3F-instance-method" class="signature"><strong>#viewport_debug_draw_lighting?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawLighting">ViewportDebugDrawLighting</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_motion_vectors%3F-instance-method" class="signature"><strong>#viewport_debug_draw_motion_vectors?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawMotionVectors">ViewportDebugDrawMotionVectors</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_normal_buffer%3F-instance-method" class="signature"><strong>#viewport_debug_draw_normal_buffer?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawNormalBuffer">ViewportDebugDrawNormalBuffer</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_occluders%3F-instance-method" class="signature"><strong>#viewport_debug_draw_occluders?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawOccluders">ViewportDebugDrawOccluders</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_overdraw%3F-instance-method" class="signature"><strong>#viewport_debug_draw_overdraw?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawOverdraw">ViewportDebugDrawOverdraw</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_pssm_splits%3F-instance-method" class="signature"><strong>#viewport_debug_draw_pssm_splits?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawPssmSplits">ViewportDebugDrawPssmSplits</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_scene_luminance%3F-instance-method" class="signature"><strong>#viewport_debug_draw_scene_luminance?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawSceneLuminance">ViewportDebugDrawSceneLuminance</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_sdfgi%3F-instance-method" class="signature"><strong>#viewport_debug_draw_sdfgi?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawSdfgi">ViewportDebugDrawSdfgi</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_sdfgi_probes%3F-instance-method" class="signature"><strong>#viewport_debug_draw_sdfgi_probes?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawSdfgiProbes">ViewportDebugDrawSdfgiProbes</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_shadow_atlas%3F-instance-method" class="signature"><strong>#viewport_debug_draw_shadow_atlas?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawShadowAtlas">ViewportDebugDrawShadowAtlas</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_ssao%3F-instance-method" class="signature"><strong>#viewport_debug_draw_ssao?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawSsao">ViewportDebugDrawSsao</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_ssil%3F-instance-method" class="signature"><strong>#viewport_debug_draw_ssil?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawSsil">ViewportDebugDrawSsil</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_unshaded%3F-instance-method" class="signature"><strong>#viewport_debug_draw_unshaded?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawUnshaded">ViewportDebugDrawUnshaded</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_voxel_gi_albedo%3F-instance-method" class="signature"><strong>#viewport_debug_draw_voxel_gi_albedo?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawVoxelGiAlbedo">ViewportDebugDrawVoxelGiAlbedo</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_voxel_gi_emission%3F-instance-method" class="signature"><strong>#viewport_debug_draw_voxel_gi_emission?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawVoxelGiEmission">ViewportDebugDrawVoxelGiEmission</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_voxel_gi_lighting%3F-instance-method" class="signature"><strong>#viewport_debug_draw_voxel_gi_lighting?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawVoxelGiLighting">ViewportDebugDrawVoxelGiLighting</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#viewport_debug_draw_wireframe%3F-instance-method" class="signature"><strong>#viewport_debug_draw_wireframe?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawWireframe">ViewportDebugDrawWireframe</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="viewport_debug_draw_cluster_decals?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_cluster_decals?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_cluster_decals%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawClusterDecals">ViewportDebugDrawClusterDecals</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_cluster_omni_lights?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_cluster_omni_lights?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_cluster_omni_lights%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawClusterOmniLights">ViewportDebugDrawClusterOmniLights</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_cluster_reflection_probes?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_cluster_reflection_probes?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_cluster_reflection_probes%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawClusterReflectionProbes">ViewportDebugDrawClusterReflectionProbes</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_cluster_spot_lights?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_cluster_spot_lights?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_cluster_spot_lights%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawClusterSpotLights">ViewportDebugDrawClusterSpotLights</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_decal_atlas?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_decal_atlas?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_decal_atlas%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawDecalAtlas">ViewportDebugDrawDecalAtlas</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_directional_shadow_atlas?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_directional_shadow_atlas?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_directional_shadow_atlas%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawDirectionalShadowAtlas">ViewportDebugDrawDirectionalShadowAtlas</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_disable_lod?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_disable_lod?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_disable_lod%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawDisableLod">ViewportDebugDrawDisableLod</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_disabled?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_disabled?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_disabled%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawDisabled">ViewportDebugDrawDisabled</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_gi_buffer?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_gi_buffer?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_gi_buffer%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawGiBuffer">ViewportDebugDrawGiBuffer</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_internal_buffer?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_internal_buffer?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_internal_buffer%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawInternalBuffer">ViewportDebugDrawInternalBuffer</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_lighting?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_lighting?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_lighting%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawLighting">ViewportDebugDrawLighting</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_motion_vectors?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_motion_vectors?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_motion_vectors%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawMotionVectors">ViewportDebugDrawMotionVectors</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_normal_buffer?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_normal_buffer?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_normal_buffer%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawNormalBuffer">ViewportDebugDrawNormalBuffer</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_occluders?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_occluders?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_occluders%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawOccluders">ViewportDebugDrawOccluders</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_overdraw?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_overdraw?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_overdraw%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawOverdraw">ViewportDebugDrawOverdraw</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_pssm_splits?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_pssm_splits?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_pssm_splits%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawPssmSplits">ViewportDebugDrawPssmSplits</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_scene_luminance?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_scene_luminance?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_scene_luminance%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawSceneLuminance">ViewportDebugDrawSceneLuminance</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_sdfgi?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_sdfgi?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_sdfgi%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawSdfgi">ViewportDebugDrawSdfgi</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_sdfgi_probes?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_sdfgi_probes?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_sdfgi_probes%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawSdfgiProbes">ViewportDebugDrawSdfgiProbes</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_shadow_atlas?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_shadow_atlas?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_shadow_atlas%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawShadowAtlas">ViewportDebugDrawShadowAtlas</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_ssao?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_ssao?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_ssao%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawSsao">ViewportDebugDrawSsao</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_ssil?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_ssil?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_ssil%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawSsil">ViewportDebugDrawSsil</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_unshaded?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_unshaded?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_unshaded%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawUnshaded">ViewportDebugDrawUnshaded</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_voxel_gi_albedo?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_voxel_gi_albedo?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_voxel_gi_albedo%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawVoxelGiAlbedo">ViewportDebugDrawVoxelGiAlbedo</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_voxel_gi_emission?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_voxel_gi_emission?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_voxel_gi_emission%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawVoxelGiEmission">ViewportDebugDrawVoxelGiEmission</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_voxel_gi_lighting?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_voxel_gi_lighting?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_voxel_gi_lighting%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawVoxelGiLighting">ViewportDebugDrawVoxelGiLighting</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport_debug_draw_wireframe?-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport_debug_draw_wireframe?</strong>
+
+        <a class="method-permalink" href="#viewport_debug_draw_wireframe%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingServer/ViewportDebugDraw.html#ViewportDebugDrawWireframe">ViewportDebugDrawWireframe</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

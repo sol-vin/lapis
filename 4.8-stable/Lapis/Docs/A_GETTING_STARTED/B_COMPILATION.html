@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::A_GETTING_STARTED::B_COMPILATION - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>A_GETTING_STARTED::<wbr>B_COMPILATION
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="building-lapis-from-source" class="anchor" href="#building-lapis-from-source">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Building Lapis from Source</h1>
+<p>Comprehensive guide to compiling the complete Lapis engine toolchain from source,
+understanding the three compilation tiers, runtime DLL dependencies, Windows shadow loading,
+and in-editor hot-reloading.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>The Three Compilation Tiers</strong></td>
+      <td><code>.topic_00_compilation_tiers</code></td>
+      <td>Overview of the native C++ bridge, Crystal game library, and Godot engine.</td>
+    </tr>
+    <tr>
+      <td><strong>The Golden Build Rule: make all</strong></td>
+      <td><code>.topic_01_the_golden_build_rule</code></td>
+      <td>Always use make all to compile, link, synchronize, and test all targets safely.</td>
+    </tr>
+    <tr>
+      <td><strong>Windows Shadow DLL File-Lock Avoidance</strong></td>
+      <td><code>.topic_02_windows_shadow_loading</code></td>
+      <td>Mechanics of runtime shadow DLL cloning to allow background recompilation while Godot is open.</td>
+    </tr>
+    <tr>
+      <td><strong>Automatic Shadow DLL Cleanup</strong></td>
+      <td><code>.topic_03_shadow_cleanup_lifecycle</code></td>
+      <td>Lifecycle cleanup of temporary shadow DLLs on startup, during reload, and on engine shutdown.</td>
+    </tr>
+    <tr>
+      <td><strong>Runtime DLL Dependencies</strong></td>
+      <td><code>.topic_04_runtime_dependencies</code></td>
+      <td>Required platform shared libraries for Crystal garbage collection and regular expressions.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Bridge Source</strong>: <code>src/bridge/crystal_bridge.cpp</code></li>
+<li><strong>Module Loader</strong>: <code>src/bridge/module_loader.hpp</code></li>
+<li><strong>Makefile</strong>: <code>Makefile</code></li>
+<li><strong>Related Submodule</strong>: <code><a href="../../../Lapis/Docs/A_GETTING_STARTED/A_INSTALLATION.html">Docs::A_GETTING_STARTED::A_INSTALLATION</a></code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/a_getting_started/b_compilation.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_compilation_tiers%3ANil-class-method" class="signature"><strong>.topic_00_compilation_tiers</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>The Three Compilation Tiers</strong>: Overview of the native C++ bridge, Crystal game library, and Godot engine.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_the_golden_build_rule%3ANil-class-method" class="signature"><strong>.topic_01_the_golden_build_rule</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>The Golden Build Rule: make all</strong>: Always use make all to compile, link, synchronize, and test all targets safely.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_windows_shadow_loading%3ANil-class-method" class="signature"><strong>.topic_02_windows_shadow_loading</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Windows Shadow DLL File-Lock Avoidance</strong>: Mechanics of runtime shadow DLL cloning to allow background recompilation while Godot is open.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_shadow_cleanup_lifecycle%3ANil-class-method" class="signature"><strong>.topic_03_shadow_cleanup_lifecycle</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Automatic Shadow DLL Cleanup</strong>: Lifecycle cleanup of temporary shadow DLLs on startup, during reload, and on engine shutdown.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_04_runtime_dependencies%3ANil-class-method" class="signature"><strong>.topic_04_runtime_dependencies</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Runtime DLL Dependencies</strong>: Required platform shared libraries for Crystal garbage collection and regular expressions.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_compilation_tiers:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_compilation_tiers</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_compilation_tiers%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>The Three Compilation Tiers</strong>: Overview of the native C++ bridge, Crystal game library, and Godot engine.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Tier 1: C++ GDExtension Loader Bridge (bin/crystal_bridge.dll)</li>
+<li>Tier 2: Crystal Game &amp; Addon Libraries (bin/game.dll, bin/plugin.dll)</li>
+<li>Tier 3: Standalone Executable Host (bin/game.exe) or Godot Editor (godot.exe)</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_the_golden_build_rule:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_the_golden_build_rule</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_the_golden_build_rule%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>The Golden Build Rule: make all</strong>: Always use make all to compile, link, synchronize, and test all targets safely.</p>
+<p>Whenever compiling or rebuilding in the Lapis workspace, developers and agents must run:</p>
+<pre><code class="language-bash">make all</code></pre>
+<p>Or for release-optimized compilation:</p>
+<pre><code class="language-bash">make all RELEASE=1</code></pre>
+<h4><a id="why-partial-builds-are-prohibited" class="anchor" href="#why-partial-builds-are-prohibited">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Why Partial Builds are Prohibited:</h4>
+<p>Running partial targets in isolation (e.g. <code>make bridge</code> or <code>make game_dll</code>) fails to synchronize runtime dependencies and GDExtension manifests across consumer projects (<code>examples/</code>, <code>template/</code>, <code>performance/</code>).</p>
+<p><code>make all</code> guarantees the following sequential steps:</p>
+<ol>
+<li>Verifies runtime directory layout (<code>dirs</code>).</li>
+<li>Validates and stages runtime DLLs (<code>gc.dll</code>, <code>pcre2-8.dll</code>, <code>iconv-2.dll</code>, <code>libgodot.dll</code>).</li>
+<li>Compiles <code>src/bridge/crystal_bridge.cpp</code> into <code>bin/crystal_bridge.dll</code> with debug symbols.</li>
+<li>Compiles the native editor plugin <code>bin/plugin.dll</code>.</li>
+<li>Generates project node bindings and compiles the root game library <code>bin/game.dll</code>.</li>
+<li>Compiles the standalone runner <code>bin/game.exe</code>.</li>
+<li>Compiles all example showcase games in <code>examples/</code>.</li>
+<li>Compiles the starter templates (<code>template/</code>, <code>template-addon/</code>).</li>
+<li>Synchronizes all output binaries across all 22 target folders.</li>
+<li>Executes the multi-tier test suite.</li>
+</ol>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_windows_shadow_loading:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_windows_shadow_loading</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_windows_shadow_loading%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Windows Shadow DLL File-Lock Avoidance</strong>: Mechanics of runtime shadow DLL cloning to allow background recompilation while Godot is open.</p>
+<p>On Windows, opening a dynamic library with <code>LoadLibraryA</code> acquires an exclusive operating system file lock on disk. If the Godot Editor is running, the Crystal compiler cannot overwrite <code>bin/game.dll</code>, triggering <strong>Windows Error 32 (Sharing Violation)</strong>.</p>
+<h4><a id="how-lapis-solves-this" class="anchor" href="#how-lapis-solves-this">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>How Lapis Solves This:</h4>
+<p>In <code>src/bridge/module_loader.hpp</code>, the loader bridge never locks <code>bin/game.dll</code> directly during development:</p>
+<ol>
+<li>When the editor boots or reloads, the bridge creates a timestamped shadow copy:
+<code>bin/game.dll_loaded_&lt;PID&gt;_&lt;TIMESTAMP&gt;.dll</code></li>
+<li>It copies companion debug symbols (<code>.pdb</code>) alongside the shadow copy so radare2 retains line-level debugging.</li>
+<li>The bridge passes the shadow copy to <code>LoadLibraryExA</code>.</li>
+<li><code>bin/game.dll</code> remains completely unlocked on disk!</li>
+<li>The developer can rebuild <code>game.dll</code> freely in the background while the Godot Editor stays open.</li>
+<li>Pressing <strong>F5</strong> in the Godot Editor triggers an instant hot-reload.</li>
+</ol>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_shadow_cleanup_lifecycle:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_shadow_cleanup_lifecycle</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_shadow_cleanup_lifecycle%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Automatic Shadow DLL Cleanup</strong>: Lifecycle cleanup of temporary shadow DLLs on startup, during reload, and on engine shutdown.</p>
+<p>To prevent disk bloat from accumulated shadow copies over long development sessions, Lapis implements automatic multi-directory sweeping:</p>
+<ol>
+<li><strong>On Engine Startup (<code>load_crystal_game_library</code>)</strong>:
+<code>cleanup_old_shadow_dlls</code> scans <code>bridge_dir</code>, candidate output directories, and root <code>bin/</code>, immediately unlinking any shadow files whose host processes have exited.</li>
+<li><strong>On Runtime Reload</strong>:
+Prior shadow files from earlier reloads whose locks were released are deleted automatically.</li>
+<li><strong>On Engine Shutdown (<code>unload_crystal_game_library</code>)</strong>:
+The bridge sweeps all scanned directories.</li>
+<li><strong>Manual Storage Reclamation</strong>:
+Run <code>lapis clean --shadows</code> at any time to prune all stale shadow files across your workstation without touching compiled game binaries.</li>
+</ol>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_04_runtime_dependencies:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_04_runtime_dependencies</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_04_runtime_dependencies%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Runtime DLL Dependencies</strong>: Required platform shared libraries for Crystal garbage collection and regular expressions.</p>
+<p>Every Lapis target directory requires the following shared libraries alongside <code>crystal_bridge.dll</code> and <code>game.dll</code>:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Shared Library</th>
+      <th>Purpose</th>
+      <th>Source</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>gc.dll</code></td>
+      <td>Boehm-Demers-Weiser Garbage Collector</td>
+      <td>Crystal distribution (<code>bin/</code>)</td>
+    </tr>
+    <tr>
+      <td><code>pcre2-8.dll</code></td>
+      <td>Perl-Compatible Regular Expressions v2</td>
+      <td>Crystal distribution (<code>bin/</code>)</td>
+    </tr>
+    <tr>
+      <td><code>iconv-2.dll</code></td>
+      <td>Character encoding conversion library</td>
+      <td>Crystal distribution (<code>bin/</code>)</td>
+    </tr>
+    <tr>
+      <td><code>libgodot.dll</code></td>
+      <td>Standalone Godot engine core dynamic library</td>
+      <td>Workspace <code>bin/</code></td>
+    </tr>
+  </tbody>
+</table>
+<p>Run <code>make deps</code> or <code>lapis deps</code> at any time to verify and stage these libraries automatically.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

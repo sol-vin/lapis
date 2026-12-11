@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::RenderingDevice::Limit - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>RenderingDevice::<wbr>Limit
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/generated/classes/classes_part5.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="LimitMaxBoundUniformSets">
+        <strong>LimitMaxBoundUniformSets</strong> = <code><span class="n">0_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxFramebufferColorAttachments">
+        <strong>LimitMaxFramebufferColorAttachments</strong> = <code><span class="n">1_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxTexturesPerUniformSet">
+        <strong>LimitMaxTexturesPerUniformSet</strong> = <code><span class="n">2_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxSamplersPerUniformSet">
+        <strong>LimitMaxSamplersPerUniformSet</strong> = <code><span class="n">3_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxStorageBuffersPerUniformSet">
+        <strong>LimitMaxStorageBuffersPerUniformSet</strong> = <code><span class="n">4_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxStorageImagesPerUniformSet">
+        <strong>LimitMaxStorageImagesPerUniformSet</strong> = <code><span class="n">5_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxUniformBuffersPerUniformSet">
+        <strong>LimitMaxUniformBuffersPerUniformSet</strong> = <code><span class="n">6_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxDrawIndexedIndex">
+        <strong>LimitMaxDrawIndexedIndex</strong> = <code><span class="n">7_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxFramebufferHeight">
+        <strong>LimitMaxFramebufferHeight</strong> = <code><span class="n">8_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxFramebufferWidth">
+        <strong>LimitMaxFramebufferWidth</strong> = <code><span class="n">9_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxTextureArrayLayers">
+        <strong>LimitMaxTextureArrayLayers</strong> = <code><span class="n">10_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxTextureSize1d">
+        <strong>LimitMaxTextureSize1d</strong> = <code><span class="n">11_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxTextureSize2d">
+        <strong>LimitMaxTextureSize2d</strong> = <code><span class="n">12_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxTextureSize3d">
+        <strong>LimitMaxTextureSize3d</strong> = <code><span class="n">13_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxTextureSizeCube">
+        <strong>LimitMaxTextureSizeCube</strong> = <code><span class="n">14_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxTexturesPerShaderStage">
+        <strong>LimitMaxTexturesPerShaderStage</strong> = <code><span class="n">15_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxSamplersPerShaderStage">
+        <strong>LimitMaxSamplersPerShaderStage</strong> = <code><span class="n">16_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxStorageBuffersPerShaderStage">
+        <strong>LimitMaxStorageBuffersPerShaderStage</strong> = <code><span class="n">17_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxStorageImagesPerShaderStage">
+        <strong>LimitMaxStorageImagesPerShaderStage</strong> = <code><span class="n">18_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxUniformBuffersPerShaderStage">
+        <strong>LimitMaxUniformBuffersPerShaderStage</strong> = <code><span class="n">19_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxPushConstantSize">
+        <strong>LimitMaxPushConstantSize</strong> = <code><span class="n">20_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxUniformBufferSize">
+        <strong>LimitMaxUniformBufferSize</strong> = <code><span class="n">21_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxVertexInputAttributeOffset">
+        <strong>LimitMaxVertexInputAttributeOffset</strong> = <code><span class="n">22_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxVertexInputAttributes">
+        <strong>LimitMaxVertexInputAttributes</strong> = <code><span class="n">23_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxVertexInputBindings">
+        <strong>LimitMaxVertexInputBindings</strong> = <code><span class="n">24_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxVertexInputBindingStride">
+        <strong>LimitMaxVertexInputBindingStride</strong> = <code><span class="n">25_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMinUniformBufferOffsetAlignment">
+        <strong>LimitMinUniformBufferOffsetAlignment</strong> = <code><span class="n">26_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxComputeSharedMemorySize">
+        <strong>LimitMaxComputeSharedMemorySize</strong> = <code><span class="n">27_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxComputeWorkgroupCountX">
+        <strong>LimitMaxComputeWorkgroupCountX</strong> = <code><span class="n">28_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxComputeWorkgroupCountY">
+        <strong>LimitMaxComputeWorkgroupCountY</strong> = <code><span class="n">29_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxComputeWorkgroupCountZ">
+        <strong>LimitMaxComputeWorkgroupCountZ</strong> = <code><span class="n">30_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxComputeWorkgroupInvocations">
+        <strong>LimitMaxComputeWorkgroupInvocations</strong> = <code><span class="n">31_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxComputeWorkgroupSizeX">
+        <strong>LimitMaxComputeWorkgroupSizeX</strong> = <code><span class="n">32_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxComputeWorkgroupSizeY">
+        <strong>LimitMaxComputeWorkgroupSizeY</strong> = <code><span class="n">33_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxComputeWorkgroupSizeZ">
+        <strong>LimitMaxComputeWorkgroupSizeZ</strong> = <code><span class="n">34_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxViewportDimensionsX">
+        <strong>LimitMaxViewportDimensionsX</strong> = <code><span class="n">35_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMaxViewportDimensionsY">
+        <strong>LimitMaxViewportDimensionsY</strong> = <code><span class="n">36_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMetalfxTemporalScalerMinScale">
+        <strong>LimitMetalfxTemporalScalerMinScale</strong> = <code><span class="n">46_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LimitMetalfxTemporalScalerMaxScale">
+        <strong>LimitMetalfxTemporalScalerMaxScale</strong> = <code><span class="n">47_i64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#limit_max_bound_uniform_sets%3F-instance-method" class="signature"><strong>#limit_max_bound_uniform_sets?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxBoundUniformSets">LimitMaxBoundUniformSets</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_compute_shared_memory_size%3F-instance-method" class="signature"><strong>#limit_max_compute_shared_memory_size?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeSharedMemorySize">LimitMaxComputeSharedMemorySize</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_compute_workgroup_count_x%3F-instance-method" class="signature"><strong>#limit_max_compute_workgroup_count_x?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeWorkgroupCountX">LimitMaxComputeWorkgroupCountX</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_compute_workgroup_count_y%3F-instance-method" class="signature"><strong>#limit_max_compute_workgroup_count_y?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeWorkgroupCountY">LimitMaxComputeWorkgroupCountY</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_compute_workgroup_count_z%3F-instance-method" class="signature"><strong>#limit_max_compute_workgroup_count_z?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeWorkgroupCountZ">LimitMaxComputeWorkgroupCountZ</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_compute_workgroup_invocations%3F-instance-method" class="signature"><strong>#limit_max_compute_workgroup_invocations?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeWorkgroupInvocations">LimitMaxComputeWorkgroupInvocations</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_compute_workgroup_size_x%3F-instance-method" class="signature"><strong>#limit_max_compute_workgroup_size_x?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeWorkgroupSizeX">LimitMaxComputeWorkgroupSizeX</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_compute_workgroup_size_y%3F-instance-method" class="signature"><strong>#limit_max_compute_workgroup_size_y?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeWorkgroupSizeY">LimitMaxComputeWorkgroupSizeY</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_compute_workgroup_size_z%3F-instance-method" class="signature"><strong>#limit_max_compute_workgroup_size_z?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeWorkgroupSizeZ">LimitMaxComputeWorkgroupSizeZ</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_draw_indexed_index%3F-instance-method" class="signature"><strong>#limit_max_draw_indexed_index?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxDrawIndexedIndex">LimitMaxDrawIndexedIndex</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_framebuffer_color_attachments%3F-instance-method" class="signature"><strong>#limit_max_framebuffer_color_attachments?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxFramebufferColorAttachments">LimitMaxFramebufferColorAttachments</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_framebuffer_height%3F-instance-method" class="signature"><strong>#limit_max_framebuffer_height?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxFramebufferHeight">LimitMaxFramebufferHeight</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_framebuffer_width%3F-instance-method" class="signature"><strong>#limit_max_framebuffer_width?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxFramebufferWidth">LimitMaxFramebufferWidth</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_push_constant_size%3F-instance-method" class="signature"><strong>#limit_max_push_constant_size?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxPushConstantSize">LimitMaxPushConstantSize</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_samplers_per_shader_stage%3F-instance-method" class="signature"><strong>#limit_max_samplers_per_shader_stage?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxSamplersPerShaderStage">LimitMaxSamplersPerShaderStage</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_samplers_per_uniform_set%3F-instance-method" class="signature"><strong>#limit_max_samplers_per_uniform_set?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxSamplersPerUniformSet">LimitMaxSamplersPerUniformSet</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_storage_buffers_per_shader_stage%3F-instance-method" class="signature"><strong>#limit_max_storage_buffers_per_shader_stage?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxStorageBuffersPerShaderStage">LimitMaxStorageBuffersPerShaderStage</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_storage_buffers_per_uniform_set%3F-instance-method" class="signature"><strong>#limit_max_storage_buffers_per_uniform_set?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxStorageBuffersPerUniformSet">LimitMaxStorageBuffersPerUniformSet</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_storage_images_per_shader_stage%3F-instance-method" class="signature"><strong>#limit_max_storage_images_per_shader_stage?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxStorageImagesPerShaderStage">LimitMaxStorageImagesPerShaderStage</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_storage_images_per_uniform_set%3F-instance-method" class="signature"><strong>#limit_max_storage_images_per_uniform_set?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxStorageImagesPerUniformSet">LimitMaxStorageImagesPerUniformSet</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_texture_array_layers%3F-instance-method" class="signature"><strong>#limit_max_texture_array_layers?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxTextureArrayLayers">LimitMaxTextureArrayLayers</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_texture_size1d%3F-instance-method" class="signature"><strong>#limit_max_texture_size1d?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxTextureSize1d">LimitMaxTextureSize1d</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_texture_size2d%3F-instance-method" class="signature"><strong>#limit_max_texture_size2d?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxTextureSize2d">LimitMaxTextureSize2d</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_texture_size3d%3F-instance-method" class="signature"><strong>#limit_max_texture_size3d?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxTextureSize3d">LimitMaxTextureSize3d</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_texture_size_cube%3F-instance-method" class="signature"><strong>#limit_max_texture_size_cube?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxTextureSizeCube">LimitMaxTextureSizeCube</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_textures_per_shader_stage%3F-instance-method" class="signature"><strong>#limit_max_textures_per_shader_stage?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxTexturesPerShaderStage">LimitMaxTexturesPerShaderStage</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_textures_per_uniform_set%3F-instance-method" class="signature"><strong>#limit_max_textures_per_uniform_set?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxTexturesPerUniformSet">LimitMaxTexturesPerUniformSet</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_uniform_buffer_size%3F-instance-method" class="signature"><strong>#limit_max_uniform_buffer_size?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxUniformBufferSize">LimitMaxUniformBufferSize</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_uniform_buffers_per_shader_stage%3F-instance-method" class="signature"><strong>#limit_max_uniform_buffers_per_shader_stage?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxUniformBuffersPerShaderStage">LimitMaxUniformBuffersPerShaderStage</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_uniform_buffers_per_uniform_set%3F-instance-method" class="signature"><strong>#limit_max_uniform_buffers_per_uniform_set?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxUniformBuffersPerUniformSet">LimitMaxUniformBuffersPerUniformSet</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_vertex_input_attribute_offset%3F-instance-method" class="signature"><strong>#limit_max_vertex_input_attribute_offset?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxVertexInputAttributeOffset">LimitMaxVertexInputAttributeOffset</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_vertex_input_attributes%3F-instance-method" class="signature"><strong>#limit_max_vertex_input_attributes?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxVertexInputAttributes">LimitMaxVertexInputAttributes</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_vertex_input_binding_stride%3F-instance-method" class="signature"><strong>#limit_max_vertex_input_binding_stride?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxVertexInputBindingStride">LimitMaxVertexInputBindingStride</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_vertex_input_bindings%3F-instance-method" class="signature"><strong>#limit_max_vertex_input_bindings?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxVertexInputBindings">LimitMaxVertexInputBindings</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_viewport_dimensions_x%3F-instance-method" class="signature"><strong>#limit_max_viewport_dimensions_x?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxViewportDimensionsX">LimitMaxViewportDimensionsX</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_max_viewport_dimensions_y%3F-instance-method" class="signature"><strong>#limit_max_viewport_dimensions_y?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxViewportDimensionsY">LimitMaxViewportDimensionsY</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_metalfx_temporal_scaler_max_scale%3F-instance-method" class="signature"><strong>#limit_metalfx_temporal_scaler_max_scale?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMetalfxTemporalScalerMaxScale">LimitMetalfxTemporalScalerMaxScale</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_metalfx_temporal_scaler_min_scale%3F-instance-method" class="signature"><strong>#limit_metalfx_temporal_scaler_min_scale?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMetalfxTemporalScalerMinScale">LimitMetalfxTemporalScalerMinScale</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#limit_min_uniform_buffer_offset_alignment%3F-instance-method" class="signature"><strong>#limit_min_uniform_buffer_offset_alignment?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMinUniformBufferOffsetAlignment">LimitMinUniformBufferOffsetAlignment</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="limit_max_bound_uniform_sets?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_bound_uniform_sets?</strong>
+
+        <a class="method-permalink" href="#limit_max_bound_uniform_sets%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxBoundUniformSets">LimitMaxBoundUniformSets</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_compute_shared_memory_size?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_compute_shared_memory_size?</strong>
+
+        <a class="method-permalink" href="#limit_max_compute_shared_memory_size%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeSharedMemorySize">LimitMaxComputeSharedMemorySize</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_compute_workgroup_count_x?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_compute_workgroup_count_x?</strong>
+
+        <a class="method-permalink" href="#limit_max_compute_workgroup_count_x%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeWorkgroupCountX">LimitMaxComputeWorkgroupCountX</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_compute_workgroup_count_y?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_compute_workgroup_count_y?</strong>
+
+        <a class="method-permalink" href="#limit_max_compute_workgroup_count_y%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeWorkgroupCountY">LimitMaxComputeWorkgroupCountY</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_compute_workgroup_count_z?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_compute_workgroup_count_z?</strong>
+
+        <a class="method-permalink" href="#limit_max_compute_workgroup_count_z%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeWorkgroupCountZ">LimitMaxComputeWorkgroupCountZ</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_compute_workgroup_invocations?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_compute_workgroup_invocations?</strong>
+
+        <a class="method-permalink" href="#limit_max_compute_workgroup_invocations%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeWorkgroupInvocations">LimitMaxComputeWorkgroupInvocations</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_compute_workgroup_size_x?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_compute_workgroup_size_x?</strong>
+
+        <a class="method-permalink" href="#limit_max_compute_workgroup_size_x%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeWorkgroupSizeX">LimitMaxComputeWorkgroupSizeX</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_compute_workgroup_size_y?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_compute_workgroup_size_y?</strong>
+
+        <a class="method-permalink" href="#limit_max_compute_workgroup_size_y%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeWorkgroupSizeY">LimitMaxComputeWorkgroupSizeY</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_compute_workgroup_size_z?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_compute_workgroup_size_z?</strong>
+
+        <a class="method-permalink" href="#limit_max_compute_workgroup_size_z%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxComputeWorkgroupSizeZ">LimitMaxComputeWorkgroupSizeZ</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_draw_indexed_index?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_draw_indexed_index?</strong>
+
+        <a class="method-permalink" href="#limit_max_draw_indexed_index%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxDrawIndexedIndex">LimitMaxDrawIndexedIndex</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_framebuffer_color_attachments?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_framebuffer_color_attachments?</strong>
+
+        <a class="method-permalink" href="#limit_max_framebuffer_color_attachments%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxFramebufferColorAttachments">LimitMaxFramebufferColorAttachments</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_framebuffer_height?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_framebuffer_height?</strong>
+
+        <a class="method-permalink" href="#limit_max_framebuffer_height%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxFramebufferHeight">LimitMaxFramebufferHeight</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_framebuffer_width?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_framebuffer_width?</strong>
+
+        <a class="method-permalink" href="#limit_max_framebuffer_width%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxFramebufferWidth">LimitMaxFramebufferWidth</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_push_constant_size?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_push_constant_size?</strong>
+
+        <a class="method-permalink" href="#limit_max_push_constant_size%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxPushConstantSize">LimitMaxPushConstantSize</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_samplers_per_shader_stage?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_samplers_per_shader_stage?</strong>
+
+        <a class="method-permalink" href="#limit_max_samplers_per_shader_stage%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxSamplersPerShaderStage">LimitMaxSamplersPerShaderStage</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_samplers_per_uniform_set?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_samplers_per_uniform_set?</strong>
+
+        <a class="method-permalink" href="#limit_max_samplers_per_uniform_set%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxSamplersPerUniformSet">LimitMaxSamplersPerUniformSet</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_storage_buffers_per_shader_stage?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_storage_buffers_per_shader_stage?</strong>
+
+        <a class="method-permalink" href="#limit_max_storage_buffers_per_shader_stage%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxStorageBuffersPerShaderStage">LimitMaxStorageBuffersPerShaderStage</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_storage_buffers_per_uniform_set?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_storage_buffers_per_uniform_set?</strong>
+
+        <a class="method-permalink" href="#limit_max_storage_buffers_per_uniform_set%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxStorageBuffersPerUniformSet">LimitMaxStorageBuffersPerUniformSet</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_storage_images_per_shader_stage?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_storage_images_per_shader_stage?</strong>
+
+        <a class="method-permalink" href="#limit_max_storage_images_per_shader_stage%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxStorageImagesPerShaderStage">LimitMaxStorageImagesPerShaderStage</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_storage_images_per_uniform_set?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_storage_images_per_uniform_set?</strong>
+
+        <a class="method-permalink" href="#limit_max_storage_images_per_uniform_set%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxStorageImagesPerUniformSet">LimitMaxStorageImagesPerUniformSet</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_texture_array_layers?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_texture_array_layers?</strong>
+
+        <a class="method-permalink" href="#limit_max_texture_array_layers%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxTextureArrayLayers">LimitMaxTextureArrayLayers</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_texture_size1d?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_texture_size1d?</strong>
+
+        <a class="method-permalink" href="#limit_max_texture_size1d%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxTextureSize1d">LimitMaxTextureSize1d</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_texture_size2d?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_texture_size2d?</strong>
+
+        <a class="method-permalink" href="#limit_max_texture_size2d%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxTextureSize2d">LimitMaxTextureSize2d</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_texture_size3d?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_texture_size3d?</strong>
+
+        <a class="method-permalink" href="#limit_max_texture_size3d%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxTextureSize3d">LimitMaxTextureSize3d</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_texture_size_cube?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_texture_size_cube?</strong>
+
+        <a class="method-permalink" href="#limit_max_texture_size_cube%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxTextureSizeCube">LimitMaxTextureSizeCube</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_textures_per_shader_stage?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_textures_per_shader_stage?</strong>
+
+        <a class="method-permalink" href="#limit_max_textures_per_shader_stage%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxTexturesPerShaderStage">LimitMaxTexturesPerShaderStage</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_textures_per_uniform_set?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_textures_per_uniform_set?</strong>
+
+        <a class="method-permalink" href="#limit_max_textures_per_uniform_set%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxTexturesPerUniformSet">LimitMaxTexturesPerUniformSet</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_uniform_buffer_size?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_uniform_buffer_size?</strong>
+
+        <a class="method-permalink" href="#limit_max_uniform_buffer_size%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxUniformBufferSize">LimitMaxUniformBufferSize</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_uniform_buffers_per_shader_stage?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_uniform_buffers_per_shader_stage?</strong>
+
+        <a class="method-permalink" href="#limit_max_uniform_buffers_per_shader_stage%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxUniformBuffersPerShaderStage">LimitMaxUniformBuffersPerShaderStage</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_uniform_buffers_per_uniform_set?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_uniform_buffers_per_uniform_set?</strong>
+
+        <a class="method-permalink" href="#limit_max_uniform_buffers_per_uniform_set%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxUniformBuffersPerUniformSet">LimitMaxUniformBuffersPerUniformSet</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_vertex_input_attribute_offset?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_vertex_input_attribute_offset?</strong>
+
+        <a class="method-permalink" href="#limit_max_vertex_input_attribute_offset%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxVertexInputAttributeOffset">LimitMaxVertexInputAttributeOffset</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_vertex_input_attributes?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_vertex_input_attributes?</strong>
+
+        <a class="method-permalink" href="#limit_max_vertex_input_attributes%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxVertexInputAttributes">LimitMaxVertexInputAttributes</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_vertex_input_binding_stride?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_vertex_input_binding_stride?</strong>
+
+        <a class="method-permalink" href="#limit_max_vertex_input_binding_stride%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxVertexInputBindingStride">LimitMaxVertexInputBindingStride</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_vertex_input_bindings?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_vertex_input_bindings?</strong>
+
+        <a class="method-permalink" href="#limit_max_vertex_input_bindings%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxVertexInputBindings">LimitMaxVertexInputBindings</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_viewport_dimensions_x?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_viewport_dimensions_x?</strong>
+
+        <a class="method-permalink" href="#limit_max_viewport_dimensions_x%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxViewportDimensionsX">LimitMaxViewportDimensionsX</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_max_viewport_dimensions_y?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_max_viewport_dimensions_y?</strong>
+
+        <a class="method-permalink" href="#limit_max_viewport_dimensions_y%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMaxViewportDimensionsY">LimitMaxViewportDimensionsY</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_metalfx_temporal_scaler_max_scale?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_metalfx_temporal_scaler_max_scale?</strong>
+
+        <a class="method-permalink" href="#limit_metalfx_temporal_scaler_max_scale%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMetalfxTemporalScalerMaxScale">LimitMetalfxTemporalScalerMaxScale</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_metalfx_temporal_scaler_min_scale?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_metalfx_temporal_scaler_min_scale?</strong>
+
+        <a class="method-permalink" href="#limit_metalfx_temporal_scaler_min_scale%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMetalfxTemporalScalerMinScale">LimitMetalfxTemporalScalerMinScale</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="limit_min_uniform_buffer_offset_alignment?-instance-method">
+      <div class="signature">
+        
+        def <strong>limit_min_uniform_buffer_offset_alignment?</strong>
+
+        <a class="method-permalink" href="#limit_min_uniform_buffer_offset_alignment%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/RenderingDevice/Limit.html#LimitMinUniformBufferOffsetAlignment">LimitMinUniformBufferOffsetAlignment</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Editor::ActionDriver - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Lapis::<wbr>Editor::<wbr>ActionDriver
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/Editor/ActionDriver.html">Lapis::Editor::ActionDriver</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/editor/action_driver.cr
+    
+    <br/>
+  
+    
+      libgodot/editor/action_driver_vision.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28base%3AGodot%3A%3AControl%7CNil%3Dnil%29-class-method" class="signature"><strong>.new</strong>(base : Godot::Control | Nil = <span class="n">nil</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#action_log%3AArray%28String%29-instance-method" class="signature"><strong>#action_log</strong> : Array(String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#base_control%3AGodot%3A%3AControl%7CNil-instance-method" class="signature"><strong>#base_control</strong> : Godot::Control | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#capture_ai_manifest%28output_dir%3AString%3D%22reports/ai_vision%22%29%3ANamedTuple%28manifest_path%3AString%2Cscreenshot_path%3AString%2Ccount%3AInt32%29-instance-method" class="signature"><strong>#capture_ai_manifest</strong>(output_dir : String = <span class="s">&quot;reports/ai_vision&quot;</span>) : NamedTuple(manifest_path: String, screenshot_path: String, count: Int32)</a>
+        
+          <div class="summary"><p>Discovers all visible interactive controls, saves crops, full screenshot, and a JSON manifest</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#click%28control%3AGodot%3A%3AControl%29%3AVoid-instance-method" class="signature"><strong>#click</strong>(control : Godot::Control) : Void</a>
+        
+          <div class="summary"><p>Simulates a mouse click (mouse button down + mouse button up) at center of target control</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#click_crystal_build_button%3ABool-instance-method" class="signature"><strong>#click_crystal_build_button</strong> : Bool</a>
+        
+          <div class="summary"><p>Clicks the &quot;Build Crystal&quot; toolbar button</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#crop_element%28control%3AGodot%3A%3AControl%2Coutput_path%3AString%3D%22reports/elements/element.png%22%29%3AString%7CNil-instance-method" class="signature"><strong>#crop_element</strong>(control : Godot::Control, output_path : String = <span class="s">&quot;reports/elements/element.png&quot;</span>) : String | Nil</a>
+        
+          <div class="summary"><p>Crops a single Control into an isolated PNG screenshot based on its global rectangle</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#double_click%28control%3AGodot%3A%3AControl%29%3AVoid-instance-method" class="signature"><strong>#double_click</strong>(control : Godot::Control) : Void</a>
+        
+          <div class="summary"><p>Simulates a double-click</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#dump_dom%28root%3AGodot%3A%3ANode%7CNil%3Dnil%2Cmax_depth%3AInt32%3D6%29%3AString-instance-method" class="signature"><strong>#dump_dom</strong>(root : Godot::Node | Nil = <span class="n">nil</span>, max_depth : Int32 = <span class="n">6</span>) : String</a>
+        
+          <div class="summary"><p>Dumps the editor UI hierarchy as an indented text tree</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_button%28text_or_name%3AString%2Croot%3AGodot%3A%3ANode%7CNil%3Dnil%29%3AGodot%3A%3AButton%7CNil-instance-method" class="signature"><strong>#find_button</strong>(text_or_name : String, root : Godot::Node | Nil = <span class="n">nil</span>) : Godot::Button | Nil</a>
+        
+          <div class="summary"><p>Finds a Button by text, tooltip, or node name</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_control%28selector%3AString%2Croot%3AGodot%3A%3ANode%7CNil%3Dnil%29%3AGodot%3A%3AControl%7CNil-instance-method" class="signature"><strong>#find_control</strong>(selector : String, root : Godot::Node | Nil = <span class="n">nil</span>) : Godot::Control | Nil</a>
+        
+          <div class="summary"><p>Finds a generic Control by CSS/XPath-like selector (e.g.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_control_where%28root%3AGodot%3A%3ANode%7CNil%3Dnil%2Cmax_depth%3AInt32%3D12%2C%26predicate%3AGodot%3A%3AControl-%3EBool%29%3AGodot%3A%3AControl%7CNil-instance-method" class="signature"><strong>#find_control_where</strong>(root : Godot::Node | Nil = <span class="n">nil</span>, max_depth : Int32 = <span class="n">12</span>, &predicate : Godot::Control -> Bool) : Godot::Control | Nil</a>
+        
+          <div class="summary"><p>Finds any Control matching predicate recursively</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_crystal_build_button%3AGodot%3A%3AButton%7CNil-instance-method" class="signature"><strong>#find_crystal_build_button</strong> : Godot::Button | Nil</a>
+        
+          <div class="summary"><p>Locates the &quot;Build Crystal&quot; toolbar button</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_crystal_console_dock%3AGodot%3A%3AControl%7CNil-instance-method" class="signature"><strong>#find_crystal_console_dock</strong> : Godot::Control | Nil</a>
+        
+          <div class="summary"><p>Locates the &quot;CrystalConsoleDock&quot; bottom panel companion control</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_crystal_panel%3AGodot%3A%3AControl%7CNil-instance-method" class="signature"><strong>#find_crystal_panel</strong> : Godot::Control | Nil</a>
+        
+          <div class="summary"><p>Locates the &quot;CrystalPanel&quot; main screen hub control</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_dock%28dock_name%3AString%29%3AGodot%3A%3AControl%7CNil-instance-method" class="signature"><strong>#find_dock</strong>(dock_name : String) : Godot::Control | Nil</a>
+        
+          <div class="summary"><p>Finds an Editor Dock by title/name (e.g.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_inspector_property%28prop_name%3AString%29%3AGodot%3A%3AControl%7CNil-instance-method" class="signature"><strong>#find_inspector_property</strong>(prop_name : String) : Godot::Control | Nil</a>
+        
+          <div class="summary"><p>Finds an Inspector EditorProperty control for property name</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_line_edit%28name_or_placeholder%3AString%2Croot%3AGodot%3A%3ANode%7CNil%3Dnil%29%3AGodot%3A%3ALineEdit%7CNil-instance-method" class="signature"><strong>#find_line_edit</strong>(name_or_placeholder : String, root : Godot::Node | Nil = <span class="n">nil</span>) : Godot::LineEdit | Nil</a>
+        
+          <div class="summary"><p>Finds a LineEdit by placeholder text or node name</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_tree%28name_or_class%3AString%3D%22Tree%22%2Croot%3AGodot%3A%3ANode%7CNil%3Dnil%29%3AGodot%3A%3ATree%7CNil-instance-method" class="signature"><strong>#find_tree</strong>(name_or_class : String = <span class="s">&quot;Tree&quot;</span>, root : Godot::Node | Nil = <span class="n">nil</span>) : Godot::Tree | Nil</a>
+        
+          <div class="summary"><p>Finds a Tree control by name or class</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_active_code_edit%3AGodot%3A%3AControl%7CNil-instance-method" class="signature"><strong>#get_active_code_edit</strong> : Godot::Control | Nil</a>
+        
+          <div class="summary"><p>Returns the active CodeEdit control inside ScriptEditor if available</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_current_script_path%3AString%7CNil-instance-method" class="signature"><strong>#get_current_script_path</strong> : String | Nil</a>
+        
+          <div class="summary"><p>Returns the resource path of the currently active script in ScriptEditor, or nil</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_open_script_paths%3AArray%28String%29-instance-method" class="signature"><strong>#get_open_script_paths</strong> : Array(String)</a>
+        
+          <div class="summary"><p>Returns resource paths of all currently open scripts in ScriptEditor</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_crystal_build_button%3F%3ABool-instance-method" class="signature"><strong>#has_crystal_build_button?</strong> : Bool</a>
+        
+          <div class="summary"><p>Checks whether the &quot;Build Crystal&quot; button exists in the editor UI</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_crystal_console_dock%3F%3ABool-instance-method" class="signature"><strong>#has_crystal_console_dock?</strong> : Bool</a>
+        
+          <div class="summary"><p>Checks whether the &quot;CrystalConsoleDock&quot; bottom panel dock exists in the editor UI</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_crystal_panel%3F%3ABool-instance-method" class="signature"><strong>#has_crystal_panel?</strong> : Bool</a>
+        
+          <div class="summary"><p>Checks whether the &quot;CrystalPanel&quot; main screen tab exists in the editor UI</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#log_action%28msg%3AString%29%3AVoid-instance-method" class="signature"><strong>#log_action</strong>(msg : String) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#open_crystal_main_screen%3ABool-instance-method" class="signature"><strong>#open_crystal_main_screen</strong> : Bool</a>
+        
+          <div class="summary"><p>Switches the active main screen tab to Crystal</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#open_scene%28res_path%3AString%29%3AVoid-instance-method" class="signature"><strong>#open_scene</strong>(res_path : String) : Void</a>
+        
+          <div class="summary"><p>Opens a scene in the editor from path</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#open_script%28path%3AString%2Cline%3AInt32%3D1%2Ccol%3AInt32%3D0%29%3ABool-instance-method" class="signature"><strong>#open_script</strong>(path : String, line : Int32 = <span class="n">1</span>, col : Int32 = <span class="n">0</span>) : Bool</a>
+        
+          <div class="summary"><p>Opens a script in the editor's ScriptEditor and jumps to the line/column</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#resolve_editor_base_control%3AGodot%3A%3AControl%7CNil-instance-method" class="signature"><strong>#resolve_editor_base_control</strong> : Godot::Control | Nil</a>
+        
+          <div class="summary"><p>Resolves the root Control of the Godot Editor</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#right_click%28control%3AGodot%3A%3AControl%29%3AVoid-instance-method" class="signature"><strong>#right_click</strong>(control : Godot::Control) : Void</a>
+        
+          <div class="summary"><p>Simulates a right-click (secondary mouse button for context menus)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#save_scene%3AVoid-instance-method" class="signature"><strong>#save_scene</strong> : Void</a>
+        
+          <div class="summary"><p>Triggers Save Scene (Ctrl+S equivalent)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#select_node_in_scene%28node_name_or_path%3AString%29%3AVoid-instance-method" class="signature"><strong>#select_node_in_scene</strong>(node_name_or_path : String) : Void</a>
+        
+          <div class="summary"><p>Selects an edited scene node by name or path</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#select_tab%28container_or_bar%3AGodot%3A%3AControl%2Ctab_name_or_index%3AString%7CInt32%29%3AVoid-instance-method" class="signature"><strong>#select_tab</strong>(container_or_bar : Godot::Control, tab_name_or_index : String | Int32) : Void</a>
+        
+          <div class="summary"><p>Switches an Editor TabBar or TabContainer to the named tab or index</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#switch_to_main_screen%28screen_name%3AString%29%3AVoid-instance-method" class="signature"><strong>#switch_to_main_screen</strong>(screen_name : String) : Void</a>
+        
+          <div class="summary"><p>Switches the Godot Editor Main Screen tab (e.g.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#take_screenshot%28output_path%3AString%3D%22reports/screenshots/editor.png%22%29%3AString%7CNil-instance-method" class="signature"><strong>#take_screenshot</strong>(output_path : String = <span class="s">&quot;reports/screenshots/editor.png&quot;</span>) : String | Nil</a>
+        
+          <div class="summary"><p>Captures full editor viewport screenshot and saves to file</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trigger_crystal_build%3AVoid-instance-method" class="signature"><strong>#trigger_crystal_build</strong> : Void</a>
+        
+          <div class="summary"><p>Triggers the &quot;Build Crystal&quot; compile button</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#type_text%28control%3AGodot%3A%3AControl%2Ctext%3AString%29%3AVoid-instance-method" class="signature"><strong>#type_text</strong>(control : Godot::Control, text : String) : Void</a>
+        
+          <div class="summary"><p>Simulates entering text into a LineEdit / TextEdit</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#wait_for_visible%28control%3AGodot%3A%3AControl%2Ctimeout_sec%3AFloat64%3D3.0%29%3AVoid-instance-method" class="signature"><strong>#wait_for_visible</strong>(control : Godot::Control, timeout_sec : Float64 = <span class="n">3.0</span>) : Void</a>
+        
+          <div class="summary"><p>Waits until control is visible</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#wait_until%28timeout_sec%3AFloat64%3D5.0%2Cmsg%3AString%3D%22%22%2C%26condition%3A-%3EBool%29%3ABool-instance-method" class="signature"><strong>#wait_until</strong>(timeout_sec : Float64 = <span class="n">5.0</span>, msg : String = <span class="s">&quot;&quot;</span>, &condition :  -> Bool) : Bool</a>
+        
+          <div class="summary"><p>Waits until the condition evaluates to true within timeout_sec</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(base:Godot::Control|Nil=nil)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(base : <a href="../../Godot/Control.html">Godot::Control</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#new%28base%3AGodot%3A%3AControl%7CNil%3Dnil%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="action_log:Array(String)-instance-method">
+      <div class="signature">
+        
+        def <strong>action_log</strong> : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#action_log%3AArray%28String%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="base_control:Godot::Control|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>base_control</strong> : <a href="../../Godot/Control.html">Godot::Control</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#base_control%3AGodot%3A%3AControl%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="capture_ai_manifest(output_dir:String=&quot;reports/ai_vision&quot;):NamedTuple(manifest_path:String,screenshot_path:String,count:Int32)-instance-method">
+      <div class="signature">
+        
+        def <strong>capture_ai_manifest</strong>(output_dir : <a href="../../String.html">String</a> = <span class="s">&quot;reports/ai_vision&quot;</span>) : NamedTuple(manifest_path: <a href="../../String.html">String</a>, screenshot_path: <a href="../../String.html">String</a>, count: Int32)
+
+        <a class="method-permalink" href="#capture_ai_manifest%28output_dir%3AString%3D%22reports/ai_vision%22%29%3ANamedTuple%28manifest_path%3AString%2Cscreenshot_path%3AString%2Ccount%3AInt32%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Discovers all visible interactive controls, saves crops, full screenshot, and a JSON manifest</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="click(control:Godot::Control):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>click</strong>(control : <a href="../../Godot/Control.html">Godot::Control</a>) : Void
+
+        <a class="method-permalink" href="#click%28control%3AGodot%3A%3AControl%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Simulates a mouse click (mouse button down + mouse button up) at center of target control</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="click_crystal_build_button:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>click_crystal_build_button</strong> : Bool
+
+        <a class="method-permalink" href="#click_crystal_build_button%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Clicks the &quot;Build Crystal&quot; toolbar button</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="crop_element(control:Godot::Control,output_path:String=&quot;reports/elements/element.png&quot;):String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>crop_element</strong>(control : <a href="../../Godot/Control.html">Godot::Control</a>, output_path : <a href="../../String.html">String</a> = <span class="s">&quot;reports/elements/element.png&quot;</span>) : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#crop_element%28control%3AGodot%3A%3AControl%2Coutput_path%3AString%3D%22reports/elements/element.png%22%29%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Crops a single Control into an isolated PNG screenshot based on its global rectangle</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="double_click(control:Godot::Control):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>double_click</strong>(control : <a href="../../Godot/Control.html">Godot::Control</a>) : Void
+
+        <a class="method-permalink" href="#double_click%28control%3AGodot%3A%3AControl%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Simulates a double-click</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="dump_dom(root:Godot::Node|Nil=nil,max_depth:Int32=6):String-instance-method">
+      <div class="signature">
+        
+        def <strong>dump_dom</strong>(root : <a href="../../Godot/Node.html">Godot::Node</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, max_depth : Int32 = <span class="n">6</span>) : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#dump_dom%28root%3AGodot%3A%3ANode%7CNil%3Dnil%2Cmax_depth%3AInt32%3D6%29%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Dumps the editor UI hierarchy as an indented text tree</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_button(text_or_name:String,root:Godot::Node|Nil=nil):Godot::Button|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>find_button</strong>(text_or_name : <a href="../../String.html">String</a>, root : <a href="../../Godot/Node.html">Godot::Node</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../../Godot/Button.html">Godot::Button</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_button%28text_or_name%3AString%2Croot%3AGodot%3A%3ANode%7CNil%3Dnil%29%3AGodot%3A%3AButton%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Finds a Button by text, tooltip, or node name</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_control(selector:String,root:Godot::Node|Nil=nil):Godot::Control|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>find_control</strong>(selector : <a href="../../String.html">String</a>, root : <a href="../../Godot/Node.html">Godot::Node</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../../Godot/Control.html">Godot::Control</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_control%28selector%3AString%2Croot%3AGodot%3A%3ANode%7CNil%3Dnil%29%3AGodot%3A%3AControl%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Finds a generic Control by CSS/XPath-like selector (e.g. &quot;Button[text='Build']&quot;, &quot;LineEdit#Filter&quot;, &quot;CrystalPanel&quot;)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_control_where(root:Godot::Node|Nil=nil,max_depth:Int32=12,&amp;predicate:Godot::Control-&gt;Bool):Godot::Control|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>find_control_where</strong>(root : <a href="../../Godot/Node.html">Godot::Node</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, max_depth : Int32 = <span class="n">12</span>, &predicate : <a href="../../Godot/Control.html">Godot::Control</a> -> Bool) : <a href="../../Godot/Control.html">Godot::Control</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_control_where%28root%3AGodot%3A%3ANode%7CNil%3Dnil%2Cmax_depth%3AInt32%3D12%2C%26predicate%3AGodot%3A%3AControl-%3EBool%29%3AGodot%3A%3AControl%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Finds any Control matching predicate recursively</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_crystal_build_button:Godot::Button|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>find_crystal_build_button</strong> : <a href="../../Godot/Button.html">Godot::Button</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_crystal_build_button%3AGodot%3A%3AButton%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Locates the &quot;Build Crystal&quot; toolbar button</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_crystal_console_dock:Godot::Control|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>find_crystal_console_dock</strong> : <a href="../../Godot/Control.html">Godot::Control</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_crystal_console_dock%3AGodot%3A%3AControl%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Locates the &quot;CrystalConsoleDock&quot; bottom panel companion control</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_crystal_panel:Godot::Control|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>find_crystal_panel</strong> : <a href="../../Godot/Control.html">Godot::Control</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_crystal_panel%3AGodot%3A%3AControl%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Locates the &quot;CrystalPanel&quot; main screen hub control</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_dock(dock_name:String):Godot::Control|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>find_dock</strong>(dock_name : <a href="../../String.html">String</a>) : <a href="../../Godot/Control.html">Godot::Control</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_dock%28dock_name%3AString%29%3AGodot%3A%3AControl%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Finds an Editor Dock by title/name (e.g. &quot;Scene&quot;, &quot;FileSystem&quot;, &quot;Inspector&quot;, &quot;CrystalPanel&quot;)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_inspector_property(prop_name:String):Godot::Control|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>find_inspector_property</strong>(prop_name : <a href="../../String.html">String</a>) : <a href="../../Godot/Control.html">Godot::Control</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_inspector_property%28prop_name%3AString%29%3AGodot%3A%3AControl%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Finds an Inspector EditorProperty control for property name</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_line_edit(name_or_placeholder:String,root:Godot::Node|Nil=nil):Godot::LineEdit|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>find_line_edit</strong>(name_or_placeholder : <a href="../../String.html">String</a>, root : <a href="../../Godot/Node.html">Godot::Node</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../../Godot/LineEdit.html">Godot::LineEdit</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_line_edit%28name_or_placeholder%3AString%2Croot%3AGodot%3A%3ANode%7CNil%3Dnil%29%3AGodot%3A%3ALineEdit%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Finds a LineEdit by placeholder text or node name</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_tree(name_or_class:String=&quot;Tree&quot;,root:Godot::Node|Nil=nil):Godot::Tree|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>find_tree</strong>(name_or_class : <a href="../../String.html">String</a> = <span class="s">&quot;Tree&quot;</span>, root : <a href="../../Godot/Node.html">Godot::Node</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../../Godot/Tree.html">Godot::Tree</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_tree%28name_or_class%3AString%3D%22Tree%22%2Croot%3AGodot%3A%3ANode%7CNil%3Dnil%29%3AGodot%3A%3ATree%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Finds a Tree control by name or class</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_active_code_edit:Godot::Control|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_active_code_edit</strong> : <a href="../../Godot/Control.html">Godot::Control</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_active_code_edit%3AGodot%3A%3AControl%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the active CodeEdit control inside ScriptEditor if available</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_current_script_path:String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_current_script_path</strong> : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_current_script_path%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the resource path of the currently active script in ScriptEditor, or nil</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_open_script_paths:Array(String)-instance-method">
+      <div class="signature">
+        
+        def <strong>get_open_script_paths</strong> : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#get_open_script_paths%3AArray%28String%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns resource paths of all currently open scripts in ScriptEditor</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_crystal_build_button?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_crystal_build_button?</strong> : Bool
+
+        <a class="method-permalink" href="#has_crystal_build_button%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Checks whether the &quot;Build Crystal&quot; button exists in the editor UI</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_crystal_console_dock?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_crystal_console_dock?</strong> : Bool
+
+        <a class="method-permalink" href="#has_crystal_console_dock%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Checks whether the &quot;CrystalConsoleDock&quot; bottom panel dock exists in the editor UI</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_crystal_panel?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_crystal_panel?</strong> : Bool
+
+        <a class="method-permalink" href="#has_crystal_panel%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Checks whether the &quot;CrystalPanel&quot; main screen tab exists in the editor UI</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="log_action(msg:String):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>log_action</strong>(msg : <a href="../../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#log_action%28msg%3AString%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="open_crystal_main_screen:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>open_crystal_main_screen</strong> : Bool
+
+        <a class="method-permalink" href="#open_crystal_main_screen%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Switches the active main screen tab to Crystal</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="open_scene(res_path:String):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>open_scene</strong>(res_path : <a href="../../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#open_scene%28res_path%3AString%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Opens a scene in the editor from path</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="open_script(path:String,line:Int32=1,col:Int32=0):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>open_script</strong>(path : <a href="../../String.html">String</a>, line : Int32 = <span class="n">1</span>, col : Int32 = <span class="n">0</span>) : Bool
+
+        <a class="method-permalink" href="#open_script%28path%3AString%2Cline%3AInt32%3D1%2Ccol%3AInt32%3D0%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Opens a script in the editor's ScriptEditor and jumps to the line/column</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="resolve_editor_base_control:Godot::Control|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>resolve_editor_base_control</strong> : <a href="../../Godot/Control.html">Godot::Control</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#resolve_editor_base_control%3AGodot%3A%3AControl%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resolves the root Control of the Godot Editor</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="right_click(control:Godot::Control):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>right_click</strong>(control : <a href="../../Godot/Control.html">Godot::Control</a>) : Void
+
+        <a class="method-permalink" href="#right_click%28control%3AGodot%3A%3AControl%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Simulates a right-click (secondary mouse button for context menus)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="save_scene:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>save_scene</strong> : Void
+
+        <a class="method-permalink" href="#save_scene%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Triggers Save Scene (Ctrl+S equivalent)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="select_node_in_scene(node_name_or_path:String):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>select_node_in_scene</strong>(node_name_or_path : <a href="../../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#select_node_in_scene%28node_name_or_path%3AString%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Selects an edited scene node by name or path</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="select_tab(container_or_bar:Godot::Control,tab_name_or_index:String|Int32):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>select_tab</strong>(container_or_bar : <a href="../../Godot/Control.html">Godot::Control</a>, tab_name_or_index : <a href="../../String.html">String</a> | Int32) : Void
+
+        <a class="method-permalink" href="#select_tab%28container_or_bar%3AGodot%3A%3AControl%2Ctab_name_or_index%3AString%7CInt32%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Switches an Editor TabBar or TabContainer to the named tab or index</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="switch_to_main_screen(screen_name:String):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>switch_to_main_screen</strong>(screen_name : <a href="../../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#switch_to_main_screen%28screen_name%3AString%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Switches the Godot Editor Main Screen tab (e.g. &quot;2D&quot;, &quot;3D&quot;, &quot;Script&quot;, &quot;Crystal&quot;)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="take_screenshot(output_path:String=&quot;reports/screenshots/editor.png&quot;):String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>take_screenshot</strong>(output_path : <a href="../../String.html">String</a> = <span class="s">&quot;reports/screenshots/editor.png&quot;</span>) : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#take_screenshot%28output_path%3AString%3D%22reports/screenshots/editor.png%22%29%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Captures full editor viewport screenshot and saves to file</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trigger_crystal_build:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>trigger_crystal_build</strong> : Void
+
+        <a class="method-permalink" href="#trigger_crystal_build%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Triggers the &quot;Build Crystal&quot; compile button</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="type_text(control:Godot::Control,text:String):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>type_text</strong>(control : <a href="../../Godot/Control.html">Godot::Control</a>, text : <a href="../../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#type_text%28control%3AGodot%3A%3AControl%2Ctext%3AString%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Simulates entering text into a LineEdit / TextEdit</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="wait_for_visible(control:Godot::Control,timeout_sec:Float64=3.0):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>wait_for_visible</strong>(control : <a href="../../Godot/Control.html">Godot::Control</a>, timeout_sec : <a href="../../Float64.html">Float64</a> = <span class="n">3.0</span>) : Void
+
+        <a class="method-permalink" href="#wait_for_visible%28control%3AGodot%3A%3AControl%2Ctimeout_sec%3AFloat64%3D3.0%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Waits until control is visible</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="wait_until(timeout_sec:Float64=5.0,msg:String=&quot;&quot;,&amp;condition:-&gt;Bool):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>wait_until</strong>(timeout_sec : <a href="../../Float64.html">Float64</a> = <span class="n">5.0</span>, msg : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>, &condition :  -> Bool) : Bool
+
+        <a class="method-permalink" href="#wait_until%28timeout_sec%3AFloat64%3D5.0%2Cmsg%3AString%3D%22%22%2C%26condition%3A-%3EBool%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Waits until the condition evaluates to true within timeout_sec</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

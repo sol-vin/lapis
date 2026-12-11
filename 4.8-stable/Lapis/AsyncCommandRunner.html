@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::AsyncCommandRunner - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Lapis::<wbr>AsyncCommandRunner
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../Lapis/AsyncCommandRunner.html">Lapis::AsyncCommandRunner</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../Object.html">Object</a></li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/editor/async_command_runner.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="EXIT_CANCELLED">
+        <strong>EXIT_CANCELLED</strong> = <code><span class="n">130</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="POSIX_SIGKILL">
+        <strong>POSIX_SIGKILL</strong> = <code><span class="n">9</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#instance%3AAsyncCommandRunner-class-method" class="signature"><strong>.instance</strong> : AsyncCommandRunner</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#active_command_name%3AString-instance-method" class="signature"><strong>#active_command_name</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cancel%3AVoid-instance-method" class="signature"><strong>#cancel</strong> : Void</a>
+        
+          <div class="summary"><p>Cancels the actively running child process (and any spawned compiler/linker/spec-runner children)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cancelled%3F%3ABool-instance-method" class="signature"><strong>#cancelled?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#elapsed_seconds%3AFloat64-instance-method" class="signature"><strong>#elapsed_seconds</strong> : Float64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#poll%3AVoid-instance-method" class="signature"><strong>#poll</strong> : Void</a>
+        
+          <div class="summary"><p>Drains all queued output events and dispatches callbacks on the calling thread (Godot main thread).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#run%28name%3AString%2Ccommand%3AString%2Cargs%3AArray%28String%29%2Cenv%3AProcess%3A%3AEnv%3Dnil%2Cchdir%3AString%7CNil%3Dnil%2Con_line%3AProc%28String%2CNil%29%7CNil%3Dnil%2Con_progress%3AProc%28String%2CNil%29%7CNil%3Dnil%2C%26on_finish%3AInt32%2CFloat64%2CString-%3ENil%29%3ABool-instance-method" class="signature"><strong>#run</strong>(name : String, command : String, args : Array(String), env : Process::Env = <span class="n">nil</span>, chdir : String | Nil = <span class="n">nil</span>, on_line : Proc(String, Nil) | Nil = <span class="n">nil</span>, on_progress : Proc(String, Nil) | Nil = <span class="n">nil</span>, &on_finish : Int32, Float64, String -> Nil) : Bool</a>
+        
+          <div class="summary"><p>Executes a command asynchronously on a dedicated background OS thread.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#running%3F%3ABool-instance-method" class="signature"><strong>#running?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_on_line%28%26block%3AString-%3ENil%29%3AVoid-instance-method" class="signature"><strong>#set_on_line</strong>(&block : String -> Nil) : Void</a>
+        
+          <div class="summary"><p>Sets or replaces the live line callback</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="instance:AsyncCommandRunner-class-method">
+      <div class="signature">
+        
+        def self.<strong>instance</strong> : <a href="../Lapis/AsyncCommandRunner.html">AsyncCommandRunner</a>
+
+        <a class="method-permalink" href="#instance%3AAsyncCommandRunner-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="active_command_name:String-instance-method">
+      <div class="signature">
+        
+        def <strong>active_command_name</strong> : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#active_command_name%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cancel:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>cancel</strong> : Void
+
+        <a class="method-permalink" href="#cancel%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Cancels the actively running child process (and any spawned compiler/linker/spec-runner children)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cancelled?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>cancelled?</strong> : Bool
+
+        <a class="method-permalink" href="#cancelled%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="elapsed_seconds:Float64-instance-method">
+      <div class="signature">
+        
+        def <strong>elapsed_seconds</strong> : <a href="../Float64.html">Float64</a>
+
+        <a class="method-permalink" href="#elapsed_seconds%3AFloat64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="poll:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>poll</strong> : Void
+
+        <a class="method-permalink" href="#poll%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Drains all queued output events and dispatches callbacks on the calling thread (Godot main thread).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="run(name:String,command:String,args:Array(String),env:Process::Env=nil,chdir:String|Nil=nil,on_line:Proc(String,Nil)|Nil=nil,on_progress:Proc(String,Nil)|Nil=nil,&amp;on_finish:Int32,Float64,String-&gt;Nil):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>run</strong>(name : <a href="../String.html">String</a>, command : <a href="../String.html">String</a>, args : <a href="../Array.html">Array</a>(<a href="../String.html">String</a>), env : Process::Env = <span class="n">nil</span>, chdir : <a href="../String.html">String</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, on_line : Proc(<a href="../String.html">String</a>, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, on_progress : Proc(<a href="../String.html">String</a>, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, &on_finish : Int32, <a href="../Float64.html">Float64</a>, <a href="../String.html">String</a> -> <a href="../Nil.html">Nil</a>) : Bool
+
+        <a class="method-permalink" href="#run%28name%3AString%2Ccommand%3AString%2Cargs%3AArray%28String%29%2Cenv%3AProcess%3A%3AEnv%3Dnil%2Cchdir%3AString%7CNil%3Dnil%2Con_line%3AProc%28String%2CNil%29%7CNil%3Dnil%2Con_progress%3AProc%28String%2CNil%29%7CNil%3Dnil%2C%26on_finish%3AInt32%2CFloat64%2CString-%3ENil%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Executes a command asynchronously on a dedicated background OS thread.
+Returns true if started, false if another command is already active.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="running?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>running?</strong> : Bool
+
+        <a class="method-permalink" href="#running%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_on_line(&amp;block:String-&gt;Nil):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>set_on_line</strong>(&block : <a href="../String.html">String</a> -> <a href="../Nil.html">Nil</a>) : Void
+
+        <a class="method-permalink" href="#set_on_line%28%26block%3AString-%3ENil%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Sets or replaces the live line callback</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

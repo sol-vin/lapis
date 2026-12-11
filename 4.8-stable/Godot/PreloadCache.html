@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::PreloadCache - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Godot::<wbr>PreloadCache
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>In-memory thread-safe cache for preloaded resources</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/extensions/resource.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#%5B%5D%3D%28path%3AString%2Cresource%3AResource%29%3AVoid-class-method" class="signature"><strong>.[]=</strong>(path : String, resource : Resource) : Void</a>
+        
+          <div class="summary"><p>Directly inserts or overrides a resource in the preloaded cache</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clear%3AVoid-class-method" class="signature"><strong>.clear</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#delete%28path%3AString%29%3AResource%7CNil-class-method" class="signature"><strong>.delete</strong>(path : String) : Resource | Nil</a>
+        
+          <div class="summary"><p>Removes a cached resource from memory, returning it if present</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_or_load%28path%3AString%2Ctype%3AT.class%29%3ATforallT-class-method" class="signature"><strong>.get_or_load</strong>(path : String, type : <span class="t">T</span>.<span class="k">class</span>) : T forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_or_load%3F%28path%3AString%2Ctype%3AT.class%29%3AT%7CNilforallT-class-method" class="signature"><strong>.get_or_load?</strong>(path : String, type : <span class="t">T</span>.<span class="k">class</span>) : T | Nil forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has%3F%28path%3AString%29%3ABool-class-method" class="signature"><strong>.has?</strong>(path : String) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set%28path%3AString%2Cresource%3AResource%29%3AVoid-class-method" class="signature"><strong>.set</strong>(path : String, resource : Resource) : Void</a>
+        
+          <div class="summary"><p>Directly inserts or overrides a resource in the preloaded cache</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#shutdown%21%3AVoid-class-method" class="signature"><strong>.shutdown!</strong> : Void</a>
+        
+          <div class="summary"><p>Deterministically releases all cached resource references during engine shutdown.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#size%3AInt32-class-method" class="signature"><strong>.size</strong> : Int32</a>
+        
+          <div class="summary"><p>Returns the count of resources currently cached in memory</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="[]=(path:String,resource:Resource):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>[]=</strong>(path : <a href="../String.html">String</a>, resource : <a href="../Godot/Resource.html">Resource</a>) : Void
+
+        <a class="method-permalink" href="#%5B%5D%3D%28path%3AString%2Cresource%3AResource%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Directly inserts or overrides a resource in the preloaded cache</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clear:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>clear</strong> : Void
+
+        <a class="method-permalink" href="#clear%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="delete(path:String):Resource|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>delete</strong>(path : <a href="../String.html">String</a>) : <a href="../Godot/Resource.html">Resource</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#delete%28path%3AString%29%3AResource%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Removes a cached resource from memory, returning it if present</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_or_load(path:String,type:T.class):TforallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>get_or_load</strong>(path : <a href="../String.html">String</a>, type : <span class="t">T</span>.<span class="k">class</span>) : T forall T
+
+        <a class="method-permalink" href="#get_or_load%28path%3AString%2Ctype%3AT.class%29%3ATforallT-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_or_load?(path:String,type:T.class):T|NilforallT-class-method">
+      <div class="signature">
+        
+        def self.<strong>get_or_load?</strong>(path : <a href="../String.html">String</a>, type : <span class="t">T</span>.<span class="k">class</span>) : T | <a href="../Nil.html">Nil</a> forall T
+
+        <a class="method-permalink" href="#get_or_load%3F%28path%3AString%2Ctype%3AT.class%29%3AT%7CNilforallT-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has?(path:String):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>has?</strong>(path : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#has%3F%28path%3AString%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set(path:String,resource:Resource):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>set</strong>(path : <a href="../String.html">String</a>, resource : <a href="../Godot/Resource.html">Resource</a>) : Void
+
+        <a class="method-permalink" href="#set%28path%3AString%2Cresource%3AResource%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Directly inserts or overrides a resource in the preloaded cache</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="shutdown!:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>shutdown!</strong> : Void
+
+        <a class="method-permalink" href="#shutdown%21%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Deterministically releases all cached resource references during engine shutdown.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="size:Int32-class-method">
+      <div class="signature">
+        
+        def self.<strong>size</strong> : Int32
+
+        <a class="method-permalink" href="#size%3AInt32-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the count of resources currently cached in memory</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Debugger::Decompiler - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Lapis::<wbr>Debugger::<wbr>Decompiler
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/Debugger/Decompiler.html">Lapis::Debugger::Decompiler</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/debugger/decompiler.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28client%3ACradare2%3A%3AClient%29-class-method" class="signature"><strong>.new</strong>(client : Cradare2::Client)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#client%3ACradare2%3A%3AClient-instance-method" class="signature"><strong>#client</strong> : Cradare2::Client</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#crystal_classes%3AArray%28String%29-instance-method" class="signature"><strong>#crystal_classes</strong> : Array(String)</a>
+        
+          <div class="summary"><p>Returns all discovered Crystal class/struct/module names from debug symbols</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#decode_variant_at%28address%3AUInt64%29%3ADecodedVariant-instance-method" class="signature"><strong>#decode_variant_at</strong>(address : UInt64) : DecodedVariant</a>
+        
+          <div class="summary"><p>Decodes a Godot Variant payload at virtual memory address</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#decompile_at%28address%3AUInt64%29%3AString-instance-method" class="signature"><strong>#decompile_at</strong>(address : UInt64) : String</a>
+        
+          <div class="summary"><p>Decompiles function at address into clean pseudo-C (pdc)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#decompile_function%28name%3AString%29%3AString-instance-method" class="signature"><strong>#decompile_function</strong>(name : String) : String</a>
+        
+          <div class="summary"><p>Decompiles by function name or symbol</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#decompile_godot_object%28address%3AUInt64%29%3AGodotObjectHeader-instance-method" class="signature"><strong>#decompile_godot_object</strong>(address : UInt64) : GodotObjectHeader</a>
+        
+          <div class="summary"><p>Decodes a Godot Object header at virtual memory address</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#decompile_method%28class_name%3AString%2Cmethod_name%3AString%29%3AString-instance-method" class="signature"><strong>#decompile_method</strong>(class_name : String, method_name : String) : String</a>
+        
+          <div class="summary"><p>Looks up a method for a given Crystal class and decompiles it</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#decompile_side_by_side%28address%3AUInt64%29%3AString-instance-method" class="signature"><strong>#decompile_side_by_side</strong>(address : UInt64) : String</a>
+        
+          <div class="summary"><p>Decompiles function with side-by-side assembly instruction comparison (pdca)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#decompile_source_line%28address%3AUInt64%29%3AString-instance-method" class="signature"><strong>#decompile_source_line</strong>(address : UInt64) : String</a>
+        
+          <div class="summary"><p>DWARF line-annotated decompile if line metadata is present (CLd)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#disassemble_function%28target%3AUInt64%7CInt32%7CInt64%7CString%29%3AString-instance-method" class="signature"><strong>#disassemble_function</strong>(target : UInt64 | Int32 | Int64 | String) : String</a>
+        
+          <div class="summary"><p>Full function disassembly formatted with addresses and opcodes (pdf)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#disassemble_range%28address%3AUInt64%2Ccount%3AInt32%3D15%29%3AArray%28Cradare2%3A%3AModel%3A%3AInstruction%29-instance-method" class="signature"><strong>#disassemble_range</strong>(address : UInt64, count : Int32 = <span class="n">15</span>) : Array(Cradare2::Model::Instruction)</a>
+        
+          <div class="summary"><p>Disassembles a range of instructions starting at address</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#godot_plugin%3AR2GodotPlugin-instance-method" class="signature"><strong>#godot_plugin</strong> : R2GodotPlugin</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#source_context_at%28address%3AUInt64%2Cwindow%3AInt32%3D4%29%3AArray%28NamedTuple%28line%3AInt32%2Ctext%3AString%2Ccurrent%3ABool%29%29-instance-method" class="signature"><strong>#source_context_at</strong>(address : UInt64, window : Int32 = <span class="n">4</span>) : Array(NamedTuple(line: Int32, text: String, current: Bool))</a>
+        
+          <div class="summary"><p>Returns source context lines around address if available</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#source_disassembly_at%28address%3AUInt64%2Ccount%3AInt32%3D20%29%3AString-instance-method" class="signature"><strong>#source_disassembly_at</strong>(address : UInt64, count : Int32 = <span class="n">20</span>) : String</a>
+        
+          <div class="summary"><p>Returns source-interleaved disassembly (pdls)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#source_location_at%28address%3AUInt64%29%3AString%7CNil-instance-method" class="signature"><strong>#source_location_at</strong>(address : UInt64) : String | Nil</a>
+        
+          <div class="summary"><p>Returns source file and line mapping for address using radare2 debug symbols (cl)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#source_location_model%28address%3AUInt64%29%3ACradare2%3A%3ALines%3A%3ASourceLocation%7CNil-instance-method" class="signature"><strong>#source_location_model</strong>(address : UInt64) : Cradare2::Lines::SourceLocation | Nil</a>
+        
+          <div class="summary"><p>Returns source location struct for address using Cradare2 Lines helper</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(client:Cradare2::Client)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(client : Cradare2::Client)
+
+        <a class="method-permalink" href="#new%28client%3ACradare2%3A%3AClient%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="client:Cradare2::Client-instance-method">
+      <div class="signature">
+        
+        def <strong>client</strong> : Cradare2::Client
+
+        <a class="method-permalink" href="#client%3ACradare2%3A%3AClient-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="crystal_classes:Array(String)-instance-method">
+      <div class="signature">
+        
+        def <strong>crystal_classes</strong> : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#crystal_classes%3AArray%28String%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns all discovered Crystal class/struct/module names from debug symbols</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="decode_variant_at(address:UInt64):DecodedVariant-instance-method">
+      <div class="signature">
+        
+        def <strong>decode_variant_at</strong>(address : UInt64) : <a href="../../Lapis/Debugger/DecodedVariant.html">DecodedVariant</a>
+
+        <a class="method-permalink" href="#decode_variant_at%28address%3AUInt64%29%3ADecodedVariant-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Decodes a Godot Variant payload at virtual memory address</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="decompile_at(address:UInt64):String-instance-method">
+      <div class="signature">
+        
+        def <strong>decompile_at</strong>(address : UInt64) : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#decompile_at%28address%3AUInt64%29%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Decompiles function at address into clean pseudo-C (pdc)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="decompile_function(name:String):String-instance-method">
+      <div class="signature">
+        
+        def <strong>decompile_function</strong>(name : <a href="../../String.html">String</a>) : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#decompile_function%28name%3AString%29%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Decompiles by function name or symbol</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="decompile_godot_object(address:UInt64):GodotObjectHeader-instance-method">
+      <div class="signature">
+        
+        def <strong>decompile_godot_object</strong>(address : UInt64) : <a href="../../Lapis/Debugger/GodotObjectHeader.html">GodotObjectHeader</a>
+
+        <a class="method-permalink" href="#decompile_godot_object%28address%3AUInt64%29%3AGodotObjectHeader-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Decodes a Godot Object header at virtual memory address</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="decompile_method(class_name:String,method_name:String):String-instance-method">
+      <div class="signature">
+        
+        def <strong>decompile_method</strong>(class_name : <a href="../../String.html">String</a>, method_name : <a href="../../String.html">String</a>) : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#decompile_method%28class_name%3AString%2Cmethod_name%3AString%29%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Looks up a method for a given Crystal class and decompiles it</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="decompile_side_by_side(address:UInt64):String-instance-method">
+      <div class="signature">
+        
+        def <strong>decompile_side_by_side</strong>(address : UInt64) : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#decompile_side_by_side%28address%3AUInt64%29%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Decompiles function with side-by-side assembly instruction comparison (pdca)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="decompile_source_line(address:UInt64):String-instance-method">
+      <div class="signature">
+        
+        def <strong>decompile_source_line</strong>(address : UInt64) : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#decompile_source_line%28address%3AUInt64%29%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>DWARF line-annotated decompile if line metadata is present (CLd)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="disassemble_function(target:UInt64|Int32|Int64|String):String-instance-method">
+      <div class="signature">
+        
+        def <strong>disassemble_function</strong>(target : UInt64 | Int32 | Int64 | <a href="../../String.html">String</a>) : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#disassemble_function%28target%3AUInt64%7CInt32%7CInt64%7CString%29%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Full function disassembly formatted with addresses and opcodes (pdf)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="disassemble_range(address:UInt64,count:Int32=15):Array(Cradare2::Model::Instruction)-instance-method">
+      <div class="signature">
+        
+        def <strong>disassemble_range</strong>(address : UInt64, count : Int32 = <span class="n">15</span>) : <a href="../../Array.html">Array</a>(Cradare2::Model::Instruction)
+
+        <a class="method-permalink" href="#disassemble_range%28address%3AUInt64%2Ccount%3AInt32%3D15%29%3AArray%28Cradare2%3A%3AModel%3A%3AInstruction%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Disassembles a range of instructions starting at address</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="godot_plugin:R2GodotPlugin-instance-method">
+      <div class="signature">
+        
+        def <strong>godot_plugin</strong> : <a href="../../Lapis/Debugger/R2GodotPlugin.html">R2GodotPlugin</a>
+
+        <a class="method-permalink" href="#godot_plugin%3AR2GodotPlugin-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="source_context_at(address:UInt64,window:Int32=4):Array(NamedTuple(line:Int32,text:String,current:Bool))-instance-method">
+      <div class="signature">
+        
+        def <strong>source_context_at</strong>(address : UInt64, window : Int32 = <span class="n">4</span>) : <a href="../../Array.html">Array</a>(NamedTuple(line: Int32, text: <a href="../../String.html">String</a>, current: Bool))
+
+        <a class="method-permalink" href="#source_context_at%28address%3AUInt64%2Cwindow%3AInt32%3D4%29%3AArray%28NamedTuple%28line%3AInt32%2Ctext%3AString%2Ccurrent%3ABool%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns source context lines around address if available</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="source_disassembly_at(address:UInt64,count:Int32=20):String-instance-method">
+      <div class="signature">
+        
+        def <strong>source_disassembly_at</strong>(address : UInt64, count : Int32 = <span class="n">20</span>) : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#source_disassembly_at%28address%3AUInt64%2Ccount%3AInt32%3D20%29%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns source-interleaved disassembly (pdls)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="source_location_at(address:UInt64):String|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>source_location_at</strong>(address : UInt64) : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#source_location_at%28address%3AUInt64%29%3AString%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns source file and line mapping for address using radare2 debug symbols (cl)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="source_location_model(address:UInt64):Cradare2::Lines::SourceLocation|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>source_location_model</strong>(address : UInt64) : Cradare2::Lines::SourceLocation | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#source_location_model%28address%3AUInt64%29%3ACradare2%3A%3ALines%3A%3ASourceLocation%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns source location struct for address using Cradare2 Lines helper</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

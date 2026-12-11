@@ -1,0 +1,2972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::XRBodyTracker::Joint - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    enum
+  </span> Godot::<wbr>XRBodyTracker::<wbr>Joint
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/generated/classes/classes_part6.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="enum-members" class="anchor" href="#enum-members">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Enum Members
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="JointRoot">
+        <strong>JointRoot</strong> = <code><span class="n">0_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointHips">
+        <strong>JointHips</strong> = <code><span class="n">1_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointSpine">
+        <strong>JointSpine</strong> = <code><span class="n">2_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointChest">
+        <strong>JointChest</strong> = <code><span class="n">3_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointUpperChest">
+        <strong>JointUpperChest</strong> = <code><span class="n">4_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointNeck">
+        <strong>JointNeck</strong> = <code><span class="n">5_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointHead">
+        <strong>JointHead</strong> = <code><span class="n">6_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointHeadTip">
+        <strong>JointHeadTip</strong> = <code><span class="n">7_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftShoulder">
+        <strong>JointLeftShoulder</strong> = <code><span class="n">8_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftUpperArm">
+        <strong>JointLeftUpperArm</strong> = <code><span class="n">9_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftLowerArm">
+        <strong>JointLeftLowerArm</strong> = <code><span class="n">10_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightShoulder">
+        <strong>JointRightShoulder</strong> = <code><span class="n">11_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightUpperArm">
+        <strong>JointRightUpperArm</strong> = <code><span class="n">12_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightLowerArm">
+        <strong>JointRightLowerArm</strong> = <code><span class="n">13_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftUpperLeg">
+        <strong>JointLeftUpperLeg</strong> = <code><span class="n">14_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftLowerLeg">
+        <strong>JointLeftLowerLeg</strong> = <code><span class="n">15_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftFoot">
+        <strong>JointLeftFoot</strong> = <code><span class="n">16_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftToes">
+        <strong>JointLeftToes</strong> = <code><span class="n">17_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightUpperLeg">
+        <strong>JointRightUpperLeg</strong> = <code><span class="n">18_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightLowerLeg">
+        <strong>JointRightLowerLeg</strong> = <code><span class="n">19_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightFoot">
+        <strong>JointRightFoot</strong> = <code><span class="n">20_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightToes">
+        <strong>JointRightToes</strong> = <code><span class="n">21_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftHand">
+        <strong>JointLeftHand</strong> = <code><span class="n">22_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftPalm">
+        <strong>JointLeftPalm</strong> = <code><span class="n">23_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftWrist">
+        <strong>JointLeftWrist</strong> = <code><span class="n">24_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftThumbMetacarpal">
+        <strong>JointLeftThumbMetacarpal</strong> = <code><span class="n">25_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftThumbPhalanxProximal">
+        <strong>JointLeftThumbPhalanxProximal</strong> = <code><span class="n">26_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftThumbPhalanxDistal">
+        <strong>JointLeftThumbPhalanxDistal</strong> = <code><span class="n">27_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftThumbTip">
+        <strong>JointLeftThumbTip</strong> = <code><span class="n">28_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftIndexFingerMetacarpal">
+        <strong>JointLeftIndexFingerMetacarpal</strong> = <code><span class="n">29_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftIndexFingerPhalanxProximal">
+        <strong>JointLeftIndexFingerPhalanxProximal</strong> = <code><span class="n">30_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftIndexFingerPhalanxIntermediate">
+        <strong>JointLeftIndexFingerPhalanxIntermediate</strong> = <code><span class="n">31_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftIndexFingerPhalanxDistal">
+        <strong>JointLeftIndexFingerPhalanxDistal</strong> = <code><span class="n">32_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftIndexFingerTip">
+        <strong>JointLeftIndexFingerTip</strong> = <code><span class="n">33_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftMiddleFingerMetacarpal">
+        <strong>JointLeftMiddleFingerMetacarpal</strong> = <code><span class="n">34_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftMiddleFingerPhalanxProximal">
+        <strong>JointLeftMiddleFingerPhalanxProximal</strong> = <code><span class="n">35_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftMiddleFingerPhalanxIntermediate">
+        <strong>JointLeftMiddleFingerPhalanxIntermediate</strong> = <code><span class="n">36_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftMiddleFingerPhalanxDistal">
+        <strong>JointLeftMiddleFingerPhalanxDistal</strong> = <code><span class="n">37_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftMiddleFingerTip">
+        <strong>JointLeftMiddleFingerTip</strong> = <code><span class="n">38_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftRingFingerMetacarpal">
+        <strong>JointLeftRingFingerMetacarpal</strong> = <code><span class="n">39_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftRingFingerPhalanxProximal">
+        <strong>JointLeftRingFingerPhalanxProximal</strong> = <code><span class="n">40_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftRingFingerPhalanxIntermediate">
+        <strong>JointLeftRingFingerPhalanxIntermediate</strong> = <code><span class="n">41_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftRingFingerPhalanxDistal">
+        <strong>JointLeftRingFingerPhalanxDistal</strong> = <code><span class="n">42_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftRingFingerTip">
+        <strong>JointLeftRingFingerTip</strong> = <code><span class="n">43_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftPinkyFingerMetacarpal">
+        <strong>JointLeftPinkyFingerMetacarpal</strong> = <code><span class="n">44_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftPinkyFingerPhalanxProximal">
+        <strong>JointLeftPinkyFingerPhalanxProximal</strong> = <code><span class="n">45_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftPinkyFingerPhalanxIntermediate">
+        <strong>JointLeftPinkyFingerPhalanxIntermediate</strong> = <code><span class="n">46_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftPinkyFingerPhalanxDistal">
+        <strong>JointLeftPinkyFingerPhalanxDistal</strong> = <code><span class="n">47_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftPinkyFingerTip">
+        <strong>JointLeftPinkyFingerTip</strong> = <code><span class="n">48_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightHand">
+        <strong>JointRightHand</strong> = <code><span class="n">49_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightPalm">
+        <strong>JointRightPalm</strong> = <code><span class="n">50_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightWrist">
+        <strong>JointRightWrist</strong> = <code><span class="n">51_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightThumbMetacarpal">
+        <strong>JointRightThumbMetacarpal</strong> = <code><span class="n">52_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightThumbPhalanxProximal">
+        <strong>JointRightThumbPhalanxProximal</strong> = <code><span class="n">53_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightThumbPhalanxDistal">
+        <strong>JointRightThumbPhalanxDistal</strong> = <code><span class="n">54_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightThumbTip">
+        <strong>JointRightThumbTip</strong> = <code><span class="n">55_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightIndexFingerMetacarpal">
+        <strong>JointRightIndexFingerMetacarpal</strong> = <code><span class="n">56_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightIndexFingerPhalanxProximal">
+        <strong>JointRightIndexFingerPhalanxProximal</strong> = <code><span class="n">57_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightIndexFingerPhalanxIntermediate">
+        <strong>JointRightIndexFingerPhalanxIntermediate</strong> = <code><span class="n">58_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightIndexFingerPhalanxDistal">
+        <strong>JointRightIndexFingerPhalanxDistal</strong> = <code><span class="n">59_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightIndexFingerTip">
+        <strong>JointRightIndexFingerTip</strong> = <code><span class="n">60_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightMiddleFingerMetacarpal">
+        <strong>JointRightMiddleFingerMetacarpal</strong> = <code><span class="n">61_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightMiddleFingerPhalanxProximal">
+        <strong>JointRightMiddleFingerPhalanxProximal</strong> = <code><span class="n">62_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightMiddleFingerPhalanxIntermediate">
+        <strong>JointRightMiddleFingerPhalanxIntermediate</strong> = <code><span class="n">63_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightMiddleFingerPhalanxDistal">
+        <strong>JointRightMiddleFingerPhalanxDistal</strong> = <code><span class="n">64_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightMiddleFingerTip">
+        <strong>JointRightMiddleFingerTip</strong> = <code><span class="n">65_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightRingFingerMetacarpal">
+        <strong>JointRightRingFingerMetacarpal</strong> = <code><span class="n">66_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightRingFingerPhalanxProximal">
+        <strong>JointRightRingFingerPhalanxProximal</strong> = <code><span class="n">67_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightRingFingerPhalanxIntermediate">
+        <strong>JointRightRingFingerPhalanxIntermediate</strong> = <code><span class="n">68_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightRingFingerPhalanxDistal">
+        <strong>JointRightRingFingerPhalanxDistal</strong> = <code><span class="n">69_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightRingFingerTip">
+        <strong>JointRightRingFingerTip</strong> = <code><span class="n">70_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightPinkyFingerMetacarpal">
+        <strong>JointRightPinkyFingerMetacarpal</strong> = <code><span class="n">71_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightPinkyFingerPhalanxProximal">
+        <strong>JointRightPinkyFingerPhalanxProximal</strong> = <code><span class="n">72_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightPinkyFingerPhalanxIntermediate">
+        <strong>JointRightPinkyFingerPhalanxIntermediate</strong> = <code><span class="n">73_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightPinkyFingerPhalanxDistal">
+        <strong>JointRightPinkyFingerPhalanxDistal</strong> = <code><span class="n">74_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightPinkyFingerTip">
+        <strong>JointRightPinkyFingerTip</strong> = <code><span class="n">75_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLowerChest">
+        <strong>JointLowerChest</strong> = <code><span class="n">76_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftScapula">
+        <strong>JointLeftScapula</strong> = <code><span class="n">77_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftWristTwist">
+        <strong>JointLeftWristTwist</strong> = <code><span class="n">78_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightScapula">
+        <strong>JointRightScapula</strong> = <code><span class="n">79_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightWristTwist">
+        <strong>JointRightWristTwist</strong> = <code><span class="n">80_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftFootTwist">
+        <strong>JointLeftFootTwist</strong> = <code><span class="n">81_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftHeel">
+        <strong>JointLeftHeel</strong> = <code><span class="n">82_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointLeftMiddleFoot">
+        <strong>JointLeftMiddleFoot</strong> = <code><span class="n">83_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightFootTwist">
+        <strong>JointRightFootTwist</strong> = <code><span class="n">84_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightHeel">
+        <strong>JointRightHeel</strong> = <code><span class="n">85_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointRightMiddleFoot">
+        <strong>JointRightMiddleFoot</strong> = <code><span class="n">86_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="JointMax">
+        <strong>JointMax</strong> = <code><span class="n">87_i64</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#joint_chest%3F-instance-method" class="signature"><strong>#joint_chest?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointChest">JointChest</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_head%3F-instance-method" class="signature"><strong>#joint_head?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointHead">JointHead</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_head_tip%3F-instance-method" class="signature"><strong>#joint_head_tip?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointHeadTip">JointHeadTip</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_hips%3F-instance-method" class="signature"><strong>#joint_hips?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointHips">JointHips</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_foot%3F-instance-method" class="signature"><strong>#joint_left_foot?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftFoot">JointLeftFoot</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_foot_twist%3F-instance-method" class="signature"><strong>#joint_left_foot_twist?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftFootTwist">JointLeftFootTwist</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_hand%3F-instance-method" class="signature"><strong>#joint_left_hand?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftHand">JointLeftHand</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_heel%3F-instance-method" class="signature"><strong>#joint_left_heel?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftHeel">JointLeftHeel</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_index_finger_metacarpal%3F-instance-method" class="signature"><strong>#joint_left_index_finger_metacarpal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftIndexFingerMetacarpal">JointLeftIndexFingerMetacarpal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_index_finger_phalanx_distal%3F-instance-method" class="signature"><strong>#joint_left_index_finger_phalanx_distal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftIndexFingerPhalanxDistal">JointLeftIndexFingerPhalanxDistal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_index_finger_phalanx_intermediate%3F-instance-method" class="signature"><strong>#joint_left_index_finger_phalanx_intermediate?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftIndexFingerPhalanxIntermediate">JointLeftIndexFingerPhalanxIntermediate</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_index_finger_phalanx_proximal%3F-instance-method" class="signature"><strong>#joint_left_index_finger_phalanx_proximal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftIndexFingerPhalanxProximal">JointLeftIndexFingerPhalanxProximal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_index_finger_tip%3F-instance-method" class="signature"><strong>#joint_left_index_finger_tip?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftIndexFingerTip">JointLeftIndexFingerTip</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_lower_arm%3F-instance-method" class="signature"><strong>#joint_left_lower_arm?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftLowerArm">JointLeftLowerArm</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_lower_leg%3F-instance-method" class="signature"><strong>#joint_left_lower_leg?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftLowerLeg">JointLeftLowerLeg</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_middle_finger_metacarpal%3F-instance-method" class="signature"><strong>#joint_left_middle_finger_metacarpal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftMiddleFingerMetacarpal">JointLeftMiddleFingerMetacarpal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_middle_finger_phalanx_distal%3F-instance-method" class="signature"><strong>#joint_left_middle_finger_phalanx_distal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftMiddleFingerPhalanxDistal">JointLeftMiddleFingerPhalanxDistal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_middle_finger_phalanx_intermediate%3F-instance-method" class="signature"><strong>#joint_left_middle_finger_phalanx_intermediate?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftMiddleFingerPhalanxIntermediate">JointLeftMiddleFingerPhalanxIntermediate</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_middle_finger_phalanx_proximal%3F-instance-method" class="signature"><strong>#joint_left_middle_finger_phalanx_proximal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftMiddleFingerPhalanxProximal">JointLeftMiddleFingerPhalanxProximal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_middle_finger_tip%3F-instance-method" class="signature"><strong>#joint_left_middle_finger_tip?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftMiddleFingerTip">JointLeftMiddleFingerTip</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_middle_foot%3F-instance-method" class="signature"><strong>#joint_left_middle_foot?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftMiddleFoot">JointLeftMiddleFoot</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_palm%3F-instance-method" class="signature"><strong>#joint_left_palm?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftPalm">JointLeftPalm</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_pinky_finger_metacarpal%3F-instance-method" class="signature"><strong>#joint_left_pinky_finger_metacarpal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftPinkyFingerMetacarpal">JointLeftPinkyFingerMetacarpal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_pinky_finger_phalanx_distal%3F-instance-method" class="signature"><strong>#joint_left_pinky_finger_phalanx_distal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftPinkyFingerPhalanxDistal">JointLeftPinkyFingerPhalanxDistal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_pinky_finger_phalanx_intermediate%3F-instance-method" class="signature"><strong>#joint_left_pinky_finger_phalanx_intermediate?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftPinkyFingerPhalanxIntermediate">JointLeftPinkyFingerPhalanxIntermediate</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_pinky_finger_phalanx_proximal%3F-instance-method" class="signature"><strong>#joint_left_pinky_finger_phalanx_proximal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftPinkyFingerPhalanxProximal">JointLeftPinkyFingerPhalanxProximal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_pinky_finger_tip%3F-instance-method" class="signature"><strong>#joint_left_pinky_finger_tip?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftPinkyFingerTip">JointLeftPinkyFingerTip</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_ring_finger_metacarpal%3F-instance-method" class="signature"><strong>#joint_left_ring_finger_metacarpal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftRingFingerMetacarpal">JointLeftRingFingerMetacarpal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_ring_finger_phalanx_distal%3F-instance-method" class="signature"><strong>#joint_left_ring_finger_phalanx_distal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftRingFingerPhalanxDistal">JointLeftRingFingerPhalanxDistal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_ring_finger_phalanx_intermediate%3F-instance-method" class="signature"><strong>#joint_left_ring_finger_phalanx_intermediate?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftRingFingerPhalanxIntermediate">JointLeftRingFingerPhalanxIntermediate</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_ring_finger_phalanx_proximal%3F-instance-method" class="signature"><strong>#joint_left_ring_finger_phalanx_proximal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftRingFingerPhalanxProximal">JointLeftRingFingerPhalanxProximal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_ring_finger_tip%3F-instance-method" class="signature"><strong>#joint_left_ring_finger_tip?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftRingFingerTip">JointLeftRingFingerTip</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_scapula%3F-instance-method" class="signature"><strong>#joint_left_scapula?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftScapula">JointLeftScapula</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_shoulder%3F-instance-method" class="signature"><strong>#joint_left_shoulder?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftShoulder">JointLeftShoulder</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_thumb_metacarpal%3F-instance-method" class="signature"><strong>#joint_left_thumb_metacarpal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftThumbMetacarpal">JointLeftThumbMetacarpal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_thumb_phalanx_distal%3F-instance-method" class="signature"><strong>#joint_left_thumb_phalanx_distal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftThumbPhalanxDistal">JointLeftThumbPhalanxDistal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_thumb_phalanx_proximal%3F-instance-method" class="signature"><strong>#joint_left_thumb_phalanx_proximal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftThumbPhalanxProximal">JointLeftThumbPhalanxProximal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_thumb_tip%3F-instance-method" class="signature"><strong>#joint_left_thumb_tip?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftThumbTip">JointLeftThumbTip</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_toes%3F-instance-method" class="signature"><strong>#joint_left_toes?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftToes">JointLeftToes</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_upper_arm%3F-instance-method" class="signature"><strong>#joint_left_upper_arm?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftUpperArm">JointLeftUpperArm</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_upper_leg%3F-instance-method" class="signature"><strong>#joint_left_upper_leg?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftUpperLeg">JointLeftUpperLeg</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_wrist%3F-instance-method" class="signature"><strong>#joint_left_wrist?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftWrist">JointLeftWrist</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_left_wrist_twist%3F-instance-method" class="signature"><strong>#joint_left_wrist_twist?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftWristTwist">JointLeftWristTwist</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_lower_chest%3F-instance-method" class="signature"><strong>#joint_lower_chest?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLowerChest">JointLowerChest</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_max%3F-instance-method" class="signature"><strong>#joint_max?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointMax">JointMax</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_neck%3F-instance-method" class="signature"><strong>#joint_neck?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointNeck">JointNeck</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_foot%3F-instance-method" class="signature"><strong>#joint_right_foot?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightFoot">JointRightFoot</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_foot_twist%3F-instance-method" class="signature"><strong>#joint_right_foot_twist?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightFootTwist">JointRightFootTwist</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_hand%3F-instance-method" class="signature"><strong>#joint_right_hand?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightHand">JointRightHand</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_heel%3F-instance-method" class="signature"><strong>#joint_right_heel?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightHeel">JointRightHeel</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_index_finger_metacarpal%3F-instance-method" class="signature"><strong>#joint_right_index_finger_metacarpal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightIndexFingerMetacarpal">JointRightIndexFingerMetacarpal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_index_finger_phalanx_distal%3F-instance-method" class="signature"><strong>#joint_right_index_finger_phalanx_distal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightIndexFingerPhalanxDistal">JointRightIndexFingerPhalanxDistal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_index_finger_phalanx_intermediate%3F-instance-method" class="signature"><strong>#joint_right_index_finger_phalanx_intermediate?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightIndexFingerPhalanxIntermediate">JointRightIndexFingerPhalanxIntermediate</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_index_finger_phalanx_proximal%3F-instance-method" class="signature"><strong>#joint_right_index_finger_phalanx_proximal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightIndexFingerPhalanxProximal">JointRightIndexFingerPhalanxProximal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_index_finger_tip%3F-instance-method" class="signature"><strong>#joint_right_index_finger_tip?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightIndexFingerTip">JointRightIndexFingerTip</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_lower_arm%3F-instance-method" class="signature"><strong>#joint_right_lower_arm?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightLowerArm">JointRightLowerArm</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_lower_leg%3F-instance-method" class="signature"><strong>#joint_right_lower_leg?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightLowerLeg">JointRightLowerLeg</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_middle_finger_metacarpal%3F-instance-method" class="signature"><strong>#joint_right_middle_finger_metacarpal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightMiddleFingerMetacarpal">JointRightMiddleFingerMetacarpal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_middle_finger_phalanx_distal%3F-instance-method" class="signature"><strong>#joint_right_middle_finger_phalanx_distal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightMiddleFingerPhalanxDistal">JointRightMiddleFingerPhalanxDistal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_middle_finger_phalanx_intermediate%3F-instance-method" class="signature"><strong>#joint_right_middle_finger_phalanx_intermediate?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightMiddleFingerPhalanxIntermediate">JointRightMiddleFingerPhalanxIntermediate</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_middle_finger_phalanx_proximal%3F-instance-method" class="signature"><strong>#joint_right_middle_finger_phalanx_proximal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightMiddleFingerPhalanxProximal">JointRightMiddleFingerPhalanxProximal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_middle_finger_tip%3F-instance-method" class="signature"><strong>#joint_right_middle_finger_tip?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightMiddleFingerTip">JointRightMiddleFingerTip</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_middle_foot%3F-instance-method" class="signature"><strong>#joint_right_middle_foot?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightMiddleFoot">JointRightMiddleFoot</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_palm%3F-instance-method" class="signature"><strong>#joint_right_palm?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightPalm">JointRightPalm</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_pinky_finger_metacarpal%3F-instance-method" class="signature"><strong>#joint_right_pinky_finger_metacarpal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightPinkyFingerMetacarpal">JointRightPinkyFingerMetacarpal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_pinky_finger_phalanx_distal%3F-instance-method" class="signature"><strong>#joint_right_pinky_finger_phalanx_distal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightPinkyFingerPhalanxDistal">JointRightPinkyFingerPhalanxDistal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_pinky_finger_phalanx_intermediate%3F-instance-method" class="signature"><strong>#joint_right_pinky_finger_phalanx_intermediate?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightPinkyFingerPhalanxIntermediate">JointRightPinkyFingerPhalanxIntermediate</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_pinky_finger_phalanx_proximal%3F-instance-method" class="signature"><strong>#joint_right_pinky_finger_phalanx_proximal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightPinkyFingerPhalanxProximal">JointRightPinkyFingerPhalanxProximal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_pinky_finger_tip%3F-instance-method" class="signature"><strong>#joint_right_pinky_finger_tip?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightPinkyFingerTip">JointRightPinkyFingerTip</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_ring_finger_metacarpal%3F-instance-method" class="signature"><strong>#joint_right_ring_finger_metacarpal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightRingFingerMetacarpal">JointRightRingFingerMetacarpal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_ring_finger_phalanx_distal%3F-instance-method" class="signature"><strong>#joint_right_ring_finger_phalanx_distal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightRingFingerPhalanxDistal">JointRightRingFingerPhalanxDistal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_ring_finger_phalanx_intermediate%3F-instance-method" class="signature"><strong>#joint_right_ring_finger_phalanx_intermediate?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightRingFingerPhalanxIntermediate">JointRightRingFingerPhalanxIntermediate</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_ring_finger_phalanx_proximal%3F-instance-method" class="signature"><strong>#joint_right_ring_finger_phalanx_proximal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightRingFingerPhalanxProximal">JointRightRingFingerPhalanxProximal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_ring_finger_tip%3F-instance-method" class="signature"><strong>#joint_right_ring_finger_tip?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightRingFingerTip">JointRightRingFingerTip</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_scapula%3F-instance-method" class="signature"><strong>#joint_right_scapula?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightScapula">JointRightScapula</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_shoulder%3F-instance-method" class="signature"><strong>#joint_right_shoulder?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightShoulder">JointRightShoulder</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_thumb_metacarpal%3F-instance-method" class="signature"><strong>#joint_right_thumb_metacarpal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightThumbMetacarpal">JointRightThumbMetacarpal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_thumb_phalanx_distal%3F-instance-method" class="signature"><strong>#joint_right_thumb_phalanx_distal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightThumbPhalanxDistal">JointRightThumbPhalanxDistal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_thumb_phalanx_proximal%3F-instance-method" class="signature"><strong>#joint_right_thumb_phalanx_proximal?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightThumbPhalanxProximal">JointRightThumbPhalanxProximal</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_thumb_tip%3F-instance-method" class="signature"><strong>#joint_right_thumb_tip?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightThumbTip">JointRightThumbTip</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_toes%3F-instance-method" class="signature"><strong>#joint_right_toes?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightToes">JointRightToes</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_upper_arm%3F-instance-method" class="signature"><strong>#joint_right_upper_arm?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightUpperArm">JointRightUpperArm</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_upper_leg%3F-instance-method" class="signature"><strong>#joint_right_upper_leg?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightUpperLeg">JointRightUpperLeg</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_wrist%3F-instance-method" class="signature"><strong>#joint_right_wrist?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightWrist">JointRightWrist</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_right_wrist_twist%3F-instance-method" class="signature"><strong>#joint_right_wrist_twist?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightWristTwist">JointRightWristTwist</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_root%3F-instance-method" class="signature"><strong>#joint_root?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRoot">JointRoot</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_spine%3F-instance-method" class="signature"><strong>#joint_spine?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointSpine">JointSpine</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#joint_upper_chest%3F-instance-method" class="signature"><strong>#joint_upper_chest?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointUpperChest">JointUpperChest</a></code></p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+  <h3>Instance methods inherited from struct <code><a href="../../Enum.html">Enum</a></code></h3>
+  
+  
+    <a href="../../Enum.html#%21%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>!=(other : Int) : Bool</span>
+    !=</a>, 
+    
+  
+    <a href="../../Enum.html#%3D%3D%28other%3AInt%29%3ABool-instance-method" class="tooltip">
+      <span>==(other : Int) : Bool</span>
+    ==</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="joint_chest?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_chest?</strong>
+
+        <a class="method-permalink" href="#joint_chest%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointChest">JointChest</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_head?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_head?</strong>
+
+        <a class="method-permalink" href="#joint_head%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointHead">JointHead</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_head_tip?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_head_tip?</strong>
+
+        <a class="method-permalink" href="#joint_head_tip%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointHeadTip">JointHeadTip</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_hips?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_hips?</strong>
+
+        <a class="method-permalink" href="#joint_hips%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointHips">JointHips</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_foot?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_foot?</strong>
+
+        <a class="method-permalink" href="#joint_left_foot%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftFoot">JointLeftFoot</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_foot_twist?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_foot_twist?</strong>
+
+        <a class="method-permalink" href="#joint_left_foot_twist%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftFootTwist">JointLeftFootTwist</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_hand?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_hand?</strong>
+
+        <a class="method-permalink" href="#joint_left_hand%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftHand">JointLeftHand</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_heel?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_heel?</strong>
+
+        <a class="method-permalink" href="#joint_left_heel%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftHeel">JointLeftHeel</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_index_finger_metacarpal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_index_finger_metacarpal?</strong>
+
+        <a class="method-permalink" href="#joint_left_index_finger_metacarpal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftIndexFingerMetacarpal">JointLeftIndexFingerMetacarpal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_index_finger_phalanx_distal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_index_finger_phalanx_distal?</strong>
+
+        <a class="method-permalink" href="#joint_left_index_finger_phalanx_distal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftIndexFingerPhalanxDistal">JointLeftIndexFingerPhalanxDistal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_index_finger_phalanx_intermediate?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_index_finger_phalanx_intermediate?</strong>
+
+        <a class="method-permalink" href="#joint_left_index_finger_phalanx_intermediate%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftIndexFingerPhalanxIntermediate">JointLeftIndexFingerPhalanxIntermediate</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_index_finger_phalanx_proximal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_index_finger_phalanx_proximal?</strong>
+
+        <a class="method-permalink" href="#joint_left_index_finger_phalanx_proximal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftIndexFingerPhalanxProximal">JointLeftIndexFingerPhalanxProximal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_index_finger_tip?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_index_finger_tip?</strong>
+
+        <a class="method-permalink" href="#joint_left_index_finger_tip%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftIndexFingerTip">JointLeftIndexFingerTip</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_lower_arm?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_lower_arm?</strong>
+
+        <a class="method-permalink" href="#joint_left_lower_arm%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftLowerArm">JointLeftLowerArm</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_lower_leg?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_lower_leg?</strong>
+
+        <a class="method-permalink" href="#joint_left_lower_leg%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftLowerLeg">JointLeftLowerLeg</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_middle_finger_metacarpal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_middle_finger_metacarpal?</strong>
+
+        <a class="method-permalink" href="#joint_left_middle_finger_metacarpal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftMiddleFingerMetacarpal">JointLeftMiddleFingerMetacarpal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_middle_finger_phalanx_distal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_middle_finger_phalanx_distal?</strong>
+
+        <a class="method-permalink" href="#joint_left_middle_finger_phalanx_distal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftMiddleFingerPhalanxDistal">JointLeftMiddleFingerPhalanxDistal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_middle_finger_phalanx_intermediate?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_middle_finger_phalanx_intermediate?</strong>
+
+        <a class="method-permalink" href="#joint_left_middle_finger_phalanx_intermediate%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftMiddleFingerPhalanxIntermediate">JointLeftMiddleFingerPhalanxIntermediate</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_middle_finger_phalanx_proximal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_middle_finger_phalanx_proximal?</strong>
+
+        <a class="method-permalink" href="#joint_left_middle_finger_phalanx_proximal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftMiddleFingerPhalanxProximal">JointLeftMiddleFingerPhalanxProximal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_middle_finger_tip?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_middle_finger_tip?</strong>
+
+        <a class="method-permalink" href="#joint_left_middle_finger_tip%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftMiddleFingerTip">JointLeftMiddleFingerTip</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_middle_foot?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_middle_foot?</strong>
+
+        <a class="method-permalink" href="#joint_left_middle_foot%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftMiddleFoot">JointLeftMiddleFoot</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_palm?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_palm?</strong>
+
+        <a class="method-permalink" href="#joint_left_palm%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftPalm">JointLeftPalm</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_pinky_finger_metacarpal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_pinky_finger_metacarpal?</strong>
+
+        <a class="method-permalink" href="#joint_left_pinky_finger_metacarpal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftPinkyFingerMetacarpal">JointLeftPinkyFingerMetacarpal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_pinky_finger_phalanx_distal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_pinky_finger_phalanx_distal?</strong>
+
+        <a class="method-permalink" href="#joint_left_pinky_finger_phalanx_distal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftPinkyFingerPhalanxDistal">JointLeftPinkyFingerPhalanxDistal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_pinky_finger_phalanx_intermediate?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_pinky_finger_phalanx_intermediate?</strong>
+
+        <a class="method-permalink" href="#joint_left_pinky_finger_phalanx_intermediate%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftPinkyFingerPhalanxIntermediate">JointLeftPinkyFingerPhalanxIntermediate</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_pinky_finger_phalanx_proximal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_pinky_finger_phalanx_proximal?</strong>
+
+        <a class="method-permalink" href="#joint_left_pinky_finger_phalanx_proximal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftPinkyFingerPhalanxProximal">JointLeftPinkyFingerPhalanxProximal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_pinky_finger_tip?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_pinky_finger_tip?</strong>
+
+        <a class="method-permalink" href="#joint_left_pinky_finger_tip%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftPinkyFingerTip">JointLeftPinkyFingerTip</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_ring_finger_metacarpal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_ring_finger_metacarpal?</strong>
+
+        <a class="method-permalink" href="#joint_left_ring_finger_metacarpal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftRingFingerMetacarpal">JointLeftRingFingerMetacarpal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_ring_finger_phalanx_distal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_ring_finger_phalanx_distal?</strong>
+
+        <a class="method-permalink" href="#joint_left_ring_finger_phalanx_distal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftRingFingerPhalanxDistal">JointLeftRingFingerPhalanxDistal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_ring_finger_phalanx_intermediate?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_ring_finger_phalanx_intermediate?</strong>
+
+        <a class="method-permalink" href="#joint_left_ring_finger_phalanx_intermediate%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftRingFingerPhalanxIntermediate">JointLeftRingFingerPhalanxIntermediate</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_ring_finger_phalanx_proximal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_ring_finger_phalanx_proximal?</strong>
+
+        <a class="method-permalink" href="#joint_left_ring_finger_phalanx_proximal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftRingFingerPhalanxProximal">JointLeftRingFingerPhalanxProximal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_ring_finger_tip?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_ring_finger_tip?</strong>
+
+        <a class="method-permalink" href="#joint_left_ring_finger_tip%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftRingFingerTip">JointLeftRingFingerTip</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_scapula?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_scapula?</strong>
+
+        <a class="method-permalink" href="#joint_left_scapula%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftScapula">JointLeftScapula</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_shoulder?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_shoulder?</strong>
+
+        <a class="method-permalink" href="#joint_left_shoulder%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftShoulder">JointLeftShoulder</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_thumb_metacarpal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_thumb_metacarpal?</strong>
+
+        <a class="method-permalink" href="#joint_left_thumb_metacarpal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftThumbMetacarpal">JointLeftThumbMetacarpal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_thumb_phalanx_distal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_thumb_phalanx_distal?</strong>
+
+        <a class="method-permalink" href="#joint_left_thumb_phalanx_distal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftThumbPhalanxDistal">JointLeftThumbPhalanxDistal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_thumb_phalanx_proximal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_thumb_phalanx_proximal?</strong>
+
+        <a class="method-permalink" href="#joint_left_thumb_phalanx_proximal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftThumbPhalanxProximal">JointLeftThumbPhalanxProximal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_thumb_tip?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_thumb_tip?</strong>
+
+        <a class="method-permalink" href="#joint_left_thumb_tip%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftThumbTip">JointLeftThumbTip</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_toes?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_toes?</strong>
+
+        <a class="method-permalink" href="#joint_left_toes%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftToes">JointLeftToes</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_upper_arm?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_upper_arm?</strong>
+
+        <a class="method-permalink" href="#joint_left_upper_arm%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftUpperArm">JointLeftUpperArm</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_upper_leg?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_upper_leg?</strong>
+
+        <a class="method-permalink" href="#joint_left_upper_leg%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftUpperLeg">JointLeftUpperLeg</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_wrist?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_wrist?</strong>
+
+        <a class="method-permalink" href="#joint_left_wrist%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftWrist">JointLeftWrist</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_left_wrist_twist?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_left_wrist_twist?</strong>
+
+        <a class="method-permalink" href="#joint_left_wrist_twist%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLeftWristTwist">JointLeftWristTwist</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_lower_chest?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_lower_chest?</strong>
+
+        <a class="method-permalink" href="#joint_lower_chest%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointLowerChest">JointLowerChest</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_max?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_max?</strong>
+
+        <a class="method-permalink" href="#joint_max%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointMax">JointMax</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_neck?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_neck?</strong>
+
+        <a class="method-permalink" href="#joint_neck%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointNeck">JointNeck</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_foot?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_foot?</strong>
+
+        <a class="method-permalink" href="#joint_right_foot%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightFoot">JointRightFoot</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_foot_twist?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_foot_twist?</strong>
+
+        <a class="method-permalink" href="#joint_right_foot_twist%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightFootTwist">JointRightFootTwist</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_hand?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_hand?</strong>
+
+        <a class="method-permalink" href="#joint_right_hand%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightHand">JointRightHand</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_heel?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_heel?</strong>
+
+        <a class="method-permalink" href="#joint_right_heel%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightHeel">JointRightHeel</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_index_finger_metacarpal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_index_finger_metacarpal?</strong>
+
+        <a class="method-permalink" href="#joint_right_index_finger_metacarpal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightIndexFingerMetacarpal">JointRightIndexFingerMetacarpal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_index_finger_phalanx_distal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_index_finger_phalanx_distal?</strong>
+
+        <a class="method-permalink" href="#joint_right_index_finger_phalanx_distal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightIndexFingerPhalanxDistal">JointRightIndexFingerPhalanxDistal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_index_finger_phalanx_intermediate?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_index_finger_phalanx_intermediate?</strong>
+
+        <a class="method-permalink" href="#joint_right_index_finger_phalanx_intermediate%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightIndexFingerPhalanxIntermediate">JointRightIndexFingerPhalanxIntermediate</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_index_finger_phalanx_proximal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_index_finger_phalanx_proximal?</strong>
+
+        <a class="method-permalink" href="#joint_right_index_finger_phalanx_proximal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightIndexFingerPhalanxProximal">JointRightIndexFingerPhalanxProximal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_index_finger_tip?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_index_finger_tip?</strong>
+
+        <a class="method-permalink" href="#joint_right_index_finger_tip%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightIndexFingerTip">JointRightIndexFingerTip</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_lower_arm?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_lower_arm?</strong>
+
+        <a class="method-permalink" href="#joint_right_lower_arm%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightLowerArm">JointRightLowerArm</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_lower_leg?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_lower_leg?</strong>
+
+        <a class="method-permalink" href="#joint_right_lower_leg%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightLowerLeg">JointRightLowerLeg</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_middle_finger_metacarpal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_middle_finger_metacarpal?</strong>
+
+        <a class="method-permalink" href="#joint_right_middle_finger_metacarpal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightMiddleFingerMetacarpal">JointRightMiddleFingerMetacarpal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_middle_finger_phalanx_distal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_middle_finger_phalanx_distal?</strong>
+
+        <a class="method-permalink" href="#joint_right_middle_finger_phalanx_distal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightMiddleFingerPhalanxDistal">JointRightMiddleFingerPhalanxDistal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_middle_finger_phalanx_intermediate?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_middle_finger_phalanx_intermediate?</strong>
+
+        <a class="method-permalink" href="#joint_right_middle_finger_phalanx_intermediate%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightMiddleFingerPhalanxIntermediate">JointRightMiddleFingerPhalanxIntermediate</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_middle_finger_phalanx_proximal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_middle_finger_phalanx_proximal?</strong>
+
+        <a class="method-permalink" href="#joint_right_middle_finger_phalanx_proximal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightMiddleFingerPhalanxProximal">JointRightMiddleFingerPhalanxProximal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_middle_finger_tip?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_middle_finger_tip?</strong>
+
+        <a class="method-permalink" href="#joint_right_middle_finger_tip%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightMiddleFingerTip">JointRightMiddleFingerTip</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_middle_foot?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_middle_foot?</strong>
+
+        <a class="method-permalink" href="#joint_right_middle_foot%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightMiddleFoot">JointRightMiddleFoot</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_palm?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_palm?</strong>
+
+        <a class="method-permalink" href="#joint_right_palm%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightPalm">JointRightPalm</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_pinky_finger_metacarpal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_pinky_finger_metacarpal?</strong>
+
+        <a class="method-permalink" href="#joint_right_pinky_finger_metacarpal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightPinkyFingerMetacarpal">JointRightPinkyFingerMetacarpal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_pinky_finger_phalanx_distal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_pinky_finger_phalanx_distal?</strong>
+
+        <a class="method-permalink" href="#joint_right_pinky_finger_phalanx_distal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightPinkyFingerPhalanxDistal">JointRightPinkyFingerPhalanxDistal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_pinky_finger_phalanx_intermediate?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_pinky_finger_phalanx_intermediate?</strong>
+
+        <a class="method-permalink" href="#joint_right_pinky_finger_phalanx_intermediate%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightPinkyFingerPhalanxIntermediate">JointRightPinkyFingerPhalanxIntermediate</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_pinky_finger_phalanx_proximal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_pinky_finger_phalanx_proximal?</strong>
+
+        <a class="method-permalink" href="#joint_right_pinky_finger_phalanx_proximal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightPinkyFingerPhalanxProximal">JointRightPinkyFingerPhalanxProximal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_pinky_finger_tip?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_pinky_finger_tip?</strong>
+
+        <a class="method-permalink" href="#joint_right_pinky_finger_tip%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightPinkyFingerTip">JointRightPinkyFingerTip</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_ring_finger_metacarpal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_ring_finger_metacarpal?</strong>
+
+        <a class="method-permalink" href="#joint_right_ring_finger_metacarpal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightRingFingerMetacarpal">JointRightRingFingerMetacarpal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_ring_finger_phalanx_distal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_ring_finger_phalanx_distal?</strong>
+
+        <a class="method-permalink" href="#joint_right_ring_finger_phalanx_distal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightRingFingerPhalanxDistal">JointRightRingFingerPhalanxDistal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_ring_finger_phalanx_intermediate?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_ring_finger_phalanx_intermediate?</strong>
+
+        <a class="method-permalink" href="#joint_right_ring_finger_phalanx_intermediate%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightRingFingerPhalanxIntermediate">JointRightRingFingerPhalanxIntermediate</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_ring_finger_phalanx_proximal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_ring_finger_phalanx_proximal?</strong>
+
+        <a class="method-permalink" href="#joint_right_ring_finger_phalanx_proximal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightRingFingerPhalanxProximal">JointRightRingFingerPhalanxProximal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_ring_finger_tip?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_ring_finger_tip?</strong>
+
+        <a class="method-permalink" href="#joint_right_ring_finger_tip%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightRingFingerTip">JointRightRingFingerTip</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_scapula?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_scapula?</strong>
+
+        <a class="method-permalink" href="#joint_right_scapula%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightScapula">JointRightScapula</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_shoulder?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_shoulder?</strong>
+
+        <a class="method-permalink" href="#joint_right_shoulder%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightShoulder">JointRightShoulder</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_thumb_metacarpal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_thumb_metacarpal?</strong>
+
+        <a class="method-permalink" href="#joint_right_thumb_metacarpal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightThumbMetacarpal">JointRightThumbMetacarpal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_thumb_phalanx_distal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_thumb_phalanx_distal?</strong>
+
+        <a class="method-permalink" href="#joint_right_thumb_phalanx_distal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightThumbPhalanxDistal">JointRightThumbPhalanxDistal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_thumb_phalanx_proximal?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_thumb_phalanx_proximal?</strong>
+
+        <a class="method-permalink" href="#joint_right_thumb_phalanx_proximal%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightThumbPhalanxProximal">JointRightThumbPhalanxProximal</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_thumb_tip?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_thumb_tip?</strong>
+
+        <a class="method-permalink" href="#joint_right_thumb_tip%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightThumbTip">JointRightThumbTip</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_toes?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_toes?</strong>
+
+        <a class="method-permalink" href="#joint_right_toes%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightToes">JointRightToes</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_upper_arm?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_upper_arm?</strong>
+
+        <a class="method-permalink" href="#joint_right_upper_arm%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightUpperArm">JointRightUpperArm</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_upper_leg?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_upper_leg?</strong>
+
+        <a class="method-permalink" href="#joint_right_upper_leg%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightUpperLeg">JointRightUpperLeg</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_wrist?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_wrist?</strong>
+
+        <a class="method-permalink" href="#joint_right_wrist%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightWrist">JointRightWrist</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_right_wrist_twist?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_right_wrist_twist?</strong>
+
+        <a class="method-permalink" href="#joint_right_wrist_twist%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRightWristTwist">JointRightWristTwist</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_root?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_root?</strong>
+
+        <a class="method-permalink" href="#joint_root%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointRoot">JointRoot</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_spine?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_spine?</strong>
+
+        <a class="method-permalink" href="#joint_spine%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointSpine">JointSpine</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="joint_upper_chest?-instance-method">
+      <div class="signature">
+        
+        def <strong>joint_upper_chest?</strong>
+
+        <a class="method-permalink" href="#joint_upper_chest%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Godot/XRBodyTracker/Joint.html#JointUpperChest">JointUpperChest</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

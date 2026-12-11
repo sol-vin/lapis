@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::ClassRegistry - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Godot::<wbr>ClassRegistry
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../Godot/ClassRegistry.html">Godot::ClassRegistry</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Registry to keep track of all user-defined nodes and classes</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/macros.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="KNOWN_NODE_ROOTS">
+        <strong>KNOWN_NODE_ROOTS</strong> = <code>[<span class="s">&quot;Node&quot;</span>, <span class="s">&quot;Node2D&quot;</span>, <span class="s">&quot;Node3D&quot;</span>, <span class="s">&quot;Control&quot;</span>, <span class="s">&quot;CanvasItem&quot;</span>, <span class="s">&quot;Viewport&quot;</span>, <span class="s">&quot;SubViewport&quot;</span>, <span class="s">&quot;Window&quot;</span>, <span class="s">&quot;CharacterBody2D&quot;</span>, <span class="s">&quot;CharacterBody3D&quot;</span>, <span class="s">&quot;RigidBody2D&quot;</span>, <span class="s">&quot;RigidBody3D&quot;</span>, <span class="s">&quot;StaticBody2D&quot;</span>, <span class="s">&quot;StaticBody3D&quot;</span>, <span class="s">&quot;AnimatableBody2D&quot;</span>, <span class="s">&quot;AnimatableBody3D&quot;</span>, <span class="s">&quot;Area2D&quot;</span>, <span class="s">&quot;Area3D&quot;</span>, <span class="s">&quot;CollisionObject2D&quot;</span>, <span class="s">&quot;CollisionObject3D&quot;</span>, <span class="s">&quot;CollisionShape2D&quot;</span>, <span class="s">&quot;CollisionShape3D&quot;</span>, <span class="s">&quot;CollisionPolygon2D&quot;</span>, <span class="s">&quot;CollisionPolygon3D&quot;</span>, <span class="s">&quot;Camera2D&quot;</span>, <span class="s">&quot;Camera3D&quot;</span>, <span class="s">&quot;VisualInstance3D&quot;</span>, <span class="s">&quot;GeometryInstance3D&quot;</span>, <span class="s">&quot;MeshInstance2D&quot;</span>, <span class="s">&quot;MeshInstance3D&quot;</span>, <span class="s">&quot;MultiMeshInstance2D&quot;</span>, <span class="s">&quot;MultiMeshInstance3D&quot;</span>, <span class="s">&quot;Sprite2D&quot;</span>, <span class="s">&quot;Sprite3D&quot;</span>, <span class="s">&quot;AnimatedSprite2D&quot;</span>, <span class="s">&quot;AnimatedSprite3D&quot;</span>, <span class="s">&quot;Light2D&quot;</span>, <span class="s">&quot;Light3D&quot;</span>, <span class="s">&quot;DirectionalLight2D&quot;</span>, <span class="s">&quot;DirectionalLight3D&quot;</span>, <span class="s">&quot;OmniLight3D&quot;</span>, <span class="s">&quot;SpotLight3D&quot;</span>, <span class="s">&quot;AudioStreamPlayer&quot;</span>, <span class="s">&quot;AudioStreamPlayer2D&quot;</span>, <span class="s">&quot;AudioStreamPlayer3D&quot;</span>, <span class="s">&quot;AnimationPlayer&quot;</span>, <span class="s">&quot;AnimationTree&quot;</span>, <span class="s">&quot;Timer&quot;</span>, <span class="s">&quot;HTTPRequest&quot;</span>, <span class="s">&quot;WorldEnvironment&quot;</span>, <span class="s">&quot;RayCast2D&quot;</span>, <span class="s">&quot;RayCast3D&quot;</span>, <span class="s">&quot;ShapeCast2D&quot;</span>, <span class="s">&quot;ShapeCast3D&quot;</span>, <span class="s">&quot;SpringArm3D&quot;</span>, <span class="s">&quot;Path2D&quot;</span>, <span class="s">&quot;Path3D&quot;</span>, <span class="s">&quot;PathFollow2D&quot;</span>, <span class="s">&quot;PathFollow3D&quot;</span>, <span class="s">&quot;Marker2D&quot;</span>, <span class="s">&quot;Marker3D&quot;</span>, <span class="s">&quot;Bone2D&quot;</span>, <span class="s">&quot;BoneAttachment3D&quot;</span>, <span class="s">&quot;Skeleton2D&quot;</span>, <span class="s">&quot;Skeleton3D&quot;</span>, <span class="s">&quot;GPUParticles2D&quot;</span>, <span class="s">&quot;GPUParticles3D&quot;</span>, <span class="s">&quot;CPUParticles2D&quot;</span>, <span class="s">&quot;CPUParticles3D&quot;</span>, <span class="s">&quot;NavigationAgent2D&quot;</span>, <span class="s">&quot;NavigationAgent3D&quot;</span>, <span class="s">&quot;NavigationRegion2D&quot;</span>, <span class="s">&quot;NavigationRegion3D&quot;</span>, <span class="s">&quot;CanvasLayer&quot;</span>, <span class="s">&quot;ParallaxBackground&quot;</span>, <span class="s">&quot;ParallaxLayer&quot;</span>, <span class="s">&quot;TileMap&quot;</span>, <span class="s">&quot;TileMapLayer&quot;</span>, <span class="s">&quot;GridMap&quot;</span>, <span class="s">&quot;CSGShape3D&quot;</span>, <span class="s">&quot;CSGBox3D&quot;</span>, <span class="s">&quot;CSGCylinder3D&quot;</span>, <span class="s">&quot;CSGSphere3D&quot;</span>, <span class="s">&quot;CSGMesh3D&quot;</span>, <span class="s">&quot;CSGPolygon3D&quot;</span>, <span class="s">&quot;CSGCombiner3D&quot;</span>, <span class="s">&quot;Label&quot;</span>, <span class="s">&quot;Label3D&quot;</span>, <span class="s">&quot;RichTextLabel&quot;</span>, <span class="s">&quot;Button&quot;</span>, <span class="s">&quot;BaseButton&quot;</span>, <span class="s">&quot;TextureButton&quot;</span>, <span class="s">&quot;CheckBox&quot;</span>, <span class="s">&quot;CheckButton&quot;</span>, <span class="s">&quot;LineEdit&quot;</span>, <span class="s">&quot;TextEdit&quot;</span>, <span class="s">&quot;CodeEdit&quot;</span>, <span class="s">&quot;Panel&quot;</span>, <span class="s">&quot;PanelContainer&quot;</span>, <span class="s">&quot;Container&quot;</span>, <span class="s">&quot;BoxContainer&quot;</span>, <span class="s">&quot;VBoxContainer&quot;</span>, <span class="s">&quot;HBoxContainer&quot;</span>, <span class="s">&quot;GridContainer&quot;</span>, <span class="s">&quot;MarginContainer&quot;</span>, <span class="s">&quot;ScrollContainer&quot;</span>, <span class="s">&quot;CenterContainer&quot;</span>, <span class="s">&quot;SplitContainer&quot;</span>, <span class="s">&quot;HSplitContainer&quot;</span>, <span class="s">&quot;VSplitContainer&quot;</span>, <span class="s">&quot;TabContainer&quot;</span>, <span class="s">&quot;TabBar&quot;</span>, <span class="s">&quot;TextureRect&quot;</span>, <span class="s">&quot;ColorRect&quot;</span>, <span class="s">&quot;NinePatchRect&quot;</span>, <span class="s">&quot;ProgressBar&quot;</span>, <span class="s">&quot;Slider&quot;</span>, <span class="s">&quot;HSlider&quot;</span>, <span class="s">&quot;VSlider&quot;</span>, <span class="s">&quot;SpinBox&quot;</span>, <span class="s">&quot;OptionButton&quot;</span>, <span class="s">&quot;MenuButton&quot;</span>, <span class="s">&quot;Popup&quot;</span>, <span class="s">&quot;PopupMenu&quot;</span>, <span class="s">&quot;PopupPanel&quot;</span>, <span class="s">&quot;AcceptDialog&quot;</span>, <span class="s">&quot;ConfirmationDialog&quot;</span>, <span class="s">&quot;FileDialog&quot;</span>, <span class="s">&quot;Tree&quot;</span>, <span class="s">&quot;ItemList&quot;</span>, <span class="s">&quot;GraphEdit&quot;</span>, <span class="s">&quot;GraphNode&quot;</span>, <span class="s">&quot;SubViewportContainer&quot;</span>, <span class="s">&quot;RemoteTransform2D&quot;</span>, <span class="s">&quot;RemoteTransform3D&quot;</span>, <span class="s">&quot;VisibleOnScreenNotifier2D&quot;</span>, <span class="s">&quot;VisibleOnScreenNotifier3D&quot;</span>, <span class="s">&quot;Joint2D&quot;</span>, <span class="s">&quot;Joint3D&quot;</span>, <span class="s">&quot;PinJoint2D&quot;</span>, <span class="s">&quot;PinJoint3D&quot;</span>, <span class="s">&quot;HingeJoint3D&quot;</span>, <span class="s">&quot;SliderJoint3D&quot;</span>, <span class="s">&quot;ConeTwistJoint3D&quot;</span>, <span class="s">&quot;Generic6DOFJoint3D&quot;</span>]</code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#cleanup%3AVoid-class-method" class="signature"><strong>.cleanup</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#entries-class-method" class="signature"><strong>.entries</strong></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find%28name%3AString%29%3AEntry%7CNil-class-method" class="signature"><strong>.find</strong>(name : String) : Entry | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_or_load_script%28path%3AString%2Cclass_name%3AString%2Cbase_type%3AString%3D%22Node%22%2Cis_tool%3ABool%3Dfalse%29%3ACrystalScript%7CNil-class-method" class="signature"><strong>.get_or_load_script</strong>(path : String, class_name : String, base_type : String = <span class="s">&quot;Node&quot;</span>, is_tool : Bool = <span class="n">false</span>) : CrystalScript | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#has_ancestor_property%3F%28entry%3AEntry%2Cprop_name%3AString%29%3ABool-class-method" class="signature"><strong>.has_ancestor_property?</strong>(entry : Entry, prop_name : String) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_node_type%3F%28type_name%3AString%29%3ABool-class-method" class="signature"><strong>.is_node_type?</strong>(type_name : String) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#normalize_entry_properties%28entry%3AEntry%29%3AVoid-class-method" class="signature"><strong>.normalize_entry_properties</strong>(entry : Entry) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#register%28entry%3AEntry%29-class-method" class="signature"><strong>.register</strong>(entry : Entry)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="cleanup:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>cleanup</strong> : Void
+
+        <a class="method-permalink" href="#cleanup%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="entries-class-method">
+      <div class="signature">
+        
+        def self.<strong>entries</strong>
+
+        <a class="method-permalink" href="#entries-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find(name:String):Entry|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>find</strong>(name : <a href="../String.html">String</a>) : <a href="../Godot/ClassRegistry/Entry.html">Entry</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find%28name%3AString%29%3AEntry%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_or_load_script(path:String,class_name:String,base_type:String=&quot;Node&quot;,is_tool:Bool=false):CrystalScript|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>get_or_load_script</strong>(path : <a href="../String.html">String</a>, class_name : <a href="../String.html">String</a>, base_type : <a href="../String.html">String</a> = <span class="s">&quot;Node&quot;</span>, is_tool : Bool = <span class="n">false</span>) : <a href="../Godot/CrystalScript.html">CrystalScript</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_or_load_script%28path%3AString%2Cclass_name%3AString%2Cbase_type%3AString%3D%22Node%22%2Cis_tool%3ABool%3Dfalse%29%3ACrystalScript%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="has_ancestor_property?(entry:Entry,prop_name:String):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>has_ancestor_property?</strong>(entry : <a href="../Godot/ClassRegistry/Entry.html">Entry</a>, prop_name : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#has_ancestor_property%3F%28entry%3AEntry%2Cprop_name%3AString%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_node_type?(type_name:String):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>is_node_type?</strong>(type_name : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#is_node_type%3F%28type_name%3AString%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="normalize_entry_properties(entry:Entry):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>normalize_entry_properties</strong>(entry : <a href="../Godot/ClassRegistry/Entry.html">Entry</a>) : Void
+
+        <a class="method-permalink" href="#normalize_entry_properties%28entry%3AEntry%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="register(entry:Entry)-class-method">
+      <div class="signature">
+        
+        def self.<strong>register</strong>(entry : <a href="../Godot/ClassRegistry/Entry.html">Entry</a>)
+
+        <a class="method-permalink" href="#register%28entry%3AEntry%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

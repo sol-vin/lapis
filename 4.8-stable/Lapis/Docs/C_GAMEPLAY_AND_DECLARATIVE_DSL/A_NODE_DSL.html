@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::C_GAMEPLAY_AND_DECLARATIVE_DSL::A_NODE_DSL - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>C_GAMEPLAY_AND_DECLARATIVE_DSL::<wbr>A_NODE_DSL
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="declarative-node-dsl-lifecycle" class="anchor" href="#declarative-node-dsl-lifecycle">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Declarative Node DSL &amp; Lifecycle</h1>
+<p>Comprehensive guide to authoring gameplay entities using Lapis's declarative Node DSL,
+ClassDB registration, and engine lifecycle virtual methods.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Core DSL Features</strong></td>
+      <td><code>.topic_00_dsl_features</code></td>
+      <td>Declarative class registration, export properties, typed signals, and in-editor tool execution.</td>
+    </tr>
+    <tr>
+      <td><strong>Node Declaration Syntax</strong></td>
+      <td><code>.topic_01_node_declaration</code></td>
+      <td>Declaring custom nodes inheriting from 2D, 3D, UI, or Server nodes.</td>
+    </tr>
+    <tr>
+      <td><strong>Engine Lifecycle Virtual Methods</strong></td>
+      <td><code>.topic_02_lifecycle_methods</code></td>
+      <td>Virtual methods invoked by the Godot scene tree during execution.</td>
+    </tr>
+    <tr>
+      <td><strong>In-Editor Tool Scripts (@[Tool])</strong></td>
+      <td><code>.topic_03_tool_scripts</code></td>
+      <td>Executing Crystal code live inside the Godot Editor viewport and scene dock.</td>
+    </tr>
+    <tr>
+      <td><strong>Ergonomic Node Declarations & Groups</strong></td>
+      <td><code>.topic_04_node_helpers</code></td>
+      <td>Convenient macros for groups, cached node references, and unique scene access.</td>
+    </tr>
+    <tr>
+      <td><strong>Context-Aware Node Reopening (Define vs. Monkeypatch Mode)</strong></td>
+      <td><code>.topic_05_context_aware_node_reopening</code></td>
+      <td>Modularizing Godot node definitions across multiple files without inheritance conflicts.</td>
+    </tr>
+    <tr>
+      <td><strong>Traditional GodotClass Annotation Syntax</strong></td>
+      <td><code>.topic_06_traditional_godot_class_syntax</code></td>
+      <td>Authoring native Godot nodes using standard Crystal class syntax and the @[GodotClass] annotation.</td>
+    </tr>
+    <tr>
+      <td><strong>Pure Crystal Domain Models & Stack-Allocated Structs</strong></td>
+      <td><code>.topic_07_pure_crystal_domain_models</code></td>
+      <td>Decoupling game logic into zero-allocation stack structs for 30ms headless testing and peak cache efficiency.</td>
+    </tr>
+    <tr>
+      <td><strong>Autoload Nodes & Engine Singletons (@[Autoload])</strong></td>
+      <td><code>.topic_08_autoload_node_singletons</code></td>
+      <td>Declaring persistent autoload nodes automatically registered as engine singletons and mounted to the SceneTree root.</td>
+    </tr>
+    <tr>
+      <td><strong>Constructor Initialization (godot_initialize)</strong></td>
+      <td><code>.topic_09_godot_initialize</code></td>
+      <td>Initializing fields and subclass defaults on Resource, RefCounted, and Node classes without Void* pointer boilerplate.</td>
+    </tr>
+    <tr>
+      <td><strong>Context-Aware Instantiation (create / instantiate / engine_backed?)</strong></td>
+      <td><code>.topic_10_context_aware_instantiation</code></td>
+      <td>Constructing child Resources and Nodes seamlessly across live Godot runtime and detached pure-Crystal specs without @pointer.null? boilerplate.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Macro DSL</strong>: <code>src/libgodot/macros.cr</code></li>
+<li><strong>Live Specs</strong>: <code>spec/suites/test_node_dsl.cr</code></li>
+<li><strong>Showcase</strong>: <code>examples/basic_demo/src/main.cr</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/c_gameplay_and_declarative_dsl/a_node_dsl.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_dsl_features%3ANil-class-method" class="signature"><strong>.topic_00_dsl_features</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Core DSL Features</strong>: Declarative class registration, export properties, typed signals, and in-editor tool execution.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_node_declaration%3ANil-class-method" class="signature"><strong>.topic_01_node_declaration</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Node Declaration Syntax</strong>: Declaring custom nodes inheriting from 2D, 3D, UI, or Server nodes.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_lifecycle_methods%3ANil-class-method" class="signature"><strong>.topic_02_lifecycle_methods</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Engine Lifecycle Virtual Methods</strong>: Virtual methods invoked by the Godot scene tree during execution.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_tool_scripts%3ANil-class-method" class="signature"><strong>.topic_03_tool_scripts</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>In-Editor Tool Scripts (@[Tool])</strong>: Executing Crystal code live inside the Godot Editor viewport and scene dock.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_04_node_helpers%3ANil-class-method" class="signature"><strong>.topic_04_node_helpers</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Ergonomic Node Declarations &amp; Groups</strong>: Convenient macros for groups, cached node references, and unique scene access.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_05_context_aware_node_reopening%3ANil-class-method" class="signature"><strong>.topic_05_context_aware_node_reopening</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Context-Aware Node Reopening (Define vs Monkeypatch Mode)</strong>: Modularizing Godot node definitions across multiple files without inheritance conflicts.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_06_traditional_godot_class_syntax%3ANil-class-method" class="signature"><strong>.topic_06_traditional_godot_class_syntax</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Traditional GodotClass Annotation Syntax</strong>: Authoring native Godot nodes using standard Crystal class syntax and the @[GodotClass] annotation.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_07_pure_crystal_domain_models%3ANil-class-method" class="signature"><strong>.topic_07_pure_crystal_domain_models</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Pure Crystal Domain Models &amp; Stack-Allocated Structs</strong>: Decoupling game logic into zero-allocation stack structs for 30ms headless testing and peak cache efficiency.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_08_autoload_node_singletons%3ANil-class-method" class="signature"><strong>.topic_08_autoload_node_singletons</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Autoload Nodes &amp; Engine Singletons (@[Autoload])</strong>: Declaring persistent autoload nodes automatically registered as engine singletons and mounted to the SceneTree root.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_09_godot_initialize%3ANil-class-method" class="signature"><strong>.topic_09_godot_initialize</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Constructor Initialization (godot_initialize)</strong>: Initializing fields and subclass defaults on Resource, RefCounted, and Node classes without Void* pointer boilerplate.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_10_context_aware_instantiation%3ANil-class-method" class="signature"><strong>.topic_10_context_aware_instantiation</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Context-Aware Instantiation (create / instantiate / engine_backed?)</strong>: Constructing child Resources and Nodes seamlessly across live Godot runtime and detached pure-Crystal specs without @pointer.null? boilerplate.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_dsl_features:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_dsl_features</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_dsl_features%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Core DSL Features</strong>: Declarative class registration, export properties, typed signals, and in-editor tool execution.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Declarative syntax: node ClassName &lt; ParentNode do ... end</li>
+<li>Context-aware node reopening across files without inheritance conflict</li>
+<li>Traditional class syntax via @[GodotClass] annotation</li>
+<li>Pure Crystal domain models with zero GC stack-allocated structs</li>
+<li>Automatic ClassDB engine registration</li>
+<li>Virtual method overrides: _ready, _process, _physics_process, _enter_tree, _exit_tree</li>
+<li>Declarative constructor hook: godot_initialize do ... end (abstracts away Void* pointer plumbing)</li>
+<li>In-editor live execution via @[Tool] annotation</li>
+<li>Declarative Autoload node singletons via @[Autoload] and typed .instance accessors</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_node_declaration:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_node_declaration</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_node_declaration%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Node Declaration Syntax</strong>: Declaring custom nodes inheriting from 2D, 3D, UI, or Server nodes.</p>
+<p>Declare a custom Godot node using the <code><a href="../../../toplevel.html#node%28decl%2C%26block%29-macro">node</a></code> macro:</p>
+<pre><code class="language-crystal"><span class="k">require</span> <span class="s">&quot;libgodot&quot;</span>
+
+node <span class="t">Enemy</span> <span class="o">&lt;</span> <span class="t">CharacterBody2D</span> <span class="k">do</span>
+  @[<span class="t">Export</span>]
+  property max_health : <span class="t">Int32</span> <span class="o">=</span> <span class="n">100</span>
+
+  <span class="k">def</span> <span class="m">_ready</span> : <span class="t">Void</span>
+    <span class="t">Godot</span>.print(<span class="s">&quot;Enemy </span><span class="i">#{</span>name<span class="i">}</span><span class="s"> ready!&quot;</span>)
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<h4><a id="supported-parent-classes" class="anchor" href="#supported-parent-classes">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Supported Parent Classes:</h4>
+<p>You can inherit from any registered Godot engine node:</p>
+<ul>
+<li><strong>2D Nodes</strong>: <code><a href="../../../Godot/Node2D.html">Node2D</a></code>, <code><a href="../../../Godot/Sprite2D.html">Sprite2D</a></code>, <code><a href="../../../Godot/CharacterBody2D.html">CharacterBody2D</a></code>, <code><a href="../../../Godot/Area2D.html">Area2D</a></code>, <code><a href="../../../Godot/RigidBody2D.html">RigidBody2D</a></code></li>
+<li><strong>3D Nodes</strong>: <code><a href="../../../Godot/Node3D.html">Node3D</a></code>, <code><a href="../../../Godot/MeshInstance3D.html">MeshInstance3D</a></code>, <code><a href="../../../Godot/CharacterBody3D.html">CharacterBody3D</a></code>, <code><a href="../../../Godot/Camera3D.html">Camera3D</a></code></li>
+<li><strong>UI Controls</strong>: <code><a href="../../../Godot/Control.html">Control</a></code>, <code><a href="../../../Godot/Label.html">Label</a></code>, <code><a href="../../../Godot/Button.html">Button</a></code>, <code><a href="../../../Godot/Panel.html">Panel</a></code>, <code><a href="../../../Godot/ProgressBar.html">ProgressBar</a></code></li>
+<li><strong>Servers</strong>: Direct RID manipulation with <code><a href="../../../Godot/RenderingServer.html">RenderingServer</a></code>, <code><a href="../../../Godot/PhysicsServer2D.html">PhysicsServer2D</a></code></li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_lifecycle_methods:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_lifecycle_methods</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_lifecycle_methods%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Engine Lifecycle Virtual Methods</strong>: Virtual methods invoked by the Godot scene tree during execution.</p>
+<p>Godot dispatches lifecycle callbacks to custom nodes:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Virtual Method</th>
+      <th>Invocation Timing</th>
+      <th>Typical Use Case</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>_enter_tree : Void</code></td>
+      <td>When node enters active scene tree</td>
+      <td>Subscribing to signals, global lookups</td>
+    </tr>
+    <tr>
+      <td><code>_ready : Void</code></td>
+      <td>When node and all children enter tree</td>
+      <td>Initialization, setting initial positions</td>
+    </tr>
+    <tr>
+      <td><code>_process(delta : Float64) : Void</code></td>
+      <td>Every visual render frame</td>
+      <td>Smooth visuals, UI updates, animations</td>
+    </tr>
+    <tr>
+      <td><code>_physics_process(delta : Float64) : Void</code></td>
+      <td>Fixed-rate physics step (60 Hz)</td>
+      <td>Movement, raycasts, collision calculations</td>
+    </tr>
+    <tr>
+      <td><code>_exit_tree : Void</code></td>
+      <td>When node leaves active scene tree</td>
+      <td>Cleanup, unregistering listeners</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_tool_scripts:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_tool_scripts</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_tool_scripts%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>In-Editor Tool Scripts (@[Tool])</strong>: Executing Crystal code live inside the Godot Editor viewport and scene dock.</p>
+<p>Annotate a class with <code>@[<a href="../../../Tool.html">Tool</a>]</code> to have it execute inside the Godot Editor:</p>
+<pre><code class="language-crystal">@[<span class="t">Tool</span>]
+node <span class="t">LevelGenerator</span> <span class="o">&lt;</span> <span class="t">Node2D</span> <span class="k">do</span>
+  @[<span class="t">ExportToolButton</span>(<span class="s">&quot;Generate Maze&quot;</span>)]
+  property generate_button : <span class="t">ToolButton</span> <span class="k">do</span>
+    generate_level!
+  <span class="k">end</span>
+
+  <span class="k">def</span> <span class="m">generate_level!</span> : <span class="t">Void</span>
+    <span class="t">Godot</span>.print(<span class="s">&quot;Procedural generation running in Godot Editor!&quot;</span>)
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<p>When selected in the editor, clicking the inspector tool button executes the Crystal code live in the viewport!</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_04_node_helpers:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_04_node_helpers</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_04_node_helpers%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Ergonomic Node Declarations &amp; Groups</strong>: Convenient macros for groups, cached node references, and unique scene access.</p>
+<p>Lapis provides built-in macros for declarative scene setup directly inside the <code><a href="../../../toplevel.html#node%28decl%2C%26block%29-macro">node</a></code> block:</p>
+<pre><code class="language-crystal">node <span class="t">Player</span> <span class="o">&lt;</span> <span class="t">CharacterBody2D</span> <span class="k">do</span>
+  <span class="c"># Declarative group membership</span>
+  group <span class="s">&quot;players&quot;</span>, <span class="s">&quot;damageable&quot;</span>
+
+  <span class="c"># Eager onready property initialized during _ready via unary ~:</span>
+  onready sprite : <span class="t">Sprite2D</span> <span class="o">=</span> <span class="o">~</span><span class="s">&quot;Sprite2D&quot;</span>
+  onready health_bar : <span class="t">ProgressBar</span> <span class="o">=</span> <span class="o">~</span><span class="s">&quot;%HealthBar&quot;</span>
+  onready anim <span class="o">=</span> <span class="o">~</span><span class="s">&quot;AnimationPlayer&quot;</span>.<span class="k">as</span>(<span class="t">AnimationPlayer</span>)
+
+  <span class="c"># Lazy-cached node accessors (resolved on first access with dead-pointer safety):</span>
+  onready camera, <span class="t">Camera2D</span>, <span class="s">&quot;Pivot/Camera2D&quot;</span>
+  onready? particle_fx, <span class="t">CPUParticles2D</span>
+
+  <span class="c"># Scene Unique Node access (%UniqueNodeName)</span>
+  unique_node hud, <span class="t">CanvasLayer</span>, <span class="s">&quot;PlayerHUD&quot;</span>
+  unique_node? quest_tracker, <span class="t">Control</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_05_context_aware_node_reopening:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_05_context_aware_node_reopening</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_05_context_aware_node_reopening%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Context-Aware Node Reopening (Define vs Monkeypatch Mode)</strong>: Modularizing Godot node definitions across multiple files without inheritance conflicts.</p>
+<p>Lapis features a context-aware <code><a href="../../../toplevel.html#node%28decl%2C%26block%29-macro">node</a></code> macro that distinguishes between the initial class definition and subsequent class reopenings (monkeypatching).</p>
+<p>In standard Crystal, declaring <code>class Player &lt; <a href="../../../Godot/CharacterBody2D.html">CharacterBody2D</a></code> a second time triggers a compile-time superclass mismatch or redefinition error. Lapis inspects class resolution at compile time:</p>
+<ul>
+<li><strong>Initial Definition</strong>: <code>node Player &lt; <a href="../../../Godot/CharacterBody2D.html">CharacterBody2D</a></code> creates the class, registers it in <code><a href="../../../Godot/ClassDB.html">ClassDB</a></code>, binds initial exported properties and lifecycle methods.</li>
+<li><strong>Reopening (Monkeypatch)</strong>: Subsequent declarations (<code>node Player do ... end</code>) automatically open the class in monkeypatch mode without repeating <code>&lt; SuperClass</code>.</li>
+</ul>
+<p>All exported properties, signals, RPC definitions, and virtual methods from reopened blocks are dynamically merged into a single unified <code><a href="../../../Godot/ClassDB.html">ClassDB</a></code> table:</p>
+<pre><code class="language-crystal"><span class="c"># File: src/entities/player.cr</span>
+node <span class="t">Player</span> <span class="o">&lt;</span> <span class="t">CharacterBody2D</span> <span class="k">do</span>
+  @[<span class="t">Export</span>]
+  property speed : <span class="t">Float32</span> <span class="o">=</span> <span class="n">250.0_f32</span>
+
+  <span class="k">def</span> <span class="m">_physics_process</span>(delta : <span class="t">Float64</span>) : <span class="t">Void</span>
+    <span class="c"># Movement logic</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="c"># File: src/entities/player_combat.cr</span>
+node <span class="t">Player</span> <span class="k">do</span>
+  signal health_changed(current : <span class="t">Int32</span>, max : <span class="t">Int32</span>)
+
+  @[<span class="t">Export</span>]
+  property attack_power : <span class="t">Int32</span> <span class="o">=</span> <span class="n">25</span>
+
+  <span class="k">def</span> <span class="m">take_damage</span>(amount : <span class="t">Int32</span>) : <span class="t">Void</span>
+    <span class="c"># Combat resolution</span>
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<p>Dispatch methods (<code>_godot_call_virtual</code>, <code>_godot_set_property</code>, <code>_godot_get_property</code>) seamlessly chain to <code>previous_def</code>, allowing modular code splitting across feature directories without runtime overhead.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_06_traditional_godot_class_syntax:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_06_traditional_godot_class_syntax</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_06_traditional_godot_class_syntax%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Traditional GodotClass Annotation Syntax</strong>: Authoring native Godot nodes using standard Crystal class syntax and the @[GodotClass] annotation.</p>
+<p>Developers who prefer traditional object-oriented Crystal class syntax over declarative macro blocks can annotate standard classes with <code>@[<a href="../../../GodotClass.html">GodotClass</a>]</code>:</p>
+<pre><code class="language-crystal"><span class="k">require</span> <span class="s">&quot;libgodot&quot;</span>
+
+@[<span class="t">GodotClass</span>]
+<span class="k">class</span> <span class="t">Player</span> <span class="o">&lt;</span> <span class="t">Godot</span><span class="t">::</span><span class="t">CharacterBody2D</span>
+  @[<span class="t">Export</span>]
+  property speed : <span class="t">Float32</span> <span class="o">=</span> <span class="n">300.0_f32</span>
+
+  @[<span class="t">Export</span>]
+  property max_health : <span class="t">Int32</span> <span class="o">=</span> <span class="n">100</span>
+
+  <span class="k">def</span> <span class="m">_ready</span> : <span class="t">Void</span>
+    <span class="t">Godot</span>.print(<span class="s">&quot;Player </span><span class="i">#{</span>name<span class="i">}</span><span class="s"> initialized via @[GodotClass]!&quot;</span>)
+  <span class="k">end</span>
+
+  <span class="k">def</span> <span class="m">_physics_process</span>(delta : <span class="t">Float64</span>) : <span class="t">Void</span>
+    <span class="c"># Standard physics movement</span>
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<h4><a id="automated-class-db-synthesis" class="anchor" href="#automated-class-db-synthesis">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Automated ClassDB Synthesis:</h4>
+<p>When a class inherits from any <code><a href="../../../Godot/Object.html">Godot::Object</a></code> subclass and carries <code>@[<a href="../../../GodotClass.html">GodotClass</a>]</code>:</p>
+<ol>
+<li><strong>ClassDB Registration</strong>: Automatically generates entry with proper parent class name (<code><a href="../../../Godot/CharacterBody2D.html">CharacterBody2D</a></code>).</li>
+<li><strong>Property Reflection</strong>: Gathers all <code>@[<a href="../../../Export.html">Export</a>]</code> properties and registers typed <code><a href="../../../Godot/PropertyInfo.html">PropertyInfo</a></code> entries into the Godot Inspector.</li>
+<li><strong>Virtual Dispatch</strong>: Automatically wires <code>_ready</code>, <code>_process</code>, <code>_physics_process</code>, and input methods to engine ptrcalls.</li>
+<li><strong>Zero Macro Boilerplate</strong>: Requires no <code>node do ... end</code> wrapper blocks, matching standard Crystal class design.</li>
+</ol>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_07_pure_crystal_domain_models:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_07_pure_crystal_domain_models</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_07_pure_crystal_domain_models%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Pure Crystal Domain Models &amp; Stack-Allocated Structs</strong>: Decoupling game logic into zero-allocation stack structs for 30ms headless testing and peak cache efficiency.</p>
+<p>While Godot nodes are excellent for spatial hierarchies and rendering, writing all gameplay logic directly inside engine nodes introduces native wrapper overhead, garbage collection pressure, and slow test feedback loops.</p>
+<p>Lapis enables a high-performance <strong>Domain-Driven Design (DDD)</strong> pattern using pure Crystal stack-allocated structs:</p>
+<pre><code class="language-crystal"><span class="c"># Zero GC allocation - lives directly in parent memory</span>
+<span class="k">struct</span> <span class="t">CombatStats</span>
+  property health : <span class="t">Int32</span>
+  property max_health : <span class="t">Int32</span>
+  property defense : <span class="t">Int32</span>
+  property attack_power : <span class="t">Int32</span>
+
+  <span class="k">def</span> <span class="m">initialize</span>(@max_health : <span class="t">Int32</span>, @defense : <span class="t">Int32</span>, @attack_power : <span class="t">Int32</span>)
+    @health <span class="o">=</span> @max_health
+  <span class="k">end</span>
+
+  <span class="k">def</span> <span class="m">alive?</span> : <span class="t">Bool</span>
+    @health <span class="o">&gt;</span> <span class="n">0</span>
+  <span class="k">end</span>
+
+  <span class="c"># Pure deterministic calculation - zero engine dependencies</span>
+  <span class="k">def</span> <span class="m">apply_incoming_damage</span>(raw_damage : <span class="t">Int32</span>) : <span class="t">Int32</span>
+    mitigated <span class="o">=</span> <span class="t">Math</span>.max(<span class="n">1</span>, raw_damage <span class="o">-</span> @defense)
+    @health <span class="o">=</span> <span class="t">Math</span>.max(<span class="n">0</span>, @health <span class="o">-</span> mitigated)
+    mitigated
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<h4><a id="clean-composition-inside-a-godot-node" class="anchor" href="#clean-composition-inside-a-godot-node">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Clean Composition inside a Godot Node:</h4>
+<p>The Godot node acts strictly as a visual renderer and spatial bridge:</p>
+<pre><code class="language-crystal">node <span class="t">Player</span> <span class="o">&lt;</span> <span class="t">CharacterBody2D</span> <span class="k">do</span>
+  <span class="c"># Inlined directly in memory - no separate heap pointer</span>
+  @stats <span class="o">=</span> <span class="t">CombatStats</span>.new(max_health: <span class="n">100</span>, defense: <span class="n">15</span>, attack_power: <span class="n">25</span>)
+
+  <span class="k">def</span> <span class="m">take_hit</span>(damage : <span class="t">Int32</span>) : <span class="t">Void</span>
+    mitigated <span class="o">=</span> @stats.apply_incoming_damage(damage)
+    <span class="t">Godot</span>.print(<span class="s">&quot;Player took </span><span class="i">#{</span>mitigated<span class="i">}</span><span class="s"> damage! Remaining: </span><span class="i">#{</span>@stats.health<span class="i">}</span><span class="s">&quot;</span>)
+    queue_free <span class="k">unless</span> @stats.alive?
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<h4><a id="high-velocity-test-driven-development-tdd" class="anchor" href="#high-velocity-test-driven-development-tdd">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>High-Velocity Test-Driven Development (TDD):</h4>
+<p>Because <code>CombatStats</code> and other domain models have no dependency on Godot's SceneTree, developers can write comprehensive headless Crystal specs:</p>
+<pre><code class="language-crystal"><span class="c"># spec/domain/combat_stats_spec.cr</span>
+<span class="k">require</span> <span class="s">&quot;spec&quot;</span>
+<span class="k">require</span> <span class="s">&quot;../../src/domain/combat_stats&quot;</span>
+
+describe <span class="t">CombatStats</span> <span class="k">do</span>
+  it <span class="s">&quot;correctly mitigates damage by defense rating&quot;</span> <span class="k">do</span>
+    stats <span class="o">=</span> <span class="t">CombatStats</span>.new(max_health: <span class="n">100</span>, defense: <span class="n">10</span>, attack_power: <span class="n">20</span>)
+    actual_dmg <span class="o">=</span> stats.apply_incoming_damage(<span class="n">35</span>)
+    actual_dmg.should eq(<span class="n">25</span>)
+    stats.health.should eq(<span class="n">75</span>)
+    stats.alive?.should be_true
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<p>Running <code>crystal spec spec/domain/</code> executes hundreds of unit tests in <strong>30 milliseconds (0.03s)</strong>, without booting Godot, creating OS windows, or waiting for scene tree initialization!</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_08_autoload_node_singletons:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_08_autoload_node_singletons</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_08_autoload_node_singletons%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Autoload Nodes &amp; Engine Singletons (@[Autoload])</strong>: Declaring persistent autoload nodes automatically registered as engine singletons and mounted to the SceneTree root.</p>
+<p>In Godot, Autoloads are persistent nodes loaded automatically at startup, accessible globally across scenes, and optionally registered as engine singletons in <code><a href="../../../Godot/Engine.html#has_singleton%28name%3AString%29%3ABool-class-method">Engine.has_singleton</a></code>.</p>
+<p>Lapis provides first-class declarative support for Autoload nodes via the <code>@[<a href="../../../Autoload.html">Autoload</a>]</code> annotation or in-body <code>autoload</code> macro directive:</p>
+<pre><code class="language-crystal">@[<span class="t">Autoload</span>]
+node <span class="t">GameManager</span> <span class="o">&lt;</span> <span class="t">Node</span> <span class="k">do</span>
+  property score : <span class="t">Int32</span> <span class="o">=</span> <span class="n">0</span>
+  property current_level : <span class="t">String</span> <span class="o">=</span> <span class="s">&quot;world_1&quot;</span>
+
+  <span class="k">def</span> <span class="m">add_score</span>(points : <span class="t">Int32</span>) : <span class="t">Void</span>
+    @score <span class="o">+=</span> points
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<h4><a id="automatic-lifecycle-scene-tree-mounting" class="anchor" href="#automatic-lifecycle-scene-tree-mounting">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Automatic Lifecycle &amp; SceneTree Mounting:</h4>
+<ol>
+<li><strong>Automatic Lifecycle</strong>: When the GDExtension library initializes or the SceneTree boots, <code><a href="../../../Godot/AutoloadManager.html">AutoloadManager</a></code> instantiates every registered Autoload node.</li>
+<li><strong>SceneTree Root Attachment</strong>: Autoloads are mounted under the root viewport (<code>/root/GameManager</code>) so they participate in engine process loops, physics, and input events.</li>
+<li><strong>Engine Singleton Registration</strong>: The instance is registered in Godot's native <code><a href="../../../Godot/Engine.html">Engine</a></code> singleton registry (<code><a href="../../../Godot/Engine.html#get_singleton%28name%3AString%29%3AGodot%3A%3AObject-class-method">Engine.get_singleton(&quot;GameManager&quot;)</a></code>), making it accessible from both Crystal and GDScript.</li>
+<li><strong>Type-Safe Accessors</strong>: The macro generates typed class-level accessors:
+<pre><code class="language-crystal"><span class="c"># Non-nil typed accessor (raises if not initialized)</span>
+<span class="t">GameManager</span>.instance.add_score(<span class="n">100</span>)
+
+<span class="c"># Nilable typed accessor</span>
+<span class="k">if</span> gm <span class="o">=</span> <span class="t">GameManager</span>.instance?
+  <span class="t">Godot</span>.print(<span class="s">&quot;Score: </span><span class="i">#{</span>gm.score<span class="i">}</span><span class="s">&quot;</span>)
+<span class="k">end</span>
+
+<span class="c"># Generic engine lookup</span>
+node <span class="o">=</span> <span class="t">Godot</span>.autoload(<span class="t">GameManager</span>)</code></pre>
+</li>
+</ol>
+<h4><a id="customizing-autoload-registration" class="anchor" href="#customizing-autoload-registration">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Customizing Autoload Registration:</h4>
+<p>You can customize the singleton name, disable engine singleton registration, or disable SceneTree mounting:</p>
+<pre><code class="language-crystal"><span class="c"># Custom name and tree-only (no Engine.register_singleton)</span>
+@[<span class="t">Autoload</span>(name: <span class="s">&quot;AudioService&quot;</span>, singleton: <span class="n">false</span>)]
+node <span class="t">CustomAudioManager</span> <span class="o">&lt;</span> <span class="t">AudioStreamPlayer</span> <span class="k">do</span>
+<span class="k">end</span>
+
+<span class="c"># Or using in-body directive:</span>
+node <span class="t">InventoryManager</span> <span class="o">&lt;</span> <span class="t">Node</span> <span class="k">do</span>
+  autoload name: <span class="s">&quot;Inventory&quot;</span>, singleton: <span class="n">true</span>, mount_tree: <span class="n">true</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_09_godot_initialize:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_09_godot_initialize</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_09_godot_initialize%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Constructor Initialization (godot_initialize)</strong>: Initializing fields and subclass defaults on Resource, RefCounted, and Node classes without Void* pointer boilerplate.</p>
+<p>Unlike <code><a href="../../../Godot/Node.html">Node</a></code> subclasses (which receive <code>_ready</code> when entering the SceneTree), <code><a href="../../../Godot/Resource.html">Resource</a></code> and <code><a href="../../../Godot/RefCounted.html">RefCounted</a></code> classes execute immediately upon allocation. Use the <code><a href="../../../toplevel.html#godot_initialize%28%2Aargs%2C%26block%29-macro">godot_initialize</a></code> macro instead of raw <code>def initialize(pointer : Void* = Pointer(Void).null)</code> and <code>super(pointer)</code>:</p>
+<pre><code class="language-crystal">resource <span class="t">IngredientDef</span> <span class="o">&lt;</span> <span class="t">Resource</span> <span class="k">do</span>
+  @[<span class="t">Export</span>]
+  property is_potion : <span class="t">Bool</span> <span class="o">=</span> <span class="n">false</span>
+
+  @[<span class="t">Export</span>]
+  property flask_id : <span class="t">String</span> <span class="o">=</span> <span class="s">&quot;&quot;</span>
+<span class="k">end</span>
+
+resource <span class="t">PotionDef</span> <span class="o">&lt;</span> <span class="t">IngredientDef</span> <span class="k">do</span>
+  godot_initialize <span class="k">do</span>
+    @is_potion <span class="o">=</span> <span class="n">true</span>
+    @flask_id <span class="o">=</span> <span class="s">&quot;test_tube&quot;</span> <span class="k">if</span> @flask_id.empty?
+  <span class="k">end</span>
+
+  <span class="k">def</span> <span class="m">potion?</span> : <span class="t">Bool</span>
+    <span class="n">true</span>
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<h4><a id="architectural-guarantees" class="anchor" href="#architectural-guarantees">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Architectural Guarantees:</h4>
+<ol>
+<li><strong>Automatic Engine Pointer &amp; Superclass Chaining</strong>: Preserves both zero-argument (<code>PotionDef.new</code>) and engine pointer (<code>PotionDef.new(ptr)</code>) construction paths while chaining <code>Godot::Object#initialize</code> -&gt; parent classes -&gt; included <code><a href="../../../toplevel.html#gmodule%28decl%2C%26block%29-macro">gmodule</a></code> mixins -&gt; child overrides automatically.</li>
+<li><strong>Live Engine Pointer in Engine Constructors</strong>: When instantiated by Godot's <code><a href="../../../Godot/ClassDB.html">ClassDB</a></code> or <code><a href="../../../Godot.html#create%28class_name%3AString%29%3ANode%7CNil-class-method">Godot.create</a></code>, <code>@pointer</code> and <code>@instance_id</code> are already bound before <code><a href="../../../toplevel.html#godot_initialize%28%2Aargs%2C%26block%29-macro">godot_initialize</a></code> runs.</li>
+<li><strong>Crystal Definite Assignment &amp; Parameterized Overloads</strong>: Expands directly into <code>def initialize</code> at compile time so non-nilable instance variables without inline defaults type-check natively, and supports parameterized overloads (<code>godot_initialize(path : <a href="../../../String.html">String</a>, @tier : Int32 = 1) do ... end</code>) without shadowing the engine constructor.</li>
+</ol>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_10_context_aware_instantiation:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_10_context_aware_instantiation</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_10_context_aware_instantiation%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Context-Aware Instantiation (create / instantiate / engine_backed?)</strong>: Constructing child Resources and Nodes seamlessly across live Godot runtime and detached pure-Crystal specs without @pointer.null? boilerplate.</p>
+<p>When a <code><a href="../../../Godot/Node.html">Node</a></code> or <code><a href="../../../Godot/Resource.html">Resource</a></code> runs in both live Godot runtime and detached unit tests (<code>MyCatalog.new</code>), never check <code>@pointer.null?</code> or <code><a href="../../../Godot/Bridge.html#init_done%3F%3ABool-class-method">Godot::Bridge.init_done?</a></code> manually. Use the receiver-scoped <code><a href="../../../toplevel.html#create%28type%2C%2A%2Akwargs%2C%26block%29-macro">create(Type)</a></code> (or alias <code>instantiate(<a href="../../../Godot/Type.html">Type</a>)</code>) factory on <code><a href="../../../Godot/Object.html">Godot::Object</a></code>:</p>
+<pre><code class="language-crystal">node <span class="t">AlchemyCatalog</span> <span class="o">&lt;</span> <span class="t">Node</span> <span class="k">do</span>
+  <span class="k">def</span> <span class="m">build_starter_defs</span> : <span class="t">Array</span>(<span class="t">IngredientDef</span>)
+    <span class="t">Alchemy</span>.starter_ingredient_specs.map <span class="k">do</span> <span class="o">|</span>spec<span class="o">|</span>
+      <span class="c"># Automatically calls T.create when self.engine_backed?, or T.new when self.detached?,</span>
+      <span class="c"># and dispatches polymorphically across runtime subclass expressions:</span>
+      create(spec.potion? ? <span class="t">PotionDef</span> : <span class="t">IngredientDef</span>) <span class="k">do</span> <span class="o">|</span>res<span class="o">|</span>
+        res.flask_id <span class="o">=</span> spec.default_flask <span class="k">unless</span> spec.default_flask.empty?
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="c"># From plain Crystal helper modules outside a Godot::Object, pass `for: owner`:</span>
+<span class="k">def</span> <span class="m">self</span>.make_def(spec, owner : <span class="t">Godot</span><span class="t">::</span><span class="t">Object</span>? <span class="o">=</span> <span class="n">nil</span>) : <span class="t">IngredientDef</span>
+  (spec.potion? ? <span class="t">PotionDef</span> : <span class="t">IngredientDef</span>).create(<span class="k">for</span>: owner)
+<span class="k">end</span></code></pre>
+<table>
+  <thead>
+    <tr>
+      <th>Helper / Predicate</th>
+      <th>Behavior</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>create(Type)</code> / <code>instantiate(Type)</code></td>
+      <td>Allocates via Godot <code>ClassDB</code> when <code>self.engine_backed?</code>, or pure-Crystal <code>Type.new</code> when <code>self.detached?</code> (supports polymorphic class unions and configuration blocks).</td>
+    </tr>
+    <tr>
+      <td><code>Type.create(for: owner)</code> / <code>Godot.create(Type, for: owner)</code></td>
+      <td>Propagates <code>owner</code>'s backing mode from external plain-Crystal helper modules.</td>
+    </tr>
+    <tr>
+      <td><code>engine_backed?</code> / <code>detached?</code> (<code>headless?</code>)</td>
+      <td>Zero-allocation predicates checking whether an instance wraps a live native Godot pointer with an active C++ bridge.</td>
+    </tr>
+    <tr>
+      <td><code>Godot.engine_ready?</code></td>
+      <td>Returns <code>true</code> when the C++ GDExtension bridge is initialized, live, and not deinitialized.</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

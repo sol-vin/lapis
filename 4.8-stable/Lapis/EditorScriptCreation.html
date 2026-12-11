@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::EditorScriptCreation - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>EditorScriptCreation
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/editor_script_creation.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="BUTTON_ID_OPEN_CRYSTAL_SCRIPT_BASE">
+        <strong>BUTTON_ID_OPEN_CRYSTAL_SCRIPT_BASE</strong> = <code><span class="n">99000_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="COMMON_BASE_TYPES">
+        <strong>COMMON_BASE_TYPES</strong> = <code>[<span class="s">&quot;Node&quot;</span>, <span class="s">&quot;Node2D&quot;</span>, <span class="s">&quot;Node3D&quot;</span>, <span class="s">&quot;CharacterBody3D&quot;</span>, <span class="s">&quot;CharacterBody2D&quot;</span>, <span class="s">&quot;Control&quot;</span>, <span class="s">&quot;Camera3D&quot;</span>, <span class="s">&quot;Area3D&quot;</span>, <span class="s">&quot;Area2D&quot;</span>, <span class="s">&quot;RigidBody3D&quot;</span>, <span class="s">&quot;RigidBody2D&quot;</span>, <span class="s">&quot;Resource&quot;</span>, <span class="s">&quot;RefCounted&quot;</span>]</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ID_CRYSTAL_SCRIPT">
+        <strong>ID_CRYSTAL_SCRIPT</strong> = <code><span class="n">889901_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ID_SCENE_ATTACH">
+        <strong>ID_SCENE_ATTACH</strong> = <code><span class="n">889902_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ID_SCENE_DETACH_CONVERT">
+        <strong>ID_SCENE_DETACH_CONVERT</strong> = <code><span class="n">889903_i64</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="TEMPLATES">
+        <strong>TEMPLATES</strong> = <code>[<span class="s">&quot;Standard Node (_ready &amp; _process)&quot;</span>, <span class="s">&quot;Physics Movement (CharacterBody)&quot;</span>, <span class="s">&quot;Tool Script (@[Tool] In-Editor Execution)&quot;</span>, <span class="s">&quot;Empty Class&quot;</span>]</code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#adapt_script_create_dialog_path%28scd%3ANode%29%3AVoid-class-method" class="signature"><strong>.adapt_script_create_dialog_path</strong>(scd : Node) : Void</a>
+        
+          <div class="summary"><p>Adapts the file path inside a native ScriptCreateDialog to ensure a clean .cr extension when Crystal is selected</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cleanup%3AVoid-class-method" class="signature"><strong>.cleanup</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cleanup_on_shutdown%3AVoid-class-method" class="signature"><strong>.cleanup_on_shutdown</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#convert_crystal_node_to_parent%28node%3ANode%2Cparent_type%3AString%2Ced_iface%3AEditorInterface%29%3AVoid-class-method" class="signature"><strong>.convert_crystal_node_to_parent</strong>(node : Node, parent_type : String, ed_iface : EditorInterface) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ensure_cr_extension%28path%3AString%29%3AString-class-method" class="signature"><strong>.ensure_cr_extension</strong>(path : String) : String</a>
+        
+          <div class="summary"><p>Normalizes a path to end with exactly one .cr extension, stripping duplicate dots or other extensions</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_all_children%28parent%3ANode%2Ctype_name%3AString%29%3AArray%28Node%29-class-method" class="signature"><strong>.find_all_children</strong>(parent : Node, type_name : String) : Array(Node)</a>
+        
+          <div class="summary"><p>Recursively discovers all child nodes matching the specified Godot class name</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_scene_tree_dock%28base_ctrl%3AControl%29%3ANode%7CNil-class-method" class="signature"><strong>.find_scene_tree_dock</strong>(base_ctrl : Control) : Node | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#fix_script_create_dialog%28scd%3ANode%29%3AVoid-class-method" class="signature"><strong>.fix_script_create_dialog</strong>(scd : Node) : Void</a>
+        
+          <div class="summary"><p>Repairs a Godot native ScriptCreateDialog's language menu: - Updates index 1 (CrystalLanguage) text to &quot;Crystal&quot; and sets official Crystal icon - Prunes any out-of-bounds surplus items (count must never exceed ScriptServer language count) - Ensures valid selection index so it never shows broken red icon or empty fields - Sets up live path adaptation when language is switched</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#generate_template_code%28class_name%3AString%2Cbase_type%3AString%2Ctmpl_idx%3AInt64%29%3AString-class-method" class="signature"><strong>.generate_template_code</strong>(class_name : String, base_type : String, tmpl_idx : Int64) : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_create_dialog_selected_type%28cd%3ANode%29%3AString-class-method" class="signature"><strong>.get_create_dialog_selected_type</strong>(cd : Node) : String</a>
+        
+          <div class="summary"><p>Retrieves the selected type from a Godot CreateDialog by inspecting its Tree control</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_script_button_icon%28ed_iface%3AEditorInterface%29%3ATexture2D%7CNil-class-method" class="signature"><strong>.get_script_button_icon</strong>(ed_iface : EditorInterface) : Texture2D | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_selected_node%28ed_iface%3AEditorInterface%29%3ANode%7CNil-class-method" class="signature"><strong>.get_selected_node</strong>(ed_iface : EditorInterface) : Node | Nil</a>
+        
+          <div class="summary"><p>Retrieves the currently selected Node in the Godot Editor</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hook_create_new_submenu%28fs_dock%3ANode%2Csub_node%3ANode%29%3AVoid-class-method" class="signature"><strong>.hook_create_new_submenu</strong>(fs_dock : Node, sub_node : Node) : Void</a>
+        
+          <div class="summary"><p>Hooks dynamically created &quot;Create New&quot; submenus in FileSystemDock</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#mark_scene_tree_buttons_dirty%21%3AVoid-class-method" class="signature"><strong>.mark_scene_tree_buttons_dirty!</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#open_crystal_script_info%28ed_iface%3AEditorInterface%2Cinfo%3AScriptLocationInfo%29%3AVoid-class-method" class="signature"><strong>.open_crystal_script_info</strong>(ed_iface : EditorInterface, info : ScriptLocationInfo) : Void</a>
+        
+          <div class="summary"><p>Opens the given Crystal script in Godot's ScriptEditor at the specified 1-based line number and switches to the Script tab</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#register_script_button_info%28info%3AScriptLocationInfo%29%3AInt64-class-method" class="signature"><strong>.register_script_button_info</strong>(info : ScriptLocationInfo) : Int64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#setup%28ed_iface%3AEditorInterface%2Cbase_ctrl%3AControl%29%3AVoid-class-method" class="signature"><strong>.setup</strong>(ed_iface : EditorInterface, base_ctrl : Control) : Void</a>
+        
+          <div class="summary"><p>Sets up all editor integration entry points: toolbar button, FileSystem dock menus, SceneTree menus, and ScriptCreateDialog interception</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#setup_filesystem_dock_menus%28ed_iface%3AEditorInterface%29%3AVoid-class-method" class="signature"><strong>.setup_filesystem_dock_menus</strong>(ed_iface : EditorInterface) : Void</a>
+        
+          <div class="summary"><ol start="2">
+<li></li>
+</ol></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#setup_scene_tree_dock_menus%28ed_iface%3AEditorInterface%2Cbase_ctrl%3AControl%29%3AVoid-class-method" class="signature"><strong>.setup_scene_tree_dock_menus</strong>(ed_iface : EditorInterface, base_ctrl : Control) : Void</a>
+        
+          <div class="summary"><ol start="3">
+<li></li>
+</ol></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#setup_script_create_dialog_interception%28ed_iface%3AEditorInterface%2Cbase_ctrl%3AControl%29%3AVoid-class-method" class="signature"><strong>.setup_script_create_dialog_interception</strong>(ed_iface : EditorInterface, base_ctrl : Control) : Void</a>
+        
+          <div class="summary"><p>Intercepts Godot's built-in ScriptCreateDialog whenever CrystalScript is selected in &quot;Create New Resource&quot; (FileSystem Dock -&gt; Create New -&gt; Resource -&gt; CrystalScript) and repairs native ScriptCreateDialog instances so they never show broken red icons.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#setup_toolbar_button%28ed_iface%3AEditorInterface%2Cbase_ctrl%3AControl%29%3AVoid-class-method" class="signature"><strong>.setup_toolbar_button</strong>(ed_iface : EditorInterface, base_ctrl : Control) : Void</a>
+        
+          <div class="summary"><ol>
+<li></li>
+</ol></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#show_detach_convert_dialog%28node%3ANode%2Cparent_type%3AString%2Ced_iface%3AEditorInterface%2Cbase_ctrl%3AControl%29%3AVoid-class-method" class="signature"><strong>.show_detach_convert_dialog</strong>(node : Node, parent_type : String, ed_iface : EditorInterface, base_ctrl : Control) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#show_dialog%28initial_path%3AString%3D%22%22%2Cdefault_name%3AString%3D%22%22%2Cdefault_base%3AString%3D%22%22%29%3AVoid-class-method" class="signature"><strong>.show_dialog</strong>(initial_path : String = <span class="s">&quot;&quot;</span>, default_name : String = <span class="s">&quot;&quot;</span>, default_base : String = <span class="s">&quot;&quot;</span>) : Void</a>
+        
+          <div class="summary"><ol start="4">
+<li></li>
+</ol></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sync_scene_tree_script_buttons%28ed_iface%3AEditorInterface%2Cbase_ctrl%3AControl%29%3AVoid-class-method" class="signature"><strong>.sync_scene_tree_script_buttons</strong>(ed_iface : EditorInterface, base_ctrl : Control) : Void</a>
+        
+          <div class="summary"><p>Synchronizes &quot;Open Script&quot; icon buttons next to custom Crystal nodes and resources in the SceneTreeDock</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sync_tree_item_buttons_recursive%28item%3AGodot%3A%3AObject%2Cscene_root%3AGodot%3A%3ANode%2Crel_path%3AString%2Cscript_icon%3AGodot%3A%3ATexture2D%29%3AVoid-class-method" class="signature"><strong>.sync_tree_item_buttons_recursive</strong>(item : Godot::Object, scene_root : Godot::Node, rel_path : String, script_icon : Godot::Texture2D) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_snake_case%28str%3AString%29%3AString-class-method" class="signature"><strong>.to_snake_case</strong>(str : String) : String</a>
+        
+          <div class="summary"><p>Converts CamelCase to snake_case for clean Crystal file naming</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="adapt_script_create_dialog_path(scd:Node):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>adapt_script_create_dialog_path</strong>(scd : <a href="../Godot/Node.html">Node</a>) : Void
+
+        <a class="method-permalink" href="#adapt_script_create_dialog_path%28scd%3ANode%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Adapts the file path inside a native ScriptCreateDialog to ensure a clean .cr extension when Crystal is selected</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cleanup:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>cleanup</strong> : Void
+
+        <a class="method-permalink" href="#cleanup%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cleanup_on_shutdown:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>cleanup_on_shutdown</strong> : Void
+
+        <a class="method-permalink" href="#cleanup_on_shutdown%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="convert_crystal_node_to_parent(node:Node,parent_type:String,ed_iface:EditorInterface):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>convert_crystal_node_to_parent</strong>(node : <a href="../Godot/Node.html">Node</a>, parent_type : <a href="../String.html">String</a>, ed_iface : <a href="../Godot/EditorInterface.html">EditorInterface</a>) : Void
+
+        <a class="method-permalink" href="#convert_crystal_node_to_parent%28node%3ANode%2Cparent_type%3AString%2Ced_iface%3AEditorInterface%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ensure_cr_extension(path:String):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>ensure_cr_extension</strong>(path : <a href="../String.html">String</a>) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#ensure_cr_extension%28path%3AString%29%3AString-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Normalizes a path to end with exactly one .cr extension, stripping duplicate dots or other extensions</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_all_children(parent:Node,type_name:String):Array(Node)-class-method">
+      <div class="signature">
+        
+        def self.<strong>find_all_children</strong>(parent : <a href="../Godot/Node.html">Node</a>, type_name : <a href="../String.html">String</a>) : <a href="../Array.html">Array</a>(<a href="../Godot/Node.html">Node</a>)
+
+        <a class="method-permalink" href="#find_all_children%28parent%3ANode%2Ctype_name%3AString%29%3AArray%28Node%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Recursively discovers all child nodes matching the specified Godot class name</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_scene_tree_dock(base_ctrl:Control):Node|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>find_scene_tree_dock</strong>(base_ctrl : <a href="../Godot/Control.html">Control</a>) : <a href="../Godot/Node.html">Node</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_scene_tree_dock%28base_ctrl%3AControl%29%3ANode%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="fix_script_create_dialog(scd:Node):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>fix_script_create_dialog</strong>(scd : <a href="../Godot/Node.html">Node</a>) : Void
+
+        <a class="method-permalink" href="#fix_script_create_dialog%28scd%3ANode%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Repairs a Godot native ScriptCreateDialog's language menu:</p>
+<ul>
+<li>Updates index 1 (CrystalLanguage) text to &quot;Crystal&quot; and sets official Crystal icon</li>
+<li>Prunes any out-of-bounds surplus items (count must never exceed ScriptServer language count)</li>
+<li>Ensures valid selection index so it never shows broken red icon or empty fields</li>
+<li>Sets up live path adaptation when language is switched</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="generate_template_code(class_name:String,base_type:String,tmpl_idx:Int64):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>generate_template_code</strong>(class_name : <a href="../String.html">String</a>, base_type : <a href="../String.html">String</a>, tmpl_idx : Int64) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#generate_template_code%28class_name%3AString%2Cbase_type%3AString%2Ctmpl_idx%3AInt64%29%3AString-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_create_dialog_selected_type(cd:Node):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>get_create_dialog_selected_type</strong>(cd : <a href="../Godot/Node.html">Node</a>) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#get_create_dialog_selected_type%28cd%3ANode%29%3AString-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Retrieves the selected type from a Godot CreateDialog by inspecting its Tree control</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_script_button_icon(ed_iface:EditorInterface):Texture2D|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>get_script_button_icon</strong>(ed_iface : <a href="../Godot/EditorInterface.html">EditorInterface</a>) : <a href="../Godot/Texture2D.html">Texture2D</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_script_button_icon%28ed_iface%3AEditorInterface%29%3ATexture2D%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_selected_node(ed_iface:EditorInterface):Node|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>get_selected_node</strong>(ed_iface : <a href="../Godot/EditorInterface.html">EditorInterface</a>) : <a href="../Godot/Node.html">Node</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_selected_node%28ed_iface%3AEditorInterface%29%3ANode%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Retrieves the currently selected Node in the Godot Editor</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hook_create_new_submenu(fs_dock:Node,sub_node:Node):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>hook_create_new_submenu</strong>(fs_dock : <a href="../Godot/Node.html">Node</a>, sub_node : <a href="../Godot/Node.html">Node</a>) : Void
+
+        <a class="method-permalink" href="#hook_create_new_submenu%28fs_dock%3ANode%2Csub_node%3ANode%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Hooks dynamically created &quot;Create New&quot; submenus in FileSystemDock</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="mark_scene_tree_buttons_dirty!:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>mark_scene_tree_buttons_dirty!</strong> : Void
+
+        <a class="method-permalink" href="#mark_scene_tree_buttons_dirty%21%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="open_crystal_script_info(ed_iface:EditorInterface,info:ScriptLocationInfo):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>open_crystal_script_info</strong>(ed_iface : <a href="../Godot/EditorInterface.html">EditorInterface</a>, info : <a href="../Lapis/EditorScriptCreation/ScriptLocationInfo.html">ScriptLocationInfo</a>) : Void
+
+        <a class="method-permalink" href="#open_crystal_script_info%28ed_iface%3AEditorInterface%2Cinfo%3AScriptLocationInfo%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Opens the given Crystal script in Godot's ScriptEditor at the specified 1-based line number and switches to the Script tab</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="register_script_button_info(info:ScriptLocationInfo):Int64-class-method">
+      <div class="signature">
+        
+        def self.<strong>register_script_button_info</strong>(info : <a href="../Lapis/EditorScriptCreation/ScriptLocationInfo.html">ScriptLocationInfo</a>) : Int64
+
+        <a class="method-permalink" href="#register_script_button_info%28info%3AScriptLocationInfo%29%3AInt64-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="setup(ed_iface:EditorInterface,base_ctrl:Control):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>setup</strong>(ed_iface : <a href="../Godot/EditorInterface.html">EditorInterface</a>, base_ctrl : <a href="../Godot/Control.html">Control</a>) : Void
+
+        <a class="method-permalink" href="#setup%28ed_iface%3AEditorInterface%2Cbase_ctrl%3AControl%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Sets up all editor integration entry points: toolbar button, FileSystem dock menus, SceneTree menus, and ScriptCreateDialog interception</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="setup_filesystem_dock_menus(ed_iface:EditorInterface):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>setup_filesystem_dock_menus</strong>(ed_iface : <a href="../Godot/EditorInterface.html">EditorInterface</a>) : Void
+
+        <a class="method-permalink" href="#setup_filesystem_dock_menus%28ed_iface%3AEditorInterface%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <ol start="2">
+<li>FileSystem Dock Context Menu &amp; Create New Menu</li>
+</ol>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="setup_scene_tree_dock_menus(ed_iface:EditorInterface,base_ctrl:Control):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>setup_scene_tree_dock_menus</strong>(ed_iface : <a href="../Godot/EditorInterface.html">EditorInterface</a>, base_ctrl : <a href="../Godot/Control.html">Control</a>) : Void
+
+        <a class="method-permalink" href="#setup_scene_tree_dock_menus%28ed_iface%3AEditorInterface%2Cbase_ctrl%3AControl%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <ol start="3">
+<li>SceneTree Dock Node Context Menu (&quot;Attach/New Crystal Script...&quot;) &amp; Detach Script Protection</li>
+</ol>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="setup_script_create_dialog_interception(ed_iface:EditorInterface,base_ctrl:Control):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>setup_script_create_dialog_interception</strong>(ed_iface : <a href="../Godot/EditorInterface.html">EditorInterface</a>, base_ctrl : <a href="../Godot/Control.html">Control</a>) : Void
+
+        <a class="method-permalink" href="#setup_script_create_dialog_interception%28ed_iface%3AEditorInterface%2Cbase_ctrl%3AControl%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Intercepts Godot's built-in ScriptCreateDialog whenever CrystalScript is selected
+in &quot;Create New Resource&quot; (FileSystem Dock -&gt; Create New -&gt; Resource -&gt; CrystalScript)
+and repairs native ScriptCreateDialog instances so they never show broken red icons.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="setup_toolbar_button(ed_iface:EditorInterface,base_ctrl:Control):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>setup_toolbar_button</strong>(ed_iface : <a href="../Godot/EditorInterface.html">EditorInterface</a>, base_ctrl : <a href="../Godot/Control.html">Control</a>) : Void
+
+        <a class="method-permalink" href="#setup_toolbar_button%28ed_iface%3AEditorInterface%2Cbase_ctrl%3AControl%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <ol>
+<li>Top Toolbar &quot;+ Script&quot; Button</li>
+</ol>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="show_detach_convert_dialog(node:Node,parent_type:String,ed_iface:EditorInterface,base_ctrl:Control):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>show_detach_convert_dialog</strong>(node : <a href="../Godot/Node.html">Node</a>, parent_type : <a href="../String.html">String</a>, ed_iface : <a href="../Godot/EditorInterface.html">EditorInterface</a>, base_ctrl : <a href="../Godot/Control.html">Control</a>) : Void
+
+        <a class="method-permalink" href="#show_detach_convert_dialog%28node%3ANode%2Cparent_type%3AString%2Ced_iface%3AEditorInterface%2Cbase_ctrl%3AControl%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="show_dialog(initial_path:String=&quot;&quot;,default_name:String=&quot;&quot;,default_base:String=&quot;&quot;):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>show_dialog</strong>(initial_path : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, default_name : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, default_base : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : Void
+
+        <a class="method-permalink" href="#show_dialog%28initial_path%3AString%3D%22%22%2Cdefault_name%3AString%3D%22%22%2Cdefault_base%3AString%3D%22%22%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <ol start="4">
+<li>Interactive Dialog Presentation</li>
+</ol>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sync_scene_tree_script_buttons(ed_iface:EditorInterface,base_ctrl:Control):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>sync_scene_tree_script_buttons</strong>(ed_iface : <a href="../Godot/EditorInterface.html">EditorInterface</a>, base_ctrl : <a href="../Godot/Control.html">Control</a>) : Void
+
+        <a class="method-permalink" href="#sync_scene_tree_script_buttons%28ed_iface%3AEditorInterface%2Cbase_ctrl%3AControl%29%3AVoid-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Synchronizes &quot;Open Script&quot; icon buttons next to custom Crystal nodes and resources in the SceneTreeDock</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sync_tree_item_buttons_recursive(item:Godot::Object,scene_root:Godot::Node,rel_path:String,script_icon:Godot::Texture2D):Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>sync_tree_item_buttons_recursive</strong>(item : <a href="../Godot/Object.html">Godot::Object</a>, scene_root : <a href="../Godot/Node.html">Godot::Node</a>, rel_path : <a href="../String.html">String</a>, script_icon : <a href="../Godot/Texture2D.html">Godot::Texture2D</a>) : Void
+
+        <a class="method-permalink" href="#sync_tree_item_buttons_recursive%28item%3AGodot%3A%3AObject%2Cscene_root%3AGodot%3A%3ANode%2Crel_path%3AString%2Cscript_icon%3AGodot%3A%3ATexture2D%29%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_snake_case(str:String):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>to_snake_case</strong>(str : <a href="../String.html">String</a>) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#to_snake_case%28str%3AString%29%3AString-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Converts CamelCase to snake_case for clean Crystal file naming</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

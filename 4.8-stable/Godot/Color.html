@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Godot::Color - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Godot"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    struct
+  </span> Godot::<wbr>Color
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../Godot/Color.html">Godot::Color</a></li><li class="superclass">Struct</li><li class="superclass">Value</li><li class="superclass"><a href="../Object.html">Object</a></li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>A color represented in RGBA format with 32-bit floating point precision per channel.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      lapis/color.cr
+    
+    <br/>
+  
+    
+      libgodot/types/color.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="BLACK">
+        <strong>BLACK</strong> = <code><span class="t">Color</span>.new(<span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="BLUE">
+        <strong>BLUE</strong> = <code><span class="t">Color</span>.new(<span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">1.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="CYAN">
+        <strong>CYAN</strong> = <code><span class="t">Color</span>.new(<span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">1.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="GRAY">
+        <strong>GRAY</strong> = <code><span class="t">Color</span>.new(<span class="n">0.5_f32</span>, <span class="n">0.5_f32</span>, <span class="n">0.5_f32</span>, <span class="n">1.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="GREEN">
+        <strong>GREEN</strong> = <code><span class="t">Color</span>.new(<span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="MAGENTA">
+        <strong>MAGENTA</strong> = <code><span class="t">Color</span>.new(<span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">1.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ORANGE">
+        <strong>ORANGE</strong> = <code><span class="t">Color</span>.new(<span class="n">1.0_f32</span>, <span class="n">0.65_f32</span>, <span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RED">
+        <strong>RED</strong> = <code><span class="t">Color</span>.new(<span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="TRANSPARENT">
+        <strong>TRANSPARENT</strong> = <code><span class="t">Color</span>.new(<span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">0.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="WHITE">
+        <strong>WHITE</strong> = <code><span class="t">Color</span>.new(<span class="n">1.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">1.0_f32</span>)</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="YELLOW">
+        <strong>YELLOW</strong> = <code><span class="t">Color</span>.new(<span class="n">1.0_f32</span>, <span class="n">1.0_f32</span>, <span class="n">0.0_f32</span>, <span class="n">1.0_f32</span>)</code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#cmyk%28c%3ANumber%2Cm%3ANumber%2Cy%3ANumber%2Ck%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.cmyk</strong>(c : Number, m : Number, y : Number, k : Number, a : Number = <span class="n">1.0</span>) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cmyk%28cmyk%3ACMYK%29%3AColor-class-method" class="signature"><strong>.cmyk</strong>(cmyk : CMYK) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_cmyk%28c%3ANumber%2Cm%3ANumber%2Cy%3ANumber%2Ck%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.from_cmyk</strong>(c : Number, m : Number, y : Number, k : Number, a : Number = <span class="n">1.0</span>) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_cmyk%28cmyk%3ACMYK%29%3AColor-class-method" class="signature"><strong>.from_cmyk</strong>(cmyk : CMYK) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_hsl%28h%3ANumber%2Cs%3ANumber%2Cl%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.from_hsl</strong>(h : Number, s : Number, l : Number, a : Number = <span class="n">1.0</span>) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_hsl%28hsl%3AHSL%29%3AColor-class-method" class="signature"><strong>.from_hsl</strong>(hsl : HSL) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_hsv%28h%3ANumber%2Cs%3ANumber%2Cv%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.from_hsv</strong>(h : Number, s : Number, v : Number, a : Number = <span class="n">1.0</span>) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_hsv%28hsv%3AHSV%29%3AColor-class-method" class="signature"><strong>.from_hsv</strong>(hsv : HSV) : Color</a>
+        
+          <div class="summary"><p>Constructs a Color from an intermediary HSV struct</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_html%28hex%3AString%29%3AColor-class-method" class="signature"><strong>.from_html</strong>(hex : String) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_lab%28l%3ANumber%2Ca%3ANumber%2Cb%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.from_lab</strong>(l : Number, a : Number, b : Number, alpha : Number = <span class="n">1.0</span>) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_oklab%28l%3ANumber%2Ca%3ANumber%2Cb%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.from_oklab</strong>(l : Number, a : Number, b : Number, alpha : Number = <span class="n">1.0</span>) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_oklch%28l%3ANumber%2Cc%3ANumber%2Ch%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.from_oklch</strong>(l : Number, c : Number, h : Number, alpha : Number = <span class="n">1.0</span>) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_temperature%28kelvin%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.from_temperature</strong>(kelvin : Number, alpha : Number = <span class="n">1.0</span>) : Color</a>
+        
+          <div class="summary"><p>Constructs a Color corresponding to the blackbody radiation temperature in Kelvin.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#from_xyz%28x%3ANumber%2Cy%3ANumber%2Cz%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.from_xyz</strong>(x : Number, y : Number, z : Number, a : Number = <span class="n">1.0</span>) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hex%28hex_str%3AString%29%3AColor-class-method" class="signature"><strong>.hex</strong>(hex_str : String) : Color</a>
+        
+          <div class="summary"><p>Creates a Color from a hex string (e.g.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hsl%28h%3ANumber%2Cs%3ANumber%2Cl%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.hsl</strong>(h : Number, s : Number, l : Number, a : Number = <span class="n">1.0</span>) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hsl%28hsl%3AHSL%29%3AColor-class-method" class="signature"><strong>.hsl</strong>(hsl : HSL) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hsv%28h%3ANumber%2Cs%3ANumber%2Cv%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.hsv</strong>(h : Number, s : Number, v : Number, a : Number = <span class="n">1.0</span>) : Color</a>
+        
+          <div class="summary"><p>Shorthand alias to from_hsv</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hsv%28hsv%3AHSV%29%3AColor-class-method" class="signature"><strong>.hsv</strong>(hsv : HSV) : Color</a>
+        
+          <div class="summary"><p>Shorthand alias to from_hsv(hsv)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#lab%28l%3ANumber%2Ca%3ANumber%2Cb%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.lab</strong>(l : Number, a : Number, b : Number, alpha : Number = <span class="n">1.0</span>) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28r%3AFloat32%3D1.0_f32%2Cg%3AFloat32%3D1.0_f32%2Cb%3AFloat32%3D1.0_f32%2Ca%3AFloat32%3D1.0_f32%29-class-method" class="signature"><strong>.new</strong>(r : Float32 = <span class="n">1.0_f32</span>, g : Float32 = <span class="n">1.0_f32</span>, b : Float32 = <span class="n">1.0_f32</span>, a : Float32 = <span class="n">1.0_f32</span>)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28r%3ANumber%2Cg%3ANumber%2Cb%3ANumber%2Ca%3ANumber%3D1.0%29-class-method" class="signature"><strong>.new</strong>(r : Number, g : Number, b : Number, a : Number = <span class="n">1.0</span>)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28pointer%3APointer%28Void%29%29-class-method" class="signature"><strong>.new</strong>(pointer : Pointer(Void))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28rgba32%3AUInt32%29-class-method" class="signature"><strong>.new</strong>(rgba32 : UInt32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28hsv%3AHSV%29-class-method" class="signature"><strong>.new</strong>(hsv : HSV)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28hsl%3AHSL%29-class-method" class="signature"><strong>.new</strong>(hsl : HSL)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28cmyk%3ACMYK%29-class-method" class="signature"><strong>.new</strong>(cmyk : CMYK)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28xyz%3AXYZ%29-class-method" class="signature"><strong>.new</strong>(xyz : XYZ)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28lab%3ALab%29-class-method" class="signature"><strong>.new</strong>(lab : Lab)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28oklab%3AOklab%29-class-method" class="signature"><strong>.new</strong>(oklab : Oklab)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28oklch%3AOklch%29-class-method" class="signature"><strong>.new</strong>(oklch : Oklch)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#oklab%28l%3ANumber%2Ca%3ANumber%2Cb%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.oklab</strong>(l : Number, a : Number, b : Number, alpha : Number = <span class="n">1.0</span>) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#oklch%28l%3ANumber%2Cc%3ANumber%2Ch%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.oklch</strong>(l : Number, c : Number, h : Number, alpha : Number = <span class="n">1.0</span>) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#random%28include_alpha%3ABool%3Dfalse%29%3AColor-class-method" class="signature"><strong>.random</strong>(include_alpha : Bool = <span class="n">false</span>) : Color</a>
+        
+          <div class="summary"><p>Generates a random RGB Color with alpha = 1.0 (or random alpha if include_alpha: true)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#temperature%28kelvin%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.temperature</strong>(kelvin : Number, alpha : Number = <span class="n">1.0</span>) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#xyz%28x%3ANumber%2Cy%3ANumber%2Cz%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method" class="signature"><strong>.xyz</strong>(x : Number, y : Number, z : Number, a : Number = <span class="n">1.0</span>) : Color</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#_f_lab%28t%3AFloat32%29%3AFloat32-class-method" class="signature"><strong>._f_lab</strong>(t : Float32) : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#_f_lab_inv%28t%3AFloat32%29%3AFloat32-class-method" class="signature"><strong>._f_lab_inv</strong>(t : Float32) : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#_linear_to_srgb%28c%3AFloat32%29%3AFloat32-class-method" class="signature"><strong>._linear_to_srgb</strong>(c : Float32) : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#_srgb_to_linear%28c%3AFloat32%29%3AFloat32-class-method" class="signature"><strong>._srgb_to_linear</strong>(c : Float32) : Float32</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#%21%3D%28other%3AColor%29%3ABool-instance-method" class="signature"><strong>#!=</strong>(other : Color) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%2A%28other%3AColor%29%3AColor-instance-method" class="signature"><strong>#*</strong>(other : Color) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%2A%28scalar%3ANumber%29%3AColor-instance-method" class="signature"><strong>#*</strong>(scalar : Number) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%2B%28other%3AColor%29%3AColor-instance-method" class="signature"><strong>#+</strong>(other : Color) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#-%28other%3AColor%29%3AColor-instance-method" class="signature"><strong>#-</strong>(other : Color) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#/%28scalar%3ANumber%29%3AColor-instance-method" class="signature"><strong>#/</strong>(scalar : Number) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#%3D%3D%28other%3AColor%29%3ABool-instance-method" class="signature"><strong>#==</strong>(other : Color) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#a%3AFloat32-instance-method" class="signature"><strong>#a</strong> : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#a%3D%28a%3AFloat32%29-instance-method" class="signature"><strong>#a=</strong>(a : Float32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#accessible_text_color%3AColor-instance-method" class="signature"><strong>#accessible_text_color</strong> : Color</a>
+        
+          <div class="summary"><p>Returns either pure Black or pure White depending on which provides greater contrast against this color.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#adjust_hsv%28delta_h%3ANumber%3D0.0%2Cdelta_s%3ANumber%3D0.0%2Cdelta_v%3ANumber%3D0.0%29%3AColor-instance-method" class="signature"><strong>#adjust_hsv</strong>(delta_h : Number = <span class="n">0.0</span>, delta_s : Number = <span class="n">0.0</span>, delta_v : Number = <span class="n">0.0</span>) : Color</a>
+        
+          <div class="summary"><p>Adjusts hue, saturation, and value by relative offsets</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#analogous%28angle%3AFloat32%3D30.0_f32%29%3ATuple%28Color%2CColor%2CColor%29-instance-method" class="signature"><strong>#analogous</strong>(angle : Float32 = <span class="n">30.0_f32</span>) : Tuple(Color, Color, Color)</a>
+        
+          <div class="summary"><p>Returns a 3-color analogous palette</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#b%3AFloat32-instance-method" class="signature"><strong>#b</strong> : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#b%3D%28b%3AFloat32%29-instance-method" class="signature"><strong>#b=</strong>(b : Float32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#blend_hsv%28other%3AColor%2Cweight%3ANumber%3D0.5%29%3AColor-instance-method" class="signature"><strong>#blend_hsv</strong>(other : Color, weight : Number = <span class="n">0.5</span>) : Color</a>
+        
+          <div class="summary"><p>Blends colors smoothly in cylindrical HSV space</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#blend_lab%28other%3AColor%2Cweight%3ANumber%3D0.5%29%3AColor-instance-method" class="signature"><strong>#blend_lab</strong>(other : Color, weight : Number = <span class="n">0.5</span>) : Color</a>
+        
+          <div class="summary"><p>Perceptually blends colors in CIE-L<em>a</em>b* space</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#blend_oklab%28other%3AColor%2Cweight%3ANumber%3D0.5%29%3AColor-instance-method" class="signature"><strong>#blend_oklab</strong>(other : Color, weight : Number = <span class="n">0.5</span>) : Color</a>
+        
+          <div class="summary"><p>Perceptually blends colors in Oklab space</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cmyk%3ACMYK-instance-method" class="signature"><strong>#cmyk</strong> : CMYK</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#complementary%3AColor-instance-method" class="signature"><strong>#complementary</strong> : Color</a>
+        
+          <div class="summary"><p>Returns the complementary color (opposite hue on color wheel, +180°)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#contrast_ratio%28other%3AColor%29%3AFloat32-instance-method" class="signature"><strong>#contrast_ratio</strong>(other : Color) : Float32</a>
+        
+          <div class="summary"><p>Calculates the WCAG 2.1 contrast ratio between this color and another color (range 1.0 to 21.0).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#contrasted%3AColor-instance-method" class="signature"><strong>#contrasted</strong> : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#darkened%28amount%3ANumber%29%3AColor-instance-method" class="signature"><strong>#darkened</strong>(amount : Number) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#delta_e%28other%3AColor%29%3AFloat32-instance-method" class="signature"><strong>#delta_e</strong>(other : Color) : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#g%3AFloat32-instance-method" class="signature"><strong>#g</strong> : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#g%3D%28g%3AFloat32%29-instance-method" class="signature"><strong>#g=</strong>(g : Float32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#h%3AFloat32-instance-method" class="signature"><strong>#h</strong> : Float32</a>
+        
+          <div class="summary"><p>Hue component in range [0.0, 1.0]</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#h%3D%28val%3ANumber%29%3AVoid-instance-method" class="signature"><strong>#h=</strong>(val : Number) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hsl%3AHSL-instance-method" class="signature"><strong>#hsl</strong> : HSL</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hsv%3AHSV-instance-method" class="signature"><strong>#hsv</strong> : HSV</a>
+        
+          <div class="summary"><p>Shorthand for extracting the intermediary Godot::Color::HSV value struct</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#inverted%3AColor-instance-method" class="signature"><strong>#inverted</strong> : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is_equal_approx%28other%3AColor%29%3ABool-instance-method" class="signature"><strong>#is_equal_approx</strong>(other : Color) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#lab%3ALab-instance-method" class="signature"><strong>#lab</strong> : Lab</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#lerp%28to%3AColor%2Cweight%3ANumber%29%3AColor-instance-method" class="signature"><strong>#lerp</strong>(to : Color, weight : Number) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#lightened%28amount%3ANumber%29%3AColor-instance-method" class="signature"><strong>#lightened</strong>(amount : Number) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#luminance%3AFloat32-instance-method" class="signature"><strong>#luminance</strong> : Float32</a>
+        
+          <div class="summary"><p>Perceptual relative luminance according to ITU-R BT.709</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#meets_wcag_aa%3F%28other%3AColor%2Clarge_text%3ABool%3Dfalse%29%3ABool-instance-method" class="signature"><strong>#meets_wcag_aa?</strong>(other : Color, large_text : Bool = <span class="n">false</span>) : Bool</a>
+        
+          <div class="summary"><p>Checks whether this color has sufficient contrast with another color under WCAG AA standards.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#meets_wcag_aaa%3F%28other%3AColor%2Clarge_text%3ABool%3Dfalse%29%3ABool-instance-method" class="signature"><strong>#meets_wcag_aaa?</strong>(other : Color, large_text : Bool = <span class="n">false</span>) : Bool</a>
+        
+          <div class="summary"><p>Checks whether this color has sufficient contrast with another color under WCAG AAA standards.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#oklab%3AOklab-instance-method" class="signature"><strong>#oklab</strong> : Oklab</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#oklch%3AOklch-instance-method" class="signature"><strong>#oklch</strong> : Oklch</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#r%3AFloat32-instance-method" class="signature"><strong>#r</strong> : Float32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#r%3D%28r%3AFloat32%29-instance-method" class="signature"><strong>#r=</strong>(r : Float32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#s%3AFloat32-instance-method" class="signature"><strong>#s</strong> : Float32</a>
+        
+          <div class="summary"><p>Saturation component in range [0.0, 1.0]</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#s%3D%28val%3ANumber%29%3AVoid-instance-method" class="signature"><strong>#s=</strong>(val : Number) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#split_complementary%28angle%3AFloat32%3D30.0_f32%29%3ATuple%28Color%2CColor%2CColor%29-instance-method" class="signature"><strong>#split_complementary</strong>(angle : Float32 = <span class="n">30.0_f32</span>) : Tuple(Color, Color, Color)</a>
+        
+          <div class="summary"><p>Returns a 3-color split-complementary palette</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tetradic%3ATuple%28Color%2CColor%2CColor%2CColor%29-instance-method" class="signature"><strong>#tetradic</strong> : Tuple(Color, Color, Color, Color)</a>
+        
+          <div class="summary"><p>Returns a 4-color tetradic harmony (+90°, +180°, +270°)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_argb32%3AUInt32-instance-method" class="signature"><strong>#to_argb32</strong> : UInt32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_cmyk%3ATuple%28Float32%2CFloat32%2CFloat32%2CFloat32%29-instance-method" class="signature"><strong>#to_cmyk</strong> : Tuple(Float32, Float32, Float32, Float32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_hsl%3ATuple%28Float32%2CFloat32%2CFloat32%29-instance-method" class="signature"><strong>#to_hsl</strong> : Tuple(Float32, Float32, Float32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_hsla%3ATuple%28Float32%2CFloat32%2CFloat32%2CFloat32%29-instance-method" class="signature"><strong>#to_hsla</strong> : Tuple(Float32, Float32, Float32, Float32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_hsv%3ATuple%28Float32%2CFloat32%2CFloat32%29-instance-method" class="signature"><strong>#to_hsv</strong> : Tuple(Float32, Float32, Float32)</a>
+        
+          <div class="summary"><p>Computes and returns the Hue, Saturation, and Value components in range [0.0, 1.0]</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_hsv_struct%3AHSV-instance-method" class="signature"><strong>#to_hsv_struct</strong> : HSV</a>
+        
+          <div class="summary"><p>Returns an intermediary mutable Godot::Color::HSV value struct</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_hsva%3ATuple%28Float32%2CFloat32%2CFloat32%2CFloat32%29-instance-method" class="signature"><strong>#to_hsva</strong> : Tuple(Float32, Float32, Float32, Float32)</a>
+        
+          <div class="summary"><p>Computes and returns the Hue, Saturation, Value, and Alpha components in range [0.0, 1.0]</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_html%28include_alpha%3ABool%3Dtrue%29%3AString-instance-method" class="signature"><strong>#to_html</strong>(include_alpha : Bool = <span class="n">true</span>) : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_lab%3ATuple%28Float32%2CFloat32%2CFloat32%29-instance-method" class="signature"><strong>#to_lab</strong> : Tuple(Float32, Float32, Float32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_oklab%3ATuple%28Float32%2CFloat32%2CFloat32%29-instance-method" class="signature"><strong>#to_oklab</strong> : Tuple(Float32, Float32, Float32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_oklch%3ATuple%28Float32%2CFloat32%2CFloat32%29-instance-method" class="signature"><strong>#to_oklch</strong> : Tuple(Float32, Float32, Float32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_rgba32%3AUInt32-instance-method" class="signature"><strong>#to_rgba32</strong> : UInt32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_s%28io%3AIO%29%3AVoid-instance-method" class="signature"><strong>#to_s</strong>(io : IO) : Void</a>
+        
+          <div class="summary"><p>Same as <code>#inspect(io)</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_xyz%3ATuple%28Float32%2CFloat32%2CFloat32%29-instance-method" class="signature"><strong>#to_xyz</strong> : Tuple(Float32, Float32, Float32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#triadic%3ATuple%28Color%2CColor%2CColor%29-instance-method" class="signature"><strong>#triadic</strong> : Tuple(Color, Color, Color)</a>
+        
+          <div class="summary"><p>Returns a 3-color triadic harmony (+120°, +240°)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#v%3AFloat32-instance-method" class="signature"><strong>#v</strong> : Float32</a>
+        
+          <div class="summary"><p>Value component in range [0.0, 1.0]</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#v%3D%28val%3ANumber%29%3AVoid-instance-method" class="signature"><strong>#v=</strong>(val : Number) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#with_alpha%28val%3ANumber%29%3AColor-instance-method" class="signature"><strong>#with_alpha</strong>(val : Number) : Color</a>
+        
+          <div class="summary"><p>Returns a new Color with modified alpha</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#with_h%28val%3ANumber%29%3AColor-instance-method" class="signature"><strong>#with_h</strong>(val : Number) : Color</a>
+        
+          <div class="summary"><p>Returns a new Color with modified hue</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#with_hsl%28%2A%2Ch%3ANumber%7CNil%3Dnil%2Cs%3ANumber%7CNil%3Dnil%2Cl%3ANumber%7CNil%3Dnil%2Ca%3ANumber%7CNil%3Dnil%29%3AColor-instance-method" class="signature"><strong>#with_hsl</strong>(*, h : Number | Nil = <span class="n">nil</span>, s : Number | Nil = <span class="n">nil</span>, l : Number | Nil = <span class="n">nil</span>, a : Number | Nil = <span class="n">nil</span>) : Color</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#with_hsv%28%2A%2Ch%3ANumber%7CNil%3Dnil%2Cs%3ANumber%7CNil%3Dnil%2Cv%3ANumber%7CNil%3Dnil%2Ca%3ANumber%7CNil%3Dnil%29%3AColor-instance-method" class="signature"><strong>#with_hsv</strong>(*, h : Number | Nil = <span class="n">nil</span>, s : Number | Nil = <span class="n">nil</span>, v : Number | Nil = <span class="n">nil</span>, a : Number | Nil = <span class="n">nil</span>) : Color</a>
+        
+          <div class="summary"><p>Returns a new Color with multiple HSV/A components altered</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#with_s%28val%3ANumber%29%3AColor-instance-method" class="signature"><strong>#with_s</strong>(val : Number) : Color</a>
+        
+          <div class="summary"><p>Returns a new Color with modified saturation</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#with_v%28val%3ANumber%29%3AColor-instance-method" class="signature"><strong>#with_v</strong>(val : Number) : Color</a>
+        
+          <div class="summary"><p>Returns a new Color with modified value</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#xyz%3AXYZ-instance-method" class="signature"><strong>#xyz</strong> : XYZ</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="cmyk(c:Number,m:Number,y:Number,k:Number,a:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>cmyk</strong>(c : <a href="../Number.html">Number</a>, m : <a href="../Number.html">Number</a>, y : <a href="../Number.html">Number</a>, k : <a href="../Number.html">Number</a>, a : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#cmyk%28c%3ANumber%2Cm%3ANumber%2Cy%3ANumber%2Ck%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cmyk(cmyk:CMYK):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>cmyk</strong>(cmyk : <a href="../Godot/Color/CMYK.html">CMYK</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#cmyk%28cmyk%3ACMYK%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_cmyk(c:Number,m:Number,y:Number,k:Number,a:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_cmyk</strong>(c : <a href="../Number.html">Number</a>, m : <a href="../Number.html">Number</a>, y : <a href="../Number.html">Number</a>, k : <a href="../Number.html">Number</a>, a : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#from_cmyk%28c%3ANumber%2Cm%3ANumber%2Cy%3ANumber%2Ck%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_cmyk(cmyk:CMYK):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_cmyk</strong>(cmyk : <a href="../Godot/Color/CMYK.html">CMYK</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#from_cmyk%28cmyk%3ACMYK%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_hsl(h:Number,s:Number,l:Number,a:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_hsl</strong>(h : <a href="../Number.html">Number</a>, s : <a href="../Number.html">Number</a>, l : <a href="../Number.html">Number</a>, a : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#from_hsl%28h%3ANumber%2Cs%3ANumber%2Cl%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_hsl(hsl:HSL):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_hsl</strong>(hsl : <a href="../Godot/Color/HSL.html">HSL</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#from_hsl%28hsl%3AHSL%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_hsv(h:Number,s:Number,v:Number,a:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_hsv</strong>(h : <a href="../Number.html">Number</a>, s : <a href="../Number.html">Number</a>, v : <a href="../Number.html">Number</a>, a : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#from_hsv%28h%3ANumber%2Cs%3ANumber%2Cv%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_hsv(hsv:HSV):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_hsv</strong>(hsv : <a href="../Godot/Color/HSV.html">HSV</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#from_hsv%28hsv%3AHSV%29%3AColor-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Constructs a Color from an intermediary HSV struct</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_html(hex:String):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_html</strong>(hex : <a href="../String.html">String</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#from_html%28hex%3AString%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_lab(l:Number,a:Number,b:Number,alpha:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_lab</strong>(l : <a href="../Number.html">Number</a>, a : <a href="../Number.html">Number</a>, b : <a href="../Number.html">Number</a>, alpha : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#from_lab%28l%3ANumber%2Ca%3ANumber%2Cb%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_oklab(l:Number,a:Number,b:Number,alpha:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_oklab</strong>(l : <a href="../Number.html">Number</a>, a : <a href="../Number.html">Number</a>, b : <a href="../Number.html">Number</a>, alpha : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#from_oklab%28l%3ANumber%2Ca%3ANumber%2Cb%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_oklch(l:Number,c:Number,h:Number,alpha:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_oklch</strong>(l : <a href="../Number.html">Number</a>, c : <a href="../Number.html">Number</a>, h : <a href="../Number.html">Number</a>, alpha : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#from_oklch%28l%3ANumber%2Cc%3ANumber%2Ch%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_temperature(kelvin:Number,alpha:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_temperature</strong>(kelvin : <a href="../Number.html">Number</a>, alpha : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#from_temperature%28kelvin%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Constructs a Color corresponding to the blackbody radiation temperature in Kelvin.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="from_xyz(x:Number,y:Number,z:Number,a:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_xyz</strong>(x : <a href="../Number.html">Number</a>, y : <a href="../Number.html">Number</a>, z : <a href="../Number.html">Number</a>, a : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#from_xyz%28x%3ANumber%2Cy%3ANumber%2Cz%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hex(hex_str:String):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>hex</strong>(hex_str : <a href="../String.html">String</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#hex%28hex_str%3AString%29%3AColor-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Creates a Color from a hex string (e.g. &quot;#ff0000&quot; or &quot;ff0000&quot;)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hsl(h:Number,s:Number,l:Number,a:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>hsl</strong>(h : <a href="../Number.html">Number</a>, s : <a href="../Number.html">Number</a>, l : <a href="../Number.html">Number</a>, a : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#hsl%28h%3ANumber%2Cs%3ANumber%2Cl%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hsl(hsl:HSL):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>hsl</strong>(hsl : <a href="../Godot/Color/HSL.html">HSL</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#hsl%28hsl%3AHSL%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hsv(h:Number,s:Number,v:Number,a:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>hsv</strong>(h : <a href="../Number.html">Number</a>, s : <a href="../Number.html">Number</a>, v : <a href="../Number.html">Number</a>, a : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#hsv%28h%3ANumber%2Cs%3ANumber%2Cv%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Shorthand alias to from_hsv</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hsv(hsv:HSV):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>hsv</strong>(hsv : <a href="../Godot/Color/HSV.html">HSV</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#hsv%28hsv%3AHSV%29%3AColor-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Shorthand alias to from_hsv(hsv)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="lab(l:Number,a:Number,b:Number,alpha:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>lab</strong>(l : <a href="../Number.html">Number</a>, a : <a href="../Number.html">Number</a>, b : <a href="../Number.html">Number</a>, alpha : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#lab%28l%3ANumber%2Ca%3ANumber%2Cb%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(r:Float32=1.0_f32,g:Float32=1.0_f32,b:Float32=1.0_f32,a:Float32=1.0_f32)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(r : <a href="../Float32.html">Float32</a> = <span class="n">1.0_f32</span>, g : <a href="../Float32.html">Float32</a> = <span class="n">1.0_f32</span>, b : <a href="../Float32.html">Float32</a> = <span class="n">1.0_f32</span>, a : <a href="../Float32.html">Float32</a> = <span class="n">1.0_f32</span>)
+
+        <a class="method-permalink" href="#new%28r%3AFloat32%3D1.0_f32%2Cg%3AFloat32%3D1.0_f32%2Cb%3AFloat32%3D1.0_f32%2Ca%3AFloat32%3D1.0_f32%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(r:Number,g:Number,b:Number,a:Number=1.0)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(r : <a href="../Number.html">Number</a>, g : <a href="../Number.html">Number</a>, b : <a href="../Number.html">Number</a>, a : <a href="../Number.html">Number</a> = <span class="n">1.0</span>)
+
+        <a class="method-permalink" href="#new%28r%3ANumber%2Cg%3ANumber%2Cb%3ANumber%2Ca%3ANumber%3D1.0%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(pointer:Pointer(Void))-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(pointer : Pointer(Void))
+
+        <a class="method-permalink" href="#new%28pointer%3APointer%28Void%29%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(rgba32:UInt32)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(rgba32 : UInt32)
+
+        <a class="method-permalink" href="#new%28rgba32%3AUInt32%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(hsv:HSV)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(hsv : <a href="../Godot/Color/HSV.html">HSV</a>)
+
+        <a class="method-permalink" href="#new%28hsv%3AHSV%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(hsl:HSL)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(hsl : <a href="../Godot/Color/HSL.html">HSL</a>)
+
+        <a class="method-permalink" href="#new%28hsl%3AHSL%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(cmyk:CMYK)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(cmyk : <a href="../Godot/Color/CMYK.html">CMYK</a>)
+
+        <a class="method-permalink" href="#new%28cmyk%3ACMYK%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(xyz:XYZ)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(xyz : <a href="../Godot/Color/XYZ.html">XYZ</a>)
+
+        <a class="method-permalink" href="#new%28xyz%3AXYZ%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(lab:Lab)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(lab : <a href="../Godot/Color/Lab.html">Lab</a>)
+
+        <a class="method-permalink" href="#new%28lab%3ALab%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(oklab:Oklab)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(oklab : <a href="../Godot/Color/Oklab.html">Oklab</a>)
+
+        <a class="method-permalink" href="#new%28oklab%3AOklab%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(oklch:Oklch)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(oklch : <a href="../Godot/Color/Oklch.html">Oklch</a>)
+
+        <a class="method-permalink" href="#new%28oklch%3AOklch%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="oklab(l:Number,a:Number,b:Number,alpha:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>oklab</strong>(l : <a href="../Number.html">Number</a>, a : <a href="../Number.html">Number</a>, b : <a href="../Number.html">Number</a>, alpha : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#oklab%28l%3ANumber%2Ca%3ANumber%2Cb%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="oklch(l:Number,c:Number,h:Number,alpha:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>oklch</strong>(l : <a href="../Number.html">Number</a>, c : <a href="../Number.html">Number</a>, h : <a href="../Number.html">Number</a>, alpha : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#oklch%28l%3ANumber%2Cc%3ANumber%2Ch%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="random(include_alpha:Bool=false):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>random</strong>(include_alpha : Bool = <span class="n">false</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#random%28include_alpha%3ABool%3Dfalse%29%3AColor-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Generates a random RGB Color with alpha = 1.0 (or random alpha if include_alpha: true)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="temperature(kelvin:Number,alpha:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>temperature</strong>(kelvin : <a href="../Number.html">Number</a>, alpha : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#temperature%28kelvin%3ANumber%2Calpha%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="xyz(x:Number,y:Number,z:Number,a:Number=1.0):Color-class-method">
+      <div class="signature">
+        
+        def self.<strong>xyz</strong>(x : <a href="../Number.html">Number</a>, y : <a href="../Number.html">Number</a>, z : <a href="../Number.html">Number</a>, a : <a href="../Number.html">Number</a> = <span class="n">1.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#xyz%28x%3ANumber%2Cy%3ANumber%2Cz%3ANumber%2Ca%3ANumber%3D1.0%29%3AColor-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="_f_lab(t:Float32):Float32-class-method">
+      <div class="signature">
+        
+        def self.<strong>_f_lab</strong>(t : <a href="../Float32.html">Float32</a>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#_f_lab%28t%3AFloat32%29%3AFloat32-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="_f_lab_inv(t:Float32):Float32-class-method">
+      <div class="signature">
+        
+        def self.<strong>_f_lab_inv</strong>(t : <a href="../Float32.html">Float32</a>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#_f_lab_inv%28t%3AFloat32%29%3AFloat32-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="_linear_to_srgb(c:Float32):Float32-class-method">
+      <div class="signature">
+        
+        def self.<strong>_linear_to_srgb</strong>(c : <a href="../Float32.html">Float32</a>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#_linear_to_srgb%28c%3AFloat32%29%3AFloat32-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="_srgb_to_linear(c:Float32):Float32-class-method">
+      <div class="signature">
+        
+        def self.<strong>_srgb_to_linear</strong>(c : <a href="../Float32.html">Float32</a>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#_srgb_to_linear%28c%3AFloat32%29%3AFloat32-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="!=(other:Color):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>!=</strong>(other : <a href="../Godot/Color.html">Color</a>) : Bool
+
+        <a class="method-permalink" href="#%21%3D%28other%3AColor%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="*(other:Color):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>*</strong>(other : <a href="../Godot/Color.html">Color</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#%2A%28other%3AColor%29%3AColor-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="*(scalar:Number):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>*</strong>(scalar : <a href="../Number.html">Number</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#%2A%28scalar%3ANumber%29%3AColor-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="+(other:Color):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>+</strong>(other : <a href="../Godot/Color.html">Color</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#%2B%28other%3AColor%29%3AColor-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="-(other:Color):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>-</strong>(other : <a href="../Godot/Color.html">Color</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#-%28other%3AColor%29%3AColor-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="/(scalar:Number):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>/</strong>(scalar : <a href="../Number.html">Number</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#/%28scalar%3ANumber%29%3AColor-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="==(other:Color):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>==</strong>(other : <a href="../Godot/Color.html">Color</a>) : Bool
+
+        <a class="method-permalink" href="#%3D%3D%28other%3AColor%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="a:Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>a</strong> : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#a%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="a=(a:Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>a=</strong>(a : <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#a%3D%28a%3AFloat32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="accessible_text_color:Color-instance-method">
+      <div class="signature">
+        
+        def <strong>accessible_text_color</strong> : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#accessible_text_color%3AColor-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns either pure Black or pure White depending on which provides greater contrast against this color.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="adjust_hsv(delta_h:Number=0.0,delta_s:Number=0.0,delta_v:Number=0.0):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>adjust_hsv</strong>(delta_h : <a href="../Number.html">Number</a> = <span class="n">0.0</span>, delta_s : <a href="../Number.html">Number</a> = <span class="n">0.0</span>, delta_v : <a href="../Number.html">Number</a> = <span class="n">0.0</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#adjust_hsv%28delta_h%3ANumber%3D0.0%2Cdelta_s%3ANumber%3D0.0%2Cdelta_v%3ANumber%3D0.0%29%3AColor-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Adjusts hue, saturation, and value by relative offsets</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="analogous(angle:Float32=30.0_f32):Tuple(Color,Color,Color)-instance-method">
+      <div class="signature">
+        
+        def <strong>analogous</strong>(angle : <a href="../Float32.html">Float32</a> = <span class="n">30.0_f32</span>) : <a href="../Tuple.html">Tuple</a>(<a href="../Godot/Color.html">Color</a>, <a href="../Godot/Color.html">Color</a>, <a href="../Godot/Color.html">Color</a>)
+
+        <a class="method-permalink" href="#analogous%28angle%3AFloat32%3D30.0_f32%29%3ATuple%28Color%2CColor%2CColor%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a 3-color analogous palette</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="b:Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>b</strong> : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#b%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="b=(b:Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>b=</strong>(b : <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#b%3D%28b%3AFloat32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="blend_hsv(other:Color,weight:Number=0.5):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>blend_hsv</strong>(other : <a href="../Godot/Color.html">Color</a>, weight : <a href="../Number.html">Number</a> = <span class="n">0.5</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#blend_hsv%28other%3AColor%2Cweight%3ANumber%3D0.5%29%3AColor-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Blends colors smoothly in cylindrical HSV space</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="blend_lab(other:Color,weight:Number=0.5):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>blend_lab</strong>(other : <a href="../Godot/Color.html">Color</a>, weight : <a href="../Number.html">Number</a> = <span class="n">0.5</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#blend_lab%28other%3AColor%2Cweight%3ANumber%3D0.5%29%3AColor-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Perceptually blends colors in CIE-L<em>a</em>b* space</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="blend_oklab(other:Color,weight:Number=0.5):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>blend_oklab</strong>(other : <a href="../Godot/Color.html">Color</a>, weight : <a href="../Number.html">Number</a> = <span class="n">0.5</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#blend_oklab%28other%3AColor%2Cweight%3ANumber%3D0.5%29%3AColor-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Perceptually blends colors in Oklab space</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cmyk:CMYK-instance-method">
+      <div class="signature">
+        
+        def <strong>cmyk</strong> : <a href="../Godot/Color/CMYK.html">CMYK</a>
+
+        <a class="method-permalink" href="#cmyk%3ACMYK-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="complementary:Color-instance-method">
+      <div class="signature">
+        
+        def <strong>complementary</strong> : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#complementary%3AColor-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the complementary color (opposite hue on color wheel, +180°)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="contrast_ratio(other:Color):Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>contrast_ratio</strong>(other : <a href="../Godot/Color.html">Color</a>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#contrast_ratio%28other%3AColor%29%3AFloat32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Calculates the WCAG 2.1 contrast ratio between this color and another color (range 1.0 to 21.0).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="contrasted:Color-instance-method">
+      <div class="signature">
+        
+        def <strong>contrasted</strong> : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#contrasted%3AColor-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="darkened(amount:Number):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>darkened</strong>(amount : <a href="../Number.html">Number</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#darkened%28amount%3ANumber%29%3AColor-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="delta_e(other:Color):Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>delta_e</strong>(other : <a href="../Godot/Color.html">Color</a>) : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#delta_e%28other%3AColor%29%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="g:Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>g</strong> : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#g%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="g=(g:Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>g=</strong>(g : <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#g%3D%28g%3AFloat32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="h:Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>h</strong> : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#h%3AFloat32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Hue component in range [0.0, 1.0]</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="h=(val:Number):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>h=</strong>(val : <a href="../Number.html">Number</a>) : Void
+
+        <a class="method-permalink" href="#h%3D%28val%3ANumber%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hsl:HSL-instance-method">
+      <div class="signature">
+        
+        def <strong>hsl</strong> : <a href="../Godot/Color/HSL.html">HSL</a>
+
+        <a class="method-permalink" href="#hsl%3AHSL-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hsv:HSV-instance-method">
+      <div class="signature">
+        
+        def <strong>hsv</strong> : <a href="../Godot/Color/HSV.html">HSV</a>
+
+        <a class="method-permalink" href="#hsv%3AHSV-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Shorthand for extracting the intermediary Godot::Color::HSV value struct</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="inverted:Color-instance-method">
+      <div class="signature">
+        
+        def <strong>inverted</strong> : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#inverted%3AColor-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is_equal_approx(other:Color):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_equal_approx</strong>(other : <a href="../Godot/Color.html">Color</a>) : Bool
+
+        <a class="method-permalink" href="#is_equal_approx%28other%3AColor%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="lab:Lab-instance-method">
+      <div class="signature">
+        
+        def <strong>lab</strong> : <a href="../Godot/Color/Lab.html">Lab</a>
+
+        <a class="method-permalink" href="#lab%3ALab-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="lerp(to:Color,weight:Number):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>lerp</strong>(to : <a href="../Godot/Color.html">Color</a>, weight : <a href="../Number.html">Number</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#lerp%28to%3AColor%2Cweight%3ANumber%29%3AColor-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="lightened(amount:Number):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>lightened</strong>(amount : <a href="../Number.html">Number</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#lightened%28amount%3ANumber%29%3AColor-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="luminance:Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>luminance</strong> : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#luminance%3AFloat32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Perceptual relative luminance according to ITU-R BT.709</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="meets_wcag_aa?(other:Color,large_text:Bool=false):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>meets_wcag_aa?</strong>(other : <a href="../Godot/Color.html">Color</a>, large_text : Bool = <span class="n">false</span>) : Bool
+
+        <a class="method-permalink" href="#meets_wcag_aa%3F%28other%3AColor%2Clarge_text%3ABool%3Dfalse%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Checks whether this color has sufficient contrast with another color under WCAG AA standards.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="meets_wcag_aaa?(other:Color,large_text:Bool=false):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>meets_wcag_aaa?</strong>(other : <a href="../Godot/Color.html">Color</a>, large_text : Bool = <span class="n">false</span>) : Bool
+
+        <a class="method-permalink" href="#meets_wcag_aaa%3F%28other%3AColor%2Clarge_text%3ABool%3Dfalse%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Checks whether this color has sufficient contrast with another color under WCAG AAA standards.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="oklab:Oklab-instance-method">
+      <div class="signature">
+        
+        def <strong>oklab</strong> : <a href="../Godot/Color/Oklab.html">Oklab</a>
+
+        <a class="method-permalink" href="#oklab%3AOklab-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="oklch:Oklch-instance-method">
+      <div class="signature">
+        
+        def <strong>oklch</strong> : <a href="../Godot/Color/Oklch.html">Oklch</a>
+
+        <a class="method-permalink" href="#oklch%3AOklch-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="r:Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>r</strong> : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#r%3AFloat32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="r=(r:Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>r=</strong>(r : <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#r%3D%28r%3AFloat32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="s:Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>s</strong> : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#s%3AFloat32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Saturation component in range [0.0, 1.0]</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="s=(val:Number):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>s=</strong>(val : <a href="../Number.html">Number</a>) : Void
+
+        <a class="method-permalink" href="#s%3D%28val%3ANumber%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="split_complementary(angle:Float32=30.0_f32):Tuple(Color,Color,Color)-instance-method">
+      <div class="signature">
+        
+        def <strong>split_complementary</strong>(angle : <a href="../Float32.html">Float32</a> = <span class="n">30.0_f32</span>) : <a href="../Tuple.html">Tuple</a>(<a href="../Godot/Color.html">Color</a>, <a href="../Godot/Color.html">Color</a>, <a href="../Godot/Color.html">Color</a>)
+
+        <a class="method-permalink" href="#split_complementary%28angle%3AFloat32%3D30.0_f32%29%3ATuple%28Color%2CColor%2CColor%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a 3-color split-complementary palette</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tetradic:Tuple(Color,Color,Color,Color)-instance-method">
+      <div class="signature">
+        
+        def <strong>tetradic</strong> : <a href="../Tuple.html">Tuple</a>(<a href="../Godot/Color.html">Color</a>, <a href="../Godot/Color.html">Color</a>, <a href="../Godot/Color.html">Color</a>, <a href="../Godot/Color.html">Color</a>)
+
+        <a class="method-permalink" href="#tetradic%3ATuple%28Color%2CColor%2CColor%2CColor%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a 4-color tetradic harmony (+90°, +180°, +270°)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_argb32:UInt32-instance-method">
+      <div class="signature">
+        
+        def <strong>to_argb32</strong> : UInt32
+
+        <a class="method-permalink" href="#to_argb32%3AUInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_cmyk:Tuple(Float32,Float32,Float32,Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>to_cmyk</strong> : <a href="../Tuple.html">Tuple</a>(<a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#to_cmyk%3ATuple%28Float32%2CFloat32%2CFloat32%2CFloat32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_hsl:Tuple(Float32,Float32,Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>to_hsl</strong> : <a href="../Tuple.html">Tuple</a>(<a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#to_hsl%3ATuple%28Float32%2CFloat32%2CFloat32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_hsla:Tuple(Float32,Float32,Float32,Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>to_hsla</strong> : <a href="../Tuple.html">Tuple</a>(<a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#to_hsla%3ATuple%28Float32%2CFloat32%2CFloat32%2CFloat32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_hsv:Tuple(Float32,Float32,Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>to_hsv</strong> : <a href="../Tuple.html">Tuple</a>(<a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#to_hsv%3ATuple%28Float32%2CFloat32%2CFloat32%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Computes and returns the Hue, Saturation, and Value components in range [0.0, 1.0]</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_hsv_struct:HSV-instance-method">
+      <div class="signature">
+        
+        def <strong>to_hsv_struct</strong> : <a href="../Godot/Color/HSV.html">HSV</a>
+
+        <a class="method-permalink" href="#to_hsv_struct%3AHSV-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns an intermediary mutable Godot::Color::HSV value struct</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_hsva:Tuple(Float32,Float32,Float32,Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>to_hsva</strong> : <a href="../Tuple.html">Tuple</a>(<a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#to_hsva%3ATuple%28Float32%2CFloat32%2CFloat32%2CFloat32%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Computes and returns the Hue, Saturation, Value, and Alpha components in range [0.0, 1.0]</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_html(include_alpha:Bool=true):String-instance-method">
+      <div class="signature">
+        
+        def <strong>to_html</strong>(include_alpha : Bool = <span class="n">true</span>) : <a href="../String.html">String</a>
+
+        <a class="method-permalink" href="#to_html%28include_alpha%3ABool%3Dtrue%29%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_lab:Tuple(Float32,Float32,Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>to_lab</strong> : <a href="../Tuple.html">Tuple</a>(<a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#to_lab%3ATuple%28Float32%2CFloat32%2CFloat32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_oklab:Tuple(Float32,Float32,Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>to_oklab</strong> : <a href="../Tuple.html">Tuple</a>(<a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#to_oklab%3ATuple%28Float32%2CFloat32%2CFloat32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_oklch:Tuple(Float32,Float32,Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>to_oklch</strong> : <a href="../Tuple.html">Tuple</a>(<a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#to_oklch%3ATuple%28Float32%2CFloat32%2CFloat32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_rgba32:UInt32-instance-method">
+      <div class="signature">
+        
+        def <strong>to_rgba32</strong> : UInt32
+
+        <a class="method-permalink" href="#to_rgba32%3AUInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_s(io:IO):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>to_s</strong>(io : IO) : Void
+
+        <a class="method-permalink" href="#to_s%28io%3AIO%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+            <div class="doc-inherited">
+              Description copied from struct Struct
+            </div>
+          
+          <p>Same as <code>#inspect(io)</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_xyz:Tuple(Float32,Float32,Float32)-instance-method">
+      <div class="signature">
+        
+        def <strong>to_xyz</strong> : <a href="../Tuple.html">Tuple</a>(<a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>, <a href="../Float32.html">Float32</a>)
+
+        <a class="method-permalink" href="#to_xyz%3ATuple%28Float32%2CFloat32%2CFloat32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="triadic:Tuple(Color,Color,Color)-instance-method">
+      <div class="signature">
+        
+        def <strong>triadic</strong> : <a href="../Tuple.html">Tuple</a>(<a href="../Godot/Color.html">Color</a>, <a href="../Godot/Color.html">Color</a>, <a href="../Godot/Color.html">Color</a>)
+
+        <a class="method-permalink" href="#triadic%3ATuple%28Color%2CColor%2CColor%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a 3-color triadic harmony (+120°, +240°)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="v:Float32-instance-method">
+      <div class="signature">
+        
+        def <strong>v</strong> : <a href="../Float32.html">Float32</a>
+
+        <a class="method-permalink" href="#v%3AFloat32-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Value component in range [0.0, 1.0]</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="v=(val:Number):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>v=</strong>(val : <a href="../Number.html">Number</a>) : Void
+
+        <a class="method-permalink" href="#v%3D%28val%3ANumber%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="with_alpha(val:Number):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>with_alpha</strong>(val : <a href="../Number.html">Number</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#with_alpha%28val%3ANumber%29%3AColor-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a new Color with modified alpha</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="with_h(val:Number):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>with_h</strong>(val : <a href="../Number.html">Number</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#with_h%28val%3ANumber%29%3AColor-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a new Color with modified hue</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="with_hsl(*,h:Number|Nil=nil,s:Number|Nil=nil,l:Number|Nil=nil,a:Number|Nil=nil):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>with_hsl</strong>(*, h : <a href="../Number.html">Number</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, s : <a href="../Number.html">Number</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, l : <a href="../Number.html">Number</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, a : <a href="../Number.html">Number</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#with_hsl%28%2A%2Ch%3ANumber%7CNil%3Dnil%2Cs%3ANumber%7CNil%3Dnil%2Cl%3ANumber%7CNil%3Dnil%2Ca%3ANumber%7CNil%3Dnil%29%3AColor-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="with_hsv(*,h:Number|Nil=nil,s:Number|Nil=nil,v:Number|Nil=nil,a:Number|Nil=nil):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>with_hsv</strong>(*, h : <a href="../Number.html">Number</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, s : <a href="../Number.html">Number</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, v : <a href="../Number.html">Number</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, a : <a href="../Number.html">Number</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#with_hsv%28%2A%2Ch%3ANumber%7CNil%3Dnil%2Cs%3ANumber%7CNil%3Dnil%2Cv%3ANumber%7CNil%3Dnil%2Ca%3ANumber%7CNil%3Dnil%29%3AColor-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a new Color with multiple HSV/A components altered</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="with_s(val:Number):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>with_s</strong>(val : <a href="../Number.html">Number</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#with_s%28val%3ANumber%29%3AColor-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a new Color with modified saturation</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="with_v(val:Number):Color-instance-method">
+      <div class="signature">
+        
+        def <strong>with_v</strong>(val : <a href="../Number.html">Number</a>) : <a href="../Godot/Color.html">Color</a>
+
+        <a class="method-permalink" href="#with_v%28val%3ANumber%29%3AColor-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a new Color with modified value</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="xyz:XYZ-instance-method">
+      <div class="signature">
+        
+        def <strong>xyz</strong> : <a href="../Godot/Color/XYZ.html">XYZ</a>
+
+        <a class="method-permalink" href="#xyz%3AXYZ-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

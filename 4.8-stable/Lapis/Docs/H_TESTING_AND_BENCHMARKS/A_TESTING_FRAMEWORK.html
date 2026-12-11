@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Docs::H_TESTING_AND_BENCHMARKS::A_TESTING_FRAMEWORK - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Lapis::<wbr>Docs::<wbr>H_TESTING_AND_BENCHMARKS::<wbr>A_TESTING_FRAMEWORK
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <h1><a id="unified-testing-framework-leak-verification" class="anchor" href="#unified-testing-framework-leak-verification">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Unified Testing Framework &amp; Leak Verification</h1>
+<p>Comprehensive guide to the <code><a href="../../../Lapis/Test.html">Lapis::Test</a></code> apparatus, authoring automated test suites,
+running headless in-editor tool tests, and quantitatively proving zero memory leaks.</p>
+<h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Executive Summary &amp; Key Topics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Method / Anchor</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Testing Apparatus Features</strong></td>
+      <td><code>.topic_00_test_capabilities</code></td>
+      <td>Declarative test_suite DSL, lifecycle fixtures, and engine performance monitors.</td>
+    </tr>
+    <tr>
+      <td><strong>Authoring a Test Suite</strong></td>
+      <td><code>.topic_01_writing_suites</code></td>
+      <td>Creating test suites in spec/suites/ with custom assertions.</td>
+    </tr>
+    <tr>
+      <td><strong>Proving Zero Leaks with assert_no_leak</strong></td>
+      <td><code>.topic_02_zero_leak_verification</code></td>
+      <td>Using Godot's Performance monitors and Boehm GC to mathematically prove zero memory leaks.</td>
+    </tr>
+    <tr>
+      <td><strong>Multi-Frame Physics Simulation & Stability Testing</strong></td>
+      <td><code>.topic_03_multiframe_physics_stability_testing</code></td>
+      <td>Simulating physical settling over dozens of frames and quantitatively asserting numeric and structural stability.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Related Guides &amp; Source References</h3>
+<ul>
+<li><strong>Test Apparatus</strong>: <code>src/libgodot/test.cr</code></li>
+<li><strong>Live Specs</strong>: <code>spec/suites_registry_spec.cr</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/docs/h_testing_and_benchmarks/a_testing_framework.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#topic_00_test_capabilities%3ANil-class-method" class="signature"><strong>.topic_00_test_capabilities</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Testing Apparatus Features</strong>: Declarative test_suite DSL, lifecycle fixtures, and engine performance monitors.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_01_writing_suites%3ANil-class-method" class="signature"><strong>.topic_01_writing_suites</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Authoring a Test Suite</strong>: Creating test suites in spec/suites/ with custom assertions.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_02_zero_leak_verification%3ANil-class-method" class="signature"><strong>.topic_02_zero_leak_verification</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Proving Zero Leaks with assert_no_leak</strong>: Using Godot's Performance monitors and Boehm GC to mathematically prove zero memory leaks.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_03_multiframe_physics_stability_testing%3ANil-class-method" class="signature"><strong>.topic_03_multiframe_physics_stability_testing</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Multi-Frame Physics Simulation &amp; Stability Testing</strong>: Simulating physical settling over dozens of frames and quantitatively asserting numeric and structural stability.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="topic_00_test_capabilities:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_00_test_capabilities</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_00_test_capabilities%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Testing Apparatus Features</strong>: Declarative test_suite DSL, lifecycle fixtures, and engine performance monitors.</p>
+<h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Key Topics &amp; Information</h4>
+<ul>
+<li>Declarative syntax: test_suite &quot;Name&quot; do ... test &quot;Case&quot; do ... end end</li>
+<li>Lifecycle fixtures: before_each and after_each setup hooks</li>
+<li>Quantitative zero memory leak verification via assert_no_leak</li>
+<li>Multi-frame physics simulation and numerical stability testing</li>
+<li>Dual execution: Run headlessly in CI or interactively in Godot Editor Test Runner Dock</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_01_writing_suites:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_01_writing_suites</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_01_writing_suites%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Authoring a Test Suite</strong>: Creating test suites in spec/suites/ with custom assertions.</p>
+<pre><code class="language-crystal"><span class="k">require</span> <span class="s">&quot;../spec_helper&quot;</span>
+
+test_suite <span class="s">&quot;Combat Mechanics&quot;</span> <span class="k">do</span>
+  before_each <span class="k">do</span>
+    @player <span class="o">=</span> <span class="t">Godot</span>.create(<span class="t">Godot</span><span class="t">::</span><span class="t">CharacterBody2D</span>)
+  <span class="k">end</span>
+
+  after_each <span class="k">do</span>
+    @player.destroy <span class="k">if</span> @player.alive?
+  <span class="k">end</span>
+
+  test <span class="s">&quot;player takes damage correctly&quot;</span> <span class="k">do</span>
+    combat <span class="o">=</span> <span class="t">CombatSystem</span>.new(@player)
+    combat.apply_damage(<span class="n">20</span>)
+    combat.health.should eq(<span class="n">80</span>)
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_02_zero_leak_verification:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_02_zero_leak_verification</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_02_zero_leak_verification%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Proving Zero Leaks with assert_no_leak</strong>: Using Godot's Performance monitors and Boehm GC to mathematically prove zero memory leaks.</p>
+<p>Memory leaks are fatal in game development. Lapis provides <code>assert_no_leak</code>:</p>
+<pre><code class="language-crystal">test <span class="s">&quot;1,000 bullet spawns do not leak engine memory&quot;</span> <span class="k">do</span>
+  <span class="t">Lapis</span><span class="t">::</span><span class="t">Test</span>.assert_no_leak(warmup: <span class="n">5</span>, iterations: <span class="n">100</span>) <span class="k">do</span>
+    bullet <span class="o">=</span> <span class="t">Godot</span>.create(<span class="t">Godot</span><span class="t">::</span><span class="t">Sprite2D</span>)
+    get_tree.root.add_child(bullet)
+    bullet.queue_free
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<h4><a id="how-it-works" class="anchor" href="#how-it-works">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>How It Works:</h4>
+<ol>
+<li>Runs warmup iterations to stabilize caches.</li>
+<li>Records initial <code>OBJECT_COUNT</code>, <code>OBJECT_NODE_COUNT</code>, and <code>MEMORY_STATIC</code>.</li>
+<li>Executes the test block across batch iterations.</li>
+<li>Forces <code>GC.collect</code> and pumps Godot frames to flush deferred deletions.</li>
+<li>Mathematically asserts that final object count exactly equals initial object count!</li>
+</ol>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_03_multiframe_physics_stability_testing:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_03_multiframe_physics_stability_testing</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_03_multiframe_physics_stability_testing%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Multi-Frame Physics Simulation &amp; Stability Testing</strong>: Simulating physical settling over dozens of frames and quantitatively asserting numeric and structural stability.</p>
+<p>Unit tests that inspect nodes at a single instant cannot catch physics jitter, tunneling, divergent numerical explosions (NaN / Inf coordinates), or memory leaks across continuous engine ticks.</p>
+<p>Lapis provides multi-frame simulation testing using <code>skip_frames(N)</code> and <code>skip_physics_frames(N)</code> to run authentic physics over real virtual time:</p>
+<h4><a id="1.-2-d-pit-settling-200-rigid-bodies" class="anchor" href="#1.-2-d-pit-settling-200-rigid-bodies">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>1. 2D Pit Settling (200 Rigid Bodies):</h4>
+<p>In <code>spec/suites/test_physics_multiframe_pit_settling.cr</code>, an enclosed containment pit (static floor and walls) is spawned alongside 200 <code><a href="../../../Godot/RigidBody2D.html">RigidBody2D</a></code> circle balls. The test yields 180 frames (<code>skip_frames(180)</code>) for balls to fall, bounce, and pack into a stable resting pile:</p>
+<pre><code class="language-crystal">test <span class="s">&quot;200 RigidBody2D balls drop into an enclosed pit and settle&quot;</span> <span class="k">do</span>
+  assert_no_leak(name: <span class="s">&quot;200 Ball Pit Settling&quot;</span>) <span class="k">do</span>
+    <span class="c"># 1. Spawn static floor and containment walls</span>
+    <span class="c"># 2. Spawn 200 RigidBody2D balls in falling grid</span>
+    <span class="c"># 3. Simulate multi-frame physics</span>
+    skip_frames(<span class="n">180</span>)
+
+    <span class="c"># 4. Assert boundary containment and numerical sanity</span>
+    balls.each <span class="k">do</span> <span class="o">|</span>ball<span class="o">|</span>
+      pos <span class="o">=</span> ball.get_position
+      assert_false pos.x.nan?, <span class="s">&quot;Ball coordinate must not be NaN&quot;</span>
+      assert_gt pos.x, <span class="n">70.0_f32</span>, <span class="s">&quot;Ball escaped left pit wall&quot;</span>
+      assert_lt pos.x, <span class="n">930.0_f32</span>, <span class="s">&quot;Ball escaped right pit wall&quot;</span>
+      assert_lt pos.y, <span class="n">650.0_f32</span>, <span class="s">&quot;Ball fell through floor&quot;</span>
+    <span class="k">end</span>
+
+    <span class="c"># 5. Destroy all bodies and verify zero ObjectDB leaks</span>
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<h4><a id="2.-3-d-cube-stack-stability" class="anchor" href="#2.-3-d-cube-stack-stability">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>2. 3D Cube Stack Stability:</h4>
+<p>In <code>spec/suites/test_physics_cube_stack_stability.cr</code>, a vertical tower of 10 <code><a href="../../../Godot/RigidBody3D.html">RigidBody3D</a></code> boxes is spawned on a static ground plane. After stepping physics frames:</p>
+<ul>
+<li>Validates that the tower compresses and settles without violent explosion or toppling into outer space.</li>
+<li>Asserts that all coordinates remain finite and within reasonable horizontal drift bounds (<code>pos.x.abs &lt; 15.0</code>).</li>
+<li>Confirms that destroying the bodies returns Godot's ObjectDB count to baseline with zero orphan nodes.</li>
+</ul>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>
