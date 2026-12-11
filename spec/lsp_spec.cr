@@ -1,6 +1,6 @@
 require "../src/lapis"
 
-puts "=== Running Crystalline LSP & Code Intelligence Specifications ==="
+puts "=== Running Lapis LSP & Code Intelligence Specifications ==="
 
 # -------------------------------------------------------------
 # [Spec 1] CrystalLSP Instance & Path Resolution
@@ -9,9 +9,9 @@ puts "[Spec 1] Verifying CrystalLSP discovery and singleton..."
 lsp = Lapis::CrystalLSP.instance
 puts "  - Available: #{lsp.available?}"
 if lsp.available?
-  puts "  ✓ CrystalLSP discovery verified (#{lsp.server_path})"
+  puts "  ✓ CrystalLSP discovery verified (#{lsp.server_path} #{lsp.server_args.join(" ")})"
 else
-  puts "  - Notice: Crystalline binary not found; falling back to built-in editor intelligence"
+  puts "  - Notice: Lapis LSP binary not yet built in bin/; falling back to built-in editor intelligence"
 end
 
 # -------------------------------------------------------------
@@ -122,8 +122,11 @@ begin
     abort "ERROR: .vscode/settings.json was not generated!"
   end
   settings_json = File.read(settings_path)
-  unless settings_json.includes?("crystal-lang.server") && settings_json.includes?("--stdio")
-    abort "ERROR: settings.json missing crystalline --stdio configuration!"
+  unless settings_json.includes?("crystal-lang.server") && settings_json.includes?("\"lsp\"") && settings_json.includes?("--stdio")
+    abort "ERROR: settings.json missing lapis lsp --stdio configuration!"
+  end
+  unless File.exists?(scratch_ide.join(".ameba.yml"))
+    abort "ERROR: setup_vscode did not scaffold .ameba.yml!"
   end
 
   # Verify extensions.json
@@ -146,8 +149,8 @@ begin
     abort "ERROR: .zed/settings.json was not generated!"
   end
   zed_json = File.read(zed_path)
-  unless zed_json.includes?("crystalline") && zed_json.includes?("--stdio")
-    abort "ERROR: zed settings.json missing --stdio arguments!"
+  unless zed_json.includes?("ameba-ls") && zed_json.includes?("\"lsp\"") && zed_json.includes?("--stdio")
+    abort "ERROR: zed settings.json missing ameba-ls / lapis lsp --stdio arguments!"
   end
 
   puts "  ✓ IDE configuration generation for VS Code and Zed verified with --stdio"
@@ -442,6 +445,6 @@ end
 
 puts "  ✓ Caret sentinel extraction and contextual autocomplete verified"
 
-puts "\n>>> All Crystalline LSP & Code Intelligence Specifications Passed! <<<"
+puts "\n>>> All Lapis LSP & Code Intelligence Specifications Passed! <<<"
 
 

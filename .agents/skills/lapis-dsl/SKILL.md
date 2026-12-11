@@ -45,94 +45,94 @@ This skill is the authoritative engineering manual for writing gameplay logic, c
       <td align="center"><code>L345–L369</code></td>
     </tr>
     <tr>
-      <td><a href="#6-engine-lifecycle-virtual-methods"><strong>6. Engine Lifecycle Virtual Methods</strong></a></td>
-      <td>node GameEntity < CharacterBody2D do</td>
-      <td align="center"><code>L370–L407</code></td>
+      <td><a href="#6-engine-lifecycle-virtual-methods-godotinitialize"><strong>6. Engine Lifecycle Virtual Methods & `godot_initialize`</strong></a></td>
+      <td>Use godot_initialize instead of raw def initialize(pointer : Void = Pointer(Void).null) + super(pointer) wh...</td>
+      <td align="center"><code>L370–L425</code></td>
     </tr>
     <tr>
       <td><a href="#7-in-editor-tool-execution"><strong>7. In-Editor `@tool` Execution</strong></a></td>
       <td>Mark classes with @[Tool] to run them inside the Godot Editor in real time:</td>
-      <td align="center"><code>L408–L431</code></td>
+      <td align="center"><code>L426–L449</code></td>
     </tr>
     <tr>
       <td><a href="#8-multiplayer-dsl-rpc"><strong>8. Multiplayer DSL (`@[RPC]`)</strong></a></td>
       <td>node NetworkPlayer < CharacterBody3D do</td>
-      <td align="center"><code>L432–L452</code></td>
+      <td align="center"><code>L450–L470</code></td>
     </tr>
     <tr>
       <td><a href="#9-dead-pointer-protection-memory-safety"><strong>9. Dead-Pointer Protection & Memory Safety</strong></a></td>
       <td>Godot C++ instances can be destroyed by the engine while Crystal wrappers still hold references:</td>
-      <td align="center"><code>L453–L475</code></td>
+      <td align="center"><code>L471–L493</code></td>
     </tr>
     <tr>
       <td><a href="#10-expressive-dependency-loading"><strong>10. Expressive Dependency Loading</strong></a></td>
       <td>Use ensure_lapis across addon files to avoid duplicate require cycles and linker errors:</td>
-      <td align="center"><code>L476–L490</code></td>
+      <td align="center"><code>L494–L508</code></td>
     </tr>
     <tr>
       <td><a href="#11-scene-pipeline-fluent-instantiation"><strong>11. Scene Pipeline & Fluent Instantiation</strong></a></td>
       <td># 1.</td>
-      <td align="center"><code>L491–L518</code></td>
+      <td align="center"><code>L509–L536</code></td>
     </tr>
     <tr>
       <td><a href="#12-type-safe-tweens-animation-pipeline"><strong>12. Type-Safe Tweens & Animation Pipeline</strong></a></td>
       <td># 1.</td>
-      <td align="center"><code>L519–L554</code></td>
+      <td align="center"><code>L537–L572</code></td>
     </tr>
     <tr>
       <td><a href="#13-pattern-matching-macro-match"><strong>13. Pattern Matching Macro (`match`)</strong></a></td>
       <td>Expression-oriented pattern matching with dead-pointer checking, Variant unboxing, receiver scoping, and im...</td>
-      <td align="center"><code>L555–L596</code></td>
+      <td align="center"><code>L573–L614</code></td>
     </tr>
     <tr>
       <td><a href="#14-scene-tree-glob-queries-receiver-scoping-metadata"><strong>14. Scene Tree Glob Queries, Receiver Scoping & Metadata</strong></a></td>
       <td># 1.</td>
-      <td align="center"><code>L597–L647</code></td>
+      <td align="center"><code>L615–L665</code></td>
     </tr>
     <tr>
       <td><a href="#15-physics-raycasting-dead-pointer-safe-hits"><strong>15. Physics Raycasting & Dead-Pointer Safe Hits</strong></a></td>
       <td>Perform direct 2D or 3D raycasts without manual physics query parameter boilerplate:</td>
-      <td align="center"><code>L648–L669</code></td>
+      <td align="center"><code>L666–L687</code></td>
     </tr>
     <tr>
       <td><a href="#15-timers-lifecycle-sugar"><strong>15. Timers & Lifecycle Sugar</strong></a></td>
       <td># Scoped recurring timer (auto-cancels if node is destroyed):</td>
-      <td align="center"><code>L670–L689</code></td>
+      <td align="center"><code>L688–L707</code></td>
     </tr>
     <tr>
       <td><a href="#16-compile-time-context-aware-audio-macro-playsound"><strong>16. Compile-Time Context-Aware Audio Macro (`play_sound`)</strong></a></td>
       <td># 1.</td>
-      <td align="center"><code>L690–L707</code></td>
+      <td align="center"><code>L708–L725</code></td>
     </tr>
     <tr>
       <td><a href="#17-upward-ancestor-search"><strong>17. Upward Ancestor Search (`<<`)</strong></a></td>
       <td>Symmetrical with the typed scene pipeline (scene > Type), << searches upward in the scene hierarchy for an...</td>
-      <td align="center"><code>L708–L728</code></td>
+      <td align="center"><code>L726–L746</code></td>
     </tr>
     <tr>
       <td><a href="#18-fluent-groupname-dsl"><strong>18. Fluent `group(:name)` DSL</strong></a></td>
       <td>Zero-allocation stack struct (struct GroupQuery) providing clean, chainable group queries:</td>
-      <td align="center"><code>L729–L761</code></td>
+      <td align="center"><code>L747–L779</code></td>
     </tr>
     <tr>
       <td><a href="#19-asset-loading-macros-load-preload-load-preload-with-type-inference"><strong>19. Asset Loading Macros (`load`, `preload`, `load?`, `preload?`) with Type Inference</strong></a></td>
       <td>Infer return types from file extensions at compile time and pair seamlessly with the typed scene pipeline:</td>
-      <td align="center"><code>L762–L793</code></td>
+      <td align="center"><code>L780–L811</code></td>
     </tr>
     <tr>
       <td><a href="#20-customizable-onready-getters-setters"><strong>20. Customizable `onready` Getters & Setters</strong></a></td>
       <td>Developers can intercept assignments, attach signal listeners, clamp values, or perform custom caching simp...</td>
-      <td align="center"><code>L794–L819</code></td>
+      <td align="center"><code>L812–L837</code></td>
     </tr>
     <tr>
       <td><a href="#21-main-thread-execution-godotonmainthread"><strong>21. Main Thread Execution (`Godot.on_main_thread`)</strong></a></td>
       <td>Dispatches a block safely to the Godot Main Thread from background OS threads or cooperative fibers:</td>
-      <td align="center"><code>L820–L837</code></td>
+      <td align="center"><code>L838–L855</code></td>
     </tr>
     <tr>
       <td><a href="#22-authoritative-dsl-anti-patterns-no-nos-catalog"><strong>22. Authoritative DSL Anti-Patterns & No-Nos Catalog</strong></a></td>
       <td>To maintain a lean, high-signal, zero-bloat codebase, the following patterns are strictly prohibited:</td>
-      <td align="center"><code>L838–L885</code></td>
+      <td align="center"><code>L856–L909</code></td>
     </tr>
   </tbody>
 </table>
@@ -367,7 +367,25 @@ end
 
 ---
 
-## 6. Engine Lifecycle Virtual Methods
+## 6. Engine Lifecycle Virtual Methods & `godot_initialize`
+
+Use `godot_initialize` instead of raw `def initialize(pointer : Void* = Pointer(Void).null)` + `super(pointer)` when initializing defaults or subclass overrides (especially on `resource` and `gdclass` types, which do not have `_ready`):
+
+```crystal
+resource PotionDef < IngredientDef do
+  godot_initialize do
+    @is_potion = true
+    @flask_id = "test_tube" if @flask_id.empty?
+  end
+
+  # Optional parameterized overload (automatically preserves the zero-arg / Void* engine constructor):
+  godot_initialize(@flask_id : String, potency : Int32 = 10) do
+    @potency = potency
+  end
+end
+```
+
+For SceneTree nodes, Godot dispatches virtual lifecycle callbacks:
 
 ```crystal
 node GameEntity < CharacterBody2D do
@@ -878,6 +896,12 @@ To maintain a lean, high-signal, zero-bloat codebase, the following patterns are
       <td><code>nodes_in_group(...)</code>, <code>each_in_group(...)</code></td>
       <td>Procedural function soup. Lacks fluent chaining and ergonomics.</td>
       <td>Fluent <code>group(:name).each</code>, <code>group(:name).to_a</code> struct.</td>
+    </tr>
+    <tr>
+      <td><strong>Raw Pointer &amp; Bridge Mode Ternaries</strong></td>
+      <td><code>!@pointer.null? &amp;&amp; Godot::Bridge.init_done? ? T.create : T.new</code></td>
+      <td>Leaks low-level C-ABI pointer and boot flags into gameplay logic and breaks polymorphic class expressions.</td>
+      <td><code>create(spec.potion? ? PotionDef : IngredientDef)</code> inside a <code>Godot::Object</code>, <code>Klass.create(for: owner)</code> in helpers, or <code>engine_backed?</code> / <code>detached?</code>.</td>
     </tr>
   </tbody>
 </table>

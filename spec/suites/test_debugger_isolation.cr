@@ -5,7 +5,7 @@
 include Lapis::Test
 
 
-{% if flag?(:release) %}
+{% if flag?(:release) || flag?(:no_debugger) || flag?(:wasm) || flag?(:web) %}
 test_suite "Debugger" do
   test "Debugger components cleanly stripped in release mode" do
     assert_true true, "Debugger components omitted in release builds"

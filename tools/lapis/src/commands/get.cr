@@ -139,8 +139,13 @@ HELP
 
       # Download URL builder
       def self.asset_url(repo : String, tag : String?, filename : String) : String
-        if tag && !tag.empty? && tag.downcase != "latest"
-          clean_tag = tag.starts_with?("v") ? tag : "v#{tag}"
+        if tag && !tag.strip.empty? && tag.strip.downcase != "latest"
+          trimmed = tag.strip
+          clean_tag = if repo.downcase == REPO.downcase
+                        trimmed.sub(/\Av(?=\d+\.\d+)/i, "")
+                      else
+                        trimmed.starts_with?("v") ? trimmed : "v#{trimmed}"
+                      end
           "https://github.com/#{repo}/releases/download/#{clean_tag}/#{filename}"
         else
           "https://github.com/#{repo}/releases/latest/download/#{filename}"
@@ -509,10 +514,31 @@ HELP
         end
       end
 
+      def self.detect_archive_format(file : Path) : Symbol
+        lower = file.to_s.downcase
+        return :zip if lower.ends_with?(".zip") || lower.ends_with?(".tpz")
+        return :tar_gz if lower.ends_with?(".tar.gz") || lower.ends_with?(".tgz")
+
+        if File.exists?(file) && File.size(file) >= 4
+          header = Bytes.new(4)
+          bytes_read = File.open(file.to_s, "rb") { |f| f.read(header) }
+          if bytes_read >= 4 && header[0] == 0x50_u8 && header[1] == 0x4B_u8 &&
+             ((header[2] == 0x03_u8 && header[3] == 0x04_u8) || (header[2] == 0x05_u8 && header[3] == 0x06_u8))
+            return :zip
+          elsif bytes_read >= 2 && header[0] == 0x1F_u8 && header[1] == 0x8B_u8
+            return :tar_gz
+          end
+        end
+        :unknown
+      rescue
+        :unknown
+      end
+
       def self.extract_archive(file : Path, target_dir : Path) : Bool
-        if file.extension == ".zip"
+        case detect_archive_format(file)
+        when :zip
           extract_zip(file, target_dir)
-        elsif file.to_s.ends_with?(".tar.gz")
+        when :tar_gz
           extract_tar_gz(file, target_dir)
         else
           false

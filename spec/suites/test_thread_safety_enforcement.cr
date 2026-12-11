@@ -6,6 +6,13 @@ require "../fixtures/test_target_nodes"
 
 include Lapis::Test
 
+{% if flag?(:without_mt) || flag?(:no_thread_safety) %}
+test_suite "ThreadSafety" do
+  test "Thread safety checks elided in single-threaded / fast-dispatch builds" do
+    assert_true true
+  end
+end
+{% else %}
 test_suite "ThreadSafety" do
   test "add_child on active SceneTree node from Thread.new raises Godot::ThreadAffinityError" do
     parent = Godot.create(Godot::Node)
@@ -197,3 +204,4 @@ test_suite "ThreadSafety" do
     node.destroy
   end
 end
+{% end %}

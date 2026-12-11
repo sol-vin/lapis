@@ -54,4 +54,12 @@ describe "Lapis Analyze Command" do
       json_data["hardening"].should_not be_nil
     end
   end
+
+  it "audits WebAssembly compatibility with --web-check and supports --json" do
+    demo_dir = LapisSpecHelper.repo_root.join("examples/basic_demo")
+    res = LapisSpecHelper.run_lapis(["analyze", "--web-check", "-p", demo_dir.to_s, "--json"])
+    res.success?.should be_true
+    json_data = JSON.parse(res.output)
+    json_data["errors"].as_i.should eq(0)
+  end
 end

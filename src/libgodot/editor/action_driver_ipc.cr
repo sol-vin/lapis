@@ -5,7 +5,9 @@
 # TUI dashboards to control the running Godot Editor instance in real time.
 # =============================================================================
 
-require "socket"
+{% unless flag?(:wasm) %}
+  require "socket"
+{% end %}
 require "json"
 require "./action_driver"
 require "./action_driver_vision"
@@ -18,7 +20,9 @@ module Lapis
 
       getter? running : Bool = false
       getter port : Int32
-      @server : ::TCPServer? = nil
+      {% unless flag?(:wasm) %}
+        @server : ::TCPServer? = nil
+      {% end %}
       @driver : ActionDriver
 
       def initialize(@port : Int32 = DEFAULT_PORT)
@@ -30,54 +34,62 @@ module Lapis
       end
 
       def self.start_if_enabled : Void
-        # Auto-starts in editor mode unless explicitly disabled
-        if Godot.editor_hint? && ENV["GODOT_DRIVER_DISABLE"]? != "1"
-          instance.start rescue nil
-        end
+        {% unless flag?(:wasm) %}
+          # Auto-starts in editor mode unless explicitly disabled
+          if Godot.editor_hint? && ENV["GODOT_DRIVER_DISABLE"]? != "1"
+            instance.start rescue nil
+          end
+        {% end %}
       end
 
       def start : Void
-        return if @running
-        begin
-          server = ::TCPServer.new("127.0.0.1", @port)
-          @server = server
-          @running = true
-          Godot.log_debug("DriverServer", "[DriverServer] Action Driver IPC listening on 127.0.0.1:#{@port}")
+        {% unless flag?(:wasm) %}
+          return if @running
+          begin
+            server = ::TCPServer.new("127.0.0.1", @port)
+            @server = server
+            @running = true
+            Godot.log_debug("DriverServer", "[DriverServer] Action Driver IPC listening on 127.0.0.1:#{@port}")
 
-          spawn do
-            while @running
-              begin
-                if client = server.accept?
-                  spawn handle_client(client)
-                else
-                  break
+            spawn do
+              while @running
+                begin
+                  if client = server.accept?
+                    spawn handle_client(client)
+                  else
+                    break
+                  end
+                rescue
+                  break unless @running
                 end
-              rescue
-                break unless @running
               end
             end
+          rescue ex
+            Godot.log_debug("DriverServer", "[DriverServer] Notice: could not bind IPC socket on port #{@port}: #{ex.message}")
           end
-        rescue ex
-          Godot.log_debug("DriverServer", "[DriverServer] Notice: could not bind IPC socket on port #{@port}: #{ex.message}")
-        end
+        {% end %}
       end
 
       def stop : Void
         @running = false
-        @server.try(&.close) rescue nil
-        @server = nil
+        {% unless flag?(:wasm) %}
+          @server.try(&.close) rescue nil
+          @server = nil
+        {% end %}
       end
 
-      private def handle_client(client : ::TCPSocket) : Void
-        while line = client.gets
-          break if line.empty?
-          response = dispatch_command(line.strip)
-          client.puts(response)
-          client.flush
+      {% unless flag?(:wasm) %}
+        private def handle_client(client : ::TCPSocket) : Void
+          while line = client.gets
+            break if line.empty?
+            response = dispatch_command(line.strip)
+            client.puts(response)
+            client.flush
+          end
+        ensure
+          client.close rescue nil
         end
-      ensure
-        client.close rescue nil
-      end
+      {% end %}
 
       private def dispatch_command(raw_json : String) : String
         data = ::JSON.parse(raw_json) rescue nil

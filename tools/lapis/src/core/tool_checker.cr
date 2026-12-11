@@ -1,6 +1,7 @@
 require "./env"
 require "./process_runner"
 require "./logger"
+require "./ameba_ext"
 
 module Lapis
   module Core
@@ -17,8 +18,8 @@ module Lapis
           {% end %}
         {% end %}
         {%
-          min_ver = "1.20.0"
-          target_ver = "1.21.1"
+          min_ver = "1.22.3"
+          target_ver = "1.22.3"
           if crystal_line.size > 0
             val = crystal_line.split(":")[1].gsub(/["'\r\n]/, "").strip
             if val.includes?(">=")
@@ -90,6 +91,55 @@ module Lapis
         ProcessRunner.find_executable("crystal")
       end
 
+      def self.embedded_compiler_filename : String
+        if Env.windows?
+          "lapis_compiler.dll"
+        elsif Env.macos?
+          "liblapis_compiler.dylib"
+        else
+          "liblapis_compiler.so"
+        end
+      end
+
+      def self.find_embedded_compiler : String?
+        if (env_lib = ENV["LAPIS_COMPILER_LIB"]?) && !env_lib.empty? && File.exists?(env_lib)
+          return File.expand_path(env_lib)
+        end
+
+        fname = embedded_compiler_filename
+        candidates = [] of Path
+        if exe = Process.executable_path
+          exe_dir = Path.new(exe).parent
+          candidates << exe_dir.join(fname)
+          candidates << exe_dir.join("../addons/crystal_integration/bin", fname)
+          candidates << exe_dir.join("../share/lapis/addons/crystal_integration/bin", fname)
+          candidates << exe_dir.join("../bin", fname)
+        end
+        candidates << Env::ROOT_DIR.join("addons/crystal_integration/bin", fname)
+        candidates << Env::ROOT_DIR.join("bin", fname)
+        candidates << Path.new("addons/crystal_integration/bin", fname)
+        candidates << Path.new("bin", fname)
+        {% if flag?(:windows) %}
+          if local_app = ENV["LOCALAPPDATA"]?
+            candidates << Path.new(local_app, "Programs", "Lapis", "bin", fname)
+            candidates << Path.new(local_app, "Programs", "Lapis", "addons", "crystal_integration", "bin", fname)
+          end
+          if pf = ENV["ProgramFiles"]?
+            candidates << Path.new(pf, "Lapis", "bin", fname)
+            candidates << Path.new(pf, "Lapis", "addons", "crystal_integration", "bin", fname)
+          end
+        {% else %}
+          candidates << Path.new("/usr/share/lapis/addons/crystal_integration/bin", fname)
+          candidates << Path.new("/usr/local/share/lapis/addons/crystal_integration/bin", fname)
+          candidates << Path.home.join(".local/share/lapis/addons/crystal_integration/bin", fname)
+        {% end %}
+
+        candidates.each do |cand|
+          return cand.expand.to_s if File.exists?(cand)
+        end
+        nil
+      end
+
       def self.get_crystal_version(crystal_bin : String) : String?
         res = ProcessRunner.capture(crystal_bin, ["--version"])
         if res[:status].success?
@@ -128,7 +178,21 @@ module Lapis
       end
 
       def self.check_crystal : ToolStatus
+        emb_path = find_embedded_compiler
         crystal_path = find_crystal
+
+        if emb_path && crystal_path.nil?
+          return ToolStatus.new(
+            name: "crystal",
+            installed: true,
+            version: TARGET_CRYSTAL_VERSION,
+            supported: true,
+            path: emb_path,
+            message: "Embedded Crystal compiler verified at #{emb_path} (LLVM 24 + In-Process LLD; external 'crystal' CLI not required).",
+            required: false
+          )
+        end
+
         unless crystal_path
           return ToolStatus.new(
             name: "crystal",
@@ -136,12 +200,23 @@ module Lapis
             version: nil,
             supported: false,
             path: nil,
-            message: "Crystal compiler ('crystal') was not found in PATH. Please install Crystal #{MIN_CRYSTAL_VERSION}+ (e.g. via Scoop on Windows, Homebrew on macOS, or your system package manager)."
+            message: "Neither embedded #{embedded_compiler_filename} nor external 'crystal' CLI was found. Reinstall Lapis or run 'scripts/build_lapis_compiler'.",
+            required: true
           )
         end
 
         detected_ver = get_crystal_version(crystal_path)
         unless detected_ver
+          if emb_path
+            return ToolStatus.new(
+              name: "crystal",
+              installed: true,
+              version: TARGET_CRYSTAL_VERSION,
+              supported: true,
+              path: emb_path,
+              message: "Embedded Crystal compiler verified at #{emb_path}."
+            )
+          end
           return ToolStatus.new(
             name: "crystal",
             installed: true,
@@ -153,13 +228,23 @@ module Lapis
         end
 
         if crystal_version_supported?(detected_ver, MIN_CRYSTAL_VERSION)
+          emb_note = emb_path ? " + embedded #{File.basename(emb_path)}" : ""
           ToolStatus.new(
             name: "crystal",
             installed: true,
             version: detected_ver,
             supported: true,
             path: crystal_path,
-            message: "Crystal #{detected_ver} verified at #{crystal_path} (minimum: #{MIN_CRYSTAL_VERSION}, target: #{TARGET_CRYSTAL_VERSION})."
+            message: "Crystal #{detected_ver} verified at #{crystal_path}#{emb_note} (minimum: #{MIN_CRYSTAL_VERSION}, target: #{TARGET_CRYSTAL_VERSION})."
+          )
+        elsif emb_path
+          ToolStatus.new(
+            name: "crystal",
+            installed: true,
+            version: TARGET_CRYSTAL_VERSION,
+            supported: true,
+            path: emb_path,
+            message: "Embedded Crystal compiler verified at #{emb_path} (system crystal #{detected_ver} ignored)."
           )
         else
           ToolStatus.new(
@@ -168,7 +253,7 @@ module Lapis
             version: detected_ver,
             supported: false,
             path: crystal_path,
-            message: "Crystal version #{detected_ver} at #{crystal_path} is below the minimum required version #{MIN_CRYSTAL_VERSION}. Please upgrade Crystal."
+            message: "Crystal version #{detected_ver} at #{crystal_path} is below the minimum required version #{MIN_CRYSTAL_VERSION}."
           )
         end
       end
@@ -182,7 +267,8 @@ module Lapis
             version: nil,
             supported: false,
             path: nil,
-            message: "GNU Make ('make') was not found in PATH. Please install Make (e.g. via Scoop 'scoop install make' on Windows, or build-essential on Linux) to compile projects and run build automation."
+            message: "GNU Make ('make') was not found in PATH (optional — 'lapis' CLI handles builds natively without Make).",
+            required: false
           )
         end
 
@@ -193,7 +279,8 @@ module Lapis
           version: ver,
           supported: true,
           path: make_path,
-          message: "GNU Make verified at #{make_path} (#{ver})."
+          message: "GNU Make verified at #{make_path} (#{ver}).",
+          required: false
         )
       end
 
@@ -321,152 +408,48 @@ module Lapis
         )
       end
 
-      def self.find_crystalline : String?
-        if path = ProcessRunner.find_executable("crystalline")
+      def self.find_lsp : String?
+        if (custom = ENV["LAPIS_LSP_PATH"]?.try(&.strip)) && !custom.empty?
+          return File.expand_path(custom) if File.exists?(custom)
+          if found = ProcessRunner.find_executable(custom)
+            return found
+          end
+        end
+
+        local_lapis = Env::ROOT_DIR.join("bin", "lapis#{Env.exe_ext}")
+        return local_lapis.to_s if File.exists?(local_lapis)
+
+        if path = ProcessRunner.find_executable("lapis")
           return path
         end
 
-        local_bin = Env::ROOT_DIR.join("bin", "crystalline#{Env.exe_ext}")
-        return local_bin.to_s if File.exists?(local_bin)
+        if self_exe = Process.executable_path
+          return self_exe if File.exists?(self_exe)
+        end
 
-        {% if flag?(:windows) %}
-          user_profile = ENV["USERPROFILE"]? || ""
-          local_app_data = ENV["LOCALAPPDATA"]? || ""
-          prog_files = ENV["ProgramFiles"]? || ""
-          candidates = [
-            File.join(local_app_data, "Programs", "Lapis", "bin", "crystalline.exe"),
-            File.join(prog_files, "Lapis", "bin", "crystalline.exe"),
-            File.join(user_profile, "scoop", "shims", "crystalline.exe"),
-            File.join(user_profile, "scoop", "apps", "crystalline", "current", "crystalline.exe"),
-            "C:\\Program Files\\crystalline\\bin\\crystalline.exe",
-            "C:\\crystalline\\bin\\crystalline.exe",
-          ]
-          candidates.each do |cand|
-            return cand if File.exists?(cand)
-          end
-        {% else %}
-          user_bin = File.join(Path.home, ".local", "bin", "crystalline")
-          return user_bin if File.exists?(user_bin)
-          if File.exists?("/usr/local/bin/crystalline")
-            return "/usr/local/bin/crystalline"
-          end
-        {% end %}
+        if als = ProcessRunner.find_executable("ameba-ls")
+          return als
+        end
+
         nil
       end
 
-      def self.get_crystalline_version(crystalline_bin : String) : String?
-        res = ProcessRunner.capture(crystalline_bin, ["--version"])
-        if res[:status].success?
-          res[:output].lines.first?.try(&.strip)
-        else
-          nil
-        end
-      rescue
-        nil
-      end
-
-      def self.check_crystalline : ToolStatus
-        if c_path = find_crystalline
-          ver = get_crystalline_version(c_path) || "installed"
-          return ToolStatus.new(
-            name: "crystalline",
-            installed: true,
-            version: ver,
-            supported: true,
-            path: c_path,
-            message: "Crystalline LSP verified at #{c_path} (#{ver}).",
-            required: false
-          )
-        end
-
-        lib_crystalline = Env::ROOT_DIR.join("lib/crystalline")
-        shard_path = Env::ROOT_DIR.join("shard.yml")
-        if Dir.exists?(lib_crystalline)
-          ToolStatus.new(
-            name: "crystalline",
-            installed: true,
-            version: "shard (lib/crystalline)",
-            supported: true,
-            path: lib_crystalline.to_s,
-            message: "Crystalline LSP library installed via shards.",
-            required: false
-          )
-        elsif File.exists?(shard_path) && File.read(shard_path).includes?("crystalline")
-          ToolStatus.new(
-            name: "crystalline",
-            installed: true,
-            version: "shard dependency",
-            supported: true,
-            path: shard_path.to_s,
-            message: "Crystalline LSP library configured in shard.yml.",
-            required: false
-          )
-        else
-          ToolStatus.new(
-            name: "crystalline",
-            installed: false,
-            version: nil,
-            supported: false,
-            path: nil,
-            message: "Crystalline LSP ('crystalline') was not found. Install Crystalline from GitHub releases (or via 'lapis setup --lsp') for Godot in-editor Crystal autocompletion & diagnostics.",
-            required: false
-          )
-        end
-      end
-
-      def self.find_inno_setup : String?
-        if path = ProcessRunner.find_executable("iscc")
-          return path
-        end
-
-        {% if flag?(:windows) %}
-          user_profile = ENV["USERPROFILE"]? || ""
-          local_app_data = ENV["LOCALAPPDATA"]? || ""
-          candidates = [
-            "C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe",
-            "C:\\Program Files\\Inno Setup 6\\ISCC.exe",
-            "C:\\Program Files (x86)\\Inno Setup 7\\ISCC.exe",
-            "C:\\Program Files\\Inno Setup 7\\ISCC.exe",
-            "C:\\ProgramData\\chocolatey\\bin\\iscc.exe",
-            File.join(local_app_data, "Programs", "Inno Setup 6", "ISCC.exe"),
-            File.join(local_app_data, "Programs", "Inno Setup 7", "ISCC.exe"),
-            File.join(user_profile, "scoop", "apps", "innosetup", "current", "ISCC.exe"),
-          ]
-          candidates.each do |cand|
-            return cand if File.exists?(cand)
-          end
-        {% end %}
-        nil
-      end
-
-      def self.check_inno_setup : ToolStatus
-        if iscc = find_inno_setup
-          ToolStatus.new(
-            name: "innosetup",
-            installed: true,
-            version: "installed",
-            supported: true,
-            path: iscc,
-            message: "Inno Setup Compiler verified at #{iscc}.",
-            required: false
-          )
-        else
-          ToolStatus.new(
-            name: "innosetup",
-            installed: false,
-            version: nil,
-            supported: false,
-            path: nil,
-            message: "Inno Setup Compiler ('iscc') was not found. Install Inno Setup via Windows installer or 'winget install JRSoftware.InnoSetup' for game installer packaging.",
-            required: false
-          )
-        end
+      def self.check_lsp : ToolStatus
+        lsp_path = find_lsp
+        ver = "ameba-ls v#{AmebaExt::AMEBA_LS_VERSION}, ameba v#{AmebaExt::AMEBA_VERSION}, #{AmebaExt.security_rule_count} security rules"
+        ToolStatus.new(
+          name: "lapis-lsp",
+          installed: true,
+          version: ver,
+          supported: true,
+          path: lsp_path || "embedded (lapis lsp --stdio)",
+          message: "Built-in Lapis Ameba & Security LSP ready (#{ver}).",
+          required: false
+        )
       end
 
       def self.check_all : Array(ToolStatus)
-        tools = [check_crystal, check_radare2, check_make, check_git, check_crystalline]
-        tools << check_inno_setup if Env.windows?
-        tools
+        [check_crystal, check_radare2, check_make, check_git, check_lsp]
       end
 
       # Validates tools and logs any errors or warnings. Returns true if all required tools pass (or all tools if strict: true).

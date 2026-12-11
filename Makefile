@@ -102,19 +102,43 @@ PLUGIN_DLL       = $(PLUGIN_LIB)
 GAME_DLL         = $(GAME_LIB)
 LIBGODOT_DLL     = $(LIBGODOT_LIB)
 
-.PHONY: all lapis install uninstall bridge plugin test_project test_standalone package_installer package-installer windows_installer windows-installer installer package_tests package-tests package_lapis package-lapis package_deb package-deb package_template package-template package_template_addon package-template-addon package_examples package-examples package_addon package-addon package_all package-all package_release package-release package_perf package-perf package_benchmarks package-benchmarks benchmarks benchmarks_run benchmarks-run package_game package-game package_source package-source new_addon new-addon new_example new-example setup_dev setup-dev run_editor run-editor run_test run-test run_ci_local run-ci-local ci-local ci export_templates export-templates recompile_addons recompile-addons verify_editor verify-editor test_wsl test-wsl report_android report-android examples examples_exe template template_addon perf perf_standalone perf_run perf_editor game_dll game_exe android package_android generate dump_api project_bindings deps addons sync engine spec spec_cli spec-cli test_cli test-cli test tests debug debug_editor debug-editor decompile analyze audit docs run editor clean help
+.PHONY: all lapis install uninstall bridge plugin test_project test_standalone package_installer package-installer windows_installer windows-installer installer package_tests package-tests package_lapis package-lapis package_deb package-deb package_template package-template package_template_addon package-template-addon package_examples package-examples package_addon package-addon package_all package-all package_release package-release package_perf package-perf package_benchmarks package-benchmarks benchmarks benchmarks_run benchmarks-run package_game package-game package_web package-web package_source package-source new_addon new-addon new_example new-example setup_dev setup-dev setup_web setup-web run_editor run-editor run_test run-test run_ci_local run-ci-local ci-local ci ci_wasm ci-wasm test_web test-web wasm web game_web game-web template_web template-web template_addon_web template-addon-web examples_web examples-web perf_web perf-web export_templates export-templates recompile_addons recompile-addons verify_editor verify-editor test_wsl test-wsl report_android report-android examples examples_exe template template_addon perf perf_standalone perf_run perf_editor game_dll game_exe android package_android generate dump_api project_bindings deps addons sync engine spec spec_cli spec-cli test_cli test-cli test tests debug debug_editor debug-editor decompile analyze audit lint security docs run editor clean help
 
 # Compile Lapis CLI toolchain if not present or source changed
-$(LAPIS): $(wildcard tools/lapis/src/**/*.cr) $(wildcard tools/lapis/src/*.cr) $(wildcard tools/lapis/*.yml) $(wildcard src/*.cr) $(wildcard src/lapis/*.cr) $(wildcard src/lapis/**/*.cr) $(wildcard src/libgodot/*.cr) $(wildcard src/libgodot/**/*.cr) $(wildcard src/editor/*.cr) $(wildcard src/editor/**/*.cr) $(wildcard src/bridge/*) $(wildcard template/*) $(wildcard template/**/*) $(wildcard template-addon/*) $(wildcard template-addon/**/*) $(wildcard addons/crystal_integration/*) $(wildcard addons/crystal_integration/*/*) shard.yml godot-version.yml
+$(LAPIS): $(wildcard tools/lapis/src/**/*.cr) $(wildcard tools/lapis/src/*.cr) $(wildcard tools/lapis/*.yml) $(wildcard tools/installer/*.cr) $(wildcard src/*.cr) $(wildcard src/lapis/*.cr) $(wildcard src/lapis/**/*.cr) $(wildcard src/libgodot/*.cr) $(wildcard src/libgodot/**/*.cr) $(wildcard src/editor/*.cr) $(wildcard src/editor/**/*.cr) $(wildcard src/bridge/*) $(wildcard template/*) $(wildcard template/**/*) $(wildcard template-addon/*) $(wildcard template-addon/**/*) $(wildcard addons/crystal_integration/*) $(wildcard addons/crystal_integration/*/*) shard.yml godot-version.yml
 	@echo "[Lapis] Compiling Lapis toolchain $(LAPIS)..."
 	@git config core.hooksPath .githooks || true
 	@shards update --skip-postinstall || shards install --skip-postinstall || true
 	@(cd tools/lapis && (shards update --skip-postinstall || shards install --skip-postinstall)) || true
 ifeq ($(PLATFORM),windows)
+	@mkdir -p $(BIN_DIR)
+	@$(CRYSTAL) build --release --static tools/installer/lapis_installer_stub.cr -o $(BIN_DIR)/lapis_installer_stub.exe
 	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --static tools/lapis/src/lapis.cr -o $(LAPIS)
+else ifeq ($(PLATFORM),macos)
+	@mkdir -p $(BIN_DIR)
+	@rm -f $(LAPIS).tmp $(LAPIS)
+	@GC_PFX=$$(brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc); \
+	if [ -f "$$GC_PFX/lib/libgc.1.dylib" ]; then \
+		cp -L "$$GC_PFX/lib/libgc.1.dylib" $(BIN_DIR)/libgc.1.dylib; \
+		chmod 755 $(BIN_DIR)/libgc.1.dylib; \
+		install_name_tool -id "@rpath/libgc.1.dylib" $(BIN_DIR)/libgc.1.dylib 2>/dev/null || true; \
+		codesign --force --sign - $(BIN_DIR)/libgc.1.dylib 2>/dev/null || true; \
+		cp -f $(BIN_DIR)/libgc.1.dylib $(BIN_DIR)/libgc.dylib; \
+	fi
+	@$(CRYSTAL) build $(CRYSTAL_FLAGS) --link-flags "-Wl,-headerpad_max_install_names -L$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib -Wl,-rpath,@executable_path -Wl,-rpath,@executable_path/addons/crystal_integration/bin -Wl,-rpath,@executable_path/../addons/crystal_integration/bin -Wl,-rpath,$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib" tools/lapis/src/lapis.cr -o $(LAPIS).tmp
+	@for gcp in $$(otool -L $(LAPIS).tmp | awk '/libgc\..*\.dylib/ {print $$1}'); do install_name_tool -change "$$gcp" "@rpath/libgc.1.dylib" $(LAPIS).tmp 2>/dev/null || true; done
+	@codesign --force --sign - $(LAPIS).tmp 2>/dev/null || true
+	@chmod +x $(LAPIS).tmp
+	@if ! ./$(LAPIS).tmp --version >/dev/null 2>&1; then \
+		rm -f $(LAPIS).tmp; \
+		$(CRYSTAL) build $(CRYSTAL_FLAGS) --link-flags "-L$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib -Wl,-rpath,@executable_path -Wl,-rpath,@executable_path/addons/crystal_integration/bin -Wl,-rpath,@executable_path/../addons/crystal_integration/bin -Wl,-rpath,$(shell brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)/lib" tools/lapis/src/lapis.cr -o $(LAPIS).tmp; \
+		chmod +x $(LAPIS).tmp; \
+	fi
+	@mv -f $(LAPIS).tmp $(LAPIS)
 else
-	@$(CRYSTAL) build $(CRYSTAL_FLAGS) tools/lapis/src/lapis.cr -o $(LAPIS)
+	@$(CRYSTAL) build --link-flags "-Wl,-rpath,\$$ORIGIN -Wl,-rpath,\$$ORIGIN/../share/lapis/addons/crystal_integration/bin -Wl,-rpath,\$$ORIGIN/../lib/lapis" $(CRYSTAL_FLAGS) tools/lapis/src/lapis.cr -o $(LAPIS)
 endif
+	@$(if $(filter 1,$(SKIP_AUTO_INSTALL)),,LAPIS_NO_AUTO_SYNC=1 ./$(LAPIS) install --sync-existing || true)
 
 lapis: $(LAPIS)
 
@@ -208,6 +232,88 @@ perf_standalone: dirs deps bridge addons
 	@echo [Performance] Building standalone performance benchmark executable...
 	$(MAKE) -C performance standalone RELEASE=$(RELEASE)
 
+# Provision WebAssembly toolchain & Godot web_dlink export templates
+setup_web setup-web: $(LAPIS)
+	@echo [SetupWeb] Provisioning WebAssembly runtime archives and Godot web_dlink templates...
+	@$(LAPIS) setup web $(if $(VERSION),-v "$(VERSION)",) $(if $(filter 1,$(FORCE)),-f,)
+
+# Cross-compile root Lapis project into a Godot 4.8 SIDE_MODULE=2 game.wasm
+game_web game-web: $(LAPIS)
+	@echo [Web] Cross-compiling root Lapis project to WebAssembly...
+	@$(LAPIS) build web -p . $(if $(filter 1,$(RELEASE)),-r,) $(if $(filter 1,$(FORCE)),-F,) $(if $(filter 1,$(THREADS)),--threads,)
+
+# Cross-compile starter game template to WebAssembly
+template_web template-web: $(LAPIS)
+	@echo [Template:Web] Cross-compiling template project to WebAssembly...
+	$(MAKE) -C template web RELEASE=$(or $(RELEASE),1) FORCE=$(FORCE)
+
+# Cross-compile standalone addon template to WebAssembly
+template_addon_web template-addon-web: $(LAPIS)
+	@echo [TemplateAddon:Web] Cross-compiling template-addon project to WebAssembly...
+	$(MAKE) -C template-addon web RELEASE=$(or $(RELEASE),1) FORCE=$(FORCE)
+
+# Cross-compile all showcase examples in examples/ to WebAssembly
+examples_web examples-web: $(LAPIS)
+	@echo [Examples:Web] Cross-compiling all projects in $(EXAMPLES_DIR) to WebAssembly...
+	@$(LAPIS) build examples --web $(if $(filter 1,$(RELEASE)),-r,-r) $(if $(filter 1,$(FORCE)),-F,)
+
+# Cross-compile performance stress suite to WebAssembly
+perf_web perf-web: $(LAPIS)
+	@echo [Performance:Web] Cross-compiling performance suite to WebAssembly...
+	$(MAKE) -C performance web RELEASE=$(or $(RELEASE),1) FORCE=$(FORCE)
+
+# Build WebAssembly side modules across Lapis, template, template-addon, examples, and performance
+wasm web: game_web template_web template_addon_web examples_web perf_web
+	@echo [Web] All Lapis WebAssembly (wasm32) targets compiled successfully!
+
+# Package playable HTML5 / WebAssembly distribution bundle
+package_web package-web: $(LAPIS)
+	@echo [Package:Web] Packaging HTML5 / WebAssembly distribution...
+	@$(LAPIS) package web -p "$(or $(PROJECT),template)" $(if $(NAME),-n "$(NAME)",) $(if $(filter 0,$(RELEASE)),,-r) $(if $(or $(TARGET_DIR),$(EXPORT_DIR)),-t "$(or $(TARGET_DIR),$(EXPORT_DIR))",) $(if $(or $(OUTPUT),$(ZIP_NAME)),-o "$(or $(OUTPUT),$(ZIP_NAME))",) $(if $(filter 1,$(FORCE)),-f,) $(if $(filter 1,$(THREADS)),--threads,)
+
+# Run end-to-end WebAssembly compatibility audit, builds, and binary verification
+ci_wasm ci-wasm test_web test-web: $(LAPIS)
+	@echo [CI:WASM] Auditing Web compatibility across templates, examples, and performance...
+	@$(LAPIS) analyze --web-check -p template
+	@$(LAPIS) analyze --web-check -p template-addon
+	@$(LAPIS) analyze --web-check -p examples/basic_demo
+	@$(LAPIS) analyze --web-check -p examples/crshader_demo
+	@$(LAPIS) analyze --web-check -p examples/multiplayer_demo
+	@$(LAPIS) analyze --web-check -p performance
+	@$(MAKE) wasm RELEASE=$(or $(RELEASE),1) FORCE=$(FORCE)
+	@echo [CI:WASM] All WebAssembly audits and SIDE_MODULE=2 builds passed!
+
+# Provision Android SDK/NDK, Bionic static archives, debug keystore, and Godot Android templates
+setup_android setup-android: $(LAPIS)
+	@echo [SetupAndroid] Provisioning Android toolchain, runtime archives, and Godot Android templates...
+	@$(LAPIS) setup android $(if $(VERSION),-v "$(VERSION)",) $(if $(filter 1,$(FORCE)),-f,)
+
+# Cross-compile Android ELF shared libraries (arm64-v8a & x86_64, 16KB page-aligned) across templates & examples
+android game_android game-android: $(LAPIS)
+	@echo [Android] Cross-compiling Lapis projects to Android ELF (16KB page-aligned)...
+	@$(LAPIS) build android -p template --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-F,)
+	@$(LAPIS) build android -p template-addon --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-F,)
+	@$(LAPIS) build examples --android --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-F,)
+	@$(LAPIS) build android -p performance --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-F,)
+	@echo [Android] All Lapis Android ELF targets compiled & verified!
+
+# Package signed, 16KB page-aligned Android APK or AAB
+package_android package-android: $(LAPIS)
+	@echo [Package:Android] Packaging signed Android distribution...
+	@$(LAPIS) package android -p "$(or $(PROJECT),template)" --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(NAME),-n "$(NAME)",) $(if $(filter 0,$(RELEASE)),,-r) $(if $(or $(TARGET_DIR),$(EXPORT_DIR)),-t "$(or $(TARGET_DIR),$(EXPORT_DIR))",) $(if $(or $(OUTPUT),$(APK_NAME)),-o "$(or $(OUTPUT),$(APK_NAME))",) $(if $(filter 1,$(FORCE)),-f,) $(if $(filter 1,$(AAB)),--aab,)
+
+# Run end-to-end Android compatibility audit, ELF builds, APK packaging, and verification
+ci_android ci-android report_android report-android: $(LAPIS)
+	@echo [CI:Android] Auditing Android compatibility across templates, examples, and performance...
+	@$(LAPIS) analyze --android-check -p template
+	@$(LAPIS) analyze --android-check -p template-addon
+	@$(LAPIS) analyze --android-check -p examples/basic_demo
+	@$(LAPIS) analyze --android-check -p examples/crshader_demo
+	@$(LAPIS) analyze --android-check -p examples/multiplayer_demo
+	@$(LAPIS) analyze --android-check -p performance
+	@$(MAKE) android RELEASE=$(or $(RELEASE),1) FORCE=$(FORCE)
+	@echo [CI:Android] All Android audits and 16KB ELF builds passed!
+
 # Package standalone test suite into tests-<platform>.zip
 package_tests package-tests: test_standalone
 	@echo [Package] Packaging standalone test suite...
@@ -253,7 +359,7 @@ else
 	@$(LAPIS) package deb $(if $(TARGET_DIR),-t "$(TARGET_DIR)",) $(if $(or $(DEB_NAME),$(OUTPUT)),-o "$(or $(DEB_NAME),$(OUTPUT))",) $(if $(VERSION),-v "$(VERSION)",) $(if $(ARCH),-a "$(ARCH)",)
 endif
 
-# Package Windows Inno Setup installer executable (.exe)
+# Package standalone Windows GUI installer executable (.exe)
 package_installer package-installer windows_installer windows-installer installer: $(LAPIS)
 ifneq ($(PLATFORM),windows)
 	@echo "Error: Windows installer (.exe) can only be built on Windows (current platform: $(PLATFORM))."
@@ -449,6 +555,13 @@ decompile:
 analyze audit:
 	@$(LAPIS) analyze $(if $(BIN),$(BIN),bin/game.$(SO_EXT)) $(if $(filter 1,$(JSON)),--json,) $(if $(filter 1,$(BUDGET)),--budget-check,) $(if $(filter 1,$(QUICK)),--quick,) $(if $(OUTPUT),-o "$(OUTPUT)",)
 
+# Built-in Crystal static linting & Ameba-Security vulnerability auditing
+lint: $(LAPIS)
+	@$(LAPIS) lint $(ARGS)
+
+security: $(LAPIS)
+	@$(LAPIS) lint --security $(ARGS)
+
 # Recompile all Crystal addons found across a project
 recompile_addons recompile-addons:
 	@$(LAPIS) build addons $(if $(filter 1,$(RELEASE)),--release,)
@@ -472,6 +585,9 @@ help:
 	@echo     make template_addon         Compile addon starter template: template-addon/
 	@echo     make perf                   Compile performance stress benchmark: performance/
 	@echo     make game_dll               Compile and synchronize game.dll across all targets
+	@echo     make wasm                   Cross-compile WASM side modules across Lapis, templates, examples, perf
+	@echo     make package-web            Package playable HTML5 / WebAssembly bundle [PROJECT=template]
+	@echo     make ci-wasm                Run Web compatibility audit and build all WASM targets
 	@echo     make deps                   Verify and copy runtime DLLs: gc, iconv, pcre2, libgodot
 	@echo     make sync                   Synchronize binaries and addons across consumer projects
 	@echo     make clean                  Remove compiled game and bridge binaries
@@ -486,7 +602,7 @@ help:
 	@echo     make package-game           Package playable game [PROJECT=.] [RELEASE=1] [FORCE=1]
 	@echo     make package-source         Package portable source zip [PROJECT=.] [OUTPUT=...] [TARGET_DIR=...]
 	@echo     make package-release        Package all release archives into bin/release_dist/
-	@echo     make package-installer      Package Windows Inno Setup installer executable .exe
+	@echo     make package-installer      Package standalone Windows GUI installer executable .exe
 	@echo     make package-deb            Package Lapis Debian package .deb
 	@echo     make package-tests          Package standalone test runner into tests-^<platform^>.zip
 	@echo     make package-template       Package starter template into template-project.zip

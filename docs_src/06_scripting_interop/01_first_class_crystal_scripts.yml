@@ -1,7 +1,7 @@
 id: "A_FIRST_CLASS_CRYSTAL_SCRIPTS"
 parent_module: "Lapis::Docs::F_SCRIPTING_AND_INTEROPERABILITY"
 title: "First-Class Crystal Scripts in Godot Editor"
-summary: "Writing .cr files directly inside Godot Script Editor with native syntax highlighting and Crystalline LSP."
+summary: "Writing .cr files directly inside Godot Script Editor with native syntax highlighting, ClassDB completion, and live Lapis LSP diagnostics."
 overview: |
   Comprehensive guide to Lapis's first-class scripting engine, enabling developers to write,
   attach, and edit `.cr` scripts inside the Godot Editor exactly like GDScript or C#.
@@ -19,7 +19,7 @@ sections:
       - "Full ScriptLanguage registration in Godot Engine"
       - "Create .cr files from the standard Godot Attach Script dialog"
       - "Pure Crystal syntax highlighter embedded in the Script Editor"
-      - "Crystalline LSP code completion proposals and documentation hover"
+      - "Built-in Lapis DSL/ClassDB code completion and live Ameba & Security LSP diagnostics"
 
   - id: "topic_01_attaching_scripts"
     title: "Attaching .cr Scripts to Nodes"

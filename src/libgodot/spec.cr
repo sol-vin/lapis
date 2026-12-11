@@ -446,9 +446,9 @@ module Lapis
         end
 
         env = {
-          "CRYSTAL_TOOL_TEST"     => "1",
-          "GODOT_RUN_TOOL_TESTS"  => "1",
-          "GODOT_HEADLESS"        => "1",
+          "CRYSTAL_TOOL_TEST"    => "1",
+          "GODOT_RUN_TOOL_TESTS" => "1",
+          "GODOT_HEADLESS"       => "1",
         }
         args = ["--headless", "--audio-driver", "Dummy", "--rendering-driver", "opengl3", "--editor", "--path", project, "--quit-after", quit_frames.to_s]
         out_file = File.tempfile("tool_stdout")
@@ -498,8 +498,8 @@ module Lapis
         end
 
         env = {
-          "GODOT_TEST_AUTORUN"    => "1",
-          "GODOT_HEADLESS"        => "1",
+          "GODOT_TEST_AUTORUN" => "1",
+          "GODOT_HEADLESS"     => "1",
         }
         args = ["--headless", "--audio-driver", "Dummy", "--rendering-driver", "opengl3", "--path", project, "--quit-after", quit_frames.to_s, "--", "--autorun"]
         args << "--filter=#{filter}" if filter
@@ -552,7 +552,7 @@ module Lapis
           "GODOT_HEADLESS"              => "1",
         }
         quit_frames = (cycles * 15000) + 15000
-        args = ["--headless", "--audio-driver", "Dummy", "--rendering-driver", "opengl3", "--editor", "--path", project, "--quit-after", quit_frames.to_s]
+        args = ["--headless", "--max-fps", "60", "--audio-driver", "Dummy", "--rendering-driver", "opengl3", "--editor", "--path", project, "--quit-after", quit_frames.to_s]
         out_file = File.tempfile("reload_stdout")
         err_file = File.tempfile("reload_stderr")
         begin
@@ -683,7 +683,7 @@ module Lapis
         prop_name : String,
         prop_type : String = "Int32",
         default_val : String = "42",
-        project : String = "."
+        project : String = ".",
       ) : DriverResult
         unless File.exists?(node_file)
           return DriverResult.new(success: false, output: "Node file not found: #{node_file}", exit_code: -1)

@@ -4,6 +4,9 @@
 # A compiled GDExtension EditorPlugin registered directly in Godot's ClassDB.
 # Acts as the native backend for the Crystal integration addon, handling
 require "file_utils"
+{% if flag?(:android) %}
+  require "compress/zip"
+{% end %}
 require "./script"
 require "./editor_script_creation"
 require "./editor/action_driver"
@@ -12,6 +15,9 @@ require "./editor/action_driver_ipc"
 require "./editor/state_preserver"
 require "./editor/async_command_runner"
 require "./editor/toolchain"
+require "../editor/compile_progress_dialog"
+require "./editor/compile_progress_controller"
+require "./editor/export_plugin"
 
 module Lapis
   include Godot
@@ -41,6 +47,7 @@ module Lapis
     @@main_screen_dock_hooked : Bool = false
     @@cached_icon_texture : Texture2D? = nil
     @@debugger_plugin : EditorDebuggerPlugin? = nil
+    @@export_plugin : EditorExportPlugin? = nil
     @@editor_start_time : ::Time = ::Time.local
     @@file_last_disk_mtime : Hash(String, ::Time) = Hash(String, ::Time).new
     @@building : Bool = false
@@ -49,11 +56,23 @@ module Lapis
     @@setting_up_editor : Bool = false
     @@setting_up_panel : Bool = false
     @@fresh_test_frames : Int32 = 0
+    enum PostBuildAction
+      None
+      ReloadExtensions
+      PlayMainScene
+      PlayCurrentScene
+    end
+
+    @@requested_play_mode : Symbol = :main
+    @@run_bar_hooked : Bool = false
+    @@run_bar_interceptor : Godot::Node? = nil
+    @@run_bar_interceptor_script : Godot::GDScript? = nil
+    @@hooked_run_bar_buttons : Array(Godot::Node) = [] of Godot::Node
     class_property on_cleanup : Proc(Void)? = nil
     class_property on_poll : Proc(Void)? = nil
 
     def self.building? : Bool
-      @@building
+      @@building || Lapis::CompileProgressController.instance.active?
     end
 
     def self.reload_pending? : Bool
@@ -64,8 +83,7 @@ module Lapis
       @@reload_pending = val
     end
 
-    def initialize(pointer : Void* = Pointer(Void).null)
-      super(pointer)
+    godot_initialize do
       @@instance = self
     end
 
@@ -105,6 +123,7 @@ module Lapis
         setup_new_script_button
         setup_main_screen_panel
         setup_debugger_plugin
+        setup_export_plugin
         ensure_highlighter_registered
       ensure
         @@setting_up_editor = false
@@ -122,14 +141,20 @@ module Lapis
       verify_required_tools
 
       if Godot.editor_hint?
+        {% if flag?(:android) %}
+          self.class.ensure_android_lapis_sdk!
+        {% elsif flag?(:web_editor) %}
+          Lapis::WebCompilerClient.warmup!
+        {% end %}
         unless self.class.headless_suppressed?
           self.class.ensure_theme_icons
         end
 
-        # Ensure first-class language, loader, and saver are active in editor
+        # Ensure first-class language, loader, saver, and export plugin are active in editor (including headless CLI exports)
         Godot::CrystalLanguage.ensure_registered
         Godot::ResourceFormatLoaderCrystal.ensure_registered
         Godot::ResourceFormatSaverCrystal.ensure_registered
+        self.class.setup_export_plugin
 
         # Disable 'Highlight Type Safe Lines' to prevent engine bug in TextEdit (p_gutter = -1 out of bounds)
         if !Godot::EditorInterface.singleton_ptr.null?
@@ -160,7 +185,16 @@ module Lapis
         Lapis::Editor::DriverServer.start_if_enabled
         Lapis::Editor::StatePreserver.restore_edited_scene
 
+        {% unless flag?(:android) || flag?(:wasm) %}
+          self.class.check_and_heal_workspace!(self.class.resolve_active_project_root, trigger_rebuild: true)
+        {% end %}
+
         unless self.class.headless_suppressed?
+          {% if flag?(:android) %}
+            self.class.ensure_android_gdextensions_non_reloadable!
+          {% elsif flag?(:web_editor) %}
+            self.class.ensure_web_editor_gdextensions!
+          {% end %}
           self.class.prune_orphaned_script_tabs
           self.class.sanitize_script_editor_cache
           self.class.ensure_highlighter_registered
@@ -183,6 +217,18 @@ module Lapis
         end
         self.call_deferred("cache_main_screen_dock_deferred") rescue nil
         self.call("set_process", true) rescue nil
+
+        # Resume deferred F5/F6 Play launch if an async Play-build just triggered this hot reload
+        if !Godot::Engine.singleton_ptr.null?
+          eng = Godot::Engine.new(Godot::Engine.singleton_ptr)
+          if eng.call_bool("has_meta", "crystal_pending_play_mode")
+            if (tr = (self.get_tree rescue nil)) && !tr.pointer.null?
+              if tmr = (tr.create_timer(0.15_f64) rescue nil)
+                tmr.connect("timeout") { |_a| self.class.consume_pending_play_launch! }
+              end
+            end
+          end
+        end
 
         Godot.log_debug("Editor", "[CrystalIntegrationPlugin] First-class .cr script support, language, and syntax highlighter registered in 100% pure Crystal.")
 
@@ -250,41 +296,41 @@ module Lapis
 
     def verify_required_tools : Void
       return if self.class.headless?
+      {% if flag?(:android) || flag?(:web_editor) || flag?(:wasm) %}
+        return
+      {% else %}
+        if Lapis::Toolchain.has_embedded_compiler?
+          Godot.log_debug("Editor", "[CrystalIntegrationPlugin] Embedded liblapis_compiler detected; external CLI compiler not required.")
+          return
+        end
 
-      missing_tools = [] of String
+        missing_tools = [] of String
 
-      # 1. Check Crystal compiler
-      crystal_bin = Process.find_executable("crystal")
-      if crystal_bin.nil?
-        missing_tools << "- Crystal compiler ('crystal') is not installed or not in PATH. Please install Crystal #{::Godot::MIN_CRYSTAL_VERSION}+."
-      else
-        Godot.log_debug("Editor", "[CrystalIntegrationPlugin] Crystal compiler verified at #{crystal_bin} (target: #{::Godot::TARGET_CRYSTAL_VERSION})")
-      end
+        # Check Crystal compiler (GNU Make is no longer required — Lapis builds directly via Crystal + LLD)
+        crystal_bin = Process.find_executable("crystal")
+        if crystal_bin.nil?
+          missing_tools << "- Crystal compiler ('crystal') is not installed or not in PATH, and embedded liblapis_compiler was not found. Please install Crystal #{::Godot::MIN_CRYSTAL_VERSION}+ or run 'lapis setup'."
+        else
+          Godot.log_debug("Editor", "[CrystalIntegrationPlugin] Crystal compiler verified at #{crystal_bin} (target: #{::Godot::TARGET_CRYSTAL_VERSION})")
+        end
 
-      # 2. Check GNU Make
-      make_bin = Process.find_executable("make") || Process.find_executable("mingw32-make")
-      if make_bin.nil?
-        missing_tools << "- GNU Make ('make') is not found in PATH. Install via Scoop ('scoop install make') or system package manager."
-      else
-        Godot.log_debug("Editor", "[CrystalIntegrationPlugin] GNU Make verified: #{make_bin}")
-      end
+        if !missing_tools.empty?
+          err_banner = missing_tools.join("\n")
+          Godot.printerr("[CrystalIntegrationPlugin] WARNING: Required tool verification failed:\n#{err_banner}")
 
-      if !missing_tools.empty?
-        err_banner = missing_tools.join("\n")
-        Godot.printerr("[CrystalIntegrationPlugin] WARNING: Required tool verification failed:\n#{err_banner}")
-
-        if !Godot::EditorInterface.singleton_ptr.null?
-          ei = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
-          dialog = Godot.create(Godot::AcceptDialog)
-          if dialog
-            dialog.set_title("Lapis: Required Tools Missing")
-            dialog.set_text("The following required development tools are missing or outdated:\n\n#{err_banner}\n\nPlease install them to enable Crystal compilation and build automation.")
-            dialog.set_autowrap(true)
-            dialog.set_ok_button_text("Acknowledge")
-            ei.popup_dialog_centered(dialog, Godot::Vector2i.new(700, 300))
+          if !Godot::EditorInterface.singleton_ptr.null?
+            ei = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
+            dialog = Godot.create(Godot::AcceptDialog)
+            if dialog
+              dialog.set_title("Lapis: Required Tools Missing")
+              dialog.set_text("The following required development tools are missing or outdated:\n\n#{err_banner}\n\nPlease install them to enable Crystal compilation and build automation.")
+              dialog.set_autowrap(true)
+              dialog.set_ok_button_text("Acknowledge")
+              ei.popup_dialog_centered(dialog, Godot::Vector2i.new(700, 300))
+            end
           end
         end
-      end
+      {% end %}
     rescue ex
       Godot.print("[CrystalIntegrationPlugin] Note: Tool verification check skipped: #{ex.message}")
     end
@@ -346,6 +392,10 @@ module Lapis
       return if @@cleaning_up
       @@cleaning_up = true
       begin
+        Godot::CrystalLanguage.unregister rescue nil
+        Godot::ResourceFormatLoaderCrystal.unregister rescue nil
+        Godot::ResourceFormatSaverCrystal.unregister rescue nil
+
         Godot.log_internal("Editor", "[Cleanup] Step 1: highlighter")
         if (highlighter = @@crystal_highlighter) && !highlighter.pointer.null?
           if has_editor_interface? && !Godot::EditorInterface.singleton_ptr.null?
@@ -415,6 +465,21 @@ module Lapis
           @@debugger_plugin = nil
         end
 
+        Godot.log_internal("Editor", "[Cleanup] Step 6b: export_plugin")
+        if exp_plug = @@export_plugin
+          if !exp_plug.pointer.null?
+            begin
+              if (inst = @@instance) && inst.alive?
+                inst.remove_export_plugin(exp_plug) rescue nil
+              end
+              exp_plug.destroy rescue nil
+            rescue ex
+              Godot.log_debug("Editor", "[CrystalIntegrationPlugin] Error in export_plugin cleanup: #{ex.message}")
+            end
+          end
+          @@export_plugin = nil
+        end
+
         Godot.log_internal("Editor", "[Cleanup] Step 7: crystal_panel & console_dock")
         if dock = @@console_dock
           if !dock.pointer.null? && dock.alive?
@@ -443,7 +508,11 @@ module Lapis
           @@crystal_panel = nil
         end
 
-        Godot.log_internal("Editor", "[Cleanup] Step 8: error_dialog")
+        Godot.log_internal("Editor", "[Cleanup] Step 8: error_dialog & compile_progress_dialog")
+        Lapis::CompileProgressController.instance.on_mirror_progress = nil
+        Lapis::CompileProgressController.instance.on_mirror_log = nil
+        Lapis::CompileProgressController.instance.on_highlight_script = nil
+        Lapis::CompileProgressController.instance.cleanup_ui! rescue nil
         if dlg = @@error_dialog
           if !dlg.pointer.null? && dlg.alive?
             if parent = dlg.get_parent
@@ -463,6 +532,7 @@ module Lapis
 
         @@building = false
         @@reload_pending = false
+        unhook_editor_run_bar_buttons!
         Godot.log_internal("Editor", "[Cleanup] Completed all cleanup steps successfully!")
       ensure
         @@cleaning_up = false
@@ -474,9 +544,17 @@ module Lapis
       @@cleaning_up = true
       begin
         destroy_orphaned_main_screen_dock!
+        if (inter = @@run_bar_interceptor) && !inter.pointer.null?
+          inter.destroy rescue nil
+        end
+        @@run_bar_interceptor = nil
+        @@run_bar_interceptor_script = nil
+        @@hooked_run_bar_buttons.clear
+        @@run_bar_hooked = false
         @@crystal_highlighter = nil
         @@cached_icon_texture = nil
         @@debugger_plugin = nil
+        @@export_plugin = nil
         @@compile_button = nil
         @@crystal_panel = nil
         @@error_dialog = nil
@@ -720,35 +798,64 @@ module Lapis
         ed_settings.unreference rescue nil if ed_settings
       end
 
-      if Debugger::RadareDriver.available?(r2_path)
-        found = Debugger::RadareDriver.find_radare2(r2_path)
-        Godot.log_debug("Editor", "[CrystalIntegrationPlugin] radare2 native debugger detected: #{found}")
-      else
-        Godot.log_debug("Editor", "[CrystalIntegrationPlugin] Tip: radare2 not found in PATH. Install radare2 (e.g. 'scoop install radare2' on Windows, 'apt install radare2' on Linux) for native Crystal in-editor debugging.")
-      end
+      {% unless flag?(:android) || flag?(:wasm) %}
+        if Debugger::RadareDriver.available?(r2_path)
+          found = Debugger::RadareDriver.find_radare2(r2_path)
+          Godot.log_debug("Editor", "[CrystalIntegrationPlugin] radare2 native debugger detected: #{found}")
+        else
+          Godot.log_debug("Editor", "[CrystalIntegrationPlugin] Tip: radare2 not found in PATH. Install radare2 (e.g. 'scoop install radare2' on Windows, 'apt install radare2' on Linux) for native Crystal in-editor debugging.")
+        end
 
-      dbg_ptr = Bridge.construct_object("CrystalDebuggerPlugin")
-      if !dbg_ptr.null?
-        plug : Godot::EditorDebuggerPlugin? = nil
-        if alive = Bridge.find_alive_instance(dbg_ptr)
-          if alive.is_a?(Godot::RefCounted)
-            alive._acquire_extension_self_ref!
+        dbg_ptr = Bridge.construct_object("CrystalDebuggerPlugin")
+        if !dbg_ptr.null?
+          plug : Godot::EditorDebuggerPlugin? = nil
+          if alive = Bridge.find_alive_instance(dbg_ptr)
+            if alive.is_a?(Godot::RefCounted)
+              alive._acquire_extension_self_ref!
+            end
+            plug = alive.as?(Godot::EditorDebuggerPlugin)
           end
-          plug = alive.as?(Godot::EditorDebuggerPlugin)
+          plug ||= Godot::EditorDebuggerPlugin.new(dbg_ptr)
+          if inst = @@instance
+            inst.add_debugger_plugin(plug) rescue nil
+          end
+          @@debugger_plugin = plug
+          Godot.log_debug("Editor", "[CrystalIntegrationPlugin] CrystalDebuggerPlugin registered into EditorDebuggerNode.")
         end
-        plug ||= Godot::EditorDebuggerPlugin.new(dbg_ptr)
-        if inst = @@instance
-          inst.add_debugger_plugin(plug) rescue nil
-        end
-        @@debugger_plugin = plug
-        Godot.log_debug("Editor", "[CrystalIntegrationPlugin] CrystalDebuggerPlugin registered into EditorDebuggerNode.")
-      end
+      {% end %}
     rescue ex
       Godot.log_debug("Editor", "[CrystalIntegrationPlugin] Notice: debugger plugin setup: #{ex.message}")
     end
 
     def setup_debugger_plugin : Void
       self.class.setup_debugger_plugin
+    end
+
+    # Registers CrystalExportPlugin into Godot's EditorExport pipeline
+    def self.setup_export_plugin : Void
+      return if @@export_plugin
+      return unless (inst = @@instance) && !inst.pointer.null? && inst.alive?
+
+      exp_ptr = Bridge.construct_object("CrystalExportPlugin")
+      if !exp_ptr.null?
+        plug : Godot::EditorExportPlugin? = nil
+        if alive = Bridge.find_alive_instance(exp_ptr)
+          if alive.is_a?(Godot::RefCounted)
+            alive._acquire_extension_self_ref!
+          end
+          plug = alive.as?(Godot::EditorExportPlugin)
+        end
+        plug ||= Godot::EditorExportPlugin.new(exp_ptr)
+        inst.add_export_plugin(plug) rescue nil
+        @@export_plugin = plug
+        Godot.log_debug("Editor", "[CrystalIntegrationPlugin] CrystalExportPlugin registered into EditorExport.")
+      end
+    rescue ex
+      Godot.log_debug("Editor", "[CrystalIntegrationPlugin] Notice: export plugin setup: #{ex.message}")
+    end
+
+    def setup_export_plugin : Void
+      self.class.setup_export_plugin
     end
 
     # Docks the CrystalPanel into Godot Editor's main screen and makes it available to the editor
@@ -1070,10 +1177,11 @@ module Lapis
         Godot.log_debug("Editor", "[CrystalIntegrationPlugin] Restored Build button to 'Build' state.")
       end
 
-      # Ensure CrystalLanguage, ResourceFormatLoader/Saver, and CrystalHighlighter are registered after reload
+      # Ensure CrystalLanguage, ResourceFormatLoader/Saver, CrystalExportPlugin, and CrystalHighlighter are registered after reload
       Godot::CrystalLanguage.ensure_registered rescue nil
       Godot::ResourceFormatLoaderCrystal.ensure_registered rescue nil
       Godot::ResourceFormatSaverCrystal.ensure_registered rescue nil
+      setup_export_plugin rescue nil
       ensure_highlighter_registered rescue nil
 
       # Rescan filesystem and update ClassDB references in editor once extension reload has settled
@@ -1081,7 +1189,260 @@ module Lapis
         res_fs.call_deferred("scan") rescue nil
         res_fs.call_deferred("scan_sources") rescue nil
       end
+      Lapis::Editor::StatePreserver.restore_edited_scene rescue nil
       refresh_inspector_deferred
+      consume_pending_play_launch!
+    end
+
+    # Resumes deferred Play Main Scene / Play Current Scene once a non-blocking F5/F6 build (and optional reload) finishes
+    def self.consume_pending_play_launch! : Void
+      return if Godot::Engine.singleton_ptr.null? || Godot::EditorInterface.singleton_ptr.null?
+      engine = Godot::Engine.new(Godot::Engine.singleton_ptr)
+      return unless engine.call_bool("has_meta", "crystal_pending_play_mode")
+      mode_str = engine.call_str("get_meta", "crystal_pending_play_mode") rescue "main"
+      engine.call("remove_meta", "crystal_pending_play_mode") rescue nil
+      engine.call("set_meta", "crystal_play_build_verified", true) rescue nil
+
+      ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
+      has_main_scene = if !Godot::ProjectSettings.singleton_ptr.null?
+                         ps = Godot::ProjectSettings.new(Godot::ProjectSettings.singleton_ptr)
+                         ms = (ps.call_str("get_setting", "application/run/main_scene") rescue "").strip
+                         !ms.empty?
+                       else
+                         true
+                       end
+      if mode_str == "current" || !has_main_scene
+        Godot.print("[CrystalIntegrationPlugin] Launching Current Scene after non-blocking Crystal compilation...")
+        ed_iface.call_deferred("play_current_scene") rescue ed_iface.play_current_scene
+      else
+        Godot.print("[CrystalIntegrationPlugin] Launching Main Scene after non-blocking Crystal compilation...")
+        ed_iface.call_deferred("play_main_scene") rescue ed_iface.play_main_scene
+      end
+    rescue ex
+      Godot.printerr("[CrystalIntegrationPlugin] Notice resuming Play launch: #{ex.message}")
+    end
+
+    RUN_BAR_INTERCEPTOR_GDSCRIPT = <<-GDSCRIPT
+extends Node
+var saved := []
+
+func detach_pressed(btn: Object) -> int:
+\tif not is_instance_valid(btn):
+\t\treturn 0
+\tvar conns: Array = btn.get_signal_connection_list("pressed")
+\tvar count := 0
+\tfor c in conns:
+\t\tvar cb: Callable = c["callable"]
+\t\tvar flags: int = int(c.get("flags", 0))
+\t\tif btn.is_connected("pressed", cb):
+\t\t\tbtn.disconnect("pressed", cb)
+\t\t\tsaved.append({"btn": btn, "callable": cb, "flags": flags})
+\t\t\tcount += 1
+\treturn count
+
+func invoke_original(btn: Object) -> bool:
+\tvar invoked := false
+\tfor entry in saved:
+\t\tif entry["btn"] == btn:
+\t\t\tvar cb: Callable = entry["callable"]
+\t\t\tif cb.is_valid():
+\t\t\t\tcb.call()
+\t\t\t\tinvoked = true
+\treturn invoked
+
+func restore_all() -> void:
+\tfor entry in saved:
+\t\tvar btn = entry["btn"]
+\t\tvar cb: Callable = entry["callable"]
+\t\tvar flags: int = int(entry["flags"])
+\t\tif is_instance_valid(btn) and cb.is_valid() and not btn.is_connected("pressed", cb):
+\t\t\tbtn.connect("pressed", cb, flags)
+\tsaved.clear()
+GDSCRIPT
+
+    private def self.ensure_run_bar_interceptor : Godot::Node?
+      if (existing = @@run_bar_interceptor) && !existing.pointer.null? && existing.alive?
+        return existing
+      end
+      gd_script = Godot.create(Godot::GDScript)
+      return nil if gd_script.pointer.null?
+      gd_script.call("set_source_code", RUN_BAR_INTERCEPTOR_GDSCRIPT)
+      err = gd_script.call_i64("reload", false)
+      if err != 0_i64
+        gd_script.destroy rescue nil
+        return nil
+      end
+      helper = Godot.create(Godot::Node)
+      if helper.pointer.null?
+        gd_script.destroy rescue nil
+        return nil
+      end
+      helper.call("set_name", "CrystalRunBarInterceptor") rescue nil
+      helper.call("set_script", gd_script)
+      @@run_bar_interceptor_script = gd_script
+      @@run_bar_interceptor = helper
+      helper
+    rescue
+      nil
+    end
+
+    private def self.find_editor_run_bar(base_ctrl : Godot::Object) : Godot::Object?
+      return nil if base_ctrl.pointer.null?
+      if (rb = (base_ctrl.call_obj("find_child", "*EditorRunBar*", true, false) rescue nil)) && !rb.pointer.null?
+        return rb
+      end
+      if (btn = @@compile_button) && !btn.pointer.null?
+        if (parent = (btn.call_obj("get_parent") rescue nil)) && !parent.pointer.null?
+          cnt = parent.call_i64("get_child_count") rescue 0_i64
+          cnt.times do |i|
+            if (ch = (parent.call_obj("get_child", i) rescue nil)) && !ch.pointer.null?
+              cls = ch.call_str("get_class") rescue ""
+              nm = ch.call_str("get_name") rescue ""
+              return ch if cls == "EditorRunBar" || nm.includes?("EditorRunBar")
+            end
+          end
+        end
+      end
+      EditorScriptCreation.find_all_children(Godot::Node.new(base_ctrl.pointer), "EditorRunBar").first?
+    rescue
+      nil
+    end
+
+    private def self.invoke_run_bar_original_or_fallback(btn : Godot::Node, play_mode : Symbol) : Void
+      if (interceptor = @@run_bar_interceptor) && !interceptor.pointer.null? && interceptor.alive?
+        invoked = interceptor.call_bool("invoke_original", btn) rescue false
+        return if invoked
+      end
+      return if Godot::EditorInterface.singleton_ptr.null?
+      ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
+      if play_mode == :current
+        ed_iface.play_current_scene
+      else
+        ed_iface.play_main_scene
+      end
+    rescue
+    end
+
+    private def self.on_run_bar_play_pressed(btn : Godot::Node, play_mode : Symbol) : Void
+      if headless?
+        invoke_run_bar_original_or_fallback(btn, play_mode)
+        return
+      end
+
+      if !Godot::Engine.singleton_ptr.null?
+        engine = Godot::Engine.new(Godot::Engine.singleton_ptr)
+        if engine.call_bool("has_meta", "crystal_play_build_verified")
+          invoke_run_bar_original_or_fallback(btn, play_mode)
+          return
+        end
+      end
+
+      if building? || @@reload_pending || Godot::Bridge.reloading?
+        btn.call("set_pressed_no_signal", false) rescue nil
+        if !Godot::Engine.singleton_ptr.null?
+          eng = Godot::Engine.new(Godot::Engine.singleton_ptr)
+          eng.call("set_meta", "crystal_pending_play_mode", play_mode == :current ? "current" : "main") rescue nil
+        end
+        Godot.print("[CrystalIntegrationPlugin] Build or reload already in progress; deferring Play until build finishes.")
+        return
+      end
+
+      save_open_editor_files
+      if (dbg = @@debugger_plugin) && !dbg.pointer.null?
+        dbg.call("sync_editor_breakpoints") rescue nil
+      end
+
+      proj_root = resolve_active_project_root
+      if game_binary_up_to_date?(proj_root)
+        Godot.print("[CrystalIntegrationPlugin] Crystal game binary is up-to-date; launching Play immediately.")
+        if !Godot::Engine.singleton_ptr.null?
+          eng = Godot::Engine.new(Godot::Engine.singleton_ptr)
+          eng.call("set_meta", "crystal_play_build_verified", true) rescue nil
+        end
+        invoke_run_bar_original_or_fallback(btn, play_mode)
+        return
+      end
+
+      btn.call("set_pressed_no_signal", false) rescue nil
+      @@requested_play_mode = :main
+      action = play_mode == :current ? PostBuildAction::PlayCurrentScene : PostBuildAction::PlayMainScene
+      Godot.print("[CrystalIntegrationPlugin] Modified Crystal sources detected before Play — starting non-blocking compilation...")
+      start_editor_build_session(
+        title: "Compiling Crystal before Play",
+        is_release: false,
+        include_modified_addons: true,
+        post_action: action
+      )
+    rescue ex
+      Godot.printerr("[CrystalIntegrationPlugin] Notice handling Play button: #{ex.message}")
+      invoke_run_bar_original_or_fallback(btn, play_mode)
+    end
+
+    def self.unhook_editor_run_bar_buttons! : Void
+      @@hooked_run_bar_buttons.each do |b|
+        if !b.pointer.null? && b.alive?
+          b.disconnect("pressed") rescue nil
+        end
+      end
+      @@hooked_run_bar_buttons.clear
+      if (interceptor = @@run_bar_interceptor) && !interceptor.pointer.null?
+        if interceptor.alive?
+          interceptor.call("restore_all") rescue nil
+          interceptor.destroy rescue nil
+        end
+      end
+      @@run_bar_interceptor = nil
+      @@run_bar_interceptor_script = nil
+      @@run_bar_hooked = false
+    rescue
+      @@hooked_run_bar_buttons.clear
+      @@run_bar_interceptor = nil
+      @@run_bar_interceptor_script = nil
+      @@run_bar_hooked = false
+    end
+
+    # Intercepts EditorRunBar's Play Main and Play Current Scene buttons before EditorNode::call_build() runs,
+    # avoiding Godot's bogus `editor_node.cpp: An EditorPlugin build callback failed.` error when deferring Play
+    # into a non-blocking modal Crystal compile session.
+    def self.hook_editor_run_bar_buttons(base_ctrl : Godot::Object) : Void
+      return if @@run_bar_hooked
+      run_bar = find_editor_run_bar(base_ctrl)
+      return unless run_bar && !run_bar.pointer.null?
+      buttons = EditorScriptCreation.find_all_children(Godot::Node.new(run_bar.pointer), "Button")
+      interceptor = ensure_run_bar_interceptor
+      hooked_any = false
+      buttons.each do |b|
+        next if b.pointer.null? || !b.alive?
+        tip = (b.call_str("get_tooltip_text") rescue "").downcase
+        sc = b.call_obj("get_shortcut") rescue nil
+        sc_name = sc && !sc.pointer.null? ? (sc.call_str("get_name") rescue "").downcase : ""
+        next if tip.includes?("custom scene") || sc_name.includes?("custom")
+
+        mode : Symbol? = nil
+        if tip.includes?("edited scene") || tip.includes?("current scene") || sc_name.includes?("current") || sc_name.includes?("edited")
+          mode = :current
+        elsif tip.includes?("play the project") || tip.includes?("run the project") || tip.includes?("main scene") || sc_name == "play" || sc_name == "play project" || sc_name == "run project"
+          mode = :main
+        end
+        next unless play_mode = mode
+
+        detached = if interceptor && !interceptor.pointer.null?
+                     interceptor.call_i64("detach_pressed", b) rescue 0_i64
+                   else
+                     0_i64
+                   end
+        if detached > 0_i64
+          btn_ref = b
+          b.connect("pressed") { |_a| on_run_bar_play_pressed(btn_ref, play_mode) }
+          @@hooked_run_bar_buttons << b
+        else
+          b.connect("pressed") { |_a| @@requested_play_mode = play_mode }
+          @@hooked_run_bar_buttons << b
+        end
+        hooked_any = true
+      end
+      @@run_bar_hooked = true if hooked_any
+    rescue
     end
 
     # Defers a property list notification on edited scene root to refresh inspector after reload
@@ -1136,6 +1497,7 @@ module Lapis
         btn.connect("pressed", flags: ::Godot::ConnectFlags::Deferred) do |_args|
           on_compile_button_pressed
         end
+        hook_editor_run_bar_buttons(base_ctrl)
         Godot.log_debug("Editor", "[CrystalIntegrationPlugin] Restored Build button to 'Build' state.")
         return
       end
@@ -1197,6 +1559,7 @@ module Lapis
       end
 
       @@compile_button = btn
+      hook_editor_run_bar_buttons(base_ctrl)
       unless @@building || @@reload_pending || Godot::Bridge.reloading?
         @@building = false
         @@reload_pending = false
@@ -1267,25 +1630,27 @@ module Lapis
                         "Build failed with exit code #{exit_code}"
                       end
 
-      # 1. Output formatted banner to Godot's Output panel AND Debugger / Error console
+      # 1. Output formatted banner to Godot's Output panel (capped at 45 lines) + 1 single concise error toast
       banner_lines = [
         "==================================================================",
         "[CrystalIntegrationPlugin] #{context.upcase} FAILED",
         "Summary: #{summary_title}",
         "------------------------------------------------------------------",
       ]
-      banner_lines.each do |line|
-        Godot.print(line)
-        Godot.printerr(line)
-      end
+      banner_lines.each { |line| Godot.print(line) }
+      line_count = 0
       raw_error.each_line do |l|
-        Godot.print(l)
-        Godot.printerr(l)
+        line_count += 1
+        if line_count <= 45
+          Godot.print(l)
+        elsif line_count == 46
+          Godot.print("... (output truncated in console; see Crystal Build Error dialog for full trace)")
+          break
+        end
       end
       Godot.print("==================================================================")
-      Godot.printerr("==================================================================")
+      Godot.printerr("[CrystalIntegrationPlugin] #{context} failed: #{summary_title}")
 
-      # Output error to Output panel and debugger console without popup toast spam
       # 2. Present centered AcceptDialog modal in the editor window
       show_build_error_dialog(context, summary_title, raw_error, file_path, line_num)
     end
@@ -1310,7 +1675,9 @@ module Lapis
         end
       end
 
-      dialog_message = "[b][color=#ff6b6b]#{context.capitalize} Failed![/color][/b]\n[color=#ffd166]#{summary}[/color]\n\n#{full_error}"
+      capped_err = full_error.size > 12_000 ? (full_error[0, 12_000] + "\n\n... [Truncated in dialog — click 'Copy Error' for full text]") : full_error
+      safe_bb_err = capped_err.gsub("[", "[lb]")
+      dialog_message = "[b][color=#ff6b6b]#{context.capitalize} Failed![/color][/b]\n[color=#ffd166]#{summary.gsub("[", "[lb]")}[/color]\n\n#{safe_bb_err}"
 
       # Reuse existing dialog if already created
       if (dlg = @@error_dialog) && dlg.alive?
@@ -1496,14 +1863,85 @@ module Lapis
       end
     end
 
+    # On Android Editor, Godot's OS_Android::open_dynamic_library rewrites library_path to
+    # <cache>/dynamic_libraries/ without updating library_last_modified_time, causing any
+    # reloadable = true .gdextension to force an unsolicited reload_extension() on every
+    # NOTIFICATION_APPLICATION_FOCUS_IN (such as exiting EmbeddedGodotGame). Ensure
+    # on-device .gdextension manifests keep reloadable = false; Play (▶) spawns a fresh
+    # EmbeddedGodotGame process that loads the newly built libgame.so directly.
+    def self.ensure_android_gdextensions_non_reloadable! : Void
+      {% if flag?(:android) %}
+        proj_root = resolve_active_project_root
+        return if proj_root.empty?
+        addons_dir = "#{proj_root}/addons"
+        return unless Dir.exists?(addons_dir)
+        Dir.glob("#{addons_dir}/*/*.gdextension").each do |gdext_path|
+          content = File.read(gdext_path) rescue ""
+          next if content.empty?
+          updated = content.gsub(/^[ \t]*reloadable[ \t]*=[ \t]*true\b/m, "reloadable = false")
+          if updated != content
+            File.write(gdext_path, updated) rescue nil
+          end
+        end
+      {% end %}
+    rescue
+    end
+
+    def self.ensure_web_editor_gdextensions! : Void
+      {% if flag?(:web_editor) %}
+        proj_root = resolve_active_project_root
+        return if proj_root.empty?
+        addons_dir = "#{proj_root}/addons"
+        return unless Dir.exists?(addons_dir)
+        Dir.glob("#{addons_dir}/*/*.gdextension").each do |gdext_path|
+          content = File.read(gdext_path) rescue ""
+          next if content.empty?
+          updated = content.gsub(/^[ \t]*reloadable[ \t]*=[ \t]*true\b/m, "reloadable = false")
+          if gdext_path.ends_with?("/crystal_integration/crystal.gdextension")
+            web_lines = [
+              "web.editor.editor_hint.wasm32 = \"res://addons/crystal_integration/bin/web/libplugin.wasm\"",
+              "web.editor.editor_hint.threads.wasm32 = \"res://addons/crystal_integration/bin/web/libplugin.wasm\"",
+              "web.editor.editor_runtime.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
+              "web.editor.editor_runtime.threads.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
+              "web.debug.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
+              "web.release.wasm32 = \"res://addons/crystal_integration/bin/web/game.wasm\"",
+            ]
+            missing = web_lines.reject { |ln| updated.includes?(ln.split('=').first.strip) }
+            if !missing.empty?
+              if updated.includes?("[dependencies]")
+                updated = updated.sub("[dependencies]", missing.join("\n") + "\n\n[dependencies]")
+              elsif updated.includes?("[libraries]")
+                updated = updated.rstrip + "\n" + missing.join("\n") + "\n"
+              end
+            end
+          end
+          if updated != content
+            File.write(gdext_path, updated) rescue nil
+          end
+        end
+      {% end %}
+    rescue
+    end
+
     # Centralized helper to trigger GDExtension reload and rescan editor filesystem & ClassDB
     def self.trigger_extension_reload(node_path_override : String? = nil) : Bool
+      {% if flag?(:android) || flag?(:web_editor) %}
+        Lapis::CompileProgressController.instance.cleanup_ui! rescue nil
+        if has_editor_interface? && !Godot::EditorInterface.singleton_ptr.null?
+          ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
+          if (fs = ed_iface.get_resource_filesystem rescue nil) && !fs.pointer.null?
+            fs.call("scan_changes") rescue nil
+          end
+        end
+        return false
+      {% end %}
       ext_path = "res://addons/crystal_integration/crystal.gdextension"
       return false if Godot::GDExtensionManager.singleton_ptr.null?
       gd_ext_mgr = Godot::GDExtensionManager.new(Godot::GDExtensionManager.singleton_ptr)
       return false unless gd_ext_mgr.is_extension_loaded(ext_path)
 
       @@reload_pending = true
+      Lapis::CompileProgressController.instance.cleanup_ui! rescue nil
       if btn = @@compile_button
         btn.call("set_text", "Reloading...") rescue nil
       end
@@ -1530,10 +1968,17 @@ module Lapis
         ed_iface.call("inspect_object", nil) rescue nil
       end
 
-      # Unregister language, loaders, and savers before reloading extension
+      # Unregister language, loaders, savers, and export plugin before reloading extension
       Godot::CrystalLanguage.unregister rescue nil
       Godot::ResourceFormatLoaderCrystal.unregister rescue nil
       Godot::ResourceFormatSaverCrystal.unregister rescue nil
+      if (exp_plug = @@export_plugin) && !exp_plug.pointer.null?
+        if (inst = @@instance) && !inst.pointer.null? && inst.alive?
+          inst.remove_export_plugin(exp_plug) rescue nil
+        end
+        exp_plug.destroy rescue nil
+        @@export_plugin = nil
+      end
 
       # Unregister syntax highlighter before reloading extension
       if (highlighter = @@crystal_highlighter) && !highlighter.pointer.null?
@@ -1550,6 +1995,7 @@ module Lapis
         @@crystal_highlighter = nil
       end
 
+      unhook_editor_run_bar_buttons!
       Godot::Bridge.set_reloading(true)
       gd_ext_mgr.call_deferred("reload_extension", ext_path)
       Godot.log_debug("Editor", "[CrystalIntegrationPlugin] Scheduled deferred GDExtension reload.")
@@ -1600,58 +2046,28 @@ module Lapis
       true
     end
 
-    # Handles toolbar compile button press to trigger manual Crystal rebuild
+    # Handles toolbar compile button press to trigger non-blocking Crystal rebuild with modal progress UI
     def self.on_compile_button_pressed : Void
-      if @@building || @@reload_pending || Godot::Bridge.reloading?
+      if building? || @@reload_pending || Godot::Bridge.reloading?
         Godot.print("[CrystalIntegrationPlugin] Build or reload already in progress, skipping duplicate request.")
         return
       end
-      @@building = true
 
+      Godot.print("[CrystalIntegrationPlugin] Triggering non-blocking Crystal build...")
+      start_editor_build_session(
+        title: "Compiling Crystal Project (Debug)",
+        is_release: false,
+        include_modified_addons: true,
+        post_action: PostBuildAction::ReloadExtensions
+      )
+    rescue ex
+      @@building = false
+      @@reload_pending = false
       if btn = @@compile_button
-        btn.call("set_disabled", true) rescue nil
-        btn.call("set_text", "Building...") rescue nil
+        btn.call("set_disabled", false) rescue nil
+        btn.call("set_text", "Build Failed") rescue nil
       end
-
-      begin
-        save_open_editor_files
-        Godot.print("[CrystalIntegrationPlugin] Triggering manual Crystal build...")
-        recompile_modified_addons_silent
-        success = execute_crystal_build
-        if success
-          Godot.print("[CrystalIntegrationPlugin] Build completed successfully!")
-          if (dlg = @@error_dialog) && dlg.alive?
-            dlg.hide
-          end
-          reloaded = trigger_extension_reload
-          unless reloaded
-            @@building = false
-            if btn = @@compile_button
-              btn.call("set_disabled", false) rescue nil
-              btn.call("set_text", "Build") rescue nil
-            end
-          end
-        else
-          Godot.printerr("[CrystalIntegrationPlugin] Build failed! Check the error dialog and Debugger -> Errors tab.")
-          @@building = false
-          @@reload_pending = false
-          if btn = @@compile_button
-            btn.call("set_disabled", false) rescue nil
-            btn.call("set_text", "Build Failed") rescue nil
-          end
-          if ::ENV["LIBGODOT_TEST_ERROR_RECOVERY"]? == "1"
-            Godot.print("[TestErrorRecovery] SUCCESS: Compilation failure captured gracefully and button recovered to 'Build Failed'!")
-          end
-        end
-      rescue ex
-        @@building = false
-        @@reload_pending = false
-        if btn = @@compile_button
-          btn.call("set_disabled", false) rescue nil
-          btn.call("set_text", "Build Failed") rescue nil
-        end
-        Godot.printerr("[CrystalIntegrationPlugin] Error during build: #{ex.message}")
-      end
+      Godot.printerr("[CrystalIntegrationPlugin] Error starting build: #{ex.message}")
     end
 
     def on_compile_button_pressed : Void
@@ -2308,29 +2724,53 @@ module Lapis
       self.class.run_in_editor_tool_tests
     end
 
-    # Invoked by Godot editor before running project (F5 / F6)
+    # Invoked by Godot editor before running project (F5 / F6 / Play).
+    # Never blocks Godot's main UI thread:
+    #   1. If resuming immediately after our async Play-build (`crystal_play_build_verified`), returns true in 0ms.
+    #   2. If game & addon binaries are already up-to-date on disk, returns true in < 2ms.
+    #   3. Otherwise, launches a non-blocking modal compilation session and returns false immediately,
+    #      automatically invoking `play_main_scene` / `play_current_scene` once compilation finishes!
     def _build : Bool
-      if @@building || @@reload_pending || Godot::Bridge.reloading?
-        Godot.print("[CrystalIntegrationPlugin] Build or reload already in progress, skipping F5 build.")
-        return true
+      if !Godot::Engine.singleton_ptr.null?
+        engine = Godot::Engine.new(Godot::Engine.singleton_ptr)
+        if engine.call_bool("has_meta", "crystal_play_build_verified")
+          engine.call("remove_meta", "crystal_play_build_verified") rescue nil
+          return true
+        end
       end
+
       if self.class.headless?
         Godot.log_debug("Editor", "[CrystalIntegrationPlugin] Headless mode detected, skipping editor F5 build.")
         return true
       end
-      @@building = true
-      begin
-        self.class.save_open_editor_files
-        if (dbg = @@debugger_plugin) && !dbg.pointer.null?
-          dbg.call("sync_editor_breakpoints") rescue nil
-        end
-        Godot.print("[CrystalIntegrationPlugin] Editor build requested (F5 / Play). Compiling Crystal...")
-        self.class.recompile_modified_addons_silent
-        success = self.class.execute_crystal_build
-        success
-      ensure
-        @@building = false
+
+      if self.class.building? || @@reload_pending || Godot::Bridge.reloading?
+        Godot.print("[CrystalIntegrationPlugin] Build or reload already in progress; deferring Play until build finishes.")
+        return false
       end
+
+      self.class.save_open_editor_files
+      if (dbg = @@debugger_plugin) && !dbg.pointer.null?
+        dbg.call("sync_editor_breakpoints") rescue nil
+      end
+
+      proj_root = self.class.resolve_active_project_root
+      if self.class.game_binary_up_to_date?(proj_root)
+        Godot.print("[CrystalIntegrationPlugin] Crystal game binary is up-to-date; launching Play immediately.")
+        return true
+      end
+
+      play_mode = @@requested_play_mode
+      @@requested_play_mode = :main
+      action = play_mode == :current ? PostBuildAction::PlayCurrentScene : PostBuildAction::PlayMainScene
+      Godot.print("[CrystalIntegrationPlugin] Modified Crystal sources detected before Play — starting non-blocking compilation...")
+      self.class.start_editor_build_session(
+        title: "Compiling Crystal before Play",
+        is_release: false,
+        include_modified_addons: true,
+        post_action: action
+      )
+      false
     end
 
     @@cached_base_crystal_path : String? = nil
@@ -2382,28 +2822,35 @@ module Lapis
       env = ENV.to_h
       sep = {% if flag?(:windows) %} ";" {% else %} ":" {% end %}
 
-      # 1. If shard.yml exists but lib/ directory does not, automatically run shards install
-      if !headless? && File.exists?("shard.yml") && !File.directory?("lib")
-        begin
-          Godot.print("[CrystalIntegrationPlugin] Dependencies in 'lib/' missing. Running 'shards install'...")
-          sh_out = IO::Memory.new
-          sh_status = Process.run("shards", ["install"], output: sh_out, error: sh_out)
-          sh_msg = sh_out.to_s.strip
-          Godot.print(sh_msg) unless sh_msg.empty?
-          if sh_status.success?
-            Godot.print("[CrystalIntegrationPlugin] Shards installed successfully.")
-          else
-            Godot.printerr("[CrystalIntegrationPlugin] 'shards install' exited with code #{sh_status.exit_code}.")
-          end
-        rescue ex
-          Godot.printerr("[CrystalIntegrationPlugin] Notice: could not execute shards install: #{ex.message}")
-        end
-      end
+      {% unless flag?(:wasm) %}
+        # 1. Heal any dead/host-specific symlinks in lib/ and materialize path: shards before building
+        sanitize_project_shard_links!(resolve_active_project_root)
 
-      # 2. Gather candidate search paths for lapis / libgodot
+        # 1b. If shard.yml exists but lib/ directory does not, automatically run shards install
+        if !headless? && File.exists?("shard.yml") && !File.directory?("lib")
+          begin
+            Godot.print("[CrystalIntegrationPlugin] Dependencies in 'lib/' missing. Running 'shards install'...")
+            sh_out = IO::Memory.new
+            sh_status = Process.run("shards", ["install"], output: sh_out, error: sh_out)
+            sh_msg = sh_out.to_s.strip
+            Godot.print(sh_msg) unless sh_msg.empty?
+            if sh_status.success?
+              sanitize_project_shard_links!(resolve_active_project_root)
+              Godot.print("[CrystalIntegrationPlugin] Shards installed successfully.")
+            else
+              Godot.printerr("[CrystalIntegrationPlugin] 'shards install' exited with code #{sh_status.exit_code}.")
+            end
+          rescue ex
+            Godot.printerr("[CrystalIntegrationPlugin] Notice: could not execute shards install: #{ex.message}")
+          end
+        end
+      {% end %}
+
+      # 2. Gather candidate search paths for lapis / libgodot (addons before lib so live addon sources take precedence)
       extra_paths = [] of String
-      ["../src", "../../src", "../../../src", "lib"].each do |candidate|
-        if File.exists?(File.join(candidate, "lapis.cr")) || File.exists?(File.join(candidate, "libgodot.cr")) || candidate == "lib"
+      ["../src", "../../src", "../../../src", "addons", "lib"].each do |candidate|
+        if File.exists?(File.join(candidate, "lapis.cr")) || File.exists?(File.join(candidate, "libgodot.cr")) ||
+           ((candidate == "addons" || candidate == "lib") && Dir.exists?(candidate))
           full_path = File.expand_path(candidate)
           extra_paths << full_path unless extra_paths.includes?(full_path)
         end
@@ -2415,11 +2862,13 @@ module Lapis
         if cached = @@cached_base_crystal_path
           base_crystal_path = cached
         else
-          io = IO::Memory.new
-          if (Process.run("crystal", ["env", "CRYSTAL_PATH"], output: io) rescue nil).try(&.success?)
-            base_crystal_path = io.to_s.strip
-            @@cached_base_crystal_path = base_crystal_path unless base_crystal_path.empty?
-          end
+          {% unless flag?(:wasm) %}
+            io = IO::Memory.new
+            if (Process.run("crystal", ["env", "CRYSTAL_PATH"], output: io) rescue nil).try(&.success?)
+              base_crystal_path = io.to_s.strip
+              @@cached_base_crystal_path = base_crystal_path unless base_crystal_path.empty?
+            end
+          {% end %}
         end
       end
 
@@ -2434,8 +2883,103 @@ module Lapis
       env
     end
 
+    # Builds an isolated compiler & runtime environment for `crystal spec` / `lapis spec`
+    # so spec builds resolve project `lib/lapis/src`, `addons/`, and `lib/`, use an isolated
+    # short `CRYSTAL_CACHE_DIR` (preventing LNK1104 lock collisions & MAX_PATH issues),
+    # and locate native runtime libraries (`gc.dll` / `libgc`, `pcre2-8`, `libgodot`) in `bin/`.
+    def self.build_spec_env(project_root : String? = nil) : Hash(String, String)
+      env = build_compiler_env
+      sep = {% if flag?(:windows) %} ";" {% else %} ":" {% end %}
+      root = (project_root && !project_root.empty?) ? File.expand_path(project_root) : resolve_active_project_root
+
+      cpaths = [] of String
+      [
+        File.join(root, "lib", "lapis", "src"),
+        File.join(root, "src"),
+        File.join(root, "addons"),
+        File.join(root, "lib"),
+      ].each do |cand|
+        if Dir.exists?(cand)
+          exp = File.expand_path(cand)
+          cpaths << exp unless cpaths.includes?(exp)
+        end
+      end
+      if existing_cp = env["CRYSTAL_PATH"]?
+        existing_cp.split(sep, remove_empty: true).each do |p|
+          cpaths << p unless cpaths.includes?(p)
+        end
+      end
+      env["CRYSTAL_PATH"] = cpaths.join(sep) unless cpaths.empty?
+
+      {% unless flag?(:wasm) %}
+        fnv = 14695981039346656037_u64
+        root.each_byte { |b| fnv = (fnv ^ b.to_u64) &* 1099511628211_u64 }
+        short_hash = fnv.to_s(16).rjust(16, '0')[0, 8]
+        spec_cache = File.join(Dir.tempdir, "lapis_sc_#{short_hash}")
+        Dir.mkdir_p(spec_cache) rescue nil
+        env["CRYSTAL_CACHE_DIR"] = env["LAPIS_CRYSTAL_CACHE_DIR"]? || spec_cache
+      {% end %}
+
+      bin_dirs = [] of String
+      [
+        File.join(root, "bin"),
+        File.join(root, "addons", "crystal_integration", "bin"),
+      ].each do |bd|
+        if Dir.exists?(bd)
+          exp = File.expand_path(bd)
+          bin_dirs << exp unless bin_dirs.includes?(exp)
+        end
+      end
+
+      unless bin_dirs.empty?
+        {% if flag?(:windows) %}
+          cur_path = env["PATH"]? || ""
+          env["PATH"] = (bin_dirs + [cur_path]).reject(&.empty?).join(sep)
+        {% elsif flag?(:darwin) %}
+          cur_dyld = env["DYLD_LIBRARY_PATH"]? || ""
+          env["DYLD_LIBRARY_PATH"] = (bin_dirs + [cur_dyld]).reject(&.empty?).join(sep)
+        {% else %}
+          cur_ld = env["LD_LIBRARY_PATH"]? || ""
+          env["LD_LIBRARY_PATH"] = (bin_dirs + [cur_ld]).reject(&.empty?).join(sep)
+        {% end %}
+      end
+
+      env
+    end
+
+    # Constructs a `CompileProgressController::BuildTask` for compiling & running Crystal specs
+    # inside the modal Crystal Compiler window with live stage telemetry and cancellation support.
+    def self.build_spec_task(
+      label : String,
+      cwd : String,
+      spec_target : String? = nil,
+    ) : Lapis::CompileProgressController::BuildTask
+      spec_env = build_spec_env(cwd)
+      spec_args = Lapis::Toolchain.spec_args(spec_target)
+      if lapis_bin = Lapis::Toolchain.resolve_lapis_bin
+        Lapis::CompileProgressController::BuildTask.subprocess(
+          label,
+          File.expand_path(lapis_bin),
+          spec_args,
+          env: spec_env,
+          chdir: cwd
+        )
+      else
+        Lapis::CompileProgressController::BuildTask.subprocess(
+          label,
+          "crystal",
+          spec_args,
+          env: spec_env,
+          chdir: cwd
+        )
+      end
+    end
+
     # Scans project addons/ directory and recompiles any Crystal addons whose source code changed
     def self.recompile_modified_addons_silent : Void
+      {% if flag?(:wasm) %}
+        return
+      {% else %}
       addons_dir = "addons"
       addons_dir = "../addons" unless Dir.exists?(addons_dir)
       return unless Dir.exists?(addons_dir)
@@ -2523,6 +3067,7 @@ module Lapis
           end
         end
       end
+      {% end %}
     rescue ex
       Godot.printerr("[CrystalIntegrationPlugin] Error checking addon recompilation: #{ex.message}")
     end
@@ -2542,6 +3087,9 @@ module Lapis
 
     # Automatically generates project bindings for custom GDScript nodes if present
     def self.ensure_project_bindings : Void
+      {% if flag?(:wasm) %}
+        return
+      {% else %}
       begin
         out_json = "src/generated/project_nodes.json"
         out_dir = "src/generated/project_nodes"
@@ -2636,15 +3184,58 @@ module Lapis
       rescue ex
         Godot.printerr("[CrystalIntegrationPlugin] Notice during ensure_project_bindings: #{ex.message}")
       end
+      {% end %}
+    end
+
+    # Highlights a compiler error line inside Godot's open ScriptEditor tab if matching
+    def self.highlight_diagnostic_in_script_editor(file_path : String, line_1_based : Int32) : Void
+      return if headless_suppressed? || file_path.empty? || line_1_based <= 0
+      return if Godot::EditorInterface.singleton_ptr.null?
+      ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
+      script_editor = ed_iface.get_script_editor rescue nil
+      return unless script_editor && !script_editor.pointer.null?
+
+      norm_target = file_path.gsub('\\', '/')
+      open_scripts = script_editor.call_obj("get_open_scripts") rescue nil
+      open_editors = script_editor.call_obj("get_open_script_editors") rescue nil
+      return unless open_scripts && open_editors
+
+      cnt = open_scripts.call_i64("size") rescue 0_i64
+      ed_cnt = open_editors.call_i64("size") rescue 0_i64
+      limit = cnt < ed_cnt ? cnt : ed_cnt
+      limit.times do |idx|
+        scr = open_scripts.call_obj("get", idx) rescue nil
+        next unless scr && !scr.pointer.null?
+        rpath = (scr.call_str("get_path") rescue "").sub(/^res:\/\//, "")
+        next if rpath.empty?
+        if norm_target.ends_with?(rpath)
+          ed_base = open_editors.call_obj("get", idx) rescue nil
+          next unless ed_base && !ed_base.pointer.null?
+          code_edit = ed_base.call_obj("get_base_editor") rescue nil
+          if code_edit && !code_edit.pointer.null?
+            line_idx = (line_1_based - 1).clamp(0, 100_000)
+            code_edit.call("set_line_background_color", line_idx, Godot::Color.new(0.55_f32, 0.12_f32, 0.14_f32, 0.45_f32)) rescue nil
+          end
+        end
+      end
+    rescue
     end
 
     # Compiles project Crystal code with optional release optimizations
     def self.execute_crystal_build_with_options(is_release : Bool = false) : Bool
+      {% if flag?(:android) %}
+        ensure_android_lapis_sdk!(scaffold_entry: true)
+      {% end %}
       entry_file = "src/main.cr"
-      if !Godot::SystemIO.file_exists?(entry_file) && !Godot::ProjectSettings.singleton_ptr.null?
+      proj_root = Dir.current
+      if !Godot::ProjectSettings.singleton_ptr.null?
         ps = Godot::ProjectSettings.new(Godot::ProjectSettings.singleton_ptr)
-        global_entry = ps.call_str("globalize_path", "res://src/main.cr").gsub('\\', '/')
-        entry_file = global_entry if !global_entry.empty? && Godot::SystemIO.file_exists?(global_entry)
+        g_root = ps.call_str("globalize_path", "res://").gsub('\\', '/').chomp('/')
+        proj_root = g_root unless g_root.empty?
+        if !Godot::SystemIO.file_exists?(entry_file)
+          global_entry = ps.call_str("globalize_path", "res://src/main.cr").gsub('\\', '/')
+          entry_file = global_entry if !global_entry.empty? && Godot::SystemIO.file_exists?(global_entry)
+        end
       end
 
       if !Godot::SystemIO.file_exists?(entry_file)
@@ -2652,10 +3243,23 @@ module Lapis
         return false
       end
 
-      ensure_project_bindings
+      {% unless flag?(:android) %}
+        ensure_project_bindings
+      {% end %}
       Lapis::Editor::StatePreserver.snapshot_edited_scene
 
-      out_dll = {% if flag?(:windows) %}
+      out_dll = {% if flag?(:android) %}
+                  cache_dir = if !Godot::OS.singleton_ptr.null?
+                                os_inst = Godot::OS.new(Godot::OS.singleton_ptr)
+                                c = os_inst.call_str("get_cache_dir").gsub('\\', '/').chomp('/')
+                                c.empty? ? Dir.tempdir : c
+                              else
+                                Dir.tempdir
+                              end
+                  hot_dir = "#{cache_dir}/lapis_hot_reload"
+                  Dir.mkdir_p(hot_dir) unless Dir.exists?(hot_dir)
+                  "#{hot_dir}/libgame_#{::Time.utc.to_unix_ms}.so"
+                {% elsif flag?(:windows) %}
                   "bin/game.dll"
                 {% elsif flag?(:darwin) %}
                   "bin/game.dylib"
@@ -2673,6 +3277,147 @@ module Lapis
                    {% else %}
                      "-shared"
                    {% end %}
+
+      # Prefer embedded in-process liblapis_compiler when available (mandatory on Android Editor)
+      if ::ENV["LAPIS_DISABLE_EMBEDDED_COMPILER"]? != "1" && Lapis::EmbeddedCompiler.available?(proj_root)
+        {% unless flag?(:android) || flag?(:wasm) %}
+          sanitize_project_shard_links!(proj_root)
+        {% end %}
+        cpaths = [] of String
+        ["../src", "../../src", "../../../src", "addons", "lib", "src", "#{proj_root}/addons", "#{proj_root}/lib", "#{proj_root}/src"].each do |cand|
+          if Dir.exists?(cand)
+            full_c = File.expand_path(cand)
+            cpaths << full_c unless cpaths.includes?(full_c)
+          end
+        end
+        lib_dirs = [
+          "bin",
+          "../bin",
+          "../lib",
+          "addons/crystal_integration/bin",
+          "addons/crystal_integration/lib/windows",
+          "lib/lapis/rsrc/windows/libs",
+          "bin/lib",
+          "rsrc/windows/libs",
+          "#{proj_root}/bin",
+          "#{proj_root}/bin/lib",
+          "#{proj_root}/addons/crystal_integration/bin",
+          "#{proj_root}/addons/crystal_integration/lib/windows",
+          "#{proj_root}/lib/lapis/rsrc/windows/libs",
+          "#{proj_root}/rsrc/windows/libs",
+          "/usr/share/lapis/addons/crystal_integration/bin",
+        ].select { |d| Dir.exists?(d) }.map { |d| File.expand_path(d) }
+        {% if flag?(:windows) %}
+          if cr_exe = Process.find_executable("crystal")
+            cr_p = Path.new(cr_exe)
+            [cr_p.parent.join("lib").to_s, cr_p.parent.parent.join("lib").to_s].each do |ld|
+              lib_dirs << ld if Dir.exists?(ld)
+            end
+          end
+          [
+            ::ENV["LOCALAPPDATA"]?.try { |la| File.join(la, "Programs", "Lapis", "lib") },
+            ::ENV["ProgramFiles"]?.try { |pf| File.join(pf, "Lapis", "lib") },
+            "C:/SolVinCache/tools/llvm-24-wasm/libs",
+            "C:/SolVinCache/tools/crystal/lib",
+          ].compact.each do |ld|
+            lib_dirs << ld if Dir.exists?(ld)
+          end
+        {% end %}
+
+        d_flags = [] of String
+        {% if flag?(:android) %}
+          d_flags += ["android", "android_gdextension", "no_editor", "no_debugger", "no_crash_handler", "without_mt", "without_openssl"]
+        {% elsif !flag?(:windows) %}
+          d_flags << "without_mt"
+        {% end %}
+
+        target_triple = {% if flag?(:android) && flag?(:aarch64) %}
+                          "aarch64-linux-android29"
+                        {% elsif flag?(:android) && flag?(:x86_64) %}
+                          "x86_64-linux-android29"
+                        {% else %}
+                          nil
+                        {% end %}
+
+        android_link_args : Array(String)? = nil
+        {% if flag?(:android) %}
+          android_link_args = build_android_game_link_args(proj_root)
+        {% end %}
+
+        emb_spec = Lapis::EmbeddedCompiler::BuildSpec.new(
+          entry: entry_file,
+          output: out_dll,
+          working_dir: proj_root,
+          crystal_paths: cpaths,
+          library_paths: lib_dirs.uniq,
+          target_triple: target_triple,
+          flags: d_flags,
+          link_flags: link_flags,
+          link_args: android_link_args,
+          release: is_release,
+          single_module: is_release || {% if flag?(:linux) && !flag?(:android) %}true{% else %}false{% end %},
+          debug: !is_release
+        )
+
+        Godot.print("[CrystalIntegrationPlugin] Compiling via embedded liblapis_compiler -> #{out_dll}...")
+        diag_messages = [] of String
+        emb_res = Lapis::EmbeddedCompiler.build(
+          emb_spec,
+          search_hint: proj_root,
+          on_progress: ->(ev : Lapis::EmbeddedCompiler::StageEvent) {
+            if ev.elapsed_ms < 0
+              Godot.log_debug("Editor", "[Compiler #{ev.stage_index}/#{ev.total_stages}] #{ev.stage_name}...")
+            end
+            nil
+          },
+          on_diagnostic: ->(diag : Lapis::EmbeddedCompiler::Diagnostic) {
+            msg = diag.formatted.empty? ? diag.message : diag.formatted
+            if diag.severity == "warning"
+              Godot.log_debug("Editor", "[Compiler Warning] #{msg}")
+            else
+              diag_messages << msg
+              highlight_diagnostic_in_script_editor(diag.file, diag.line)
+            end
+            nil
+          }
+        )
+
+        if emb_res.success && File.exists?(out_dll)
+          {% if flag?(:android) %}
+            finalize_android_game_build!(out_dll, proj_root)
+          {% else %}
+            if File.directory?("../bin")
+              copy_if_changed(out_dll, "../bin/#{File.basename(out_dll)}")
+            end
+            addon_bin_target = "addons/crystal_integration/bin/#{File.basename(out_dll)}"
+            if File.directory?("addons/crystal_integration/bin")
+              copy_if_changed(out_dll, addon_bin_target)
+            end
+          {% end %}
+          if (dlg = @@error_dialog) && dlg.alive?
+            dlg.hide
+          end
+          {% unless flag?(:android) || flag?(:wasm) %}
+            write_workspace_stamp!(proj_root)
+            update_build_manifest_root!(out_dll, proj_root)
+          {% end %}
+          @@last_game_dll_mtime = File.info(out_dll).modification_time rescue nil
+          Godot.print("[CrystalIntegrationPlugin] Embedded Crystal build succeeded in #{emb_res.elapsed_sec.round(2)}s: #{out_dll}")
+          return true
+        else
+          err_str = diag_messages.empty? ? "Embedded Crystal build failed." : diag_messages.join("\n\n")
+          report_build_failure("Embedded Crystal build", "", err_str, emb_res.exit_code)
+          return false
+        end
+      end
+
+      {% if flag?(:android) %}
+        report_build_failure("Android Crystal build", "", "Embedded liblapis_compiler.so is required on Android Editor (OS subprocess execution is blocked by Android SELinux).", 1)
+        return false
+      {% elsif flag?(:wasm) %}
+        report_build_failure("Web Editor Crystal build", "", "Use start_editor_build_session (async Web Worker compiler) inside the Godot Web Editor.", 1)
+        return false
+      {% else %}
 
       compiler_env = build_compiler_env
       lapis_candidates = [
@@ -2729,6 +3474,8 @@ module Lapis
           end
         end
         if File.exists?(out_dll)
+          write_workspace_stamp!(proj_root)
+          update_build_manifest_root!(out_dll, proj_root)
           @@last_game_dll_mtime = File.info(out_dll).modification_time rescue nil
         end
         true
@@ -2736,6 +3483,7 @@ module Lapis
         report_build_failure("Crystal build", out_msg, err_msg, status.exit_code)
         false
       end
+      {% end %}
     rescue ex
       report_build_failure("Crystal build", "", "Error running build: #{ex.message}", 1)
       false
@@ -2778,6 +3526,7 @@ module Lapis
 
     def _process(delta : Float64) : Void
       Fiber.yield
+      Lapis::CompileProgressController.instance.poll(delta) rescue nil
       if @@in_editor_tests_pending && !@@in_editor_tests_running
         @@in_editor_tests_pending = false
         self.class.run_in_editor_tool_tests
@@ -2788,7 +3537,6 @@ module Lapis
       if dbg = @@debugger_plugin
         dbg.call("poll") rescue nil
       end
-      Lapis::AsyncCommandRunner.instance.poll rescue nil
 
       if Godot.editor_hint?
         if ::ENV["LIBGODOT_TEST_BUILD_BUTTON"]? == "1" || !::ENV["LIBGODOT_TEST_RELOAD_CYCLES"]?.nil?
@@ -2960,6 +3708,1360 @@ module Lapis
       sync_scene_tree_buttons_if_needed
     rescue ex
       Godot.print("[CrystalIntegrationPlugin] Note: link_scripts_in_edited_scene: #{ex.message}")
+    end
+
+    # =========================================================================
+    # Android Godot Editor Support (SDK Bootstrap, Dual-Target Link, Async Build)
+    # =========================================================================
+
+    def self.resolve_active_project_root : String
+      if !Godot::ProjectSettings.singleton_ptr.null?
+        ps = Godot::ProjectSettings.new(Godot::ProjectSettings.singleton_ptr)
+        g_root = (ps.call_str("globalize_path", "res://") rescue "").gsub('\\', '/').chomp('/')
+        return g_root unless g_root.empty?
+      end
+      Dir.current
+    rescue
+      Dir.current
+    end
+
+    def self.build_android_game_link_args(proj_root : String) : Array(String)?
+      {% if flag?(:android) %}
+        elf_emul = {% if flag?(:aarch64) %}"aarch64linux"{% else %}"elf_x86_64"{% end %}
+        abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
+        deps_cand = [
+          "#{proj_root}/addons/crystal_integration/rsrc/android/#{abi_sub}",
+          "#{proj_root}/rsrc/android/#{abi_sub}",
+        ].find { |d| File.exists?("#{d}/libgc.a") && Dir.exists?("#{d}/sysroot") }
+        return nil unless deps_cand
+        sysroot = "#{deps_cand}/sysroot"
+        args = [
+          "ld.lld", "-m", elf_emul, "-shared", "-Bsymbolic",
+          "--eh-frame-hdr", "--build-id=sha1",
+          "-z", "max-page-size=16384", "-z", "common-page-size=16384",
+          "-z", "relro", "-z", "now", "-z", "noexecstack",
+          "--export-dynamic-symbol=crystal_library_init",
+          "--export-dynamic-symbol=crystal_godot_init",
+          "--export-dynamic-symbol=crystal_godot_frame",
+          "--export-dynamic-symbol=crystal_godot_main_loop_shutdown",
+          "#{sysroot}/crtbegin_so.o", "@OBJECTS",
+        ]
+        bridge_o = "#{deps_cand}/crystal_bridge.o"
+        args << bridge_o if File.exists?(bridge_o)
+        args << "#{deps_cand}/libgc.a"
+        args << "#{deps_cand}/libpcre2-8.a"
+        ["libc++_static.a", "libc++abi.a", "libunwind.a", "libclang_rt.builtins.a"].each do |ar|
+          ar_p = "#{sysroot}/#{ar}"
+          args << ar_p if File.exists?(ar_p)
+        end
+        args.concat(["-L#{sysroot}", "-lz", "-llog", "-ldl", "-lm", "-lc", "#{sysroot}/crtend_so.o", "-o", "@OUTPUT"])
+        args
+      {% else %}
+        nil
+      {% end %}
+    end
+
+    def self.finalize_android_game_build!(out_so : String, proj_root : String) : Void
+      {% if flag?(:android) %}
+        File.chmod(out_so, 0o500) rescue nil
+        ::ENV["LAPIS_ANDROID_HOT_RELOAD_SO"] = out_so
+
+        hot_dir = File.dirname(out_so)
+        ptr_file = "#{hot_dir}/active_game_so_#{Process.pid}.txt"
+        File.write(ptr_file, "#{out_so}\n") rescue nil
+
+        # Also sync to addons/crystal_integration/bin/android/<abi>/libgame.so so pressing
+        # Play (▶) launches `:GodotGame` with the newly compiled Crystal binary!
+        # Use raw IO.copy (without File.copy's chmod(0o500)) because Android external storage FUSE rejects chmod/0o500 creation.
+        abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
+        play_target = "#{proj_root}/addons/crystal_integration/bin/android/#{abi_sub}/libgame.so"
+        Dir.mkdir_p(File.dirname(play_target)) rescue nil
+        tmp_target = "#{play_target}.tmp_#{Process.pid}"
+        begin
+          File.open(out_so, "rb") do |s_io|
+            File.open(tmp_target, "wb") do |d_io|
+              IO.copy(s_io, d_io)
+            end
+          end
+          File.delete(play_target) if File.exists?(play_target)
+          File.rename(tmp_target, play_target)
+          Godot.print("[CrystalIntegrationPlugin] Staged Android Play binary -> #{play_target} (#{File.size(play_target)} bytes)")
+        rescue ex
+          File.delete(tmp_target) if File.exists?(tmp_target)
+          begin
+            File.open(out_so, "rb") do |s_io|
+              File.open(play_target, "wb") do |d_io|
+                IO.copy(s_io, d_io)
+              end
+            end
+            Godot.print("[CrystalIntegrationPlugin] Staged Android Play binary (direct) -> #{play_target} (#{File.size(play_target)} bytes)")
+          rescue ex2
+            Godot.printerr("[CrystalIntegrationPlugin] Failed staging #{play_target}: #{ex.message} / #{ex2.message}")
+          end
+        end
+
+        # Keep at most the 3 newest hot-reload .so files so app cache stays lean without unmapping active handles
+        begin
+          old_hot = Dir.glob("#{hot_dir}/libgame_*.so").sort
+          if old_hot.size > 3
+            old_hot[0...-3].each do |stale|
+              next if stale == out_so
+              File.chmod(stale, 0o600) rescue nil
+              File.delete(stale) rescue nil
+            end
+          end
+        rescue
+        end
+      {% end %}
+    end
+
+    def self.ensure_android_lapis_sdk!(proj_root : String? = nil, scaffold_entry : Bool = false) : Bool
+      {% if flag?(:android) %}
+        root = proj_root || resolve_active_project_root
+        lapis_lib_dir = "#{root}/lib/lapis"
+        sdk_zip = "#{root}/addons/crystal_integration/rsrc/sdk/lapis_sdk.zip"
+        stamp_file = "#{root}/lib/.lapis_sdk_stamp"
+        expected_stamp = File.exists?(sdk_zip) ? "#{File.size(sdk_zip)}:#{File.info(sdk_zip).modification_time.to_unix}" : ""
+        current_stamp = File.exists?(stamp_file) ? (File.read(stamp_file).strip rescue "") : ""
+        if File.exists?(sdk_zip) && (!File.exists?("#{lapis_lib_dir}/src/lapis.cr") || current_stamp != expected_stamp)
+          Godot.print("[CrystalIntegrationPlugin] Extracting offline Lapis SDK (#{sdk_zip}) -> #{root}/lib/...")
+          lib_base = "#{root}/lib"
+          FileUtils.mkdir_p(lib_base)
+          File.open(sdk_zip, "rb") do |f_io|
+            Compress::Zip::Reader.open(f_io) do |zip|
+              zip.each_entry do |entry|
+                next if entry.dir?
+                rel = entry.filename.gsub('\\', '/').lstrip('/')
+                next if rel.empty? || rel.includes?("..")
+                dest = File.join(lib_base, rel)
+                FileUtils.mkdir_p(File.dirname(dest))
+                File.open(dest, "wb") { |out_f| IO.copy(entry.io, out_f) }
+              end
+            end
+          end
+          File.write(stamp_file, expected_stamp) rescue nil
+          ["", "/lapis", "/cradare2", "/opal"].each do |sub|
+            dir_p = "#{lib_base}#{sub}"
+            if Dir.exists?(dir_p) && !File.exists?("#{dir_p}/.gdignore")
+              File.write("#{dir_p}/.gdignore", "") rescue nil
+            end
+          end
+          Godot.print("[CrystalIntegrationPlugin] Offline Lapis SDK extracted cleanly.")
+        end
+
+        if scaffold_entry && !File.exists?("#{root}/src/main.cr")
+          FileUtils.mkdir_p("#{root}/src")
+          File.write("#{root}/src/main.cr", "require \"lapis\"\n\nGodot.print(\"[Crystal] Loaded on Android!\")\n")
+          unless File.exists?("#{root}/shard.yml")
+            shard_txt = "name: android_game\nversion: 0.1.0\ndependencies:\n  lapis:\n    path: lib/lapis\n"
+            File.write("#{root}/shard.yml", shard_txt)
+          end
+          Godot.print("[CrystalIntegrationPlugin] Scaffolded starter src/main.cr and shard.yml.")
+        end
+        File.exists?("#{lapis_lib_dir}/src/lapis.cr")
+      {% else %}
+        true
+      {% end %}
+    rescue ex
+      Godot.printerr("[CrystalIntegrationPlugin] SDK bootstrap notice: #{ex.message}")
+      false
+    end
+
+    def self.android_game_binary_up_to_date?(proj_root : String? = nil) : Bool
+      {% if flag?(:android) %}
+        root = proj_root || resolve_active_project_root
+        abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
+        play_so = "#{root}/addons/crystal_integration/bin/android/#{abi_sub}/libgame.so"
+        return false unless File.exists?(play_so)
+        so_info = File.info?(play_so)
+        return false unless so_info && so_info.size > 16384
+        so_mtime = so_info.modification_time
+        cr_files = Dir.glob("#{root}/src/**/*.cr") + Dir.glob("#{root}/addons/**/*.cr")
+        return false if cr_files.empty?
+        cr_files.all? do |f|
+          if fi = File.info?(f)
+            fi.modification_time <= so_mtime
+          else
+            true
+          end
+        end
+      {% else %}
+        false
+      {% end %}
+    rescue
+      false
+    end
+
+    # Fast mtime + existence check across game sources and recompilable addons on both Desktop and Android
+    def self.game_binary_up_to_date?(proj_root : String? = nil) : Bool
+      root = proj_root || resolve_active_project_root
+      {% if flag?(:android) %}
+        return false unless android_game_binary_up_to_date?(root)
+        abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
+        addons_dir = "#{root}/addons"
+        if Dir.exists?(addons_dir)
+          Dir.each_child(addons_dir) do |entry|
+            next if entry == "crystal_integration"
+            next if Dir.glob("#{addons_dir}/#{entry}/*.gdextension").empty?
+            main_cr = "#{addons_dir}/#{entry}/src/main.cr"
+            next unless File.exists?(main_cr)
+            addon_so = "#{addons_dir}/#{entry}/bin/android/#{abi_sub}/lib#{entry}.so"
+            return false unless File.exists?(addon_so)
+            so_mtime = File.info?(addon_so).try(&.modification_time) || ::Time.unix(0)
+            Dir.glob("#{addons_dir}/#{entry}/src/**/*.cr").each do |sf|
+              if (fi = File.info?(sf)) && fi.modification_time > so_mtime
+                return false
+              end
+            end
+          end
+        end
+        true
+      {% elsif flag?(:web_editor) %}
+        play_wasm = "#{root}/addons/crystal_integration/bin/web/game.wasm"
+        return false unless File.exists?(play_wasm)
+        w_info = File.info?(play_wasm)
+        return false unless w_info && w_info.size > 4096
+        w_mtime = w_info.modification_time
+        cr_files = Dir.glob("#{root}/src/**/*.cr") + Dir.glob("#{root}/addons/**/*.cr")
+        return false if cr_files.empty?
+        cr_files.all? do |f|
+          if fi = File.info?(f)
+            fi.modification_time <= w_mtime
+          else
+            true
+          end
+        end
+      {% else %}
+        unless is_monorepo_or_subproject?(root)
+          audit_res = audit_workspace_health(root)
+          return false if !audit_res[:clean] && (audit_res[:relocated] || audit_res[:broken_links] > 0)
+        end
+
+        so_ext = {% if flag?(:windows) %}"dll"{% elsif flag?(:darwin) %}"dylib"{% else %}"so"{% end %}
+        out_dll = File.exists?("src/main.cr") ? "bin/game.#{so_ext}" : "#{root}/bin/game.#{so_ext}"
+        return false unless File.exists?(out_dll)
+        dll_info = File.info?(out_dll)
+        return false unless dll_info && dll_info.size > 4096
+        dll_mtime = dll_info.modification_time
+
+        src_glob_root = File.exists?("src/main.cr") ? "src/**/*.cr" : "#{root}/src/**/*.cr"
+        cr_files = Dir.glob(src_glob_root)
+        return false if cr_files.empty?
+        cr_files.each do |f|
+          if (fi = File.info?(f)) && fi.modification_time > dll_mtime
+            return false
+          end
+        end
+
+        ["shard.yml", "shard.lock", "#{root}/shard.yml", "#{root}/shard.lock"].uniq.each do |sf|
+          if File.exists?(sf) && (fi = File.info?(sf)) && fi.modification_time > dll_mtime
+            return false
+          end
+        end
+
+        addons_dir = Dir.exists?("addons") ? "addons" : (Dir.exists?("#{root}/addons") ? "#{root}/addons" : "")
+        if !addons_dir.empty? && Dir.exists?(addons_dir)
+          Dir.each_child(addons_dir) do |entry|
+            next if entry == "crystal_integration"
+            addon_path = "#{addons_dir}/#{entry}"
+            main_cr = "#{addon_path}/src/main.cr"
+            if File.exists?(main_cr)
+              addon_bin = "#{addon_path}/bin/#{entry}.#{so_ext}"
+              return false unless File.exists?(addon_bin)
+              ab_mtime = File.info?(addon_bin).try(&.modification_time) || ::Time.unix(0)
+              Dir.glob("#{addon_path}/src/**/*.cr").each do |af|
+                if (fi = File.info?(af)) && (fi.modification_time > ab_mtime || fi.modification_time > dll_mtime)
+                  return false
+                end
+              end
+            else
+              Dir.glob("#{addon_path}/src/**/*.cr").each do |af|
+                if (fi = File.info?(af)) && fi.modification_time > dll_mtime
+                  return false
+                end
+              end
+            end
+          end
+        end
+
+        true
+      {% end %}
+    rescue
+      false
+    end
+
+    # Shared path resolver for EmbeddedCompiler (crystal_paths, library_paths)
+    def self.collect_embedded_paths(proj_root : String) : Tuple(Array(String), Array(String))
+      cpaths = [] of String
+      ["../src", "../../src", "../../../src", "addons", "lib", "src", "#{proj_root}/addons", "#{proj_root}/lib", "#{proj_root}/src"].each do |cand|
+        if Dir.exists?(cand)
+          full_c = File.expand_path(cand)
+          cpaths << full_c unless cpaths.includes?(full_c)
+        end
+      end
+
+      lib_dirs = [
+        "bin",
+        "../bin",
+        "../lib",
+        "addons/crystal_integration/bin",
+        "addons/crystal_integration/lib/windows",
+        "lib/lapis/rsrc/windows/libs",
+        "bin/lib",
+        "rsrc/windows/libs",
+        "#{proj_root}/bin",
+        "#{proj_root}/bin/lib",
+        "#{proj_root}/addons/crystal_integration/bin",
+        "#{proj_root}/addons/crystal_integration/lib/windows",
+        "#{proj_root}/lib/lapis/rsrc/windows/libs",
+        "#{proj_root}/rsrc/windows/libs",
+        "/usr/share/lapis/addons/crystal_integration/bin",
+      ].select { |d| Dir.exists?(d) }.map { |d| File.expand_path(d) }
+
+      {% if flag?(:windows) %}
+        if cr_exe = Process.find_executable("crystal")
+          cr_p = Path.new(cr_exe)
+          [cr_p.parent.join("lib").to_s, cr_p.parent.parent.join("lib").to_s].each do |ld|
+            lib_dirs << ld if Dir.exists?(ld)
+          end
+        end
+        [
+          ::ENV["LOCALAPPDATA"]?.try { |la| File.join(la, "Programs", "Lapis", "lib") },
+          ::ENV["ProgramFiles"]?.try { |pf| File.join(pf, "Lapis", "lib") },
+          "C:/SolVinCache/tools/llvm-24-wasm/libs",
+          "C:/SolVinCache/tools/crystal/lib",
+        ].compact.each do |ld|
+          lib_dirs << ld if Dir.exists?(ld)
+        end
+      {% end %}
+
+      {cpaths, lib_dirs.uniq}
+    end
+
+    # Builds non-blocking BuildTasks for modified (or all) Crystal source addons in res://addons
+    def self.build_addon_compile_tasks(proj_root : String, force_all : Bool = false) : Array(Lapis::CompileProgressController::BuildTask)
+      tasks = [] of Lapis::CompileProgressController::BuildTask
+      addons_dir = if Dir.exists?("#{proj_root}/addons")
+                     "#{proj_root}/addons"
+                   elsif Dir.exists?("addons")
+                     "addons"
+                   elsif Dir.exists?("../addons")
+                     "../addons"
+                   else
+                     return tasks
+                   end
+
+      so_ext = {% if flag?(:windows) %}"dll"{% elsif flag?(:darwin) %}"dylib"{% else %}"so"{% end %}
+      link_flags = {% if flag?(:windows) %}
+                     "/DLL /ENTRY:_DllMainCRTStartup /EXPORT:crystal_godot_init"
+                   {% elsif flag?(:darwin) %}
+                     "-dynamiclib"
+                   {% else %}
+                     "-shared"
+                   {% end %}
+      use_embedded = ::ENV["LAPIS_DISABLE_EMBEDDED_COMPILER"]? != "1" && Lapis::EmbeddedCompiler.available?(proj_root)
+      cpaths, lib_dirs = use_embedded ? collect_embedded_paths(proj_root) : {[] of String, [] of String}
+
+      Dir.children(addons_dir).sort.each do |entry|
+        next if entry == "crystal_integration"
+        addon_path = "#{addons_dir}/#{entry}"
+        next unless Dir.exists?(addon_path)
+        {% if flag?(:android) || flag?(:web_editor) %}
+          next if Dir.glob("#{addon_path}/*.gdextension").empty?
+        {% end %}
+        main_cr = "#{addon_path}/src/main.cr"
+        next unless File.exists?(main_cr)
+
+        target_bin = {% if flag?(:android) %}
+                       abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
+                       "#{addon_path}/bin/android/#{abi_sub}/lib#{entry}.so"
+                     {% elsif flag?(:web_editor) %}
+                       "#{addon_path}/bin/web/#{entry}.wasm"
+                     {% else %}
+                       "#{addon_path}/bin/#{entry}.#{so_ext}"
+                     {% end %}
+        Dir.mkdir_p(File.dirname(target_bin)) rescue nil
+
+        needs_recompile = force_all || !File.exists?(target_bin)
+        unless needs_recompile
+          target_mtime = File.info?(target_bin).try(&.modification_time) || ::Time.unix(0)
+          Dir.glob("#{addon_path}/src/**/*.cr").each do |sf|
+            if (fi = File.info?(sf)) && fi.modification_time > target_mtime
+              needs_recompile = true
+              break
+            end
+          end
+        end
+        next unless needs_recompile
+
+        if use_embedded
+          d_flags = {% if flag?(:android) %}
+                      ["android", "android_gdextension", "libgodot_addon", "no_debugger", "no_crash_handler", "without_mt", "without_openssl"]
+                    {% elsif flag?(:web_editor) %}
+                      ["web", "wasm_side_module", "libgodot_addon", "no_debugger", "no_crash_handler", "no_testing", "no_doc", "without_iconv", "without_openssl", "without_zlib", "no_thread_safety", "no_wasm_fibers"]
+                    {% elsif !flag?(:windows) %}
+                      ["libgodot_addon", "without_mt"]
+                    {% else %}
+                      ["libgodot_addon"]
+                    {% end %}
+          target_triple = {% if flag?(:android) && flag?(:aarch64) %}
+                            "aarch64-linux-android29"
+                          {% elsif flag?(:android) && flag?(:x86_64) %}
+                            "x86_64-linux-android29"
+                          {% elsif flag?(:web_editor) %}
+                            "wasm32-unknown-emscripten"
+                          {% else %}
+                            nil
+                          {% end %}
+          android_link_args : Array(String)? = nil
+          {% if flag?(:android) %}
+            android_link_args = build_android_game_link_args(proj_root)
+          {% end %}
+
+          spec = Lapis::EmbeddedCompiler::BuildSpec.new(
+            entry: main_cr,
+            output: target_bin,
+            working_dir: proj_root,
+            crystal_paths: cpaths,
+            library_paths: lib_dirs,
+            target_triple: target_triple,
+            flags: d_flags,
+            link_flags: link_flags,
+            link_args: android_link_args,
+            release: false,
+            single_module: {% if (flag?(:linux) && !flag?(:android)) || flag?(:web_editor) %}true{% else %}false{% end %},
+            debug: {% if flag?(:web_editor) %}false{% else %}true{% end %},
+            wasm_side_module: {% if flag?(:web_editor) %}true{% else %}false{% end %}
+          )
+          tasks << Lapis::CompileProgressController::BuildTask.embedded("Addon '#{entry}'", spec, search_hint: proj_root)
+        else
+          {% unless flag?(:android) || flag?(:wasm) %}
+            compiler_env = build_compiler_env
+            lapis_candidates = [
+              "bin/lapis.exe", "bin/lapis",
+              "../bin/lapis.exe", "../bin/lapis",
+              "../../bin/lapis.exe", "../../bin/lapis",
+            ]
+            lapis_bin = lapis_candidates.find { |p| File.exists?(p) } || Process.find_executable("lapis")
+            if lapis_bin
+              lapis_args = ["build", "--entry", main_cr, "--output", target_bin, "--link-flags", link_flags, "--flags", "-Dlibgodot_addon"]
+              tasks << Lapis::CompileProgressController::BuildTask.subprocess("Addon '#{entry}'", File.expand_path(lapis_bin), lapis_args, env: compiler_env)
+            else
+              args = ["build", "--progress", "--link-flags", link_flags, "-Dlibgodot_addon"]
+              {% if flag?(:linux) %}
+                args << "--single-module"
+              {% end %}
+              {% unless flag?(:windows) %}
+                args << "-Dwithout_mt"
+              {% end %}
+              args.concat([main_cr, "-o", target_bin])
+              tasks << Lapis::CompileProgressController::BuildTask.subprocess("Addon '#{entry}'", "crystal", args, env: compiler_env)
+            end
+          {% end %}
+        end
+      end
+
+      tasks
+    end
+
+    # Builds a non-blocking BuildTask for the main game shared library
+    def self.build_game_compile_task(
+      proj_root : String,
+      entry_file : String,
+      is_release : Bool,
+    ) : Tuple(Lapis::CompileProgressController::BuildTask?, String)
+      out_dll = {% if flag?(:android) %}
+                  cache_dir = Lapis::EmbeddedCompiler.android_app_cache_dir || Dir.tempdir
+                  hot_dir = "#{cache_dir}/lapis_hot_reload"
+                  Dir.mkdir_p(hot_dir) rescue nil
+                  "#{hot_dir}/libgame_#{::Time.utc.to_unix_ms}.so"
+                {% elsif flag?(:web_editor) %}
+                  "#{proj_root}/addons/crystal_integration/bin/web/game.wasm"
+                {% elsif flag?(:windows) %}
+                  File.exists?("src/main.cr") ? "bin/game.dll" : "#{proj_root}/bin/game.dll"
+                {% elsif flag?(:darwin) %}
+                  File.exists?("src/main.cr") ? "bin/game.dylib" : "#{proj_root}/bin/game.dylib"
+                {% else %}
+                  File.exists?("src/main.cr") ? "bin/game.so" : "#{proj_root}/bin/game.so"
+                {% end %}
+
+      Dir.mkdir_p(File.dirname(out_dll)) rescue nil
+
+      link_flags = {% if flag?(:windows) %}
+                     "/DLL /ENTRY:_DllMainCRTStartup /EXPORT:crystal_godot_init"
+                   {% elsif flag?(:darwin) %}
+                     "-dynamiclib"
+                   {% elsif flag?(:web_editor) %}
+                     ""
+                   {% else %}
+                     "-shared"
+                   {% end %}
+
+      on_game_built = ->(built_path : String) : Nil {
+        actual = built_path.empty? ? out_dll : built_path
+        {% if flag?(:android) %}
+          finalize_android_game_build!(actual, proj_root) if File.exists?(actual)
+        {% elsif flag?(:web_editor) %}
+          ensure_web_editor_gdextensions!
+          if File.exists?(actual)
+            @@last_game_dll_mtime = File.info(actual).modification_time rescue nil
+          end
+        {% else %}
+          if File.exists?(actual)
+            if File.directory?("../bin")
+              copy_if_changed(actual, "../bin/#{File.basename(actual)}")
+            end
+            addon_bin_target = "addons/crystal_integration/bin/#{File.basename(actual)}"
+            if File.directory?("addons/crystal_integration/bin")
+              copy_if_changed(actual, addon_bin_target)
+            elsif File.directory?("#{proj_root}/addons/crystal_integration/bin")
+              copy_if_changed(actual, "#{proj_root}/addons/crystal_integration/bin/#{File.basename(actual)}")
+            end
+            write_workspace_stamp!(proj_root)
+            update_build_manifest_root!(actual, proj_root)
+            @@last_game_dll_mtime = File.info(actual).modification_time rescue nil
+          end
+        {% end %}
+        nil
+      }
+
+      label = is_release ? "Game Library (Release -O3)" : "Game Library (Debug)"
+
+      if ::ENV["LAPIS_DISABLE_EMBEDDED_COMPILER"]? != "1" && Lapis::EmbeddedCompiler.available?(proj_root)
+        cpaths, lib_dirs = collect_embedded_paths(proj_root)
+        d_flags = [] of String
+        {% if flag?(:android) %}
+          d_flags += ["android", "android_gdextension", "no_editor", "no_debugger", "no_crash_handler", "without_mt", "without_openssl"]
+        {% elsif flag?(:web_editor) %}
+          d_flags += ["web", "wasm_side_module", "no_editor", "no_debugger", "no_crash_handler", "no_testing", "no_doc", "without_iconv", "without_openssl", "without_zlib", "no_thread_safety", "no_wasm_fibers"]
+        {% elsif !flag?(:windows) %}
+          d_flags << "without_mt"
+        {% end %}
+
+        target_triple = {% if flag?(:android) && flag?(:aarch64) %}
+                          "aarch64-linux-android29"
+                        {% elsif flag?(:android) && flag?(:x86_64) %}
+                          "x86_64-linux-android29"
+                        {% elsif flag?(:web_editor) %}
+                          "wasm32-unknown-emscripten"
+                        {% else %}
+                          nil
+                        {% end %}
+
+        android_link_args : Array(String)? = nil
+        {% if flag?(:android) %}
+          android_link_args = build_android_game_link_args(proj_root)
+        {% end %}
+
+        emb_spec = Lapis::EmbeddedCompiler::BuildSpec.new(
+          entry: entry_file,
+          output: out_dll,
+          working_dir: proj_root,
+          crystal_paths: cpaths,
+          library_paths: lib_dirs,
+          target_triple: target_triple,
+          flags: d_flags,
+          link_flags: link_flags,
+          link_args: android_link_args,
+          release: {% if flag?(:web_editor) %}false{% else %}is_release{% end %},
+          single_module: is_release || {% if (flag?(:linux) && !flag?(:android)) || flag?(:web_editor) %}true{% else %}false{% end %},
+          debug: {% if flag?(:web_editor) %}false{% else %}!is_release{% end %},
+          wasm_side_module: {% if flag?(:web_editor) %}true{% else %}false{% end %}
+        )
+
+        return {Lapis::CompileProgressController::BuildTask.embedded(label, emb_spec, search_hint: proj_root, on_task_success: on_game_built), ""}
+      end
+
+      {% if flag?(:android) %}
+        return {nil, "Embedded liblapis_compiler.so is required on Android Editor (OS subprocess execution is blocked by Android SELinux)."}
+      {% elsif flag?(:wasm) %}
+        return {nil, "Web Worker compiler bridge (window.parent.__lapisWebCompiler) is required inside the Godot Web Editor."}
+      {% else %}
+        compiler_env = build_compiler_env
+        lapis_candidates = [
+          "bin/lapis.exe", "bin/lapis",
+          "../bin/lapis.exe", "../bin/lapis",
+          "../../bin/lapis.exe", "../../bin/lapis",
+        ]
+        lapis_bin = lapis_candidates.find { |p| File.exists?(p) } || Process.find_executable("lapis")
+        if lapis_bin
+          lapis_args = ["build", "--entry", entry_file, "--output", out_dll, "--link-flags", link_flags]
+          lapis_args << "--release" if is_release
+          task = Lapis::CompileProgressController::BuildTask.subprocess(label, File.expand_path(lapis_bin), lapis_args, env: compiler_env, on_task_success: on_game_built)
+          return {task, ""}
+        else
+          args = ["build", "--progress", "--stats", "--link-flags", link_flags]
+          {% unless flag?(:windows) %}
+            args << "-Dwithout_mt"
+          {% end %}
+          if is_release
+            args << "--release"
+          else
+            {% if flag?(:linux) %}
+              args << "--single-module"
+            {% end %}
+          end
+          args.concat([entry_file, "-o", out_dll])
+          task = Lapis::CompileProgressController::BuildTask.subprocess(label, "crystal", args, env: compiler_env, on_task_success: on_game_built)
+          return {task, ""}
+        end
+      {% end %}
+    end
+
+    # Unified non-blocking entry point for Toolbar Build, F5/F6 Play builds, and Crystal Hub Game builds
+    def self.start_editor_build_session(
+      title : String = "Compiling Crystal Project",
+      is_release : Bool = false,
+      include_modified_addons : Bool = true,
+      force_all_addons : Bool = false,
+      post_action : PostBuildAction = PostBuildAction::ReloadExtensions,
+      on_finished : Proc(Bool, Nil)? = nil,
+    ) : Bool
+      if building? || @@reload_pending || Godot::Bridge.reloading?
+        Godot.print("[CrystalIntegrationPlugin] Build or reload already in progress, skipping duplicate request.")
+        return false
+      end
+
+      save_open_editor_files
+      if (dbg = @@debugger_plugin) && !dbg.pointer.null?
+        dbg.call("sync_editor_breakpoints") rescue nil
+      end
+
+      proj_root = resolve_active_project_root
+      {% if flag?(:android) %}
+        ensure_android_lapis_sdk!(proj_root, scaffold_entry: true)
+      {% elsif flag?(:web_editor) %}
+        ensure_web_editor_gdextensions!
+        if !File.exists?("#{proj_root}/src/main.cr") && !File.exists?("src/main.cr")
+          FileUtils.mkdir_p("#{proj_root}/src") rescue nil
+          File.write("#{proj_root}/src/main.cr", "require \"lapis\"\n\nGodot.print(\"[Crystal] Loaded in Godot Web Editor!\")\n") rescue nil
+        end
+      {% else %}
+        sanitize_project_shard_links!(proj_root)
+      {% end %}
+
+      entry_file = if File.exists?("src/main.cr")
+                     "src/main.cr"
+                   elsif File.exists?("#{proj_root}/src/main.cr")
+                     "#{proj_root}/src/main.cr"
+                   else
+                     "src/main.cr"
+                   end
+
+      unless File.exists?(entry_file)
+        report_build_failure(title, "", "Entry file not found: #{entry_file}", 1)
+        on_finished.try(&.call(false))
+        return false
+      end
+
+      {% unless flag?(:android) %}
+        ensure_project_bindings
+      {% end %}
+      Lapis::Editor::StatePreserver.snapshot_edited_scene
+
+      tasks = [] of Lapis::CompileProgressController::BuildTask
+      if include_modified_addons || force_all_addons
+        tasks.concat(build_addon_compile_tasks(proj_root, force_all: force_all_addons))
+      end
+
+      game_task, task_err = build_game_compile_task(proj_root, entry_file, is_release)
+      unless game_task
+        report_build_failure(title, "", task_err, 1)
+        on_finished.try(&.call(false))
+        return false
+      end
+      tasks << game_task
+
+      @@building = true
+      set_toolbar_button_state("Building...", disabled: true)
+
+      started = Lapis::CompileProgressController.instance.start_pipeline(
+        title: title,
+        tasks: tasks,
+        show_modal: !headless_suppressed?
+      ) do |outcome|
+        if outcome.cancelled
+          @@building = false
+          @@reload_pending = false
+          clear_pending_play_meta!
+          set_toolbar_button_state("Build", disabled: false)
+          Godot.print("[CrystalIntegrationPlugin] Crystal compilation cancelled by user after #{outcome.elapsed_sec.round(2)}s.")
+          on_finished.try(&.call(false))
+        elsif outcome.success
+          if dlg = @@error_dialog
+            dlg.hide if dlg.alive?
+          end
+          Godot.print("[CrystalIntegrationPlugin] Crystal build succeeded in #{outcome.elapsed_sec.round(2)}s!")
+          case post_action
+          in .play_main_scene?, .play_current_scene?
+            if !Godot::Engine.singleton_ptr.null?
+              eng = Godot::Engine.new(Godot::Engine.singleton_ptr)
+              eng.call("set_meta", "crystal_pending_play_mode", post_action.play_current_scene? ? "current" : "main") rescue nil
+            end
+            reloaded = trigger_extension_reload
+            unless reloaded
+              @@building = false
+              set_toolbar_button_state("Build", disabled: false)
+              consume_pending_play_launch!
+            end
+          in .reload_extensions?
+            reloaded = trigger_extension_reload
+            unless reloaded
+              @@building = false
+              set_toolbar_button_state("Build", disabled: false)
+            end
+          in .none?
+            @@building = false
+            set_toolbar_button_state("Build", disabled: false)
+          end
+          on_finished.try(&.call(true))
+        else
+          @@building = false
+          @@reload_pending = false
+          clear_pending_play_meta!
+          set_toolbar_button_state("Build Failed", disabled: false)
+          err_msg = outcome.error_summary.empty? ? "Crystal compilation failed." : outcome.error_summary
+          report_build_failure(title, "", err_msg, outcome.exit_code)
+          on_finished.try(&.call(false))
+        end
+      end
+
+      unless started
+        @@building = false
+        set_toolbar_button_state("Build", disabled: false)
+        return false
+      end
+      true
+    end
+
+    # Unified non-blocking entry point for recompiling all Crystal source addons
+    def self.start_addon_recompile_session(
+      force_all : Bool = true,
+      reload_on_success : Bool = true,
+      on_finished : Proc(Bool, Nil)? = nil,
+    ) : Bool
+      if building? || @@reload_pending || Godot::Bridge.reloading?
+        Godot.print("[CrystalIntegrationPlugin] Build or reload already in progress.")
+        return false
+      end
+
+      save_open_editor_files
+      proj_root = resolve_active_project_root
+      tasks = build_addon_compile_tasks(proj_root, force_all: force_all)
+      if tasks.empty?
+        Godot.print("[CrystalIntegrationPlugin] All Crystal addons are already up-to-date.")
+        on_finished.try(&.call(true))
+        return true
+      end
+
+      @@building = true
+      set_toolbar_button_state("Building...", disabled: true)
+
+      started = Lapis::CompileProgressController.instance.start_pipeline(
+        title: "Recompiling Crystal Addons (#{tasks.size})",
+        tasks: tasks,
+        show_modal: !headless_suppressed?
+      ) do |outcome|
+        if outcome.cancelled
+          @@building = false
+          set_toolbar_button_state("Build", disabled: false)
+          Godot.print("[CrystalIntegrationPlugin] Addon recompilation cancelled by user.")
+          on_finished.try(&.call(false))
+        elsif outcome.success
+          Godot.print("[CrystalIntegrationPlugin] Recompiled #{tasks.size} Crystal addon(s) in #{outcome.elapsed_sec.round(2)}s!")
+          on_finished.try(&.call(true))
+          if reload_on_success
+            reloaded = trigger_extension_reload
+            unless reloaded
+              @@building = false
+              set_toolbar_button_state("Build", disabled: false)
+            end
+          else
+            @@building = false
+            set_toolbar_button_state("Build", disabled: false)
+          end
+        else
+          @@building = false
+          set_toolbar_button_state("Build Failed", disabled: false)
+          report_build_failure("Addon Recompilation", "", outcome.error_summary, outcome.exit_code)
+          on_finished.try(&.call(false))
+        end
+      end
+
+      unless started
+        @@building = false
+        set_toolbar_button_state("Build", disabled: false)
+        return false
+      end
+      true
+    end
+
+    def self.set_toolbar_button_state(text : String, disabled : Bool) : Void
+      if btn = @@compile_button
+        if !btn.pointer.null? && btn.alive?
+          btn.call("set_disabled", disabled) rescue nil
+          btn.call("set_text", text) rescue nil
+        end
+      end
+    end
+
+    def self.clear_pending_play_meta! : Void
+      return if Godot::Engine.singleton_ptr.null?
+      eng = Godot::Engine.new(Godot::Engine.singleton_ptr)
+      eng.call("remove_meta", "crystal_pending_play_mode") rescue nil
+      eng.call("remove_meta", "crystal_play_build_verified") rescue nil
+    end
+
+    # =========================================================================
+    # Workspace Relocation & Dead-Link Self-Healing (SMB / Multi-Host Mounts)
+    # =========================================================================
+
+    def self.normalize_workspace_root(path : String) : String
+      raw = path.gsub('\\', '/').strip
+      while raw.size > 1 && raw.ends_with?('/')
+        raw = raw.rchop('/')
+      end
+      {% if flag?(:windows) %}
+        raw.downcase
+      {% else %}
+        raw
+      {% end %}
+    end
+
+    def self.is_monorepo_or_subproject?(proj_root : String) : Bool
+      return false if normalize_workspace_root(proj_root).includes?("/scratch/")
+      [proj_root, File.expand_path("..", proj_root), File.expand_path("../..", proj_root)].each do |cand|
+        if (File.exists?(File.join(cand, "src/lapis.cr")) || File.exists?(File.join(cand, "src/libgodot.cr"))) &&
+           (Dir.exists?(File.join(cand, "tools/lapis")) || Dir.exists?(File.join(cand, "src/libgodot")))
+          return true
+        end
+      end
+      false
+    rescue
+      false
+    end
+
+    def self.editor_reparse_or_symlink?(path : String) : Bool
+      {% if flag?(:wasm) %}
+        false
+      {% else %}
+        if info = File.info?(path, follow_symlinks: false)
+          return true if info.symlink?
+        end
+        {% if flag?(:win32) %}
+          attrs = LibC.GetFileAttributesW(Crystal::System.to_wstr(path))
+          attrs != LibC::INVALID_FILE_ATTRIBUTES && (attrs & LibC::FILE_ATTRIBUTE_REPARSE_POINT) != 0
+        {% else %}
+          false
+        {% end %}
+      {% end %}
+    rescue
+      false
+    end
+
+    def self.editor_read_link_target?(path : String) : Tuple(String, Bool)?
+      {% if flag?(:win32) %}
+        handle = LibC.CreateFileW(
+          Crystal::System.to_wstr(path),
+          LibC::FILE_READ_ATTRIBUTES,
+          LibC::DEFAULT_SHARE_MODE,
+          nil,
+          LibC::OPEN_EXISTING,
+          LibC::FILE_FLAG_BACKUP_SEMANTICS | LibC::FILE_FLAG_OPEN_REPARSE_POINT,
+          LibC::HANDLE.null
+        )
+        return nil if handle == LibC::INVALID_HANDLE_VALUE
+        begin
+          size = 1024
+          buf = Pointer(UInt8).malloc(size)
+          while true
+            if LibC.DeviceIoControl(handle, LibC::FSCTL_GET_REPARSE_POINT, nil, 0, buf, size, out _, nil) != 0
+              reparse_data = buf.as(LibC::REPARSE_DATA_BUFFER*)
+              tag = reparse_data.value.reparseTag
+              raw_name : String? = nil
+              is_rel = false
+              if tag == LibC::IO_REPARSE_TAG_SYMLINK
+                sym = reparse_data.value.dummyUnionName.symbolicLinkReparseBuffer
+                pbuf = reparse_data.value.dummyUnionName.symbolicLinkReparseBuffer.pathBuffer.to_unsafe.as(UInt8*)
+                is_rel = (sym.flags & LibC::SYMLINK_FLAG_RELATIVE) != 0
+                raw_name = if sym.printNameLength > 0
+                             String.from_utf16(Slice.new(pbuf + sym.printNameOffset, sym.printNameLength).unsafe_slice_of(UInt16))
+                           else
+                             String.from_utf16(Slice.new(pbuf + sym.substituteNameOffset, sym.substituteNameLength).unsafe_slice_of(UInt16))
+                           end
+              elsif tag == 0xA0000003_u32
+                mnt = reparse_data.value.dummyUnionName.mountPointReparseBuffer
+                pbuf = reparse_data.value.dummyUnionName.mountPointReparseBuffer.pathBuffer.to_unsafe.as(UInt8*)
+                raw_name = if mnt.printNameLength > 0
+                             String.from_utf16(Slice.new(pbuf + mnt.printNameOffset, mnt.printNameLength).unsafe_slice_of(UInt16))
+                           else
+                             String.from_utf16(Slice.new(pbuf + mnt.substituteNameOffset, mnt.substituteNameLength).unsafe_slice_of(UInt16))
+                           end
+              end
+              if rn = raw_name
+                cleaned = if rn.starts_with?("\\??\\UNC\\")
+                            "\\\\" + rn[8..]
+                          elsif rn.starts_with?("\\??\\")
+                            rn[4..]
+                          else
+                            rn
+                          end
+                return {cleaned, is_rel}
+              end
+              return nil
+            end
+            return nil if WinError.value != WinError::ERROR_MORE_DATA || size >= LibC::MAXIMUM_REPARSE_DATA_BUFFER_SIZE
+            size *= 2
+            buf = buf.realloc(size)
+          end
+        ensure
+          LibC.CloseHandle(handle)
+        end
+      {% elsif !flag?(:wasm) %}
+        if t = File.readlink?(path)
+          return {t, !t.starts_with?('/')}
+        end
+        nil
+      {% else %}
+        nil
+      {% end %}
+    rescue
+      nil
+    end
+
+    def self.editor_unlink_reparse_point!(path : String) : Bool
+      {% if flag?(:wasm) %}
+        false
+      {% else %}
+        return false unless editor_reparse_or_symlink?(path)
+        begin
+          File.delete(path)
+          true
+        rescue
+          {% if flag?(:win32) %}
+            w = Crystal::System.to_wstr(path)
+            return true if LibC.RemoveDirectoryW(w) != 0
+            return true if LibC.DeleteFileW(w) != 0
+          {% end %}
+          false
+        end
+      {% end %}
+    end
+
+    private def self.parse_shard_path_deps(manifest_file : String) : Array(Tuple(String, String))
+      deps = [] of Tuple(String, String)
+      return deps unless File.exists?(manifest_file)
+      in_deps = false
+      current_name = ""
+      File.each_line(manifest_file) do |line|
+        trimmed = line.strip
+        next if trimmed.empty? || trimmed.starts_with?("#")
+        if trimmed == "dependencies:" || trimmed == "development_dependencies:"
+          in_deps = true
+          current_name = ""
+          next
+        elsif !line.starts_with?(" ") && !line.starts_with?("\t") && trimmed.includes?(":")
+          in_deps = false
+          current_name = ""
+          next
+        end
+        next unless in_deps
+        if line =~ /^[ \t]{2}([A-Za-z0-9_-]+):\s*$/
+          current_name = $1
+        elsif !current_name.empty? && line =~ /^[ \t]{4}path:\s*["']?([^"'#\r\n]+)["']?/
+          deps << {current_name, $1.strip}
+        end
+      end
+      deps
+    rescue
+      [] of Tuple(String, String)
+    end
+
+    private def self.sync_local_shard_tree!(src_dir : String, dst_dir : String, dep_name : String) : Bool
+      return false unless Dir.exists?(src_dir)
+      return false if normalize_workspace_root(src_dir) == normalize_workspace_root(dst_dir)
+      editor_unlink_reparse_point!(dst_dir) if editor_reparse_or_symlink?(dst_dir)
+      changed = !Dir.exists?(dst_dir)
+      FileUtils.mkdir_p(dst_dir)
+
+      src_sub = File.join(src_dir, "src")
+      dst_sub = File.join(dst_dir, "src")
+      if Dir.exists?(src_sub)
+        FileUtils.mkdir_p(dst_sub)
+        Dir.glob("#{src_sub.gsub('\\', '/')}/**/*").each do |sf|
+          next if editor_reparse_or_symlink?(sf)
+          s_info = File.info?(sf, follow_symlinks: false)
+          next unless s_info
+          rel = sf.gsub('\\', '/')[src_sub.gsub('\\', '/').size..].lstrip('/')
+          next if rel.empty?
+          df = File.join(dst_sub, rel)
+          if s_info.directory?
+            FileUtils.mkdir_p(df) unless Dir.exists?(df)
+          elsif s_info.file?
+            FileUtils.mkdir_p(File.dirname(df)) unless Dir.exists?(File.dirname(df))
+            if copy_if_changed(sf, df)
+              changed = true
+            end
+          end
+        end
+
+        dst_main = File.join(dst_sub, "main.cr")
+        dst_entry = File.join(dst_sub, "#{dep_name}.cr")
+        if File.exists?(dst_main)
+          if !Dir.exists?(File.join(dst_dir, "spec/editor"))
+            content = File.read(dst_main) rescue ""
+            if content =~ /^\s*require\s+"\.\.\/spec\/editor\/\*\*"/m
+              sanitized = content.gsub(/^(\s*)require\s+"\.\.\/spec\/editor\/\*\*"/m, "\\1# require \"../spec/editor/**\" # omitted when installed as addon without spec/editor")
+              if sanitized != content
+                File.write(dst_main, sanitized)
+                changed = true
+              end
+            end
+          end
+          if !File.exists?(dst_entry) && dep_name =~ /^[A-Za-z0-9_-]+$/
+            File.write(dst_entry, "require \"./main\"\n")
+            changed = true
+          end
+        end
+      end
+
+      ["shard.yml", "LICENSE"].each do |meta_name|
+        sm = File.join(src_dir, meta_name)
+        dm = File.join(dst_dir, meta_name)
+        changed = true if File.file?(sm) && copy_if_changed(sm, dm)
+      end
+
+      gdignore = File.join(dst_dir, ".gdignore")
+      File.write(gdignore, "") unless File.exists?(gdignore)
+      changed
+    rescue
+      false
+    end
+
+    # Purges dead/recursive/shard symlinks in `proj_root` and materializes local `path:` shards as real directories.
+    def self.sanitize_project_shard_links!(proj_root : String) : Tuple(Int32, Int32)
+      {% if flag?(:wasm) || flag?(:android) %}
+        return {0, 0}
+      {% else %}
+        return {0, 0} if proj_root.empty? || !Dir.exists?(proj_root)
+        is_mono = is_monorepo_or_subproject?(proj_root)
+        removed = 0
+        materialized = 0
+        live_sources = [] of Tuple(String, String, String)
+
+        lib_roots = [File.join(proj_root, "lib")]
+        addons_dir = File.join(proj_root, "addons")
+        if Dir.exists?(addons_dir) && !editor_reparse_or_symlink?(addons_dir)
+          Dir.each_child(addons_dir) do |a|
+            ap = File.join(addons_dir, a)
+            if editor_reparse_or_symlink?(ap)
+              if File.info?(ap, follow_symlinks: true).nil?
+                removed += 1 if editor_unlink_reparse_point!(ap)
+              end
+              next
+            end
+            al = File.join(ap, "lib")
+            lib_roots << al if editor_reparse_or_symlink?(al) || Dir.exists?(al)
+          end
+        end
+
+        lib_roots.each do |lr|
+          if editor_reparse_or_symlink?(lr)
+            removed += 1 if editor_unlink_reparse_point!(lr)
+            next
+          end
+          next unless Dir.exists?(lr)
+          Dir.each_child(lr) do |shard_name|
+            sp = File.join(lr, shard_name)
+            if editor_reparse_or_symlink?(sp)
+              if !is_mono && lr == File.join(proj_root, "lib")
+                if real_t = (File.realpath(sp) rescue nil)
+                  if Dir.exists?(real_t) && (Dir.exists?(File.join(real_t, "src")) || File.exists?(File.join(real_t, "shard.yml")))
+                    live_sources << {real_t, sp, shard_name}
+                  end
+                end
+              end
+              if !is_mono || File.info?(sp, follow_symlinks: true).nil?
+                removed += 1 if editor_unlink_reparse_point!(sp)
+              end
+              next
+            end
+            next unless Dir.exists?(sp)
+            nested_lib = File.join(sp, "lib")
+            if editor_reparse_or_symlink?(nested_lib)
+              removed += 1 if editor_unlink_reparse_point!(nested_lib)
+            end
+          end
+        end
+
+        return {removed, 0} if is_mono
+
+        live_sources.each do |(src_p, dst_p, dep_name)|
+          materialized += 1 if sync_local_shard_tree!(src_p, dst_p, dep_name)
+        end
+
+        ["shard.yml", "shard.override.yml"].each do |mf|
+          parse_shard_path_deps(File.join(proj_root, mf)).each do |(dep_name, raw_rel)|
+            norm_rel = raw_rel.gsub('\\', '/').sub(/^\.\//, "").rchop('/')
+            next if norm_rel == "lib/#{dep_name}"
+            src_dir = File.expand_path(raw_rel, proj_root)
+            next unless Dir.exists?(src_dir)
+            dst_dir = File.join(proj_root, "lib", dep_name)
+            materialized += 1 if sync_local_shard_tree!(src_dir, dst_dir, dep_name)
+          end
+        end
+
+        if Dir.exists?(File.join(proj_root, "lib"))
+          lgd = File.join(proj_root, "lib/.gdignore")
+          File.write(lgd, "") unless File.exists?(lgd)
+        end
+
+        {removed, materialized}
+      {% end %}
+    rescue
+      {0, 0}
+    end
+
+    def self.write_workspace_stamp!(proj_root : String) : Void
+      {% unless flag?(:wasm) || flag?(:android) %}
+        return if proj_root.empty? || !Dir.exists?(proj_root) || is_monorepo_or_subproject?(proj_root)
+        godot_dir = File.join(proj_root, ".godot")
+        FileUtils.mkdir_p(godot_dir) unless Dir.exists?(godot_dir)
+        gdignore = File.join(godot_dir, ".gdignore")
+        File.write(gdignore, "") unless File.exists?(gdignore)
+        payload = {
+          "version"        => 1,
+          "workspace_root" => normalize_workspace_root(proj_root),
+          "updated_at"     => ::Time.utc.to_unix,
+        }.to_json
+        File.write(File.join(godot_dir, ".lapis_workspace.json"), payload)
+      {% end %}
+    rescue
+    end
+
+    def self.update_build_manifest_root!(dll_path : String, proj_root : String) : Void
+      {% unless flag?(:wasm) || flag?(:android) %}
+        return if dll_path.empty? || proj_root.empty? || is_monorepo_or_subproject?(proj_root)
+        full_dll = File.exists?(dll_path) ? dll_path : File.join(proj_root, dll_path)
+        return unless File.exists?(full_dll)
+        manifest_path = File.join(File.dirname(full_dll), ".lapis_build_#{File.basename(full_dll)}.json")
+        norm_root = normalize_workspace_root(proj_root)
+        existing_digest = ""
+        if File.exists?(manifest_path)
+          if parsed = (::JSON.parse(File.read(manifest_path)) rescue nil)
+            existing_digest = parsed["digest"]?.try(&.as_s?) || ""
+          end
+        end
+        payload = {
+          "version"        => 2,
+          "output"         => File.basename(full_dll),
+          "digest"         => existing_digest,
+          "workspace_root" => norm_root,
+          "mtime"          => (File.info?(full_dll).try(&.modification_time.to_unix_ms) || 0_i64),
+        }.to_json
+        File.write(manifest_path, payload)
+      {% end %}
+    rescue
+    end
+
+    def self.audit_workspace_health(proj_root : String = resolve_active_project_root) : NamedTuple(clean: Bool, relocated: Bool, previous_root: String?, broken_links: Int32, stale_metadata: Bool)
+      {% if flag?(:wasm) || flag?(:android) %}
+        return {clean: true, relocated: false, previous_root: nil, broken_links: 0, stale_metadata: false}
+      {% else %}
+        if proj_root.empty? || !Dir.exists?(proj_root) || is_monorepo_or_subproject?(proj_root)
+          return {clean: true, relocated: false, previous_root: nil, broken_links: 0, stale_metadata: false}
+        end
+
+        norm_root = normalize_workspace_root(proj_root)
+        broken_links = 0
+        relocated = false
+        prev_root : String? = nil
+        stale_metadata = false
+
+        lib_dir = File.join(proj_root, "lib")
+        if editor_reparse_or_symlink?(lib_dir)
+          broken_links += 1
+          relocated = true if File.info?(lib_dir, follow_symlinks: true).nil?
+        elsif Dir.exists?(lib_dir)
+          Dir.each_child(lib_dir) do |child|
+            cp = File.join(lib_dir, child)
+            if editor_reparse_or_symlink?(cp)
+              broken_links += 1
+              if File.info?(cp, follow_symlinks: true).nil?
+                relocated = true
+              elsif (ti = editor_read_link_target?(cp))
+                t_raw, is_rel = ti
+                resolved = is_rel ? normalize_workspace_root(File.expand_path(t_raw, lib_dir)) : normalize_workspace_root(t_raw)
+                relocated = true unless resolved == norm_root || resolved.starts_with?(norm_root + "/")
+              end
+            elsif Dir.exists?(cp) && editor_reparse_or_symlink?(File.join(cp, "lib"))
+              broken_links += 1
+            end
+          end
+        end
+
+        stamp_file = File.join(proj_root, ".godot/.lapis_workspace.json")
+        if File.exists?(stamp_file)
+          if sdata = (::JSON.parse(File.read(stamp_file)) rescue nil)
+            if sroot = sdata["workspace_root"]?.try(&.as_s?)
+              n_sroot = normalize_workspace_root(sroot)
+              if !n_sroot.empty? && n_sroot != norm_root
+                prev_root = n_sroot
+                relocated = true
+              end
+            end
+          end
+        end
+
+        so_ext = {% if flag?(:windows) %}"dll"{% elsif flag?(:darwin) %}"dylib"{% else %}"so"{% end %}
+        game_manifest = File.join(proj_root, "bin/.lapis_build_game.#{so_ext}.json")
+        if File.exists?(game_manifest)
+          if mdata = (::JSON.parse(File.read(game_manifest)) rescue nil)
+            mroot = mdata["workspace_root"]?.try(&.as_s?)
+            if mroot.nil? || mroot.empty?
+              # Legacy manifest without workspace_root: flag relocated if game binary already exists without stamp
+              relocated = true if !File.exists?(stamp_file)
+            elsif normalize_workspace_root(mroot) != norm_root
+              prev_root ||= normalize_workspace_root(mroot)
+              relocated = true
+            end
+          end
+        end
+
+        meta_cfg = File.join(proj_root, ".godot/editor/project_metadata.cfg")
+        if File.exists?(meta_cfg)
+          meta_txt = File.read(meta_cfg) rescue ""
+          if m = meta_txt.match(/^executable_path\s*=\s*"([^"]+)"/m)
+            ep = m[1].strip
+            if !ep.empty? && !File.exists?(ep)
+              stale_metadata = true
+              norm_ep = normalize_workspace_root(ep)
+              if norm_ep.includes?("/#{File.basename(proj_root).downcase}/")
+                relocated = true
+              end
+            end
+          end
+        end
+
+        clean = !relocated && broken_links == 0 && !stale_metadata
+        {clean: clean, relocated: relocated, previous_root: prev_root, broken_links: broken_links, stale_metadata: stale_metadata}
+      {% end %}
+    rescue
+      {clean: true, relocated: false, previous_root: nil, broken_links: 0, stale_metadata: false}
+    end
+
+    def self.check_and_heal_workspace!(proj_root : String = resolve_active_project_root, trigger_rebuild : Bool = true) : Bool
+      {% if flag?(:wasm) || flag?(:android) %}
+        return false
+      {% else %}
+        return false if proj_root.empty? || !Dir.exists?(proj_root) || is_monorepo_or_subproject?(proj_root)
+        audit = audit_workspace_health(proj_root)
+        return false if audit[:clean]
+
+        norm_root = normalize_workspace_root(proj_root)
+        from_desc = audit[:previous_root] ? " (#{audit[:previous_root]} -> #{norm_root})" : " (#{norm_root})"
+        Godot.print("[CrystalIntegrationPlugin] Detected relocated workspace or dead host links#{from_desc} — repairing project directory...")
+
+        removed, materialized = sanitize_project_shard_links!(proj_root)
+        if removed > 0 || materialized > 0
+          Godot.print("[CrystalIntegrationPlugin] Repaired #{removed} link(s) and materialized #{materialized} local shard(s) in lib/.")
+        end
+
+        # Repair .godot/editor/project_metadata.cfg executable_path
+        meta_cfg = File.join(proj_root, ".godot/editor/project_metadata.cfg")
+        if File.exists?(meta_cfg)
+          meta_txt = File.read(meta_cfg) rescue ""
+          exe_suffix = {% if flag?(:windows) %}".exe"{% else %}""{% end %}
+          local_godot = File.join(proj_root, "godot#{exe_suffix}")
+          active_exe = if File.exists?(local_godot)
+                         local_godot.gsub('\\', '/')
+                       elsif !Godot::OS.singleton_ptr.null?
+                         (Godot::OS.new(Godot::OS.singleton_ptr).call_str("get_executable_path") rescue "").gsub('\\', '/')
+                       else
+                         ""
+                       end
+          updated_meta = meta_txt.gsub(/^executable_path\s*=\s*"([^"]+)"/m) do |full_match|
+            ep = $1.strip
+            if !File.exists?(ep) || (!normalize_workspace_root(ep).starts_with?(norm_root + "/") && File.exists?(local_godot))
+              active_exe.empty? ? "" : "executable_path=\"#{active_exe}\""
+            else
+              full_match
+            end
+          end
+          File.write(meta_cfg, updated_meta) if updated_meta != meta_txt rescue nil
+        end
+
+        if audit[:relocated]
+          # Purge stale build manifests & unlocked shadow DLLs so addons and game.dll rebuild from scratch
+          scan_bins = [File.join(proj_root, "bin"), File.join(proj_root, "addons/crystal_integration/bin")]
+          addons_dir = File.join(proj_root, "addons")
+          if Dir.exists?(addons_dir)
+            Dir.each_child(addons_dir) do |a|
+              ab = File.join(addons_dir, a, "bin")
+              scan_bins << ab if Dir.exists?(ab)
+            end
+          end
+          scan_bins.uniq.each do |bdir|
+            next unless Dir.exists?(bdir)
+            Dir.each_child(bdir) do |f|
+              if (f.starts_with?(".lapis_build_") && f.ends_with?(".json")) || f.includes?("_loaded_")
+                File.delete(File.join(bdir, f)) rescue nil
+              end
+            end
+          end
+        else
+          write_workspace_stamp!(proj_root)
+        end
+
+        bin_dir = File.join(proj_root, "bin")
+        if Dir.exists?(bin_dir)
+          bgd = File.join(bin_dir, ".gdignore")
+          File.write(bgd, "") unless File.exists?(bgd) rescue nil
+        end
+
+        is_automated_test = headless_suppressed? ||
+                            headless? ||
+                            ::ENV["GODOT_RUN_TOOL_TESTS"]? == "1" ||
+                            ::ENV["CRYSTAL_TOOL_TEST"]? == "1" ||
+                            ::ENV["LIBGODOT_FRESH_TEST"]? == "1" ||
+                            ::ENV["LIBGODOT_ACTION_DRIVER_TEST"]? == "1" ||
+                            ::ENV["LIBGODOT_TEST_BUILD_BUTTON"]? == "1" ||
+                            ::ARGV.includes?("--run-tool-tests")
+
+        if trigger_rebuild && audit[:relocated] && !is_automated_test && File.exists?(File.join(proj_root, "src/main.cr"))
+          already_attempted = false
+          if !Godot::Engine.singleton_ptr.null?
+            eng = Godot::Engine.new(Godot::Engine.singleton_ptr)
+            if eng.call_bool("has_meta", "crystal_relocation_rebuild_root")
+              already_attempted = (eng.call_str("get_meta", "crystal_relocation_rebuild_root") rescue "") == norm_root
+            end
+            eng.call("set_meta", "crystal_relocation_rebuild_root", norm_root) rescue nil
+          end
+
+          if !already_attempted && (inst = @@instance) && !inst.pointer.null?
+            if (tr = (inst.get_tree rescue nil)) && !tr.pointer.null?
+              if tmr = (tr.create_timer(0.35_f64) rescue nil)
+                tmr.connect("timeout") do |_a|
+                  unless building? || @@reload_pending || Godot::Bridge.reloading?
+                    start_editor_build_session(
+                      title: "Rebuilding Crystal for Relocated Workspace",
+                      is_release: false,
+                      include_modified_addons: true,
+                      force_all_addons: true,
+                      post_action: PostBuildAction::ReloadExtensions
+                    )
+                  end
+                end
+              end
+            end
+          end
+        end
+
+        true
+      {% end %}
+    rescue ex
+      Godot.printerr("[CrystalIntegrationPlugin] Workspace relocation heal notice: #{ex.message}")
+      false
     end
   end
 end

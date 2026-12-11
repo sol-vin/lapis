@@ -91,53 +91,54 @@ describe "Lapis Platform-Specific Operations" do
     end
   end
 
-  describe "Windows installer and Crystal environment registration definitions" do
-    it "verifies install_deps.ps1 installs Crystal, Make, Git, radare2, and MSVC BuildTools with portable fallbacks and registers CRYSTAL_ENV" do
+  describe "Windows & Linux zero-Crystal-dep installer and packaging definitions" do
+    it "verifies install_deps.ps1 defaults to companion tools (vctools, radare2, git) without Make or mandatory Crystal" do
       deps_ps1 = LapisSpecHelper.repo_root.join("scripts/windows/install_deps.ps1")
       File.exists?(deps_ps1).should be_true
       content = File.read(deps_ps1)
       content.should contain("$ProgressPreference = \"SilentlyContinue\"")
-      content.should contain("$TargetCrystalVersion = \"1.21.1\"")
-      content.should contain("crystal-$TargetCrystalVersion-windows-x86_64-msvc-unsupported.zip")
-      content.should contain("make-4.4.1-without-guile-w32-bin.zip")
-      content.should contain("Install-PortableMake")
+      content.should contain("$Tools = @(\"vctools\", \"radare2\", \"git\")")
+      content.should_not contain("make-4.4.1-without-guile-w32-bin.zip")
+      content.should_not contain("Install-PortableMake")
       content.should contain("Install-PortableGit")
       content.should contain("Install-PortableRadare2")
       content.should contain("vs_buildtools.exe")
       content.should_not contain("1.15.1")
       content.should_not contain("CrystalLang.Crystal")
       content.should_not contain("crystalline_x86_64-windows.zip")
-      content.should contain("Programs\\Crystal\\crystal.exe")
-      content.should contain("scoop\\apps\\crystal\\current\\crystal.exe")
       content.should contain("Register-CrystalEnvironment")
-      content.should contain("CRYSTAL_ENV")
-      content.should contain("CRYSTAL_PATH")
-      content.should contain("CRYSTAL_LIBRARY_PATH")
-      content.should contain("CRYSTAL_CACHE_DIR")
-      content.should contain("CRYSTAL_EXEC_PATH")
       content.should contain("SendMessageTimeout")
     end
 
-    it "verifies lapis_installer.iss bundles make.exe and vswhere.exe and dispatches all checked tools with logging" do
-      iss_path = LapisSpecHelper.repo_root.join("packaging/windows/lapis_installer.iss")
-      iss_content = File.read(iss_path)
-      iss_content.should contain("{#SourceDir}\\make.exe")
-      iss_content.should contain("{#SourceDir}\\vswhere.exe")
-      iss_content.should contain("HasCrystalEnv")
-      iss_content.should contain("CheckCrystalEnvConfigured")
-      iss_content.should contain("CheckMSVCInstalled")
-      iss_content.should contain("CanRunExecutable")
-      iss_content.should contain("\\Programs\\Crystal\\crystal.exe")
-      iss_content.should contain("\\scoop\\apps\\crystal\\current\\crystal.exe")
-      iss_content.should contain("-ConfigureCrystalEnv")
-      iss_content.should contain("install_deps.log")
-      iss_content.should_not contain("if (not HasMake) and PrereqPage.Values[3]")
+    it "verifies native Windows GUI installer and package.cr bundle embedded compiler & runtime libs without make.exe, mandatory Crystal, or Inno Setup" do
+      File.exists?(LapisSpecHelper.repo_root.join("packaging/windows/lapis_installer.iss")).should be_false
+      stub_src = LapisSpecHelper.repo_root.join("tools/installer/lapis_installer_stub.cr")
+      engine_src = LapisSpecHelper.repo_root.join("tools/installer/engine.cr")
+      manifest_src = LapisSpecHelper.repo_root.join("tools/installer/manifest.cr")
+      File.exists?(stub_src).should be_true
+      File.exists?(engine_src).should be_true
+      File.exists?(manifest_src).should be_true
+
+      engine_content = File.read(engine_src)
+      engine_content.should contain("Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall")
+      engine_content.should contain("uninstall.exe")
+      engine_content.should contain(".lapis_uninstall.json")
+      engine_content.should contain("install_deps.log")
 
       install_ps1 = LapisSpecHelper.repo_root.join("scripts/windows/install.ps1")
       install_content = File.read(install_ps1)
       install_content.should contain("raw.githubusercontent.com/sol-vin/lapis/master/scripts/windows/install_deps.ps1")
       install_content.should_not contain("raw.githubusercontent.com/sol-vin/lapis/main/")
-      install_content.should contain("-ConfigureCrystalEnv")
+      install_content.should contain("@(\"vctools\", \"radare2\", \"git\")")
+      install_content.should_not contain("\"make\"")
+
+      pkg_cr = File.read(LapisSpecHelper.repo_root.join("tools/lapis/src/commands/package.cr"))
+      pkg_cr.should contain("Depends: libc6, libstdc++6, zlib1g")
+      pkg_cr.should_not contain("Depends: crystal")
+      pkg_cr.should_not contain("find_iscc")
+      pkg_cr.should contain("liblapis_compiler.so")
+      pkg_cr.should contain("lapis_compiler.dll")
+      pkg_cr.should contain("Lapis::Installer::Trailer.pack_installer")
     end
   end
 
@@ -152,21 +153,20 @@ describe "Lapis Platform-Specific Operations" do
           res[:status].success?.should be_true, "PowerShell syntax error in #{rel}:\n#{res[:output]}\n#{res[:error]}"
         end
       end
-      it "has valid Inno Setup installer script definition" do
-        iss_path = LapisSpecHelper.repo_root.join("packaging/windows/lapis_installer.iss")
-        File.exists?(iss_path).should be_true
-        content = File.read(iss_path)
-        content.should contain("[Setup]")
-        content.should contain("AppName=Lapis")
-        content.should contain("DefaultDirName={autopf}\\Lapis")
-        content.should contain("lapis.exe")
-        content.should contain("HasCrystal")
-        content.should contain("crystalline.exe")
-        content.should contain("HasCrystalline")
-        content.should contain("CheckCrystallineInstalled")
-        content.should contain("radare2.exe")
-        content.should contain("HasRadare2")
-        content.should contain("CheckRadare2Installed")
+
+      it "has valid native Lapis Windows installer stub & companion task definitions" do
+        tasks = Lapis::Commands::Package.lapis_toolchain_companion_tasks
+        ids = tasks.map(&.id)
+        ids.should contain("vctools")
+        ids.should contain("radare2")
+        ids.should contain("git")
+        ids.should contain("crystal")
+        ids.should_not contain("crystalline")
+        ids.should_not contain("innosetup")
+
+        res_file = LapisSpecHelper.repo_root.join("rsrc/windows/installer_manifest.res")
+        File.exists?(res_file).should be_true
+        File.size(res_file).should be > 500
       end
 
       it "lists complete Windows runtime dependencies" do
@@ -178,31 +178,9 @@ describe "Lapis Platform-Specific Operations" do
         bins.should contain("libgodot.dll")
       end
 
-      it "verifies find_iscc runs safely on Windows" do
-        # Should return String if installed, or nil if not installed, without crashing
-        iscc = Lapis::Commands::Package.find_iscc
-        (iscc.nil? || iscc.is_a?(String)).should be_true
-      end
-
-      it "verifies ToolChecker finds Inno Setup and reports status" do
-        iscc = Lapis::Core::ToolChecker.find_inno_setup
-        status = Lapis::Core::ToolChecker.check_inno_setup
-        status.name.should eq("innosetup")
-        status.required.should be_false
-        if iscc
-          status.installed.should be_true
-          status.path.should eq(iscc)
-        end
-      end
-
-      it "verifies lapis_installer.iss includes Inno Setup prerequisite" do
-        iss_path = LapisSpecHelper.repo_root.join("packaging/windows/lapis_installer.iss")
-        File.exists?(iss_path).should be_true
-        content = File.read(iss_path)
-        content.should contain("HasInnoSetup: Boolean;")
-        content.should contain("CheckInnoSetupInstalled")
-        content.should contain("Inno Setup Compiler")
-        content.should contain("innosetup")
+      it "verifies ToolChecker check_all contains zero legacy Inno Setup checks" do
+        statuses = Lapis::Core::ToolChecker.check_all
+        statuses.map(&.name).should_not contain("innosetup")
       end
     end
   {% elsif flag?(:linux) %}

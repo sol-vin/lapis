@@ -1,0 +1,33 @@
+# Lapis Ameba & Ameba-Security Configuration
+Globs:
+  - src/**/*.cr
+  - spec/**/*.cr
+  - tools/**/*.cr
+  - template/**/*.cr
+  - template-addon/**/*.cr
+  - examples/**/*.cr
+
+Excluded:
+  - lib
+  - "**/lib/**/*.cr"
+  - "**/generated/**/*.cr"
+  - "**/docs/**/*.cr"
+  - "**/docs.cr"
+  - src/libgodot/generated
+  - src/libgodot/docs
+  - spec/fixtures
+  - scratch
+  - dist
+
+# Lapis Node DSL & GDExtension C-ABI callbacks idiomatically use `: Void`
+# (e.g. `def _ready : Void`, `def _process(delta : Float64) : Void`).
+Lint/VoidOutsideLib:
+  Enabled: false
+
+# Lapis ArchiveSecurity validates zip/tar entries against zip-slip and symlinks.
+Security/ArchiveEntryPath:
+  Enabled: true
+  Sanitizers:
+    - ArchiveSecurity.resolve_safe_destination
+    - Core::ArchiveSecurity.resolve_safe_destination
+    - Lapis::Core::ArchiveSecurity.resolve_safe_destination

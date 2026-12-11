@@ -1,6 +1,7 @@
 require "../core/env"
 require "../core/logger"
 require "../core/process_runner"
+require "../core/ameba_ext"
 require "file_utils"
 require "option_parser"
 require "json"
@@ -15,7 +16,7 @@ module Lapis
 Usage: lapis ide <subcommand> [editor] [options]
 
 Configures editor and IDE workspaces (VS Code, Cursor, Zed, Neovim) with
-Crystalline LSP support, build tasks, and native debugger configurations.
+built-in Lapis Ameba & Security LSP support, build/lint tasks, and native debugger configurations.
 
 Subcommands:
   setup [editor]        Generate workspace settings and tasks for specified editor
@@ -89,19 +90,39 @@ HELP
         end
       end
 
+      def self.resolve_lapis_command(target_dir : Path) : String
+        local_lapis = target_dir.join("bin/lapis" + Core::Env.exe_ext)
+        if File.exists?(local_lapis)
+          "./bin/lapis#{Core::Env.exe_ext}"
+        elsif Process.find_executable("lapis")
+          "lapis"
+        else
+          Core::Env::ROOT_DIR.join("bin/lapis" + Core::Env.exe_ext).to_s.gsub('\\', '/')
+        end
+      end
+
+      def self.ensure_ameba_config(target_dir : Path, force : Bool = false) : Void
+        ameba_file = target_dir.join(".ameba.yml")
+        if !File.exists?(ameba_file) || force
+          is_addon = !File.exists?(target_dir.join("project.godot")) && File.exists?(target_dir.join("shard.yml"))
+          File.write(ameba_file, Core::AmebaExt.default_project_ameba_yml(addon: is_addon))
+          Core::Logger.debug("Configured #{ameba_file}")
+        end
+      end
+
       def self.setup_vscode(target_dir : Path, force : Bool) : Int32
+        ensure_ameba_config(target_dir, force: false)
         vscode_dir = target_dir.join(".vscode")
         FileUtils.mkdir_p(vscode_dir) unless Dir.exists?(vscode_dir)
 
-        # 1. settings.json
+        # 1. settings.json — prefer PATH-portable binaries so workspaces shared across C:/ and Z:/ network mounts stay valid
         settings_file = vscode_dir.join("settings.json")
-        root = Core::Env::ROOT_DIR
-        crystalline_path = root.join("bin/crystalline" + (Core::Env.windows? ? ".exe" : "")).to_s.gsub('\\', '/')
+        lapis_cmd = resolve_lapis_command(target_dir)
         if !File.exists?(settings_file) || force
           settings_json = <<-JSON
 {
-  "crystal-lang.server": "#{crystalline_path}",
-  "crystal-lang.serverArguments": ["--stdio"],
+  "crystal-lang.server": "#{lapis_cmd}",
+  "crystal-lang.serverArguments": ["lsp", "--stdio"],
   "crystal-lang.compiler": "crystal",
   "files.associations": {
     "*.cr": "crystal",
@@ -120,12 +141,14 @@ JSON
           begin
             parsed = ::JSON.parse(File.read(settings_file)).as_h
             mutated = false
-            if !parsed.has_key?("crystal-lang.server")
-              parsed["crystal-lang.server"] = ::JSON::Any.new(crystalline_path)
+            existing_srv = parsed["crystal-lang.server"]?.try(&.as_s?) || ""
+            if !parsed.has_key?("crystal-lang.server") || existing_srv.downcase.includes?("crystalline")
+              parsed["crystal-lang.server"] = ::JSON::Any.new(lapis_cmd)
+              parsed["crystal-lang.serverArguments"] = ::JSON::Any.new([::JSON::Any.new("lsp"), ::JSON::Any.new("--stdio")])
               mutated = true
             end
             if !parsed.has_key?("crystal-lang.serverArguments")
-              parsed["crystal-lang.serverArguments"] = ::JSON::Any.new([::JSON::Any.new("--stdio")])
+              parsed["crystal-lang.serverArguments"] = ::JSON::Any.new([::JSON::Any.new("lsp"), ::JSON::Any.new("--stdio")])
               mutated = true
             end
             if !parsed.has_key?("crystal-lang.compiler")
@@ -146,7 +169,6 @@ JSON
         # 2. tasks.json
         tasks_file = vscode_dir.join("tasks.json")
         if !File.exists?(tasks_file) || force
-          lapis_cmd = Core::Env::ROOT_DIR.join("bin/lapis" + Core::Env.exe_ext).to_s.gsub('\\', '/')
           tasks_json = <<-JSON
 {
   "version": "2.0.0",
@@ -171,6 +193,12 @@ JSON
       "label": "Lapis: Run Tests",
       "type": "shell",
       "command": "#{lapis_cmd} test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Lapis: Lint & Security Audit",
+      "type": "shell",
+      "command": "#{lapis_cmd} lint",
       "problemMatcher": []
     },
     {
@@ -247,24 +275,24 @@ JSON
       end
 
       def self.setup_zed(target_dir : Path, force : Bool) : Int32
+        ensure_ameba_config(target_dir, force: false)
         zed_dir = target_dir.join(".zed")
         FileUtils.mkdir_p(zed_dir) unless Dir.exists?(zed_dir)
         settings_file = zed_dir.join("settings.json")
         if !File.exists?(settings_file) || force
-          root = Core::Env::ROOT_DIR
-          crystalline_path = root.join("bin/crystalline" + (Core::Env.windows? ? ".exe" : "")).to_s.gsub('\\', '/')
+          lapis_path = resolve_lapis_command(target_dir)
           zed_json = <<-JSON
 {
   "languages": {
     "Crystal": {
-      "language_servers": ["crystalline"]
+      "language_servers": ["ameba-ls"]
     }
   },
   "lsp": {
-    "crystalline": {
+    "ameba-ls": {
       "binary": {
-        "path": "#{crystalline_path}",
-        "arguments": ["--stdio"]
+        "path": "#{lapis_path}",
+        "arguments": ["lsp", "--stdio"]
       }
     }
   }
@@ -280,19 +308,28 @@ JSON
       end
 
       def self.setup_neovim(target_dir : Path, force : Bool) : Int32
+        ensure_ameba_config(target_dir, force: false)
         nvim_file = target_dir.join(".lapis_nvim.lua")
         if !File.exists?(nvim_file) || force
-          root = Core::Env::ROOT_DIR
-          crystalline_path = root.join("bin/crystalline" + (Core::Env.windows? ? ".exe" : "")).to_s.gsub('\\', '/')
+          lapis_path = resolve_lapis_command(target_dir)
           lua_config = <<-LUA
--- Lapis Neovim Crystalline LSP Configuration
+-- Lapis Neovim Ameba & Security LSP Configuration
 -- Source this in your init.lua or lua/plugins/lsp.lua
 local lspconfig = require('lspconfig')
-lspconfig.crystalline.setup({
-  cmd = { "#{crystalline_path}", "--stdio" },
-  filetypes = { "crystal" },
-  root_dir = lspconfig.util.root_pattern("shard.yml", ".git")
-})
+local configs = require('lspconfig.configs')
+
+if not configs.lapis_lsp then
+  configs.lapis_lsp = {
+    default_config = {
+      cmd = { "#{lapis_path}", "lsp", "--stdio" },
+      filetypes = { "crystal" },
+      root_dir = lspconfig.util.root_pattern(".ameba.yml", "shard.yml", ".git"),
+      single_file_support = true,
+    },
+  }
+end
+
+lspconfig.lapis_lsp.setup({})
 LUA
           File.write(nvim_file, lua_config)
           Core::Logger.success("Generated #{nvim_file}")

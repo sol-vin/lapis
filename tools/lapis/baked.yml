@@ -9,6 +9,7 @@ files:
   # 2. Starter Game Template (template/)
   - template/**/*
   - template/.gitignore
+  - template/.ameba.yml
   - template/.github/**/*
   - template/.githooks/**/*
 
@@ -18,6 +19,7 @@ files:
   # 4. Starter Addon Template (template-addon/)
   - template-addon/**/*
   - template-addon/.gitignore
+  - template-addon/.ameba.yml
   - template-addon/.github/**/*
   - template-addon/.githooks/**/*
 

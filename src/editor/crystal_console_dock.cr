@@ -22,8 +22,7 @@ module Lapis
     @btn_doctor : Button? = nil
     @btn_cancel : Button? = nil
 
-    def initialize(pointer : Void* = Pointer(Void).null)
-      super(pointer)
+    godot_initialize do
       self.name = "CrystalConsoleDock"
       call("set_h_size_flags", 3_i64) # SIZE_EXPAND_FILL
       call("set_v_size_flags", 3_i64) # SIZE_EXPAND_FILL
@@ -193,7 +192,11 @@ module Lapis
     end
 
     def on_cancel_pressed : Void
-      AsyncCommandRunner.instance.cancel
+      if Lapis::CompileProgressController.instance.active?
+        Lapis::CompileProgressController.instance.request_cancel
+      else
+        AsyncCommandRunner.instance.cancel
+      end
       append_line("[color=#ff6b6b]Operation cancelled by user.[/color]")
       set_busy(false)
       set_status("Cancelled.", Color.new(1.0_f32, 0.4_f32, 0.4_f32, 1.0_f32))
@@ -249,20 +252,32 @@ module Lapis
     end
 
     def trigger_specs : Void
-      return if AsyncCommandRunner.instance.running?
+      return if CrystalIntegrationPlugin.building? || AsyncCommandRunner.instance.running?
       append_line("\n[color=#00d2ff]━━━ Running Crystal Specifications ━━━[/color]")
       set_busy(true, "Specs")
 
-      AsyncCommandRunner.instance.set_on_line { |l| append_line(l) }
-      AsyncCommandRunner.instance.run("spec", "crystal", ["spec", "--no-color"]) do |exit_code, elapsed_sec, _all_output|
+      proj_root = CrystalIntegrationPlugin.resolve_active_project_root
+      task = CrystalIntegrationPlugin.build_spec_task("Crystal Unit Specifications", proj_root)
+      started = Lapis::CompileProgressController.instance.start_pipeline(
+        title: "Building & Running Crystal Specs",
+        tasks: [task],
+        show_modal: !CrystalIntegrationPlugin.headless_suppressed?
+      ) do |outcome|
         set_busy(false)
-        if exit_code == 0
-          set_status("Specs passed cleanly in #{elapsed_sec.round(2)}s!", Color.new(0.2_f32, 0.9_f32, 0.4_f32, 1.0_f32))
-          append_line("[color=#06d6a0]All specifications passed successfully in #{elapsed_sec.round(2)}s![/color]")
+        elapsed = outcome.elapsed_sec.round(2)
+        if outcome.cancelled
+          set_status("Specs cancelled (#{elapsed}s)", Color.new(0.95_f32, 0.72_f32, 0.25_f32, 1.0_f32))
+          append_line("[color=#fbbf24]Specification run cancelled by user.[/color]")
+        elsif outcome.success
+          set_status("Specs passed cleanly in #{elapsed}s!", Color.new(0.2_f32, 0.9_f32, 0.4_f32, 1.0_f32))
+          append_line("[color=#06d6a0]All specifications passed successfully in #{elapsed}s![/color]")
         else
-          set_status("Specs failed in #{elapsed_sec.round(2)}s", Color.new(1.0_f32, 0.3_f32, 0.3_f32, 1.0_f32))
+          set_status("Specs failed in #{elapsed}s", Color.new(1.0_f32, 0.3_f32, 0.3_f32, 1.0_f32))
           append_line("[color=#ff6b6b]Specification failures detected.[/color]")
         end
+      end
+      unless started
+        set_busy(false)
       end
     end
 

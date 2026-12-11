@@ -1,9 +1,11 @@
 require "lapis"
 
-# In non-release builds, load in-editor test suites so they register with Lapis::Test
-# and appear in the Crystal Editor Hub (Unit Test Runner tab)
-{% unless flag?(:release) %}
+# In non-release desktop/editor builds, load in-editor test suites and docs so they register
+# with Lapis::Test and appear in the Crystal Editor Hub
+{% unless flag?(:release) || flag?(:no_testing) || flag?(:wasm) || flag?(:web) %}
   require "../spec/editor/**"
+{% end %}
+{% unless flag?(:release) || flag?(:no_doc) || flag?(:wasm) || flag?(:web) %}
   require "./docs"
 {% end %}
 

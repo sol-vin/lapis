@@ -46,6 +46,16 @@ module Lapis
         return 0 unless Godot.editor_hint?
         return 0 if Godot::EditorInterface.singleton_ptr.null?
 
+        ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
+        root = ed_iface.get_edited_scene_root rescue nil
+        if root && root.alive? && has_resolvable_missing_node?(root)
+          scene_path = root.call_str("get_scene_file_path") rescue ""
+          unless scene_path.empty?
+            Godot.print("[StatePreserver] Upgrading MissingNode placeholders in '#{scene_path}' with newly compiled Crystal classes...")
+            ed_iface.call_deferred("reload_scene_from_path", scene_path)
+          end
+        end
+
         engine = Godot::Engine.new(Godot::Engine.singleton_ptr)
         has_state = engine.call_bool("has_meta", RECORD_META_KEY) rescue false
         return 0 unless has_state
@@ -57,8 +67,6 @@ module Lapis
         snapshots = deserialize_snapshots(raw_meta)
         return 0 if snapshots.empty?
 
-        ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
-        root = ed_iface.get_edited_scene_root rescue nil
         return 0 unless root && root.alive?
 
         hydrated_count = 0
@@ -78,6 +86,23 @@ module Lapis
 
         Godot.print("[StatePreserver] Reload complete. Hydrated #{hydrated_count} node(s) with 0 schema drift errors.")
         hydrated_count
+      end
+
+      private def self.has_resolvable_missing_node?(node : Godot::Node) : Bool
+        return false unless node.alive?
+        if (node.get_class rescue "") == "MissingNode"
+          orig = node.call_str("get_original_class") rescue ""
+          if !orig.empty?
+            cdb_ptr = Godot::Bridge.get_singleton("ClassDB")
+            if !cdb_ptr.null?
+              cdb = Godot::ClassDB.new(cdb_ptr)
+              return true if (cdb.class_exists(orig) rescue false)
+            end
+          end
+        end
+        node.get_children.any? { |c| has_resolvable_missing_node?(c) }
+      rescue
+        false
       end
 
       # Recursively discovers Crystal script nodes under root

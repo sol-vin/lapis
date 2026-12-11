@@ -2,6 +2,11 @@
 
 This document is the authoritative engineering and operational manual for AI agents and contributors working on the **Lapis for Crystal** project. Every agent working in this repository must read, understand, and strictly abide by the rules, architectural invariants, and verification protocols outlined below.
 
+> [!CAUTION]
+> **MANDATORY `master` BRANCH LOCKDOWN RULE**:
+> **YOU ARE NOT TO EVER EVER EVER COMMIT TO MASTER UNLESS WE ARE UPGRADING GODOTS VERSION TO THE NEXT VERSION. YOU ARE NEVER TO DECIDE WHEN TO DO THIS ON YOUR OWN AND YOU MUST BE ASKED BY THE USER TO COMMIT TO MASTER.**
+> All ongoing commits, bug fixes, and feature work MUST stay exclusively on the active Godot milestone branch (e.g. `4.8-rc1`). Never merge, fast-forward, cherry-pick, or push to `master` unless the user explicitly instructs you to finalize a milestone for a Godot version upgrade.
+
 ---
 
 ## 1. Architectural Invariants & Directory Separation
@@ -59,6 +64,7 @@ libgodot/
    - New addons must be scaffolded using `make new-addon NAME=<name> [DIR=<path>] [AUTHOR="..."] [DESC="..."]` (or `bin/lapis scaffold addon <name>`).
    - All examples are compiled via `make examples`.
 5. **Git Branching, Versioned GitHub Pages & Milestone Finalization Invariant**:
+   - **YOU ARE NOT TO EVER EVER EVER COMMIT TO MASTER UNLESS WE ARE UPGRADING GODOTS VERSION TO THE NEXT VERSION. YOU ARE NEVER TO DECIDE WHEN TO DO THIS ON YOUR OWN AND YOU MUST BE ASKED BY THE USER TO COMMIT TO MASTER.**
    - **Active Milestone Branches (`X.Y-devN`, `X.Y-alphaN`, `X.Y-betaN`, `X.Y-rcN`)**: Ongoing development for the active Godot version lives on its corresponding version branch (e.g. `4.8-beta2`), which automatically deploys versioned documentation and benchmarks to `https://sol-vin.github.io/lapis/<version>/` (e.g. `https://sol-vin.github.io/lapis/4.8-beta2/`).
    - **Finalizing the Previous Milestone into `master` on Version Upgrades**: Whenever upgrading `lapis` from a previous Godot version (`<PREV_VERSION>`, e.g. `4.8-beta1`) to a new Godot version (`<NEW_VERSION>`, e.g. `4.8-beta2`), agents **MUST FIRST pull/fast-forward `<PREV_VERSION>` into `master`** (`git checkout master && git merge --ff-only <PREV_VERSION>`), push `master` (`git push origin master`), and verify that the release and CI pass on `master` (updating both the finalized `<PREV_VERSION>` release, the `latest` release, and root docs at `https://sol-vin.github.io/lapis/`).
    - **Branching the New Version from Finalized `master` & Bumping Minor Version**: Only after `<PREV_VERSION>` is pulled into `master` should `<NEW_VERSION>` be branched off `master`, with `shard.yml` and `tools/lapis/shard.yml` bumped to the next minor version (`0.<minor+1>.0`, e.g. `0.1.19` -> `0.2.0`). Each commit on `<NEW_VERSION>` advances `0.<minor+1>.X` (where `X` is the number of commits on the current branch), and squashing `<NEW_VERSION>` down into one commit preserves `0.<minor+1>.X`. Push to `origin/<NEW_VERSION>` and verify that its full CI, release, and versioned GitHub Pages deployment (`https://sol-vin.github.io/lapis/<NEW_VERSION>/`) pass 100%.
@@ -328,7 +334,7 @@ This repository includes 27 specialized Antigravity agent skills in `.agents/ski
 10. **`lapis-dsl`**: Complete specification and authoring guide for the Lapis gameplay and engine DSL in Crystal.
 11. **`lapis-dsl-authoring`**: Metaprogramming and macro authoring manual for extending the Lapis DSL and generating GDExtension bindings.
 12. **`lapis-game-design-patterns`**: User-end gameplay architecture patterns for developers building production games in Lapis.
-13. **`lapis-ide-lsp`**: Configure IDE environments (VS Code, Cursor, Zed, Neovim) and Crystalline Language Server (LSP).
+13. **`lapis-ide-lsp`**: Configure IDE environments (VS Code, Cursor, Zed, Neovim), static linting (`lapis lint`), and built-in Ameba & Security Language Server (`lapis lsp`).
 14. **`lapis-logging-telemetry`**: Diagnostic game logging, custom log filters, BBCode console output, and telemetry streaming.
 15. **`lapis-optimization-flags`**: Compile-time flags, binary stripping, and opt-in diagnostic instrumentation in Lapis games.
 16. **`lapis-project-workflow`**: Project lifecycle management using Lapis CLI: init, scaffolding, shard management, cleaning, and sync.

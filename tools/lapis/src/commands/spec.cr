@@ -45,6 +45,10 @@ HELP
         run_all = false
         engine_only = false
         cli_only = false
+        show_progress = false
+        show_stats = false
+        no_color = false
+        error_trace = false
         pass_files = [] of String
 
         parser = OptionParser.new do |opts|
@@ -53,6 +57,10 @@ HELP
           opts.on("--all", "Run both engine and CLI specifications") { run_all = true }
           opts.on("--engine-only", "Run only engine specifications (spec)") { engine_only = true }
           opts.on("--cli-only", "Run only CLI specifications (tools/lapis/spec)") { cli_only = true }
+          opts.on("--progress", "Display live Crystal compiler stage progress") { show_progress = true }
+          opts.on("-s", "--stats", "Display per-stage compiler timing and memory statistics") { show_stats = true }
+          opts.on("--no-color", "Disable ANSI color output") { no_color = true }
+          opts.on("--error-trace", "Show full Crystal compile error trace") { error_trace = true }
           opts.on("-v", "--verbose", "Enable verbose diagnostic output") { Core::Logger.verbose = true }
           opts.on("-h", "--help", "Show help") { print_help; exit 0 }
           opts.unknown_args do |before, after|
@@ -84,6 +92,10 @@ HELP
         end
 
         crystal_args = ["spec"]
+        crystal_args << "--progress" if show_progress
+        crystal_args << "--stats" if show_stats
+        crystal_args << "--no-color" if no_color
+        crystal_args << "--error-trace" if error_trace
         if ex = example_pattern
           crystal_args << "-e"
           crystal_args << ex
@@ -122,13 +134,19 @@ HELP
           "CRYSTAL_PATH"      => path_parts.uniq.join(Core::Env.path_sep),
           "CRYSTAL_CACHE_DIR" => (ENV["LAPIS_CRYSTAL_CACHE_DIR"]? || spec_cache.to_s),
         }
+        bin_paths = [root.join("bin").to_s]
+        if (global = Core::Env.global_libgodot_path) && Dir.exists?(global.join("bin"))
+          bin_paths << global.join("bin").to_s
+        end
         if Core::Env.windows?
-          bin_paths = [root.join("bin").to_s]
-          if (global = Core::Env.global_libgodot_path) && Dir.exists?(global.join("bin"))
-            bin_paths << global.join("bin").to_s
-          end
-          bin_paths << (ENV["PATH"]? || "")
-          env["PATH"] = bin_paths.reject(&.empty?).uniq.join(Core::Env.path_sep)
+          bin_paths_win = bin_paths + [(ENV["PATH"]? || "")]
+          env["PATH"] = bin_paths_win.reject(&.empty?).uniq.join(Core::Env.path_sep)
+        elsif Core::Env.macos?
+          dyld_paths = bin_paths + [(ENV["DYLD_LIBRARY_PATH"]? || "")]
+          env["DYLD_LIBRARY_PATH"] = dyld_paths.reject(&.empty?).uniq.join(Core::Env.path_sep)
+        else
+          ld_paths = bin_paths + [(ENV["LD_LIBRARY_PATH"]? || "")]
+          env["LD_LIBRARY_PATH"] = ld_paths.reject(&.empty?).uniq.join(Core::Env.path_sep)
         end
 
         Core::Logger.info("Executing: crystal #{crystal_args.join(" ")}")

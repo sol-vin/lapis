@@ -30,7 +30,7 @@ module Lapis
     COLOR_ANNOTATION   = {0.95_f32, 0.55_f32, 0.80_f32, 1.0_f32} # Pink / Gold
 
     KEYWORDS_DEF = Set{
-      "node", "node2d", "node3d", "resource", "resource_card", "gdclass", "gmodule", "autoload",
+      "node", "node2d", "node3d", "resource", "resource_card", "gdclass", "gmodule", "autoload", "godot_initialize",
       "class", "module", "struct", "def", "end", "property", "getter",
       "setter", "signal", "alias", "enum", "lib", "fun", "macro", "onready",
       "abstract", "private", "protected", "abstract_class", "static_unload",

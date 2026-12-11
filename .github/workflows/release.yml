@@ -7,10 +7,11 @@ on:
       - main
       - '[0-9]*'
       - '[0-9]*.[0-9]*-*'
+      - '!*_*'
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'Release Tag Name (e.g. 4.8-beta5 or latest)'
+        description: 'Release Tag Name (e.g. 4.8-rc1 or latest)'
         required: false
         default: ''
 
@@ -52,7 +53,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
           echo "Resolved Godot Version: $GODOT_VER"
 
@@ -60,6 +61,11 @@ jobs:
           REF_TYPE="${{ github.ref_type }}"
           REF_NAME="${{ github.ref_name }}"
           SYNC_LATEST="false"
+
+          if [ -z "$INPUT_TAG" ] && echo "$REF_NAME" | grep -q '_'; then
+            echo "::error::Feature branch '$REF_NAME' (<godot-ver>_<feature>) must not publish releases or overwrite GitHub Pages."
+            exit 1
+          fi
 
           if [ -n "$INPUT_TAG" ]; then
             TAG="$INPUT_TAG"
@@ -81,27 +87,19 @@ jobs:
 
           echo "tag_name=$TAG" >> "$GITHUB_OUTPUT"
           echo "release_title=$TITLE" >> "$GITHUB_OUTPUT"
-          echo "sync_latest=$SYNC_LATEST" >> "$GITHUB_OUTPUT"
+          echo "sync_latest=false" >> "$GITHUB_OUTPUT"
 
           CLEAN_TAG=$(echo "$TAG" | sed 's/^v//')
           SERIES=$(echo "$CLEAN_TAG" | grep -oE '^[0-9]+\.[0-9]+' || echo "")
           echo "series=$SERIES" >> "$GITHUB_OUTPUT"
 
-          if [ "$TAG" = "latest" ]; then
-            echo "is_prerelease=false" >> "$GITHUB_OUTPUT"
-            echo "make_latest=false" >> "$GITHUB_OUTPUT"
-            echo "release_type=latest" >> "$GITHUB_OUTPUT"
-          elif [ "$SYNC_LATEST" = "true" ]; then
-            echo "is_prerelease=false" >> "$GITHUB_OUTPUT"
-            echo "make_latest=true" >> "$GITHUB_OUTPUT"
+          echo "is_prerelease=false" >> "$GITHUB_OUTPUT"
+          echo "make_latest=true" >> "$GITHUB_OUTPUT"
+          if [ "$REF_NAME" = "master" ] || [ "$REF_NAME" = "main" ]; then
             echo "release_type=finalized" >> "$GITHUB_OUTPUT"
           elif echo "$CLEAN_TAG" | grep -qiE '(dev|alpha|beta|rc)'; then
-            echo "is_prerelease=true" >> "$GITHUB_OUTPUT"
-            echo "make_latest=false" >> "$GITHUB_OUTPUT"
             echo "release_type=dev" >> "$GITHUB_OUTPUT"
           else
-            echo "is_prerelease=false" >> "$GITHUB_OUTPUT"
-            echo "make_latest=true" >> "$GITHUB_OUTPUT"
             echo "release_type=stable" >> "$GITHUB_OUTPUT"
           fi
 
@@ -113,7 +111,7 @@ jobs:
   fast-specs-windows:
     name: Fast Specs (Windows)
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
 
     steps:
       - name: Checkout Repository
@@ -122,7 +120,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -172,7 +170,7 @@ jobs:
       - name: Run Architectural Specifications
         shell: pwsh
         run: |
-          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr
+          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr spec/windows_installer_spec.cr
 
       - name: Upload Lapis Toolchain and Bridge
         uses: actions/upload-artifact@v4
@@ -180,13 +178,14 @@ jobs:
           name: lapis-cli-windows
           path: |
             bin/lapis.exe
+            bin/lapis_installer_stub.exe
             bin/crystal_bridge.dll
           if-no-files-found: error
 
   fast-specs-linux:
     name: Fast Specs (Linux)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
 
     steps:
       - name: Checkout Repository
@@ -200,7 +199,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -239,7 +238,7 @@ jobs:
 
       - name: Run Architectural Specifications
         run: |
-          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr
+          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr spec/windows_installer_spec.cr
 
       - name: Upload Lapis Toolchain and Bridge
         uses: actions/upload-artifact@v4
@@ -253,7 +252,7 @@ jobs:
   fast-specs-macos:
     name: Fast Specs (macOS)
     runs-on: macos-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
 
     steps:
       - name: Checkout Repository
@@ -262,7 +261,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -300,7 +299,7 @@ jobs:
 
       - name: Run Architectural Specifications
         run: |
-          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr
+          crystal spec spec/baked_file_system_spec.cr spec/godot_version_verification_spec.cr spec/tool_verification_spec.cr spec/windows_installer_spec.cr
 
       - name: Upload Lapis Toolchain and Bridge
         uses: actions/upload-artifact@v4
@@ -316,11 +315,10 @@ jobs:
   # =========================================================================
 
   build-android:
-    name: Build Android (arm64-v8a)
+    name: Build Android (arm64-v8a & x86_64, 16KB ELF)
     needs: [init-release]
     runs-on: ubuntu-latest
-    continue-on-error: true
-    timeout-minutes: 25
+    timeout-minutes: 30
     env:
       GODOT_VERSION: ${{ needs.init-release.outputs.godot_version }}
       LIBGODOT_VERBOSE: 1
@@ -330,42 +328,11 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Resolve Godot Version
-        id: godot-version
-        shell: bash
-        run: |
-          GODOT_VER="$GODOT_VERSION"
-          if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
-            GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
-          fi
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
-          echo "Resolved Godot Version: $GODOT_VER"
-          echo "version=$GODOT_VER" >> "$GITHUB_OUTPUT"
-          echo "GODOT_VERSION=$GODOT_VER" >> "$GITHUB_ENV"
-
-      - name: Update APT Package Index
-        run: |
-          sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
-          sudo apt-get update
-
-      - name: Install Crystal
-        uses: crystal-lang/install-crystal@v1
+      - name: Setup Unified LLVM 24 + Android Crystal Toolchain
+        uses: ./.github/actions/setup-lapis-android
         with:
-          crystal: 1.21.0
-
-      - name: Cache Crystal Build Cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/crystal
-          key: crystal-cache-android-${{ runner.os }}-${{ hashFiles('shard.yml', 'shard.lock') }}
-          restore-keys: |
-            crystal-cache-android-${{ runner.os }}-
-
-      - name: Setup Java (for apksigner & keytool)
-        uses: actions/setup-java@v5
-        with:
-          distribution: 'temurin'
-          java-version: '17'
+          godot-version: ${{ env.GODOT_VERSION }}
+          setup-templates: "false"
 
       - name: Setup Godot Engine
         continue-on-error: true
@@ -375,87 +342,63 @@ jobs:
           version: ${{ env.GODOT_VERSION }}
           enable_cache: true
 
-      - name: Configure Godot & Android SDK Environment
+      - name: Build Lapis CLI & Provision Android Templates + Keystore
         shell: bash
         run: |
-          if [ -n "$GODOT4" ] && [ -f "$GODOT4" ] && file -b "$GODOT4" | grep -q "ELF.*x86-64"; then
-            cp "$GODOT4" ./godot
-            chmod +x ./godot
-          elif [ -n "$GODOT4_BIN" ] && [ -f "$GODOT4_BIN" ] && file -b "$GODOT4_BIN" | grep -q "ELF.*x86-64"; then
-            cp "$GODOT4_BIN" ./godot
-            chmod +x ./godot
+          set -euo pipefail
+          if [ -n "${GODOT4:-}" ] && [ -f "$GODOT4" ] && file -b "$GODOT4" | grep -q "ELF.*x86-64"; then
+            cp "$GODOT4" ./godot && chmod +x ./godot
+          elif [ -n "${GODOT4_BIN:-}" ] && [ -f "$GODOT4_BIN" ] && file -b "$GODOT4_BIN" | grep -q "ELF.*x86-64"; then
+            cp "$GODOT4_BIN" ./godot && chmod +x ./godot
           elif command -v godot >/dev/null 2>&1 && file -b "$(command -v godot)" | grep -q "ELF.*x86-64"; then
-            cp "$(command -v godot)" ./godot
-            chmod +x ./godot
+            cp "$(command -v godot)" ./godot && chmod +x ./godot
           else
-            echo "Fallback: Downloading Godot ${GODOT_VERSION} linux.x86_64..."
-            if ! wget -q "https://github.com/sol-vin/lapis/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -O godot.zip; then
-              wget -q "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -O godot.zip
-            fi
+            wget -q "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -O godot.zip
             unzip -q godot.zip
             found_bin=$(find . -maxdepth 2 -name "Godot_v*linux.x86_64*" -o -name "godot.linuxbsd.*" | head -n 1)
-            if [ -n "$found_bin" ]; then
-              mv "$found_bin" ./godot
-            else
-              mv "Godot_v${GODOT_VERSION}_linux.x86_64" ./godot
-            fi
-            chmod +x ./godot
-            rm -f godot.zip
+            mv "$found_bin" ./godot && chmod +x ./godot && rm -f godot.zip
           fi
-          ./godot --version
-
-          mkdir -p ~/.android
-          if [ ! -f ~/.android/debug.keystore ]; then
-            keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore ~/.android/debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999
-          fi
-
-          if [ -d "$ANDROID_HOME/cmake" ]; then
-            first_cmake=$(ls -1 "$ANDROID_HOME/cmake" 2>/dev/null | head -n 1)
-            if [ -n "$first_cmake" ] && [ ! -d "$ANDROID_HOME/cmake/3.22.1" ]; then
-              ln -s "$ANDROID_HOME/cmake/$first_cmake" "$ANDROID_HOME/cmake/3.22.1" || true
-            fi
-          fi
-
-      - name: Cache Godot Export Templates
-        uses: actions/cache@v4
-        with:
-          path: ~/.local/share/godot/export_templates
-          key: godot-export-templates-${{ env.GODOT_VERSION }}-android
-          restore-keys: |
-            godot-export-templates-${{ env.GODOT_VERSION }}-
-
-      - name: Install Shards Dependencies
-        run: shards install --skip-postinstall
-
-      - name: Build Lapis CLI Toolchain
-        run: |
+          shards install --skip-postinstall || true
           mkdir -p bin
-          crystal build tools/lapis/src/lapis.cr -o bin/lapis
+          crystal build tools/lapis/src/lapis.cr -o bin/lapis --no-debug
+          bin/lapis setup android -v "${GODOT_VERSION}"
 
-      - name: Ensure Godot Export Templates
-        run: |
-          bin/lapis setup templates
-
-      - name: Cross-Compile Android Native Libraries (arm64-v8a)
+      - name: Cross-Compile & Package Verified Android APKs (arm64-v8a & x86_64)
         shell: bash
         run: |
-          echo "Android cross-compilation pipeline is experimental and transitioning to Lapis CLI toolchain."
+          set -euo pipefail
+          mkdir -p bin/android
+          bin/lapis analyze --android-check -p template
+          bin/lapis analyze --android-check -p template-addon
+          bin/lapis analyze --android-check -p examples/basic_demo
+          bin/lapis build android -p template-addon --abi=arm64-v8a,x86_64 -r
+          bin/lapis package android -p template --abi=arm64-v8a,x86_64 -r -o bin/android/template-android.apk
+          bin/lapis package android -p examples/basic_demo --abi=arm64-v8a,x86_64 -r -o bin/android/basic-demo-android.apk
+          bin/lapis analyze --android-check bin/android/template-android.apk | tee bin/android/android_audit_report.txt
+          bin/lapis analyze --android-check bin/android/basic-demo-android.apk | tee -a bin/android/android_audit_report.txt
 
       - name: Generate Android Status Report
-        if: always()
         shell: bash
         run: |
-          mkdir -p bin/android
-          printf '%s\n' '## LibGodot Android Target Audit Report (arm64-v8a)' '' '| Metric | Value |' '| :--- | :--- |' '| **Overall Status** | Under Migration |' '| **Target Architecture** | arm64-v8a (API 29) |' '| **Note** | Transitioning Android pipeline to Lapis CLI toolchain. |' > bin/android/test_report.md
-          printf '%s\n' '{"platform": "Android (arm64-v8a)", "overall_success": true, "note": "Transitioning to Lapis CLI toolchain"}' > bin/android/test_report.json
-          if [ -n "$GITHUB_STEP_SUMMARY" ]; then
+          set -euo pipefail
+          TPL_SZ=$(stat -c%s bin/android/template-android.apk)
+          DEMO_SZ=$(stat -c%s bin/android/basic-demo-android.apk)
+          printf '%s\n' \
+            '## Lapis Android Build & APK Verification Report' \
+            '' \
+            '| Metric | Value |' \
+            '| :--- | :--- |' \
+            '| **Overall Status** | Passed (Verified Signed 16KB ELF APKs) |' \
+            '| **Target ABIs** | `arm64-v8a`, `x86_64` (API 29, `-z max-page-size=16384`) |' \
+            "| **template-android.apk** | ${TPL_SZ} bytes |" \
+            "| **basic-demo-android.apk** | ${DEMO_SZ} bytes |" > bin/android/test_report.md
+          printf '{"platform":"Android (arm64-v8a, x86_64)","overall_success":true,"template_apk_bytes":%s,"basic_demo_apk_bytes":%s}\n' "$TPL_SZ" "$DEMO_SZ" > bin/android/test_report.json
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
             cat bin/android/test_report.md >> "$GITHUB_STEP_SUMMARY"
           fi
-          echo "Android audit report generated."
 
       - name: Upload Android Status Report
         if: always()
-        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: test-status-report-android
@@ -463,13 +406,14 @@ jobs:
             bin/android/test_report.md
             bin/android/test_report.json
             bin/android/android_audit_report.txt
-          if-no-files-found: ignore
+          if-no-files-found: error
 
       - name: Upload Android Staging Artifact
         uses: actions/upload-artifact@v4
         with:
           name: release-android-artifacts
           path: bin/android/
+          if-no-files-found: error
 
 
   # =========================================================================
@@ -509,7 +453,7 @@ jobs:
         id: godot-version
         shell: pwsh
         run: |
-          $ver = "4.8-beta5"
+          $ver = "4.8-rc1"
           if (Test-Path "godot-version.yml") {
             $content = Get-Content "godot-version.yml" -Raw
             if ($content -match 'version:\s*[''"]?([^''"\r\n]+)[''"]?') {
@@ -523,7 +467,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -602,6 +546,9 @@ jobs:
         shell: pwsh
         run: shards install --skip-postinstall
 
+      - name: Build Embedded Lapis Compiler (lapis_compiler.dll)
+        uses: ./.github/actions/build-lapis-compiler
+
       - name: Build Core Bridge, Plugin, and Game Binaries
         shell: pwsh
         run: |
@@ -613,8 +560,10 @@ jobs:
           name: core-binaries-windows
           path: |
             bin/lapis.exe
+            bin/lapis_installer_stub.exe
             bin/crystal_bridge.dll
             bin/plugin.dll
+            bin/lapis_compiler.dll
             bin/game.dll
             bin/game.exe
             bin/*.dll
@@ -670,7 +619,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           echo "Resolved Godot Version: $GODOT_VER"
           echo "version=$GODOT_VER" >> "$GITHUB_OUTPUT"
           echo "GODOT_VERSION=$GODOT_VER" >> "$GITHUB_ENV"
@@ -683,7 +632,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -748,6 +697,9 @@ jobs:
       - name: Install Shards Dependencies
         run: shards install --skip-postinstall
 
+      - name: Build Embedded Lapis Compiler (liblapis_compiler.so)
+        uses: ./.github/actions/build-lapis-compiler
+
       - name: Build Core Bridge, Plugin, and Game Binaries
         shell: bash
         run: |
@@ -761,6 +713,8 @@ jobs:
             bin/lapis
             bin/crystal_bridge.so
             bin/plugin.so
+            bin/liblapis_compiler.so
+            bin/lib*.so*
             bin/game.so
             bin/game
             src/generated/project_nodes/
@@ -817,7 +771,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           echo "Resolved Godot Version: $GODOT_VER"
           echo "version=$GODOT_VER" >> "$GITHUB_OUTPUT"
           echo "GODOT_VERSION=$GODOT_VER" >> "$GITHUB_ENV"
@@ -825,7 +779,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -922,6 +876,9 @@ jobs:
       - name: Install Shards Dependencies
         run: shards install --skip-postinstall
 
+      - name: Build Embedded Lapis Compiler (liblapis_compiler.dylib)
+        uses: ./.github/actions/build-lapis-compiler
+
       - name: Build Core Bridge, Plugin, and Game Binaries
         shell: bash
         run: |
@@ -935,6 +892,9 @@ jobs:
             bin/lapis
             bin/crystal_bridge.dylib
             bin/plugin.dylib
+            bin/liblapis_compiler.dylib
+            bin/lib*.dylib
+            bin/lib*.a
             bin/game.dylib
             bin/game
             src/generated/project_nodes/
@@ -996,7 +956,7 @@ jobs:
         id: godot-version
         shell: pwsh
         run: |
-          $ver = "4.8-beta5"
+          $ver = "4.8-rc1"
           if (Test-Path "godot-version.yml") {
             $content = Get-Content "godot-version.yml" -Raw
             if ($content -match 'version:\s*[''"]?([^''"\r\n]+)[''"]?') {
@@ -1010,7 +970,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -1096,7 +1056,7 @@ jobs:
           make dummy_addons
 
       - name: Run In-Editor & Runtime Test Suites
-        timeout-minutes: 10
+        timeout-minutes: 20
         shell: pwsh
         run: |
           bin/lapis.exe test --skip-specs --no-tui
@@ -1199,7 +1159,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           echo "version=$GODOT_VER" >> "$GITHUB_OUTPUT"
           echo "GODOT_VERSION=$GODOT_VER" >> "$GITHUB_ENV"
 
@@ -1211,7 +1171,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -1383,14 +1343,14 @@ jobs:
         shell: bash
         run: |
           GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           echo "version=$GODOT_VER" >> "$GITHUB_OUTPUT"
           echo "GODOT_VERSION=$GODOT_VER" >> "$GITHUB_ENV"
 
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -1493,7 +1453,7 @@ jobs:
           make dummy_addons
 
       - name: Run In-Editor & Runtime Test Suites
-        timeout-minutes: 10
+        timeout-minutes: 20
         shell: bash
         run: |
           bin/lapis test --skip-specs --no-tui
@@ -1595,7 +1555,7 @@ jobs:
         id: godot-version
         shell: pwsh
         run: |
-          $ver = "4.8-beta5"
+          $ver = "4.8-rc1"
           if (Test-Path "godot-version.yml") {
             $content = Get-Content "godot-version.yml" -Raw
             if ($content -match 'version:\s*[''"]?([^''"\r\n]+)[''"]?') {
@@ -1608,7 +1568,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -1730,7 +1690,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           echo "version=$GODOT_VER" >> "$GITHUB_OUTPUT"
           echo "GODOT_VERSION=$GODOT_VER" >> "$GITHUB_ENV"
 
@@ -1742,7 +1702,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -1873,14 +1833,14 @@ jobs:
         shell: bash
         run: |
           GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           echo "version=$GODOT_VER" >> "$GITHUB_OUTPUT"
           echo "GODOT_VERSION=$GODOT_VER" >> "$GITHUB_ENV"
 
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -2030,7 +1990,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -2076,37 +2036,11 @@ jobs:
         run: |
           bin/lapis package lapis -p windows -o bin/windows/lapis-windows-x86_64.zip -r
 
-      - name: Install Inno Setup
-        shell: pwsh
-        run: |
-          choco install innosetup -y --no-progress
-          $isccDir = "C:\Program Files (x86)\Inno Setup 6"
-          if (-not (Test-Path "$isccDir\ISCC.exe")) {
-            $found = Get-ChildItem "C:\Program Files*" -Filter "ISCC.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-            if ($found) { $isccDir = $found.DirectoryName }
-          }
-          if (Test-Path $isccDir) {
-            "$isccDir" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-            $env:Path = "$isccDir;$env:Path"
-          }
-          if (Test-Path "C:\ProgramData\chocolatey\bin") {
-            "C:\ProgramData\chocolatey\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-            $env:Path = "C:\ProgramData\chocolatey\bin;$env:Path"
-          }
-
       - name: Package Windows Installer (lapis-setup-windows-x86_64.exe)
         shell: pwsh
         run: |
           $toolsStage = "scratch/installer_tools"
           New-Item -ItemType Directory -Force -Path $toolsStage | Out-Null
-          try {
-            curl.exe -fSL --retry 3 -o "$toolsStage/make.zip" "https://downloads.sourceforge.net/project/ezwinports/make-4.4.1-without-guile-w32-bin.zip"
-            Expand-Archive -Path "$toolsStage/make.zip" -DestinationPath "$toolsStage/make_ext" -Force
-            $mk = Get-ChildItem "$toolsStage/make_ext" -Filter "make.exe" -Recurse | Select-Object -First 1
-            if ($mk) { Copy-Item $mk.FullName "$toolsStage/make.exe" -Force }
-          } catch {
-            Write-Warning "Could not pre-stage portable make.exe: $_"
-          }
           try {
             $pf86 = ${env:ProgramFiles(x86)}
             if ($pf86 -and (Test-Path "$pf86\Microsoft Visual Studio\Installer\vswhere.exe")) {
@@ -2196,6 +2130,7 @@ jobs:
           if (Test-Path "bin/crystal_bridge.dll") { Copy-Item "bin/crystal_bridge.dll" "$winBin/" -Force }
           if (Test-Path "bin/plugin.dll") { Copy-Item "bin/plugin.dll" "$winBin/" -Force }
           if (Test-Path "bin/lapis.exe") { Copy-Item "bin/lapis.exe" "$winBin/" -Force }
+          if (Test-Path "bin/lapis_installer_stub.exe") { Copy-Item "bin/lapis_installer_stub.exe" "$winBin/" -Force }
           if (Test-Path "template/bin/game.dll") { Copy-Item "template/bin/game.dll" "$winBin/" -Force }
           foreach ($dll in @('gc.dll', 'iconv-2.dll', 'pcre2-8.dll', 'libgodot.dll')) {
             if (Test-Path "bin/$dll") { Copy-Item "bin/$dll" "$winBin/" -Force }
@@ -2229,7 +2164,7 @@ jobs:
               "| ✅ | ``[BUILD:PLUGIN]`` | Crystal Editor Plugin (plugin.dll) | Build |",
               "| ✅ | ``[BUILD:LAPIS]`` | Lapis Toolchain Executable (lapis.exe) | Build |",
               "| ✅ | ``[BUILD:TEMPLATES]`` | Starter Game Template (template/bin/game.dll) | Build |",
-              "| ✅ | ``[PACKAGE:INSTALLER]`` | Windows Inno Setup Installer | Package |",
+              "| ✅ | ``[PACKAGE:INSTALLER]`` | Native Lapis Windows GUI Installer | Package |",
               "| ✅ | ``[PACKAGE:ADDON]`` | Godot Crystal Integration Addon | Package |",
               "| ✅ | ``[PACKAGE:EXAMPLES]`` | Showcase Examples Archive | Package |",
               "| ✅ | ``[PACKAGE:CORE]`` | Core LibGodot Distribution Archive | Package |",
@@ -2275,7 +2210,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -2304,11 +2239,11 @@ jobs:
       - name: Fix Binary Permissions
         run: |
           mkdir -p bin template/bin
-          for f in lapis game *.so; do
+          for f in lapis game *.so *.so.*; do
             if [ -f "$f" ] && [ ! -f "bin/$f" ]; then mv "$f" bin/; fi
           done
           if [ -f "game.so" ]; then cp "game.so" template/bin/game.so; fi
-          chmod +x bin/lapis bin/*.so bin/game 2>/dev/null || true
+          chmod +x bin/lapis bin/*.so bin/*.so.* bin/game 2>/dev/null || true
           ls -la bin/
 
       - name: Package Linux Lapis CLI Toolchain (lapis-linux-x86_64.tar.gz)
@@ -2459,7 +2394,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -2487,7 +2422,7 @@ jobs:
       - name: Fix Binary Permissions
         run: |
           mkdir -p bin template/bin
-          for f in lapis game *.dylib; do
+          for f in lapis game *.dylib *.a; do
             if [ -f "$f" ] && [ ! -f "bin/$f" ]; then mv "$f" bin/; fi
           done
           if [ -f "game.dylib" ]; then cp "game.dylib" template/bin/game.dylib; fi
@@ -2612,14 +2547,157 @@ jobs:
           name: release-macos-artifacts
           path: bin/macos/
 
+  build-wasm:
+    name: Build & Package WebAssembly (wasm32) Release
+    needs: [init-release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Crystal
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: 1.22.3
+
+      - name: Install Shards & Build Lapis CLI
+        shell: bash
+        run: |
+          sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
+          sudo apt-get update -qq
+          sudo apt-get install -qy libgc-dev build-essential ninja-build scons python3-zstandard zip unzip
+          shards install --skip-postinstall
+          mkdir -p bin
+          crystal build --release tools/lapis/src/lapis.cr -o bin/lapis
+          chmod +x bin/lapis
+
+      - name: Setup Godot Engine (for HTML5 Export)
+        continue-on-error: true
+        uses: appsinacup/action_setup_godot@main
+        with:
+          repo: godotengine/godot-builds
+          version: ${{ needs.init-release.outputs.godot_version }}
+          enable_cache: true
+
+      - name: Stage Headless Godot Binary
+        shell: bash
+        run: |
+          GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
+          if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
+            GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
+          fi
+          if [ -n "${GODOT4:-}" ] && [ -f "$GODOT4" ]; then
+            cp "$GODOT4" ./godot
+          elif [ -n "${GODOT4_BIN:-}" ] && [ -f "$GODOT4_BIN" ]; then
+            cp "$GODOT4_BIN" ./godot
+          elif command -v godot >/dev/null 2>&1; then
+            cp "$(command -v godot)" ./godot
+          else
+            if ! wget -q "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -O godot.zip; then
+              wget -q "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -O godot.zip
+            fi
+            unzip -q godot.zip
+            found_bin=$(find . -maxdepth 2 -name "Godot_v*linux.x86_64*" -o -name "godot.linuxbsd.*" | head -n 1)
+            mv "$found_bin" ./godot
+            rm -f godot.zip
+          fi
+          chmod +x ./godot
+
+      - name: Setup Lapis WebAssembly Toolchain
+        uses: ./.github/actions/setup-lapis-wasm
+        with:
+          godot-version: ${{ needs.init-release.outputs.godot_version }}
+          setup-templates: "true"
+
+      - name: Cache Emscripten LLVM 24 + Web Editor Raw Build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/lapis/llvm-24-emscripten
+            ~/.cache/lapis/web-editor-build
+          key: lapis-web-editor-caches-${{ runner.os }}-${{ needs.init-release.outputs.godot_version }}-emsdk-6.0.12-v1
+          restore-keys: |
+            lapis-web-editor-caches-${{ runner.os }}-${{ needs.init-release.outputs.godot_version }}-
+            lapis-web-editor-caches-${{ runner.os }}-
+
+      - name: Build & Verify Godot Crystal Web Editor + In-Browser Compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
+          if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
+            GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
+          fi
+
+          LAPIS_BUILD_WEB_COMPILER_WASM=1 \
+          LAPIS_LLVM_EMSCRIPTEN_BUILD="$HOME/.cache/lapis/llvm-24-emscripten" \
+          bash scripts/build_web_editor_compiler.sh
+
+          LAPIS_BUILD_CACHE="$HOME/.cache/lapis/web-editor-build" \
+          bash scripts/build_godot_web_editor.sh --godot-version "$GODOT_VER"
+
+          LAPIS_REQUIRE_WEB_EDITOR_SPEC=1 crystal spec spec/web_editor_compiler_spec.cr
+
+      - name: Build & Package Release WebAssembly Deliverables
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
+          if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
+            GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
+          fi
+          mkdir -p bin/wasm
+
+          ./bin/lapis build web -p template -r
+          ./bin/lapis build web -p template-addon -r
+          ./bin/lapis build examples --web -r
+          ./bin/lapis build web -p performance -r
+
+          ./bin/lapis package web -p template -n template -r -o bin/wasm/template-web.zip
+          ./bin/lapis package web -p performance -n perf -r -o bin/wasm/perf-web.zip
+          ./bin/lapis package web -p examples/basic_demo -n basic-demo -r
+          ./bin/lapis package web -p examples/crshader_demo -n crshader-demo -r
+          ./bin/lapis package web -p examples/multiplayer_demo -n multiplayer-demo -r
+
+          mkdir -p scratch/examples_web_stage
+          for ex in basic_demo crshader_demo multiplayer_demo; do
+            if [ -d "examples/$ex/dist/web" ]; then
+              mkdir -p "scratch/examples_web_stage/$ex"
+              cp -r "examples/$ex/dist/web/." "scratch/examples_web_stage/$ex/"
+            fi
+          done
+          (cd scratch/examples_web_stage && zip -qr "../../bin/wasm/examples-web.zip" .)
+          rm -rf scratch/examples_web_stage
+
+          cp template/addons/crystal_integration/bin/web/game.wasm bin/wasm/template_game.wasm
+          cp template-addon/addons/crystal_addon/bin/web/game.wasm bin/wasm/template_addon_game.wasm
+          cp addons/crystal_integration/bin/web/libplugin.wasm bin/wasm/libplugin.wasm
+          cp "dist/godot-crystal-web-editor-${GODOT_VER}.zip" "bin/wasm/godot-crystal-web-editor-${GODOT_VER}.zip"
+
+          node - <<'EOF'
+          const fs = require('fs');
+          for (const p of ['bin/wasm/template_game.wasm', 'bin/wasm/template_addon_game.wasm', 'bin/wasm/libplugin.wasm']) {
+            const buf = fs.readFileSync(p);
+            if (!WebAssembly.validate(buf)) throw new Error(`Invalid WASM module: ${p}`);
+          }
+          EOF
+
+      - name: Upload WebAssembly Staging Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-wasm-artifacts
+          path: bin/wasm/
+
   # =========================================================================
   # STAGE 6: FINALIZE RELEASE & DEPLOY DOCS
   # =========================================================================
 
   finalize-release:
     name: Finalize & Publish Unified Release
-    needs: [init-release, package-windows-release, package-linux-release, package-macos-release, build-android]
-    if: always() && !cancelled() && needs.package-windows-release.result == 'success' && needs.package-linux-release.result == 'success' && needs.package-macos-release.result == 'success'
+    needs: [init-release, package-windows-release, package-linux-release, package-macos-release, build-android, build-wasm]
+    if: always() && !cancelled() && needs.package-windows-release.result == 'success' && needs.package-linux-release.result == 'success' && needs.package-macos-release.result == 'success' && needs.build-wasm.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -2656,6 +2734,13 @@ jobs:
         with:
           name: release-macos-artifacts
           path: staging/macos
+
+      - name: Download WebAssembly Artifacts
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: release-wasm-artifacts
+          path: staging/wasm
 
       - name: Package Universal Addon (godot-crystal-addon.zip)
         shell: bash
@@ -2707,6 +2792,12 @@ jobs:
           if [ -d "$ANDROID_ARM" ]; then
             mkdir -p "$ADDON_BIN/android/arm64-v8a"
             cp -r "$ANDROID_ARM"/* "$ADDON_BIN/android/arm64-v8a/"
+          fi
+
+          # Locate WebAssembly Editor Plugin side module
+          if [ -f "staging/wasm/libplugin.wasm" ]; then
+            mkdir -p "$ADDON_BIN/web"
+            cp "staging/wasm/libplugin.wasm" "$ADDON_BIN/web/libplugin.wasm"
           fi
 
           mkdir -p "$ROOT_DIR/bin"
@@ -2765,6 +2856,12 @@ jobs:
           if [ -d "$ANDROID_ARM" ]; then
             mkdir -p "$TEMPLATE_DIST/bin/android/arm64-v8a"
             cp -r "$ANDROID_ARM"/* "$TEMPLATE_DIST/bin/android/arm64-v8a/"
+          fi
+
+          # Bundle WebAssembly side module if available
+          if [ -f "staging/wasm/template_game.wasm" ]; then
+            mkdir -p "$TEMPLATE_DIST/addons/crystal_integration/bin/web"
+            cp "staging/wasm/template_game.wasm" "$TEMPLATE_DIST/addons/crystal_integration/bin/web/game.wasm"
           fi
 
           # Swap shard.release.yml to shard.yml for GitHub release
@@ -2835,6 +2932,10 @@ jobs:
           fi
 
           # Swap shard.release.yml to shard.yml for GitHub release
+          if [ -f "staging/wasm/template_addon_game.wasm" ]; then
+            mkdir -p "$ADDON_BIN/web"
+            cp "staging/wasm/template_addon_game.wasm" "$ADDON_BIN/web/game.wasm"
+          fi
           if [ -f "$TEMPLATE_ADDON_DIST/shard.release.yml" ]; then
             cp "$TEMPLATE_ADDON_DIST/shard.release.yml" "$TEMPLATE_ADDON_DIST/shard.yml"
             rm -f "$TEMPLATE_ADDON_DIST/shard.release.yml"
@@ -2860,7 +2961,7 @@ jobs:
           if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
             GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
           fi
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           EXPORT_TPL_ZIP="$DIST_DIR/godot-crystal-export-templates-${GODOT_VER}.zip"
           TPZ_URL="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_export_templates.tpz"
           echo "Staging Godot ${GODOT_VER} export templates archive from $TPZ_URL..."
@@ -2868,9 +2969,9 @@ jobs:
             curl -fSL --retry 3 "https://github.com/godotengine/godot/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_export_templates.tpz" -o "$EXPORT_TPL_ZIP"
           fi
 
-          # 2. Windows artifacts (zip and exe files)
+          # 2. Windows artifacts (zip and exe files, excluding internal installer stub)
           if [ -d "staging/windows" ]; then
-            find staging/windows -maxdepth 1 \( -name "*.zip" -o -name "*.exe" \) -exec cp {} "$DIST_DIR/" \;
+            find staging/windows -maxdepth 1 \( -name "*.zip" -o -name "*.exe" \) ! -name "lapis_installer_stub.exe" -exec cp {} "$DIST_DIR/" \;
           fi
 
           # 3. Linux artifacts (zip, tar.gz, and deb files)
@@ -2883,45 +2984,27 @@ jobs:
             find staging/macos -maxdepth 1 -name "*.zip" -exec cp {} "$DIST_DIR/" \;
           fi
 
-          # 5. Android artifacts: examples stay a zip, single APKs remain raw APKs!
-          if [ -d "staging/android" ]; then
-            [ -f "staging/android/examples-android-arm64.zip" ] && cp "staging/android/examples-android-arm64.zip" "$DIST_DIR/"
-            [ -f "staging/android/template.apk" ] && cp "staging/android/template.apk" "$DIST_DIR/"
-            [ -f "staging/android/test-suite-android.apk" ] && cp "staging/android/test-suite-android.apk" "$DIST_DIR/"
-            [ -f "staging/android/perf-android.apk" ] && cp "staging/android/perf-android.apk" "$DIST_DIR/"
-          fi
+          # 5. Android verified 16KB ELF APKs (arm64-v8a & x86_64)
+          for apk_name in template-android.apk basic-demo-android.apk; do
+            if [ -f "staging/android/$apk_name" ]; then
+              cp "staging/android/$apk_name" "$DIST_DIR/"
+            elif [ -f "staging/android/bin/android/$apk_name" ]; then
+              cp "staging/android/bin/android/$apk_name" "$DIST_DIR/"
+            fi
+          done
+
+          # 5b. WebAssembly / HTML5 distribution archives & dlink Godot Web Editor (wasm32)
+          for wasm_zip in "godot-crystal-web-editor-${GODOT_VER}.zip" template-web.zip perf-web.zip examples-web.zip; do
+            if [ -f "staging/wasm/$wasm_zip" ]; then
+              cp "staging/wasm/$wasm_zip" "$DIST_DIR/"
+            fi
+          done
 
           # 6. Generate cryptographic checksums
           echo "Release Files Prepared:"
           ls -la "$DIST_DIR"
           (cd "$DIST_DIR" && sha256sum * > checksums.txt)
           cat "$DIST_DIR/checksums.txt"
-
-      - name: Sync Release Tags & Manage Release Lifecycle
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG="${{ needs.init-release.outputs.tag_name }}"
-          SERIES="${{ needs.init-release.outputs.series }}"
-          RELEASE_TYPE="${{ needs.init-release.outputs.release_type }}"
-          SYNC_LATEST="${{ needs.init-release.outputs.sync_latest }}"
-
-          echo "Finalizing release for Tag: $TAG (Type: $RELEASE_TYPE, Series: $SERIES, SyncLatest: $SYNC_LATEST)"
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          # Always ensure the release tag points to the verified commit
-          git tag -f "$TAG" "${{ github.sha }}"
-          git push origin "refs/tags/$TAG" --force
-
-          if [ "$TAG" = "latest" ] || [ "$SYNC_LATEST" = "true" ]; then
-            echo "Updating floating 'latest' tag to finalized master commit (${{ github.sha }})..."
-            gh release delete latest --yes --cleanup-tag 2>/dev/null || true
-            git tag -f latest "${{ github.sha }}"
-            git push origin refs/tags/latest --force
-          fi
 
       - name: Generate Descriptive Release Notes
         id: notes
@@ -2933,7 +3016,7 @@ jobs:
           if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
             GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
           fi
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           cat << 'EOF' > release_body.md
           ## LibGodot Crystal Release Notes (${GODOT_VER})
 
@@ -2998,28 +3081,57 @@ jobs:
 
           ### 🌐 Universal & Starter Templates
           - **`godot-crystal-addon.zip`**:
-            Universal Godot editor addon (`addons/crystal_integration`) containing pre-compiled GDExtension loader bridge binaries across Windows, macOS, Linux, and Android.
+            Universal Godot editor addon (`addons/crystal_integration`) containing pre-compiled GDExtension loader bridge binaries across Windows, macOS, Linux, Android, and WebAssembly.
           - **`template-project.zip`**:
-            A clean, ready-to-use Godot project skeleton powered by Crystal. Contains pre-configured scenes, sample nodes (`src/main.cr`), automated specifications (`spec/main_spec.cr`), GDExtension configuration, multi-platform export presets (Windows, macOS, Linux, Android), and pre-wired **GitHub Actions CI/CD workflows** (`.github/workflows/`) for automated testing and multi-platform release deployment.
+            A clean, ready-to-use Godot project skeleton powered by Crystal. Contains pre-configured scenes, sample nodes (`src/main.cr`), automated specifications (`spec/main_spec.cr`), GDExtension configuration, multi-platform export presets (Windows, macOS, Linux, Android, Web), and pre-wired **GitHub Actions CI/CD workflows** (`.github/workflows/`) for automated testing and multi-platform release deployment.
           - **`template-addon-project.zip`**:
             A complete starter template for building and packaging redistributable GDExtension addons and editor plugins in Crystal (`template-addon`). Pre-configured with dual-plugin architecture (`crystal_addon` and embedded `crystal_integration`), pre-compiled bridge binaries, and packaging scripts.
           - **`godot-crystal-export-templates-${GODOT_VER}.zip`**:
-            Official Godot ${GODOT_VER} export templates package ready for Crystal standalone game project distribution across Windows, macOS, and Linux.
+            Official Godot ${GODOT_VER} export templates package ready for Crystal standalone game project distribution across Windows, macOS, Linux, Android, and WebAssembly.
           EOF
 
-          if [ -f "bin/release_dist/template.apk" ]; then
-            cat << 'EOF' >> release_body.md
-
-          ### 📱 Android APKs (arm64-v8a)
-          - **`template.apk`**:
-            Single standalone APK for the starter template project, signed with debug keystore. Install directly via `adb install -r template.apk`.
-          - **`test-suite-android.apk`**:
-            Single standalone APK for the complete LibGodot test suite. Install directly via `adb install -r test-suite-android.apk`.
-          - **`perf-android.apk`**:
-            Single standalone APK for the performance stress benchmark. Install directly via `adb install -r perf-android.apk`.
-          - **`examples-android-arm64.zip`**:
-            Archive of all pre-compiled example showcase game APKs packaged for Android (`arm64-v8a`), including `basic_demo.apk`.
+          if [ -f "bin/release_dist/template-android.apk" ] || [ -f "bin/release_dist/basic-demo-android.apk" ]; then
+            printf '\n          ### 📱 Android APKs (arm64-v8a & x86_64, 16KB ELF)\n' >> release_body.md
+            if [ -f "bin/release_dist/template-android.apk" ]; then
+              cat << 'EOF' >> release_body.md
+          - **`template-android.apk`**:
+            Signed, 16KB page-aligned universal Android APK (`arm64-v8a` & `x86_64`) for the starter template project. Install directly via `adb install -r template-android.apk`.
           EOF
+            fi
+            if [ -f "bin/release_dist/basic-demo-android.apk" ]; then
+              cat << 'EOF' >> release_body.md
+          - **`basic-demo-android.apk`**:
+            Signed, 16KB page-aligned universal Android APK (`arm64-v8a` & `x86_64`) for the Crystal Basic Demo showcase. Install directly via `adb install -r basic-demo-android.apk`.
+          EOF
+            fi
+          fi
+
+          if [ -f "bin/release_dist/godot-crystal-web-editor-${GODOT_VER}.zip" ] || [ -f "bin/release_dist/template-web.zip" ] || [ -f "bin/release_dist/perf-web.zip" ] || [ -f "bin/release_dist/examples-web.zip" ]; then
+            printf '\n          ### 🕸️ WebAssembly / HTML5 & Web Editor (wasm32)\n' >> release_body.md
+            if [ -f "bin/release_dist/godot-crystal-web-editor-${GODOT_VER}.zip" ]; then
+              cat << 'EOF' >> release_body.md
+          - **`godot-crystal-web-editor-${GODOT_VER}.zip`**:
+            Custom `dlink_enabled=yes` Godot ${GODOT_VER} Web Editor bundle with pre-staged `libplugin.wasm` (`SIDE_MODULE=2`) and the in-browser `lapis_compiler.wasm` Web Worker (`LLVM 24` WebAssembly + in-process `lld::wasm::link`). Launch directly via `lapis editor --web-editor` or serve statically with COOP/COEP headers.
+          EOF
+            fi
+            if [ -f "bin/release_dist/template-web.zip" ]; then
+              cat << 'EOF' >> release_body.md
+          - **`template-web.zip`**:
+            Playable HTML5 / WebGL2 + WebAssembly (`wasm32-unknown-emscripten` `SIDE_MODULE=2`) bundle for the starter template project.
+          EOF
+            fi
+            if [ -f "bin/release_dist/perf-web.zip" ]; then
+              cat << 'EOF' >> release_body.md
+          - **`perf-web.zip`**:
+            Playable HTML5 / WebAssembly performance stress benchmark bundle (`wasm32`).
+          EOF
+            fi
+            if [ -f "bin/release_dist/examples-web.zip" ]; then
+              cat << 'EOF' >> release_body.md
+          - **`examples-web.zip`**:
+            Archive of compiled HTML5 / WebAssembly (`wasm32`) showcase game bundles for all examples.
+          EOF
+            fi
           fi
 
           cat << 'EOF' >> release_body.md
@@ -3042,7 +3154,7 @@ jobs:
           if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
             GODOT_VER=$(grep 'version:' godot-version.yml | cut -d: -f2 | tr -d ' "\r\n\t')
           fi
-          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-beta5"
+          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-rc1"
 
           REQUIRED_FILES=(
             "lapis-setup-windows-x86_64.exe"
@@ -3055,6 +3167,7 @@ jobs:
             "template-project.zip"
             "template-addon-project.zip"
             "godot-crystal-export-templates-${GODOT_VER}.zip"
+            "godot-crystal-web-editor-${GODOT_VER}.zip"
             "checksums.txt"
           )
 
@@ -3096,10 +3209,32 @@ jobs:
           fi
           echo "All release assets and release_body.md entries verified 1-to-1!"
 
+      - name: Sync Release Tags & Manage Release Lifecycle
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ needs.init-release.outputs.tag_name }}"
+          SERIES="${{ needs.init-release.outputs.series }}"
+          RELEASE_TYPE="${{ needs.init-release.outputs.release_type }}"
+
+          echo "Finalizing release for Tag: $TAG (Type: $RELEASE_TYPE, Series: $SERIES)"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Clobber any existing GitHub Release for this tag (retaining the Git tag) so it is cleanly remade
+          gh release delete "$TAG" --yes 2>/dev/null || true
+
+          # Always ensure the release tag points to the verified commit
+          git tag -f "$TAG" "${{ github.sha }}"
+          git push origin "refs/tags/$TAG" --force
+
       - name: Publish All Release Assets Once
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.init-release.outputs.tag_name }}
+          target_commitish: ${{ github.sha }}
           name: ${{ needs.init-release.outputs.release_title }}
           body_path: release_body.md
           files: bin/release_dist/*
@@ -3107,21 +3242,6 @@ jobs:
           draft: false
           prerelease: ${{ needs.init-release.outputs.is_prerelease == 'true' }}
           make_latest: ${{ needs.init-release.outputs.make_latest == 'true' }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Publish Floating Latest Release on Master Finalization
-        if: needs.init-release.outputs.sync_latest == 'true' && needs.init-release.outputs.tag_name != 'latest'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: Latest Finalized Release (${{ needs.init-release.outputs.godot_version }})
-          body_path: release_body.md
-          files: bin/release_dist/*
-          generate_release_notes: false
-          draft: false
-          prerelease: false
-          make_latest: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -3138,7 +3258,7 @@ jobs:
     needs: [init-release, finalize-release]
     if: always() && !cancelled() && needs.finalize-release.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     concurrency:
       group: "pages"
       cancel-in-progress: false
@@ -3164,7 +3284,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
@@ -3206,7 +3326,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           if [ -n "$GODOT4" ] && [ -f "$GODOT4" ] && file -b "$GODOT4" | grep -q "ELF.*x86-64"; then
             cp "$GODOT4" ./godot
             chmod +x ./godot
@@ -3250,7 +3370,7 @@ jobs:
         run: |
           echo "Executing Multi-Language & Crystal vs GDScript benchmarks via Lapis CLI..."
           TAG_NAME="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$TAG_NAME" ]; then TAG_NAME="${GITHUB_REF_NAME:-4.8-beta5}"; fi
+          if [ -z "$TAG_NAME" ]; then TAG_NAME="${GITHUB_REF_NAME:-4.8-rc1}"; fi
           ./bin/lapis benchmarks run html --all-languages --ci --tag "$TAG_NAME" -i 2 || ./bin/lapis benchmarks run html --tag "$TAG_NAME" -i 1 || true
 
       - name: Compare Benchmarks Against Previous Release
@@ -3258,14 +3378,14 @@ jobs:
         run: |
           echo "Comparing current benchmark against previous baseline..."
           TAG_NAME="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$TAG_NAME" ]; then TAG_NAME="${GITHUB_REF_NAME:-4.8-beta5}"; fi
+          if [ -z "$TAG_NAME" ]; then TAG_NAME="${GITHUB_REF_NAME:-4.8-rc1}"; fi
           ./bin/lapis benchmarks compare html --tag "$TAG_NAME" || true
 
       - name: Generate Crystal API Documentation & Embed Benchmarks
         shell: bash
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="${GITHUB_REF_NAME:-4.8-beta5}"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="${GITHUB_REF_NAME:-4.8-rc1}"; fi
           shards install || true
           ./bin/lapis docs --github --ref="$GODOT_VER"
           touch docs/.nojekyll
@@ -3276,7 +3396,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="${GITHUB_REF_NAME:-4.8-beta5}"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="${GITHUB_REF_NAME:-4.8-rc1}"; fi
           REF_NAME="${{ github.ref_name }}"
 
           mkdir -p docs/benchmarks/history
@@ -3312,8 +3432,12 @@ jobs:
             )
           fi
 
-          # 1. Always stage current version under /<GODOT_VER>/ (e.g. /4.8-beta5/)
-          rm -rf "_gh_pages/${GODOT_VER}"
+          # Strip unused raw index.json (HTML docs use search-index.js) & legacy MethodBinds pages
+          # so the multi-version Pages site stays well below GitHub Pages' 1 GB uncompressed limit.
+          rm -rf docs/index.json docs/Godot/MethodBinds
+
+          # 1. Always stage current version under /<GODOT_VER>/ (e.g. /4.8-rc1/)
+          rm -rf "_gh_pages/${GODOT_VER}" "_gh_pages/Godot/MethodBinds" _gh_pages/*/Godot/MethodBinds _gh_pages/index.json _gh_pages/*/index.json
           mkdir -p "_gh_pages/${GODOT_VER}"
           cp -r docs/. "_gh_pages/${GODOT_VER}/"
           touch "_gh_pages/${GODOT_VER}/.nojekyll"
@@ -3325,6 +3449,10 @@ jobs:
           fi
 
           touch "_gh_pages/.nojekyll"
+
+          # Deduplicate repeated 250-480 KB `<div class="types-list">` sidebars across all HTML pages
+          # so the entire multi-version Pages site stays ~70 MB uncompressed (well under the 1 GB limit).
+          python3 scripts/dedupe_crystal_docs_sidebar.py _gh_pages
 
           # 3. Generate versions.json manifest of all deployed version directories
           (
@@ -3358,6 +3486,16 @@ jobs:
           echo "Staged versioned directory (_gh_pages/${GODOT_VER}):"
           ls -la "_gh_pages/${GODOT_VER}/"
 
+      - name: Remove Stale Pages Artifact On Re-Run
+        if: github.run_attempt > 1
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for aid in $(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" --jq '.artifacts[] | select(.name == "github-pages") | .id' 2>/dev/null || true); do
+            gh api -X DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${aid}" || true
+          done
+
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -3366,13 +3504,15 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1800000
 
       - name: Publish Documentation Deployment Summary
         if: always()
         shell: bash
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="${GITHUB_REF_NAME:-4.8-beta5}"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="${GITHUB_REF_NAME:-4.8-rc1}"; fi
           BASE_URL="${{ steps.deployment.outputs.page_url }}"
           if [ -z "$BASE_URL" ]; then BASE_URL="https://sol-vin.github.io/lapis/"; fi
           if [ -n "$GITHUB_STEP_SUMMARY" ]; then

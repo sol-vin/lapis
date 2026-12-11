@@ -30,7 +30,12 @@ require "./commands/upgrade"
 require "./commands/benchmarks"
 require "./commands/log"
 require "./commands/decompile"
+require "./commands/web_audit"
+require "./commands/android_audit"
+require "./commands/android_profile"
 require "./commands/analyze"
+require "./commands/lint"
+require "./commands/lsp"
 require "./commands/template"
 require "./commands/export_templates"
 require "./commands/driver"
@@ -56,13 +61,15 @@ module Lapis
     "run"         => "Run Godot project standalone",
     "decompile"   => "Decompile functions or disassemble binaries using native radare2",
     "analyze"     => "Perform deep static and dynamic radare2 binary and security analysis",
+    "lint"        => "Run built-in Ameba static linter and Ameba-Security vulnerability rules",
+    "lsp"         => "Start built-in Ameba & Security Language Server Protocol (LSP) over stdio",
     "setup"       => "Download and configure targeted Godot engine binary",
     "doctor"      => "Diagnose toolchain environment and project health",
     "init"        => "Initialize Crystal integration in an existing Godot project",
     "upgrade"     => "Upgrade an existing Godot project to latest Lapis engine",
     "addon"       => "Install, uninstall, or manage Godot GDExtension addons",
     "shard"       => "Manage Crystal shard dependencies in Godot project (list, install, uninstall, prune)",
-    "ide"         => "Configure VS Code, Cursor, Zed, or Neovim with Crystalline LSP",
+    "ide"         => "Configure VS Code, Cursor, Zed, or Neovim with built-in Lapis LSP",
     "scaffold"    => "Scaffold a new game, addon, or example",
     "new"         => "Alias for scaffold",
     "package"     => "Create distribution archives or playable standalone game",
@@ -70,9 +77,10 @@ module Lapis
     "install"     => "Install Lapis CLI globally into system/user PATH",
     "uninstall"   => "Uninstall Lapis CLI globally from computer",
     "get"         => "Download Lapis source code or compiled release packages",
-    "update"      => "Update Lapis executable, Crystalline LSP, and Crystal compiler",
+    "update"      => "Update Lapis executable and Crystal compiler",
     "benchmarks"  => "Run benchmarks, export HTML reports, and track progression",
     "bench"       => "Alias for benchmarks",
+    "profile"     => "Deploy & hardware-profile game on physical Android USB-C device",
     "explore"     => "Launch interactive terminal file dialog & project explorer (Opal)",
     "template"         => "Manage global project templates (save, list, remove, clean, export, import)",
     "templates"        => "Alias for template",
@@ -222,6 +230,12 @@ module Lapis
         cmd.run { |ctx| Commands::Benchmarks.run(ctx.raw_args) }
       end
 
+      cli.command :profile do |cmd|
+        cmd.category "Testing & Development Commands"
+        cmd.description COMMAND_DESCRIPTIONS["profile"]
+        cmd.run { |ctx| Commands::AndroidProfile.run(ctx.raw_args) }
+      end
+
       cli.command :setup do |cmd|
         cmd.category "Testing & Development Commands"
         cmd.description COMMAND_DESCRIPTIONS["setup"]
@@ -361,6 +375,20 @@ module Lapis
         cmd.run { |ctx| Commands::Analyze.run(ctx.raw_args) }
       end
 
+      cli.command :lint do |cmd|
+        cmd.category "Inspection & Reverse Engineering"
+        cmd.description COMMAND_DESCRIPTIONS["lint"]
+        cmd.alias_name "ameba"
+        cmd.run { |ctx| Commands::Lint.run(ctx.raw_args) }
+      end
+
+      cli.command :lsp do |cmd|
+        cmd.category "Inspection & Reverse Engineering"
+        cmd.description COMMAND_DESCRIPTIONS["lsp"]
+        cmd.alias_name "ameba-ls"
+        cmd.run { |ctx| Commands::Lsp.run(ctx.raw_args) }
+      end
+
       # === Installation & System Commands ===
       cli.command :install do |cmd|
         cmd.category "Installation & System Commands"
@@ -462,7 +490,7 @@ Usage:
   upgrade               Upgrade an existing Godot project to latest Lapis engine & bindings
   addon                 Install, uninstall, or manage Godot GDExtension addons
   shard                 Manage Crystal shard dependencies in Godot project
-  ide                   Configure VS Code, Cursor, Zed, or Neovim with Crystalline LSP & radare2
+  ide                   Configure VS Code, Cursor, Zed, or Neovim with Lapis LSP & radare2
   scaffold, new         Scaffold a new game, addon, or example ('lapis new game [name]')
   template              Manage global modular project templates ('lapis template save')
   export-templates      Inspect and install Godot export templates for Crystal
@@ -473,12 +501,14 @@ Inspection & Reverse Engineering:
   log                   Manage, view, tail, search, export, and inspect diagnostic logs
   decompile             Decompile functions or disassemble binaries using native radare2
   analyze, audit        Perform deep static and dynamic radare2 binary and security analysis
+  lint, ameba           Run built-in Ameba static linter and Ameba-Security vulnerability rules
+  lsp, ameba-ls         Start built-in Ameba & Security Language Server Protocol (LSP) over stdio
 
 Installation & System Commands:
   install               Install Lapis CLI globally into system/user PATH
   uninstall             Uninstall Lapis CLI globally from computer
   get                   Download Lapis source code or compiled release packages from GitHub
-  update                Update Lapis executable, Crystalline LSP daemon, and Crystal compiler
+  update                Update Lapis executable and Crystal compiler
   completion            Generate shell autocompletion script (powershell, bash, zsh)
   version               Display Lapis toolchain version
 
@@ -537,6 +567,10 @@ HELP
       Commands::Decompile.run(["--help"])
     when "analyze", "audit"
       Commands::Analyze.run(["--help"])
+    when "lint", "ameba"
+      Commands::Lint.print_help
+    when "lsp", "ameba-ls"
+      Commands::Lsp.print_help
     when "setup"
       Commands::Setup.run(["--help"])
     when "doctor"
@@ -585,6 +619,8 @@ HELP
       Commands::Update.print_help
     when "benchmarks", "benchmark", "bench"
       Commands::Benchmarks.print_help
+    when "profile"
+      Commands::AndroidProfile.print_help
     when "log", "logs"
       Commands::Log.print_help
     when "driver", "action-driver", "action"
@@ -621,6 +657,7 @@ HELP
       "[A] addon       - Install, audit, scaffold, and package redistributable Godot addons",
       "[=] sync        - Synchronize runtime DLLs and manifests across consumer projects",
       "[D] decompile   - Interactive radare2 pseudo-C disassembler and binary inspector",
+      "[!] lint        - Run built-in Ameba static linter and Ameba-Security rules",
       "[P] package     - Package playable standalone game or redistributable release archive",
       "[*] docs        - Build offline HTML API documentation and Godot EditorHelp XML",
       "[S] setup       - Download and configure targeted Godot engine executable",
@@ -646,6 +683,7 @@ HELP
     when "addon"       then Commands::InstallAddon.run(["list"])
     when "sync"        then Commands::Sync.run([] of String)
     when "decompile"   then Commands::Decompile.run([] of String)
+    when "lint"        then Commands::Lint.run([] of String)
     when "package"     then Commands::Package.run([] of String)
     when "docs"        then Commands::Docs.run([] of String)
     when "setup"       then Commands::Setup.run([] of String)
@@ -656,6 +694,11 @@ HELP
   end
 
   def self.main(args : Array(String)) : Int32
+    # Direct fast-path for stdio Language Server so STDOUT stays strictly JSON-RPC framed
+    if !args.empty? && (args[0] == "lsp" || args[0] == "ameba-ls")
+      return Commands::Lsp.run(args[1..])
+    end
+
     # Pre-parse global quiet/verbose flags so Core::Logger matches CLI state
     args.each do |arg|
       case arg
@@ -709,6 +752,10 @@ HELP
     if args[0] == "completion" && (args.includes?("-h") || args.includes?("--help"))
       puts "Usage: lapis completion <powershell|bash|zsh|fish>\n\nGenerates native shell autocompletion script."
       return 0
+    end
+
+    if reexec_code = Commands::Install.auto_sync_from_local_repo(args)
+      return reexec_code
     end
 
     # Delegate to Opal CLI App

@@ -5,9 +5,9 @@
 # Lapis for Crystal
 
 <!-- carbon:badges -->
-[![Crystal](https://img.shields.io/badge/Crystal-1.20+-black.svg?logo=crystal)](https://crystal-lang.org)
-[![Lapis](https://img.shields.io/badge/Lapis-0.5.1-blueviolet.svg)](https://github.com/sol-vin/lapis/releases)
-[![Godot](https://img.shields.io/badge/Godot-4.8--beta5-blue.svg?logo=godotengine)](https://godotengine.org)
+[![Crystal](https://img.shields.io/badge/Crystal-1.22.3+-black.svg?logo=crystal)](https://crystal-lang.org)
+[![Lapis](https://img.shields.io/badge/Lapis-0.6.51-blueviolet.svg)](https://github.com/sol-vin/lapis/releases)
+[![Godot](https://img.shields.io/badge/Godot-4.8--rc1-blue.svg?logo=godotengine)](https://godotengine.org)
 [![Tests](https://github.com/sol-vin/lapis/actions/workflows/test.yml/badge.svg)](https://github.com/sol-vin/lapis/actions/workflows/test.yml)
 [![Release](https://github.com/sol-vin/lapis/actions/workflows/release.yml/badge.svg)](https://github.com/sol-vin/lapis/actions/workflows/release.yml)
 [![Docs](https://img.shields.io/badge/Docs-Online-blueviolet.svg)](https://sol-vin.github.io/lapis/)
@@ -514,7 +514,7 @@ lapis decompile bin/game.dll "*Player*physics_process*" --side-by-side
 Lapis includes an interactive full-screen terminal command center powered by **Opal** (`sol-vin/opal`). Launch it with `lapis cli` (or `lapis -i`):
 
 ```
-┌── Lapis Engine Command Hub (v0.1.1) ─────────────────────────── [Godot 4.8-beta5] ──┐
+┌── Lapis Engine Command Hub (v0.6.0) ───────────────────────────── [Godot 4.8-rc1] ──┐
 │                                                                                    │
 │   [+] New Project / Addon Wizard      Interactive folder & template scaffold       │
 │   [#] Launch Godot Editor             Persistent launcher with log watching        │
@@ -847,56 +847,55 @@ make docs
 ## Prerequisites & Installation
 
 ### System Dependencies
-- **Crystal Compiler**: 1.20+
-- **radare2**: 5.8+ (native debugger, disassembler, and decompiler)
-- **Godot Engine**: 4.8-beta5+ (Standard build, 64-bit)
-- **C++ Compiler**: GCC (`g++`) or Clang (for compiling the GDExtension loader bridge)
-- **GNU Make**: Workspace build & synchronization automation
-- **Git**: Shards dependency resolution & version control
+- **Crystal Compiler & Linker**: **Embedded out-of-the-box** (`liblapis_compiler` ships LLVM 24 `X86`/`AArch64`/`WebAssembly`, compressed stdlib VFS, and in-process LLD — no external `crystal` or `make` installation required; standalone Crystal 1.22.3+ is only needed when building Lapis itself from source)
+- **Godot Engine**: 4.8-rc1+ (Standard build, 64-bit)
+- **radare2**: 5.8+ (optional; recommended for native debugger, disassembler, and `pdc` decompiler)
+- **System Linker Libraries**: MSVC C++ Build Tools / Windows SDK on Windows (for Windows system `.lib` files); `libc6` & `libstdc++6` on Linux; Xcode Command Line Tools on macOS
+- **Git**: Recommended for external shard fetching & version control
 
-### Quick Install by Platform
+### Optional Companion Tools by Platform
 
 <table>
   <thead>
     <tr>
       <th align="left">Platform</th>
-      <th align="left">One-Liner Command to Install Dependencies</th>
+      <th align="left">One-Liner Command for Companion Tools</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><strong>Windows (Scoop)</strong></td>
-      <td><code>scoop install crystal radare2 make git</code></td>
+      <td><code>scoop install radare2 git</code></td>
     </tr>
     <tr>
       <td><strong>Windows (Winget)</strong></td>
-      <td><code>winget install CrystalLang.Crystal radare2.radare2 ezwinports.make Git.Git</code></td>
+      <td><code>winget install Microsoft.VisualStudio.2022.BuildTools radare2.radare2 Git.Git</code></td>
     </tr>
     <tr>
       <td><strong>Ubuntu / Debian</strong></td>
-      <td><code>sudo apt update &amp;&amp; sudo apt install -y crystal radare2 make git g++</code></td>
+      <td><code>sudo apt update &amp;&amp; sudo apt install -y radare2 git</code></td>
     </tr>
     <tr>
       <td><strong>Arch Linux</strong></td>
-      <td><code>sudo pacman -S crystal radare2 make git gcc</code></td>
+      <td><code>sudo pacman -S radare2 git</code></td>
     </tr>
     <tr>
       <td><strong>macOS (Homebrew)</strong></td>
-      <td><code>brew install crystal radare2 make git</code></td>
+      <td><code>brew install radare2 git</code></td>
     </tr>
   </tbody>
 </table>
 
 ### Official Installers
-- **Windows Installer (`lapis-setup-windows-x86_64.exe`)**: Installs Lapis CLI, bundles `crystalline.exe` (LSP) and `radare2.exe` (native debugger), configures user `PATH`, and registers PowerShell completions.
-- **Debian Package (`lapis_amd64.deb`)**: Installs Lapis globally with automatic package dependency resolution (`Depends: crystal, radare2`).
+- **Windows Installer (`lapis-setup-windows-x86_64.exe`)**: Installs `lapis.exe`, the self-contained `lapis_compiler.dll` embedded compiler, `crystal_bridge.dll`, `plugin.dll`, Windows runtime `.lib` archives, and `addons/crystal_integration`, and configures user `PATH` — zero external Crystal or GNU Make dependency.
+- **Debian Package (`lapis_amd64.deb`)**: Installs Lapis and `liblapis_compiler.so` globally with minimal system dependencies (`Depends: libc6, libstdc++6, zlib1g`) — zero external Crystal or GNU Make dependency.
 
 ### Adding to an Existing Project (`shard.yml`):
 ```yaml
 dependencies:
   lapis:
     github: sol-vin/lapis
-    branch: 4.8-beta5
+    branch: 4.8-rc1
 ```
 Run `shards install` to install dependencies.
 

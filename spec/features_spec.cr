@@ -585,4 +585,248 @@ node SpecSuccExportAndSignalNode < Node3D do
   signal telemetry_recorded(uv : Vector2, pos : Vector3, tint : Color, target : Godot::Node3D)
 end
 
+gmodule SpecAlchemyTagMixin do
+  property alchemy_tags : Array(String) = [] of String
+
+  godot_initialize do
+    @alchemy_tags << "alchemical" if @alchemy_tags.empty?
+  end
+end
+
+resource SpecItemDef < Godot::Resource do
+  @[Export]
+  property is_potion : Bool = false
+
+  @[Export]
+  property flask_id : String = ""
+
+  @[Export]
+  property stack_limit : Int32 = 1
+
+  godot_initialize do
+    @stack_limit = 16
+  end
+end
+
+resource SpecIngredientDef < SpecItemDef do
+  include SpecAlchemyTagMixin
+
+  @[Export]
+  property reagent_grade : Int32 = 1
+
+  godot_initialize do
+    @reagent_grade = 2
+  end
+end
+
+resource SpecPotionDef < SpecIngredientDef do
+  getter brew_meta : Hash(String, Int32)
+  getter init_saw_pointer : Bool = false
+
+  godot_initialize do # inline comment to test doc-harvester depth handling
+    @is_potion = true
+    @flask_id = "test_tube" if @flask_id.empty?
+    @brew_meta = {"tier" => 1}
+    @init_saw_pointer = !@pointer.null?
+  end
+
+  godot_initialize(@flask_id : String, tier : Int32 = 3) do
+    @brew_meta["tier"] = tier
+  end
+
+  # Method with doc comment after godot_initialize block
+  def potion? : Bool
+    true
+  end
+end
+
+# Reopen SpecPotionDef to verify previous_def chaining across reopened classes
+resource SpecPotionDef do
+  godot_initialize do
+    @brew_meta["reopened"] = 1
+  end
+end
+
+resource SpecAllDefaultedInitRes < Godot::Resource do
+  getter potency : Int32 = 0
+  property label : String
+
+  godot_initialize(potency : Int32 = 25, @label : String = "minor") do
+    @potency = potency
+  end
+end
+
+resource SpecChildOfAllDefaultedRes < SpecAllDefaultedInitRes do
+  getter amplified : Bool = false
+
+  godot_initialize do
+    @amplified = true
+  end
+end
+
+resource SpecLegacyInitParent < Godot::Resource do
+  property legacy_count : Int32 = 0
+
+  def initialize(pointer : Void* = Pointer(Void).null)
+    super(pointer)
+    @legacy_count = 7
+  end
+end
+
+resource SpecModernInitChild < SpecLegacyInitParent do
+  property child_ready : Bool = false
+
+  godot_initialize do
+    @child_ready = (@legacy_count == 7)
+  end
+end
+
+describe "godot_initialize DSL macro" do
+  it "chains parent, gmodule mixin, reopened blocks, and non-nilable ivars without Void* boilerplate" do
+    p0 = SpecPotionDef.new
+    p0.potion?.should be_true
+    p0.is_potion.should be_true
+    p0.flask_id.should eq("test_tube")
+    p0.stack_limit.should eq(16)
+    p0.reagent_grade.should eq(2)
+    p0.alchemy_tags.should eq(["alchemical"])
+    p0.brew_meta.should eq({"tier" => 1, "reopened" => 1})
+    p0.init_saw_pointer.should be_false
+
+    fake_ptr = Pointer(Void).new(0xABCD1234_u64)
+    p_ptr = SpecPotionDef.new(fake_ptr)
+    p_ptr.pointer.should eq(fake_ptr)
+    p_ptr.is_potion.should be_true
+    p_ptr.flask_id.should eq("test_tube")
+    p_ptr.init_saw_pointer.should be_true
+
+    entry = Godot::ClassRegistry.find("SpecPotionDef").not_nil!
+    created = entry.create_proc.call(fake_ptr).as(SpecPotionDef)
+    created.pointer.should eq(fake_ptr)
+    created.init_saw_pointer.should be_true
+    created.flask_id.should eq("test_tube")
+  end
+
+  it "supports parameterized and all-defaulted godot_initialize overloads without shadowing Void* construction" do
+    custom = SpecPotionDef.new("erlenmeyer", 5)
+    custom.is_potion.should be_true
+    custom.flask_id.should eq("erlenmeyer")
+    custom.stack_limit.should eq(16)
+    custom.brew_meta["tier"].should eq(5)
+
+    d0 = SpecAllDefaultedInitRes.new
+    d0.potency.should eq(25)
+    d0.label.should eq("minor")
+
+    d1 = SpecAllDefaultedInitRes.new(80, "grand")
+    d1.potency.should eq(80)
+    d1.label.should eq("grand")
+
+    dp = SpecAllDefaultedInitRes.new(Pointer(Void).new(0x5555_u64))
+    dp.pointer.address.should eq(0x5555_u64)
+    dp.potency.should eq(25)
+    dp.label.should eq("minor")
+
+    dc = SpecChildOfAllDefaultedRes.new(Pointer(Void).new(0x6666_u64))
+    dc.pointer.address.should eq(0x6666_u64)
+    dc.potency.should eq(25)
+    dc.label.should eq("minor")
+    dc.amplified.should be_true
+  end
+
+  it "interoperates seamlessly with legacy def initialize(pointer : Void* = Pointer(Void).null) classes and editor keywords" do
+    mixed = SpecModernInitChild.new(Pointer(Void).new(0x7777_u64))
+    mixed.pointer.address.should eq(0x7777_u64)
+    mixed.legacy_count.should eq(7)
+    mixed.child_ready.should be_true
+
+    Lapis::CrystalHighlighter::KEYWORDS_DEF.includes?("godot_initialize").should be_true
+    lang = Lapis::CrystalLanguage.new
+    lang.get_reserved_words.includes?("godot_initialize").should be_true
+    completions = lang.complete_code("  godot_init", "res://src/potion.cr", 1, 12)
+    completions.any? { |c| c.insert_text.includes?("godot_initialize") }.should be_true
+  end
+end
+
+abstract class SpecAbstractReagent < Godot::Resource
+  property potency : Int32 = 1
+end
+
+resource SpecHerbReagent < SpecAbstractReagent do
+  godot_initialize do
+    @potency = 10
+  end
+end
+
+resource SpecMineralReagent < SpecAbstractReagent do
+  godot_initialize do
+    @potency = 25
+  end
+end
+
+node SpecAlchemyCatalog < Godot::Node do
+  def build_starter_defs(flags : Array(Bool)) : Array(SpecIngredientDef)
+    flags.map do |is_pot|
+      create(is_pot ? SpecPotionDef : SpecIngredientDef)
+    end
+  end
+end
+
+describe "Context-aware Godot::Object instantiation & backing predicates" do
+  it "reports engine_ready?, engine_backed?, detached?, and headless? accurately in headless specs" do
+    Godot.engine_ready?.should be_false
+    Godot::Bridge.ready?.should be_false
+
+    catalog = SpecAlchemyCatalog.new
+    catalog.engine_backed?.should be_false
+    catalog.detached?.should be_true
+    catalog.headless?.should be_true
+
+    # Even with a synthetic non-null pointer, engine_backed? stays false when Bridge is not ready
+    fake_ptr_obj = SpecPotionDef.new(Pointer(Void).new(0xBEEF_u64))
+    fake_ptr_obj.engine_backed?.should be_false
+    fake_ptr_obj.detached?.should be_true
+  end
+
+  it "dispatches create(Type), instantiate(Type), and Type.create(for: owner) polymorphically across runtime class unions and abstract bases" do
+    catalog = SpecAlchemyCatalog.new
+    defs = catalog.build_starter_defs([true, false, true])
+    defs.size.should eq(3)
+
+    defs[0].should be_a(SpecPotionDef)
+    defs[0].is_potion.should be_true
+    defs[0].flask_id.should eq("test_tube")
+    defs[0].detached?.should be_true
+
+    defs[1].class.should eq(SpecIngredientDef)
+    defs[1].is_potion.should be_false
+    defs[1].reagent_grade.should eq(2)
+    defs[1].detached?.should be_true
+
+    configured = catalog.instantiate([true].first ? SpecPotionDef : SpecIngredientDef) do |r|
+      r.flask_id = "alembic"
+    end
+    configured.should be_a(SpecPotionDef)
+    configured.flask_id.should eq("alembic")
+
+    via_class_for = ([true].first ? SpecPotionDef : SpecIngredientDef).create(for: catalog) do |r|
+      r.flask_id = "retort"
+    end
+    via_class_for.should be_a(SpecPotionDef)
+    via_class_for.flask_id.should eq("retort")
+
+    via_godot_for = Godot.create([false].first ? SpecPotionDef : SpecIngredientDef, for: catalog)
+    via_godot_for.class.should eq(SpecIngredientDef)
+    via_godot_for.is_potion.should be_false
+
+    registry = [SpecHerbReagent, SpecMineralReagent]
+    reagents = registry.map { |klass| catalog.create(klass) }
+    reagents[0].should be_a(SpecHerbReagent)
+    reagents[0].potency.should eq(10)
+    reagents[1].should be_a(SpecMineralReagent)
+    reagents[1].potency.should eq(25)
+  end
+end
+
+
 

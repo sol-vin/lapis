@@ -155,12 +155,7 @@ module Lapis
       @doc_comments = v
     end
 
-    def initialize(pointer : Void* = Pointer(Void).null)
-      super(pointer)
-    end
-
-    def initialize(path : String, source : String = "", pointer : Void* = Pointer(Void).null)
-      super(pointer)
+    godot_initialize(path : String, source : String = "") do
       set_script_path(path) unless path.empty?
       set_source_code(source) unless source.empty?
     end

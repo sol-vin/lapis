@@ -187,13 +187,13 @@ module Lapis
                     when Target::Addon
                       "Packages clean crystal_integration GDExtension addon ZIP ready for Godot asset library."
                     when Target::Toolchain
-                      "Packages standalone Lapis CLI and crystalline LSP binaries for redistributable tooling."
+                      "Packages standalone Lapis CLI (with built-in Ameba & Security LSP) for redistributable tooling."
                     when Target::Benchmarks
                       "Packages benchmark test matrix with automated runner scripts and comparative charts."
                     else
                       {% if flag?(:windows) %}
                         if @target == Target::WindowsInstaller
-                          "Compiles NSIS / InnoSetup single-file installer .exe for Windows desktop distribution."
+                          "Assembles self-contained native Lapis Windows GUI installer (.exe) with uninstaller & registry setup."
                         else
                           "Configured export package."
                         end

@@ -33,8 +33,7 @@ module Lapis
   node BenchmarkGraphControl < VBoxContainer do
     @items = [] of BenchmarkComparisonItem
 
-    def initialize(pointer : Void* = Pointer(Void).null)
-      super(pointer)
+    godot_initialize do
       call("set_h_size_flags", 3_i64) # SIZE_EXPAND_FILL
       call("set_v_size_flags", 3_i64) # SIZE_EXPAND_FILL
       call("add_theme_constant_override", "separation", 8)

@@ -1,0 +1,152 @@
+name: "Build Embedded Lapis Compiler (liblapis_compiler)"
+description: "Builds or restores the self-contained liblapis_compiler.{dll,so,dylib} plugin (sol-vin/crystal + LLVM + stdlib VFS + in-process LLD)."
+author: "Sol-Vin AI Organization"
+
+inputs:
+  crystal-repo:
+    description: "GitHub repository providing the unified Crystal compiler sources (auto-resolved from crystal-toolchain.yml when empty)"
+    required: false
+    default: ""
+  crystal-ref:
+    description: "Branch, tag, or commit ref of crystal-repo (auto-resolved from crystal-toolchain.yml when empty)"
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Resolve Crystal Compiler Provider & Upstream SHA
+      id: meta
+      shell: bash
+      run: |
+        set -euo pipefail
+        CR_REPO="${{ inputs.crystal-repo }}"
+        CR_REF="${{ inputs.crystal-ref }}"
+        SDK_REPO="sol-vin/crystal"
+        if [ -z "$CR_REPO" ] || [ -z "$CR_REF" ]; then
+          if [ -f "crystal-toolchain.yml" ]; then
+            PROV=$(awk -F'"' '/^active_provider:/ {print $2}' crystal-toolchain.yml | head -n 1)
+            [ -z "$PROV" ] && PROV="fork"
+            [ -z "$CR_REPO" ] && CR_REPO=$(awk -v p="  ${PROV}:" '$0 == p {f=1; next} f && /^  [a-z]/ {f=0} f && /repo:/ {gsub(/.*repo:[[:space:]]*"?|"?[[:space:]]*$/, ""); print; exit}' crystal-toolchain.yml)
+            [ -z "$CR_REF" ] && CR_REF=$(awk -v p="  ${PROV}:" '$0 == p {f=1; next} f && /^  [a-z]/ {f=0} f && /ref:/ {gsub(/.*ref:[[:space:]]*"?|"?[[:space:]]*$/, ""); print; exit}' crystal-toolchain.yml)
+            SDK_CAND=$(awk -v p="  ${PROV}:" '$0 == p {f=1; next} f && /^  [a-z]/ {f=0} f && /sdk_release_repo:/ {gsub(/.*sdk_release_repo:[[:space:]]*"?|"?[[:space:]]*$/, ""); print; exit}' crystal-toolchain.yml)
+            [ -n "$SDK_CAND" ] && SDK_REPO="$SDK_CAND"
+          fi
+        fi
+        [ -z "$CR_REPO" ] && CR_REPO="sol-vin/crystal"
+        [ -z "$CR_REF" ] && CR_REF="wasm32-emscripten"
+        CRYSTAL_SHA=$(git ls-remote "https://github.com/${CR_REPO}.git" "refs/heads/${CR_REF}" | awk '{print $1}' | head -n 1)
+        if [ -z "$CRYSTAL_SHA" ]; then
+          CRYSTAL_SHA=$(git ls-remote "https://github.com/${CR_REPO}.git" "${CR_REF}" | awk '{print $1}' | head -n 1)
+        fi
+        [ -z "$CRYSTAL_SHA" ] && CRYSTAL_SHA="${CR_REF}"
+        echo "crystal_repo=$CR_REPO" >> "$GITHUB_OUTPUT"
+        echo "crystal_ref=$CR_REF" >> "$GITHUB_OUTPUT"
+        echo "sdk_repo=$SDK_REPO" >> "$GITHUB_OUTPUT"
+        echo "crystal_sha=$CRYSTAL_SHA" >> "$GITHUB_OUTPUT"
+
+    - name: Cache Compiled liblapis_compiler Plugin
+      id: cache-compiler
+      uses: actions/cache@v4
+      with:
+        path: |
+          addons/crystal_integration/bin/lapis_compiler.dll
+          addons/crystal_integration/bin/liblapis_compiler.so
+          addons/crystal_integration/bin/lib*.dylib
+          addons/crystal_integration/bin/lib*.a
+          addons/crystal_integration/bin/libgc.so*
+          addons/crystal_integration/bin/libpcre2-8.so*
+          bin/lapis_compiler.dll
+          bin/liblapis_compiler.so
+          bin/lib*.dylib
+          bin/lib*.a
+          bin/libgc.so*
+          bin/libpcre2-8.so*
+        key: lapis-embedded-compiler-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.meta.outputs.crystal_sha }}-${{ hashFiles('src/compiler/**', 'scripts/build_lapis_compiler.*', 'scripts/pack_stdlib_vfs.cr') }}
+
+    - name: Cache Windows LLVM 24 + LLD MSVC SDK
+      if: runner.os == 'Windows' && steps.cache-compiler.outputs.cache-hit != 'true'
+      id: cache-win-llvm
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/lapis/llvm-24-msvc-x64-sdk
+        key: lapis-llvm-24-msvc-x64-sdk-v1
+
+    - name: Build Embedded Compiler (Windows x64)
+      if: runner.os == 'Windows' && steps.cache-compiler.outputs.cache-hit != 'true'
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = "Stop"
+        $sdkDir = Join-Path $HOME ".cache\lapis\llvm-24-msvc-x64-sdk"
+        if (-not (Test-Path "$sdkDir\build\lib\lldCOFF.lib")) {
+          New-Item -ItemType Directory -Force $sdkDir | Out-Null
+          $zipTmp = Join-Path $env:RUNNER_TEMP "llvm-24-msvc-x64-sdk.zip"
+          Write-Host "Downloading prebuilt LLVM 24 + LLD MSVC SDK..."
+          curl.exe -fSL --retry 3 -o $zipTmp "https://github.com/${{ steps.meta.outputs.sdk_repo }}/releases/download/llvm-24-sdk/llvm-24-msvc-x64-sdk.zip"
+          & "$env:SystemRoot\System32\tar.exe" -xf $zipTmp -C $sdkDir
+          Remove-Item -Force $zipTmp -ErrorAction SilentlyContinue
+        }
+        $crSrc = Join-Path $env:RUNNER_TEMP "crystal-compiler-src"
+        if (Test-Path $crSrc) { Remove-Item -Recurse -Force $crSrc }
+        git clone --depth 1 --branch "${{ steps.meta.outputs.crystal_ref }}" "https://github.com/${{ steps.meta.outputs.crystal_repo }}.git" $crSrc
+        Push-Location $crSrc
+        shards install --skip-postinstall
+        Pop-Location
+        $env:LAPIS_CRYSTAL_SRC_REPO = $crSrc
+        $env:LAPIS_LLVM24_SRC = $sdkDir
+        $env:LAPIS_LLVM24_BUILD = "$sdkDir\build"
+        pwsh -NoProfile -File scripts/build_lapis_compiler.ps1 -Force
+        Remove-Item -Recurse -Force $crSrc -ErrorAction SilentlyContinue
+
+    - name: Build Embedded Compiler (Linux x86_64)
+      if: runner.os == 'Linux' && steps.cache-compiler.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
+        CODENAME=$(lsb_release -cs 2>/dev/null || echo "noble")
+        if ! dpkg -s llvm-24-dev libpolly-24-dev liblld-24-dev >/dev/null 2>&1; then
+          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc >/dev/null
+          echo "deb [signed-by=/etc/apt/trusted.gpg.d/apt.llvm.org.asc] http://apt.llvm.org/${CODENAME}/ llvm-toolchain-${CODENAME} main" | sudo tee /etc/apt/sources.list.d/llvm-24.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -qy llvm-24-dev libpolly-24-dev liblld-24-dev lld-24 libgc-dev libpcre2-dev zlib1g-dev libzstd-dev build-essential
+        else
+          sudo apt-get install -qy libpolly-24-dev libgc-dev libpcre2-dev zlib1g-dev libzstd-dev build-essential
+        fi
+        CR_SRC="$RUNNER_TEMP/crystal-compiler-src"
+        rm -rf "$CR_SRC"
+        git clone --depth 1 --branch "${{ steps.meta.outputs.crystal_ref }}" "https://github.com/${{ steps.meta.outputs.crystal_repo }}.git" "$CR_SRC"
+        (cd "$CR_SRC" && shards install --skip-postinstall)
+        LAPIS_CRYSTAL_SRC_REPO="$CR_SRC" LLVM_CONFIG=llvm-config-24 bash scripts/build_lapis_compiler.sh
+        rm -rf "$CR_SRC"
+
+    - name: Build Embedded Compiler (macOS)
+      if: runner.os == 'macOS' && steps.cache-compiler.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        HOMEBREW_NO_AUTO_UPDATE: 1
+        HOMEBREW_NO_INSTALL_CLEANUP: 1
+      run: |
+        set -euo pipefail
+        brew install llvm lld bdw-gc pcre2 zstd
+        CR_SRC="$RUNNER_TEMP/crystal-compiler-src"
+        rm -rf "$CR_SRC"
+        git clone --depth 1 --branch "${{ steps.meta.outputs.crystal_ref }}" "https://github.com/${{ steps.meta.outputs.crystal_repo }}.git" "$CR_SRC"
+        (cd "$CR_SRC" && shards install --skip-postinstall)
+        LAPIS_CRYSTAL_SRC_REPO="$CR_SRC" bash scripts/build_lapis_compiler.sh
+        rm -rf "$CR_SRC"
+
+    - name: Verify Embedded Compiler via Spec Suite
+      shell: bash
+      env:
+        LAPIS_REQUIRE_EMBEDDED_COMPILER: "1"
+      run: |
+        set -euo pipefail
+        if [ "${{ runner.os }}" = "macOS" ]; then
+          GC_PFX="$(brew --prefix bdw-gc 2>/dev/null || echo /opt/homebrew/opt/bdw-gc)"
+          PCRE_PFX="$(brew --prefix pcre2 2>/dev/null || echo /opt/homebrew/opt/pcre2)"
+          PKG_CONFIG_PATH="${GC_PFX}/lib/pkgconfig:${PKG_CONFIG_PATH:-}" \
+          crystal spec --link-flags "-L$(pwd)/bin -Wl,-rpath,$(pwd)/bin -L${GC_PFX}/lib -Wl,-rpath,${GC_PFX}/lib -Wl,-rpath,${PCRE_PFX}/lib" spec/embedded_compiler_spec.cr
+        else
+          crystal spec spec/embedded_compiler_spec.cr
+        fi

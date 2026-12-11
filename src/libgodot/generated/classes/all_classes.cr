@@ -1,4 +1,10 @@
 # Master index requiring all classes in topological dependency order
+module Godot
+  # :nodoc:
+  module MethodBinds
+  end
+end
+
 require "./classes_part1"
 require "./classes_part2"
 require "./classes_part3"

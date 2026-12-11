@@ -1,4 +1,17 @@
 module Godot
+  module ObjectHandcraftedBinds
+    @@mb_get_meta : UInt64 = 0_u64
+
+    @[AlwaysInline]
+    def self.mb_get_meta : Void*
+      addr = @@mb_get_meta
+      return Pointer(Void).new(addr) if addr != 0_u64
+      ptr = ::Godot::Bridge.get_method_bind("Object", "get_meta", 3990617847_i64)
+      @@mb_get_meta = ptr.address.to_u64 unless ptr.null?
+      ptr
+    end
+  end
+
   # Base class for all Godot engine objects and extension classes.
   # Provides identity, lifecycle dispatch hooks, and signal emission functionality.
   class Object
@@ -23,6 +36,9 @@ module Godot
     end
 
     def pointer=(val : Void*)
+      if @pointer == val
+        return val if val.null? || @instance_id != 0_u64 || Bridge.api.null?
+      end
       @pointer = val
       if !@pointer.null?
         @instance_id = Bridge.object_get_instance_id(@pointer)
@@ -64,6 +80,24 @@ module Godot
     # Returns true if the underlying engine pointer is non-null and currently valid
     def not_null? : Bool
       !@pointer.null? && alive?
+    end
+
+    # Returns true when this object wraps a non-null native Godot pointer and the C++ bridge is live.
+    @[AlwaysInline]
+    def engine_backed? : Bool
+      !@pointer.null? && !@destroyed && ::Godot::Bridge.ready?
+    end
+
+    # Returns true when this object is running as a pure-Crystal detached instance without a live engine pointer.
+    @[AlwaysInline]
+    def detached? : Bool
+      !engine_backed?
+    end
+
+    # Alias for `#detached?` for headless unit specification readability.
+    @[AlwaysInline]
+    def headless? : Bool
+      !engine_backed?
     end
 
     # Polymorphically downcasts this Godot object wrapper to target type `T`, or returns nil if type mismatch or pointer is null.
@@ -117,19 +151,102 @@ module Godot
 
     # Instantiates a new native Godot object and configures it in a block
     def self.new(&block : self ->) : self
-      inst = ::Godot.create(self)
+      inst = _godot_construct
       with inst yield inst
       inst
     end
 
+    # Returns the Godot ClassDB name for this class.
+    def self.godot_class_name : String
+      {{ @type.name.stringify.split("::").last }}
+    end
+
+    # Virtually dispatched native ClassDB constructor (falls back to a detached wrapper when Bridge is inactive).
+    def self._godot_construct : self
+      {% if @type.abstract? %}
+        raise "Cannot instantiate abstract Godot class #{self}"
+      {% else %}
+        ptr = ::Godot::Bridge.construct_object(godot_class_name)
+        if !ptr.null? && (inst = ::Godot::Bridge.find_alive_instance(ptr))
+          if casted = inst.as?({{ @type }})
+            if casted.is_a?(::Godot::RefCounted)
+              casted._acquire_extension_self_ref!
+            end
+            return casted
+          end
+        end
+        res = {{ @type }}.new(ptr)
+        {% unless @type <= ::Godot::RefCounted %}
+          if !ptr.null? && !res.is_a?(::Godot::RefCounted) && (::Godot::Bridge.api.null? || !::Godot::Bridge.object_is_class(ptr, "RefCounted"))
+            ::Godot::Bridge.register_alive_instance_by_ptr(ptr, res)
+          end
+        {% end %}
+        res
+      {% end %}
+    end
+
+    # Virtually dispatched pure-Crystal detached constructor (zero ObjectDB allocations even when Bridge is active).
+    def self._godot_new_detached : self
+      {% if @type.abstract? %}
+        raise "Cannot instantiate abstract Godot class #{self}"
+      {% else %}
+        {{ @type }}.new(Pointer(Void).null)
+      {% end %}
+    end
+
     # Class-level constructor returning a new native Godot instance
     def self.create : self
-      ::Godot.create(self)
+      _godot_construct
     end
 
     # Class-level constructor configuring a new native Godot instance in a block
     def self.create(&block : self ->) : self
-      inst = ::Godot.create(self)
+      inst = _godot_construct
+      with inst yield inst
+      inst
+    end
+
+    # Context-aware class constructor matching `context`'s backing mode (`create` when engine-backed, detached `new` otherwise).
+    def self.create(*, for context : Godot::Object?) : self
+      if ctx = context
+        ctx.engine_backed? ? _godot_construct : _godot_new_detached
+      else
+        ::Godot.engine_ready? ? _godot_construct : _godot_new_detached
+      end
+    end
+
+    # Context-aware class constructor matching `context`'s backing mode and configuring the instance in a block.
+    def self.create(*, for context : Godot::Object?, &block : self ->) : self
+      inst = create(for: context)
+      with inst yield inst
+      inst
+    end
+
+    # Instantiates `type` matching this receiver's backing mode:
+    # allocates a native Godot ClassDB object when `self.engine_backed?`, or a pure-Crystal detached instance when `self.detached?`.
+    def create(type : T.class) : T forall T
+      {% if T <= ::Godot::Object %}
+        engine_backed? ? type._godot_construct : type._godot_new_detached
+      {% else %}
+        engine_backed? ? ::Godot.create(type) : type.new
+      {% end %}
+    end
+
+    # Instantiates `type` matching this receiver's backing mode and configures it in a block.
+    def create(type : T.class, &block : T ->) : T forall T
+      inst = create(type)
+      with inst yield inst
+      inst
+    end
+
+    # Ergonomic alias for `#create(type)` matching this receiver's backing mode.
+    def instantiate(type : T.class) : T forall T
+      create(type)
+    end
+
+    # Ergonomic alias for `#create(type, &block)` matching this receiver's backing mode.
+    def instantiate(type : T.class, &block : T ->) : T forall T
+      inst = create(type)
       with inst yield inst
       inst
     end
@@ -346,7 +463,7 @@ module Godot
                 \{{ @type.name.stringify.split("::").last }},
                 base_name,
                 ->(godot_ptr : Void*) {
-                  inst = \{{@type}}.new
+                  inst = \{{@type}}.new(godot_ptr)
                   inst.pointer = godot_ptr
                   inst.as(::Godot::Object)
                 },
@@ -1053,28 +1170,27 @@ module Godot
       Pointer(Void).null
     end
 
-    # Calls the named method on the object with variable arguments.
+    # Calls the named method on the object with variable arguments, returning the result as a `Godot::Variant`.
     # If this wrapper points to a live Crystal subclass instance, dispatches polymorphically through it.
-    def call(method : String, *args) : Void*
+    def call(method : String, *args) : Variant
       check_alive!
       target = (!@pointer.null? && (alive = Bridge.find_alive_instance(@pointer))) ? alive : self
       if args.size == 0
-        return Pointer(Void).null if target._godot_dispatch_crystal_0(method)
+        return Variant.new(nil) if target._godot_dispatch_crystal_0(method)
       elsif args.size == 1
         if (v0 = Variant.from_any?(args[0]?)) && target._godot_dispatch_crystal_1(method, v0)
-          return Pointer(Void).null
+          return Variant.new(nil)
         end
       elsif args.size == 2
         if (v0 = Variant.from_any?(args[0]?)) && (v1 = Variant.from_any?(args[1]?)) && target._godot_dispatch_crystal_2(method, v0, v1)
-          return Pointer(Void).null
+          return Variant.new(nil)
         end
       end
-      Bridge.object_call(@pointer, method, *args)
-      Pointer(Void).null
+      Bridge.object_call_ret_variant(@pointer, method, *args)
     end
 
-    # Calls the named method on the object with an array of Variants.
-    def call(method : String, args : ::Array(Variant)) : Void*
+    # Calls the named method on the object with an array of Variants, returning the result as a `Godot::Variant`.
+    def call(method : String, args : ::Array(Variant)) : Variant
       check_alive!
       case args.size
       when 0
@@ -1103,7 +1219,7 @@ module Godot
     # Attaches or detaches a Godot Script (e.g. `Godot::GDScript` or `Godot::Script`) on this object.
     def set_script(script : Godot::Object?) : Void
       check_alive!
-      return if @pointer.null? || !Bridge.init_done?
+      return unless engine_backed?
       if script && !script.pointer.null?
         Bridge.object_call(@pointer, "set_script", script)
       else
@@ -1122,21 +1238,21 @@ module Godot
     # ```
     def set_meta(key : String | Symbol, value : String | Int32 | Int64 | Float32 | Float64 | Bool | Symbol | Vector2 | Vector2i | Vector3 | Vector3i | Color | Transform3D | Basis | AABB | Quaternion | Plane | Rect2) : Void
       check_alive!
-      if !@pointer.null? && Bridge.init_done?
+      if engine_backed?
         call("set_meta", key.to_s, value)
       end
     end
 
     def set_meta(key : String | Symbol, value : Godot::Object) : Void
       check_alive!
-      if !@pointer.null? && Bridge.init_done?
+      if engine_backed?
         Bridge.object_call(@pointer, "set_meta", key.to_s, value)
       end
     end
 
     def set_meta(name : String, value : Pointer(Void)) : Void
       check_alive!
-      if !@pointer.null? && Bridge.init_done?
+      if engine_backed?
         call("set_meta", name, value.address.to_i64)
       end
     end
@@ -1147,14 +1263,14 @@ module Godot
 
     def set_meta(key : String | Symbol, value : Variant) : Void
       check_alive!
-      if !@pointer.null? && Bridge.init_done?
+      if engine_backed?
         call("set_meta", [Variant.new(key.to_s), value])
       end
     end
 
     def get_meta(name : String, default : Pointer(Void)? = nil) : Pointer(Void)
       fallback = default || Pointer(Void).null
-      return fallback if @pointer.null? || !Bridge.init_done?
+      return fallback unless engine_backed?
       check_alive!
       return fallback unless has_meta(name)
       addr = call_i64("get_meta", name)
@@ -1171,16 +1287,16 @@ module Godot
     end
 
     def get_meta_vector2(key : String | Symbol, default : Vector2 = Vector2.zero) : Vector2
-      return default if @pointer.null? || !Bridge.init_done?
+      return default unless engine_backed?
       check_alive!
       return default unless has_meta(key)
-      godot_bind(@@mb_get_meta, "Object", "get_meta", 3990617847_i64)
+      mb = ObjectHandcraftedBinds.mb_get_meta
       sn_0 = Bridge.make_string_name(key.to_s)
       def_var = StaticArray(UInt8, 24).new(0_u8)
       arg_1 = def_var.to_unsafe.as(Void*)
       args = StaticArray[sn_0, arg_1]
       ret_var = StaticArray(UInt8, 24).new(0_u8)
-      godot_ptrcall(@@mb_get_meta, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       v2 = default
       Bridge.type_from_variant(5, pointerof(v2).as(Void*), ret_var.to_unsafe.as(Void*))
       v2
@@ -1190,16 +1306,16 @@ module Godot
     end
 
     def get_meta_vector3(key : String | Symbol, default : Vector3 = Vector3.zero) : Vector3
-      return default if @pointer.null? || !Bridge.init_done?
+      return default unless engine_backed?
       check_alive!
       return default unless has_meta(key)
-      godot_bind(@@mb_get_meta, "Object", "get_meta", 3990617847_i64)
+      mb = ObjectHandcraftedBinds.mb_get_meta
       sn_0 = Bridge.make_string_name(key.to_s)
       def_var = StaticArray(UInt8, 24).new(0_u8)
       arg_1 = def_var.to_unsafe.as(Void*)
       args = StaticArray[sn_0, arg_1]
       ret_var = StaticArray(UInt8, 24).new(0_u8)
-      godot_ptrcall(@@mb_get_meta, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       v3 = default
       Bridge.type_from_variant(9, pointerof(v3).as(Void*), ret_var.to_unsafe.as(Void*))
       v3
@@ -1209,16 +1325,16 @@ module Godot
     end
 
     def get_meta_transform3d(key : String | Symbol, default : Transform3D = Transform3D.identity) : Transform3D
-      return default if @pointer.null? || !Bridge.init_done?
+      return default unless engine_backed?
       check_alive!
       return default unless has_meta(key)
-      godot_bind(@@mb_get_meta, "Object", "get_meta", 3990617847_i64)
+      mb = ObjectHandcraftedBinds.mb_get_meta
       sn_0 = Bridge.make_string_name(key.to_s)
       def_var = StaticArray(UInt8, 24).new(0_u8)
       arg_1 = def_var.to_unsafe.as(Void*)
       args = StaticArray[sn_0, arg_1]
       ret_var = StaticArray(UInt8, 24).new(0_u8)
-      godot_ptrcall(@@mb_get_meta, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       xf = default
       Bridge.type_from_variant(18, pointerof(xf).as(Void*), ret_var.to_unsafe.as(Void*))
       xf
@@ -1228,16 +1344,16 @@ module Godot
     end
 
     def get_meta_color(key : String | Symbol, default : Color = Color::WHITE) : Color
-      return default if @pointer.null? || !Bridge.init_done?
+      return default unless engine_backed?
       check_alive!
       return default unless has_meta(key)
-      godot_bind(@@mb_get_meta, "Object", "get_meta", 3990617847_i64)
+      mb = ObjectHandcraftedBinds.mb_get_meta
       sn_0 = Bridge.make_string_name(key.to_s)
       def_var = StaticArray(UInt8, 24).new(0_u8)
       arg_1 = def_var.to_unsafe.as(Void*)
       args = StaticArray[sn_0, arg_1]
       ret_var = StaticArray(UInt8, 24).new(0_u8)
-      godot_ptrcall(@@mb_get_meta, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       col = default
       Bridge.type_from_variant(20, pointerof(col).as(Void*), ret_var.to_unsafe.as(Void*))
       col
@@ -1248,7 +1364,7 @@ module Godot
 
     # Retrieves boolean metadata stored on this object, or `default` if not set.
     def get_meta_bool(key : String | Symbol, default : Bool = false) : Bool
-      return default if @pointer.null? || !Bridge.init_done?
+      return default unless engine_backed?
       check_alive!
       return default unless has_meta(key)
       call_bool("get_meta", key.to_s)
@@ -1261,7 +1377,7 @@ module Godot
     # id = node.get_meta_str(:spawner_id)
     # ```
     def get_meta_str(key : String | Symbol, default : String = "") : String
-      return default if @pointer.null? || !Bridge.init_done?
+      return default unless engine_backed?
       check_alive!
       return default unless has_meta(key)
       call_str("get_meta", key.to_s)
@@ -1274,7 +1390,7 @@ module Godot
     # tier = node.get_meta_i64(:enemy_tier)
     # ```
     def get_meta_i64(key : String | Symbol, default : Int64 = 0_i64) : Int64
-      return default if @pointer.null? || !Bridge.init_done?
+      return default unless engine_backed?
       check_alive!
       return default unless has_meta(key)
       call_i64("get_meta", key.to_s)
@@ -1292,7 +1408,7 @@ module Godot
     # multiplier = node.get_meta_f64(:difficulty_multiplier)
     # ```
     def get_meta_f64(key : String | Symbol, default : Float64 = 0.0) : Float64
-      return default if @pointer.null? || !Bridge.init_done?
+      return default unless engine_backed?
       check_alive!
       return default unless has_meta(key)
       call_f64("get_meta", key.to_s)
@@ -1307,7 +1423,7 @@ module Godot
     # Passing `nil` or a disposed object removes the metadata entry.
     def set_meta_object(key : String | Symbol, obj : Godot::Object?) : Void
       check_alive!
-      return if @pointer.null? || !Bridge.init_done?
+      return unless engine_backed?
       if obj.nil? || !obj.alive?
         remove_meta(key.to_s) if has_meta(key.to_s)
       else
@@ -1319,7 +1435,7 @@ module Godot
     # Safely retrieves a `Godot::Object` from metadata by validating its 64-bit ObjectDB `instance_id`
     # (or direct object Variant) and resolving any live Crystal subclass instance.
     def get_meta_object(key : String | Symbol, type : T.class = Godot::Object) : T? forall T
-      return nil if @pointer.null? || !Bridge.init_done?
+      return nil unless engine_backed?
       check_alive!
       return nil unless has_meta(key.to_s)
       raw_id = call_i64("get_meta", key.to_s)
@@ -1369,7 +1485,7 @@ module Godot
     # end
     # ```
     def has_meta(key : String | Symbol) : Bool
-      return false if @pointer.null? || !Bridge.init_done?
+      return false unless engine_backed?
       check_alive!
       call_bool("has_meta", key.to_s)
     end

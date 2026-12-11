@@ -21,13 +21,14 @@ require "./extensions/timer"
 require "./extensions/tween"
 require "./extensions/viewport"
 require "./extensions/audio_server"
+require "./extensions/web"
 
 
 module Godot
   class Object
     def set_meta(name : String, value : Pointer(Void)) : Void
       check_alive!
-      if !@pointer.null? && Bridge.init_done?
+      if engine_backed?
         if value.null?
           remove_meta(name)
         else
@@ -38,7 +39,7 @@ module Godot
 
     def get_meta(name : String, default : Pointer(Void)? = nil) : Pointer(Void)
       fallback = default || Pointer(Void).null
-      return fallback if @pointer.null? || !Bridge.init_done?
+      return fallback unless engine_backed?
       check_alive!
       return fallback unless has_meta(name)
       addr = call_i64("get_meta", name)
@@ -48,6 +49,12 @@ module Godot
         Bridge.unref_raw_once(ptr)
       end
       !ptr.null? ? ptr : fallback
+    end
+  end
+
+  class RenderingDevice
+    def compute_pipeline_create(shader : Int64, _null_specialization_constants : Pointer(Void)) : Int64
+      compute_pipeline_create(shader)
     end
   end
 end

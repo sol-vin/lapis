@@ -149,6 +149,11 @@ deinitialize_crystal_module(void *p_userdata,
   // We simply clear our per-library tracking structures and allow Godot core
   // to manage class lifecycles safely across reloads and shutdown.
   if (p_level == GDEXTENSION_INITIALIZATION_EDITOR) {
+#if defined(__ANDROID__) || defined(ANDROID)
+    if (is_editor_active()) {
+      s_is_reloading = 1;
+    }
+#endif
     if (lib) {
       g_library_editor_classes.erase(lib);
     }
@@ -156,6 +161,11 @@ deinitialize_crystal_module(void *p_userdata,
   // --- Segment 3: SCENE Level Teardown ---
   // Execute Crystal deinitialization callbacks for this library.
   else if (p_level == GDEXTENSION_INITIALIZATION_SCENE) {
+#if defined(__ANDROID__) || defined(ANDROID)
+    if (is_editor_active()) {
+      s_is_reloading = 1;
+    }
+#endif
     if (lib) {
       auto it = g_library_deinit_callbacks.find(lib);
       if (it != g_library_deinit_callbacks.end()) {
@@ -251,7 +261,7 @@ deinitialize_crystal_module(void *p_userdata,
  * Validates semantic version compatibility between target engine and runtime
  * engine.
  *
- * @param expected Null-terminated target semver string (e.g. "4.8-beta5").
+ * @param expected Null-terminated target semver string (e.g. "4.8-rc1").
  * @param actual Null-terminated active Godot version string (e.g.
  * "4.8.beta1.official").
  * @return True if all expected version tokens match the active engine string.
@@ -339,6 +349,37 @@ extern "C" GDE_EXPORT GDExtensionBool
 crystal_library_init(GDExtensionInterfaceGetProcAddress p_get_proc_address,
                      GDExtensionClassLibraryPtr p_library,
                      GDExtensionInitialization *r_initialization) {
+#if !defined(_WIN32) && !defined(__EMSCRIPTEN__)
+  // --- Segment 0: Single-Master Bridge Forwarding ---
+  // On Android, OS_Android::copy_dynamic_library unlinks and recreates the
+  // cached .so on a new inode during GDExtension reloads, causing Bionic to map
+  // a second copy of libcrystal_bridge.so in the same process. Forward any
+  // secondary copy directly to the pinned primary bridge instance for this PID
+  // so all ClassDB descriptors, StringName caches, and BridgeAPI pointers stay
+  // 100% unified.
+  {
+    char master_key[64] = {0};
+    snprintf(master_key, sizeof(master_key), "__LAPIS_MASTER_BRIDGE_%lu",
+             (unsigned long)getpid());
+    const char *master_env = getenv(master_key);
+    if (master_env && master_env[0] != '\0') {
+      unsigned long long raw_addr = 0;
+      if (sscanf(master_env, "%llx", &raw_addr) == 1 && raw_addr != 0) {
+        GDExtensionInitializationFunction master_fn =
+            (GDExtensionInitializationFunction)(uintptr_t)raw_addr;
+        if (master_fn != &crystal_library_init) {
+          return master_fn(p_get_proc_address, p_library, r_initialization);
+        }
+      }
+    } else {
+      char addr_buf[32] = {0};
+      snprintf(addr_buf, sizeof(addr_buf), "%llx",
+               (unsigned long long)(uintptr_t)&crystal_library_init);
+      setenv(master_key, addr_buf, 1);
+    }
+  }
+#endif
+
   // --- Segment 1: Engine Version Verification ---
   // Enforces engine version compatibility unless explicitly bypassed by
   // LAPIS_SKIP_VERSION_CHECK. Prevents subtle ABI memory corruption caused by
@@ -388,7 +429,7 @@ crystal_library_init(GDExtensionInterfaceGetProcAddress p_get_proc_address,
   GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_PIN |
                          GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
                      (LPCSTR)&crystal_library_init, &hBridgeMod);
-#elif !defined(__APPLE__) && !defined(__ANDROID__)
+#elif !defined(__EMSCRIPTEN__)
   Dl_info dli;
   if (dladdr((void *)&crystal_library_init, &dli) && dli.dli_fname) {
     dlopen(dli.dli_fname, RTLD_NOW | RTLD_NODELETE);
@@ -524,6 +565,10 @@ crystal_library_init(GDExtensionInterfaceGetProcAddress p_get_proc_address,
       "get_library_path");
   gd_array_operator_index =
       (GDExtensionInterfaceArrayOperatorIndex)p_get_proc_address("array_operator_index");
+  gd_array_operator_index_const =
+      (GDExtensionInterfaceArrayOperatorIndexConst)p_get_proc_address("array_operator_index_const");
+  gd_array_set_typed =
+      (GDExtensionInterfaceArraySetTyped)p_get_proc_address("array_set_typed");
 
   GDExtensionInterfaceVariantGetPtrInternalGetter get_internal =
       (GDExtensionInterfaceVariantGetPtrInternalGetter)p_get_proc_address(
@@ -616,10 +661,10 @@ crystal_library_init(GDExtensionInterfaceGetProcAddress p_get_proc_address,
   gd_register_main_loop_callbacks =
       (GDExtensionInterfaceRegisterMainLoopCallbacks)p_get_proc_address(
           "register_main_loop_callbacks");
-  static bool s_main_loop_callbacks_registered = false;
+  static GDExtensionClassLibraryPtr s_main_loop_callbacks_lib = nullptr;
   if (gd_register_main_loop_callbacks && p_library &&
-      !s_main_loop_callbacks_registered) {
-    s_main_loop_callbacks_registered = true;
+      (!s_main_loop_callbacks_lib || s_main_loop_callbacks_lib == p_library)) {
+    s_main_loop_callbacks_lib = p_library;
     static GDExtensionMainLoopCallbacks ml_cbs = {
         nullptr, bridge_on_main_loop_shutdown, bridge_on_main_loop_frame};
     gd_register_main_loop_callbacks(p_library, &ml_cbs);

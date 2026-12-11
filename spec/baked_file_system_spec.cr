@@ -19,8 +19,10 @@ puts "  ✓ Total baked files: #{files.size}"
 
 required_assets = [
   "godot-version.yml",
+  "crystal-toolchain.yml",
   "shard.yml",
   "template/project.godot",
+  "template/logo.png",
   "template/shard.yml",
   "template/Makefile",
   "template/export_presets.cfg",
@@ -31,6 +33,7 @@ required_assets = [
   "addons/crystal_integration/plugin.gd",
   "addons/crystal_integration/crystal_icon.svg",
   "template-addon/project.godot",
+  "template-addon/logo.png",
   "template-addon/shard.yml",
   "template-addon/src/main.cr",
   "template-addon/addons/crystal_addon/crystal_addon.gdextension",
@@ -39,6 +42,7 @@ required_assets = [
   "src/libgodot.cr",
   "src/lapis.cr",
   "src/bridge/crystal_bridge.cpp",
+  "rsrc/gdextension_interface.h",
   "src/libgodot/binding_macros.cr",
 ]
 
@@ -136,16 +140,19 @@ puts "[Spec 5] Verifying platform-specific asset isolation..."
   unless Lapis::Core::BakedFileSystem.has_file?("scripts/windows/install_deps.ps1")
     abort "ERROR: Windows platform asset 'scripts/windows/install_deps.ps1' missing on Windows!"
   end
-  unless Lapis::Core::BakedFileSystem.has_file?("packaging/windows/lapis_installer.iss")
-    abort "ERROR: Windows platform asset 'packaging/windows/lapis_installer.iss' missing on Windows!"
+  unless Lapis::Core::BakedFileSystem.has_file?("tools/installer/lapis_installer_stub.cr")
+    abort "ERROR: Windows platform asset 'tools/installer/lapis_installer_stub.cr' missing on Windows!"
   end
-  puts "  ✓ Windows-specific scripts verified present in Windows binary"
+  unless Lapis::Core::BakedFileSystem.has_file?("rsrc/windows/installer_manifest.res")
+    abort "ERROR: Windows platform asset 'rsrc/windows/installer_manifest.res' missing on Windows!"
+  end
+  puts "  ✓ Windows-specific scripts and native installer stub assets verified present in Windows binary"
 {% else %}
   if Lapis::Core::BakedFileSystem.has_file?("scripts/windows/install_deps.ps1")
     abort "ERROR: Windows asset 'scripts/windows/install_deps.ps1' leaked into non-Windows binary!"
   end
-  if Lapis::Core::BakedFileSystem.has_file?("packaging/windows/lapis_installer.iss")
-    abort "ERROR: Windows asset 'packaging/windows/lapis_installer.iss' leaked into non-Windows binary!"
+  if Lapis::Core::BakedFileSystem.has_file?("tools/installer/lapis_installer_stub.cr")
+    abort "ERROR: Windows asset 'tools/installer/lapis_installer_stub.cr' leaked into non-Windows binary!"
   end
   puts "  ✓ Non-Windows binary verified clean of Windows scripts and installers"
 {% end %}
@@ -179,6 +186,7 @@ begin
     "src/editor/script_create_dialog.cr",
     "src/editor/plugin.cr",
     "src/bridge/crystal_bridge.cpp",
+    "rsrc/gdextension_interface.h",
   ].each do |required_file|
     unless File.exists?(temp_lib_dir.join(required_file))
       abort "ERROR: Required engine library file '#{required_file}' missing from extracted lib at #{temp_lib_dir.join(required_file)}!"
@@ -265,5 +273,41 @@ if engine_vol.empty?
   abort "ERROR: Volume ':engine' is empty!"
 end
 puts "  ✓ Volume isolation verified: :engine (#{engine_vol.size} files), :cradare2, :opal, :template, :addon mounted"
+
+# -------------------------------------------------------------
+# [Spec 10] Semantic Version Guard Against Engine Lib Downgrade
+# -------------------------------------------------------------
+puts "[Spec 10] Verifying engine_libs_present? never downgrades newer lib/lapis..."
+unless Lapis::Core::BakedFileSystem.version_older?("0.4.6", "0.6.43")
+  abort "ERROR: Expected 0.4.6 to be older than 0.6.43!"
+end
+if Lapis::Core::BakedFileSystem.version_older?("0.6.47+git.commit.5fe345eb", "0.6.43")
+  abort "ERROR: Expected 0.6.47+git.commit.5fe345eb NOT to be older than 0.6.43!"
+end
+
+temp_ver_proj = Path.new(Dir.tempdir).join("lapis_ver_guard_test_#{Time.utc.to_unix}")
+begin
+  Lapis::Core::BakedFileSystem.extract_engine_lib(temp_ver_proj.join("lib", "lapis"))
+  unless Lapis::Core::BakedFileSystem.engine_libs_present?(temp_ver_proj)
+    abort "ERROR: Expected engine_libs_present? to be true right after extraction!"
+  end
+
+  # Simulate a newer git-installed shard (e.g. 99.0.0) — must NOT trigger overwrite/downgrade
+  shard_file_path = temp_ver_proj.join("lib", "lapis", "shard.yml")
+  orig_shard = File.read(shard_file_path)
+  File.write(shard_file_path, orig_shard.sub(/^version:\s*[^\r\n]+/m, "version: 99.0.0"))
+  unless Lapis::Core::BakedFileSystem.engine_libs_present?(temp_ver_proj)
+    abort "ERROR: engine_libs_present? returned false for newer version 99.0.0 (would cause downgrade)!"
+  end
+
+  # Simulate an older version (0.4.6) — MUST trigger upgrade
+  File.write(shard_file_path, orig_shard.sub(/^version:\s*[^\r\n]+/m, "version: 0.4.6"))
+  if Lapis::Core::BakedFileSystem.engine_libs_present?(temp_ver_proj)
+    abort "ERROR: engine_libs_present? returned true for outdated version 0.4.6!"
+  end
+  puts "  ✓ Version guard verified: preserves newer shards and upgrades outdated ones"
+ensure
+  FileUtils.rm_rf(temp_ver_proj) if Dir.exists?(temp_ver_proj)
+end
 
 puts "\n>>> All BakedFileSystem Specifications Passed! <<<"

@@ -1,0 +1,240 @@
+name: "Setup Lapis WebAssembly (wasm32) Toolchain"
+description: "Composite GitHub Action to provision LLVM 24, cached sol-vin/crystal (wasm32-emscripten), Emscripten SDK, and Godot 4.8 web_dlink export templates."
+author: "Sol-Vin AI Organization (Gamma)"
+
+inputs:
+  working-directory:
+    description: "Working directory of the target Lapis project"
+    required: false
+    default: "."
+  crystal-version:
+    description: "Host Crystal compiler version used to bootstrap the WASM compiler"
+    required: false
+    default: "1.22.3"
+  crystal-wasm-repo:
+    description: "GitHub repository providing the wasm32-emscripten Crystal compiler (auto-resolved from crystal-toolchain.yml when empty)"
+    required: false
+    default: ""
+  crystal-wasm-ref:
+    description: "Branch, tag, or commit ref of crystal-wasm-repo (auto-resolved from crystal-toolchain.yml when empty)"
+    required: false
+    default: ""
+  emsdk-version:
+    description: "Emscripten SDK version (must include LLVM >= 24 wasm-ld and Binaryen wasm-opt)"
+    required: false
+    default: "6.0.12"
+  godot-version:
+    description: "Target Godot Engine version (resolved from godot-version.yml or defaults to 4.8-rc1)"
+    required: false
+    default: ""
+  setup-templates:
+    description: "Whether to invoke 'lapis setup web' to install Godot web_dlink export templates"
+    required: false
+    default: "true"
+
+outputs:
+  godot-version:
+    description: "Resolved target Godot Engine version"
+    value: ${{ steps.meta.outputs.godot_version }}
+  crystal-wasm-bin:
+    description: "Path to the compiled WASM-capable Crystal compiler binary"
+    value: ${{ steps.crystal-wasm.outputs.crystal_wasm_bin }}
+  crystal-wasm-path:
+    description: "CRYSTAL_PATH pointing to the WASM-capable Crystal stdlib"
+    value: ${{ steps.crystal-wasm.outputs.crystal_wasm_path }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Resolve Versions & Install LLVM 24 Toolchain
+      id: meta
+      shell: bash
+      run: |
+        set -euo pipefail
+        WORK_DIR="${{ inputs.working-directory }}"
+        [ -z "$WORK_DIR" ] && WORK_DIR="."
+
+        GODOT_VER="${{ inputs.godot-version }}"
+        if [ -z "$GODOT_VER" ] && [ -f "$WORK_DIR/godot-version.yml" ]; then
+          GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' "$WORK_DIR/godot-version.yml" | tr -d '\r\n[:space:]')
+        fi
+        if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
+          GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' "godot-version.yml" | tr -d '\r\n[:space:]')
+        fi
+        [ -z "$GODOT_VER" ] && GODOT_VER="4.8-rc1"
+        echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
+        echo "GODOT_VERSION=$GODOT_VER" >> "$GITHUB_ENV"
+
+        if command -v crystal >/dev/null 2>&1; then
+          echo "has_host_crystal=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "has_host_crystal=false" >> "$GITHUB_OUTPUT"
+        fi
+
+        sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
+        CODENAME=$(lsb_release -cs 2>/dev/null || echo "noble")
+        if ! command -v llvm-config-24 >/dev/null 2>&1; then
+          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc >/dev/null
+          echo "deb [signed-by=/etc/apt/trusted.gpg.d/apt.llvm.org.asc] http://apt.llvm.org/${CODENAME}/ llvm-toolchain-${CODENAME} main" | sudo tee /etc/apt/sources.list.d/llvm-24.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -qy llvm-24-dev libgc-dev libpcre2-dev libevent-dev libssl-dev libxml2-dev libyaml-dev zlib1g-dev build-essential unzip
+        else
+          sudo apt-get update -qq
+          sudo apt-get install -qy libgc-dev libpcre2-dev libevent-dev libssl-dev libxml2-dev libyaml-dev zlib1g-dev build-essential unzip
+        fi
+
+        LLVM_VER=$(llvm-config-24 --version | tr -d '\r\n[:space:]')
+        CR_REPO="${{ inputs.crystal-wasm-repo }}"
+        CR_REF="${{ inputs.crystal-wasm-ref }}"
+        PROV="fork"
+        for MF in "$WORK_DIR/crystal-toolchain.yml" "crystal-toolchain.yml" "$WORK_DIR/lib/lapis/crystal-toolchain.yml"; do
+          if [ -f "$MF" ]; then
+            PROV=$(awk -F'"' '/^active_provider:/ {print $2}' "$MF" | head -n 1)
+            [ -z "$PROV" ] && PROV="fork"
+            [ -z "$CR_REPO" ] && CR_REPO=$(awk -v p="  ${PROV}:" '$0 == p {f=1; next} f && /^  [a-z]/ {f=0} f && /repo:/ {gsub(/.*repo:[[:space:]]*"?|"?[[:space:]]*$/, ""); print; exit}' "$MF")
+            [ -z "$CR_REF" ] && CR_REF=$(awk -v p="  ${PROV}:" '$0 == p {f=1; next} f && /^  [a-z]/ {f=0} f && /ref:/ {gsub(/.*ref:[[:space:]]*"?|"?[[:space:]]*$/, ""); print; exit}' "$MF")
+            break
+          fi
+        done
+        [ -z "$CR_REPO" ] && CR_REPO="sol-vin/crystal"
+        [ -z "$CR_REF" ] && CR_REF="wasm32-emscripten"
+        CRYSTAL_SHA=$(git ls-remote "https://github.com/${CR_REPO}.git" "refs/heads/${CR_REF}" | awk '{print $1}' | head -n 1)
+        if [ -z "$CRYSTAL_SHA" ]; then
+          CRYSTAL_SHA=$(git ls-remote "https://github.com/${CR_REPO}.git" "${CR_REF}" | awk '{print $1}' | head -n 1)
+        fi
+        [ -z "$CRYSTAL_SHA" ] && CRYSTAL_SHA="${CR_REF}"
+        echo "llvm_ver=$LLVM_VER" >> "$GITHUB_OUTPUT"
+        echo "crystal_provider=$PROV" >> "$GITHUB_OUTPUT"
+        echo "crystal_repo=$CR_REPO" >> "$GITHUB_OUTPUT"
+        echo "crystal_ref=$CR_REF" >> "$GITHUB_OUTPUT"
+        echo "crystal_sha=$CRYSTAL_SHA" >> "$GITHUB_OUTPUT"
+        echo "Resolved LLVM 24 ($LLVM_VER) and ${CR_REPO}@${CR_REF} ($CRYSTAL_SHA)"
+
+    - name: Install Host Crystal Compiler
+      if: steps.meta.outputs.has_host_crystal != 'true'
+      uses: crystal-lang/install-crystal@v1
+      with:
+        crystal: ${{ inputs.crystal-version }}
+
+    - name: Cache WASM-Capable Crystal Compiler
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/lapis/crystal-wasm
+        key: lapis-crystal-wasm-${{ runner.os }}-llvm-${{ steps.meta.outputs.llvm_ver }}-rel-${{ steps.meta.outputs.crystal_sha }}
+        restore-keys: |
+          lapis-crystal-wasm-${{ runner.os }}-llvm-${{ steps.meta.outputs.llvm_ver }}-rel-
+
+    - name: Build or Verify WASM-Capable Crystal Compiler
+      id: crystal-wasm
+      shell: bash
+      run: |
+        set -euo pipefail
+        CACHE_DIR="$HOME/.cache/lapis/crystal-wasm"
+        mkdir -p "$CACHE_DIR"
+
+        NEED_BUILD="true"
+        if [ -x "$CACHE_DIR/crystal" ] && [ -d "$CACHE_DIR/src" ]; then
+          VER_OUT="$("$CACHE_DIR/crystal" --version 2>/dev/null || true)"
+          if echo "$VER_OUT" | grep -q "LLVM: 24" && ! echo "$VER_OUT" | grep -q "not built in release mode"; then
+            if [ -f "$CACHE_DIR/.commit_sha" ] && [ "$(cat "$CACHE_DIR/.commit_sha")" = "${{ steps.meta.outputs.crystal_sha }}" ]; then
+              NEED_BUILD="false"
+              echo "Restored cached release WASM-capable Crystal compiler ($CACHE_DIR/crystal)"
+            fi
+          fi
+        fi
+
+        if [ "${{ steps.meta.outputs.crystal_provider }}" = "upstream" ] && command -v crystal >/dev/null 2>&1; then
+          HOST_CR="$(command -v crystal)"
+          HOST_STD="$(crystal env CRYSTAL_PATH | tr ':' '\n' | grep '/src$' | head -n 1 || true)"
+          echo "CRYSTAL_WASM_BIN=$HOST_CR" >> "$GITHUB_ENV"
+          [ -n "$HOST_STD" ] && echo "CRYSTAL_WASM_PATH=$HOST_STD" >> "$GITHUB_ENV"
+          echo "crystal_wasm_bin=$HOST_CR" >> "$GITHUB_OUTPUT"
+          echo "crystal_wasm_path=$HOST_STD" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+
+        if [ "$NEED_BUILD" = "true" ]; then
+          SRC_TMP="$RUNNER_TEMP/crystal-wasm-src"
+          rm -rf "$SRC_TMP"
+          echo "Building ${{ steps.meta.outputs.crystal_repo }} (${{ steps.meta.outputs.crystal_ref }}, release=1) against LLVM 24..."
+          git clone --depth 1 --branch "${{ steps.meta.outputs.crystal_ref }}" "https://github.com/${{ steps.meta.outputs.crystal_repo }}.git" "$SRC_TMP"
+          make -C "$SRC_TMP" crystal release=1 LLVM_CONFIG=llvm-config-24 -j"$(nproc)"
+          rm -rf "$CACHE_DIR/src" "$CACHE_DIR/crystal"
+          cp "$SRC_TMP/.build/crystal" "$CACHE_DIR/crystal"
+          chmod +x "$CACHE_DIR/crystal"
+          cp -r "$SRC_TMP/src" "$CACHE_DIR/src"
+          echo "${{ steps.meta.outputs.crystal_sha }}" > "$CACHE_DIR/.commit_sha"
+          rm -rf "$SRC_TMP"
+        fi
+
+        "$CACHE_DIR/crystal" --version
+        echo "CRYSTAL_WASM_BIN=$CACHE_DIR/crystal" >> "$GITHUB_ENV"
+        echo "CRYSTAL_WASM_PATH=$CACHE_DIR/src" >> "$GITHUB_ENV"
+        echo "crystal_wasm_bin=$CACHE_DIR/crystal" >> "$GITHUB_OUTPUT"
+        echo "crystal_wasm_path=$CACHE_DIR/src" >> "$GITHUB_OUTPUT"
+
+    - name: Setup & Cache Emscripten SDK
+      uses: mymindstorm/setup-emsdk@v14
+      with:
+        version: ${{ inputs.emsdk-version }}
+        actions-cache-folder: emsdk-cache
+
+    - name: Verify Emscripten Toolchain
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [ -n "${EMSDK:-}" ]; then
+          echo "EMSDK=$EMSDK" >> "$GITHUB_ENV"
+          if [ -d "$EMSDK/upstream/bin" ]; then
+            export PATH="$EMSDK/upstream/bin:$PATH"
+            echo "$EMSDK/upstream/bin" >> "$GITHUB_PATH"
+          fi
+        fi
+        em++ --version | head -n 2
+        wasm-opt --version
+
+    - name: Cache Godot Export Templates & WASM Runtime Libraries
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.local/share/godot/export_templates
+          ~/.cache/lapis/wasm-deps
+        key: lapis-web-templates-${{ runner.os }}-${{ steps.meta.outputs.godot_version }}
+        restore-keys: |
+          lapis-web-templates-${{ runner.os }}-
+
+    - name: Provision Godot web_dlink Export Templates & Runtime Archives
+      if: inputs.setup-templates == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        WORK_DIR="${{ inputs.working-directory }}"
+        [ -z "$WORK_DIR" ] && WORK_DIR="."
+
+        LAPIS_BIN=""
+        if [ -x "./bin/lapis" ]; then
+          LAPIS_BIN="$(pwd)/bin/lapis"
+        elif [ -x "$WORK_DIR/bin/lapis" ]; then
+          LAPIS_BIN="$(cd "$WORK_DIR" && pwd)/bin/lapis"
+        elif command -v lapis >/dev/null 2>&1; then
+          LAPIS_BIN="$(command -v lapis)"
+        fi
+
+        if [ -z "$LAPIS_BIN" ] && command -v crystal >/dev/null 2>&1; then
+          OUT_BIN="$(pwd)/bin/lapis"
+          mkdir -p "$(pwd)/bin"
+          if [ -f "tools/lapis/src/lapis.cr" ]; then
+            (shards install --skip-postinstall || true)
+            crystal build tools/lapis/src/lapis.cr -o "$OUT_BIN" --no-debug
+            chmod +x "$OUT_BIN" && LAPIS_BIN="$OUT_BIN"
+          elif [ -f "$WORK_DIR/lib/lapis/tools/lapis/src/lapis.cr" ]; then
+            (cd "$WORK_DIR/lib/lapis" && (shards install --skip-postinstall || true) && crystal build tools/lapis/src/lapis.cr -o "$OUT_BIN" --no-debug)
+            chmod +x "$OUT_BIN" && LAPIS_BIN="$OUT_BIN"
+          fi
+        fi
+
+        if [ -n "$LAPIS_BIN" ]; then
+          "$LAPIS_BIN" setup web -v "${{ steps.meta.outputs.godot_version }}"
+        else
+          echo "Note: lapis binary not built yet; skipping 'lapis setup web' until lapis CLI is staged."
+        fi

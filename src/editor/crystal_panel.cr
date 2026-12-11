@@ -69,8 +69,18 @@ module Lapis
     @log_public_only : Bool = false
     @btn_public_only : Button? = nil
 
-    def initialize(pointer : Void* = Pointer(Void).null)
-      super(pointer)
+    # Embedded Compiler Live Telemetry UI
+    @build_progress_bar : ProgressBar? = nil
+    @build_stage_label : Label? = nil
+    @embedded_building : Bool = false
+    @embedded_ui_mutex : ::Thread::Mutex = ::Thread::Mutex.new
+    @pending_progress_pct : Float64? = nil
+    @pending_stage_text : String? = nil
+    @pending_embedded_logs : Array(Tuple(Symbol, String)) = [] of Tuple(Symbol, String)
+    @pending_diag_highlights : Array(Tuple(String, Int32)) = [] of Tuple(String, Int32)
+    @pending_build_done : Tuple(Bool, String, String, Int32, Float64)? = nil
+
+    godot_initialize do
       @@instance = self
     end
 
@@ -85,6 +95,7 @@ module Lapis
       call("set_custom_minimum_size", Vector2.new(0_f32, 240_f32))
 
       setup_ui
+      wire_progress_controller_mirrors
       log_info("LibGodot Crystal Hub initialized.")
       refresh_addons_list
       refresh_spec_list
@@ -95,8 +106,112 @@ module Lapis
       refresh_log_view
     end
 
+    private def wire_progress_controller_mirrors : Void
+      ctrl = Lapis::CompileProgressController.instance
+      ctrl.on_mirror_progress = ->(pct : Float64, stage_txt : String) : Nil {
+        return unless alive?
+        if bar = @build_progress_bar
+          bar.call("set_value", pct) rescue nil
+        end
+        if lbl = @build_stage_label
+          lbl.call("set_text", stage_txt) rescue nil
+        end
+        nil
+      }
+      ctrl.on_mirror_log = ->(kind : Symbol, msg : String) : Nil {
+        return unless alive?
+        case kind
+        when :error then log_error(msg)
+        when :warn  then log_warn(msg)
+        else             append_log(msg)
+        end
+        nil
+      }
+      ctrl.on_highlight_script = ->(fpath : String, lnum : Int32) : Nil {
+        CrystalIntegrationPlugin.highlight_diagnostic_in_script_editor(fpath, lnum)
+        nil
+      }
+    end
+
     def _physics_process(delta : Float64) : Void
       AsyncCommandRunner.instance.poll
+      poll_embedded_compiler_ui
+    end
+
+    private def poll_embedded_compiler_ui : Void
+      pct : Float64? = nil
+      st_txt : String? = nil
+      logs = [] of Tuple(Symbol, String)
+      highlights = [] of Tuple(String, Int32)
+      done_tuple : Tuple(Bool, String, String, Int32, Float64)? = nil
+
+      @embedded_ui_mutex.synchronize do
+        pct = @pending_progress_pct
+        @pending_progress_pct = nil
+        st_txt = @pending_stage_text
+        @pending_stage_text = nil
+        unless @pending_embedded_logs.empty?
+          logs.concat(@pending_embedded_logs)
+          @pending_embedded_logs.clear
+        end
+        unless @pending_diag_highlights.empty?
+          highlights.concat(@pending_diag_highlights)
+          @pending_diag_highlights.clear
+        end
+        done_tuple = @pending_build_done
+        @pending_build_done = nil
+      end
+
+      if p = pct
+        if bar = @build_progress_bar
+          bar.call("set_value", p) rescue nil
+        end
+      end
+      if txt = st_txt
+        if lbl = @build_stage_label
+          lbl.call("set_text", txt) rescue nil
+        end
+      end
+      logs.each do |kind, msg|
+        case kind
+        when :error then log_error(msg)
+        when :warn  then log_warn(msg)
+        else             append_log(msg)
+        end
+      end
+      highlights.each do |fpath, lnum|
+        CrystalIntegrationPlugin.highlight_diagnostic_in_script_editor(fpath, lnum)
+      end
+
+      if dt = done_tuple
+        @embedded_building = false
+        ok, out_lib, err_summary, code, elapsed_s = dt
+        if ok
+          if bar = @build_progress_bar
+            bar.call("set_value", 100.0) rescue nil
+          end
+          if lbl = @build_stage_label
+            lbl.call("set_text", "Idle — Last build succeeded in #{elapsed_s.round(2)}s") rescue nil
+          end
+          log_success("Embedded compiler built #{out_lib} in #{elapsed_s.round(2)}s!")
+          {% unless flag?(:android) %}
+            if File.directory?("../bin")
+              File.copy(out_lib, "../bin/#{File.basename(out_lib)}") rescue nil
+            end
+            addon_bin_target = "addons/crystal_integration/bin/#{File.basename(out_lib)}"
+            if File.directory?("addons/crystal_integration/bin") && out_lib != addon_bin_target
+              File.copy(out_lib, addon_bin_target) rescue nil
+            end
+          {% end %}
+          on_reload_extensions
+        else
+          if lbl = @build_stage_label
+            lbl.call("set_text", "Build failed (exit #{code}) after #{elapsed_s.round(2)}s") rescue nil
+          end
+          log_error("Embedded compiler failed after #{elapsed_s.round(2)}s.")
+          CrystalIntegrationPlugin.report_build_failure("Embedded Crystal build", "", err_summary, code)
+        end
+      end
     end
 
     # =========================================================================
@@ -240,7 +355,8 @@ module Lapis
 
         lbl_out = Godot.create(Godot::Label)
         if lbl_out
-          lbl_out.call("set_text", "  Target Library: bin/game.#{library_extension}")
+          target_lib_rel = {% if flag?(:web) %}"bin/web/game.wasm"{% else %}"bin/game.#{library_extension}"{% end %}
+          lbl_out.call("set_text", "  Target Library: #{target_lib_rel}")
           lbl_out.call("add_theme_color_override", "font_color", Color.new(0.95_f32, 0.95_f32, 0.95_f32, 1.0_f32))
           info_group.call("add_child", lbl_out)
         end
@@ -248,10 +364,11 @@ module Lapis
         vbox.call("add_child", info_group)
       end
 
-      # Build Actions Row
-      btn_row = Godot.create(Godot::HBoxContainer)
+      # Build Actions Row (HFlowContainer wraps cleanly on Android phones & foldables)
+      btn_row = Godot.create(Godot::HFlowContainer)
       if btn_row
-        btn_row.call("add_theme_constant_override", "separation", 10)
+        btn_row.call("add_theme_constant_override", "h_separation", 10)
+        btn_row.call("add_theme_constant_override", "v_separation", 8)
 
         btn_build_debug = Godot.create(Godot::Button)
         if btn_build_debug
@@ -267,12 +384,32 @@ module Lapis
           btn_row.call("add_child", btn_build_rel)
         end
 
-        btn_pkg = Godot.create(Godot::Button)
-        if btn_pkg
-          btn_pkg.call("set_text", "Package Standalone Game")
-          btn_pkg.connect("pressed", flags: ::Godot::ConnectFlags::Deferred) { on_package_game }
-          btn_row.call("add_child", btn_pkg)
+        btn_pkg : Godot::Button? = nil
+        {% unless flag?(:android) %}
+          btn_pkg = Godot.create(Godot::Button)
+          if btn_pkg
+            btn_pkg.call("set_text", "Package Standalone Game")
+            btn_pkg.connect("pressed", flags: ::Godot::ConnectFlags::Deferred) { on_package_game }
+            btn_row.call("add_child", btn_pkg)
+          end
+        {% end %}
+
+        btn_android = Godot.create(Godot::Button)
+        if btn_android
+          btn_android.call("set_text", {% if flag?(:android) %}"Build Export ABIs (APK)"{% else %}"Export Android APK"{% end %})
+          btn_android.connect("pressed", flags: ::Godot::ConnectFlags::Deferred) { on_package_android }
+          btn_row.call("add_child", btn_android)
         end
+
+        btn_web : Godot::Button? = nil
+        {% unless flag?(:android) %}
+          btn_web = Godot.create(Godot::Button)
+          if btn_web
+            btn_web.call("set_text", "Export Web (HTML5)")
+            btn_web.connect("pressed", flags: ::Godot::ConnectFlags::Deferred) { on_package_web }
+            btn_row.call("add_child", btn_web)
+          end
+        {% end %}
 
         btn_clean = Godot.create(Godot::Button)
         if btn_clean
@@ -288,8 +425,11 @@ module Lapis
           btn_row.call("add_child", btn_reload)
         end
 
-        [btn_build_debug, btn_build_rel, btn_pkg, btn_clean, btn_reload].each do |btn|
+        [btn_build_debug, btn_build_rel, btn_pkg, btn_android, btn_web, btn_clean, btn_reload].each do |btn|
           next unless btn
+          {% if flag?(:android) %}
+            btn.call("set_custom_minimum_size", Vector2.new(0_f32, 36_f32))
+          {% end %}
           btn.call("add_theme_color_override", "font_color", Color.new(1.0_f32, 1.0_f32, 1.0_f32, 1.0_f32))
           btn.call("add_theme_color_override", "font_hover_color", Color.new(1.0_f32, 1.0_f32, 1.0_f32, 1.0_f32))
           btn.call("add_theme_color_override", "font_pressed_color", Color.new(0.9_f32, 0.9_f32, 1.0_f32, 1.0_f32))
@@ -312,6 +452,31 @@ module Lapis
           @auto_recompile_addons = chk_auto.call_bool("is_pressed")
         end
         vbox.call("add_child", chk_auto)
+      end
+
+      # Embedded Compiler Live Stage Progress Bar & Telemetry
+      prog_group = Godot.create(Godot::VBoxContainer)
+      if prog_group
+        prog_group.call("add_theme_constant_override", "separation", 4)
+        st_lbl = Godot.create(Godot::Label)
+        if st_lbl
+          backend_label = Lapis::EmbeddedCompiler.available? ? "Embedded liblapis_compiler (LLVM 24 + LLD)" : "External Crystal CLI"
+          st_lbl.call("set_text", "Compiler Backend: #{backend_label} — Ready")
+          st_lbl.call("add_theme_color_override", "font_color", Color.new(0.75_f32, 0.85_f32, 0.98_f32, 1.0_f32))
+          @build_stage_label = st_lbl
+          prog_group.call("add_child", st_lbl)
+        end
+
+        pbar = Godot.create(Godot::ProgressBar)
+        if pbar
+          pbar.call("set_min", 0.0)
+          pbar.call("set_max", 100.0)
+          pbar.call("set_value", 0.0)
+          pbar.call("set_custom_minimum_size", Vector2.new(0_f32, 18_f32))
+          @build_progress_bar = pbar
+          prog_group.call("add_child", pbar)
+        end
+        vbox.call("add_child", prog_group)
       end
 
       tabs.call("add_child", vbox)
@@ -1255,89 +1420,36 @@ module Lapis
     # =========================================================================
 
     def on_build_game(is_release : Bool) : Void
-      if AsyncCommandRunner.instance.running?
-        log_warn("A command (#{AsyncCommandRunner.instance.active_command_name}) is already running!")
+      if CrystalIntegrationPlugin.building? || @embedded_building || AsyncCommandRunner.instance.running?
+        log_warn("A Crystal build or command is already running!")
         return
       end
 
-      log_info("Starting Crystal build (#{is_release ? "Release -O3" : "Debug"})...")
-
-      # Recompile any modified addons first if option enabled
-      if @auto_recompile_addons
-        recompile_modified_addons_silent
-      end
-
-      entry = detect_project_entry
-      out_lib = "bin/game.#{library_extension}"
-      link_flags = library_link_flags
-
-      args = ["build", "--link-flags", link_flags]
-      if is_release
-        args << "--release"
-      else
-        args << "--single-module"
-      end
-      args << entry
-      args << "-o"
-      args << out_lib
-
-      out_dir = File.dirname(out_lib)
-      Dir.mkdir_p(out_dir) unless Dir.exists?(out_dir)
-
-      compiler_env = CrystalIntegrationPlugin.build_compiler_env
-      log_info("Executing asynchronously: crystal #{args.join(" ")}")
-
-      started = AsyncCommandRunner.instance.run(
-        name: "Crystal Build (#{is_release ? "Release" : "Debug"})",
-        command: "crystal",
-        args: args,
-        env: compiler_env,
-        on_line: ->(line : String) {
-          if line.includes?("error") || line.includes?("Error")
-            log_error("  #{line}")
-          else
-            append_log("  [color=#ffffff]#{line}[/color]")
+      mode_str = is_release ? "Release -O3" : "Debug"
+      log_info("Starting non-blocking Crystal build (#{mode_str})...")
+      CrystalIntegrationPlugin.start_editor_build_session(
+        title: "Compiling Crystal Game (#{mode_str})",
+        is_release: is_release,
+        include_modified_addons: @auto_recompile_addons,
+        post_action: CrystalIntegrationPlugin::PostBuildAction::ReloadExtensions,
+        on_finished: ->(ok : Bool) : Nil {
+          if ok
+            log_success("Crystal game (#{mode_str}) built successfully!")
           end
           nil
         }
-      ) do |exit_code, elapsed_sec, output_str|
-        if exit_code == 0
-          log_success("Game library built successfully in #{elapsed_sec.round(2)}s -> #{out_lib}")
-          # Sync to root bin if in subfolder
-          if File.directory?("../bin")
-            begin
-              File.copy(out_lib, "../bin/#{File.basename(out_lib)}")
-              log_info("Synced binary to workspace root: ../bin/#{File.basename(out_lib)}")
-            rescue
-            end
-          end
-          addon_bin_target = "addons/crystal_integration/bin/#{File.basename(out_lib)}"
-          if File.directory?("addons/crystal_integration/bin")
-            begin
-              File.copy(out_lib, addon_bin_target)
-              log_info("Synced binary to addon: #{addon_bin_target}")
-            rescue
-            end
-          end
-          on_reload_extensions
-        else
-          log_error("Crystal build failed with exit code #{exit_code} after #{elapsed_sec.round(2)}s.")
-          CrystalIntegrationPlugin.report_build_failure("Crystal build", output_str, output_str, exit_code)
-        end
-      end
-
-      unless started
-        log_warn("Failed to launch background build process.")
-      end
+      )
     rescue ex
       log_error("Error during build: #{ex.message}")
       CrystalIntegrationPlugin.report_build_failure("Crystal build", "", "Error during build: #{ex.message}", 1)
     end
 
     def find_lapis_executable : String?
-      if sys_lapis = Process.find_executable("lapis")
-        return sys_lapis
-      end
+      {% unless flag?(:wasm) %}
+        if sys_lapis = Process.find_executable("lapis")
+          return sys_lapis
+        end
+      {% end %}
       lapis_candidates = [
         "addons/crystal_integration/bin/lapis.exe", "addons/crystal_integration/bin/lapis",
         "bin/lapis.exe", "bin/lapis",
@@ -1348,24 +1460,161 @@ module Lapis
     end
 
     def on_package_game : Void
-      log_info("Packaging standalone game executable...")
+      if CrystalIntegrationPlugin.building? || AsyncCommandRunner.instance.running?
+        log_warn("A Crystal build or command is already running!")
+        return
+      end
+
       lapis_bin = find_lapis_executable
       if !lapis_bin
         log_error("lapis toolchain not found.")
         return
       end
 
-      output_io = IO::Memory.new
-      status = Process.run(File.expand_path(lapis_bin), ["package", "game", "-p", ".", "-f"], output: output_io, error: output_io)
-      output_io.to_s.each_line { |l| append_log("  #{l}") }
-
-      if status.success?
-        log_success("Standalone package generated successfully!")
-      else
-        log_error("Packaging exited with code #{status.exit_code}.")
+      log_info("Packaging standalone game executable...")
+      task = Lapis::CompileProgressController::BuildTask.subprocess(
+        "Package Standalone Game",
+        File.expand_path(lapis_bin),
+        ["package", "game", "-p", ".", "-f"],
+        env: CrystalIntegrationPlugin.build_compiler_env
+      )
+      Lapis::CompileProgressController.instance.start_pipeline(
+        title: "Packaging Standalone Game",
+        tasks: [task],
+        show_modal: !CrystalIntegrationPlugin.headless_suppressed?
+      ) do |outcome|
+        if outcome.cancelled
+          log_warn("Standalone packaging cancelled by user.")
+        elsif outcome.success
+          log_success("Standalone package generated successfully in #{outcome.elapsed_sec.round(2)}s!")
+        else
+          log_error("Packaging exited with code #{outcome.exit_code}.")
+          CrystalIntegrationPlugin.report_build_failure("Package Standalone Game", "", outcome.error_summary, outcome.exit_code)
+        end
       end
     rescue ex
       log_error("Failed to package game: #{ex.message}")
+    end
+
+    def on_package_android : Void
+      if CrystalIntegrationPlugin.building? || @embedded_building || AsyncCommandRunner.instance.running?
+        log_warn("A Crystal build or command is already running!")
+        return
+      end
+
+      {% if flag?(:android) %}
+        proj_root = CrystalIntegrationPlugin.resolve_active_project_root
+        CrystalIntegrationPlugin.ensure_android_lapis_sdk!(proj_root, scaffold_entry: true)
+        entry = File.join(proj_root, "src/main.cr")
+        unless File.exists?(entry)
+          log_error("Entry file not found: #{entry}")
+          return
+        end
+        cpaths = ["#{proj_root}/lib", "#{proj_root}/addons", "#{proj_root}/src"].select { |d| Dir.exists?(d) }
+        abi_tasks = ["arm64-v8a", "x86_64"].map do |abi|
+          triple = abi == "x86_64" ? "x86_64-linux-android29" : "aarch64-linux-android29"
+          out_so = File.join(proj_root, "addons/crystal_integration/bin/android", abi, "libgame.so")
+          Dir.mkdir_p(File.dirname(out_so)) rescue nil
+          spec = Lapis::EmbeddedCompiler::BuildSpec.new(
+            entry: entry,
+            output: out_so,
+            working_dir: proj_root,
+            crystal_paths: cpaths,
+            target_triple: triple,
+            flags: ["android", "android_gdextension", "android_export", "no_editor", "no_debugger", "no_crash_handler", "without_mt", "without_openssl"],
+            release: true,
+            single_module: true,
+            debug: false
+          )
+          Lapis::CompileProgressController::BuildTask.embedded("Android Export (#{abi})", spec, search_hint: proj_root)
+        end
+
+        log_info("Cross-compiling Android export binaries (arm64-v8a + x86_64) via embedded liblapis_compiler...")
+        Lapis::CompileProgressController.instance.start_pipeline(
+          title: "Building Android Export ABIs (APK)",
+          tasks: abi_tasks,
+          show_modal: !CrystalIntegrationPlugin.headless_suppressed?
+        ) do |outcome|
+          if outcome.cancelled
+            log_warn("Android export ABI build cancelled by user.")
+          elsif outcome.success
+            log_success("Built 16KB-aligned arm64-v8a & x86_64 libgame.so in #{outcome.elapsed_sec.round(2)}s — ready for Project -> Export -> Android!")
+          else
+            log_error("Failed to cross-compile Android export ABIs.")
+            CrystalIntegrationPlugin.report_build_failure("Android Export ABIs", "", outcome.error_summary, outcome.exit_code)
+          end
+        end
+        return
+      {% end %}
+
+      lapis_bin = find_lapis_executable
+      if !lapis_bin
+        log_error("lapis toolchain not found.")
+        return
+      end
+
+      log_info("Exporting signed Android APK (arm64-v8a, x86_64)...")
+      args = Lapis::Toolchain.package_android_args(".", true)
+      task = Lapis::CompileProgressController::BuildTask.subprocess(
+        "Export Android APK (arm64-v8a + x86_64)",
+        File.expand_path(lapis_bin),
+        args,
+        env: CrystalIntegrationPlugin.build_compiler_env
+      )
+      Lapis::CompileProgressController.instance.start_pipeline(
+        title: "Exporting Android APK",
+        tasks: [task],
+        show_modal: !CrystalIntegrationPlugin.headless_suppressed?
+      ) do |outcome|
+        if outcome.cancelled
+          log_warn("Android APK export cancelled by user.")
+        elsif outcome.success
+          log_success("Android APK exported & verified in #{outcome.elapsed_sec.round(2)}s!")
+        else
+          log_error("Android APK export exited with code #{outcome.exit_code}.")
+          CrystalIntegrationPlugin.report_build_failure("Export Android APK", "", outcome.error_summary, outcome.exit_code)
+        end
+      end
+    rescue ex
+      log_error("Failed to export Android APK: #{ex.message}")
+    end
+
+    def on_package_web : Void
+      if CrystalIntegrationPlugin.building? || @embedded_building || AsyncCommandRunner.instance.running?
+        log_warn("A Crystal build or command is already running!")
+        return
+      end
+
+      lapis_bin = find_lapis_executable
+      if !lapis_bin
+        log_error("lapis toolchain not found.")
+        return
+      end
+
+      log_info("Building WebAssembly (wasm32-emscripten) & exporting HTML5 package...")
+      args = Lapis::Toolchain.package_web_args(".", true)
+      task = Lapis::CompileProgressController::BuildTask.subprocess(
+        "Build & Export WebAssembly (HTML5)",
+        File.expand_path(lapis_bin),
+        args,
+        env: CrystalIntegrationPlugin.build_compiler_env
+      )
+      Lapis::CompileProgressController.instance.start_pipeline(
+        title: "Compiling & Exporting WebAssembly (HTML5)",
+        tasks: [task],
+        show_modal: !CrystalIntegrationPlugin.headless_suppressed?
+      ) do |outcome|
+        if outcome.cancelled
+          log_warn("WebAssembly build & HTML5 export cancelled by user.")
+        elsif outcome.success
+          log_success("WebAssembly (HTML5) package compiled & exported in #{outcome.elapsed_sec.round(2)}s!")
+        else
+          log_error("WebAssembly export exited with code #{outcome.exit_code}.")
+          CrystalIntegrationPlugin.report_build_failure("Export Web (HTML5 / WASM)", "", outcome.error_summary, outcome.exit_code)
+        end
+      end
+    rescue ex
+      log_error("Failed to export Web package: #{ex.message}")
     end
 
     def on_clean_build : Void
@@ -1547,34 +1796,35 @@ module Lapis
     end
 
     def on_recompile_all_addons : Void
-      log_info("Recompiling all recompilable addons...")
-      lapis_bin = find_lapis_executable
-      if !lapis_bin
-        log_error("lapis toolchain not found.")
+      if CrystalIntegrationPlugin.building? || AsyncCommandRunner.instance.running?
+        log_warn("A Crystal build or command is already running!")
         return
       end
 
-      output_io = IO::Memory.new
-      status = Process.run(File.expand_path(lapis_bin), ["build", "addons"], output: output_io, error: output_io)
-      output_io.to_s.each_line { |l| append_log("  #{l}") }
-
-      if status.success?
-        log_success("Addon recompilation finished cleanly.")
-        refresh_addons_list
-        on_reload_extensions
-      else
-        log_error("Addon recompilation exited with code #{status.exit_code}.")
-      end
+      log_info("Recompiling all Crystal source addons...")
+      CrystalIntegrationPlugin.start_addon_recompile_session(
+        force_all: true,
+        reload_on_success: true,
+        on_finished: ->(ok : Bool) : Nil {
+          refresh_addons_list if alive?
+          if ok
+            log_success("Addon recompilation finished cleanly.")
+          end
+          nil
+        }
+      )
     rescue ex
       log_error("Failed to recompile addons: #{ex.message}")
     end
 
     def recompile_modified_addons_silent : Void
-      lapis_bin = find_lapis_executable
-      return unless lapis_bin
+      {% unless flag?(:wasm) %}
+        lapis_bin = find_lapis_executable
+        return unless lapis_bin
 
-      output_io = IO::Memory.new
-      Process.run(File.expand_path(lapis_bin), ["build", "addons"], output: output_io, error: output_io)
+        output_io = IO::Memory.new
+        Process.run(File.expand_path(lapis_bin), ["build", "addons"], output: output_io, error: output_io)
+      {% end %}
     rescue
     end
 
@@ -1771,64 +2021,84 @@ module Lapis
     end
 
     def on_run_all_specs : Void
-      if AsyncCommandRunner.instance.running?
-        log_warn("A command is already running (#{AsyncCommandRunner.instance.active_command_name})")
+      {% if flag?(:wasm) %}
+        log_warn("Standalone OS subprocess spec runner is unavailable in WebAssembly; running in-editor Lapis::Test suites instead.")
+        on_run_in_editor_tests
+        return
+      {% end %}
+
+      if CrystalIntegrationPlugin.building? || @embedded_building || AsyncCommandRunner.instance.running?
+        active_name = AsyncCommandRunner.instance.running? ? AsyncCommandRunner.instance.active_command_name : "Crystal Build"
+        log_warn("A build or command is already running (#{active_name})")
         return
       end
 
-      log_info("Executing Crystal unit test specifications...")
+      log_info("Compiling and executing Crystal unit test specifications...")
       @test_status_label.try do |lbl|
-        lbl.call("set_text", "Running crystal spec in background...")
+        lbl.call("set_text", "Compiling & running Crystal specs...")
         lbl.call("add_theme_color_override", "font_color", Color.new(1.0_f32, 0.85_f32, 0.2_f32, 1.0_f32))
       end
 
-      # Mark all items as running
       if run_tree = @test_tree
         if running_root = run_tree.call_obj("get_root")
           update_tree_item_status_recursive(running_root, "[⏳ Running...]", Color.new(1.0_f32, 0.85_f32, 0.2_f32, 1.0_f32))
         end
       end
 
-      spec_dir, cwd = resolve_spec_context
+      _spec_dir, cwd = resolve_spec_context
+      task = CrystalIntegrationPlugin.build_spec_task("Crystal Unit Specifications", cwd)
 
-      started = AsyncCommandRunner.instance.run(
-        name: "Crystal Specs",
-        command: "crystal",
-        args: ["spec", "--no-color"],
-        chdir: cwd,
-        on_line: ->(l : String) {
-          append_log("  [color=#ffffff]#{l}[/color]")
-          nil
-        }
-      ) do |exit_code, elapsed_sec, output_text|
-        elapsed = elapsed_sec.round(2)
-        passed = (exit_code == 0)
+      started = Lapis::CompileProgressController.instance.start_pipeline(
+        title: "Building & Running Crystal Specs",
+        tasks: [task],
+        show_modal: !CrystalIntegrationPlugin.headless_suppressed?
+      ) do |outcome|
+        elapsed = outcome.elapsed_sec.round(2)
+        raw_output = outcome.output_log.empty? ? outcome.error_summary : outcome.output_log
+        safe_output = raw_output.gsub("[", "[lb]")
 
-        @test_details.try do |details|
-          if passed
-            details.call("set_text", "[color=#44ff88][b]All Crystal specifications passed successfully![/b][/color]\n[color=#ffffff]Execution Time: #{elapsed}s[/color]\n\n[color=#f5f5f5]#{output_text}[/color]")
-          else
-            details.call("set_text", "[color=#ff4444][b]Specification Failures Detected:[/b][/color]\n[color=#ffffff]Execution Time: #{elapsed}s[/color]\n\n[color=#ff8888]#{output_text}[/color]")
+        if outcome.cancelled
+          if res_tree = @test_tree
+            if res_root = res_tree.call_obj("get_root")
+              update_tree_item_status_recursive(res_root, "[⏹ Cancelled]", Color.new(0.95_f32, 0.72_f32, 0.25_f32, 1.0_f32))
+            end
           end
-        end
-
-        if res_tree = @test_tree
-          if res_root = res_tree.call_obj("get_root")
-            status_str = passed ? "[✅ PASSED]" : "[❌ FAILED]"
-            status_col = passed ? Color.new(0.3_f32, 1.0_f32, 0.4_f32, 1.0_f32) : Color.new(1.0_f32, 0.3_f32, 0.3_f32, 1.0_f32)
-            update_tree_item_status_recursive(res_root, status_str, status_col)
+          @test_details.try do |details|
+            details.call("set_text", "[color=#fbbf24][b]⏹ Specification build/run cancelled by user after #{elapsed}s.[/b][/color]\n\n[color=#cbd5e1]#{safe_output}[/color]")
           end
-        end
+          @test_status_label.try do |finish_lbl|
+            finish_lbl.call("set_text", "⏹ Specification run cancelled (#{elapsed}s). Ready.")
+            finish_lbl.call("add_theme_color_override", "font_color", Color.new(0.95_f32, 0.72_f32, 0.25_f32, 1.0_f32))
+          end
+          log_warn("Crystal specification run cancelled by user.")
+        else
+          passed = outcome.success
+          @test_details.try do |details|
+            if passed
+              details.call("set_text", "[color=#44ff88][b]All Crystal specifications passed successfully![/b][/color]\n[color=#ffffff]Execution Time: #{elapsed}s[/color]\n\n[color=#f5f5f5]#{safe_output}[/color]")
+            else
+              details.call("set_text", "[color=#ff4444][b]Specification Failures Detected:[/b][/color]\n[color=#ffffff]Execution Time: #{elapsed}s[/color]\n\n[color=#ff8888]#{safe_output}[/color]")
+            end
+          end
 
-        @test_status_label.try do |finish_lbl|
-          if passed
-            finish_lbl.call("set_text", "✅ All specifications passed cleanly in #{elapsed}s!")
-            finish_lbl.call("add_theme_color_override", "font_color", Color.new(0.3_f32, 1.0_f32, 0.4_f32, 1.0_f32))
-            log_success("All specifications passed cleanly in #{elapsed}s!")
-          else
-            finish_lbl.call("set_text", "❌ Failures detected in #{elapsed}s. See details below.")
-            finish_lbl.call("add_theme_color_override", "font_color", Color.new(1.0_f32, 0.3_f32, 0.3_f32, 1.0_f32))
-            log_error("Specification failures detected in #{elapsed}s.")
+          if res_tree = @test_tree
+            if res_root = res_tree.call_obj("get_root")
+              status_str = passed ? "[✅ PASSED]" : "[❌ FAILED]"
+              status_col = passed ? Color.new(0.3_f32, 1.0_f32, 0.4_f32, 1.0_f32) : Color.new(1.0_f32, 0.3_f32, 0.3_f32, 1.0_f32)
+              update_tree_item_status_recursive(res_root, status_str, status_col)
+            end
+          end
+
+          @test_status_label.try do |finish_lbl|
+            if passed
+              finish_lbl.call("set_text", "✅ All specifications passed cleanly in #{elapsed}s!")
+              finish_lbl.call("add_theme_color_override", "font_color", Color.new(0.3_f32, 1.0_f32, 0.4_f32, 1.0_f32))
+              log_success("All specifications passed cleanly in #{elapsed}s!")
+            else
+              finish_lbl.call("set_text", "❌ Failures detected in #{elapsed}s. See details below.")
+              finish_lbl.call("add_theme_color_override", "font_color", Color.new(1.0_f32, 0.3_f32, 0.3_f32, 1.0_f32))
+              log_error("Specification failures detected in #{elapsed}s.")
+            end
           end
         end
       end
@@ -1871,29 +2141,82 @@ module Lapis
         return
       end
 
-      spec_dir, cwd = resolve_spec_context
-
-      log_info("Running selected specification: #{path}...")
-      update_tree_item_status_recursive(selected, "[⏳ Running...]", Color.new(1.0_f32, 0.85_f32, 0.2_f32, 1.0_f32))
-      output_io = IO::Memory.new
-      start_time = ::Time.instant
-      status = Process.run("crystal", ["spec", path, "--no-color"], chdir: cwd, output: output_io, error: output_io)
-      elapsed = (::Time.instant - start_time).total_seconds.round(2)
-      output_text = output_io.to_s
-      output_text.each_line { |l| append_log("  [color=#ffffff]#{l}[/color]") }
-
-      passed = status.success?
-      status_str = passed ? "[✅ PASSED]" : "[❌ FAILED]"
-      status_col = passed ? Color.new(0.3_f32, 1.0_f32, 0.4_f32, 1.0_f32) : Color.new(1.0_f32, 0.3_f32, 0.3_f32, 1.0_f32)
-      update_tree_item_status_recursive(selected, status_str, status_col)
-
-      if details = @test_details
-        if passed
-          details.call("set_text", "[color=#44ff88][b]Results for #{path} (#{elapsed}s):[/b][/color]\n\n[color=#f5f5f5]#{output_text}[/color]")
-        else
-          details.call("set_text", "[color=#ff4444][b]Results for #{path} (#{elapsed}s):[/b][/color]\n\n[color=#ff8888]#{output_text}[/color]")
+      {% if flag?(:wasm) %}
+        log_warn("Standalone OS subprocess spec runner is unavailable in WebAssembly; use in-engine Lapis::Test specs.")
+        return
+      {% else %}
+        if CrystalIntegrationPlugin.building? || @embedded_building || AsyncCommandRunner.instance.running?
+          active_name = AsyncCommandRunner.instance.running? ? AsyncCommandRunner.instance.active_command_name : "Crystal Build"
+          log_warn("A build or command is already running (#{active_name})")
+          return
         end
-      end
+
+        _spec_dir, cwd = resolve_spec_context
+        short_spec = File.basename(path.split(':').first)
+
+        log_info("Compiling and running selected specification: #{path}...")
+        @test_status_label.try do |lbl|
+          lbl.call("set_text", "Compiling & running #{short_spec}...")
+          lbl.call("add_theme_color_override", "font_color", Color.new(1.0_f32, 0.85_f32, 0.2_f32, 1.0_f32))
+        end
+        update_tree_item_status_recursive(selected, "[⏳ Running...]", Color.new(1.0_f32, 0.85_f32, 0.2_f32, 1.0_f32))
+
+        task = CrystalIntegrationPlugin.build_spec_task("Crystal Spec (#{short_spec})", cwd, spec_target: path)
+        started = Lapis::CompileProgressController.instance.start_pipeline(
+          title: "Building & Running Spec: #{short_spec}",
+          tasks: [task],
+          show_modal: !CrystalIntegrationPlugin.headless_suppressed?
+        ) do |outcome|
+          elapsed = outcome.elapsed_sec.round(2)
+          raw_output = outcome.output_log.empty? ? outcome.error_summary : outcome.output_log
+          safe_output = raw_output.gsub("[", "[lb]")
+
+          if outcome.cancelled
+            if selected.alive? && !selected.pointer.null?
+              update_tree_item_status_recursive(selected, "[⏹ Cancelled]", Color.new(0.95_f32, 0.72_f32, 0.25_f32, 1.0_f32))
+            end
+            @test_details.try do |details|
+              details.call("set_text", "[color=#fbbf24][b]⏹ Spec #{path} cancelled after #{elapsed}s.[/b][/color]\n\n[color=#cbd5e1]#{safe_output}[/color]")
+            end
+            @test_status_label.try do |finish_lbl|
+              finish_lbl.call("set_text", "⏹ Cancelled #{short_spec} (#{elapsed}s). Ready.")
+              finish_lbl.call("add_theme_color_override", "font_color", Color.new(0.95_f32, 0.72_f32, 0.25_f32, 1.0_f32))
+            end
+            log_warn("Cancelled spec #{path}.")
+          else
+            passed = outcome.success
+            status_str = passed ? "[✅ PASSED]" : "[❌ FAILED]"
+            status_col = passed ? Color.new(0.3_f32, 1.0_f32, 0.4_f32, 1.0_f32) : Color.new(1.0_f32, 0.3_f32, 0.3_f32, 1.0_f32)
+            if selected.alive? && !selected.pointer.null?
+              update_tree_item_status_recursive(selected, status_str, status_col)
+            end
+
+            if details = @test_details
+              if passed
+                details.call("set_text", "[color=#44ff88][b]Results for #{path} (#{elapsed}s):[/b][/color]\n\n[color=#f5f5f5]#{safe_output}[/color]")
+              else
+                details.call("set_text", "[color=#ff4444][b]Results for #{path} (#{elapsed}s):[/b][/color]\n\n[color=#ff8888]#{safe_output}[/color]")
+              end
+            end
+
+            @test_status_label.try do |finish_lbl|
+              if passed
+                finish_lbl.call("set_text", "✅ #{short_spec} passed cleanly in #{elapsed}s!")
+                finish_lbl.call("add_theme_color_override", "font_color", Color.new(0.3_f32, 1.0_f32, 0.4_f32, 1.0_f32))
+                log_success("Spec #{path} passed cleanly in #{elapsed}s!")
+              else
+                finish_lbl.call("set_text", "❌ #{short_spec} failed in #{elapsed}s. See details below.")
+                finish_lbl.call("add_theme_color_override", "font_color", Color.new(1.0_f32, 0.3_f32, 0.3_f32, 1.0_f32))
+                log_error("Spec #{path} failed in #{elapsed}s.")
+              end
+            end
+          end
+        end
+
+        unless started
+          log_warn("Failed to launch selected spec runner.")
+        end
+      {% end %}
     rescue ex
       log_error("Error running selected spec: #{ex.message}")
     end
@@ -1973,7 +2296,9 @@ module Lapis
     end
 
     def library_extension : String
-      {% if flag?(:windows) %}
+      {% if flag?(:web) %}
+        "wasm"
+      {% elsif flag?(:windows) %}
         "dll"
       {% elsif flag?(:darwin) %}
         "dylib"
@@ -2497,14 +2822,85 @@ module Lapis
 
       checks = [] of Tuple(String, Symbol, String)
 
-      # 1. Crystal Compiler
-      if cr_exe = Process.find_executable("crystal")
+      {% if flag?(:android) %}
+        proj_root = CrystalIntegrationPlugin.resolve_active_project_root
+        abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
+        if Lapis::EmbeddedCompiler.available?(proj_root)
+          emb_ver = Lapis::EmbeddedCompiler.version(proj_root) || "LLVM 24 + In-Process LLD"
+          checks << {"Crystal Compiler (In-Process)", :pass, "#{emb_ver} (#{abi_sub})"}
+        else
+          checks << {"Crystal Compiler (In-Process)", :fail, "liblapis_compiler.so missing in addons/crystal_integration/bin/android/#{abi_sub}/"}
+        end
+
+        acache = Lapis::EmbeddedCompiler.android_app_cache_dir
+        if acache && Dir.exists?(acache)
+          checks << {"Android Exec Sandbox Cache", :pass, "#{acache}/lapis_exec (app_data_file, chmod 0500)"}
+        else
+          checks << {"Android Exec Sandbox Cache", :fail, "Unable to resolve Android app cache directory"}
+        end
+
+        link_kit = "#{proj_root}/addons/crystal_integration/rsrc/android/#{abi_sub}"
+        if File.exists?("#{link_kit}/libgc.a") && File.exists?("#{link_kit}/crystal_bridge.o") && Dir.exists?("#{link_kit}/sysroot")
+          checks << {"Android Bionic Link Kit (#{abi_sub})", :pass, "16KB Bionic sysroot + libgc.a + libpcre2-8.a + crystal_bridge.o ready"}
+        else
+          checks << {"Android Bionic Link Kit (#{abi_sub})", :fail, "Missing link kit at #{link_kit}"}
+        end
+
+        if File.exists?("#{proj_root}/lib/lapis/src/lapis.cr")
+          checks << {"Lapis Engine SDK (lib/lapis)", :pass, "Extracted & ready at #{proj_root}/lib/lapis"}
+        elsif File.exists?("#{proj_root}/addons/crystal_integration/rsrc/sdk/lapis_sdk.zip")
+          checks << {"Lapis Engine SDK (lib/lapis)", :warn, "Click Autofix or Build to extract offline lapis_sdk.zip"}
+        else
+          checks << {"Lapis Engine SDK (lib/lapis)", :fail, "lib/lapis and offline lapis_sdk.zip both missing"}
+        end
+
+        bridge_so = "#{proj_root}/addons/crystal_integration/bin/android/#{abi_sub}/libcrystal_bridge.so"
+        plugin_so = "#{proj_root}/addons/crystal_integration/bin/android/#{abi_sub}/libplugin.so"
+        if File.exists?(bridge_so) && File.exists?(plugin_so)
+          checks << {"Android Editor Bridge & Plugin", :pass, "libcrystal_bridge.so + libplugin.so loaded"}
+        else
+          checks << {"Android Editor Bridge & Plugin", :warn, "Loaded from internal dynamic_libraries cache"}
+        end
+
+        play_so = "#{proj_root}/addons/crystal_integration/bin/android/#{abi_sub}/libgame.so"
+        if File.exists?(play_so)
+          sz_kb = (File.size(play_so) / 1024.0).round(0).to_i
+          checks << {"Play-in-Editor Binary (:GodotGame)", :pass, "Ready (#{sz_kb} KB at bin/android/#{abi_sub}/libgame.so)"}
+        else
+          checks << {"Play-in-Editor Binary (:GodotGame)", :warn, "Not built yet — tap Build to compile libgame.so"}
+        end
+      {% elsif flag?(:web_editor) %}
+        proj_root = CrystalIntegrationPlugin.resolve_active_project_root
+        if Lapis::EmbeddedCompiler.available?(proj_root)
+          checks << {"Crystal Web Worker Compiler", :pass, "lapis_compiler.wasm (LLVM 24 WebAssembly + In-Process wasm-ld) ready"}
+        else
+          checks << {"Crystal Web Worker Compiler", :fail, "window.parent.__lapisWebCompiler bridge not available"}
+        end
+
+        coi = Godot::Web.cross_origin_isolated?
+        checks << {"Cross-Origin Isolation (COOP/COEP)", coi ? :pass : :warn, coi ? "Active (SharedArrayBuffer atomic cancellation enabled)" : "Inactive (falling back to Worker termination cancellation)"}
+
+        checks << {"Web Editor Plugin (SIDE_MODULE=2)", :pass, "libplugin.wasm loaded via editor_hint feature tag"}
+
+        play_wasm = "#{proj_root}/addons/crystal_integration/bin/web/game.wasm"
+        if File.exists?(play_wasm)
+          sz_kb = (File.size(play_wasm) / 1024.0).round(0).to_i
+          checks << {"Play-in-Editor Binary (#game-iframe)", :pass, "Ready (#{sz_kb} KB at addons/crystal_integration/bin/web/game.wasm)"}
+        else
+          checks << {"Play-in-Editor Binary (#game-iframe)", :warn, "Not built yet — click Build or Play (▶) to compile game.wasm"}
+        end
+      {% else %}
+      # 1. Crystal Compiler (Embedded liblapis_compiler or External CLI)
+      if Lapis::EmbeddedCompiler.available?
+        emb_ver = Lapis::EmbeddedCompiler.version || "LLVM 24 + In-Process LLD"
+        checks << {"Crystal Compiler", :pass, "Embedded (#{emb_ver})"}
+      elsif cr_exe = Process.find_executable("crystal")
         ver_io = IO::Memory.new
         Process.run(cr_exe, ["--version"], output: ver_io, error: ver_io) rescue nil
         ver_str = ver_io.to_s.lines.first?.try(&.strip) || "Installed"
         checks << {"Crystal Compiler", :pass, "#{cr_exe} (#{ver_str})"}
       else
-        checks << {"Crystal Compiler", :fail, "Not found in PATH. Install Crystal 1.20+"}
+        checks << {"Crystal Compiler", :fail, "Embedded liblapis_compiler and external crystal CLI not found."}
       end
 
       # 2. Godot Engine Binary
@@ -2526,18 +2922,18 @@ module Lapis
       if found_cxx
         checks << {"C++ Compiler (#{found_cxx})", :pass, "Available for compiling crystal_bridge and C++ extensions."}
       else
-        checks << {"C++ Compiler", :warn, "No C++ compiler found (g++/clang++/cl). Needed if rebuilding bridge DLL."}
+        checks << {"C++ Compiler (Optional)", :pass, "Precompiled crystal_bridge active; C++ compiler only needed to rebuild bridge."}
       end
 
-      # 4. GNU Make
-      if Process.find_executable("make")
-        checks << {"GNU Make", :pass, "make tool found in PATH for 'make all' orchestration."}
+      # 4. GNU Make (Optional)
+      if Process.find_executable("make") || Process.find_executable("mingw32-make")
+        checks << {"GNU Make (Optional)", :pass, "make tool found in PATH."}
       else
-        checks << {"GNU Make", :warn, "make not found in PATH. Use 'lapis build' or install make."}
+        checks << {"GNU Make (Optional)", :pass, "Not required — Lapis builds natively via embedded Crystal & LLD."}
       end
 
       # 5. Radare2 Debugger
-      if Process.find_executable("r2")
+      if Process.find_executable("r2") || Process.find_executable("radare2")
         checks << {"Radare2 Debugger (r2)", :pass, "Installed for native crash forensics and debugging."}
       else
         checks << {"Radare2 Debugger (r2)", :warn, "Optional: 'r2' not in PATH. Install radare2 for native crash forensics."}
@@ -2545,30 +2941,52 @@ module Lapis
 
       # 6. Shards Package Manager
       if Process.find_executable("shards")
-        checks << {"Shards Package Manager", :pass, "shards CLI ready for shard.yml dependency resolution."}
+        checks << {"Shards Package Manager", :pass, "shards CLI + Lapis native ShardManager ready."}
       else
-        checks << {"Shards Package Manager", :fail, "shards CLI not found in PATH."}
+        checks << {"Shards Package Manager", :pass, "Lapis native ShardManager ready (external 'shards' CLI optional)."}
       end
 
       # 7. Runtime DLLs / Shared Libraries
       required_libs = {% if flag?(:windows) %}
-                        ["gc.dll", "libgodot.dll", "crystal_bridge.dll"]
+                        ["gc.dll", "crystal_bridge.dll"]
+                      {% elsif flag?(:darwin) %}
+                        ["crystal_bridge.dylib"]
+                      {% elsif flag?(:android) %}
+                        ["libcrystal_bridge.so"]
                       {% else %}
-                        ["libgodot.so", "crystal_bridge.so"]
+                        ["crystal_bridge.so"]
                       {% end %}
-      missing_libs = required_libs.reject { |lib_name| File.exists?("bin/#{lib_name}") || File.exists?("../bin/#{lib_name}") || File.exists?("addons/crystal_integration/bin/#{lib_name}") }
+      missing_libs = required_libs.reject do |lib_name|
+        File.exists?("bin/#{lib_name}") ||
+          File.exists?("../bin/#{lib_name}") ||
+          File.exists?("addons/crystal_integration/bin/#{lib_name}") ||
+          File.exists?("/usr/share/lapis/addons/crystal_integration/bin/#{lib_name}")
+      end
       if missing_libs.empty?
-        checks << {"Runtime Shared Libraries", :pass, "All essential runtime DLLs/libraries present."}
+        checks << {"Runtime Shared Libraries", :pass, "All essential runtime libraries present."}
       else
-        checks << {"Runtime Shared Libraries", :fail, "Missing runtime libraries in bin/: #{missing_libs.join(", ")}"}
+        checks << {"Runtime Shared Libraries", :fail, "Missing runtime libraries: #{missing_libs.join(", ")}"}
       end
 
       # 8. Lapis CLI Toolchain
       if lapis_path = find_lapis_executable
         checks << {"Lapis CLI Toolchain", :pass, "Resolved at #{lapis_path}"}
       else
-        checks << {"Lapis CLI Toolchain", :warn, "lapis binary not found. Build via 'make lapis' or run 'crystal src/main.cr'."}
+        checks << {"Lapis CLI Toolchain", :warn, "lapis binary not found in PATH (in-editor embedded compiler remains active)."}
       end
+
+      # 9. Workspace Links & Network Mount Portability
+      ws_audit = CrystalIntegrationPlugin.audit_workspace_health
+      if ws_audit[:clean]
+        checks << {"Workspace Links & Portability", :pass, "Symlink-free lib/ and active workspace root verified."}
+      else
+        ws_details = [] of String
+        ws_details << "#{ws_audit[:broken_links]} dead/unportable link(s)" if ws_audit[:broken_links] > 0
+        ws_details << "relocated from #{ws_audit[:previous_root] || "previous host"}" if ws_audit[:relocated]
+        ws_details << "stale project_metadata.cfg path" if ws_audit[:stale_metadata]
+        checks << {"Workspace Links & Portability", :warn, ws_details.join(", ") + " — click 'Autofix Environment' or 'Build' to heal."}
+      end
+      {% end %}
 
       pass_count = 0
       warn_count = 0
@@ -2606,6 +3024,20 @@ module Lapis
     end
 
     def on_run_doctor_autofix : Void
+      {% if flag?(:android) %}
+        proj_root = CrystalIntegrationPlugin.resolve_active_project_root
+        ok = CrystalIntegrationPlugin.ensure_android_lapis_sdk!(proj_root, scaffold_entry: true)
+        if ok
+          log_success("Android Editor Autofix verified offline Lapis SDK & project structure.")
+        else
+          log_warn("Android Editor Autofix could not locate offline lapis_sdk.zip.")
+        end
+        refresh_doctor_list
+        return
+      {% else %}
+        CrystalIntegrationPlugin.check_and_heal_workspace!(CrystalIntegrationPlugin.resolve_active_project_root, trigger_rebuild: false)
+      {% end %}
+
       if AsyncCommandRunner.instance.running?
         log_warn("A command is already running (#{AsyncCommandRunner.instance.active_command_name})")
         return
@@ -2756,6 +3188,7 @@ module Lapis
           nil
         }
       ) do |exit_code, elapsed_sec, out_str|
+        CrystalIntegrationPlugin.sanitize_project_shard_links!(CrystalIntegrationPlugin.resolve_active_project_root)
         if exit_code == 0
           log_success("shards install finished successfully (#{elapsed_sec.round(2)}s).")
         else
@@ -2788,6 +3221,7 @@ module Lapis
           nil
         }
       ) do |exit_code, elapsed_sec, out_str|
+        CrystalIntegrationPlugin.sanitize_project_shard_links!(CrystalIntegrationPlugin.resolve_active_project_root)
         if exit_code == 0
           log_success("shards update finished successfully (#{elapsed_sec.round(2)}s).")
         else
@@ -2842,7 +3276,7 @@ module Lapis
 
       known_crystal_classes = [
         "CrystalPanel", "CrystalConsoleDock", "BenchmarkGraphControl",
-        "CrystalIntegrationPlugin", "CrystalDebuggerPlugin", "CrystalLanguage", "CrystalScript",
+        "CrystalIntegrationPlugin", "CrystalDebuggerPlugin", "CrystalExportPlugin", "CrystalLanguage", "CrystalScript",
         "ToolTester2D", "ToolTester3D", "RunTesterPanel",
         "DummyDialoguePlugin", "DummyInventoryPlugin", "DummyAudioPlugin",
       ]

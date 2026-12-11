@@ -3,6 +3,9 @@ require "json"
 require "opal"
 require "../core/logger"
 require "../core/env"
+require "./web_audit"
+require "./android_audit"
+require "./lint"
 require "../../../../src/libgodot/debugger/binary_analyzer"
 
 module Lapis
@@ -13,11 +16,22 @@ module Lapis
 \e[36m=== Lapis: Binary Analysis & Hardening Auditor ===\e[0m
 
 Usage: lapis analyze <binary> [options]
+       lapis analyze --security [-p <project_dir>] [--min-confidence=LEVEL] [--json]
+       lapis analyze --lint [-p <project_dir>] [--fix] [--json]
+       lapis analyze --web-check [-p <project_dir>] [--json]
+       lapis analyze --android-check [<apk_or_so> | -p <project_dir>] [--json]
 
 Arguments:
-  <binary>                   Path to binary (.dll, .so, .exe, or .dylib)
+  <binary>                   Path to binary (.dll, .so, .exe, .dylib, .wasm, or .apk)
 
 Options:
+  --security                 Audit Crystal sources for security vulnerabilities (Ameba-Security)
+  --lint                     Run static Crystal code quality & style linter (Ameba)
+  --min-confidence=LEVEL     Minimum confidence for --security: High (default), Medium, Low
+  --fix                      Autocorrect fixable issues when used with --lint
+  --web-check                Statically audit Crystal project & addons for HTML5/WebAssembly compatibility
+  --android-check            Audit project sources or verify Android .apk/.so (16KB page size, symbols, signing)
+  -p, --path=DIR             Project directory for --web-check / --android-check (default: current project)
   --chart, --tui             Display visual radare2 binary metrics chart dashboard
   --json                     Output structured machine-readable JSON report
   --budget-check             Enforce section size budgets (exits with code 1 on violation)
@@ -41,14 +55,28 @@ HELP
         end
 
         binary_path : String? = nil
+        project_path : String? = nil
         output_file : String? = nil
         mode_json = false
         mode_chart = false
         budget_check = false
         quick_mode = false
+        web_check = false
+        android_check = false
+        security_check = false
+        lint_check = false
+        fix_mode = false
+        min_confidence : String? = nil
 
         parser = OptionParser.new do |opts|
           opts.banner = "Usage: lapis analyze <binary> [options]"
+          opts.on("--security", "Audit project sources with Ameba-Security rules") { security_check = true }
+          opts.on("--lint", "Run Ameba static linter on project sources") { lint_check = true }
+          opts.on("--min-confidence=LEVEL", "Minimum confidence for --security (High, Medium, Low)") { |lvl| min_confidence = lvl }
+          opts.on("--fix", "Autocorrect fixable issues when used with --lint") { fix_mode = true }
+          opts.on("--web-check", "Audit project sources for WebAssembly/HTML5 compatibility") { web_check = true }
+          opts.on("--android-check", "Audit project sources or verify Android .apk/.so integrity") { android_check = true }
+          opts.on("-p DIR", "--path=DIR", "Project directory for --web-check / --android-check") { |d| project_path = d }
           opts.on("--chart", "Display visual binary metrics chart") { mode_chart = true }
           opts.on("--tui", "Display visual binary metrics chart") { mode_chart = true }
           opts.on("--json", "Output structured JSON report") { mode_json = true }
@@ -63,6 +91,59 @@ HELP
         end
 
         parser.parse(args)
+
+        if web_check
+          proj_dir = if pp = project_path
+                       Path.new(pp).expand
+                     elsif bp = binary_path
+                       Path.new(bp).expand
+                     else
+                       Core::Env.find_project_dir(Path.new(Dir.current).expand) || Path.new(Dir.current).expand
+                     end
+          return WebAudit.run_cli(proj_dir, json_mode: mode_json)
+        end
+
+        if android_check
+          target_p = if pp = project_path
+                       Path.new(pp).expand
+                     elsif bp = binary_path
+                       Path.new(bp).expand
+                     else
+                       Core::Env.find_project_dir(Path.new(Dir.current).expand) || Path.new(Dir.current).expand
+                     end
+          return AndroidAudit.run_cli(target_p, json_mode: mode_json)
+        end
+
+        if security_check || lint_check
+          target_p = if pp = project_path
+                       Path.new(pp).expand
+                     elsif bp = binary_path
+                       Path.new(bp).expand
+                     else
+                       Core::Env.find_project_dir(Path.new(Dir.current).expand) || Path.new(Dir.current).expand
+                     end
+          lint_args = [] of String
+          if File.file?(target_p)
+            lint_args << target_p.to_s
+          else
+            lint_args << "-p" << target_p.to_s
+          end
+          lint_args << "--security" if security_check && !lint_check
+          if mc = min_confidence
+            lint_args << "--min-confidence=#{mc}"
+          end
+          lint_args << "--fix" if fix_mode
+          lint_args << "--json" if mode_json
+          if out_path = output_file
+            io = IO::Memory.new
+            code = Lint.run(lint_args, output: io)
+            File.write(out_path, io.to_s)
+            Core::Logger.success("Lint/security report written to: #{out_path}") unless mode_json
+            return code
+          else
+            return Lint.run(lint_args)
+          end
+        end
 
         target_file = binary_path
         unless target_file && File.exists?(target_file)

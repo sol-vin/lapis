@@ -37,32 +37,32 @@ This skill outlines idiomatic design patterns, architectural paradigms, memory s
     <tr>
       <td><a href="#4-zero-leak-memory-management-amp-dead-pointers"><strong>4. Zero-Leak Memory Management &amp; Dead Pointers</strong></a></td>
       <td>Crystal's Boehm GC and Godot's ObjectDB have distinct lifecycles:</td>
-      <td align="center"><code>L246–L262</code></td>
+      <td align="center"><code>L246–L266</code></td>
     </tr>
     <tr>
       <td><a href="#5-resilient-in-editor-tool-scripts"><strong>5. Resilient In-Editor `@tool` Scripts</strong></a></td>
       <td>When authoring tool scripts that execute live inside the Godot Editor:</td>
-      <td align="center"><code>L263–L297</code></td>
+      <td align="center"><code>L267–L301</code></td>
     </tr>
     <tr>
       <td><a href="#6-multiplayer-networking-rpc"><strong>6. Multiplayer Networking (`@[RPC]`)</strong></a></td>
       <td>Lapis integrates directly with Godot's High-Level Multiplayer API:</td>
-      <td align="center"><code>L298–L330</code></td>
+      <td align="center"><code>L302–L334</code></td>
     </tr>
     <tr>
       <td><a href="#7-zero-allocation-streaming-traversal-eachnode"><strong>7. Zero-Allocation Streaming Traversal (`each_node`)</strong></a></td>
       <td>Avoid collecting large Array(Node) buffers in hot gameplay loops.</td>
-      <td align="center"><code>L331–L352</code></td>
+      <td align="center"><code>L335–L356</code></td>
     </tr>
     <tr>
       <td><a href="#8-dead-pointer-safe-physics-raycasts"><strong>8. Dead-Pointer Safe Physics Raycasts</strong></a></td>
       <td>Never store or dereference raw collider pointers across frames.</td>
-      <td align="center"><code>L353–L367</code></td>
+      <td align="center"><code>L357–L371</code></td>
     </tr>
     <tr>
       <td><a href="#9-quantitative-zero-leak-verification-assertnoleak"><strong>9. Quantitative Zero-Leak Verification (`assert_no_leak`)</strong></a></td>
       <td>In Lapis test suites, mathematically verify zero native or GC memory leaks using Godot's Performance monitors:</td>
-      <td align="center"><code>L368–L386</code></td>
+      <td align="center"><code>L372–L390</code></td>
     </tr>
   </tbody>
 </table>
@@ -257,6 +257,10 @@ Crystal's Boehm GC and Godot's ObjectDB have distinct lifecycles:
    - When a node is freed by Godot or GDScript, its Crystal wrapper's raw C++ pointer is dangling.
    - Always check `#alive?` on transient references (enemies, projectiles, targets).
    - Calling methods on freed objects raises `Godot::DisposedObjectError` instead of crashing with a segmentation fault (`0xC0000005`).
+4. **Context-Aware Dual-Mode Instantiation (`create(T)` & `engine_backed?`)**:
+   - Never write raw `!@pointer.null? && Godot::Bridge.init_done? ? T.create : T.new` ternaries in gameplay code.
+   - Inside any `Node` or `Resource`, call `create(spec.potion? ? PotionDef : IngredientDef)` (or `instantiate(...)`, or `add_child(ChildNode)` / `spawn(ChildNode)`): it automatically allocates via `ClassDB` when `self.engine_backed?` and pure-Crystal `T.new` (with zero `ObjectDB` leaks) when `self.detached?`.
+   - From plain-Crystal helper modules without a `Godot::Object` `self`, call `Klass.create(for: owner)` or `Godot.create(Klass, for: owner)`.
 
 ---
 

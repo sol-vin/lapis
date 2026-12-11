@@ -35,10 +35,35 @@ module Lapis
         end
       end
 
-      # Returns true if the target project directory already has an up-to-date lib/lapis (including src/editor), lib/cradare2, and lib/opal extracted.
+      # Compares two version strings (e.g. "0.4.6", "0.6.43", "0.6.47+git.commit.5fe345eb").
+      # Returns -1 if v1 < v2, 0 if v1 == v2, and 1 if v1 > v2.
+      def self.compare_versions(v1 : String, v2 : String) : Int32
+        clean1 = v1.strip.lstrip('v').split('+')[0].split('-')[0]
+        clean2 = v2.strip.lstrip('v').split('+')[0].split('-')[0]
+        parts1 = clean1.split('.').map { |p| p.to_i? || 0 }
+        parts2 = clean2.split('.').map { |p| p.to_i? || 0 }
+        max_len = {parts1.size, parts2.size}.max
+        max_len.times do |i|
+          a = parts1[i]? || 0
+          b = parts2[i]? || 0
+          return -1 if a < b
+          return 1 if a > b
+        end
+        0
+      end
+
+      # Returns true strictly when `candidate` is an older semantic version than `reference`.
+      def self.version_older?(candidate : String, reference : String) : Bool
+        compare_versions(candidate, reference) < 0
+      end
+
+      # Returns true if the target project directory already has an up-to-date (or newer) lib/lapis, lib/cradare2, and lib/opal.
+      # Never downgrades a newer `lib/lapis` shard when an older CLI binary runs.
       def self.engine_libs_present?(project_dir : Path) : Bool
         lapis_dir = project_dir.join("lib/lapis")
         return false unless Dir.exists?(lapis_dir.join("src")) &&
+                            File.exists?(lapis_dir.join("src/lapis.cr")) &&
+                            File.exists?(lapis_dir.join("src/libgodot/platform.cr")) &&
                             File.exists?(lapis_dir.join("src/editor/benchmark_graph_control.cr")) &&
                             File.exists?(lapis_dir.join("src/editor/plugin.cr")) &&
                             Dir.exists?(project_dir.join("lib/cradare2/src")) &&
@@ -47,7 +72,7 @@ module Lapis
         if (baked_shard = get?("shard.yml")) && File.exists?(lapis_dir.join("shard.yml"))
           baked_ver = baked_shard.content[/^version:\s*["']?([^\s"']+)["']?/m, 1]?
           disk_ver = (File.read(lapis_dir.join("shard.yml")) rescue "")[/^version:\s*["']?([^\s"']+)["']?/m, 1]?
-          return false if baked_ver && disk_ver && baked_ver != disk_ver
+          return false if baked_ver && disk_ver && version_older?(disk_ver, baked_ver)
         end
 
         true
@@ -60,6 +85,10 @@ module Lapis
         dest_lapis = Path.new(target_lapis_dir)
         engine_vol = fs.volume?(:engine)
         return false unless engine_vol && !engine_vol.empty?
+
+        if overwrite && Dir.exists?(dest_lapis.join("src"))
+          FileUtils.rm_rf(dest_lapis.join("src")) rescue nil
+        end
 
         # Extract only genuine engine source files directly from :engine volume
         extract_volume(:engine, dest_lapis, overwrite: overwrite)

@@ -3,6 +3,7 @@ require "../core/logger"
 require "../core/process_runner"
 require "../core/baked_file_system"
 require "../core/archive_security"
+require "../core/workspace_relocator"
 require "./install_addon"
 require "./sync"
 require "file_utils"
@@ -553,10 +554,24 @@ YAML
 
       # Executes shards install in target directory
       def self.run_shards_install(project_dir : Path) : Bool
+        # Unlink any dead or foreign reparse points in lib/ first so shards never trips over dangling SMB links
+        lib_dir = project_dir.join("lib")
+        if Core::WorkspaceRelocator.reparse_point_or_symlink?(lib_dir)
+          Core::WorkspaceRelocator.unlink_reparse_point!(lib_dir)
+        elsif Dir.exists?(lib_dir)
+          Dir.each_child(lib_dir) do |child|
+            cp = lib_dir.join(child)
+            if Core::WorkspaceRelocator.broken_or_foreign_link?(cp, project_dir)
+              Core::WorkspaceRelocator.unlink_reparse_point!(cp)
+            end
+          end
+        end
+
         if shards_bin = Process.find_executable("shards")
           Core::Logger.step("Shards", "Resolving Crystal dependencies in #{project_dir}...")
           res = Core::ProcessRunner.capture(shards_bin, ["install"], chdir: project_dir.to_s)
           Commands::Sync.purge_recursive_shard_symlinks(project_dir)
+          Core::WorkspaceRelocator.heal!(project_dir) unless Core::Env.is_libgodot_repo?(project_dir)
           if res[:status].success?
             Core::Logger.success("Dependencies resolved successfully with 'shards install'.")
             return true
@@ -600,6 +615,7 @@ YAML
                   # Retry shards install with the override in place
                   retry_res = Core::ProcessRunner.capture(shards_bin, ["install"], chdir: project_dir.to_s)
                   Commands::Sync.purge_recursive_shard_symlinks(project_dir)
+                  Core::WorkspaceRelocator.heal!(project_dir) unless Core::Env.is_libgodot_repo?(project_dir)
                   if retry_res[:status].success?
                     Core::Logger.success("Dependencies resolved successfully with local override.")
                     return true
@@ -629,6 +645,7 @@ YAML
           Core::Logger.step("Shards", "Pruning unused dependencies in #{project_dir}...")
           res = Core::ProcessRunner.capture(shards_bin, ["prune"], chdir: project_dir.to_s)
           Commands::Sync.purge_recursive_shard_symlinks(project_dir)
+          Core::WorkspaceRelocator.materialize_path_shards!(project_dir) unless Core::Env.is_libgodot_repo?(project_dir)
           return res[:status].success?
         else
           # Fallback: remove lib/<name> directly
@@ -793,7 +810,8 @@ YAML
           if deps_map = deps_node.as_h?
             deps_map.each do |k_node, v_node|
               name = k_node.as_s? || k_node.to_s
-              installed = Dir.exists?(lib_dir.join(name))
+              dep_dir = lib_dir.join(name)
+              installed = Dir.exists?(dep_dir) && !Core::WorkspaceRelocator.broken_or_foreign_link?(dep_dir, proj_dir)
 
               source_type = "unknown"
               source = "-"
@@ -835,6 +853,35 @@ YAML
         result
       end
 
+      # Returns true if `shard.lock` exists and its remote git-locked shard commits/versions differ from `lib/.shards.info`.
+      def self.shards_lock_out_of_sync?(project_dir : Path) : Bool
+        lock_path = project_dir.join("shard.lock")
+        info_path = project_dir.join("lib/.shards.info")
+        return false unless File.exists?(lock_path)
+        return true unless File.exists?(info_path)
+
+        lock_yaml = YAML.parse(File.read(lock_path)) rescue nil
+        info_yaml = YAML.parse(File.read(info_path)) rescue nil
+        return false unless lock_yaml && info_yaml
+
+        lock_shards = lock_yaml["shards"]?.try(&.as_h?)
+        info_shards = info_yaml["shards"]?.try(&.as_h?)
+        return false unless lock_shards && info_shards
+
+        lock_shards.each do |k_node, v_node|
+          v_hash = v_node.as_h?
+          next unless v_hash && v_hash["git"]?
+          lock_ver = v_hash["version"]?.try(&.as_s?)
+          next unless lock_ver
+          info_ver = info_shards[k_node]?.try(&.as_h?).try(&.["version"]?).try(&.as_s?)
+          return true if info_ver != lock_ver
+        end
+
+        false
+      rescue
+        false
+      end
+
       # Returns the names of dependencies declared in `shard.yml` that are missing from `lib/<name>`.
       def self.missing_dependencies(project_dir : Path) : Array(String)
         shard_path = project_dir.join("shard.yml")
@@ -851,48 +898,38 @@ YAML
         shard_path = proj.join("shard.yml")
         return true unless File.exists?(shard_path)
 
+        # Unlink any dead or host-specific symlinks and materialize local `path:` shards first
+        Core::WorkspaceRelocator.heal!(proj)
+
         initial_deps = read_dependencies(shard_path)
         lapis_dep = initial_deps.find { |d| d.name == "lapis" }
         lapis_points_into_lib = lapis_dep && lapis_dep.source_type == "path" &&
                                 lapis_dep.source.gsub('\\', '/').sub(/^\.\//, "").rchop('/') == "lib/lapis"
 
         # If `lapis` points to `lib/lapis` itself, running `shards install` directly would delete `lib/lapis`
-        # before linking it; only invoke `shards install` when remote (non-path) dependencies are missing.
+        # before linking it; only invoke `shards install` when remote (non-path) dependencies are missing or out-of-sync with shard.lock.
         has_missing_remote = initial_deps.any? { |d| !d.installed && d.source_type != "path" }
-        if has_missing_remote || (!lapis_points_into_lib && !missing_dependencies(proj).empty?)
+        lock_drifted = !lapis_points_into_lib && !Process.find_executable("shards").nil? && shards_lock_out_of_sync?(proj)
+        if has_missing_remote || lock_drifted || (!lapis_points_into_lib && !missing_dependencies(proj).empty?)
           run_shards_install(proj)
         end
 
-        # Materialize any missing local `path:` dependencies (e.g. `path: ./addons/succ_cr`)
+        # Materialize and keep synced all local `path:` dependencies (e.g. `path: ./addons/succ_cr`)
+        # as real symlink-free directories so projects remain portable across local and SMB network drives.
+        Core::WorkspaceRelocator.materialize_path_shards!(proj)
+
         read_dependencies(shard_path).each do |dep|
-          next if Dir.exists?(proj.join("lib", dep.name))
+          dst_dep_dir = proj.join("lib", dep.name)
+          if Core::WorkspaceRelocator.reparse_point_or_symlink?(dst_dep_dir)
+            Core::WorkspaceRelocator.unlink_reparse_point!(dst_dep_dir)
+          end
+          next if Dir.exists?(dst_dep_dir)
           next unless dep.source_type == "path" && !dep.source.empty? && dep.source != "-"
           norm_src = dep.source.gsub('\\', '/').sub(/^\.\//, "").rchop('/')
           next if norm_src == "lib/#{dep.name}"
           src_dep_dir = proj.join(dep.source).expand
           next unless Dir.exists?(src_dep_dir)
-          dst_dep_dir = proj.join("lib", dep.name)
-          FileUtils.mkdir_p(dst_dep_dir)
-          if Dir.exists?(src_dep_dir.join("src"))
-            FileUtils.cp_r(src_dep_dir.join("src").to_s, dst_dep_dir.join("src").to_s)
-            dst_main = dst_dep_dir.join("src/main.cr")
-            dst_entry = dst_dep_dir.join("src/#{dep.name}.cr")
-            if File.exists?(dst_main)
-              if !Dir.exists?(dst_dep_dir.join("spec/editor"))
-                content = File.read(dst_main) rescue ""
-                if content =~ /^\s*require\s+"\.\.\/spec\/editor\/\*\*"/m
-                  sanitized = content.gsub(/^(\s*)require\s+"\.\.\/spec\/editor\/\*\*"/m, "\\1# require \"../spec/editor/**\" # omitted when installed as addon without spec/editor")
-                  File.write(dst_main, sanitized) if sanitized != content
-                end
-              end
-              if !File.exists?(dst_entry) && Core::ArchiveSecurity.valid_single_name?(dep.name)
-                File.write(dst_entry, "require \"./main\"\n")
-              end
-            end
-          end
-          if File.exists?(src_dep_dir.join("shard.yml"))
-            FileUtils.cp(src_dep_dir.join("shard.yml").to_s, dst_dep_dir.join("shard.yml").to_s)
-          end
+          Core::WorkspaceRelocator.sync_local_shard_dir!(src_dep_dir, dst_dep_dir, dep.name)
         end
 
         if !Core::BakedFileSystem.engine_libs_present?(proj) && Core::BakedFileSystem.files_with_prefix("src").size > 0

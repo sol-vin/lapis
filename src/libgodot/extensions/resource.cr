@@ -533,22 +533,22 @@ module Godot
 
   class CanvasItem < Node
     def set_instance_shader_parameter(name : String | Symbol, value : ShaderParameterValue) : Void
-      return if @pointer.null? || !Bridge.init_done?
+      return unless engine_backed?
       call("set_instance_shader_parameter", name.to_s, value)
     end
 
     def get_instance_shader_parameter(name : String | Symbol, as type : T.class, default : T? = nil) : T forall T
-      if @pointer.null? || !Bridge.init_done?
+      unless engine_backed?
         return default || Variant.default_for(T)
       end
       {% if T == String %}
         return call_str("get_instance_shader_parameter", name.to_s)
       {% else %}
-        godot_bind(@@mb_get_instance_shader_parameter, "CanvasItem", "get_instance_shader_parameter", 2760726917_i64)
+        mb = ::Godot::MethodBinds::CanvasItem.mb_get_instance_shader_parameter
         sn_0 = Bridge.make_string_name(name.to_s)
         args = StaticArray[sn_0]
         ret_var = StaticArray(UInt8, 24).new(0_u8)
-        godot_ptrcall(@@mb_get_instance_shader_parameter, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
+        godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
         Godot._unpack_variant_buf(ret_var, T, default)
       ensure
         Bridge.variant_destroy(ret_var.to_unsafe.as(Void*)) if ret_var
@@ -559,40 +559,27 @@ module Godot
 
   class GeometryInstance3D < VisualInstance3D
     def set_instance_shader_parameter(name : String | Symbol, value : ShaderParameterValue) : Void
-      return if @pointer.null? || !Bridge.init_done?
+      return unless engine_backed?
       call("set_instance_shader_parameter", name.to_s, value)
     end
 
     def get_instance_shader_parameter(name : String | Symbol, as type : T.class, default : T? = nil) : T forall T
-      if @pointer.null? || !Bridge.init_done?
+      unless engine_backed?
         return default || Variant.default_for(T)
       end
       {% if T == String %}
         return call_str("get_instance_shader_parameter", name.to_s)
       {% else %}
-        godot_bind(@@mb_get_instance_shader_parameter, "GeometryInstance3D", "get_instance_shader_parameter", 2760726917_i64)
+        mb = ::Godot::MethodBinds::GeometryInstance3D.mb_get_instance_shader_parameter
         sn_0 = Bridge.make_string_name(name.to_s)
         args = StaticArray[sn_0]
         ret_var = StaticArray(UInt8, 24).new(0_u8)
-        godot_ptrcall(@@mb_get_instance_shader_parameter, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
+        godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
         Godot._unpack_variant_buf(ret_var, T, default)
       ensure
         Bridge.variant_destroy(ret_var.to_unsafe.as(Void*)) if ret_var
         Bridge.free_string_name(sn_0) if sn_0
       {% end %}
-    end
-  end
-
-  class ArrayMesh < Mesh
-    def add_surface_from_arrays(primitive : Mesh::PrimitiveType | Int, arrays : Pointer(Void)) : Void
-      add_surface_from_arrays(primitive, arrays, Pointer(Void).null, Pointer(Void).null, 0)
-    end
-  end
-
-  class ConvexPolygonShape3D < Shape3D
-    def set_points(points : PackedVector3Array) : Void
-      return if @pointer.null? || !Bridge.init_done?
-      call("set_points", points)
     end
   end
 
@@ -614,22 +601,22 @@ module Godot
 
   class ShaderMaterial < Material
     def set_shader_parameter(param : String | Symbol, value : ShaderParameterValue) : Void
-      return if @pointer.null? || !Bridge.init_done?
+      return unless engine_backed?
       call("set_shader_parameter", param.to_s, value)
     end
 
     def get_shader_parameter(param : String | Symbol, as type : T.class, default : T? = nil) : T forall T
-      if @pointer.null? || !Bridge.init_done?
+      unless engine_backed?
         return default || Variant.default_for(T)
       end
       {% if T == String %}
         return call_str("get_shader_parameter", param.to_s)
       {% else %}
-        godot_bind(@@mb_get_shader_parameter, "ShaderMaterial", "get_shader_parameter", 2760726917_i64)
+        mb = ::Godot::MethodBinds::ShaderMaterial.mb_get_shader_parameter
         sn_0 = Bridge.make_string_name(param.to_s)
         args = StaticArray[sn_0]
         ret_var = StaticArray(UInt8, 24).new(0_u8)
-        godot_ptrcall(@@mb_get_shader_parameter, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
+        godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
         Godot._unpack_variant_buf(ret_var, T, default)
       ensure
         Bridge.variant_destroy(ret_var.to_unsafe.as(Void*)) if ret_var
@@ -689,7 +676,7 @@ module Godot
 
   class RenderingServer < Object
     def global_shader_parameter_set(name : String | Symbol, value : ShaderParameterValue) : Void
-      return if @pointer.null? || !Bridge.init_done?
+      return unless engine_backed?
       call("global_shader_parameter_set", name.to_s, value)
     end
 
@@ -698,7 +685,7 @@ module Godot
     end
 
     def global_shader_parameter_set_override(name : String | Symbol, value : ShaderParameterValue) : Void
-      return if @pointer.null? || !Bridge.init_done?
+      return unless engine_backed?
       call("global_shader_parameter_set_override", name.to_s, value)
     end
 
@@ -707,17 +694,17 @@ module Godot
     end
 
     def global_shader_parameter_get(name : String | Symbol, as type : T.class, default : T? = nil) : T forall T
-      if @pointer.null? || !Bridge.init_done?
+      unless engine_backed?
         return default || Variant.default_for(T)
       end
       {% if T == String %}
         return call_str("global_shader_parameter_get", name.to_s)
       {% else %}
-        godot_bind(@@mb_global_shader_parameter_get, "RenderingServer", "global_shader_parameter_get", 2760726917_i64)
+        mb = ::Godot::MethodBinds::RenderingServer.mb_global_shader_parameter_get
         sn_0 = Bridge.make_string_name(name.to_s)
         args = StaticArray[sn_0]
         ret_var = StaticArray(UInt8, 24).new(0_u8)
-        godot_ptrcall(@@mb_global_shader_parameter_get, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
+        godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
         Godot._unpack_variant_buf(ret_var, T, default)
       ensure
         Bridge.variant_destroy(ret_var.to_unsafe.as(Void*)) if ret_var

@@ -5,7 +5,7 @@ module Godot
     # to `godot_ptrcall_void` expecting a 24-byte `Variant`.
     def set_meta(name : String, value : Pointer(Void)) : Void
       check_alive!
-      if !@pointer.null? && Bridge.init_done?
+      if engine_backed?
         call("set_meta", name, value.address.to_i64)
       end
     end
@@ -18,7 +18,7 @@ module Godot
     # stack `Void*` as a 24-byte `Variant` default argument in `godot_ptrcall`.
     def get_meta(name : String, default : Pointer(Void)? = nil) : Pointer(Void)
       fallback = default || Pointer(Void).null
-      return fallback if @pointer.null? || !Bridge.init_done?
+      return fallback unless engine_backed?
       check_alive!
       return fallback unless has_meta(name)
       addr = call_i64("get_meta", name)
@@ -37,7 +37,7 @@ module Godot
     # Checks both Crystal-defined methods on the live instance and native Godot methods.
     def has_method(method : String) : Bool
       return true if live_instance._godot_has_crystal_method?(method)
-      return false if @pointer.null? || !Bridge.init_done?
+      return false unless engine_backed?
       previous_def(method)
     end
   end
@@ -70,12 +70,15 @@ module Godot
     alias Format = ::Time::Format
     alias Location = ::Time::Location
 
+    @@monotonic_origin : ::Time::Instant = ::Time.instant
+
     def self.instant : ::Time::Instant
       ::Time.instant
     end
 
+    @[Deprecated("Use Time.instant instead.")]
     def self.monotonic : ::Time::Span
-      ::Time.monotonic
+      ::Time.instant - @@monotonic_origin
     end
 
     def self.utc : ::Time

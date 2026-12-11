@@ -52,7 +52,7 @@ module Godot
     def test_move(from : Transform2D, motion : Vector2, collision : KinematicCollision2D? = nil, safe_margin : Float64 = 0.08_f64, recovery_as_collision : Bool = false) : Bool
       return false if @pointer.null? || !is_inside_tree
       collision.try(&.ensure_ref_initialized!)
-      godot_bind(@@mb_test_move, "PhysicsBody2D", "test_move", 3322999442_i64)
+      mb = ::Godot::MethodBinds::PhysicsBody2D.mb_test_move
       val_0 = from
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = motion
@@ -64,7 +64,7 @@ module Godot
       val_4 = recovery_as_collision
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
-      godot_ptrcall_bool(@@mb_test_move, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
   end
 
@@ -72,7 +72,7 @@ module Godot
     def test_move(from : Transform3D, motion : Vector3, collision : KinematicCollision3D? = nil, safe_margin : Float64 = 0.001_f64, recovery_as_collision : Bool = false, max_collisions : Int64 = 1_i64) : Bool
       return false if @pointer.null? || !is_inside_tree
       collision.try(&.ensure_ref_initialized!)
-      godot_bind(@@mb_test_move, "PhysicsBody3D", "test_move", 2481691619_i64)
+      mb = ::Godot::MethodBinds::PhysicsBody3D.mb_test_move
       val_0 = from
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = motion
@@ -86,7 +86,7 @@ module Godot
       val_5 = max_collisions.to_i64
       arg_5 = pointerof(val_5).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5]
-      godot_ptrcall_bool(@@mb_test_move, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
   end
 
@@ -94,37 +94,37 @@ module Godot
     def intersect_ray_into(parameters : PhysicsRayQueryParameters2D, result : PhysicsIntersectRayResult2D) : Bool
       parameters.ensure_ref_initialized!
       result.ensure_ref_initialized!
-      godot_bind(@@mb_intersect_ray_into, "PhysicsDirectSpaceState2D", "intersect_ray_into", 2480877099_i64)
+      mb = ::Godot::MethodBinds::PhysicsDirectSpaceState2D.mb_intersect_ray_into
       arg_ptr_0 = parameters ? parameters.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       arg_ptr_1 = result ? result.pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_bool(@@mb_intersect_ray_into, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
 
     def intersect_point_into(parameters : PhysicsPointQueryParameters2D, result : PhysicsIntersectPointResult2D) : Bool
       parameters.ensure_ref_initialized!
       result.ensure_ref_initialized!
-      godot_bind(@@mb_intersect_point_into, "PhysicsDirectSpaceState2D", "intersect_point_into", 2338147429_i64)
+      mb = ::Godot::MethodBinds::PhysicsDirectSpaceState2D.mb_intersect_point_into
       arg_ptr_0 = parameters ? parameters.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       arg_ptr_1 = result ? result.pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_bool(@@mb_intersect_point_into, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
 
     def intersect_shape_into(parameters : PhysicsShapeQueryParameters2D, result : PhysicsIntersectShapeResult2D) : Bool
       parameters.ensure_ref_initialized!
       result.ensure_ref_initialized!
-      godot_bind(@@mb_intersect_shape_into, "PhysicsDirectSpaceState2D", "intersect_shape_into", 1052395953_i64)
+      mb = ::Godot::MethodBinds::PhysicsDirectSpaceState2D.mb_intersect_shape_into
       arg_ptr_0 = parameters ? parameters.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       arg_ptr_1 = result ? result.pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_bool(@@mb_intersect_shape_into, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
   end
 
@@ -132,37 +132,37 @@ module Godot
     def intersect_ray_into(parameters : PhysicsRayQueryParameters3D, result : PhysicsIntersectRayResult3D) : Bool
       parameters.ensure_ref_initialized!
       result.ensure_ref_initialized!
-      godot_bind(@@mb_intersect_ray_into, "PhysicsDirectSpaceState3D", "intersect_ray_into", 1101524092_i64)
+      mb = ::Godot::MethodBinds::PhysicsDirectSpaceState3D.mb_intersect_ray_into
       arg_ptr_0 = parameters ? parameters.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       arg_ptr_1 = result ? result.pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_bool(@@mb_intersect_ray_into, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
 
     def intersect_point_into(parameters : PhysicsPointQueryParameters3D, result : PhysicsIntersectPointResult3D) : Bool
       parameters.ensure_ref_initialized!
       result.ensure_ref_initialized!
-      godot_bind(@@mb_intersect_point_into, "PhysicsDirectSpaceState3D", "intersect_point_into", 4224456912_i64)
+      mb = ::Godot::MethodBinds::PhysicsDirectSpaceState3D.mb_intersect_point_into
       arg_ptr_0 = parameters ? parameters.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       arg_ptr_1 = result ? result.pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_bool(@@mb_intersect_point_into, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
 
     def intersect_shape_into(parameters : PhysicsShapeQueryParameters3D, result : PhysicsIntersectShapeResult3D) : Bool
       parameters.ensure_ref_initialized!
       result.ensure_ref_initialized!
-      godot_bind(@@mb_intersect_shape_into, "PhysicsDirectSpaceState3D", "intersect_shape_into", 2386936143_i64)
+      mb = ::Godot::MethodBinds::PhysicsDirectSpaceState3D.mb_intersect_shape_into
       arg_ptr_0 = parameters ? parameters.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       arg_ptr_1 = result ? result.pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_bool(@@mb_intersect_shape_into, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
   end
 

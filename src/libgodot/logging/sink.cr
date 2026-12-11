@@ -1,6 +1,18 @@
 require "./record"
 require "./level"
 
+{% if flag?(:android) %}
+  @[Link("log")]
+  lib LibAndroidLog
+    ANDROID_LOG_DEBUG = 3
+    ANDROID_LOG_INFO  = 4
+    ANDROID_LOG_WARN  = 5
+    ANDROID_LOG_ERROR = 6
+
+    fun __android_log_write(prio : LibC::Int, tag : LibC::Char*, text : LibC::Char*) : LibC::Int
+  end
+{% end %}
+
 module Godot
   alias LogFilterProc = Proc(LogRecord, Bool)
 
@@ -83,7 +95,7 @@ module Godot
         ensure_open
         unless @fp.null?
           full_line = "#{record.to_formatted_string(include_location: true)}\n"
-          LibSystemIO.fwrite(full_line.to_unsafe.as(Void*), 1_u64, full_line.bytesize.to_u64, @fp)
+          LibSystemIO.fwrite(full_line.to_unsafe.as(Void*), LibC::SizeT.new(1), LibC::SizeT.new(full_line.bytesize), @fp)
           LibSystemIO.fflush(@fp)
           @bytes_written += full_line.bytesize
 
@@ -132,31 +144,39 @@ module Godot
     end
 
     private def safe_puts_stdout(str : String) : Void
-      if Fiber.current.execution_context?
-        puts str
-      else
-        msg = str + "\n"
-        {% if flag?(:windows) %}
-          LibC._write(1, msg.to_unsafe, msg.bytesize.to_u32)
-        {% else %}
-          LibC.write(1, msg.to_unsafe.as(Void*), msg.bytesize.to_u64)
-        {% end %}
-      end
+      {% if flag?(:android) %}
+        LibAndroidLog.__android_log_write(LibAndroidLog::ANDROID_LOG_INFO, "LapisCrystal", str.to_unsafe)
+      {% else %}
+        if ThreadSafety.has_scheduler_context?
+          puts str
+        else
+          msg = str + "\n"
+          {% if flag?(:windows) %}
+            LibC._write(1, msg.to_unsafe, msg.bytesize.to_u32)
+          {% else %}
+            LibC.write(1, msg.to_unsafe.as(Void*), LibC::SizeT.new(msg.bytesize))
+          {% end %}
+        end
+      {% end %}
     rescue
       # Ignore I/O errors on unmanaged threads
     end
 
     private def safe_puts_stderr(str : String) : Void
-      if Fiber.current.execution_context?
-        STDERR.puts str
-      else
-        msg = str + "\n"
-        {% if flag?(:windows) %}
-          LibC._write(2, msg.to_unsafe, msg.bytesize.to_u32)
-        {% else %}
-          LibC.write(2, msg.to_unsafe.as(Void*), msg.bytesize.to_u64)
-        {% end %}
-      end
+      {% if flag?(:android) %}
+        LibAndroidLog.__android_log_write(LibAndroidLog::ANDROID_LOG_ERROR, "LapisCrystal", str.to_unsafe)
+      {% else %}
+        if ThreadSafety.has_scheduler_context?
+          STDERR.puts str
+        else
+          msg = str + "\n"
+          {% if flag?(:windows) %}
+            LibC._write(2, msg.to_unsafe, msg.bytesize.to_u32)
+          {% else %}
+            LibC.write(2, msg.to_unsafe.as(Void*), LibC::SizeT.new(msg.bytesize))
+          {% end %}
+        end
+      {% end %}
     rescue
       # Ignore I/O errors on unmanaged threads
     end
@@ -167,13 +187,15 @@ module Godot
       case record.level
       when .error?
         if Bridge.api && !Bridge.api.null?
-          Bridge.error(record.message, "", record.function, record.file, record.line)
+          safe_msg = record.message.size > 480 ? (record.message[0, 480] + "...") : record.message
+          Bridge.error(safe_msg, "", record.function, record.file, record.line)
         else
           safe_puts_stderr(record.to_ansi(include_location: true))
         end
       when .warn?
         if Bridge.api && !Bridge.api.null?
-          Bridge.warning(record.message, "", record.function, record.file, record.line)
+          safe_msg = record.message.size > 480 ? (record.message[0, 480] + "...") : record.message
+          Bridge.warning(safe_msg, "", record.function, record.file, record.line)
         else
           safe_puts_stderr(record.to_ansi(include_location: true))
         end

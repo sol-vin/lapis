@@ -6,6 +6,7 @@ require "./macros/match"
 module Godot
   CUSTOM_EXPORT_MACROS = {} of StringLiteral => ASTNode
   CUSTOM_MATERIAL_SLOT_MACROS = {} of StringLiteral => ASTNode
+  GODOT_INIT_BODIES = {} of StringLiteral => ArrayLiteral(ASTNode)
 
   struct PropertyInfo
     getter name : String
@@ -552,6 +553,153 @@ macro play_sound(stream, at = nil, under = nil, **kwargs, &block)
   %player
 end
 
+# Declarative constructor hook for Godot classes (`resource`, `resource_card`, `node`,
+# `node2d`, `node3d`, `gdclass`, `gmodule`, and `Godot::Object` subclasses).
+#
+# Abstracts away the low-level `def initialize(pointer : Void* = Pointer(Void).null)`
+# and `super(pointer)` boilerplate while automatically preserving engine pointer
+# adoption, parent constructor chaining (`super` / `previous_def`), and Crystal's
+# definite-assignment checks for non-nilable instance variables.
+#
+# ### Examples:
+# ```crystal
+# resource PotionDef < IngredientDef do
+#   godot_initialize do
+#     @is_potion = true
+#     @flask_id = "test_tube" if @flask_id.empty?
+#   end
+# end
+#
+# # Parameterized constructor overload (automatically preserves the zero-arg / Void* engine constructor):
+# resource CustomScript < Script do
+#   godot_initialize(path : String, source : String = "") do
+#     set_script_path(path) unless path.empty?
+#     set_source_code(source) unless source.empty?
+#   end
+# end
+# ```
+macro godot_initialize(*args, &block)
+  {% type_key = @type.name.stringify %}
+  {% unless ::Godot::GODOT_INIT_BODIES[type_key] %}
+    {% ::Godot::GODOT_INIT_BODIES[type_key] = [] of ASTNode %}
+  {% end %}
+  {% has_own_ptr_init = @type.methods.any? { |m| m.name.stringify == "initialize" && m.args.size == 1 && (m.args[0].restriction.stringify.includes?("Void*") || m.args[0].restriction.stringify.includes?("Pointer(Void)")) } %}
+  {% prior_body_count = ::Godot::GODOT_INIT_BODIES[type_key].size %}
+  {% if args.empty? %}
+    {% if block && !block.is_a?(Nop) && !block.body.is_a?(Nop) %}
+      {% ::Godot::GODOT_INIT_BODIES[type_key] << block.body %}
+      def initialize(__godot_ptr : Void* = Pointer(Void).null)
+        {% if has_own_ptr_init && prior_body_count == 0 %}
+          previous_def(__godot_ptr)
+          {{ block.body }}
+        {% else %}
+          super(__godot_ptr)
+          {% for body_item in ::Godot::GODOT_INIT_BODIES[type_key] %}
+            {{ body_item }}
+          {% end %}
+        {% end %}
+      end
+    {% elsif !has_own_ptr_init %}
+      def initialize(__godot_ptr : Void* = Pointer(Void).null)
+        super(__godot_ptr)
+      end
+    {% end %}
+  {% else %}
+    {%
+      clean_args = [] of ASTNode
+      ivar_assigns = [] of ASTNode
+      default_local_binds = [] of ASTNode
+      all_have_defaults = true
+      args.each do |arg|
+        if arg.is_a?(TypeDeclaration)
+          has_def = arg.value && !arg.value.is_a?(Nop)
+          all_have_defaults = false unless has_def
+          v_str = arg.var.stringify
+          plain = v_str.starts_with?("@") ? v_str[1..-1].id : arg.var.id
+          if v_str.starts_with?("@")
+            ivar_assigns << {v_str.id, plain}
+          end
+          if has_def
+            clean_args << "#{plain} : #{arg.type} = #{arg.value}".id
+            default_local_binds << {plain, arg.type, arg.value}
+          else
+            clean_args << "#{plain} : #{arg.type}".id
+          end
+        elsif arg.is_a?(Assign)
+          t_str = arg.target.stringify
+          plain = t_str.starts_with?("@") ? t_str[1..-1].id : arg.target.id
+          if t_str.starts_with?("@")
+            ivar_assigns << {t_str.id, plain}
+          end
+          clean_args << "#{plain} = #{arg.value}".id
+          default_local_binds << {plain, nil, arg.value}
+        else
+          all_have_defaults = false
+          v_str = arg.stringify
+          plain = v_str.starts_with?("@") ? v_str[1..-1].id : arg.id
+          if v_str.starts_with?("@")
+            ivar_assigns << {v_str.id, plain}
+          end
+          clean_args << plain
+        end
+      end
+    %}
+    {% if all_have_defaults && !has_own_ptr_init %}
+      def initialize(__godot_ptr : Void*)
+        super(__godot_ptr)
+        {% for prior_body in ::Godot::GODOT_INIT_BODIES[type_key] %}
+          {{ prior_body }}
+        {% end %}
+        {% for bind in default_local_binds %}
+          {% if bind[1] %}
+            {{ bind[0] }} : {{ bind[1] }} = {{ bind[2] }}
+          {% else %}
+            {{ bind[0] }} = {{ bind[2] }}
+          {% end %}
+        {% end %}
+        {% for pair in ivar_assigns %}
+          {{ pair[0] }} = {{ pair[1] }}
+        {% end %}
+        {% if block && !block.body.is_a?(Nop) %}
+          {{ block.body }}
+        {% end %}
+      end
+
+      def initialize({{ clean_args.splat }}, *, __godot_ptr : Void* = Pointer(Void).null)
+        super(__godot_ptr)
+        {% for prior_body in ::Godot::GODOT_INIT_BODIES[type_key] %}
+          {{ prior_body }}
+        {% end %}
+        {% for pair in ivar_assigns %}
+          {{ pair[0] }} = {{ pair[1] }}
+        {% end %}
+        {% if block && !block.body.is_a?(Nop) %}
+          {{ block.body }}
+        {% end %}
+      end
+    {% else %}
+      {% unless has_own_ptr_init %}
+        def initialize(__godot_ptr : Void* = Pointer(Void).null)
+          super(__godot_ptr)
+        end
+      {% end %}
+
+      def initialize({{ clean_args.splat }}, *, __godot_ptr : Void* = Pointer(Void).null)
+        super(__godot_ptr)
+        {% for prior_body in ::Godot::GODOT_INIT_BODIES[type_key] %}
+          {{ prior_body }}
+        {% end %}
+        {% for pair in ivar_assigns %}
+          {{ pair[0] }} = {{ pair[1] }}
+        {% end %}
+        {% if block && !block.body.is_a?(Nop) %}
+          {{ block.body }}
+        {% end %}
+      end
+    {% end %}
+  {% end %}
+end
+
 # Expressive convenience macro for 2D scene nodes defaulting to Godot::Node2D
 macro node2d(decl)
   node2d {{decl}} do
@@ -923,7 +1071,7 @@ macro node(decl, &block)
           {% extracted_method_docs[m_var] = comment_accum %}
           {% comment_accum = "" %}
           {% node_depth = node_depth + 1 %}
-        {% elsif s_stripped.starts_with?("if ") || s_stripped.starts_with?("unless ") || s_stripped.starts_with?("while ") || s_stripped.starts_with?("until ") || s_stripped.starts_with?("case ") || s_stripped.starts_with?("begin") || s_stripped.ends_with?(" do") || s_stripped.includes?(" do |") %}
+        {% elsif s_stripped.starts_with?("if ") || s_stripped.starts_with?("unless ") || s_stripped.starts_with?("while ") || s_stripped.starts_with?("until ") || s_stripped.starts_with?("case ") || s_stripped.starts_with?("begin") || s_stripped.gsub(/\s*#.*$/, "").ends_with?(" do") || s_stripped.includes?(" do |") %}
           {% node_depth = node_depth + 1 %}
           {% comment_accum = "" %}
         {% elsif s_stripped == "end" %}
@@ -947,6 +1095,9 @@ macro node(decl, &block)
   {% end %}
   {% has_custom_self_create = false %}
   {% has_custom_self_build = false %}
+  {% has_godot_init_macro = false %}
+  {% has_ptr_init_def = false %}
+  {% has_bare_init_def = false %}
 
   {% for item_entry in stmts_items %}
     {% if item_entry[0] == :category_start %}
@@ -1099,6 +1250,10 @@ macro node(decl, &block)
       {% has_tool_rebuild = true %}
       {% has_ready = true %}
       {% has_process = true %}
+    {% elsif stmt.is_a?(Call) && stmt.name.stringify == "godot_initialize" %}
+      {% has_godot_init_macro = true %}
+      {% pending_on_signal_annos = [] of ASTNode %}
+      {% last_anno = nil %}
     {% elsif stmt.is_a?(Include) %}
       {% included_modules << stmt.name %}
       {% if (stmt.name.stringify == "Godot::ToolRebuildable" || stmt.name.stringify == "::Godot::ToolRebuildable") || (stmt.name.stringify == "ToolRebuildable" && !(::ToolRebuildable.resolve? && ::ToolRebuildable.resolve != ::Godot::ToolRebuildable)) %}
@@ -1229,7 +1384,18 @@ macro node(decl, &block)
     {% elsif stmt.is_a?(StringLiteral) && class_doc.empty? %}
       {% class_doc = stmt.value %}
     {% elsif stmt.is_a?(Def) && (stmt.receiver.is_a?(Nop) || !stmt.receiver) %}
-      {% if stmt.name.stringify == "_ready" %}
+      {% if stmt.name.stringify == "initialize" %}
+        {%
+          init_accepts_ptr = stmt.args.any? do |ia|
+            !ia.restriction || ia.restriction.is_a?(Nop) || ia.restriction.stringify.includes?("Void*") || ia.restriction.stringify.includes?("Pointer(Void)")
+          end
+        %}
+        {% if init_accepts_ptr %}
+          {% has_ptr_init_def = true %}
+        {% else %}
+          {% has_bare_init_def = true %}
+        {% end %}
+      {% elsif stmt.name.stringify == "_ready" %}
         {% has_ready = true %}
         {% has_ready_def = true %}
       {% elsif stmt.name.stringify == "_process" %}
@@ -1632,6 +1798,10 @@ macro node(decl, &block)
     {% end %}
   {% end %}
 
+  {% if has_bare_init_def && !has_ptr_init_def && !has_godot_init_macro && !(is_reopen && class_name.resolve.methods.any? { |m| m.name.stringify == "initialize" && m.args.any? { |a| a.restriction.stringify.includes?("Void*") || a.restriction.stringify.includes?("Pointer(Void)") } }) %}
+    {% raise "In '#{class_name}': use 'godot_initialize do ... end' (or 'godot_initialize(args...) do ... end') instead of bare 'def initialize' without 'Void*' so Godot's native pointer lifecycle and parent constructors chain safely." %}
+  {% end %}
+
   {% if onready_props.size > 0 || rpc_methods.size > 0 || ready_static_signals.size > 0 %}
     {% has_ready = true %}
   {% end %}
@@ -1883,7 +2053,7 @@ macro node(decl, &block)
       {% for u in shader_uniforms %}
         def {{u[0].id}}=(val)
           @{{u[0].id}} = val
-          if !@pointer.null? && ::Godot::Bridge.init_done? && responds_to?(:set_shader_parameter)
+          if engine_backed? && responds_to?(:set_shader_parameter)
             set_shader_parameter({{u[1]}}, val)
           end
           val
@@ -1891,7 +2061,7 @@ macro node(decl, &block)
       {% end %}
 
       def sync_shader_uniforms : Void
-        return if @pointer.null? || !::Godot::Bridge.init_done?
+        return unless engine_backed?
         if responds_to?(:set_shader_parameter)
           {% for u in shader_uniforms %}
             set_shader_parameter({{u[1]}}, @{{u[0].id}})
@@ -3683,7 +3853,7 @@ macro node(decl, &block)
       "{{class_name}}",
       {{base_godot_name}},
       ->(godot_ptr : Void*) {
-        _inst_{{class_name.id}} = {{class_name}}.new
+        _inst_{{class_name.id}} = {{class_name}}.new(godot_ptr)
         _inst_{{class_name.id}}.as(::Godot::Object)
       },
       {{is_tool_class}},

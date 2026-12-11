@@ -7,7 +7,7 @@ settings:
 badges:
   - type: custom
     label: "Crystal"
-    message: "1.20+"
+    message: "1.22.3+"
     color: "black"
     logo: "crystal"
     url: "https://crystal-lang.org"
@@ -18,7 +18,7 @@ badges:
 
   - type: custom
     label: "Godot"
-    message: "4.8-beta5"
+    message: "4.8-rc1"
     color: "blue"
     logo: "godotengine"
     url: "https://godotengine.org"

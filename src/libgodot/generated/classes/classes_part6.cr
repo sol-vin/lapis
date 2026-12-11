@@ -1,5 +1,162 @@
 # Generated classes part 6 (in topological order)
 module Godot
+  module MethodBinds
+    module UPNP
+      @@mb_get_device_count : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_device_count : Void*
+        addr = @@mb_get_device_count
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "get_device_count", 3905245786_i64)
+        @@mb_get_device_count = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_device : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_device : Void*
+        addr = @@mb_get_device
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "get_device", 2193290270_i64)
+        @@mb_get_device = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_device : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_device : Void*
+        addr = @@mb_add_device
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "add_device", 986715920_i64)
+        @@mb_add_device = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_device : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_device : Void*
+        addr = @@mb_set_device
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "set_device", 3015133723_i64)
+        @@mb_set_device = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_remove_device : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_remove_device : Void*
+        addr = @@mb_remove_device
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "remove_device", 1286410249_i64)
+        @@mb_remove_device = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_clear_devices : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_clear_devices : Void*
+        addr = @@mb_clear_devices
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "clear_devices", 3218959716_i64)
+        @@mb_clear_devices = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_gateway : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_gateway : Void*
+        addr = @@mb_get_gateway
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "get_gateway", 2276800779_i64)
+        @@mb_get_gateway = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_discover : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_discover : Void*
+        addr = @@mb_discover
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "discover", 1575334765_i64)
+        @@mb_discover = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_query_external_address : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_query_external_address : Void*
+        addr = @@mb_query_external_address
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "query_external_address", 201670096_i64)
+        @@mb_query_external_address = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_port_mapping : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_port_mapping : Void*
+        addr = @@mb_add_port_mapping
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "add_port_mapping", 818314583_i64)
+        @@mb_add_port_mapping = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_delete_port_mapping : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_delete_port_mapping : Void*
+        addr = @@mb_delete_port_mapping
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "delete_port_mapping", 3444187325_i64)
+        @@mb_delete_port_mapping = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_discover_multicast_if : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_discover_multicast_if : Void*
+        addr = @@mb_set_discover_multicast_if
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "set_discover_multicast_if", 83702148_i64)
+        @@mb_set_discover_multicast_if = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_discover_multicast_if : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_discover_multicast_if : Void*
+        addr = @@mb_get_discover_multicast_if
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "get_discover_multicast_if", 201670096_i64)
+        @@mb_get_discover_multicast_if = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_discover_local_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_discover_local_port : Void*
+        addr = @@mb_set_discover_local_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "set_discover_local_port", 1286410249_i64)
+        @@mb_set_discover_local_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_discover_local_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_discover_local_port : Void*
+        addr = @@mb_get_discover_local_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "get_discover_local_port", 3905245786_i64)
+        @@mb_get_discover_local_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_discover_ipv6 : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_discover_ipv6 : Void*
+        addr = @@mb_set_discover_ipv6
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "set_discover_ipv6", 2586408642_i64)
+        @@mb_set_discover_ipv6 = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_discover_ipv6 : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_discover_ipv6 : Void*
+        addr = @@mb_is_discover_ipv6
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNP", "is_discover_ipv6", 36873697_i64)
+        @@mb_is_discover_ipv6 = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class UPNP < Godot::RefCounted
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -35,58 +192,50 @@ module Godot
       UpnpResultNoDevices = 27_i64
       UpnpResultUnknownError = 28_i64
     end
-    @@mb_get_device_count : Void* = Pointer(Void).null
     def get_device_count() : Int64
-      godot_bind(@@mb_get_device_count, "UPNP", "get_device_count", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_device_count, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UPNP.mb_get_device_count
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_device : Void* = Pointer(Void).null
     def get_device(index : Int64) : UPNPDevice
-      godot_bind(@@mb_get_device, "UPNP", "get_device", 2193290270_i64)
+      mb = ::Godot::MethodBinds::UPNP.mb_get_device
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_obj(@@mb_get_device, @pointer, args.to_unsafe.as(Void**), UPNPDevice)
+      godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), UPNPDevice)
     end
-    @@mb_add_device : Void* = Pointer(Void).null
     def add_device(device : UPNPDevice?) : Void
-      godot_bind(@@mb_add_device, "UPNP", "add_device", 986715920_i64)
+      mb = ::Godot::MethodBinds::UPNP.mb_add_device
       arg_ptr_0 = device ? device.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_add_device, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_set_device : Void* = Pointer(Void).null
     def set_device(index : Int64, device : UPNPDevice?) : Void
-      godot_bind(@@mb_set_device, "UPNP", "set_device", 3015133723_i64)
+      mb = ::Godot::MethodBinds::UPNP.mb_set_device
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       arg_ptr_1 = device ? device.pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_device, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_remove_device : Void* = Pointer(Void).null
     def remove_device(index : Int64) : Void
-      godot_bind(@@mb_remove_device, "UPNP", "remove_device", 1286410249_i64)
+      mb = ::Godot::MethodBinds::UPNP.mb_remove_device
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_remove_device, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_clear_devices : Void* = Pointer(Void).null
     def clear_devices() : Void
-      godot_bind(@@mb_clear_devices, "UPNP", "clear_devices", 3218959716_i64)
-      godot_ptrcall_void(@@mb_clear_devices, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UPNP.mb_clear_devices
+      godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_gateway : Void* = Pointer(Void).null
     def get_gateway() : UPNPDevice
-      godot_bind(@@mb_get_gateway, "UPNP", "get_gateway", 2276800779_i64)
-      godot_ptrcall_obj(@@mb_get_gateway, @pointer, Pointer(Pointer(Void)).null, UPNPDevice)
+      mb = ::Godot::MethodBinds::UPNP.mb_get_gateway
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, UPNPDevice)
     end
-    @@mb_discover : Void* = Pointer(Void).null
     def discover(timeout : Int64 = 2000_i64, ttl : Int64 = 2_i64, device_filter : String = "InternetGatewayDevice") : Int64
-      godot_bind(@@mb_discover, "UPNP", "discover", 1575334765_i64)
+      mb = ::Godot::MethodBinds::UPNP.mb_discover
       val_0 = timeout.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = ttl.to_i64
@@ -94,18 +243,15 @@ module Godot
       str_2 = Bridge.make_string(device_filter)
       arg_2 = str_2
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_int(@@mb_discover, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_2)
     end
-    @@mb_query_external_address : Void* = Pointer(Void).null
     def query_external_address() : String
-      godot_bind(@@mb_query_external_address, "UPNP", "query_external_address", 201670096_i64)
       godot_call_str("query_external_address")
     end
-    @@mb_add_port_mapping : Void* = Pointer(Void).null
     def add_port_mapping(port : Int64, port_internal : Int64 = 0_i64, desc : String = "", proto : String = "UDP", duration : Int64 = 0_i64) : Int64
-      godot_bind(@@mb_add_port_mapping, "UPNP", "add_port_mapping", 818314583_i64)
+      mb = ::Godot::MethodBinds::UPNP.mb_add_port_mapping
       val_0 = port.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = port_internal.to_i64
@@ -117,63 +263,55 @@ module Godot
       val_4 = duration.to_i64
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
-      godot_ptrcall_int(@@mb_add_port_mapping, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_2)
       Bridge.free_string(str_3)
     end
-    @@mb_delete_port_mapping : Void* = Pointer(Void).null
     def delete_port_mapping(port : Int64, proto : String = "UDP") : Int64
-      godot_bind(@@mb_delete_port_mapping, "UPNP", "delete_port_mapping", 3444187325_i64)
+      mb = ::Godot::MethodBinds::UPNP.mb_delete_port_mapping
       val_0 = port.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       str_1 = Bridge.make_string(proto)
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_int(@@mb_delete_port_mapping, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_1)
     end
-    @@mb_set_discover_multicast_if : Void* = Pointer(Void).null
     def set_discover_multicast_if(m_if : String) : Void
-      godot_bind(@@mb_set_discover_multicast_if, "UPNP", "set_discover_multicast_if", 83702148_i64)
+      mb = ::Godot::MethodBinds::UPNP.mb_set_discover_multicast_if
       str_0 = Bridge.make_string(m_if)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_discover_multicast_if, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_discover_multicast_if : Void* = Pointer(Void).null
     def get_discover_multicast_if() : String
-      godot_bind(@@mb_get_discover_multicast_if, "UPNP", "get_discover_multicast_if", 201670096_i64)
       godot_call_str("get_discover_multicast_if")
     end
-    @@mb_set_discover_local_port : Void* = Pointer(Void).null
     def set_discover_local_port(port : Int64) : Void
-      godot_bind(@@mb_set_discover_local_port, "UPNP", "set_discover_local_port", 1286410249_i64)
+      mb = ::Godot::MethodBinds::UPNP.mb_set_discover_local_port
       val_0 = port.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_discover_local_port, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_discover_local_port : Void* = Pointer(Void).null
     def get_discover_local_port() : Int64
-      godot_bind(@@mb_get_discover_local_port, "UPNP", "get_discover_local_port", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_discover_local_port, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UPNP.mb_get_discover_local_port
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_discover_ipv6 : Void* = Pointer(Void).null
     def set_discover_ipv6(ipv6 : Bool) : Void
-      godot_bind(@@mb_set_discover_ipv6, "UPNP", "set_discover_ipv6", 2586408642_i64)
+      mb = ::Godot::MethodBinds::UPNP.mb_set_discover_ipv6
       val_0 = ipv6
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_discover_ipv6, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_discover_ipv6 : Void* = Pointer(Void).null
     def is_discover_ipv6() : Bool
-      godot_bind(@@mb_is_discover_ipv6, "UPNP", "is_discover_ipv6", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_discover_ipv6, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UPNP.mb_is_discover_ipv6
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_discover_ipv6`
     def is_discover_ipv6?() : Bool
@@ -208,6 +346,154 @@ module Godot
       set_discover_ipv6(val)
     end
   end
+  module MethodBinds
+    module UPNPDevice
+      @@mb_is_valid_gateway : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_valid_gateway : Void*
+        addr = @@mb_is_valid_gateway
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "is_valid_gateway", 36873697_i64)
+        @@mb_is_valid_gateway = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_query_external_address : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_query_external_address : Void*
+        addr = @@mb_query_external_address
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "query_external_address", 201670096_i64)
+        @@mb_query_external_address = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_port_mapping : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_port_mapping : Void*
+        addr = @@mb_add_port_mapping
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "add_port_mapping", 818314583_i64)
+        @@mb_add_port_mapping = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_delete_port_mapping : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_delete_port_mapping : Void*
+        addr = @@mb_delete_port_mapping
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "delete_port_mapping", 3444187325_i64)
+        @@mb_delete_port_mapping = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_description_url : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_description_url : Void*
+        addr = @@mb_set_description_url
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "set_description_url", 83702148_i64)
+        @@mb_set_description_url = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_description_url : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_description_url : Void*
+        addr = @@mb_get_description_url
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "get_description_url", 201670096_i64)
+        @@mb_get_description_url = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_service_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_service_type : Void*
+        addr = @@mb_set_service_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "set_service_type", 83702148_i64)
+        @@mb_set_service_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_service_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_service_type : Void*
+        addr = @@mb_get_service_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "get_service_type", 201670096_i64)
+        @@mb_get_service_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_igd_control_url : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_igd_control_url : Void*
+        addr = @@mb_set_igd_control_url
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "set_igd_control_url", 83702148_i64)
+        @@mb_set_igd_control_url = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_igd_control_url : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_igd_control_url : Void*
+        addr = @@mb_get_igd_control_url
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "get_igd_control_url", 201670096_i64)
+        @@mb_get_igd_control_url = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_igd_service_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_igd_service_type : Void*
+        addr = @@mb_set_igd_service_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "set_igd_service_type", 83702148_i64)
+        @@mb_set_igd_service_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_igd_service_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_igd_service_type : Void*
+        addr = @@mb_get_igd_service_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "get_igd_service_type", 201670096_i64)
+        @@mb_get_igd_service_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_igd_our_addr : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_igd_our_addr : Void*
+        addr = @@mb_set_igd_our_addr
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "set_igd_our_addr", 83702148_i64)
+        @@mb_set_igd_our_addr = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_igd_our_addr : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_igd_our_addr : Void*
+        addr = @@mb_get_igd_our_addr
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "get_igd_our_addr", 201670096_i64)
+        @@mb_get_igd_our_addr = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_igd_status : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_igd_status : Void*
+        addr = @@mb_set_igd_status
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "set_igd_status", 519504122_i64)
+        @@mb_set_igd_status = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_igd_status : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_igd_status : Void*
+        addr = @@mb_get_igd_status
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UPNPDevice", "get_igd_status", 180887011_i64)
+        @@mb_get_igd_status = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class UPNPDevice < Godot::RefCounted
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -224,10 +510,9 @@ module Godot
       IgdStatusMallocError = 8_i64
       IgdStatusUnknownError = 9_i64
     end
-    @@mb_is_valid_gateway : Void* = Pointer(Void).null
     def is_valid_gateway() : Bool
-      godot_bind(@@mb_is_valid_gateway, "UPNPDevice", "is_valid_gateway", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_valid_gateway, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UPNPDevice.mb_is_valid_gateway
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_valid_gateway`
     def is_valid_gateway?() : Bool
@@ -237,14 +522,11 @@ module Godot
     def valid_gateway?() : Bool
       is_valid_gateway()
     end
-    @@mb_query_external_address : Void* = Pointer(Void).null
     def query_external_address() : String
-      godot_bind(@@mb_query_external_address, "UPNPDevice", "query_external_address", 201670096_i64)
       godot_call_str("query_external_address")
     end
-    @@mb_add_port_mapping : Void* = Pointer(Void).null
     def add_port_mapping(port : Int64, port_internal : Int64 = 0_i64, desc : String = "", proto : String = "UDP", duration : Int64 = 0_i64) : Int64
-      godot_bind(@@mb_add_port_mapping, "UPNPDevice", "add_port_mapping", 818314583_i64)
+      mb = ::Godot::MethodBinds::UPNPDevice.mb_add_port_mapping
       val_0 = port.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = port_internal.to_i64
@@ -256,110 +538,92 @@ module Godot
       val_4 = duration.to_i64
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
-      godot_ptrcall_int(@@mb_add_port_mapping, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_2)
       Bridge.free_string(str_3)
     end
-    @@mb_delete_port_mapping : Void* = Pointer(Void).null
     def delete_port_mapping(port : Int64, proto : String = "UDP") : Int64
-      godot_bind(@@mb_delete_port_mapping, "UPNPDevice", "delete_port_mapping", 3444187325_i64)
+      mb = ::Godot::MethodBinds::UPNPDevice.mb_delete_port_mapping
       val_0 = port.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       str_1 = Bridge.make_string(proto)
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_int(@@mb_delete_port_mapping, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_1)
     end
-    @@mb_set_description_url : Void* = Pointer(Void).null
     def set_description_url(url : String) : Void
-      godot_bind(@@mb_set_description_url, "UPNPDevice", "set_description_url", 83702148_i64)
+      mb = ::Godot::MethodBinds::UPNPDevice.mb_set_description_url
       str_0 = Bridge.make_string(url)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_description_url, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_description_url : Void* = Pointer(Void).null
     def get_description_url() : String
-      godot_bind(@@mb_get_description_url, "UPNPDevice", "get_description_url", 201670096_i64)
       godot_call_str("get_description_url")
     end
-    @@mb_set_service_type : Void* = Pointer(Void).null
     def set_service_type(get_type : String) : Void
-      godot_bind(@@mb_set_service_type, "UPNPDevice", "set_service_type", 83702148_i64)
+      mb = ::Godot::MethodBinds::UPNPDevice.mb_set_service_type
       str_0 = Bridge.make_string(get_type)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_service_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_service_type : Void* = Pointer(Void).null
     def get_service_type() : String
-      godot_bind(@@mb_get_service_type, "UPNPDevice", "get_service_type", 201670096_i64)
       godot_call_str("get_service_type")
     end
-    @@mb_set_igd_control_url : Void* = Pointer(Void).null
     def set_igd_control_url(url : String) : Void
-      godot_bind(@@mb_set_igd_control_url, "UPNPDevice", "set_igd_control_url", 83702148_i64)
+      mb = ::Godot::MethodBinds::UPNPDevice.mb_set_igd_control_url
       str_0 = Bridge.make_string(url)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_igd_control_url, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_igd_control_url : Void* = Pointer(Void).null
     def get_igd_control_url() : String
-      godot_bind(@@mb_get_igd_control_url, "UPNPDevice", "get_igd_control_url", 201670096_i64)
       godot_call_str("get_igd_control_url")
     end
-    @@mb_set_igd_service_type : Void* = Pointer(Void).null
     def set_igd_service_type(get_type : String) : Void
-      godot_bind(@@mb_set_igd_service_type, "UPNPDevice", "set_igd_service_type", 83702148_i64)
+      mb = ::Godot::MethodBinds::UPNPDevice.mb_set_igd_service_type
       str_0 = Bridge.make_string(get_type)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_igd_service_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_igd_service_type : Void* = Pointer(Void).null
     def get_igd_service_type() : String
-      godot_bind(@@mb_get_igd_service_type, "UPNPDevice", "get_igd_service_type", 201670096_i64)
       godot_call_str("get_igd_service_type")
     end
-    @@mb_set_igd_our_addr : Void* = Pointer(Void).null
     def set_igd_our_addr(addr : String) : Void
-      godot_bind(@@mb_set_igd_our_addr, "UPNPDevice", "set_igd_our_addr", 83702148_i64)
+      mb = ::Godot::MethodBinds::UPNPDevice.mb_set_igd_our_addr
       str_0 = Bridge.make_string(addr)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_igd_our_addr, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_igd_our_addr : Void* = Pointer(Void).null
     def get_igd_our_addr() : String
-      godot_bind(@@mb_get_igd_our_addr, "UPNPDevice", "get_igd_our_addr", 201670096_i64)
       godot_call_str("get_igd_our_addr")
     end
-    @@mb_set_igd_status : Void* = Pointer(Void).null
     def set_igd_status(status : IGDStatus | Int) : Void
-      godot_bind(@@mb_set_igd_status, "UPNPDevice", "set_igd_status", 519504122_i64)
+      mb = ::Godot::MethodBinds::UPNPDevice.mb_set_igd_status
       val_0 = status.is_a?(Int) ? status.to_i64 : status.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_igd_status, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_igd_status : Void* = Pointer(Void).null
     def get_igd_status() : IGDStatus
-      godot_bind(@@mb_get_igd_status, "UPNPDevice", "get_igd_status", 180887011_i64)
-      godot_ptrcall_enum(@@mb_get_igd_status, @pointer, Pointer(Pointer(Void)).null, IGDStatus)
+      mb = ::Godot::MethodBinds::UPNPDevice.mb_get_igd_status
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, IGDStatus)
     end
     # Property `description_url` getter
     def description_url
@@ -410,6 +674,217 @@ module Godot
       set_igd_status(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module UndoRedo
+      @@mb_create_action : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_create_action : Void*
+        addr = @@mb_create_action
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "create_action", 3171901514_i64)
+        @@mb_create_action = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_commit_action : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_commit_action : Void*
+        addr = @@mb_commit_action
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "commit_action", 3216645846_i64)
+        @@mb_commit_action = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_committing_action : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_committing_action : Void*
+        addr = @@mb_is_committing_action
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "is_committing_action", 36873697_i64)
+        @@mb_is_committing_action = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_do_method : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_do_method : Void*
+        addr = @@mb_add_do_method
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "add_do_method", 1611583062_i64)
+        @@mb_add_do_method = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_undo_method : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_undo_method : Void*
+        addr = @@mb_add_undo_method
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "add_undo_method", 1611583062_i64)
+        @@mb_add_undo_method = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_do_property : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_do_property : Void*
+        addr = @@mb_add_do_property
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "add_do_property", 1017172818_i64)
+        @@mb_add_do_property = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_undo_property : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_undo_property : Void*
+        addr = @@mb_add_undo_property
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "add_undo_property", 1017172818_i64)
+        @@mb_add_undo_property = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_do_reference : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_do_reference : Void*
+        addr = @@mb_add_do_reference
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "add_do_reference", 3975164845_i64)
+        @@mb_add_do_reference = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_undo_reference : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_undo_reference : Void*
+        addr = @@mb_add_undo_reference
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "add_undo_reference", 3975164845_i64)
+        @@mb_add_undo_reference = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_start_force_keep_in_merge_ends : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_start_force_keep_in_merge_ends : Void*
+        addr = @@mb_start_force_keep_in_merge_ends
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "start_force_keep_in_merge_ends", 3218959716_i64)
+        @@mb_start_force_keep_in_merge_ends = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_end_force_keep_in_merge_ends : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_end_force_keep_in_merge_ends : Void*
+        addr = @@mb_end_force_keep_in_merge_ends
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "end_force_keep_in_merge_ends", 3218959716_i64)
+        @@mb_end_force_keep_in_merge_ends = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_history_count : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_history_count : Void*
+        addr = @@mb_get_history_count
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "get_history_count", 2455072627_i64)
+        @@mb_get_history_count = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_current_action : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_current_action : Void*
+        addr = @@mb_get_current_action
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "get_current_action", 2455072627_i64)
+        @@mb_get_current_action = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_action_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_action_name : Void*
+        addr = @@mb_get_action_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "get_action_name", 990163283_i64)
+        @@mb_get_action_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_clear_history : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_clear_history : Void*
+        addr = @@mb_clear_history
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "clear_history", 3216645846_i64)
+        @@mb_clear_history = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_current_action_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_current_action_name : Void*
+        addr = @@mb_get_current_action_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "get_current_action_name", 201670096_i64)
+        @@mb_get_current_action_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_has_undo : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_has_undo : Void*
+        addr = @@mb_has_undo
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "has_undo", 36873697_i64)
+        @@mb_has_undo = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_has_redo : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_has_redo : Void*
+        addr = @@mb_has_redo
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "has_redo", 36873697_i64)
+        @@mb_has_redo = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_version : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_version : Void*
+        addr = @@mb_get_version
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "get_version", 3905245786_i64)
+        @@mb_get_version = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_max_steps : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_max_steps : Void*
+        addr = @@mb_set_max_steps
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "set_max_steps", 1286410249_i64)
+        @@mb_set_max_steps = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_max_steps : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_max_steps : Void*
+        addr = @@mb_get_max_steps
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "get_max_steps", 3905245786_i64)
+        @@mb_get_max_steps = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_redo : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_redo : Void*
+        addr = @@mb_redo
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "redo", 2240911060_i64)
+        @@mb_redo = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_undo : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_undo : Void*
+        addr = @@mb_undo
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UndoRedo", "undo", 2240911060_i64)
+        @@mb_undo = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class UndoRedo < Godot::Object
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -419,9 +894,8 @@ module Godot
       MergeEnds = 1_i64
       MergeAll = 2_i64
     end
-    @@mb_create_action : Void* = Pointer(Void).null
     def create_action(name : String, merge_mode : MergeMode | Int = 0, backward_undo_ops : Bool = false) : Void
-      godot_bind(@@mb_create_action, "UndoRedo", "create_action", 3171901514_i64)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_create_action
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       val_1 = merge_mode.is_a?(Int) ? merge_mode.to_i64 : merge_mode.value.to_i64
@@ -429,22 +903,20 @@ module Godot
       val_2 = backward_undo_ops
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_void(@@mb_create_action, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_commit_action : Void* = Pointer(Void).null
     def commit_action(execute : Bool = true) : Void
-      godot_bind(@@mb_commit_action, "UndoRedo", "commit_action", 3216645846_i64)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_commit_action
       val_0 = execute
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_commit_action, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_committing_action : Void* = Pointer(Void).null
     def is_committing_action() : Bool
-      godot_bind(@@mb_is_committing_action, "UndoRedo", "is_committing_action", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_committing_action, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_is_committing_action
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_committing_action`
     def is_committing_action?() : Bool
@@ -454,25 +926,22 @@ module Godot
     def committing_action?() : Bool
       is_committing_action()
     end
-    @@mb_add_do_method : Void* = Pointer(Void).null
     def add_do_method(callable : Pointer(Void)) : Void
-      godot_bind(@@mb_add_do_method, "UndoRedo", "add_do_method", 1611583062_i64)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_add_do_method
       val_0 = callable
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_add_do_method, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_add_undo_method : Void* = Pointer(Void).null
     def add_undo_method(callable : Pointer(Void)) : Void
-      godot_bind(@@mb_add_undo_method, "UndoRedo", "add_undo_method", 1611583062_i64)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_add_undo_method
       val_0 = callable
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_add_undo_method, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_add_do_property : Void* = Pointer(Void).null
     def add_do_property(object : Godot::Object?, property : String, value : Pointer(Void)) : Void
-      godot_bind(@@mb_add_do_property, "UndoRedo", "add_do_property", 1017172818_i64)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_add_do_property
       arg_ptr_0 = object ? object.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       sn_1 = Bridge.make_string_name(property)
@@ -480,13 +949,12 @@ module Godot
       val_2 = value
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_void(@@mb_add_do_property, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_1)
     end
-    @@mb_add_undo_property : Void* = Pointer(Void).null
     def add_undo_property(object : Godot::Object?, property : String, value : Pointer(Void)) : Void
-      godot_bind(@@mb_add_undo_property, "UndoRedo", "add_undo_property", 1017172818_i64)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_add_undo_property
       arg_ptr_0 = object ? object.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       sn_1 = Bridge.make_string_name(property)
@@ -494,116 +962,98 @@ module Godot
       val_2 = value
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_void(@@mb_add_undo_property, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_1)
     end
-    @@mb_add_do_reference : Void* = Pointer(Void).null
     def add_do_reference(object : Godot::Object?) : Void
-      godot_bind(@@mb_add_do_reference, "UndoRedo", "add_do_reference", 3975164845_i64)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_add_do_reference
       arg_ptr_0 = object ? object.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_add_do_reference, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_add_undo_reference : Void* = Pointer(Void).null
     def add_undo_reference(object : Godot::Object?) : Void
-      godot_bind(@@mb_add_undo_reference, "UndoRedo", "add_undo_reference", 3975164845_i64)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_add_undo_reference
       arg_ptr_0 = object ? object.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_add_undo_reference, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_start_force_keep_in_merge_ends : Void* = Pointer(Void).null
     def start_force_keep_in_merge_ends() : Void
-      godot_bind(@@mb_start_force_keep_in_merge_ends, "UndoRedo", "start_force_keep_in_merge_ends", 3218959716_i64)
-      godot_ptrcall_void(@@mb_start_force_keep_in_merge_ends, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_start_force_keep_in_merge_ends
+      godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_end_force_keep_in_merge_ends : Void* = Pointer(Void).null
     def end_force_keep_in_merge_ends() : Void
-      godot_bind(@@mb_end_force_keep_in_merge_ends, "UndoRedo", "end_force_keep_in_merge_ends", 3218959716_i64)
-      godot_ptrcall_void(@@mb_end_force_keep_in_merge_ends, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_end_force_keep_in_merge_ends
+      godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_history_count : Void* = Pointer(Void).null
     def get_history_count() : Int64
-      godot_bind(@@mb_get_history_count, "UndoRedo", "get_history_count", 2455072627_i64)
-      godot_ptrcall_int(@@mb_get_history_count, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_get_history_count
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_current_action : Void* = Pointer(Void).null
     def get_current_action() : Int64
-      godot_bind(@@mb_get_current_action, "UndoRedo", "get_current_action", 2455072627_i64)
-      godot_ptrcall_int(@@mb_get_current_action, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_get_current_action
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_action_name : Void* = Pointer(Void).null
     def get_action_name(id : Int64) : String
-      godot_bind(@@mb_get_action_name, "UndoRedo", "get_action_name", 990163283_i64)
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_call_str("get_action_name", id)
     end
-    @@mb_clear_history : Void* = Pointer(Void).null
     def clear_history(increase_version : Bool = true) : Void
-      godot_bind(@@mb_clear_history, "UndoRedo", "clear_history", 3216645846_i64)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_clear_history
       val_0 = increase_version
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_clear_history, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_current_action_name : Void* = Pointer(Void).null
     def get_current_action_name() : String
-      godot_bind(@@mb_get_current_action_name, "UndoRedo", "get_current_action_name", 201670096_i64)
       godot_call_str("get_current_action_name")
     end
-    @@mb_has_undo : Void* = Pointer(Void).null
     def has_undo() : Bool
-      godot_bind(@@mb_has_undo, "UndoRedo", "has_undo", 36873697_i64)
-      godot_ptrcall_bool(@@mb_has_undo, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_has_undo
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `has_undo`
     def has_undo?() : Bool
       has_undo()
     end
-    @@mb_has_redo : Void* = Pointer(Void).null
     def has_redo() : Bool
-      godot_bind(@@mb_has_redo, "UndoRedo", "has_redo", 36873697_i64)
-      godot_ptrcall_bool(@@mb_has_redo, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_has_redo
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `has_redo`
     def has_redo?() : Bool
       has_redo()
     end
-    @@mb_get_version : Void* = Pointer(Void).null
     def get_version() : Int64
-      godot_bind(@@mb_get_version, "UndoRedo", "get_version", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_version, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_get_version
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_max_steps : Void* = Pointer(Void).null
     def set_max_steps(max_steps : Int64) : Void
-      godot_bind(@@mb_set_max_steps, "UndoRedo", "set_max_steps", 1286410249_i64)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_set_max_steps
       val_0 = max_steps.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_max_steps, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_max_steps : Void* = Pointer(Void).null
     def get_max_steps() : Int64
-      godot_bind(@@mb_get_max_steps, "UndoRedo", "get_max_steps", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_max_steps, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_get_max_steps
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_redo : Void* = Pointer(Void).null
     def redo_val() : Bool
-      godot_bind(@@mb_redo, "UndoRedo", "redo", 2240911060_i64)
-      godot_ptrcall_bool(@@mb_redo, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_redo
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `redo_val`
     def redo_val?() : Bool
       redo_val()
     end
-    @@mb_undo : Void* = Pointer(Void).null
     def undo() : Bool
-      godot_bind(@@mb_undo, "UndoRedo", "undo", 2240911060_i64)
-      godot_ptrcall_bool(@@mb_undo, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::UndoRedo.mb_undo
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `undo`
     def undo?() : Bool
@@ -619,24 +1069,38 @@ module Godot
     end
     godot_signal version_changed
   end
+  module MethodBinds
+    module UniformSetCacheRD
+      @@mb_get_cache : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_cache : Void*
+        addr = @@mb_get_cache
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("UniformSetCacheRD", "get_cache", 658571723_i64)
+        @@mb_get_cache = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class UniformSetCacheRD < Godot::Object
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_get_cache : Void* = Pointer(Void).null
-    def self.get_cache(shader : Int64, set : Int64, uniforms : Pointer(Void)) : Int64
-      godot_bind(@@mb_get_cache, "UniformSetCacheRD", "get_cache", 658571723_i64)
+    def self.get_cache(shader : Int64, set : Int64, uniforms : Enumerable(Godot::RDUniform)) : Int64
+      mb = ::Godot::MethodBinds::UniformSetCacheRD.mb_get_cache
       val_0 = shader
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = set.to_i64
       arg_1 = pointerof(val_1).as(Void*)
-      val_2 = uniforms
-      arg_2 = pointerof(val_2).as(Void*)
+      arr_2 = Bridge.make_godot_array(uniforms, 24, "RDUniform")
+      arg_2 = arr_2
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_int(@@mb_get_cache, Pointer(Void).null, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, Pointer(Void).null, args.to_unsafe.as(Void**))
+    ensure
+      Bridge.free_godot_container(28, arr_2)
     end
     # Instance convenience delegator for static method `get_cache`
-    def get_cache(shader : Int64, set : Int64, uniforms : Pointer(Void)) : Int64
+    def get_cache(shader : Int64, set : Int64, uniforms : Enumerable(Godot::RDUniform)) : Int64
       self.class.get_cache(shader, set, uniforms)
     end
   end
@@ -665,48 +1129,100 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VehicleBody3D
+      @@mb_set_engine_force : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_engine_force : Void*
+        addr = @@mb_set_engine_force
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleBody3D", "set_engine_force", 373806689_i64)
+        @@mb_set_engine_force = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_engine_force : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_engine_force : Void*
+        addr = @@mb_get_engine_force
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleBody3D", "get_engine_force", 1740695150_i64)
+        @@mb_get_engine_force = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_brake : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_brake : Void*
+        addr = @@mb_set_brake
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleBody3D", "set_brake", 373806689_i64)
+        @@mb_set_brake = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_brake : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_brake : Void*
+        addr = @@mb_get_brake
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleBody3D", "get_brake", 1740695150_i64)
+        @@mb_get_brake = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_steering : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_steering : Void*
+        addr = @@mb_set_steering
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleBody3D", "set_steering", 373806689_i64)
+        @@mb_set_steering = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_steering : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_steering : Void*
+        addr = @@mb_get_steering
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleBody3D", "get_steering", 1740695150_i64)
+        @@mb_get_steering = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VehicleBody3D < Godot::RigidBody3D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_engine_force : Void* = Pointer(Void).null
     def set_engine_force(engine_force : Float64) : Void
-      godot_bind(@@mb_set_engine_force, "VehicleBody3D", "set_engine_force", 373806689_i64)
+      mb = ::Godot::MethodBinds::VehicleBody3D.mb_set_engine_force
       val_0 = engine_force.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_engine_force, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_engine_force : Void* = Pointer(Void).null
     def get_engine_force() : Float64
-      godot_bind(@@mb_get_engine_force, "VehicleBody3D", "get_engine_force", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_engine_force, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleBody3D.mb_get_engine_force
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_brake : Void* = Pointer(Void).null
     def set_brake(brake : Float64) : Void
-      godot_bind(@@mb_set_brake, "VehicleBody3D", "set_brake", 373806689_i64)
+      mb = ::Godot::MethodBinds::VehicleBody3D.mb_set_brake
       val_0 = brake.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_brake, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_brake : Void* = Pointer(Void).null
     def get_brake() : Float64
-      godot_bind(@@mb_get_brake, "VehicleBody3D", "get_brake", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_brake, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleBody3D.mb_get_brake
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_steering : Void* = Pointer(Void).null
     def set_steering(steering : Float64) : Void
-      godot_bind(@@mb_set_steering, "VehicleBody3D", "set_steering", 373806689_i64)
+      mb = ::Godot::MethodBinds::VehicleBody3D.mb_set_steering
       val_0 = steering.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_steering, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_steering : Void* = Pointer(Void).null
     def get_steering() : Float64
-      godot_bind(@@mb_get_steering, "VehicleBody3D", "get_steering", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_steering, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleBody3D.mb_get_steering
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `engine_force` getter
     def engine_force
@@ -733,113 +1249,407 @@ module Godot
       set_steering(val.to_f64)
     end
   end
+  module MethodBinds
+    module VehicleWheel3D
+      @@mb_set_radius : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_radius : Void*
+        addr = @@mb_set_radius
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "set_radius", 373806689_i64)
+        @@mb_set_radius = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_radius : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_radius : Void*
+        addr = @@mb_get_radius
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_radius", 1740695150_i64)
+        @@mb_get_radius = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_suspension_rest_length : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_suspension_rest_length : Void*
+        addr = @@mb_set_suspension_rest_length
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "set_suspension_rest_length", 373806689_i64)
+        @@mb_set_suspension_rest_length = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_suspension_rest_length : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_suspension_rest_length : Void*
+        addr = @@mb_get_suspension_rest_length
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_suspension_rest_length", 1740695150_i64)
+        @@mb_get_suspension_rest_length = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_suspension_travel : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_suspension_travel : Void*
+        addr = @@mb_set_suspension_travel
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "set_suspension_travel", 373806689_i64)
+        @@mb_set_suspension_travel = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_suspension_travel : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_suspension_travel : Void*
+        addr = @@mb_get_suspension_travel
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_suspension_travel", 1740695150_i64)
+        @@mb_get_suspension_travel = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_suspension_stiffness : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_suspension_stiffness : Void*
+        addr = @@mb_set_suspension_stiffness
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "set_suspension_stiffness", 373806689_i64)
+        @@mb_set_suspension_stiffness = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_suspension_stiffness : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_suspension_stiffness : Void*
+        addr = @@mb_get_suspension_stiffness
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_suspension_stiffness", 1740695150_i64)
+        @@mb_get_suspension_stiffness = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_suspension_max_force : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_suspension_max_force : Void*
+        addr = @@mb_set_suspension_max_force
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "set_suspension_max_force", 373806689_i64)
+        @@mb_set_suspension_max_force = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_suspension_max_force : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_suspension_max_force : Void*
+        addr = @@mb_get_suspension_max_force
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_suspension_max_force", 1740695150_i64)
+        @@mb_get_suspension_max_force = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_damping_compression : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_damping_compression : Void*
+        addr = @@mb_set_damping_compression
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "set_damping_compression", 373806689_i64)
+        @@mb_set_damping_compression = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_damping_compression : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_damping_compression : Void*
+        addr = @@mb_get_damping_compression
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_damping_compression", 1740695150_i64)
+        @@mb_get_damping_compression = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_damping_relaxation : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_damping_relaxation : Void*
+        addr = @@mb_set_damping_relaxation
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "set_damping_relaxation", 373806689_i64)
+        @@mb_set_damping_relaxation = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_damping_relaxation : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_damping_relaxation : Void*
+        addr = @@mb_get_damping_relaxation
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_damping_relaxation", 1740695150_i64)
+        @@mb_get_damping_relaxation = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_use_as_traction : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_use_as_traction : Void*
+        addr = @@mb_set_use_as_traction
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "set_use_as_traction", 2586408642_i64)
+        @@mb_set_use_as_traction = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_used_as_traction : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_used_as_traction : Void*
+        addr = @@mb_is_used_as_traction
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "is_used_as_traction", 36873697_i64)
+        @@mb_is_used_as_traction = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_use_as_steering : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_use_as_steering : Void*
+        addr = @@mb_set_use_as_steering
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "set_use_as_steering", 2586408642_i64)
+        @@mb_set_use_as_steering = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_used_as_steering : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_used_as_steering : Void*
+        addr = @@mb_is_used_as_steering
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "is_used_as_steering", 36873697_i64)
+        @@mb_is_used_as_steering = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_friction_slip : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_friction_slip : Void*
+        addr = @@mb_set_friction_slip
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "set_friction_slip", 373806689_i64)
+        @@mb_set_friction_slip = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_friction_slip : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_friction_slip : Void*
+        addr = @@mb_get_friction_slip
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_friction_slip", 1740695150_i64)
+        @@mb_get_friction_slip = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_in_contact : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_in_contact : Void*
+        addr = @@mb_is_in_contact
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "is_in_contact", 36873697_i64)
+        @@mb_is_in_contact = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_contact_body : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_contact_body : Void*
+        addr = @@mb_get_contact_body
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_contact_body", 151077316_i64)
+        @@mb_get_contact_body = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_contact_point : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_contact_point : Void*
+        addr = @@mb_get_contact_point
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_contact_point", 3360562783_i64)
+        @@mb_get_contact_point = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_contact_normal : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_contact_normal : Void*
+        addr = @@mb_get_contact_normal
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_contact_normal", 3360562783_i64)
+        @@mb_get_contact_normal = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_roll_influence : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_roll_influence : Void*
+        addr = @@mb_set_roll_influence
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "set_roll_influence", 373806689_i64)
+        @@mb_set_roll_influence = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_roll_influence : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_roll_influence : Void*
+        addr = @@mb_get_roll_influence
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_roll_influence", 1740695150_i64)
+        @@mb_get_roll_influence = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_skidinfo : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_skidinfo : Void*
+        addr = @@mb_get_skidinfo
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_skidinfo", 1740695150_i64)
+        @@mb_get_skidinfo = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_rpm : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_rpm : Void*
+        addr = @@mb_get_rpm
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_rpm", 1740695150_i64)
+        @@mb_get_rpm = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_engine_force : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_engine_force : Void*
+        addr = @@mb_set_engine_force
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "set_engine_force", 373806689_i64)
+        @@mb_set_engine_force = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_engine_force : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_engine_force : Void*
+        addr = @@mb_get_engine_force
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_engine_force", 1740695150_i64)
+        @@mb_get_engine_force = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_brake : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_brake : Void*
+        addr = @@mb_set_brake
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "set_brake", 373806689_i64)
+        @@mb_set_brake = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_brake : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_brake : Void*
+        addr = @@mb_get_brake
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_brake", 1740695150_i64)
+        @@mb_get_brake = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_steering : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_steering : Void*
+        addr = @@mb_set_steering
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "set_steering", 373806689_i64)
+        @@mb_set_steering = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_steering : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_steering : Void*
+        addr = @@mb_get_steering
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VehicleWheel3D", "get_steering", 1740695150_i64)
+        @@mb_get_steering = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VehicleWheel3D < Godot::Node3D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_radius : Void* = Pointer(Void).null
     def set_radius(length : Float64) : Void
-      godot_bind(@@mb_set_radius, "VehicleWheel3D", "set_radius", 373806689_i64)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_set_radius
       val_0 = length.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_radius, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_radius : Void* = Pointer(Void).null
     def get_radius() : Float64
-      godot_bind(@@mb_get_radius, "VehicleWheel3D", "get_radius", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_radius, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_radius
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_suspension_rest_length : Void* = Pointer(Void).null
     def set_suspension_rest_length(length : Float64) : Void
-      godot_bind(@@mb_set_suspension_rest_length, "VehicleWheel3D", "set_suspension_rest_length", 373806689_i64)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_set_suspension_rest_length
       val_0 = length.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_suspension_rest_length, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_suspension_rest_length : Void* = Pointer(Void).null
     def get_suspension_rest_length() : Float64
-      godot_bind(@@mb_get_suspension_rest_length, "VehicleWheel3D", "get_suspension_rest_length", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_suspension_rest_length, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_suspension_rest_length
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_suspension_travel : Void* = Pointer(Void).null
     def set_suspension_travel(length : Float64) : Void
-      godot_bind(@@mb_set_suspension_travel, "VehicleWheel3D", "set_suspension_travel", 373806689_i64)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_set_suspension_travel
       val_0 = length.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_suspension_travel, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_suspension_travel : Void* = Pointer(Void).null
     def get_suspension_travel() : Float64
-      godot_bind(@@mb_get_suspension_travel, "VehicleWheel3D", "get_suspension_travel", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_suspension_travel, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_suspension_travel
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_suspension_stiffness : Void* = Pointer(Void).null
     def set_suspension_stiffness(length : Float64) : Void
-      godot_bind(@@mb_set_suspension_stiffness, "VehicleWheel3D", "set_suspension_stiffness", 373806689_i64)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_set_suspension_stiffness
       val_0 = length.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_suspension_stiffness, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_suspension_stiffness : Void* = Pointer(Void).null
     def get_suspension_stiffness() : Float64
-      godot_bind(@@mb_get_suspension_stiffness, "VehicleWheel3D", "get_suspension_stiffness", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_suspension_stiffness, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_suspension_stiffness
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_suspension_max_force : Void* = Pointer(Void).null
     def set_suspension_max_force(length : Float64) : Void
-      godot_bind(@@mb_set_suspension_max_force, "VehicleWheel3D", "set_suspension_max_force", 373806689_i64)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_set_suspension_max_force
       val_0 = length.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_suspension_max_force, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_suspension_max_force : Void* = Pointer(Void).null
     def get_suspension_max_force() : Float64
-      godot_bind(@@mb_get_suspension_max_force, "VehicleWheel3D", "get_suspension_max_force", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_suspension_max_force, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_suspension_max_force
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_damping_compression : Void* = Pointer(Void).null
     def set_damping_compression(length : Float64) : Void
-      godot_bind(@@mb_set_damping_compression, "VehicleWheel3D", "set_damping_compression", 373806689_i64)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_set_damping_compression
       val_0 = length.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_damping_compression, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_damping_compression : Void* = Pointer(Void).null
     def get_damping_compression() : Float64
-      godot_bind(@@mb_get_damping_compression, "VehicleWheel3D", "get_damping_compression", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_damping_compression, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_damping_compression
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_damping_relaxation : Void* = Pointer(Void).null
     def set_damping_relaxation(length : Float64) : Void
-      godot_bind(@@mb_set_damping_relaxation, "VehicleWheel3D", "set_damping_relaxation", 373806689_i64)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_set_damping_relaxation
       val_0 = length.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_damping_relaxation, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_damping_relaxation : Void* = Pointer(Void).null
     def get_damping_relaxation() : Float64
-      godot_bind(@@mb_get_damping_relaxation, "VehicleWheel3D", "get_damping_relaxation", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_damping_relaxation, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_damping_relaxation
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_use_as_traction : Void* = Pointer(Void).null
     def set_use_as_traction(enable : Bool) : Void
-      godot_bind(@@mb_set_use_as_traction, "VehicleWheel3D", "set_use_as_traction", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_set_use_as_traction
       val_0 = enable
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_use_as_traction, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_used_as_traction : Void* = Pointer(Void).null
     def is_used_as_traction() : Bool
-      godot_bind(@@mb_is_used_as_traction, "VehicleWheel3D", "is_used_as_traction", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_used_as_traction, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_is_used_as_traction
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_used_as_traction`
     def is_used_as_traction?() : Bool
@@ -849,18 +1659,16 @@ module Godot
     def used_as_traction?() : Bool
       is_used_as_traction()
     end
-    @@mb_set_use_as_steering : Void* = Pointer(Void).null
     def set_use_as_steering(enable : Bool) : Void
-      godot_bind(@@mb_set_use_as_steering, "VehicleWheel3D", "set_use_as_steering", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_set_use_as_steering
       val_0 = enable
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_use_as_steering, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_used_as_steering : Void* = Pointer(Void).null
     def is_used_as_steering() : Bool
-      godot_bind(@@mb_is_used_as_steering, "VehicleWheel3D", "is_used_as_steering", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_used_as_steering, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_is_used_as_steering
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_used_as_steering`
     def is_used_as_steering?() : Bool
@@ -870,23 +1678,20 @@ module Godot
     def used_as_steering?() : Bool
       is_used_as_steering()
     end
-    @@mb_set_friction_slip : Void* = Pointer(Void).null
     def set_friction_slip(length : Float64) : Void
-      godot_bind(@@mb_set_friction_slip, "VehicleWheel3D", "set_friction_slip", 373806689_i64)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_set_friction_slip
       val_0 = length.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_friction_slip, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_friction_slip : Void* = Pointer(Void).null
     def get_friction_slip() : Float64
-      godot_bind(@@mb_get_friction_slip, "VehicleWheel3D", "get_friction_slip", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_friction_slip, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_friction_slip
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_is_in_contact : Void* = Pointer(Void).null
     def is_in_contact() : Bool
-      godot_bind(@@mb_is_in_contact, "VehicleWheel3D", "is_in_contact", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_in_contact, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_is_in_contact
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_in_contact`
     def is_in_contact?() : Bool
@@ -896,82 +1701,69 @@ module Godot
     def in_contact?() : Bool
       is_in_contact()
     end
-    @@mb_get_contact_body : Void* = Pointer(Void).null
     def get_contact_body() : Node3D
-      godot_bind(@@mb_get_contact_body, "VehicleWheel3D", "get_contact_body", 151077316_i64)
-      godot_ptrcall_obj(@@mb_get_contact_body, @pointer, Pointer(Pointer(Void)).null, Node3D)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_contact_body
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Node3D)
     end
-    @@mb_get_contact_point : Void* = Pointer(Void).null
     def get_contact_point() : Vector3
-      godot_bind(@@mb_get_contact_point, "VehicleWheel3D", "get_contact_point", 3360562783_i64)
-      godot_ptrcall_val(@@mb_get_contact_point, @pointer, Pointer(Pointer(Void)).null, Vector3)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_contact_point
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector3)
     end
-    @@mb_get_contact_normal : Void* = Pointer(Void).null
     def get_contact_normal() : Vector3
-      godot_bind(@@mb_get_contact_normal, "VehicleWheel3D", "get_contact_normal", 3360562783_i64)
-      godot_ptrcall_val(@@mb_get_contact_normal, @pointer, Pointer(Pointer(Void)).null, Vector3)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_contact_normal
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector3)
     end
-    @@mb_set_roll_influence : Void* = Pointer(Void).null
     def set_roll_influence(roll_influence : Float64) : Void
-      godot_bind(@@mb_set_roll_influence, "VehicleWheel3D", "set_roll_influence", 373806689_i64)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_set_roll_influence
       val_0 = roll_influence.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_roll_influence, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_roll_influence : Void* = Pointer(Void).null
     def get_roll_influence() : Float64
-      godot_bind(@@mb_get_roll_influence, "VehicleWheel3D", "get_roll_influence", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_roll_influence, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_roll_influence
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_skidinfo : Void* = Pointer(Void).null
     def get_skidinfo() : Float64
-      godot_bind(@@mb_get_skidinfo, "VehicleWheel3D", "get_skidinfo", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_skidinfo, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_skidinfo
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_rpm : Void* = Pointer(Void).null
     def get_rpm() : Float64
-      godot_bind(@@mb_get_rpm, "VehicleWheel3D", "get_rpm", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_rpm, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_rpm
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_engine_force : Void* = Pointer(Void).null
     def set_engine_force(engine_force : Float64) : Void
-      godot_bind(@@mb_set_engine_force, "VehicleWheel3D", "set_engine_force", 373806689_i64)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_set_engine_force
       val_0 = engine_force.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_engine_force, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_engine_force : Void* = Pointer(Void).null
     def get_engine_force() : Float64
-      godot_bind(@@mb_get_engine_force, "VehicleWheel3D", "get_engine_force", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_engine_force, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_engine_force
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_brake : Void* = Pointer(Void).null
     def set_brake(brake : Float64) : Void
-      godot_bind(@@mb_set_brake, "VehicleWheel3D", "set_brake", 373806689_i64)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_set_brake
       val_0 = brake.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_brake, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_brake : Void* = Pointer(Void).null
     def get_brake() : Float64
-      godot_bind(@@mb_get_brake, "VehicleWheel3D", "get_brake", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_brake, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_brake
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_steering : Void* = Pointer(Void).null
     def set_steering(steering : Float64) : Void
-      godot_bind(@@mb_set_steering, "VehicleWheel3D", "set_steering", 373806689_i64)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_set_steering
       val_0 = steering.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_steering, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_steering : Void* = Pointer(Void).null
     def get_steering() : Float64
-      godot_bind(@@mb_get_steering, "VehicleWheel3D", "get_steering", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_steering, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VehicleWheel3D.mb_get_steering
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `engine_force` getter
     def engine_force
@@ -1092,23 +1884,42 @@ module Godot
       set_damping_relaxation(val.to_f64)
     end
   end
+  module MethodBinds
+    module VideoStream
+      @@mb_set_file : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_file : Void*
+        addr = @@mb_set_file
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStream", "set_file", 83702148_i64)
+        @@mb_set_file = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_file : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_file : Void*
+        addr = @@mb_get_file
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStream", "get_file", 2841200299_i64)
+        @@mb_get_file = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VideoStream < Godot::Resource
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_file : Void* = Pointer(Void).null
     def set_file(file : String) : Void
-      godot_bind(@@mb_set_file, "VideoStream", "set_file", 83702148_i64)
+      mb = ::Godot::MethodBinds::VideoStream.mb_set_file
       str_0 = Bridge.make_string(file)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_file, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_file : Void* = Pointer(Void).null
     def get_file() : String
-      godot_bind(@@mb_get_file, "VideoStream", "get_file", 2841200299_i64)
       godot_call_str("get_file")
     end
     # Property `file` getter
@@ -1120,54 +1931,337 @@ module Godot
       set_file(val)
     end
   end
+  module MethodBinds
+    module VideoStreamPlayback
+      @@mb_mix_audio : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_mix_audio : Void*
+        addr = @@mb_mix_audio
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayback", "mix_audio", 93876830_i64)
+        @@mb_mix_audio = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VideoStreamPlayback < Godot::Resource
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_mix_audio : Void* = Pointer(Void).null
-    def mix_audio(num_frames : Int64, buffer : Pointer(Void), offset : Int64 = 0_i64) : Int64
-      godot_bind(@@mb_mix_audio, "VideoStreamPlayback", "mix_audio", 93876830_i64)
+    def mix_audio(num_frames : Int64, buffer : Godot::PackedFloat32Array | ::Array(Float32) = Godot::PackedFloat32Array.new, offset : Int64 = 0_i64) : Int64
+      mb = ::Godot::MethodBinds::VideoStreamPlayback.mb_mix_audio
       val_0 = num_frames.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      val_1 = buffer
-      arg_1 = pointerof(val_1).as(Void*)
+      pba_1 = Bridge.make_packed_array(32, buffer)
+      arg_1 = pba_1
       val_2 = offset.to_i64
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_int(@@mb_mix_audio, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
+    ensure
+      Bridge.free_godot_container(32, pba_1)
+    end
+  end
+  module MethodBinds
+    module VideoStreamPlayer
+      @@mb_set_stream : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_stream : Void*
+        addr = @@mb_set_stream
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "set_stream", 2317102564_i64)
+        @@mb_set_stream = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_stream : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_stream : Void*
+        addr = @@mb_get_stream
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "get_stream", 438621487_i64)
+        @@mb_get_stream = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_play : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_play : Void*
+        addr = @@mb_play
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "play", 3218959716_i64)
+        @@mb_play = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_stop : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_stop : Void*
+        addr = @@mb_stop
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "stop", 3218959716_i64)
+        @@mb_stop = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_playing : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_playing : Void*
+        addr = @@mb_is_playing
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "is_playing", 36873697_i64)
+        @@mb_is_playing = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_paused : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_paused : Void*
+        addr = @@mb_set_paused
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "set_paused", 2586408642_i64)
+        @@mb_set_paused = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_paused : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_paused : Void*
+        addr = @@mb_is_paused
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "is_paused", 36873697_i64)
+        @@mb_is_paused = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_loop : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_loop : Void*
+        addr = @@mb_set_loop
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "set_loop", 2586408642_i64)
+        @@mb_set_loop = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_has_loop : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_has_loop : Void*
+        addr = @@mb_has_loop
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "has_loop", 36873697_i64)
+        @@mb_has_loop = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_volume : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_volume : Void*
+        addr = @@mb_set_volume
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "set_volume", 373806689_i64)
+        @@mb_set_volume = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_volume : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_volume : Void*
+        addr = @@mb_get_volume
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "get_volume", 1740695150_i64)
+        @@mb_get_volume = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_volume_db : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_volume_db : Void*
+        addr = @@mb_set_volume_db
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "set_volume_db", 373806689_i64)
+        @@mb_set_volume_db = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_volume_db : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_volume_db : Void*
+        addr = @@mb_get_volume_db
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "get_volume_db", 1740695150_i64)
+        @@mb_get_volume_db = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_speed_scale : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_speed_scale : Void*
+        addr = @@mb_set_speed_scale
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "set_speed_scale", 373806689_i64)
+        @@mb_set_speed_scale = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_speed_scale : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_speed_scale : Void*
+        addr = @@mb_get_speed_scale
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "get_speed_scale", 1740695150_i64)
+        @@mb_get_speed_scale = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_audio_track : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_audio_track : Void*
+        addr = @@mb_set_audio_track
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "set_audio_track", 1286410249_i64)
+        @@mb_set_audio_track = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_audio_track : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_audio_track : Void*
+        addr = @@mb_get_audio_track
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "get_audio_track", 3905245786_i64)
+        @@mb_get_audio_track = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_stream_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_stream_name : Void*
+        addr = @@mb_get_stream_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "get_stream_name", 201670096_i64)
+        @@mb_get_stream_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_stream_length : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_stream_length : Void*
+        addr = @@mb_get_stream_length
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "get_stream_length", 1740695150_i64)
+        @@mb_get_stream_length = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_stream_position : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_stream_position : Void*
+        addr = @@mb_set_stream_position
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "set_stream_position", 373806689_i64)
+        @@mb_set_stream_position = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_stream_position : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_stream_position : Void*
+        addr = @@mb_get_stream_position
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "get_stream_position", 1740695150_i64)
+        @@mb_get_stream_position = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_autoplay : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_autoplay : Void*
+        addr = @@mb_set_autoplay
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "set_autoplay", 2586408642_i64)
+        @@mb_set_autoplay = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_has_autoplay : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_has_autoplay : Void*
+        addr = @@mb_has_autoplay
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "has_autoplay", 36873697_i64)
+        @@mb_has_autoplay = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_expand : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_expand : Void*
+        addr = @@mb_set_expand
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "set_expand", 2586408642_i64)
+        @@mb_set_expand = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_has_expand : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_has_expand : Void*
+        addr = @@mb_has_expand
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "has_expand", 36873697_i64)
+        @@mb_has_expand = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_buffering_msec : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_buffering_msec : Void*
+        addr = @@mb_set_buffering_msec
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "set_buffering_msec", 1286410249_i64)
+        @@mb_set_buffering_msec = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_buffering_msec : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_buffering_msec : Void*
+        addr = @@mb_get_buffering_msec
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "get_buffering_msec", 3905245786_i64)
+        @@mb_get_buffering_msec = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_bus : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_bus : Void*
+        addr = @@mb_set_bus
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "set_bus", 3304788590_i64)
+        @@mb_set_bus = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_bus : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_bus : Void*
+        addr = @@mb_get_bus
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "get_bus", 2002593661_i64)
+        @@mb_get_bus = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_video_texture : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_video_texture : Void*
+        addr = @@mb_get_video_texture
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VideoStreamPlayer", "get_video_texture", 3635182373_i64)
+        @@mb_get_video_texture = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VideoStreamPlayer < Godot::Control
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_stream : Void* = Pointer(Void).null
     def set_stream(stream : VideoStream?) : Void
-      godot_bind(@@mb_set_stream, "VideoStreamPlayer", "set_stream", 2317102564_i64)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_set_stream
       arg_ptr_0 = stream ? stream.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_stream, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_stream : Void* = Pointer(Void).null
     def get_stream() : VideoStream
-      godot_bind(@@mb_get_stream, "VideoStreamPlayer", "get_stream", 438621487_i64)
-      godot_ptrcall_obj(@@mb_get_stream, @pointer, Pointer(Pointer(Void)).null, VideoStream)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_get_stream
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, VideoStream)
     end
-    @@mb_play : Void* = Pointer(Void).null
     def play() : Void
-      godot_bind(@@mb_play, "VideoStreamPlayer", "play", 3218959716_i64)
-      godot_ptrcall_void(@@mb_play, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_play
+      godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_stop : Void* = Pointer(Void).null
     def stop() : Void
-      godot_bind(@@mb_stop, "VideoStreamPlayer", "stop", 3218959716_i64)
-      godot_ptrcall_void(@@mb_stop, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_stop
+      godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_is_playing : Void* = Pointer(Void).null
     def is_playing() : Bool
-      godot_bind(@@mb_is_playing, "VideoStreamPlayer", "is_playing", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_playing, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_is_playing
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_playing`
     def is_playing?() : Bool
@@ -1177,18 +2271,16 @@ module Godot
     def playing?() : Bool
       is_playing()
     end
-    @@mb_set_paused : Void* = Pointer(Void).null
     def set_paused(paused : Bool) : Void
-      godot_bind(@@mb_set_paused, "VideoStreamPlayer", "set_paused", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_set_paused
       val_0 = paused
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_paused, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_paused : Void* = Pointer(Void).null
     def is_paused() : Bool
-      godot_bind(@@mb_is_paused, "VideoStreamPlayer", "is_paused", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_paused, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_is_paused
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_paused`
     def is_paused?() : Bool
@@ -1198,164 +2290,139 @@ module Godot
     def paused?() : Bool
       is_paused()
     end
-    @@mb_set_loop : Void* = Pointer(Void).null
     def set_loop(loop : Bool) : Void
-      godot_bind(@@mb_set_loop, "VideoStreamPlayer", "set_loop", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_set_loop
       val_0 = loop
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_loop, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_has_loop : Void* = Pointer(Void).null
     def has_loop() : Bool
-      godot_bind(@@mb_has_loop, "VideoStreamPlayer", "has_loop", 36873697_i64)
-      godot_ptrcall_bool(@@mb_has_loop, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_has_loop
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `has_loop`
     def has_loop?() : Bool
       has_loop()
     end
-    @@mb_set_volume : Void* = Pointer(Void).null
     def set_volume(volume : Float64) : Void
-      godot_bind(@@mb_set_volume, "VideoStreamPlayer", "set_volume", 373806689_i64)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_set_volume
       val_0 = volume.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_volume, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_volume : Void* = Pointer(Void).null
     def get_volume() : Float64
-      godot_bind(@@mb_get_volume, "VideoStreamPlayer", "get_volume", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_volume, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_get_volume
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_volume_db : Void* = Pointer(Void).null
     def set_volume_db(db : Float64) : Void
-      godot_bind(@@mb_set_volume_db, "VideoStreamPlayer", "set_volume_db", 373806689_i64)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_set_volume_db
       val_0 = db.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_volume_db, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_volume_db : Void* = Pointer(Void).null
     def get_volume_db() : Float64
-      godot_bind(@@mb_get_volume_db, "VideoStreamPlayer", "get_volume_db", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_volume_db, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_get_volume_db
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_speed_scale : Void* = Pointer(Void).null
     def set_speed_scale(speed_scale : Float64) : Void
-      godot_bind(@@mb_set_speed_scale, "VideoStreamPlayer", "set_speed_scale", 373806689_i64)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_set_speed_scale
       val_0 = speed_scale.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_speed_scale, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_speed_scale : Void* = Pointer(Void).null
     def get_speed_scale() : Float64
-      godot_bind(@@mb_get_speed_scale, "VideoStreamPlayer", "get_speed_scale", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_speed_scale, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_get_speed_scale
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_audio_track : Void* = Pointer(Void).null
     def set_audio_track(track : Int64) : Void
-      godot_bind(@@mb_set_audio_track, "VideoStreamPlayer", "set_audio_track", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_set_audio_track
       val_0 = track.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_audio_track, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_audio_track : Void* = Pointer(Void).null
     def get_audio_track() : Int64
-      godot_bind(@@mb_get_audio_track, "VideoStreamPlayer", "get_audio_track", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_audio_track, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_get_audio_track
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_stream_name : Void* = Pointer(Void).null
     def get_stream_name() : String
-      godot_bind(@@mb_get_stream_name, "VideoStreamPlayer", "get_stream_name", 201670096_i64)
       godot_call_str("get_stream_name")
     end
-    @@mb_get_stream_length : Void* = Pointer(Void).null
     def get_stream_length() : Float64
-      godot_bind(@@mb_get_stream_length, "VideoStreamPlayer", "get_stream_length", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_stream_length, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_get_stream_length
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_stream_position : Void* = Pointer(Void).null
     def set_stream_position(position : Float64) : Void
-      godot_bind(@@mb_set_stream_position, "VideoStreamPlayer", "set_stream_position", 373806689_i64)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_set_stream_position
       val_0 = position.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_stream_position, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_stream_position : Void* = Pointer(Void).null
     def get_stream_position() : Float64
-      godot_bind(@@mb_get_stream_position, "VideoStreamPlayer", "get_stream_position", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_stream_position, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_get_stream_position
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_autoplay : Void* = Pointer(Void).null
     def set_autoplay(enabled : Bool) : Void
-      godot_bind(@@mb_set_autoplay, "VideoStreamPlayer", "set_autoplay", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_set_autoplay
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_autoplay, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_has_autoplay : Void* = Pointer(Void).null
     def has_autoplay() : Bool
-      godot_bind(@@mb_has_autoplay, "VideoStreamPlayer", "has_autoplay", 36873697_i64)
-      godot_ptrcall_bool(@@mb_has_autoplay, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_has_autoplay
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `has_autoplay`
     def has_autoplay?() : Bool
       has_autoplay()
     end
-    @@mb_set_expand : Void* = Pointer(Void).null
     def set_expand(enable : Bool) : Void
-      godot_bind(@@mb_set_expand, "VideoStreamPlayer", "set_expand", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_set_expand
       val_0 = enable
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_expand, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_has_expand : Void* = Pointer(Void).null
     def has_expand() : Bool
-      godot_bind(@@mb_has_expand, "VideoStreamPlayer", "has_expand", 36873697_i64)
-      godot_ptrcall_bool(@@mb_has_expand, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_has_expand
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `has_expand`
     def has_expand?() : Bool
       has_expand()
     end
-    @@mb_set_buffering_msec : Void* = Pointer(Void).null
     def set_buffering_msec(msec : Int64) : Void
-      godot_bind(@@mb_set_buffering_msec, "VideoStreamPlayer", "set_buffering_msec", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_set_buffering_msec
       val_0 = msec.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_buffering_msec, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_buffering_msec : Void* = Pointer(Void).null
     def get_buffering_msec() : Int64
-      godot_bind(@@mb_get_buffering_msec, "VideoStreamPlayer", "get_buffering_msec", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_buffering_msec, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_get_buffering_msec
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_bus : Void* = Pointer(Void).null
     def set_bus(bus : String) : Void
-      godot_bind(@@mb_set_bus, "VideoStreamPlayer", "set_bus", 3304788590_i64)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_set_bus
       sn_0 = Bridge.make_string_name(bus)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_bus, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_0)
     end
-    @@mb_get_bus : Void* = Pointer(Void).null
     def get_bus() : String
-      godot_bind(@@mb_get_bus, "VideoStreamPlayer", "get_bus", 2002593661_i64)
       godot_call_str("get_bus")
     end
-    @@mb_get_video_texture : Void* = Pointer(Void).null
     def get_video_texture() : Texture2D
-      godot_bind(@@mb_get_video_texture, "VideoStreamPlayer", "get_video_texture", 3635182373_i64)
-      godot_ptrcall_obj(@@mb_get_video_texture, @pointer, Pointer(Pointer(Void)).null, Texture2D)
+      mb = ::Godot::MethodBinds::VideoStreamPlayer.mb_get_video_texture
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
     end
     # Property `audio_track` getter
     def audio_track
@@ -1469,23 +2536,42 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module ViewportTexture
+      @@mb_set_viewport_path_in_scene : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_viewport_path_in_scene : Void*
+        addr = @@mb_set_viewport_path_in_scene
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ViewportTexture", "set_viewport_path_in_scene", 1348162250_i64)
+        @@mb_set_viewport_path_in_scene = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_viewport_path_in_scene : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_viewport_path_in_scene : Void*
+        addr = @@mb_get_viewport_path_in_scene
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ViewportTexture", "get_viewport_path_in_scene", 4075236667_i64)
+        @@mb_get_viewport_path_in_scene = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class ViewportTexture < Godot::Texture2D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_viewport_path_in_scene : Void* = Pointer(Void).null
     def set_viewport_path_in_scene(path : NodePath | String) : Void
-      godot_bind(@@mb_set_viewport_path_in_scene, "ViewportTexture", "set_viewport_path_in_scene", 1348162250_i64)
+      mb = ::Godot::MethodBinds::ViewportTexture.mb_set_viewport_path_in_scene
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_viewport_path_in_scene, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_nodepath(np_0)
     end
-    @@mb_get_viewport_path_in_scene : Void* = Pointer(Void).null
     def get_viewport_path_in_scene() : NodePath
-      godot_bind(@@mb_get_viewport_path_in_scene, "ViewportTexture", "get_viewport_path_in_scene", 4075236667_i64)
       NodePath.new(godot_call_str("get_viewport_path_in_scene"))
     end
     # Property `viewport_path` getter
@@ -1495,6 +2581,208 @@ module Godot
     # Property `viewport_path` setter
     def viewport_path=(val)
       set_viewport_path_in_scene(val)
+    end
+  end
+  module MethodBinds
+    module VirtualJoystick
+      @@mb_set_joystick_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_joystick_mode : Void*
+        addr = @@mb_set_joystick_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "set_joystick_mode", 1316760817_i64)
+        @@mb_set_joystick_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_joystick_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_joystick_mode : Void*
+        addr = @@mb_get_joystick_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "get_joystick_mode", 2694680530_i64)
+        @@mb_get_joystick_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_joystick_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_joystick_size : Void*
+        addr = @@mb_set_joystick_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "set_joystick_size", 373806689_i64)
+        @@mb_set_joystick_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_joystick_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_joystick_size : Void*
+        addr = @@mb_get_joystick_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "get_joystick_size", 1740695150_i64)
+        @@mb_get_joystick_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_tip_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_tip_size : Void*
+        addr = @@mb_set_tip_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "set_tip_size", 373806689_i64)
+        @@mb_set_tip_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_tip_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_tip_size : Void*
+        addr = @@mb_get_tip_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "get_tip_size", 1740695150_i64)
+        @@mb_get_tip_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_deadzone_ratio : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_deadzone_ratio : Void*
+        addr = @@mb_set_deadzone_ratio
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "set_deadzone_ratio", 373806689_i64)
+        @@mb_set_deadzone_ratio = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_deadzone_ratio : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_deadzone_ratio : Void*
+        addr = @@mb_get_deadzone_ratio
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "get_deadzone_ratio", 1740695150_i64)
+        @@mb_get_deadzone_ratio = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_clampzone_ratio : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_clampzone_ratio : Void*
+        addr = @@mb_set_clampzone_ratio
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "set_clampzone_ratio", 373806689_i64)
+        @@mb_set_clampzone_ratio = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_clampzone_ratio : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_clampzone_ratio : Void*
+        addr = @@mb_get_clampzone_ratio
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "get_clampzone_ratio", 1740695150_i64)
+        @@mb_get_clampzone_ratio = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_initial_offset_ratio : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_initial_offset_ratio : Void*
+        addr = @@mb_set_initial_offset_ratio
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "set_initial_offset_ratio", 743155724_i64)
+        @@mb_set_initial_offset_ratio = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_initial_offset_ratio : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_initial_offset_ratio : Void*
+        addr = @@mb_get_initial_offset_ratio
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "get_initial_offset_ratio", 3341600327_i64)
+        @@mb_get_initial_offset_ratio = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_action_left : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_action_left : Void*
+        addr = @@mb_set_action_left
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "set_action_left", 3304788590_i64)
+        @@mb_set_action_left = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_action_left : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_action_left : Void*
+        addr = @@mb_get_action_left
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "get_action_left", 2002593661_i64)
+        @@mb_get_action_left = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_action_right : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_action_right : Void*
+        addr = @@mb_set_action_right
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "set_action_right", 3304788590_i64)
+        @@mb_set_action_right = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_action_right : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_action_right : Void*
+        addr = @@mb_get_action_right
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "get_action_right", 2002593661_i64)
+        @@mb_get_action_right = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_action_up : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_action_up : Void*
+        addr = @@mb_set_action_up
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "set_action_up", 3304788590_i64)
+        @@mb_set_action_up = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_action_up : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_action_up : Void*
+        addr = @@mb_get_action_up
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "get_action_up", 2002593661_i64)
+        @@mb_get_action_up = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_action_down : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_action_down : Void*
+        addr = @@mb_set_action_down
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "set_action_down", 3304788590_i64)
+        @@mb_set_action_down = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_action_down : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_action_down : Void*
+        addr = @@mb_get_action_down
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "get_action_down", 2002593661_i64)
+        @@mb_get_action_down = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_visibility_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_visibility_mode : Void*
+        addr = @@mb_set_visibility_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "set_visibility_mode", 2638298545_i64)
+        @@mb_set_visibility_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_visibility_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_visibility_mode : Void*
+        addr = @@mb_get_visibility_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VirtualJoystick", "get_visibility_mode", 3530872950_i64)
+        @@mb_get_visibility_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VirtualJoystick < Godot::Control
@@ -1510,156 +2798,130 @@ module Godot
       VisibilityAlways = 0_i64
       VisibilityWhenTouched = 1_i64
     end
-    @@mb_set_joystick_mode : Void* = Pointer(Void).null
     def set_joystick_mode(mode : JoystickMode | Int) : Void
-      godot_bind(@@mb_set_joystick_mode, "VirtualJoystick", "set_joystick_mode", 1316760817_i64)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_set_joystick_mode
       val_0 = mode.is_a?(Int) ? mode.to_i64 : mode.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_joystick_mode, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_joystick_mode : Void* = Pointer(Void).null
     def get_joystick_mode() : JoystickMode
-      godot_bind(@@mb_get_joystick_mode, "VirtualJoystick", "get_joystick_mode", 2694680530_i64)
-      godot_ptrcall_enum(@@mb_get_joystick_mode, @pointer, Pointer(Pointer(Void)).null, JoystickMode)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_get_joystick_mode
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, JoystickMode)
     end
-    @@mb_set_joystick_size : Void* = Pointer(Void).null
     def set_joystick_size(size : Float64) : Void
-      godot_bind(@@mb_set_joystick_size, "VirtualJoystick", "set_joystick_size", 373806689_i64)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_set_joystick_size
       val_0 = size.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_joystick_size, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_joystick_size : Void* = Pointer(Void).null
     def get_joystick_size() : Float64
-      godot_bind(@@mb_get_joystick_size, "VirtualJoystick", "get_joystick_size", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_joystick_size, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_get_joystick_size
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_tip_size : Void* = Pointer(Void).null
     def set_tip_size(size : Float64) : Void
-      godot_bind(@@mb_set_tip_size, "VirtualJoystick", "set_tip_size", 373806689_i64)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_set_tip_size
       val_0 = size.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_tip_size, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_tip_size : Void* = Pointer(Void).null
     def get_tip_size() : Float64
-      godot_bind(@@mb_get_tip_size, "VirtualJoystick", "get_tip_size", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_tip_size, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_get_tip_size
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_deadzone_ratio : Void* = Pointer(Void).null
     def set_deadzone_ratio(ratio : Float64) : Void
-      godot_bind(@@mb_set_deadzone_ratio, "VirtualJoystick", "set_deadzone_ratio", 373806689_i64)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_set_deadzone_ratio
       val_0 = ratio.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_deadzone_ratio, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_deadzone_ratio : Void* = Pointer(Void).null
     def get_deadzone_ratio() : Float64
-      godot_bind(@@mb_get_deadzone_ratio, "VirtualJoystick", "get_deadzone_ratio", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_deadzone_ratio, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_get_deadzone_ratio
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_clampzone_ratio : Void* = Pointer(Void).null
     def set_clampzone_ratio(ratio : Float64) : Void
-      godot_bind(@@mb_set_clampzone_ratio, "VirtualJoystick", "set_clampzone_ratio", 373806689_i64)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_set_clampzone_ratio
       val_0 = ratio.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_clampzone_ratio, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_clampzone_ratio : Void* = Pointer(Void).null
     def get_clampzone_ratio() : Float64
-      godot_bind(@@mb_get_clampzone_ratio, "VirtualJoystick", "get_clampzone_ratio", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_clampzone_ratio, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_get_clampzone_ratio
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_initial_offset_ratio : Void* = Pointer(Void).null
     def set_initial_offset_ratio(ratio : Vector2) : Void
-      godot_bind(@@mb_set_initial_offset_ratio, "VirtualJoystick", "set_initial_offset_ratio", 743155724_i64)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_set_initial_offset_ratio
       val_0 = ratio
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_initial_offset_ratio, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_initial_offset_ratio : Void* = Pointer(Void).null
     def get_initial_offset_ratio() : Vector2
-      godot_bind(@@mb_get_initial_offset_ratio, "VirtualJoystick", "get_initial_offset_ratio", 3341600327_i64)
-      godot_ptrcall_val(@@mb_get_initial_offset_ratio, @pointer, Pointer(Pointer(Void)).null, Vector2)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_get_initial_offset_ratio
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector2)
     end
-    @@mb_set_action_left : Void* = Pointer(Void).null
     def set_action_left(action : String) : Void
-      godot_bind(@@mb_set_action_left, "VirtualJoystick", "set_action_left", 3304788590_i64)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_set_action_left
       sn_0 = Bridge.make_string_name(action)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_action_left, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_0)
     end
-    @@mb_get_action_left : Void* = Pointer(Void).null
     def get_action_left() : String
-      godot_bind(@@mb_get_action_left, "VirtualJoystick", "get_action_left", 2002593661_i64)
       godot_call_str("get_action_left")
     end
-    @@mb_set_action_right : Void* = Pointer(Void).null
     def set_action_right(action : String) : Void
-      godot_bind(@@mb_set_action_right, "VirtualJoystick", "set_action_right", 3304788590_i64)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_set_action_right
       sn_0 = Bridge.make_string_name(action)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_action_right, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_0)
     end
-    @@mb_get_action_right : Void* = Pointer(Void).null
     def get_action_right() : String
-      godot_bind(@@mb_get_action_right, "VirtualJoystick", "get_action_right", 2002593661_i64)
       godot_call_str("get_action_right")
     end
-    @@mb_set_action_up : Void* = Pointer(Void).null
     def set_action_up(action : String) : Void
-      godot_bind(@@mb_set_action_up, "VirtualJoystick", "set_action_up", 3304788590_i64)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_set_action_up
       sn_0 = Bridge.make_string_name(action)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_action_up, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_0)
     end
-    @@mb_get_action_up : Void* = Pointer(Void).null
     def get_action_up() : String
-      godot_bind(@@mb_get_action_up, "VirtualJoystick", "get_action_up", 2002593661_i64)
       godot_call_str("get_action_up")
     end
-    @@mb_set_action_down : Void* = Pointer(Void).null
     def set_action_down(action : String) : Void
-      godot_bind(@@mb_set_action_down, "VirtualJoystick", "set_action_down", 3304788590_i64)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_set_action_down
       sn_0 = Bridge.make_string_name(action)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_action_down, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_0)
     end
-    @@mb_get_action_down : Void* = Pointer(Void).null
     def get_action_down() : String
-      godot_bind(@@mb_get_action_down, "VirtualJoystick", "get_action_down", 2002593661_i64)
       godot_call_str("get_action_down")
     end
-    @@mb_set_visibility_mode : Void* = Pointer(Void).null
     def set_visibility_mode(mode : VisibilityMode | Int) : Void
-      godot_bind(@@mb_set_visibility_mode, "VirtualJoystick", "set_visibility_mode", 2638298545_i64)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_set_visibility_mode
       val_0 = mode.is_a?(Int) ? mode.to_i64 : mode.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_visibility_mode, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_visibility_mode : Void* = Pointer(Void).null
     def get_visibility_mode() : VisibilityMode
-      godot_bind(@@mb_get_visibility_mode, "VirtualJoystick", "get_visibility_mode", 3530872950_i64)
-      godot_ptrcall_enum(@@mb_get_visibility_mode, @pointer, Pointer(Pointer(Void)).null, VisibilityMode)
+      mb = ::Godot::MethodBinds::VirtualJoystick.mb_get_visibility_mode
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, VisibilityMode)
     end
     # Property `joystick_mode` getter
     def joystick_mode
@@ -1755,35 +3017,80 @@ module Godot
     godot_signal flicked, Vector2
     godot_signal flick_canceled
   end
+  module MethodBinds
+    module VisibleOnScreenNotifier2D
+      @@mb_set_rect : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_rect : Void*
+        addr = @@mb_set_rect
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisibleOnScreenNotifier2D", "set_rect", 2046264180_i64)
+        @@mb_set_rect = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_rect : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_rect : Void*
+        addr = @@mb_get_rect
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisibleOnScreenNotifier2D", "get_rect", 1639390495_i64)
+        @@mb_get_rect = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_show_rect : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_show_rect : Void*
+        addr = @@mb_set_show_rect
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisibleOnScreenNotifier2D", "set_show_rect", 2586408642_i64)
+        @@mb_set_show_rect = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_showing_rect : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_showing_rect : Void*
+        addr = @@mb_is_showing_rect
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisibleOnScreenNotifier2D", "is_showing_rect", 36873697_i64)
+        @@mb_is_showing_rect = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_on_screen : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_on_screen : Void*
+        addr = @@mb_is_on_screen
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisibleOnScreenNotifier2D", "is_on_screen", 36873697_i64)
+        @@mb_is_on_screen = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisibleOnScreenNotifier2D < Godot::Node2D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_rect : Void* = Pointer(Void).null
     def set_rect(rect : Rect2) : Void
-      godot_bind(@@mb_set_rect, "VisibleOnScreenNotifier2D", "set_rect", 2046264180_i64)
+      mb = ::Godot::MethodBinds::VisibleOnScreenNotifier2D.mb_set_rect
       val_0 = rect
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_rect, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_rect : Void* = Pointer(Void).null
     def get_rect() : Rect2
-      godot_bind(@@mb_get_rect, "VisibleOnScreenNotifier2D", "get_rect", 1639390495_i64)
-      godot_ptrcall_val(@@mb_get_rect, @pointer, Pointer(Pointer(Void)).null, Rect2)
+      mb = ::Godot::MethodBinds::VisibleOnScreenNotifier2D.mb_get_rect
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Rect2)
     end
-    @@mb_set_show_rect : Void* = Pointer(Void).null
     def set_show_rect(show_rect : Bool) : Void
-      godot_bind(@@mb_set_show_rect, "VisibleOnScreenNotifier2D", "set_show_rect", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisibleOnScreenNotifier2D.mb_set_show_rect
       val_0 = show_rect
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_show_rect, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_showing_rect : Void* = Pointer(Void).null
     def is_showing_rect() : Bool
-      godot_bind(@@mb_is_showing_rect, "VisibleOnScreenNotifier2D", "is_showing_rect", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_showing_rect, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisibleOnScreenNotifier2D.mb_is_showing_rect
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_showing_rect`
     def is_showing_rect?() : Bool
@@ -1793,10 +3100,9 @@ module Godot
     def showing_rect?() : Bool
       is_showing_rect()
     end
-    @@mb_is_on_screen : Void* = Pointer(Void).null
     def is_on_screen() : Bool
-      godot_bind(@@mb_is_on_screen, "VisibleOnScreenNotifier2D", "is_on_screen", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_on_screen, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisibleOnScreenNotifier2D.mb_is_on_screen
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_on_screen`
     def is_on_screen?() : Bool
@@ -1828,6 +3134,46 @@ module Godot
     godot_signal screen_entered
     godot_signal screen_exited
   end
+  module MethodBinds
+    module VisibleOnScreenEnabler2D
+      @@mb_set_enable_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_enable_mode : Void*
+        addr = @@mb_set_enable_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisibleOnScreenEnabler2D", "set_enable_mode", 2961788752_i64)
+        @@mb_set_enable_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_enable_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_enable_mode : Void*
+        addr = @@mb_get_enable_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisibleOnScreenEnabler2D", "get_enable_mode", 2650445576_i64)
+        @@mb_get_enable_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_enable_node_path : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_enable_node_path : Void*
+        addr = @@mb_set_enable_node_path
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisibleOnScreenEnabler2D", "set_enable_node_path", 1348162250_i64)
+        @@mb_set_enable_node_path = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_enable_node_path : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_enable_node_path : Void*
+        addr = @@mb_get_enable_node_path
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisibleOnScreenEnabler2D", "get_enable_node_path", 277076166_i64)
+        @@mb_get_enable_node_path = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisibleOnScreenEnabler2D < Godot::VisibleOnScreenNotifier2D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -1837,32 +3183,27 @@ module Godot
       EnableModeAlways = 1_i64
       EnableModeWhenPaused = 2_i64
     end
-    @@mb_set_enable_mode : Void* = Pointer(Void).null
     def set_enable_mode(mode : EnableMode | Int) : Void
-      godot_bind(@@mb_set_enable_mode, "VisibleOnScreenEnabler2D", "set_enable_mode", 2961788752_i64)
+      mb = ::Godot::MethodBinds::VisibleOnScreenEnabler2D.mb_set_enable_mode
       val_0 = mode.is_a?(Int) ? mode.to_i64 : mode.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_enable_mode, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_enable_mode : Void* = Pointer(Void).null
     def get_enable_mode() : EnableMode
-      godot_bind(@@mb_get_enable_mode, "VisibleOnScreenEnabler2D", "get_enable_mode", 2650445576_i64)
-      godot_ptrcall_enum(@@mb_get_enable_mode, @pointer, Pointer(Pointer(Void)).null, EnableMode)
+      mb = ::Godot::MethodBinds::VisibleOnScreenEnabler2D.mb_get_enable_mode
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, EnableMode)
     end
-    @@mb_set_enable_node_path : Void* = Pointer(Void).null
     def set_enable_node_path(path : NodePath | String) : Void
-      godot_bind(@@mb_set_enable_node_path, "VisibleOnScreenEnabler2D", "set_enable_node_path", 1348162250_i64)
+      mb = ::Godot::MethodBinds::VisibleOnScreenEnabler2D.mb_set_enable_node_path
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_enable_node_path, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_nodepath(np_0)
     end
-    @@mb_get_enable_node_path : Void* = Pointer(Void).null
     def get_enable_node_path() : NodePath
-      godot_bind(@@mb_get_enable_node_path, "VisibleOnScreenEnabler2D", "get_enable_node_path", 277076166_i64)
       NodePath.new(godot_call_str("get_enable_node_path"))
     end
     # Property `enable_mode` getter
@@ -1882,22 +3223,42 @@ module Godot
       set_enable_node_path(val)
     end
   end
+  module MethodBinds
+    module VisibleOnScreenNotifier3D
+      @@mb_set_aabb : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_aabb : Void*
+        addr = @@mb_set_aabb
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisibleOnScreenNotifier3D", "set_aabb", 259215842_i64)
+        @@mb_set_aabb = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_on_screen : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_on_screen : Void*
+        addr = @@mb_is_on_screen
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisibleOnScreenNotifier3D", "is_on_screen", 36873697_i64)
+        @@mb_is_on_screen = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisibleOnScreenNotifier3D < Godot::VisualInstance3D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_aabb : Void* = Pointer(Void).null
     def set_aabb(rect : AABB) : Void
-      godot_bind(@@mb_set_aabb, "VisibleOnScreenNotifier3D", "set_aabb", 259215842_i64)
+      mb = ::Godot::MethodBinds::VisibleOnScreenNotifier3D.mb_set_aabb
       val_0 = rect
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_aabb, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_on_screen : Void* = Pointer(Void).null
     def is_on_screen() : Bool
-      godot_bind(@@mb_is_on_screen, "VisibleOnScreenNotifier3D", "is_on_screen", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_on_screen, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisibleOnScreenNotifier3D.mb_is_on_screen
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_on_screen`
     def is_on_screen?() : Bool
@@ -1918,6 +3279,46 @@ module Godot
     godot_signal screen_entered
     godot_signal screen_exited
   end
+  module MethodBinds
+    module VisibleOnScreenEnabler3D
+      @@mb_set_enable_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_enable_mode : Void*
+        addr = @@mb_set_enable_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisibleOnScreenEnabler3D", "set_enable_mode", 320303646_i64)
+        @@mb_set_enable_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_enable_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_enable_mode : Void*
+        addr = @@mb_get_enable_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisibleOnScreenEnabler3D", "get_enable_mode", 3352990031_i64)
+        @@mb_get_enable_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_enable_node_path : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_enable_node_path : Void*
+        addr = @@mb_set_enable_node_path
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisibleOnScreenEnabler3D", "set_enable_node_path", 1348162250_i64)
+        @@mb_set_enable_node_path = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_enable_node_path : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_enable_node_path : Void*
+        addr = @@mb_get_enable_node_path
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisibleOnScreenEnabler3D", "get_enable_node_path", 277076166_i64)
+        @@mb_get_enable_node_path = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisibleOnScreenEnabler3D < Godot::VisibleOnScreenNotifier3D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -1927,32 +3328,27 @@ module Godot
       EnableModeAlways = 1_i64
       EnableModeWhenPaused = 2_i64
     end
-    @@mb_set_enable_mode : Void* = Pointer(Void).null
     def set_enable_mode(mode : EnableMode | Int) : Void
-      godot_bind(@@mb_set_enable_mode, "VisibleOnScreenEnabler3D", "set_enable_mode", 320303646_i64)
+      mb = ::Godot::MethodBinds::VisibleOnScreenEnabler3D.mb_set_enable_mode
       val_0 = mode.is_a?(Int) ? mode.to_i64 : mode.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_enable_mode, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_enable_mode : Void* = Pointer(Void).null
     def get_enable_mode() : EnableMode
-      godot_bind(@@mb_get_enable_mode, "VisibleOnScreenEnabler3D", "get_enable_mode", 3352990031_i64)
-      godot_ptrcall_enum(@@mb_get_enable_mode, @pointer, Pointer(Pointer(Void)).null, EnableMode)
+      mb = ::Godot::MethodBinds::VisibleOnScreenEnabler3D.mb_get_enable_mode
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, EnableMode)
     end
-    @@mb_set_enable_node_path : Void* = Pointer(Void).null
     def set_enable_node_path(path : NodePath | String) : Void
-      godot_bind(@@mb_set_enable_node_path, "VisibleOnScreenEnabler3D", "set_enable_node_path", 1348162250_i64)
+      mb = ::Godot::MethodBinds::VisibleOnScreenEnabler3D.mb_set_enable_node_path
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_enable_node_path, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_nodepath(np_0)
     end
-    @@mb_get_enable_node_path : Void* = Pointer(Void).null
     def get_enable_node_path() : NodePath
-      godot_bind(@@mb_get_enable_node_path, "VisibleOnScreenEnabler3D", "get_enable_node_path", 277076166_i64)
       NodePath.new(godot_call_str("get_enable_node_path"))
     end
     # Property `enable_mode` getter
@@ -1970,6 +3366,208 @@ module Godot
     # Property `enable_node_path` setter
     def enable_node_path=(val)
       set_enable_node_path(val)
+    end
+  end
+  module MethodBinds
+    module VisualShader
+      @@mb_set_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_mode : Void*
+        addr = @@mb_set_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "set_mode", 3978014962_i64)
+        @@mb_set_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_node : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_node : Void*
+        addr = @@mb_add_node
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "add_node", 1560769431_i64)
+        @@mb_add_node = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_node : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_node : Void*
+        addr = @@mb_get_node
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "get_node", 3784670312_i64)
+        @@mb_get_node = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_node_position : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_node_position : Void*
+        addr = @@mb_set_node_position
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "set_node_position", 2726660721_i64)
+        @@mb_set_node_position = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_node_position : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_node_position : Void*
+        addr = @@mb_get_node_position
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "get_node_position", 2175036082_i64)
+        @@mb_get_node_position = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_node_list : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_node_list : Void*
+        addr = @@mb_get_node_list
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "get_node_list", 2370592410_i64)
+        @@mb_get_node_list = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_valid_node_id : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_valid_node_id : Void*
+        addr = @@mb_get_valid_node_id
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "get_valid_node_id", 629467342_i64)
+        @@mb_get_valid_node_id = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_remove_node : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_remove_node : Void*
+        addr = @@mb_remove_node
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "remove_node", 844050912_i64)
+        @@mb_remove_node = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_replace_node : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_replace_node : Void*
+        addr = @@mb_replace_node
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "replace_node", 3144735253_i64)
+        @@mb_replace_node = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_node_connection : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_node_connection : Void*
+        addr = @@mb_is_node_connection
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "is_node_connection", 3922381898_i64)
+        @@mb_is_node_connection = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_can_connect_nodes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_can_connect_nodes : Void*
+        addr = @@mb_can_connect_nodes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "can_connect_nodes", 3922381898_i64)
+        @@mb_can_connect_nodes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_connect_nodes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_connect_nodes : Void*
+        addr = @@mb_connect_nodes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "connect_nodes", 3081049573_i64)
+        @@mb_connect_nodes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_disconnect_nodes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_disconnect_nodes : Void*
+        addr = @@mb_disconnect_nodes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "disconnect_nodes", 2268060358_i64)
+        @@mb_disconnect_nodes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_connect_nodes_forced : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_connect_nodes_forced : Void*
+        addr = @@mb_connect_nodes_forced
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "connect_nodes_forced", 2268060358_i64)
+        @@mb_connect_nodes_forced = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_node_connections : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_node_connections : Void*
+        addr = @@mb_get_node_connections
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "get_node_connections", 1441964831_i64)
+        @@mb_get_node_connections = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_attach_node_to_frame : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_attach_node_to_frame : Void*
+        addr = @@mb_attach_node_to_frame
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "attach_node_to_frame", 2479945279_i64)
+        @@mb_attach_node_to_frame = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_detach_node_from_frame : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_detach_node_from_frame : Void*
+        addr = @@mb_detach_node_from_frame
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "detach_node_from_frame", 844050912_i64)
+        @@mb_detach_node_from_frame = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_varying : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_varying : Void*
+        addr = @@mb_add_varying
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "add_varying", 2084110726_i64)
+        @@mb_add_varying = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_remove_varying : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_remove_varying : Void*
+        addr = @@mb_remove_varying
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "remove_varying", 83702148_i64)
+        @@mb_remove_varying = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_has_varying : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_has_varying : Void*
+        addr = @@mb_has_varying
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "has_varying", 3927539163_i64)
+        @@mb_has_varying = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_graph_offset : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_graph_offset : Void*
+        addr = @@mb_set_graph_offset
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "set_graph_offset", 743155724_i64)
+        @@mb_set_graph_offset = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_graph_offset : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_graph_offset : Void*
+        addr = @@mb_get_graph_offset
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShader", "get_graph_offset", 3341600327_i64)
+        @@mb_get_graph_offset = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShader < Godot::Shader
@@ -2009,17 +3607,15 @@ module Godot
     NODE_ID_INVALID = -1_i64
     NODE_ID_OUTPUT = 0_i64
 
-    @@mb_set_mode : Void* = Pointer(Void).null
     def set_mode(mode : Godot::Shader::Mode | Int) : Void
-      godot_bind(@@mb_set_mode, "VisualShader", "set_mode", 3978014962_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_set_mode
       val_0 = mode.is_a?(Int) ? mode.to_i64 : mode.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_mode, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_add_node : Void* = Pointer(Void).null
     def add_node(get_type : Type | Int, node : VisualShaderNode?, position : Vector2, id : Int64) : Void
-      godot_bind(@@mb_add_node, "VisualShader", "add_node", 1560769431_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_add_node
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       arg_ptr_1 = node ? node.pointer : Pointer(Void).null
@@ -2029,21 +3625,19 @@ module Godot
       val_3 = id.to_i64
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
-      godot_ptrcall_void(@@mb_add_node, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_node : Void* = Pointer(Void).null
     def get_node(get_type : Type | Int, id : Int64) : VisualShaderNode
-      godot_bind(@@mb_get_node, "VisualShader", "get_node", 3784670312_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_get_node
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = id.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_obj(@@mb_get_node, @pointer, args.to_unsafe.as(Void**), VisualShaderNode)
+      godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), VisualShaderNode)
     end
-    @@mb_set_node_position : Void* = Pointer(Void).null
     def set_node_position(get_type : Type | Int, id : Int64, position : Vector2) : Void
-      godot_bind(@@mb_set_node_position, "VisualShader", "set_node_position", 2726660721_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_set_node_position
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = id.to_i64
@@ -2051,49 +3645,44 @@ module Godot
       val_2 = position
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_void(@@mb_set_node_position, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_node_position : Void* = Pointer(Void).null
     def get_node_position(get_type : Type | Int, id : Int64) : Vector2
-      godot_bind(@@mb_get_node_position, "VisualShader", "get_node_position", 2175036082_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_get_node_position
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = id.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_val(@@mb_get_node_position, @pointer, args.to_unsafe.as(Void**), Vector2)
+      godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Vector2)
     end
-    @@mb_get_node_list : Void* = Pointer(Void).null
-    def get_node_list(get_type : Type | Int) : Pointer(Void)
-      godot_bind(@@mb_get_node_list, "VisualShader", "get_node_list", 2370592410_i64)
+    def get_node_list(get_type : Type | Int) : Godot::PackedInt32Array
+      mb = ::Godot::MethodBinds::VisualShader.mb_get_node_list
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
-      godot_ptrcall(@@mb_get_node_list, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_packed_array(30, ret_buf.to_unsafe.as(Void*), Godot::PackedInt32Array, destroy: true)
     end
-    @@mb_get_valid_node_id : Void* = Pointer(Void).null
     def get_valid_node_id(get_type : Type | Int) : Int64
-      godot_bind(@@mb_get_valid_node_id, "VisualShader", "get_valid_node_id", 629467342_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_get_valid_node_id
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_int(@@mb_get_valid_node_id, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_remove_node : Void* = Pointer(Void).null
     def remove_node(get_type : Type | Int, id : Int64) : Void
-      godot_bind(@@mb_remove_node, "VisualShader", "remove_node", 844050912_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_remove_node
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = id.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_remove_node, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_replace_node : Void* = Pointer(Void).null
     def replace_node(get_type : Type | Int, id : Int64, new_class : String) : Void
-      godot_bind(@@mb_replace_node, "VisualShader", "replace_node", 3144735253_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_replace_node
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = id.to_i64
@@ -2101,13 +3690,12 @@ module Godot
       sn_2 = Bridge.make_string_name(new_class)
       arg_2 = sn_2
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_void(@@mb_replace_node, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_2)
     end
-    @@mb_is_node_connection : Void* = Pointer(Void).null
     def is_node_connection(get_type : Type | Int, from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Bool
-      godot_bind(@@mb_is_node_connection, "VisualShader", "is_node_connection", 3922381898_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_is_node_connection
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = from_node.to_i64
@@ -2119,7 +3707,7 @@ module Godot
       val_4 = to_port.to_i64
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
-      godot_ptrcall_bool(@@mb_is_node_connection, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Predicate alias for `is_node_connection`
     def is_node_connection?(get_type : Type | Int, from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Bool
@@ -2129,9 +3717,8 @@ module Godot
     def node_connection?(get_type : Type | Int, from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Bool
       is_node_connection(get_type, from_node, from_port, to_node, to_port)
     end
-    @@mb_can_connect_nodes : Void* = Pointer(Void).null
     def can_connect_nodes(get_type : Type | Int, from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Bool
-      godot_bind(@@mb_can_connect_nodes, "VisualShader", "can_connect_nodes", 3922381898_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_can_connect_nodes
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = from_node.to_i64
@@ -2143,15 +3730,14 @@ module Godot
       val_4 = to_port.to_i64
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
-      godot_ptrcall_bool(@@mb_can_connect_nodes, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Predicate alias for `can_connect_nodes`
     def can_connect_nodes?(get_type : Type | Int, from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Bool
       can_connect_nodes(get_type, from_node, from_port, to_node, to_port)
     end
-    @@mb_connect_nodes : Void* = Pointer(Void).null
     def connect_nodes(get_type : Type | Int, from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Godot::Error
-      godot_bind(@@mb_connect_nodes, "VisualShader", "connect_nodes", 3081049573_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_connect_nodes
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = from_node.to_i64
@@ -2163,11 +3749,10 @@ module Godot
       val_4 = to_port.to_i64
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
-      godot_ptrcall_enum(@@mb_connect_nodes, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     end
-    @@mb_disconnect_nodes : Void* = Pointer(Void).null
     def disconnect_nodes(get_type : Type | Int, from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Void
-      godot_bind(@@mb_disconnect_nodes, "VisualShader", "disconnect_nodes", 2268060358_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_disconnect_nodes
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = from_node.to_i64
@@ -2179,11 +3764,10 @@ module Godot
       val_4 = to_port.to_i64
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
-      godot_ptrcall_void(@@mb_disconnect_nodes, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_connect_nodes_forced : Void* = Pointer(Void).null
     def connect_nodes_forced(get_type : Type | Int, from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Void
-      godot_bind(@@mb_connect_nodes_forced, "VisualShader", "connect_nodes_forced", 2268060358_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_connect_nodes_forced
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = from_node.to_i64
@@ -2195,21 +3779,19 @@ module Godot
       val_4 = to_port.to_i64
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
-      godot_ptrcall_void(@@mb_connect_nodes_forced, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_node_connections : Void* = Pointer(Void).null
-    def get_node_connections(get_type : Type | Int) : Pointer(Void)
-      godot_bind(@@mb_get_node_connections, "VisualShader", "get_node_connections", 1441964831_i64)
+    def get_node_connections(get_type : Type | Int) : Godot::GodotArray(Godot::Dictionary)
+      mb = ::Godot::MethodBinds::VisualShader.mb_get_node_connections
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      ret_ptr = Pointer(Void).null
-      godot_ptrcall(@@mb_get_node_connections, @pointer, args.to_unsafe.as(Void**), pointerof(ret_ptr).as(Void*))
-      ret_ptr
+      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Dictionary, destroy: true)
     end
-    @@mb_attach_node_to_frame : Void* = Pointer(Void).null
     def attach_node_to_frame(get_type : Type | Int, id : Int64, frame : Int64) : Void
-      godot_bind(@@mb_attach_node_to_frame, "VisualShader", "attach_node_to_frame", 2479945279_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_attach_node_to_frame
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = id.to_i64
@@ -2217,21 +3799,19 @@ module Godot
       val_2 = frame.to_i64
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_void(@@mb_attach_node_to_frame, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_detach_node_from_frame : Void* = Pointer(Void).null
     def detach_node_from_frame(get_type : Type | Int, id : Int64) : Void
-      godot_bind(@@mb_detach_node_from_frame, "VisualShader", "detach_node_from_frame", 844050912_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_detach_node_from_frame
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = id.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_detach_node_from_frame, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_add_varying : Void* = Pointer(Void).null
     def add_varying(name : String, mode : VaryingMode | Int, get_type : VaryingType | Int) : Void
-      godot_bind(@@mb_add_varying, "VisualShader", "add_varying", 2084110726_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_add_varying
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       val_1 = mode.is_a?(Int) ? mode.to_i64 : mode.value.to_i64
@@ -2239,27 +3819,25 @@ module Godot
       val_2 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_void(@@mb_add_varying, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_remove_varying : Void* = Pointer(Void).null
     def remove_varying(name : String) : Void
-      godot_bind(@@mb_remove_varying, "VisualShader", "remove_varying", 83702148_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_remove_varying
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_remove_varying, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_has_varying : Void* = Pointer(Void).null
     def has_varying(name : String) : Bool
-      godot_bind(@@mb_has_varying, "VisualShader", "has_varying", 3927539163_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_has_varying
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_bool(@@mb_has_varying, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
@@ -2267,18 +3845,16 @@ module Godot
     def has_varying?(name : String) : Bool
       has_varying(name)
     end
-    @@mb_set_graph_offset : Void* = Pointer(Void).null
     def set_graph_offset(offset : Vector2) : Void
-      godot_bind(@@mb_set_graph_offset, "VisualShader", "set_graph_offset", 743155724_i64)
+      mb = ::Godot::MethodBinds::VisualShader.mb_set_graph_offset
       val_0 = offset
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_graph_offset, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_graph_offset : Void* = Pointer(Void).null
     def get_graph_offset() : Vector2
-      godot_bind(@@mb_get_graph_offset, "VisualShader", "get_graph_offset", 3341600327_i64)
-      godot_ptrcall_val(@@mb_get_graph_offset, @pointer, Pointer(Pointer(Void)).null, Vector2)
+      mb = ::Godot::MethodBinds::VisualShader.mb_get_graph_offset
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector2)
     end
     # Property `graph_offset` getter
     def graph_offset
@@ -2289,28 +3865,351 @@ module Godot
       set_graph_offset(val)
     end
   end
+  module MethodBinds
+    module VisualShaderGroup
+      @@mb_set_group_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_group_name : Void*
+        addr = @@mb_set_group_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "set_group_name", 83702148_i64)
+        @@mb_set_group_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_group_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_group_name : Void*
+        addr = @@mb_get_group_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "get_group_name", 201670096_i64)
+        @@mb_get_group_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_insert_input_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_insert_input_port : Void*
+        addr = @@mb_insert_input_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "insert_input_port", 3880595796_i64)
+        @@mb_insert_input_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_remove_input_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_remove_input_port : Void*
+        addr = @@mb_remove_input_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "remove_input_port", 1286410249_i64)
+        @@mb_remove_input_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_move_input_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_move_input_port : Void*
+        addr = @@mb_move_input_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "move_input_port", 3937882851_i64)
+        @@mb_move_input_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_input_port_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_input_port_name : Void*
+        addr = @@mb_set_input_port_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "set_input_port_name", 501894301_i64)
+        @@mb_set_input_port_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_input_port_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_input_port_type : Void*
+        addr = @@mb_set_input_port_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "set_input_port_type", 1959648900_i64)
+        @@mb_set_input_port_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_input_port_count : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_input_port_count : Void*
+        addr = @@mb_set_input_port_count
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "set_input_port_count", 1286410249_i64)
+        @@mb_set_input_port_count = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_input_port_count : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_input_port_count : Void*
+        addr = @@mb_get_input_port_count
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "get_input_port_count", 3905245786_i64)
+        @@mb_get_input_port_count = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_input_port_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_input_port_name : Void*
+        addr = @@mb_get_input_port_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "get_input_port_name", 844755477_i64)
+        @@mb_get_input_port_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_input_port_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_input_port_type : Void*
+        addr = @@mb_get_input_port_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "get_input_port_type", 4102573379_i64)
+        @@mb_get_input_port_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_insert_output_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_insert_output_port : Void*
+        addr = @@mb_insert_output_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "insert_output_port", 3880595796_i64)
+        @@mb_insert_output_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_remove_output_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_remove_output_port : Void*
+        addr = @@mb_remove_output_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "remove_output_port", 1286410249_i64)
+        @@mb_remove_output_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_move_output_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_move_output_port : Void*
+        addr = @@mb_move_output_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "move_output_port", 3937882851_i64)
+        @@mb_move_output_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_output_port_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_output_port_name : Void*
+        addr = @@mb_set_output_port_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "set_output_port_name", 501894301_i64)
+        @@mb_set_output_port_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_output_port_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_output_port_type : Void*
+        addr = @@mb_set_output_port_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "set_output_port_type", 1959648900_i64)
+        @@mb_set_output_port_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_output_port_count : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_output_port_count : Void*
+        addr = @@mb_set_output_port_count
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "set_output_port_count", 1286410249_i64)
+        @@mb_set_output_port_count = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_output_port_count : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_output_port_count : Void*
+        addr = @@mb_get_output_port_count
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "get_output_port_count", 3905245786_i64)
+        @@mb_get_output_port_count = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_output_port_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_output_port_name : Void*
+        addr = @@mb_get_output_port_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "get_output_port_name", 844755477_i64)
+        @@mb_get_output_port_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_output_port_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_output_port_type : Void*
+        addr = @@mb_get_output_port_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "get_output_port_type", 4102573379_i64)
+        @@mb_get_output_port_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_node : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_node : Void*
+        addr = @@mb_add_node
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "add_node", 3625527446_i64)
+        @@mb_add_node = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_node : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_node : Void*
+        addr = @@mb_get_node
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "get_node", 1177927464_i64)
+        @@mb_get_node = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_node_position : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_node_position : Void*
+        addr = @@mb_set_node_position
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "set_node_position", 163021252_i64)
+        @@mb_set_node_position = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_node_position : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_node_position : Void*
+        addr = @@mb_get_node_position
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "get_node_position", 2299179447_i64)
+        @@mb_get_node_position = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_node_list : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_node_list : Void*
+        addr = @@mb_get_node_list
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "get_node_list", 1930428628_i64)
+        @@mb_get_node_list = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_valid_node_id : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_valid_node_id : Void*
+        addr = @@mb_get_valid_node_id
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "get_valid_node_id", 3905245786_i64)
+        @@mb_get_valid_node_id = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_remove_node : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_remove_node : Void*
+        addr = @@mb_remove_node
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "remove_node", 1286410249_i64)
+        @@mb_remove_node = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_replace_node : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_replace_node : Void*
+        addr = @@mb_replace_node
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "replace_node", 3780747571_i64)
+        @@mb_replace_node = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_node_connection : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_node_connection : Void*
+        addr = @@mb_is_node_connection
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "is_node_connection", 1701679529_i64)
+        @@mb_is_node_connection = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_can_connect_nodes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_can_connect_nodes : Void*
+        addr = @@mb_can_connect_nodes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "can_connect_nodes", 1701679529_i64)
+        @@mb_can_connect_nodes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_connect_nodes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_connect_nodes : Void*
+        addr = @@mb_connect_nodes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "connect_nodes", 3684568301_i64)
+        @@mb_connect_nodes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_disconnect_nodes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_disconnect_nodes : Void*
+        addr = @@mb_disconnect_nodes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "disconnect_nodes", 4275841770_i64)
+        @@mb_disconnect_nodes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_connect_nodes_forced : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_connect_nodes_forced : Void*
+        addr = @@mb_connect_nodes_forced
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "connect_nodes_forced", 4275841770_i64)
+        @@mb_connect_nodes_forced = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_node_connections : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_node_connections : Void*
+        addr = @@mb_get_node_connections
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "get_node_connections", 3995934104_i64)
+        @@mb_get_node_connections = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_attach_node_to_frame : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_attach_node_to_frame : Void*
+        addr = @@mb_attach_node_to_frame
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "attach_node_to_frame", 3937882851_i64)
+        @@mb_attach_node_to_frame = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_detach_node_from_frame : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_detach_node_from_frame : Void*
+        addr = @@mb_detach_node_from_frame
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderGroup", "detach_node_from_frame", 1286410249_i64)
+        @@mb_detach_node_from_frame = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderGroup < Godot::Resource
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_group_name : Void* = Pointer(Void).null
     def set_group_name(name : String) : Void
-      godot_bind(@@mb_set_group_name, "VisualShaderGroup", "set_group_name", 83702148_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_set_group_name
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_group_name, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_group_name : Void* = Pointer(Void).null
     def get_group_name() : String
-      godot_bind(@@mb_get_group_name, "VisualShaderGroup", "get_group_name", 201670096_i64)
       godot_call_str("get_group_name")
     end
-    @@mb_insert_input_port : Void* = Pointer(Void).null
     def insert_input_port(id : Int64, get_type : Godot::VisualShaderNode::PortType | Int, name : String) : String
-      godot_bind(@@mb_insert_input_port, "VisualShaderGroup", "insert_input_port", 3880595796_i64)
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
@@ -2322,78 +4221,67 @@ module Godot
     ensure
       Bridge.free_string(str_2)
     end
-    @@mb_remove_input_port : Void* = Pointer(Void).null
     def remove_input_port(id : Int64) : Void
-      godot_bind(@@mb_remove_input_port, "VisualShaderGroup", "remove_input_port", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_remove_input_port
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_remove_input_port, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_move_input_port : Void* = Pointer(Void).null
     def move_input_port(from : Int64, to : Int64) : Void
-      godot_bind(@@mb_move_input_port, "VisualShaderGroup", "move_input_port", 3937882851_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_move_input_port
       val_0 = from.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = to.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_move_input_port, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_set_input_port_name : Void* = Pointer(Void).null
     def set_input_port_name(id : Int64, name : String) : Void
-      godot_bind(@@mb_set_input_port_name, "VisualShaderGroup", "set_input_port_name", 501894301_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_set_input_port_name
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       str_1 = Bridge.make_string(name)
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_input_port_name, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_1)
     end
-    @@mb_set_input_port_type : Void* = Pointer(Void).null
     def set_input_port_type(id : Int64, get_type : Godot::VisualShaderNode::PortType | Int) : Void
-      godot_bind(@@mb_set_input_port_type, "VisualShaderGroup", "set_input_port_type", 1959648900_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_set_input_port_type
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_input_port_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_set_input_port_count : Void* = Pointer(Void).null
     def set_input_port_count(count : Int64) : Void
-      godot_bind(@@mb_set_input_port_count, "VisualShaderGroup", "set_input_port_count", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_set_input_port_count
       val_0 = count.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_input_port_count, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_input_port_count : Void* = Pointer(Void).null
     def get_input_port_count() : Int64
-      godot_bind(@@mb_get_input_port_count, "VisualShaderGroup", "get_input_port_count", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_input_port_count, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_get_input_port_count
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_input_port_name : Void* = Pointer(Void).null
     def get_input_port_name(id : Int64) : String
-      godot_bind(@@mb_get_input_port_name, "VisualShaderGroup", "get_input_port_name", 844755477_i64)
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_call_str("get_input_port_name", id)
     end
-    @@mb_get_input_port_type : Void* = Pointer(Void).null
     def get_input_port_type(id : Int64) : Godot::VisualShaderNode::PortType
-      godot_bind(@@mb_get_input_port_type, "VisualShaderGroup", "get_input_port_type", 4102573379_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_get_input_port_type
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_get_input_port_type, @pointer, args.to_unsafe.as(Void**), Godot::VisualShaderNode::PortType)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::VisualShaderNode::PortType)
     end
-    @@mb_insert_output_port : Void* = Pointer(Void).null
     def insert_output_port(id : Int64, get_type : Godot::VisualShaderNode::PortType | Int, name : String) : String
-      godot_bind(@@mb_insert_output_port, "VisualShaderGroup", "insert_output_port", 3880595796_i64)
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
@@ -2405,78 +4293,68 @@ module Godot
     ensure
       Bridge.free_string(str_2)
     end
-    @@mb_remove_output_port : Void* = Pointer(Void).null
     def remove_output_port(id : Int64) : Void
-      godot_bind(@@mb_remove_output_port, "VisualShaderGroup", "remove_output_port", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_remove_output_port
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_remove_output_port, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_move_output_port : Void* = Pointer(Void).null
     def move_output_port(from : Int64, to : Int64) : Void
-      godot_bind(@@mb_move_output_port, "VisualShaderGroup", "move_output_port", 3937882851_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_move_output_port
       val_0 = from.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = to.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_move_output_port, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_set_output_port_name : Void* = Pointer(Void).null
     def set_output_port_name(id : Int64, name : String) : Void
-      godot_bind(@@mb_set_output_port_name, "VisualShaderGroup", "set_output_port_name", 501894301_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_set_output_port_name
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       str_1 = Bridge.make_string(name)
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_output_port_name, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_1)
     end
-    @@mb_set_output_port_type : Void* = Pointer(Void).null
     def set_output_port_type(id : Int64, get_type : Godot::VisualShaderNode::PortType | Int) : Void
-      godot_bind(@@mb_set_output_port_type, "VisualShaderGroup", "set_output_port_type", 1959648900_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_set_output_port_type
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_output_port_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_set_output_port_count : Void* = Pointer(Void).null
     def set_output_port_count(count : Int64) : Void
-      godot_bind(@@mb_set_output_port_count, "VisualShaderGroup", "set_output_port_count", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_set_output_port_count
       val_0 = count.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_output_port_count, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_output_port_count : Void* = Pointer(Void).null
     def get_output_port_count() : Int64
-      godot_bind(@@mb_get_output_port_count, "VisualShaderGroup", "get_output_port_count", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_output_port_count, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_get_output_port_count
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_output_port_name : Void* = Pointer(Void).null
     def get_output_port_name(id : Int64) : String
-      godot_bind(@@mb_get_output_port_name, "VisualShaderGroup", "get_output_port_name", 844755477_i64)
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_call_str("get_output_port_name", id)
     end
-    @@mb_get_output_port_type : Void* = Pointer(Void).null
     def get_output_port_type(id : Int64) : Godot::VisualShaderNode::PortType
-      godot_bind(@@mb_get_output_port_type, "VisualShaderGroup", "get_output_port_type", 4102573379_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_get_output_port_type
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_get_output_port_type, @pointer, args.to_unsafe.as(Void**), Godot::VisualShaderNode::PortType)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::VisualShaderNode::PortType)
     end
-    @@mb_add_node : Void* = Pointer(Void).null
     def add_node(node : VisualShaderNode?, position : Vector2, id : Int64) : Void
-      godot_bind(@@mb_add_node, "VisualShaderGroup", "add_node", 3625527446_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_add_node
       arg_ptr_0 = node ? node.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = position
@@ -2484,69 +4362,61 @@ module Godot
       val_2 = id.to_i64
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_void(@@mb_add_node, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_node : Void* = Pointer(Void).null
     def get_node(id : Int64) : VisualShaderNode
-      godot_bind(@@mb_get_node, "VisualShaderGroup", "get_node", 1177927464_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_get_node
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_obj(@@mb_get_node, @pointer, args.to_unsafe.as(Void**), VisualShaderNode)
+      godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), VisualShaderNode)
     end
-    @@mb_set_node_position : Void* = Pointer(Void).null
     def set_node_position(id : Int64, position : Vector2) : Void
-      godot_bind(@@mb_set_node_position, "VisualShaderGroup", "set_node_position", 163021252_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_set_node_position
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = position
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_node_position, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_node_position : Void* = Pointer(Void).null
     def get_node_position(id : Int64) : Vector2
-      godot_bind(@@mb_get_node_position, "VisualShaderGroup", "get_node_position", 2299179447_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_get_node_position
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_val(@@mb_get_node_position, @pointer, args.to_unsafe.as(Void**), Vector2)
+      godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Vector2)
     end
-    @@mb_get_node_list : Void* = Pointer(Void).null
-    def get_node_list() : Pointer(Void)
-      godot_bind(@@mb_get_node_list, "VisualShaderGroup", "get_node_list", 1930428628_i64)
+    def get_node_list() : Godot::PackedInt32Array
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_get_node_list
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
-      godot_ptrcall(@@mb_get_node_list, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_packed_array(30, ret_buf.to_unsafe.as(Void*), Godot::PackedInt32Array, destroy: true)
     end
-    @@mb_get_valid_node_id : Void* = Pointer(Void).null
     def get_valid_node_id() : Int64
-      godot_bind(@@mb_get_valid_node_id, "VisualShaderGroup", "get_valid_node_id", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_valid_node_id, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_get_valid_node_id
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_remove_node : Void* = Pointer(Void).null
     def remove_node(id : Int64) : Void
-      godot_bind(@@mb_remove_node, "VisualShaderGroup", "remove_node", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_remove_node
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_remove_node, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_replace_node : Void* = Pointer(Void).null
     def replace_node(id : Int64, new_class : String) : Void
-      godot_bind(@@mb_replace_node, "VisualShaderGroup", "replace_node", 3780747571_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_replace_node
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       sn_1 = Bridge.make_string_name(new_class)
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_replace_node, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_1)
     end
-    @@mb_is_node_connection : Void* = Pointer(Void).null
     def is_node_connection(from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Bool
-      godot_bind(@@mb_is_node_connection, "VisualShaderGroup", "is_node_connection", 1701679529_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_is_node_connection
       val_0 = from_node.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = from_port.to_i64
@@ -2556,7 +4426,7 @@ module Godot
       val_3 = to_port.to_i64
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
-      godot_ptrcall_bool(@@mb_is_node_connection, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Predicate alias for `is_node_connection`
     def is_node_connection?(from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Bool
@@ -2566,9 +4436,8 @@ module Godot
     def node_connection?(from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Bool
       is_node_connection(from_node, from_port, to_node, to_port)
     end
-    @@mb_can_connect_nodes : Void* = Pointer(Void).null
     def can_connect_nodes(from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Bool
-      godot_bind(@@mb_can_connect_nodes, "VisualShaderGroup", "can_connect_nodes", 1701679529_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_can_connect_nodes
       val_0 = from_node.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = from_port.to_i64
@@ -2578,15 +4447,14 @@ module Godot
       val_3 = to_port.to_i64
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
-      godot_ptrcall_bool(@@mb_can_connect_nodes, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Predicate alias for `can_connect_nodes`
     def can_connect_nodes?(from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Bool
       can_connect_nodes(from_node, from_port, to_node, to_port)
     end
-    @@mb_connect_nodes : Void* = Pointer(Void).null
     def connect_nodes(from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Godot::Error
-      godot_bind(@@mb_connect_nodes, "VisualShaderGroup", "connect_nodes", 3684568301_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_connect_nodes
       val_0 = from_node.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = from_port.to_i64
@@ -2596,11 +4464,10 @@ module Godot
       val_3 = to_port.to_i64
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
-      godot_ptrcall_enum(@@mb_connect_nodes, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     end
-    @@mb_disconnect_nodes : Void* = Pointer(Void).null
     def disconnect_nodes(from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Void
-      godot_bind(@@mb_disconnect_nodes, "VisualShaderGroup", "disconnect_nodes", 4275841770_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_disconnect_nodes
       val_0 = from_node.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = from_port.to_i64
@@ -2610,11 +4477,10 @@ module Godot
       val_3 = to_port.to_i64
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
-      godot_ptrcall_void(@@mb_disconnect_nodes, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_connect_nodes_forced : Void* = Pointer(Void).null
     def connect_nodes_forced(from_node : Int64, from_port : Int64, to_node : Int64, to_port : Int64) : Void
-      godot_bind(@@mb_connect_nodes_forced, "VisualShaderGroup", "connect_nodes_forced", 4275841770_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_connect_nodes_forced
       val_0 = from_node.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = from_port.to_i64
@@ -2624,32 +4490,29 @@ module Godot
       val_3 = to_port.to_i64
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
-      godot_ptrcall_void(@@mb_connect_nodes_forced, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_node_connections : Void* = Pointer(Void).null
-    def get_node_connections() : Pointer(Void)
-      godot_bind(@@mb_get_node_connections, "VisualShaderGroup", "get_node_connections", 3995934104_i64)
-      ret_ptr = Pointer(Void).null
-      godot_ptrcall(@@mb_get_node_connections, @pointer, Pointer(Pointer(Void)).null, pointerof(ret_ptr).as(Void*))
-      ret_ptr
+    def get_node_connections() : Godot::GodotArray(Godot::Dictionary)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_get_node_connections
+      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Dictionary, destroy: true)
     end
-    @@mb_attach_node_to_frame : Void* = Pointer(Void).null
     def attach_node_to_frame(id : Int64, frame : Int64) : Void
-      godot_bind(@@mb_attach_node_to_frame, "VisualShaderGroup", "attach_node_to_frame", 3937882851_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_attach_node_to_frame
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = frame.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_attach_node_to_frame, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_detach_node_from_frame : Void* = Pointer(Void).null
     def detach_node_from_frame(id : Int64) : Void
-      godot_bind(@@mb_detach_node_from_frame, "VisualShaderGroup", "detach_node_from_frame", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderGroup.mb_detach_node_from_frame
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_detach_node_from_frame, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Property `group_name` getter
     def group_name
@@ -2676,6 +4539,109 @@ module Godot
       set_output_port_count(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNode
+      @@mb_get_default_input_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_default_input_port : Void*
+        addr = @@mb_get_default_input_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNode", "get_default_input_port", 1894493699_i64)
+        @@mb_get_default_input_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_output_port_for_preview : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_output_port_for_preview : Void*
+        addr = @@mb_set_output_port_for_preview
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNode", "set_output_port_for_preview", 1286410249_i64)
+        @@mb_set_output_port_for_preview = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_output_port_for_preview : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_output_port_for_preview : Void*
+        addr = @@mb_get_output_port_for_preview
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNode", "get_output_port_for_preview", 3905245786_i64)
+        @@mb_get_output_port_for_preview = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_input_port_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_input_port_default_value : Void*
+        addr = @@mb_set_input_port_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNode", "set_input_port_default_value", 150923387_i64)
+        @@mb_set_input_port_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_input_port_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_input_port_default_value : Void*
+        addr = @@mb_get_input_port_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNode", "get_input_port_default_value", 4227898402_i64)
+        @@mb_get_input_port_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_remove_input_port_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_remove_input_port_default_value : Void*
+        addr = @@mb_remove_input_port_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNode", "remove_input_port_default_value", 1286410249_i64)
+        @@mb_remove_input_port_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_clear_default_input_values : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_clear_default_input_values : Void*
+        addr = @@mb_clear_default_input_values
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNode", "clear_default_input_values", 3218959716_i64)
+        @@mb_clear_default_input_values = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_default_input_values : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_input_values : Void*
+        addr = @@mb_set_default_input_values
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNode", "set_default_input_values", 381264803_i64)
+        @@mb_set_default_input_values = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_default_input_values : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_default_input_values : Void*
+        addr = @@mb_get_default_input_values
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNode", "get_default_input_values", 3995934104_i64)
+        @@mb_get_default_input_values = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_frame : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_frame : Void*
+        addr = @@mb_set_frame
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNode", "set_frame", 1286410249_i64)
+        @@mb_set_frame = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_frame : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_frame : Void*
+        addr = @@mb_get_frame
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNode", "get_frame", 3905245786_i64)
+        @@mb_get_frame = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNode < Godot::Resource
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -2692,30 +4658,26 @@ module Godot
       PortTypeSampler = 8_i64
       PortTypeMax = 9_i64
     end
-    @@mb_get_default_input_port : Void* = Pointer(Void).null
     def get_default_input_port(get_type : PortType | Int) : Int64
-      godot_bind(@@mb_get_default_input_port, "VisualShaderNode", "get_default_input_port", 1894493699_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNode.mb_get_default_input_port
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_int(@@mb_get_default_input_port, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_set_output_port_for_preview : Void* = Pointer(Void).null
     def set_output_port_for_preview(port : Int64) : Void
-      godot_bind(@@mb_set_output_port_for_preview, "VisualShaderNode", "set_output_port_for_preview", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNode.mb_set_output_port_for_preview
       val_0 = port.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_output_port_for_preview, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_output_port_for_preview : Void* = Pointer(Void).null
     def get_output_port_for_preview() : Int64
-      godot_bind(@@mb_get_output_port_for_preview, "VisualShaderNode", "get_output_port_for_preview", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_output_port_for_preview, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNode.mb_get_output_port_for_preview
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_input_port_default_value : Void* = Pointer(Void).null
     def set_input_port_default_value(port : Int64, value : Pointer(Void), prev_value : Pointer(Void)? = nil) : Void
-      godot_bind(@@mb_set_input_port_default_value, "VisualShaderNode", "set_input_port_default_value", 150923387_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNode.mb_set_input_port_default_value
       val_0 = port.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = value
@@ -2723,58 +4685,53 @@ module Godot
       val_2 = prev_value
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_void(@@mb_set_input_port_default_value, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_input_port_default_value : Void* = Pointer(Void).null
     def get_input_port_default_value(port : Int64) : Pointer(Void)
-      godot_bind(@@mb_get_input_port_default_value, "VisualShaderNode", "get_input_port_default_value", 4227898402_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNode.mb_get_input_port_default_value
       val_0 = port.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       ret_var = StaticArray(UInt8, 24).new(0_u8)
-      godot_ptrcall(@@mb_get_input_port_default_value, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
     end
-    @@mb_remove_input_port_default_value : Void* = Pointer(Void).null
     def remove_input_port_default_value(port : Int64) : Void
-      godot_bind(@@mb_remove_input_port_default_value, "VisualShaderNode", "remove_input_port_default_value", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNode.mb_remove_input_port_default_value
       val_0 = port.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_remove_input_port_default_value, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_clear_default_input_values : Void* = Pointer(Void).null
     def clear_default_input_values() : Void
-      godot_bind(@@mb_clear_default_input_values, "VisualShaderNode", "clear_default_input_values", 3218959716_i64)
-      godot_ptrcall_void(@@mb_clear_default_input_values, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNode.mb_clear_default_input_values
+      godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_default_input_values : Void* = Pointer(Void).null
-    def set_default_input_values(values : Pointer(Void)) : Void
-      godot_bind(@@mb_set_default_input_values, "VisualShaderNode", "set_default_input_values", 381264803_i64)
-      val_0 = values
-      arg_0 = pointerof(val_0).as(Void*)
+    def set_default_input_values(values : Godot::GodotArray | ::Array) : Void
+      mb = ::Godot::MethodBinds::VisualShaderNode.mb_set_default_input_values
+      arr_0 = Bridge.make_godot_array(values)
+      arg_0 = arr_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_input_values, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
+    ensure
+      Bridge.free_godot_container(28, arr_0)
     end
-    @@mb_get_default_input_values : Void* = Pointer(Void).null
-    def get_default_input_values() : Pointer(Void)
-      godot_bind(@@mb_get_default_input_values, "VisualShaderNode", "get_default_input_values", 3995934104_i64)
-      ret_ptr = Pointer(Void).null
-      godot_ptrcall(@@mb_get_default_input_values, @pointer, Pointer(Pointer(Void)).null, pointerof(ret_ptr).as(Void*))
-      ret_ptr
+    def get_default_input_values() : Godot::GodotArray(Godot::Variant)
+      mb = ::Godot::MethodBinds::VisualShaderNode.mb_get_default_input_values
+      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Variant, destroy: true)
     end
-    @@mb_set_frame : Void* = Pointer(Void).null
     def set_frame(frame : Int64) : Void
-      godot_bind(@@mb_set_frame, "VisualShaderNode", "set_frame", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNode.mb_set_frame
       val_0 = frame.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_frame, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_frame : Void* = Pointer(Void).null
     def get_frame() : Int64
-      godot_bind(@@mb_get_frame, "VisualShaderNode", "get_frame", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_frame, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNode.mb_get_frame
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `output_port_for_preview` getter
     def output_port_for_preview
@@ -2801,6 +4758,46 @@ module Godot
       set_frame(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeBillboard
+      @@mb_set_billboard_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_billboard_type : Void*
+        addr = @@mb_set_billboard_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeBillboard", "set_billboard_type", 1227463289_i64)
+        @@mb_set_billboard_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_billboard_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_billboard_type : Void*
+        addr = @@mb_get_billboard_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeBillboard", "get_billboard_type", 3724188517_i64)
+        @@mb_get_billboard_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_keep_scale_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_keep_scale_enabled : Void*
+        addr = @@mb_set_keep_scale_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeBillboard", "set_keep_scale_enabled", 2586408642_i64)
+        @@mb_set_keep_scale_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_keep_scale_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_keep_scale_enabled : Void*
+        addr = @@mb_is_keep_scale_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeBillboard", "is_keep_scale_enabled", 36873697_i64)
+        @@mb_is_keep_scale_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeBillboard < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -2812,31 +4809,27 @@ module Godot
       BillboardTypeParticles = 3_i64
       BillboardTypeMax = 4_i64
     end
-    @@mb_set_billboard_type : Void* = Pointer(Void).null
     def set_billboard_type(billboard_type : BillboardType | Int) : Void
-      godot_bind(@@mb_set_billboard_type, "VisualShaderNodeBillboard", "set_billboard_type", 1227463289_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeBillboard.mb_set_billboard_type
       val_0 = billboard_type.is_a?(Int) ? billboard_type.to_i64 : billboard_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_billboard_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_billboard_type : Void* = Pointer(Void).null
     def get_billboard_type() : BillboardType
-      godot_bind(@@mb_get_billboard_type, "VisualShaderNodeBillboard", "get_billboard_type", 3724188517_i64)
-      godot_ptrcall_enum(@@mb_get_billboard_type, @pointer, Pointer(Pointer(Void)).null, BillboardType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeBillboard.mb_get_billboard_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, BillboardType)
     end
-    @@mb_set_keep_scale_enabled : Void* = Pointer(Void).null
     def set_keep_scale_enabled(enabled : Bool) : Void
-      godot_bind(@@mb_set_keep_scale_enabled, "VisualShaderNodeBillboard", "set_keep_scale_enabled", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeBillboard.mb_set_keep_scale_enabled
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_keep_scale_enabled, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_keep_scale_enabled : Void* = Pointer(Void).null
     def is_keep_scale_enabled() : Bool
-      godot_bind(@@mb_is_keep_scale_enabled, "VisualShaderNodeBillboard", "is_keep_scale_enabled", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_keep_scale_enabled, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeBillboard.mb_is_keep_scale_enabled
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_keep_scale_enabled`
     def is_keep_scale_enabled?() : Bool
@@ -2871,22 +4864,42 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeBooleanConstant
+      @@mb_set_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_constant : Void*
+        addr = @@mb_set_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeBooleanConstant", "set_constant", 2586408642_i64)
+        @@mb_set_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_constant : Void*
+        addr = @@mb_get_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeBooleanConstant", "get_constant", 36873697_i64)
+        @@mb_get_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeBooleanConstant < Godot::VisualShaderNodeConstant
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_constant : Void* = Pointer(Void).null
     def set_constant(constant : Bool) : Void
-      godot_bind(@@mb_set_constant, "VisualShaderNodeBooleanConstant", "set_constant", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeBooleanConstant.mb_set_constant
       val_0 = constant
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_constant, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_constant : Void* = Pointer(Void).null
     def get_constant() : Bool
-      godot_bind(@@mb_get_constant, "VisualShaderNodeBooleanConstant", "get_constant", 36873697_i64)
-      godot_ptrcall_bool(@@mb_get_constant, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeBooleanConstant.mb_get_constant
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `get_constant`
     def get_constant?() : Bool
@@ -2904,6 +4917,64 @@ module Godot
       set_constant(val)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeParameter
+      @@mb_set_parameter_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_parameter_name : Void*
+        addr = @@mb_set_parameter_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParameter", "set_parameter_name", 83702148_i64)
+        @@mb_set_parameter_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_parameter_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_parameter_name : Void*
+        addr = @@mb_get_parameter_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParameter", "get_parameter_name", 201670096_i64)
+        @@mb_get_parameter_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_qualifier : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_qualifier : Void*
+        addr = @@mb_set_qualifier
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParameter", "set_qualifier", 1276489447_i64)
+        @@mb_set_qualifier = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_qualifier : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_qualifier : Void*
+        addr = @@mb_get_qualifier
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParameter", "get_qualifier", 3558406205_i64)
+        @@mb_get_qualifier = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_instance_index : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_instance_index : Void*
+        addr = @@mb_set_instance_index
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParameter", "set_instance_index", 1286410249_i64)
+        @@mb_set_instance_index = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_instance_index : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_instance_index : Void*
+        addr = @@mb_get_instance_index
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParameter", "get_instance_index", 3905245786_i64)
+        @@mb_get_instance_index = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeParameter < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -2915,46 +4986,39 @@ module Godot
       QualInstanceIndex = 3_i64
       QualMax = 4_i64
     end
-    @@mb_set_parameter_name : Void* = Pointer(Void).null
     def set_parameter_name(name : String) : Void
-      godot_bind(@@mb_set_parameter_name, "VisualShaderNodeParameter", "set_parameter_name", 83702148_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParameter.mb_set_parameter_name
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_parameter_name, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_parameter_name : Void* = Pointer(Void).null
     def get_parameter_name() : String
-      godot_bind(@@mb_get_parameter_name, "VisualShaderNodeParameter", "get_parameter_name", 201670096_i64)
       godot_call_str("get_parameter_name")
     end
-    @@mb_set_qualifier : Void* = Pointer(Void).null
     def set_qualifier(qualifier : Qualifier | Int) : Void
-      godot_bind(@@mb_set_qualifier, "VisualShaderNodeParameter", "set_qualifier", 1276489447_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParameter.mb_set_qualifier
       val_0 = qualifier.is_a?(Int) ? qualifier.to_i64 : qualifier.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_qualifier, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_qualifier : Void* = Pointer(Void).null
     def get_qualifier() : Qualifier
-      godot_bind(@@mb_get_qualifier, "VisualShaderNodeParameter", "get_qualifier", 3558406205_i64)
-      godot_ptrcall_enum(@@mb_get_qualifier, @pointer, Pointer(Pointer(Void)).null, Qualifier)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParameter.mb_get_qualifier
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Qualifier)
     end
-    @@mb_set_instance_index : Void* = Pointer(Void).null
     def set_instance_index(instance_index : Int64) : Void
-      godot_bind(@@mb_set_instance_index, "VisualShaderNodeParameter", "set_instance_index", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParameter.mb_set_instance_index
       val_0 = instance_index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_instance_index, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_instance_index : Void* = Pointer(Void).null
     def get_instance_index() : Int64
-      godot_bind(@@mb_get_instance_index, "VisualShaderNodeParameter", "get_instance_index", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_instance_index, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParameter.mb_get_instance_index
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `parameter_name` getter
     def parameter_name
@@ -2981,22 +5045,60 @@ module Godot
       set_instance_index(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeBooleanParameter
+      @@mb_set_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value_enabled : Void*
+        addr = @@mb_set_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeBooleanParameter", "set_default_value_enabled", 2586408642_i64)
+        @@mb_set_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_default_value_enabled : Void*
+        addr = @@mb_is_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeBooleanParameter", "is_default_value_enabled", 36873697_i64)
+        @@mb_is_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value : Void*
+        addr = @@mb_set_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeBooleanParameter", "set_default_value", 2586408642_i64)
+        @@mb_set_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_default_value : Void*
+        addr = @@mb_get_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeBooleanParameter", "get_default_value", 36873697_i64)
+        @@mb_get_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeBooleanParameter < Godot::VisualShaderNodeParameter
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_default_value_enabled : Void* = Pointer(Void).null
     def set_default_value_enabled(enabled : Bool) : Void
-      godot_bind(@@mb_set_default_value_enabled, "VisualShaderNodeBooleanParameter", "set_default_value_enabled", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeBooleanParameter.mb_set_default_value_enabled
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value_enabled, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_default_value_enabled : Void* = Pointer(Void).null
     def is_default_value_enabled() : Bool
-      godot_bind(@@mb_is_default_value_enabled, "VisualShaderNodeBooleanParameter", "is_default_value_enabled", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_default_value_enabled, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeBooleanParameter.mb_is_default_value_enabled
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_default_value_enabled`
     def is_default_value_enabled?() : Bool
@@ -3006,18 +5108,16 @@ module Godot
     def default_value_enabled?() : Bool
       is_default_value_enabled()
     end
-    @@mb_set_default_value : Void* = Pointer(Void).null
     def set_default_value(value : Bool) : Void
-      godot_bind(@@mb_set_default_value, "VisualShaderNodeBooleanParameter", "set_default_value", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeBooleanParameter.mb_set_default_value
       val_0 = value
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_default_value : Void* = Pointer(Void).null
     def get_default_value() : Bool
-      godot_bind(@@mb_get_default_value, "VisualShaderNodeBooleanParameter", "get_default_value", 36873697_i64)
-      godot_ptrcall_bool(@@mb_get_default_value, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeBooleanParameter.mb_get_default_value
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `get_default_value`
     def get_default_value?() : Bool
@@ -3043,6 +5143,28 @@ module Godot
       set_default_value(val)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeClamp
+      @@mb_set_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_op_type : Void*
+        addr = @@mb_set_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeClamp", "set_op_type", 405010749_i64)
+        @@mb_set_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_op_type : Void*
+        addr = @@mb_get_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeClamp", "get_op_type", 233276050_i64)
+        @@mb_get_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeClamp < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -3056,18 +5178,16 @@ module Godot
       OpTypeVector4d = 5_i64
       OpTypeMax = 6_i64
     end
-    @@mb_set_op_type : Void* = Pointer(Void).null
     def set_op_type(op_type : OpType | Int) : Void
-      godot_bind(@@mb_set_op_type, "VisualShaderNodeClamp", "set_op_type", 405010749_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeClamp.mb_set_op_type
       val_0 = op_type.is_a?(Int) ? op_type.to_i64 : op_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_op_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_op_type : Void* = Pointer(Void).null
     def get_op_type() : OpType
-      godot_bind(@@mb_get_op_type, "VisualShaderNodeClamp", "get_op_type", 233276050_i64)
-      godot_ptrcall_enum(@@mb_get_op_type, @pointer, Pointer(Pointer(Void)).null, OpType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeClamp.mb_get_op_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, OpType)
     end
     # Property `op_type` getter
     def op_type
@@ -3078,22 +5198,42 @@ module Godot
       set_op_type(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeColorConstant
+      @@mb_set_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_constant : Void*
+        addr = @@mb_set_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeColorConstant", "set_constant", 2920490490_i64)
+        @@mb_set_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_constant : Void*
+        addr = @@mb_get_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeColorConstant", "get_constant", 3444240500_i64)
+        @@mb_get_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeColorConstant < Godot::VisualShaderNodeConstant
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_constant : Void* = Pointer(Void).null
     def set_constant(constant : Color) : Void
-      godot_bind(@@mb_set_constant, "VisualShaderNodeColorConstant", "set_constant", 2920490490_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeColorConstant.mb_set_constant
       val_0 = constant
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_constant, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_constant : Void* = Pointer(Void).null
     def get_constant() : Color
-      godot_bind(@@mb_get_constant, "VisualShaderNodeColorConstant", "get_constant", 3444240500_i64)
-      godot_ptrcall_val(@@mb_get_constant, @pointer, Pointer(Pointer(Void)).null, Color)
+      mb = ::Godot::MethodBinds::VisualShaderNodeColorConstant.mb_get_constant
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Color)
     end
     # Property `constant` getter
     def constant
@@ -3102,6 +5242,28 @@ module Godot
     # Property `constant` setter
     def constant=(val)
       set_constant(val)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeColorFunc
+      @@mb_set_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_function : Void*
+        addr = @@mb_set_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeColorFunc", "set_function", 3973396138_i64)
+        @@mb_set_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_function : Void*
+        addr = @@mb_get_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeColorFunc", "get_function", 554863321_i64)
+        @@mb_get_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeColorFunc < Godot::VisualShaderNode
@@ -3117,18 +5279,16 @@ module Godot
       FuncSrgbToLinear = 5_i64
       FuncMax = 6_i64
     end
-    @@mb_set_function : Void* = Pointer(Void).null
     def set_function(func : Function | Int) : Void
-      godot_bind(@@mb_set_function, "VisualShaderNodeColorFunc", "set_function", 3973396138_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeColorFunc.mb_set_function
       val_0 = func.is_a?(Int) ? func.to_i64 : func.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_function, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_function : Void* = Pointer(Void).null
     def get_function() : Function
-      godot_bind(@@mb_get_function, "VisualShaderNodeColorFunc", "get_function", 554863321_i64)
-      godot_ptrcall_enum(@@mb_get_function, @pointer, Pointer(Pointer(Void)).null, Function)
+      mb = ::Godot::MethodBinds::VisualShaderNodeColorFunc.mb_get_function
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Function)
     end
     # Property `function` getter
     def function
@@ -3137,6 +5297,28 @@ module Godot
     # Property `function` setter
     def function=(val : Int | Enum)
       set_function(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeColorOp
+      @@mb_set_operator : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_operator : Void*
+        addr = @@mb_set_operator
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeColorOp", "set_operator", 4260370673_i64)
+        @@mb_set_operator = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_operator : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_operator : Void*
+        addr = @@mb_get_operator
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeColorOp", "get_operator", 1950956529_i64)
+        @@mb_get_operator = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeColorOp < Godot::VisualShaderNode
@@ -3155,18 +5337,16 @@ module Godot
       OpHardLight = 8_i64
       OpMax = 9_i64
     end
-    @@mb_set_operator : Void* = Pointer(Void).null
     def set_operator(op : Operator | Int) : Void
-      godot_bind(@@mb_set_operator, "VisualShaderNodeColorOp", "set_operator", 4260370673_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeColorOp.mb_set_operator
       val_0 = op.is_a?(Int) ? op.to_i64 : op.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_operator, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_operator : Void* = Pointer(Void).null
     def get_operator() : Operator
-      godot_bind(@@mb_get_operator, "VisualShaderNodeColorOp", "get_operator", 1950956529_i64)
-      godot_ptrcall_enum(@@mb_get_operator, @pointer, Pointer(Pointer(Void)).null, Operator)
+      mb = ::Godot::MethodBinds::VisualShaderNodeColorOp.mb_get_operator
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Operator)
     end
     # Property `operator` getter
     def operator
@@ -3177,22 +5357,60 @@ module Godot
       set_operator(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeColorParameter
+      @@mb_set_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value_enabled : Void*
+        addr = @@mb_set_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeColorParameter", "set_default_value_enabled", 2586408642_i64)
+        @@mb_set_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_default_value_enabled : Void*
+        addr = @@mb_is_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeColorParameter", "is_default_value_enabled", 36873697_i64)
+        @@mb_is_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value : Void*
+        addr = @@mb_set_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeColorParameter", "set_default_value", 2920490490_i64)
+        @@mb_set_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_default_value : Void*
+        addr = @@mb_get_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeColorParameter", "get_default_value", 3444240500_i64)
+        @@mb_get_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeColorParameter < Godot::VisualShaderNodeParameter
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_default_value_enabled : Void* = Pointer(Void).null
     def set_default_value_enabled(enabled : Bool) : Void
-      godot_bind(@@mb_set_default_value_enabled, "VisualShaderNodeColorParameter", "set_default_value_enabled", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeColorParameter.mb_set_default_value_enabled
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value_enabled, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_default_value_enabled : Void* = Pointer(Void).null
     def is_default_value_enabled() : Bool
-      godot_bind(@@mb_is_default_value_enabled, "VisualShaderNodeColorParameter", "is_default_value_enabled", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_default_value_enabled, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeColorParameter.mb_is_default_value_enabled
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_default_value_enabled`
     def is_default_value_enabled?() : Bool
@@ -3202,18 +5420,16 @@ module Godot
     def default_value_enabled?() : Bool
       is_default_value_enabled()
     end
-    @@mb_set_default_value : Void* = Pointer(Void).null
     def set_default_value(value : Color) : Void
-      godot_bind(@@mb_set_default_value, "VisualShaderNodeColorParameter", "set_default_value", 2920490490_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeColorParameter.mb_set_default_value
       val_0 = value
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_default_value : Void* = Pointer(Void).null
     def get_default_value() : Color
-      godot_bind(@@mb_get_default_value, "VisualShaderNodeColorParameter", "get_default_value", 3444240500_i64)
-      godot_ptrcall_val(@@mb_get_default_value, @pointer, Pointer(Pointer(Void)).null, Color)
+      mb = ::Godot::MethodBinds::VisualShaderNodeColorParameter.mb_get_default_value
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Color)
     end
     # Property `default_value_enabled` getter
     def default_value_enabled
@@ -3232,22 +5448,42 @@ module Godot
       set_default_value(val)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeResizableBase
+      @@mb_set_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_size : Void*
+        addr = @@mb_set_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeResizableBase", "set_size", 743155724_i64)
+        @@mb_set_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_size : Void*
+        addr = @@mb_get_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeResizableBase", "get_size", 3341600327_i64)
+        @@mb_get_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeResizableBase < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_size : Void* = Pointer(Void).null
     def set_size(size : Vector2) : Void
-      godot_bind(@@mb_set_size, "VisualShaderNodeResizableBase", "set_size", 743155724_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeResizableBase.mb_set_size
       val_0 = size
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_size, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_size : Void* = Pointer(Void).null
     def get_size() : Vector2
-      godot_bind(@@mb_get_size, "VisualShaderNodeResizableBase", "get_size", 3341600327_i64)
-      godot_ptrcall_val(@@mb_get_size, @pointer, Pointer(Pointer(Void)).null, Vector2)
+      mb = ::Godot::MethodBinds::VisualShaderNodeResizableBase.mb_get_size
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector2)
     end
     # Property `size` getter
     def size
@@ -3258,37 +5494,144 @@ module Godot
       set_size(val)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeFrame
+      @@mb_set_title : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_title : Void*
+        addr = @@mb_set_title
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFrame", "set_title", 83702148_i64)
+        @@mb_set_title = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_title : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_title : Void*
+        addr = @@mb_get_title
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFrame", "get_title", 201670096_i64)
+        @@mb_get_title = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_tint_color_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_tint_color_enabled : Void*
+        addr = @@mb_set_tint_color_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFrame", "set_tint_color_enabled", 2586408642_i64)
+        @@mb_set_tint_color_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_tint_color_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_tint_color_enabled : Void*
+        addr = @@mb_is_tint_color_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFrame", "is_tint_color_enabled", 36873697_i64)
+        @@mb_is_tint_color_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_tint_color : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_tint_color : Void*
+        addr = @@mb_set_tint_color
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFrame", "set_tint_color", 2920490490_i64)
+        @@mb_set_tint_color = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_tint_color : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_tint_color : Void*
+        addr = @@mb_get_tint_color
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFrame", "get_tint_color", 3444240500_i64)
+        @@mb_get_tint_color = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_autoshrink_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_autoshrink_enabled : Void*
+        addr = @@mb_set_autoshrink_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFrame", "set_autoshrink_enabled", 2586408642_i64)
+        @@mb_set_autoshrink_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_autoshrink_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_autoshrink_enabled : Void*
+        addr = @@mb_is_autoshrink_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFrame", "is_autoshrink_enabled", 36873697_i64)
+        @@mb_is_autoshrink_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_attached_node : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_attached_node : Void*
+        addr = @@mb_add_attached_node
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFrame", "add_attached_node", 1286410249_i64)
+        @@mb_add_attached_node = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_remove_attached_node : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_remove_attached_node : Void*
+        addr = @@mb_remove_attached_node
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFrame", "remove_attached_node", 1286410249_i64)
+        @@mb_remove_attached_node = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_attached_nodes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_attached_nodes : Void*
+        addr = @@mb_set_attached_nodes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFrame", "set_attached_nodes", 3614634198_i64)
+        @@mb_set_attached_nodes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_attached_nodes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_attached_nodes : Void*
+        addr = @@mb_get_attached_nodes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFrame", "get_attached_nodes", 1930428628_i64)
+        @@mb_get_attached_nodes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeFrame < Godot::VisualShaderNodeResizableBase
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_title : Void* = Pointer(Void).null
     def set_title(title : String) : Void
-      godot_bind(@@mb_set_title, "VisualShaderNodeFrame", "set_title", 83702148_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFrame.mb_set_title
       str_0 = Bridge.make_string(title)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_title, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_title : Void* = Pointer(Void).null
     def get_title() : String
-      godot_bind(@@mb_get_title, "VisualShaderNodeFrame", "get_title", 201670096_i64)
       godot_call_str("get_title")
     end
-    @@mb_set_tint_color_enabled : Void* = Pointer(Void).null
     def set_tint_color_enabled(enable : Bool) : Void
-      godot_bind(@@mb_set_tint_color_enabled, "VisualShaderNodeFrame", "set_tint_color_enabled", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFrame.mb_set_tint_color_enabled
       val_0 = enable
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_tint_color_enabled, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_tint_color_enabled : Void* = Pointer(Void).null
     def is_tint_color_enabled() : Bool
-      godot_bind(@@mb_is_tint_color_enabled, "VisualShaderNodeFrame", "is_tint_color_enabled", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_tint_color_enabled, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFrame.mb_is_tint_color_enabled
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_tint_color_enabled`
     def is_tint_color_enabled?() : Bool
@@ -3298,31 +5641,27 @@ module Godot
     def tint_color_enabled?() : Bool
       is_tint_color_enabled()
     end
-    @@mb_set_tint_color : Void* = Pointer(Void).null
     def set_tint_color(color : Color) : Void
-      godot_bind(@@mb_set_tint_color, "VisualShaderNodeFrame", "set_tint_color", 2920490490_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFrame.mb_set_tint_color
       val_0 = color
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_tint_color, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_tint_color : Void* = Pointer(Void).null
     def get_tint_color() : Color
-      godot_bind(@@mb_get_tint_color, "VisualShaderNodeFrame", "get_tint_color", 3444240500_i64)
-      godot_ptrcall_val(@@mb_get_tint_color, @pointer, Pointer(Pointer(Void)).null, Color)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFrame.mb_get_tint_color
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Color)
     end
-    @@mb_set_autoshrink_enabled : Void* = Pointer(Void).null
     def set_autoshrink_enabled(enable : Bool) : Void
-      godot_bind(@@mb_set_autoshrink_enabled, "VisualShaderNodeFrame", "set_autoshrink_enabled", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFrame.mb_set_autoshrink_enabled
       val_0 = enable
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_autoshrink_enabled, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_autoshrink_enabled : Void* = Pointer(Void).null
     def is_autoshrink_enabled() : Bool
-      godot_bind(@@mb_is_autoshrink_enabled, "VisualShaderNodeFrame", "is_autoshrink_enabled", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_autoshrink_enabled, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFrame.mb_is_autoshrink_enabled
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_autoshrink_enabled`
     def is_autoshrink_enabled?() : Bool
@@ -3332,36 +5671,34 @@ module Godot
     def autoshrink_enabled?() : Bool
       is_autoshrink_enabled()
     end
-    @@mb_add_attached_node : Void* = Pointer(Void).null
     def add_attached_node(node : Int64) : Void
-      godot_bind(@@mb_add_attached_node, "VisualShaderNodeFrame", "add_attached_node", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFrame.mb_add_attached_node
       val_0 = node.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_add_attached_node, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_remove_attached_node : Void* = Pointer(Void).null
     def remove_attached_node(node : Int64) : Void
-      godot_bind(@@mb_remove_attached_node, "VisualShaderNodeFrame", "remove_attached_node", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFrame.mb_remove_attached_node
       val_0 = node.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_remove_attached_node, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_set_attached_nodes : Void* = Pointer(Void).null
-    def set_attached_nodes(attached_nodes : Pointer(Void)) : Void
-      godot_bind(@@mb_set_attached_nodes, "VisualShaderNodeFrame", "set_attached_nodes", 3614634198_i64)
-      val_0 = attached_nodes
-      arg_0 = pointerof(val_0).as(Void*)
+    def set_attached_nodes(attached_nodes : Godot::PackedInt32Array | ::Array(Int32)) : Void
+      mb = ::Godot::MethodBinds::VisualShaderNodeFrame.mb_set_attached_nodes
+      pba_0 = Bridge.make_packed_array(30, attached_nodes)
+      arg_0 = pba_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_attached_nodes, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
+    ensure
+      Bridge.free_godot_container(30, pba_0)
     end
-    @@mb_get_attached_nodes : Void* = Pointer(Void).null
-    def get_attached_nodes() : Pointer(Void)
-      godot_bind(@@mb_get_attached_nodes, "VisualShaderNodeFrame", "get_attached_nodes", 1930428628_i64)
+    def get_attached_nodes() : Godot::PackedInt32Array
+      mb = ::Godot::MethodBinds::VisualShaderNodeFrame.mb_get_attached_nodes
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
-      godot_ptrcall(@@mb_get_attached_nodes, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_packed_array(30, ret_buf.to_unsafe.as(Void*), Godot::PackedInt32Array, destroy: true)
     end
     # Property `title` getter
     def title
@@ -3407,23 +5744,42 @@ module Godot
       set_attached_nodes(val)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeComment
+      @@mb_set_description : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_description : Void*
+        addr = @@mb_set_description
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeComment", "set_description", 83702148_i64)
+        @@mb_set_description = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_description : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_description : Void*
+        addr = @@mb_get_description
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeComment", "get_description", 201670096_i64)
+        @@mb_get_description = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeComment < Godot::VisualShaderNodeFrame
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_description : Void* = Pointer(Void).null
     def set_description(description : String) : Void
-      godot_bind(@@mb_set_description, "VisualShaderNodeComment", "set_description", 83702148_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeComment.mb_set_description
       str_0 = Bridge.make_string(description)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_description, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_description : Void* = Pointer(Void).null
     def get_description() : String
-      godot_bind(@@mb_get_description, "VisualShaderNodeComment", "get_description", 201670096_i64)
       godot_call_str("get_description")
     end
     # Property `description` getter
@@ -3433,6 +5789,64 @@ module Godot
     # Property `description` setter
     def description=(val)
       set_description(val)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeCompare
+      @@mb_set_comparison_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_comparison_type : Void*
+        addr = @@mb_set_comparison_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCompare", "set_comparison_type", 516558320_i64)
+        @@mb_set_comparison_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_comparison_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_comparison_type : Void*
+        addr = @@mb_get_comparison_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCompare", "get_comparison_type", 3495315961_i64)
+        @@mb_get_comparison_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_function : Void*
+        addr = @@mb_set_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCompare", "set_function", 2370951349_i64)
+        @@mb_set_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_function : Void*
+        addr = @@mb_get_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCompare", "get_function", 4089164265_i64)
+        @@mb_get_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_condition : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_condition : Void*
+        addr = @@mb_set_condition
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCompare", "set_condition", 918742392_i64)
+        @@mb_set_condition = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_condition : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_condition : Void*
+        addr = @@mb_get_condition
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCompare", "get_condition", 3281078941_i64)
+        @@mb_get_condition = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeCompare < Godot::VisualShaderNode
@@ -3464,44 +5878,38 @@ module Godot
       CondAny = 1_i64
       CondMax = 2_i64
     end
-    @@mb_set_comparison_type : Void* = Pointer(Void).null
     def set_comparison_type(get_type : ComparisonType | Int) : Void
-      godot_bind(@@mb_set_comparison_type, "VisualShaderNodeCompare", "set_comparison_type", 516558320_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCompare.mb_set_comparison_type
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_comparison_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_comparison_type : Void* = Pointer(Void).null
     def get_comparison_type() : ComparisonType
-      godot_bind(@@mb_get_comparison_type, "VisualShaderNodeCompare", "get_comparison_type", 3495315961_i64)
-      godot_ptrcall_enum(@@mb_get_comparison_type, @pointer, Pointer(Pointer(Void)).null, ComparisonType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCompare.mb_get_comparison_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, ComparisonType)
     end
-    @@mb_set_function : Void* = Pointer(Void).null
     def set_function(func : Function | Int) : Void
-      godot_bind(@@mb_set_function, "VisualShaderNodeCompare", "set_function", 2370951349_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCompare.mb_set_function
       val_0 = func.is_a?(Int) ? func.to_i64 : func.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_function, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_function : Void* = Pointer(Void).null
     def get_function() : Function
-      godot_bind(@@mb_get_function, "VisualShaderNodeCompare", "get_function", 4089164265_i64)
-      godot_ptrcall_enum(@@mb_get_function, @pointer, Pointer(Pointer(Void)).null, Function)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCompare.mb_get_function
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Function)
     end
-    @@mb_set_condition : Void* = Pointer(Void).null
     def set_condition(condition : Condition | Int) : Void
-      godot_bind(@@mb_set_condition, "VisualShaderNodeCompare", "set_condition", 918742392_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCompare.mb_set_condition
       val_0 = condition.is_a?(Int) ? condition.to_i64 : condition.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_condition, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_condition : Void* = Pointer(Void).null
     def get_condition() : Condition
-      godot_bind(@@mb_get_condition, "VisualShaderNodeCompare", "get_condition", 3281078941_i64)
-      godot_ptrcall_enum(@@mb_get_condition, @pointer, Pointer(Pointer(Void)).null, Condition)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCompare.mb_get_condition
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Condition)
     end
     # Property `type` getter
     def get_type
@@ -3528,6 +5936,64 @@ module Godot
       set_condition(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeCubemap
+      @@mb_set_source : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_source : Void*
+        addr = @@mb_set_source
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCubemap", "set_source", 1625400621_i64)
+        @@mb_set_source = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_source : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_source : Void*
+        addr = @@mb_get_source
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCubemap", "get_source", 2222048781_i64)
+        @@mb_get_source = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_cube_map : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_cube_map : Void*
+        addr = @@mb_set_cube_map
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCubemap", "set_cube_map", 1278366092_i64)
+        @@mb_set_cube_map = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_cube_map : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_cube_map : Void*
+        addr = @@mb_get_cube_map
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCubemap", "get_cube_map", 3984243839_i64)
+        @@mb_get_cube_map = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_texture_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_texture_type : Void*
+        addr = @@mb_set_texture_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCubemap", "set_texture_type", 1899718876_i64)
+        @@mb_set_texture_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_texture_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_texture_type : Void*
+        addr = @@mb_get_texture_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCubemap", "get_texture_type", 3356498888_i64)
+        @@mb_get_texture_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeCubemap < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -3543,44 +6009,38 @@ module Godot
       TypeNormalMap = 2_i64
       TypeMax = 3_i64
     end
-    @@mb_set_source : Void* = Pointer(Void).null
     def set_source(value : Source | Int) : Void
-      godot_bind(@@mb_set_source, "VisualShaderNodeCubemap", "set_source", 1625400621_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCubemap.mb_set_source
       val_0 = value.is_a?(Int) ? value.to_i64 : value.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_source, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_source : Void* = Pointer(Void).null
     def get_source() : Source
-      godot_bind(@@mb_get_source, "VisualShaderNodeCubemap", "get_source", 2222048781_i64)
-      godot_ptrcall_enum(@@mb_get_source, @pointer, Pointer(Pointer(Void)).null, Source)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCubemap.mb_get_source
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Source)
     end
-    @@mb_set_cube_map : Void* = Pointer(Void).null
     def set_cube_map(value : TextureLayered?) : Void
-      godot_bind(@@mb_set_cube_map, "VisualShaderNodeCubemap", "set_cube_map", 1278366092_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCubemap.mb_set_cube_map
       arg_ptr_0 = value ? value.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_cube_map, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_cube_map : Void* = Pointer(Void).null
     def get_cube_map() : TextureLayered
-      godot_bind(@@mb_get_cube_map, "VisualShaderNodeCubemap", "get_cube_map", 3984243839_i64)
-      godot_ptrcall_obj(@@mb_get_cube_map, @pointer, Pointer(Pointer(Void)).null, TextureLayered)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCubemap.mb_get_cube_map
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, TextureLayered)
     end
-    @@mb_set_texture_type : Void* = Pointer(Void).null
     def set_texture_type(value : TextureType | Int) : Void
-      godot_bind(@@mb_set_texture_type, "VisualShaderNodeCubemap", "set_texture_type", 1899718876_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCubemap.mb_set_texture_type
       val_0 = value.is_a?(Int) ? value.to_i64 : value.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_texture_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_texture_type : Void* = Pointer(Void).null
     def get_texture_type() : TextureType
-      godot_bind(@@mb_get_texture_type, "VisualShaderNodeCubemap", "get_texture_type", 3356498888_i64)
-      godot_ptrcall_enum(@@mb_get_texture_type, @pointer, Pointer(Pointer(Void)).null, TextureType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCubemap.mb_get_texture_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, TextureType)
     end
     # Property `source` getter
     def source
@@ -3605,6 +6065,100 @@ module Godot
     # Property `texture_type` setter
     def texture_type=(val : Int | Enum)
       set_texture_type(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeTextureParameter
+      @@mb_set_texture_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_texture_type : Void*
+        addr = @@mb_set_texture_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTextureParameter", "set_texture_type", 2227296876_i64)
+        @@mb_set_texture_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_texture_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_texture_type : Void*
+        addr = @@mb_get_texture_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTextureParameter", "get_texture_type", 367922070_i64)
+        @@mb_get_texture_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_color_default : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_color_default : Void*
+        addr = @@mb_set_color_default
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTextureParameter", "set_color_default", 4217624432_i64)
+        @@mb_set_color_default = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_color_default : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_color_default : Void*
+        addr = @@mb_get_color_default
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTextureParameter", "get_color_default", 3837060134_i64)
+        @@mb_get_color_default = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_texture_filter : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_texture_filter : Void*
+        addr = @@mb_set_texture_filter
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTextureParameter", "set_texture_filter", 2147684752_i64)
+        @@mb_set_texture_filter = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_texture_filter : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_texture_filter : Void*
+        addr = @@mb_get_texture_filter
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTextureParameter", "get_texture_filter", 4184490817_i64)
+        @@mb_get_texture_filter = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_texture_repeat : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_texture_repeat : Void*
+        addr = @@mb_set_texture_repeat
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTextureParameter", "set_texture_repeat", 2036143070_i64)
+        @@mb_set_texture_repeat = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_texture_repeat : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_texture_repeat : Void*
+        addr = @@mb_get_texture_repeat
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTextureParameter", "get_texture_repeat", 1690132794_i64)
+        @@mb_get_texture_repeat = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_texture_source : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_texture_source : Void*
+        addr = @@mb_set_texture_source
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTextureParameter", "set_texture_source", 1212687372_i64)
+        @@mb_set_texture_source = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_texture_source : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_texture_source : Void*
+        addr = @@mb_get_texture_source
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTextureParameter", "get_texture_source", 2039092262_i64)
+        @@mb_get_texture_source = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeTextureParameter < Godot::VisualShaderNodeParameter
@@ -3647,70 +6201,60 @@ module Godot
       SourceNormalRoughness = 3_i64
       SourceMax = 4_i64
     end
-    @@mb_set_texture_type : Void* = Pointer(Void).null
     def set_texture_type(get_type : TextureType | Int) : Void
-      godot_bind(@@mb_set_texture_type, "VisualShaderNodeTextureParameter", "set_texture_type", 2227296876_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTextureParameter.mb_set_texture_type
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_texture_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_texture_type : Void* = Pointer(Void).null
     def get_texture_type() : TextureType
-      godot_bind(@@mb_get_texture_type, "VisualShaderNodeTextureParameter", "get_texture_type", 367922070_i64)
-      godot_ptrcall_enum(@@mb_get_texture_type, @pointer, Pointer(Pointer(Void)).null, TextureType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTextureParameter.mb_get_texture_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, TextureType)
     end
-    @@mb_set_color_default : Void* = Pointer(Void).null
     def set_color_default(color : ColorDefault | Int) : Void
-      godot_bind(@@mb_set_color_default, "VisualShaderNodeTextureParameter", "set_color_default", 4217624432_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTextureParameter.mb_set_color_default
       val_0 = color.is_a?(Int) ? color.to_i64 : color.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_color_default, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_color_default : Void* = Pointer(Void).null
     def get_color_default() : ColorDefault
-      godot_bind(@@mb_get_color_default, "VisualShaderNodeTextureParameter", "get_color_default", 3837060134_i64)
-      godot_ptrcall_enum(@@mb_get_color_default, @pointer, Pointer(Pointer(Void)).null, ColorDefault)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTextureParameter.mb_get_color_default
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, ColorDefault)
     end
-    @@mb_set_texture_filter : Void* = Pointer(Void).null
     def set_texture_filter(filter : TextureFilter | Int) : Void
-      godot_bind(@@mb_set_texture_filter, "VisualShaderNodeTextureParameter", "set_texture_filter", 2147684752_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTextureParameter.mb_set_texture_filter
       val_0 = filter.is_a?(Int) ? filter.to_i64 : filter.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_texture_filter, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_texture_filter : Void* = Pointer(Void).null
     def get_texture_filter() : TextureFilter
-      godot_bind(@@mb_get_texture_filter, "VisualShaderNodeTextureParameter", "get_texture_filter", 4184490817_i64)
-      godot_ptrcall_enum(@@mb_get_texture_filter, @pointer, Pointer(Pointer(Void)).null, TextureFilter)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTextureParameter.mb_get_texture_filter
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, TextureFilter)
     end
-    @@mb_set_texture_repeat : Void* = Pointer(Void).null
     def set_texture_repeat(repeat : TextureRepeat | Int) : Void
-      godot_bind(@@mb_set_texture_repeat, "VisualShaderNodeTextureParameter", "set_texture_repeat", 2036143070_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTextureParameter.mb_set_texture_repeat
       val_0 = repeat.is_a?(Int) ? repeat.to_i64 : repeat.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_texture_repeat, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_texture_repeat : Void* = Pointer(Void).null
     def get_texture_repeat() : TextureRepeat
-      godot_bind(@@mb_get_texture_repeat, "VisualShaderNodeTextureParameter", "get_texture_repeat", 1690132794_i64)
-      godot_ptrcall_enum(@@mb_get_texture_repeat, @pointer, Pointer(Pointer(Void)).null, TextureRepeat)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTextureParameter.mb_get_texture_repeat
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, TextureRepeat)
     end
-    @@mb_set_texture_source : Void* = Pointer(Void).null
     def set_texture_source(source : TextureSource | Int) : Void
-      godot_bind(@@mb_set_texture_source, "VisualShaderNodeTextureParameter", "set_texture_source", 1212687372_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTextureParameter.mb_set_texture_source
       val_0 = source.is_a?(Int) ? source.to_i64 : source.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_texture_source, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_texture_source : Void* = Pointer(Void).null
     def get_texture_source() : TextureSource
-      godot_bind(@@mb_get_texture_source, "VisualShaderNodeTextureParameter", "get_texture_source", 2039092262_i64)
-      godot_ptrcall_enum(@@mb_get_texture_source, @pointer, Pointer(Pointer(Void)).null, TextureSource)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTextureParameter.mb_get_texture_source
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, TextureSource)
     end
     # Property `texture_type` getter
     def texture_type
@@ -3758,22 +6302,42 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeCurveTexture
+      @@mb_set_texture : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_texture : Void*
+        addr = @@mb_set_texture
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCurveTexture", "set_texture", 181872837_i64)
+        @@mb_set_texture = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_texture : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_texture : Void*
+        addr = @@mb_get_texture
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCurveTexture", "get_texture", 2800800579_i64)
+        @@mb_get_texture = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeCurveTexture < Godot::VisualShaderNodeResizableBase
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_texture : Void* = Pointer(Void).null
     def set_texture(texture : CurveTexture?) : Void
-      godot_bind(@@mb_set_texture, "VisualShaderNodeCurveTexture", "set_texture", 181872837_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCurveTexture.mb_set_texture
       arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_texture, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_texture : Void* = Pointer(Void).null
     def get_texture() : CurveTexture
-      godot_bind(@@mb_get_texture, "VisualShaderNodeCurveTexture", "get_texture", 2800800579_i64)
-      godot_ptrcall_obj(@@mb_get_texture, @pointer, Pointer(Pointer(Void)).null, CurveTexture)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCurveTexture.mb_get_texture
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, CurveTexture)
     end
     # Property `texture` getter
     def texture
@@ -3782,24 +6346,44 @@ module Godot
     # Property `texture` setter
     def texture=(val)
       set_texture(val)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeCurveXYZTexture
+      @@mb_set_texture : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_texture : Void*
+        addr = @@mb_set_texture
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCurveXYZTexture", "set_texture", 8031783_i64)
+        @@mb_set_texture = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_texture : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_texture : Void*
+        addr = @@mb_get_texture
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCurveXYZTexture", "get_texture", 1950275015_i64)
+        @@mb_get_texture = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeCurveXYZTexture < Godot::VisualShaderNodeResizableBase
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_texture : Void* = Pointer(Void).null
     def set_texture(texture : CurveXYZTexture?) : Void
-      godot_bind(@@mb_set_texture, "VisualShaderNodeCurveXYZTexture", "set_texture", 8031783_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCurveXYZTexture.mb_set_texture
       arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_texture, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_texture : Void* = Pointer(Void).null
     def get_texture() : CurveXYZTexture
-      godot_bind(@@mb_get_texture, "VisualShaderNodeCurveXYZTexture", "get_texture", 1950275015_i64)
-      godot_ptrcall_obj(@@mb_get_texture, @pointer, Pointer(Pointer(Void)).null, CurveXYZTexture)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCurveXYZTexture.mb_get_texture
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, CurveXYZTexture)
     end
     # Property `texture` getter
     def texture
@@ -3810,17 +6394,29 @@ module Godot
       set_texture(val)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeCustom
+      @@mb_get_option_index : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_option_index : Void*
+        addr = @@mb_get_option_index
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeCustom", "get_option_index", 923996154_i64)
+        @@mb_get_option_index = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeCustom < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_get_option_index : Void* = Pointer(Void).null
     def get_option_index(option : Int64) : Int64
-      godot_bind(@@mb_get_option_index, "VisualShaderNodeCustom", "get_option_index", 923996154_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeCustom.mb_get_option_index
       val_0 = option.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_int(@@mb_get_option_index, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Property `initialized` getter
     def initialized
@@ -3832,6 +6428,64 @@ module Godot
     # Property `properties` getter
     def properties
       get_properties
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeDerivativeFunc
+      @@mb_set_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_op_type : Void*
+        addr = @@mb_set_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeDerivativeFunc", "set_op_type", 377800221_i64)
+        @@mb_set_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_op_type : Void*
+        addr = @@mb_get_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeDerivativeFunc", "get_op_type", 3997800514_i64)
+        @@mb_get_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_function : Void*
+        addr = @@mb_set_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeDerivativeFunc", "set_function", 1944704156_i64)
+        @@mb_set_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_function : Void*
+        addr = @@mb_get_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeDerivativeFunc", "get_function", 2389093396_i64)
+        @@mb_get_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_precision : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_precision : Void*
+        addr = @@mb_set_precision
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeDerivativeFunc", "set_precision", 797270566_i64)
+        @@mb_set_precision = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_precision : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_precision : Void*
+        addr = @@mb_get_precision
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeDerivativeFunc", "get_precision", 3822547323_i64)
+        @@mb_get_precision = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeDerivativeFunc < Godot::VisualShaderNode
@@ -3857,44 +6511,38 @@ module Godot
       PrecisionFine = 2_i64
       PrecisionMax = 3_i64
     end
-    @@mb_set_op_type : Void* = Pointer(Void).null
     def set_op_type(get_type : OpType | Int) : Void
-      godot_bind(@@mb_set_op_type, "VisualShaderNodeDerivativeFunc", "set_op_type", 377800221_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeDerivativeFunc.mb_set_op_type
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_op_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_op_type : Void* = Pointer(Void).null
     def get_op_type() : OpType
-      godot_bind(@@mb_get_op_type, "VisualShaderNodeDerivativeFunc", "get_op_type", 3997800514_i64)
-      godot_ptrcall_enum(@@mb_get_op_type, @pointer, Pointer(Pointer(Void)).null, OpType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeDerivativeFunc.mb_get_op_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, OpType)
     end
-    @@mb_set_function : Void* = Pointer(Void).null
     def set_function(func : Function | Int) : Void
-      godot_bind(@@mb_set_function, "VisualShaderNodeDerivativeFunc", "set_function", 1944704156_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeDerivativeFunc.mb_set_function
       val_0 = func.is_a?(Int) ? func.to_i64 : func.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_function, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_function : Void* = Pointer(Void).null
     def get_function() : Function
-      godot_bind(@@mb_get_function, "VisualShaderNodeDerivativeFunc", "get_function", 2389093396_i64)
-      godot_ptrcall_enum(@@mb_get_function, @pointer, Pointer(Pointer(Void)).null, Function)
+      mb = ::Godot::MethodBinds::VisualShaderNodeDerivativeFunc.mb_get_function
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Function)
     end
-    @@mb_set_precision : Void* = Pointer(Void).null
     def set_precision(precision : Precision | Int) : Void
-      godot_bind(@@mb_set_precision, "VisualShaderNodeDerivativeFunc", "set_precision", 797270566_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeDerivativeFunc.mb_set_precision
       val_0 = precision.is_a?(Int) ? precision.to_i64 : precision.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_precision, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_precision : Void* = Pointer(Void).null
     def get_precision() : Precision
-      godot_bind(@@mb_get_precision, "VisualShaderNodeDerivativeFunc", "get_precision", 3822547323_i64)
-      godot_ptrcall_enum(@@mb_get_precision, @pointer, Pointer(Pointer(Void)).null, Precision)
+      mb = ::Godot::MethodBinds::VisualShaderNodeDerivativeFunc.mb_get_precision
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Precision)
     end
     # Property `op_type` getter
     def op_type
@@ -3936,47 +6584,233 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeGroupBase
+      @@mb_set_inputs : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_inputs : Void*
+        addr = @@mb_set_inputs
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "set_inputs", 83702148_i64)
+        @@mb_set_inputs = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_inputs : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_inputs : Void*
+        addr = @@mb_get_inputs
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "get_inputs", 201670096_i64)
+        @@mb_get_inputs = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_outputs : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_outputs : Void*
+        addr = @@mb_set_outputs
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "set_outputs", 83702148_i64)
+        @@mb_set_outputs = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_outputs : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_outputs : Void*
+        addr = @@mb_get_outputs
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "get_outputs", 201670096_i64)
+        @@mb_get_outputs = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_valid_port_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_valid_port_name : Void*
+        addr = @@mb_is_valid_port_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "is_valid_port_name", 3927539163_i64)
+        @@mb_is_valid_port_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_input_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_input_port : Void*
+        addr = @@mb_add_input_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "add_input_port", 2285447957_i64)
+        @@mb_add_input_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_remove_input_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_remove_input_port : Void*
+        addr = @@mb_remove_input_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "remove_input_port", 1286410249_i64)
+        @@mb_remove_input_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_input_port_count : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_input_port_count : Void*
+        addr = @@mb_get_input_port_count
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "get_input_port_count", 3905245786_i64)
+        @@mb_get_input_port_count = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_has_input_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_has_input_port : Void*
+        addr = @@mb_has_input_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "has_input_port", 1116898809_i64)
+        @@mb_has_input_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_clear_input_ports : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_clear_input_ports : Void*
+        addr = @@mb_clear_input_ports
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "clear_input_ports", 3218959716_i64)
+        @@mb_clear_input_ports = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_output_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_output_port : Void*
+        addr = @@mb_add_output_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "add_output_port", 2285447957_i64)
+        @@mb_add_output_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_remove_output_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_remove_output_port : Void*
+        addr = @@mb_remove_output_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "remove_output_port", 1286410249_i64)
+        @@mb_remove_output_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_output_port_count : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_output_port_count : Void*
+        addr = @@mb_get_output_port_count
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "get_output_port_count", 3905245786_i64)
+        @@mb_get_output_port_count = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_has_output_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_has_output_port : Void*
+        addr = @@mb_has_output_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "has_output_port", 1116898809_i64)
+        @@mb_has_output_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_clear_output_ports : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_clear_output_ports : Void*
+        addr = @@mb_clear_output_ports
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "clear_output_ports", 3218959716_i64)
+        @@mb_clear_output_ports = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_input_port_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_input_port_name : Void*
+        addr = @@mb_set_input_port_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "set_input_port_name", 501894301_i64)
+        @@mb_set_input_port_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_input_port_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_input_port_type : Void*
+        addr = @@mb_set_input_port_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "set_input_port_type", 3937882851_i64)
+        @@mb_set_input_port_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_output_port_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_output_port_name : Void*
+        addr = @@mb_set_output_port_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "set_output_port_name", 501894301_i64)
+        @@mb_set_output_port_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_output_port_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_output_port_type : Void*
+        addr = @@mb_set_output_port_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "set_output_port_type", 3937882851_i64)
+        @@mb_set_output_port_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_free_input_port_id : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_free_input_port_id : Void*
+        addr = @@mb_get_free_input_port_id
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "get_free_input_port_id", 3905245786_i64)
+        @@mb_get_free_input_port_id = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_free_output_port_id : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_free_output_port_id : Void*
+        addr = @@mb_get_free_output_port_id
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroupBase", "get_free_output_port_id", 3905245786_i64)
+        @@mb_get_free_output_port_id = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeGroupBase < Godot::VisualShaderNodeResizableBase
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_inputs : Void* = Pointer(Void).null
     def set_inputs(inputs : String) : Void
-      godot_bind(@@mb_set_inputs, "VisualShaderNodeGroupBase", "set_inputs", 83702148_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_set_inputs
       str_0 = Bridge.make_string(inputs)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_inputs, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_inputs : Void* = Pointer(Void).null
     def get_inputs() : String
-      godot_bind(@@mb_get_inputs, "VisualShaderNodeGroupBase", "get_inputs", 201670096_i64)
       godot_call_str("get_inputs")
     end
-    @@mb_set_outputs : Void* = Pointer(Void).null
     def set_outputs(outputs : String) : Void
-      godot_bind(@@mb_set_outputs, "VisualShaderNodeGroupBase", "set_outputs", 83702148_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_set_outputs
       str_0 = Bridge.make_string(outputs)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_outputs, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_outputs : Void* = Pointer(Void).null
     def get_outputs() : String
-      godot_bind(@@mb_get_outputs, "VisualShaderNodeGroupBase", "get_outputs", 201670096_i64)
       godot_call_str("get_outputs")
     end
-    @@mb_is_valid_port_name : Void* = Pointer(Void).null
     def is_valid_port_name(name : String) : Bool
-      godot_bind(@@mb_is_valid_port_name, "VisualShaderNodeGroupBase", "is_valid_port_name", 3927539163_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_is_valid_port_name
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_bool(@@mb_is_valid_port_name, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
@@ -3988,9 +6822,8 @@ module Godot
     def valid_port_name?(name : String) : Bool
       is_valid_port_name(name)
     end
-    @@mb_add_input_port : Void* = Pointer(Void).null
     def add_input_port(id : Int64, get_type : Int64, name : String) : Void
-      godot_bind(@@mb_add_input_port, "VisualShaderNodeGroupBase", "add_input_port", 2285447957_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_add_input_port
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = get_type.to_i64
@@ -3998,43 +6831,38 @@ module Godot
       str_2 = Bridge.make_string(name)
       arg_2 = str_2
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_void(@@mb_add_input_port, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_2)
     end
-    @@mb_remove_input_port : Void* = Pointer(Void).null
     def remove_input_port(id : Int64) : Void
-      godot_bind(@@mb_remove_input_port, "VisualShaderNodeGroupBase", "remove_input_port", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_remove_input_port
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_remove_input_port, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_input_port_count : Void* = Pointer(Void).null
     def get_input_port_count() : Int64
-      godot_bind(@@mb_get_input_port_count, "VisualShaderNodeGroupBase", "get_input_port_count", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_input_port_count, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_get_input_port_count
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_has_input_port : Void* = Pointer(Void).null
     def has_input_port(id : Int64) : Bool
-      godot_bind(@@mb_has_input_port, "VisualShaderNodeGroupBase", "has_input_port", 1116898809_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_has_input_port
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_bool(@@mb_has_input_port, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Predicate alias for `has_input_port`
     def has_input_port?(id : Int64) : Bool
       has_input_port(id)
     end
-    @@mb_clear_input_ports : Void* = Pointer(Void).null
     def clear_input_ports() : Void
-      godot_bind(@@mb_clear_input_ports, "VisualShaderNodeGroupBase", "clear_input_ports", 3218959716_i64)
-      godot_ptrcall_void(@@mb_clear_input_ports, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_clear_input_ports
+      godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_add_output_port : Void* = Pointer(Void).null
     def add_output_port(id : Int64, get_type : Int64, name : String) : Void
-      godot_bind(@@mb_add_output_port, "VisualShaderNodeGroupBase", "add_output_port", 2285447957_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_add_output_port
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = get_type.to_i64
@@ -4042,112 +6870,121 @@ module Godot
       str_2 = Bridge.make_string(name)
       arg_2 = str_2
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_void(@@mb_add_output_port, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_2)
     end
-    @@mb_remove_output_port : Void* = Pointer(Void).null
     def remove_output_port(id : Int64) : Void
-      godot_bind(@@mb_remove_output_port, "VisualShaderNodeGroupBase", "remove_output_port", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_remove_output_port
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_remove_output_port, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_output_port_count : Void* = Pointer(Void).null
     def get_output_port_count() : Int64
-      godot_bind(@@mb_get_output_port_count, "VisualShaderNodeGroupBase", "get_output_port_count", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_output_port_count, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_get_output_port_count
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_has_output_port : Void* = Pointer(Void).null
     def has_output_port(id : Int64) : Bool
-      godot_bind(@@mb_has_output_port, "VisualShaderNodeGroupBase", "has_output_port", 1116898809_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_has_output_port
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_bool(@@mb_has_output_port, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Predicate alias for `has_output_port`
     def has_output_port?(id : Int64) : Bool
       has_output_port(id)
     end
-    @@mb_clear_output_ports : Void* = Pointer(Void).null
     def clear_output_ports() : Void
-      godot_bind(@@mb_clear_output_ports, "VisualShaderNodeGroupBase", "clear_output_ports", 3218959716_i64)
-      godot_ptrcall_void(@@mb_clear_output_ports, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_clear_output_ports
+      godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_input_port_name : Void* = Pointer(Void).null
     def set_input_port_name(id : Int64, name : String) : Void
-      godot_bind(@@mb_set_input_port_name, "VisualShaderNodeGroupBase", "set_input_port_name", 501894301_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_set_input_port_name
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       str_1 = Bridge.make_string(name)
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_input_port_name, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_1)
     end
-    @@mb_set_input_port_type : Void* = Pointer(Void).null
     def set_input_port_type(id : Int64, get_type : Int64) : Void
-      godot_bind(@@mb_set_input_port_type, "VisualShaderNodeGroupBase", "set_input_port_type", 3937882851_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_set_input_port_type
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = get_type.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_input_port_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_set_output_port_name : Void* = Pointer(Void).null
     def set_output_port_name(id : Int64, name : String) : Void
-      godot_bind(@@mb_set_output_port_name, "VisualShaderNodeGroupBase", "set_output_port_name", 501894301_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_set_output_port_name
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       str_1 = Bridge.make_string(name)
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_output_port_name, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_1)
     end
-    @@mb_set_output_port_type : Void* = Pointer(Void).null
     def set_output_port_type(id : Int64, get_type : Int64) : Void
-      godot_bind(@@mb_set_output_port_type, "VisualShaderNodeGroupBase", "set_output_port_type", 3937882851_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_set_output_port_type
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = get_type.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_output_port_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_free_input_port_id : Void* = Pointer(Void).null
     def get_free_input_port_id() : Int64
-      godot_bind(@@mb_get_free_input_port_id, "VisualShaderNodeGroupBase", "get_free_input_port_id", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_free_input_port_id, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_get_free_input_port_id
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_free_output_port_id : Void* = Pointer(Void).null
     def get_free_output_port_id() : Int64
-      godot_bind(@@mb_get_free_output_port_id, "VisualShaderNodeGroupBase", "get_free_output_port_id", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_free_output_port_id, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroupBase.mb_get_free_output_port_id
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeExpression
+      @@mb_set_expression : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_expression : Void*
+        addr = @@mb_set_expression
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeExpression", "set_expression", 83702148_i64)
+        @@mb_set_expression = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_expression : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_expression : Void*
+        addr = @@mb_get_expression
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeExpression", "get_expression", 201670096_i64)
+        @@mb_get_expression = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeExpression < Godot::VisualShaderNodeGroupBase
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_expression : Void* = Pointer(Void).null
     def set_expression(expression : String) : Void
-      godot_bind(@@mb_set_expression, "VisualShaderNodeExpression", "set_expression", 83702148_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeExpression.mb_set_expression
       str_0 = Bridge.make_string(expression)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_expression, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_expression : Void* = Pointer(Void).null
     def get_expression() : String
-      godot_bind(@@mb_get_expression, "VisualShaderNodeExpression", "get_expression", 201670096_i64)
       godot_call_str("get_expression")
     end
     # Property `expression` getter
@@ -4157,6 +6994,28 @@ module Godot
     # Property `expression` setter
     def expression=(val)
       set_expression(val)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeVectorBase
+      @@mb_set_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_op_type : Void*
+        addr = @@mb_set_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVectorBase", "set_op_type", 1692596998_i64)
+        @@mb_set_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_op_type : Void*
+        addr = @@mb_get_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVectorBase", "get_op_type", 2568738462_i64)
+        @@mb_get_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeVectorBase < Godot::VisualShaderNode
@@ -4169,18 +7028,16 @@ module Godot
       OpTypeVector4d = 2_i64
       OpTypeMax = 3_i64
     end
-    @@mb_set_op_type : Void* = Pointer(Void).null
     def set_op_type(get_type : OpType | Int) : Void
-      godot_bind(@@mb_set_op_type, "VisualShaderNodeVectorBase", "set_op_type", 1692596998_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVectorBase.mb_set_op_type
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_op_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_op_type : Void* = Pointer(Void).null
     def get_op_type() : OpType
-      godot_bind(@@mb_get_op_type, "VisualShaderNodeVectorBase", "get_op_type", 2568738462_i64)
-      godot_ptrcall_enum(@@mb_get_op_type, @pointer, Pointer(Pointer(Void)).null, OpType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVectorBase.mb_get_op_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, OpType)
     end
     # Property `op_type` getter
     def op_type
@@ -4196,22 +7053,42 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeFloatConstant
+      @@mb_set_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_constant : Void*
+        addr = @@mb_set_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatConstant", "set_constant", 373806689_i64)
+        @@mb_set_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_constant : Void*
+        addr = @@mb_get_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatConstant", "get_constant", 1740695150_i64)
+        @@mb_get_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeFloatConstant < Godot::VisualShaderNodeConstant
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_constant : Void* = Pointer(Void).null
     def set_constant(constant : Float64) : Void
-      godot_bind(@@mb_set_constant, "VisualShaderNodeFloatConstant", "set_constant", 373806689_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatConstant.mb_set_constant
       val_0 = constant.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_constant, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_constant : Void* = Pointer(Void).null
     def get_constant() : Float64
-      godot_bind(@@mb_get_constant, "VisualShaderNodeFloatConstant", "get_constant", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_constant, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatConstant.mb_get_constant
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `constant` getter
     def constant
@@ -4220,6 +7097,28 @@ module Godot
     # Property `constant` setter
     def constant=(val : Number)
       set_constant(val.to_f64)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeFloatFunc
+      @@mb_set_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_function : Void*
+        addr = @@mb_set_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatFunc", "set_function", 536026177_i64)
+        @@mb_set_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_function : Void*
+        addr = @@mb_get_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatFunc", "get_function", 2033948868_i64)
+        @@mb_get_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeFloatFunc < Godot::VisualShaderNode
@@ -4261,18 +7160,16 @@ module Godot
       FuncOneminus = 31_i64
       FuncMax = 32_i64
     end
-    @@mb_set_function : Void* = Pointer(Void).null
     def set_function(func : Function | Int) : Void
-      godot_bind(@@mb_set_function, "VisualShaderNodeFloatFunc", "set_function", 536026177_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatFunc.mb_set_function
       val_0 = func.is_a?(Int) ? func.to_i64 : func.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_function, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_function : Void* = Pointer(Void).null
     def get_function() : Function
-      godot_bind(@@mb_get_function, "VisualShaderNodeFloatFunc", "get_function", 2033948868_i64)
-      godot_ptrcall_enum(@@mb_get_function, @pointer, Pointer(Pointer(Void)).null, Function)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatFunc.mb_get_function
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Function)
     end
     # Property `function` getter
     def function
@@ -4281,6 +7178,28 @@ module Godot
     # Property `function` setter
     def function=(val : Int | Enum)
       set_function(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeFloatOp
+      @@mb_set_operator : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_operator : Void*
+        addr = @@mb_set_operator
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatOp", "set_operator", 2488468047_i64)
+        @@mb_set_operator = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_operator : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_operator : Void*
+        addr = @@mb_get_operator
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatOp", "get_operator", 1867979390_i64)
+        @@mb_get_operator = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeFloatOp < Godot::VisualShaderNode
@@ -4300,18 +7219,16 @@ module Godot
       OpStep = 9_i64
       OpEnumSize = 10_i64
     end
-    @@mb_set_operator : Void* = Pointer(Void).null
     def set_operator(op : Operator | Int) : Void
-      godot_bind(@@mb_set_operator, "VisualShaderNodeFloatOp", "set_operator", 2488468047_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatOp.mb_set_operator
       val_0 = op.is_a?(Int) ? op.to_i64 : op.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_operator, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_operator : Void* = Pointer(Void).null
     def get_operator() : Operator
-      godot_bind(@@mb_get_operator, "VisualShaderNodeFloatOp", "get_operator", 1867979390_i64)
-      godot_ptrcall_enum(@@mb_get_operator, @pointer, Pointer(Pointer(Void)).null, Operator)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatOp.mb_get_operator
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Operator)
     end
     # Property `operator` getter
     def operator
@@ -4320,6 +7237,118 @@ module Godot
     # Property `operator` setter
     def operator=(val : Int | Enum)
       set_operator(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeFloatParameter
+      @@mb_set_hint : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_hint : Void*
+        addr = @@mb_set_hint
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatParameter", "set_hint", 3712586466_i64)
+        @@mb_set_hint = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_hint : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_hint : Void*
+        addr = @@mb_get_hint
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatParameter", "get_hint", 3042240429_i64)
+        @@mb_get_hint = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_min : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_min : Void*
+        addr = @@mb_set_min
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatParameter", "set_min", 373806689_i64)
+        @@mb_set_min = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_min : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_min : Void*
+        addr = @@mb_get_min
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatParameter", "get_min", 1740695150_i64)
+        @@mb_get_min = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_max : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_max : Void*
+        addr = @@mb_set_max
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatParameter", "set_max", 373806689_i64)
+        @@mb_set_max = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_max : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_max : Void*
+        addr = @@mb_get_max
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatParameter", "get_max", 1740695150_i64)
+        @@mb_get_max = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_step : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_step : Void*
+        addr = @@mb_set_step
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatParameter", "set_step", 373806689_i64)
+        @@mb_set_step = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_step : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_step : Void*
+        addr = @@mb_get_step
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatParameter", "get_step", 1740695150_i64)
+        @@mb_get_step = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value_enabled : Void*
+        addr = @@mb_set_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatParameter", "set_default_value_enabled", 2586408642_i64)
+        @@mb_set_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_default_value_enabled : Void*
+        addr = @@mb_is_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatParameter", "is_default_value_enabled", 36873697_i64)
+        @@mb_is_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value : Void*
+        addr = @@mb_set_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatParameter", "set_default_value", 373806689_i64)
+        @@mb_set_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_default_value : Void*
+        addr = @@mb_get_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeFloatParameter", "get_default_value", 1740695150_i64)
+        @@mb_get_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeFloatParameter < Godot::VisualShaderNodeParameter
@@ -4332,70 +7361,60 @@ module Godot
       HintRangeStep = 2_i64
       HintMax = 3_i64
     end
-    @@mb_set_hint : Void* = Pointer(Void).null
     def set_hint(hint : Hint | Int) : Void
-      godot_bind(@@mb_set_hint, "VisualShaderNodeFloatParameter", "set_hint", 3712586466_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatParameter.mb_set_hint
       val_0 = hint.is_a?(Int) ? hint.to_i64 : hint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_hint, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_hint : Void* = Pointer(Void).null
     def get_hint() : Hint
-      godot_bind(@@mb_get_hint, "VisualShaderNodeFloatParameter", "get_hint", 3042240429_i64)
-      godot_ptrcall_enum(@@mb_get_hint, @pointer, Pointer(Pointer(Void)).null, Hint)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatParameter.mb_get_hint
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Hint)
     end
-    @@mb_set_min : Void* = Pointer(Void).null
     def set_min(value : Float64) : Void
-      godot_bind(@@mb_set_min, "VisualShaderNodeFloatParameter", "set_min", 373806689_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatParameter.mb_set_min
       val_0 = value.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_min, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_min : Void* = Pointer(Void).null
     def get_min() : Float64
-      godot_bind(@@mb_get_min, "VisualShaderNodeFloatParameter", "get_min", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_min, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatParameter.mb_get_min
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_max : Void* = Pointer(Void).null
     def set_max(value : Float64) : Void
-      godot_bind(@@mb_set_max, "VisualShaderNodeFloatParameter", "set_max", 373806689_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatParameter.mb_set_max
       val_0 = value.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_max, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_max : Void* = Pointer(Void).null
     def get_max() : Float64
-      godot_bind(@@mb_get_max, "VisualShaderNodeFloatParameter", "get_max", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_max, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatParameter.mb_get_max
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_step : Void* = Pointer(Void).null
     def set_step(value : Float64) : Void
-      godot_bind(@@mb_set_step, "VisualShaderNodeFloatParameter", "set_step", 373806689_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatParameter.mb_set_step
       val_0 = value.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_step, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_step : Void* = Pointer(Void).null
     def get_step() : Float64
-      godot_bind(@@mb_get_step, "VisualShaderNodeFloatParameter", "get_step", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_step, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatParameter.mb_get_step
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_default_value_enabled : Void* = Pointer(Void).null
     def set_default_value_enabled(enabled : Bool) : Void
-      godot_bind(@@mb_set_default_value_enabled, "VisualShaderNodeFloatParameter", "set_default_value_enabled", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatParameter.mb_set_default_value_enabled
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value_enabled, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_default_value_enabled : Void* = Pointer(Void).null
     def is_default_value_enabled() : Bool
-      godot_bind(@@mb_is_default_value_enabled, "VisualShaderNodeFloatParameter", "is_default_value_enabled", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_default_value_enabled, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatParameter.mb_is_default_value_enabled
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_default_value_enabled`
     def is_default_value_enabled?() : Bool
@@ -4405,18 +7424,16 @@ module Godot
     def default_value_enabled?() : Bool
       is_default_value_enabled()
     end
-    @@mb_set_default_value : Void* = Pointer(Void).null
     def set_default_value(value : Float64) : Void
-      godot_bind(@@mb_set_default_value, "VisualShaderNodeFloatParameter", "set_default_value", 373806689_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatParameter.mb_set_default_value
       val_0 = value.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_default_value : Void* = Pointer(Void).null
     def get_default_value() : Float64
-      godot_bind(@@mb_get_default_value, "VisualShaderNodeFloatParameter", "get_default_value", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_default_value, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeFloatParameter.mb_get_default_value
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `hint` getter
     def hint
@@ -4477,22 +7494,42 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeGroup
+      @@mb_set_group : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_group : Void*
+        addr = @@mb_set_group
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroup", "set_group", 3093265740_i64)
+        @@mb_set_group = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_group : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_group : Void*
+        addr = @@mb_get_group
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeGroup", "get_group", 1230504110_i64)
+        @@mb_get_group = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeGroup < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_group : Void* = Pointer(Void).null
     def set_group(group : VisualShaderGroup?) : Void
-      godot_bind(@@mb_set_group, "VisualShaderNodeGroup", "set_group", 3093265740_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroup.mb_set_group
       arg_ptr_0 = group ? group.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_group, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_group : Void* = Pointer(Void).null
     def get_group() : VisualShaderGroup
-      godot_bind(@@mb_get_group, "VisualShaderNodeGroup", "get_group", 1230504110_i64)
-      godot_ptrcall_obj(@@mb_get_group, @pointer, Pointer(Pointer(Void)).null, VisualShaderGroup)
+      mb = ::Godot::MethodBinds::VisualShaderNodeGroup.mb_get_group
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, VisualShaderGroup)
     end
     # Property `group` getter
     def group
@@ -4518,28 +7555,54 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeInput
+      @@mb_set_input_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_input_name : Void*
+        addr = @@mb_set_input_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeInput", "set_input_name", 83702148_i64)
+        @@mb_set_input_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_input_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_input_name : Void*
+        addr = @@mb_get_input_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeInput", "get_input_name", 201670096_i64)
+        @@mb_get_input_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_input_real_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_input_real_name : Void*
+        addr = @@mb_get_input_real_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeInput", "get_input_real_name", 201670096_i64)
+        @@mb_get_input_real_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeInput < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_input_name : Void* = Pointer(Void).null
     def set_input_name(name : String) : Void
-      godot_bind(@@mb_set_input_name, "VisualShaderNodeInput", "set_input_name", 83702148_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeInput.mb_set_input_name
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_input_name, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_input_name : Void* = Pointer(Void).null
     def get_input_name() : String
-      godot_bind(@@mb_get_input_name, "VisualShaderNodeInput", "get_input_name", 201670096_i64)
       godot_call_str("get_input_name")
     end
-    @@mb_get_input_real_name : Void* = Pointer(Void).null
     def get_input_real_name() : String
-      godot_bind(@@mb_get_input_real_name, "VisualShaderNodeInput", "get_input_real_name", 201670096_i64)
       godot_call_str("get_input_real_name")
     end
     # Property `input_name` getter
@@ -4552,22 +7615,42 @@ module Godot
     end
     godot_signal input_type_changed
   end
+  module MethodBinds
+    module VisualShaderNodeIntConstant
+      @@mb_set_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_constant : Void*
+        addr = @@mb_set_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntConstant", "set_constant", 1286410249_i64)
+        @@mb_set_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_constant : Void*
+        addr = @@mb_get_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntConstant", "get_constant", 3905245786_i64)
+        @@mb_get_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeIntConstant < Godot::VisualShaderNodeConstant
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_constant : Void* = Pointer(Void).null
     def set_constant(constant : Int64) : Void
-      godot_bind(@@mb_set_constant, "VisualShaderNodeIntConstant", "set_constant", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntConstant.mb_set_constant
       val_0 = constant.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_constant, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_constant : Void* = Pointer(Void).null
     def get_constant() : Int64
-      godot_bind(@@mb_get_constant, "VisualShaderNodeIntConstant", "get_constant", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_constant, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntConstant.mb_get_constant
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `constant` getter
     def constant
@@ -4576,6 +7659,28 @@ module Godot
     # Property `constant` setter
     def constant=(val : Int | Enum)
       set_constant(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeIntFunc
+      @@mb_set_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_function : Void*
+        addr = @@mb_set_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntFunc", "set_function", 424195284_i64)
+        @@mb_set_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_function : Void*
+        addr = @@mb_get_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntFunc", "get_function", 2753496911_i64)
+        @@mb_get_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeIntFunc < Godot::VisualShaderNode
@@ -4589,18 +7694,16 @@ module Godot
       FuncBitwiseNot = 3_i64
       FuncMax = 4_i64
     end
-    @@mb_set_function : Void* = Pointer(Void).null
     def set_function(func : Function | Int) : Void
-      godot_bind(@@mb_set_function, "VisualShaderNodeIntFunc", "set_function", 424195284_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntFunc.mb_set_function
       val_0 = func.is_a?(Int) ? func.to_i64 : func.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_function, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_function : Void* = Pointer(Void).null
     def get_function() : Function
-      godot_bind(@@mb_get_function, "VisualShaderNodeIntFunc", "get_function", 2753496911_i64)
-      godot_ptrcall_enum(@@mb_get_function, @pointer, Pointer(Pointer(Void)).null, Function)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntFunc.mb_get_function
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Function)
     end
     # Property `function` getter
     def function
@@ -4609,6 +7712,28 @@ module Godot
     # Property `function` setter
     def function=(val : Int | Enum)
       set_function(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeIntOp
+      @@mb_set_operator : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_operator : Void*
+        addr = @@mb_set_operator
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntOp", "set_operator", 1677909323_i64)
+        @@mb_set_operator = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_operator : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_operator : Void*
+        addr = @@mb_get_operator
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntOp", "get_operator", 1236987913_i64)
+        @@mb_get_operator = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeIntOp < Godot::VisualShaderNode
@@ -4630,18 +7755,16 @@ module Godot
       OpBitwiseRightShift = 11_i64
       OpEnumSize = 12_i64
     end
-    @@mb_set_operator : Void* = Pointer(Void).null
     def set_operator(op : Operator | Int) : Void
-      godot_bind(@@mb_set_operator, "VisualShaderNodeIntOp", "set_operator", 1677909323_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntOp.mb_set_operator
       val_0 = op.is_a?(Int) ? op.to_i64 : op.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_operator, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_operator : Void* = Pointer(Void).null
     def get_operator() : Operator
-      godot_bind(@@mb_get_operator, "VisualShaderNodeIntOp", "get_operator", 1236987913_i64)
-      godot_ptrcall_enum(@@mb_get_operator, @pointer, Pointer(Pointer(Void)).null, Operator)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntOp.mb_get_operator
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Operator)
     end
     # Property `operator` getter
     def operator
@@ -4650,6 +7773,136 @@ module Godot
     # Property `operator` setter
     def operator=(val : Int | Enum)
       set_operator(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeIntParameter
+      @@mb_set_hint : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_hint : Void*
+        addr = @@mb_set_hint
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntParameter", "set_hint", 2540512075_i64)
+        @@mb_set_hint = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_hint : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_hint : Void*
+        addr = @@mb_get_hint
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntParameter", "get_hint", 4250814924_i64)
+        @@mb_get_hint = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_min : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_min : Void*
+        addr = @@mb_set_min
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntParameter", "set_min", 1286410249_i64)
+        @@mb_set_min = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_min : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_min : Void*
+        addr = @@mb_get_min
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntParameter", "get_min", 3905245786_i64)
+        @@mb_get_min = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_max : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_max : Void*
+        addr = @@mb_set_max
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntParameter", "set_max", 1286410249_i64)
+        @@mb_set_max = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_max : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_max : Void*
+        addr = @@mb_get_max
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntParameter", "get_max", 3905245786_i64)
+        @@mb_get_max = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_step : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_step : Void*
+        addr = @@mb_set_step
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntParameter", "set_step", 1286410249_i64)
+        @@mb_set_step = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_step : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_step : Void*
+        addr = @@mb_get_step
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntParameter", "get_step", 3905245786_i64)
+        @@mb_get_step = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_enum_names : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_enum_names : Void*
+        addr = @@mb_set_enum_names
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntParameter", "set_enum_names", 4015028928_i64)
+        @@mb_set_enum_names = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_enum_names : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_enum_names : Void*
+        addr = @@mb_get_enum_names
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntParameter", "get_enum_names", 1139954409_i64)
+        @@mb_get_enum_names = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value_enabled : Void*
+        addr = @@mb_set_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntParameter", "set_default_value_enabled", 2586408642_i64)
+        @@mb_set_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_default_value_enabled : Void*
+        addr = @@mb_is_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntParameter", "is_default_value_enabled", 36873697_i64)
+        @@mb_is_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value : Void*
+        addr = @@mb_set_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntParameter", "set_default_value", 1286410249_i64)
+        @@mb_set_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_default_value : Void*
+        addr = @@mb_get_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIntParameter", "get_default_value", 3905245786_i64)
+        @@mb_get_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeIntParameter < Godot::VisualShaderNodeParameter
@@ -4663,85 +7916,75 @@ module Godot
       HintEnum = 3_i64
       HintMax = 4_i64
     end
-    @@mb_set_hint : Void* = Pointer(Void).null
     def set_hint(hint : Hint | Int) : Void
-      godot_bind(@@mb_set_hint, "VisualShaderNodeIntParameter", "set_hint", 2540512075_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntParameter.mb_set_hint
       val_0 = hint.is_a?(Int) ? hint.to_i64 : hint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_hint, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_hint : Void* = Pointer(Void).null
     def get_hint() : Hint
-      godot_bind(@@mb_get_hint, "VisualShaderNodeIntParameter", "get_hint", 4250814924_i64)
-      godot_ptrcall_enum(@@mb_get_hint, @pointer, Pointer(Pointer(Void)).null, Hint)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntParameter.mb_get_hint
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Hint)
     end
-    @@mb_set_min : Void* = Pointer(Void).null
     def set_min(value : Int64) : Void
-      godot_bind(@@mb_set_min, "VisualShaderNodeIntParameter", "set_min", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntParameter.mb_set_min
       val_0 = value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_min, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_min : Void* = Pointer(Void).null
     def get_min() : Int64
-      godot_bind(@@mb_get_min, "VisualShaderNodeIntParameter", "get_min", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_min, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntParameter.mb_get_min
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_max : Void* = Pointer(Void).null
     def set_max(value : Int64) : Void
-      godot_bind(@@mb_set_max, "VisualShaderNodeIntParameter", "set_max", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntParameter.mb_set_max
       val_0 = value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_max, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_max : Void* = Pointer(Void).null
     def get_max() : Int64
-      godot_bind(@@mb_get_max, "VisualShaderNodeIntParameter", "get_max", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_max, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntParameter.mb_get_max
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_step : Void* = Pointer(Void).null
     def set_step(value : Int64) : Void
-      godot_bind(@@mb_set_step, "VisualShaderNodeIntParameter", "set_step", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntParameter.mb_set_step
       val_0 = value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_step, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_step : Void* = Pointer(Void).null
     def get_step() : Int64
-      godot_bind(@@mb_get_step, "VisualShaderNodeIntParameter", "get_step", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_step, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntParameter.mb_get_step
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_enum_names : Void* = Pointer(Void).null
-    def set_enum_names(names : Pointer(Void)) : Void
-      godot_bind(@@mb_set_enum_names, "VisualShaderNodeIntParameter", "set_enum_names", 4015028928_i64)
-      val_0 = names
-      arg_0 = pointerof(val_0).as(Void*)
+    def set_enum_names(names : Godot::PackedStringArray | ::Array(String)) : Void
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntParameter.mb_set_enum_names
+      pba_0 = Bridge.make_packed_array(34, names)
+      arg_0 = pba_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_enum_names, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
+    ensure
+      Bridge.free_godot_container(34, pba_0)
     end
-    @@mb_get_enum_names : Void* = Pointer(Void).null
-    def get_enum_names() : Pointer(Void)
-      godot_bind(@@mb_get_enum_names, "VisualShaderNodeIntParameter", "get_enum_names", 1139954409_i64)
+    def get_enum_names() : Godot::PackedStringArray
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntParameter.mb_get_enum_names
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
-      godot_ptrcall(@@mb_get_enum_names, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
-    @@mb_set_default_value_enabled : Void* = Pointer(Void).null
     def set_default_value_enabled(enabled : Bool) : Void
-      godot_bind(@@mb_set_default_value_enabled, "VisualShaderNodeIntParameter", "set_default_value_enabled", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntParameter.mb_set_default_value_enabled
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value_enabled, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_default_value_enabled : Void* = Pointer(Void).null
     def is_default_value_enabled() : Bool
-      godot_bind(@@mb_is_default_value_enabled, "VisualShaderNodeIntParameter", "is_default_value_enabled", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_default_value_enabled, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntParameter.mb_is_default_value_enabled
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_default_value_enabled`
     def is_default_value_enabled?() : Bool
@@ -4751,18 +7994,16 @@ module Godot
     def default_value_enabled?() : Bool
       is_default_value_enabled()
     end
-    @@mb_set_default_value : Void* = Pointer(Void).null
     def set_default_value(value : Int64) : Void
-      godot_bind(@@mb_set_default_value, "VisualShaderNodeIntParameter", "set_default_value", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntParameter.mb_set_default_value
       val_0 = value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_default_value : Void* = Pointer(Void).null
     def get_default_value() : Int64
-      godot_bind(@@mb_get_default_value, "VisualShaderNodeIntParameter", "get_default_value", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_default_value, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIntParameter.mb_get_default_value
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `hint` getter
     def hint
@@ -4821,6 +8062,28 @@ module Godot
       set_default_value(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeIs
+      @@mb_set_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_function : Void*
+        addr = @@mb_set_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIs", "set_function", 1438374690_i64)
+        @@mb_set_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_function : Void*
+        addr = @@mb_get_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeIs", "get_function", 580678557_i64)
+        @@mb_get_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeIs < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -4830,18 +8093,16 @@ module Godot
       FuncIsNan = 1_i64
       FuncMax = 2_i64
     end
-    @@mb_set_function : Void* = Pointer(Void).null
     def set_function(func : Function | Int) : Void
-      godot_bind(@@mb_set_function, "VisualShaderNodeIs", "set_function", 1438374690_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIs.mb_set_function
       val_0 = func.is_a?(Int) ? func.to_i64 : func.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_function, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_function : Void* = Pointer(Void).null
     def get_function() : Function
-      godot_bind(@@mb_get_function, "VisualShaderNodeIs", "get_function", 580678557_i64)
-      godot_ptrcall_enum(@@mb_get_function, @pointer, Pointer(Pointer(Void)).null, Function)
+      mb = ::Godot::MethodBinds::VisualShaderNodeIs.mb_get_function
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Function)
     end
     # Property `function` getter
     def function
@@ -4855,6 +8116,28 @@ module Godot
   class VisualShaderNodeLinearSceneDepth < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeMix
+      @@mb_set_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_op_type : Void*
+        addr = @@mb_set_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeMix", "set_op_type", 3397501671_i64)
+        @@mb_set_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_op_type : Void*
+        addr = @@mb_get_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeMix", "get_op_type", 4013957297_i64)
+        @@mb_get_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeMix < Godot::VisualShaderNode
@@ -4871,18 +8154,16 @@ module Godot
       OpTypeVector4dScalar = 6_i64
       OpTypeMax = 7_i64
     end
-    @@mb_set_op_type : Void* = Pointer(Void).null
     def set_op_type(op_type : OpType | Int) : Void
-      godot_bind(@@mb_set_op_type, "VisualShaderNodeMix", "set_op_type", 3397501671_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeMix.mb_set_op_type
       val_0 = op_type.is_a?(Int) ? op_type.to_i64 : op_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_op_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_op_type : Void* = Pointer(Void).null
     def get_op_type() : OpType
-      godot_bind(@@mb_get_op_type, "VisualShaderNodeMix", "get_op_type", 4013957297_i64)
-      godot_ptrcall_enum(@@mb_get_op_type, @pointer, Pointer(Pointer(Void)).null, OpType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeMix.mb_get_op_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, OpType)
     end
     # Property `op_type` getter
     def op_type
@@ -4891,6 +8172,28 @@ module Godot
     # Property `op_type` setter
     def op_type=(val : Int | Enum)
       set_op_type(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeMultiplyAdd
+      @@mb_set_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_op_type : Void*
+        addr = @@mb_set_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeMultiplyAdd", "set_op_type", 1409862380_i64)
+        @@mb_set_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_op_type : Void*
+        addr = @@mb_get_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeMultiplyAdd", "get_op_type", 2823201991_i64)
+        @@mb_get_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeMultiplyAdd < Godot::VisualShaderNode
@@ -4904,18 +8207,16 @@ module Godot
       OpTypeVector4d = 3_i64
       OpTypeMax = 4_i64
     end
-    @@mb_set_op_type : Void* = Pointer(Void).null
     def set_op_type(get_type : OpType | Int) : Void
-      godot_bind(@@mb_set_op_type, "VisualShaderNodeMultiplyAdd", "set_op_type", 1409862380_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeMultiplyAdd.mb_set_op_type
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_op_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_op_type : Void* = Pointer(Void).null
     def get_op_type() : OpType
-      godot_bind(@@mb_get_op_type, "VisualShaderNodeMultiplyAdd", "get_op_type", 2823201991_i64)
-      godot_ptrcall_enum(@@mb_get_op_type, @pointer, Pointer(Pointer(Void)).null, OpType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeMultiplyAdd.mb_get_op_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, OpType)
     end
     # Property `op_type` getter
     def op_type
@@ -4936,23 +8237,42 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeParameterRef
+      @@mb_set_parameter_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_parameter_name : Void*
+        addr = @@mb_set_parameter_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParameterRef", "set_parameter_name", 83702148_i64)
+        @@mb_set_parameter_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_parameter_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_parameter_name : Void*
+        addr = @@mb_get_parameter_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParameterRef", "get_parameter_name", 201670096_i64)
+        @@mb_get_parameter_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeParameterRef < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_parameter_name : Void* = Pointer(Void).null
     def set_parameter_name(name : String) : Void
-      godot_bind(@@mb_set_parameter_name, "VisualShaderNodeParameterRef", "set_parameter_name", 83702148_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParameterRef.mb_set_parameter_name
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_parameter_name, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_parameter_name : Void* = Pointer(Void).null
     def get_parameter_name() : String
-      godot_bind(@@mb_get_parameter_name, "VisualShaderNodeParameterRef", "get_parameter_name", 201670096_i64)
       godot_call_str("get_parameter_name")
     end
     # Property `parameter_name` getter
@@ -4962,6 +8282,28 @@ module Godot
     # Property `parameter_name` setter
     def parameter_name=(val)
       set_parameter_name(val)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeParticleAccelerator
+      @@mb_set_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_mode : Void*
+        addr = @@mb_set_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleAccelerator", "set_mode", 3457585749_i64)
+        @@mb_set_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_mode : Void*
+        addr = @@mb_get_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleAccelerator", "get_mode", 2660365633_i64)
+        @@mb_get_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeParticleAccelerator < Godot::VisualShaderNode
@@ -4974,18 +8316,16 @@ module Godot
       ModeTangential = 2_i64
       ModeMax = 3_i64
     end
-    @@mb_set_mode : Void* = Pointer(Void).null
     def set_mode(mode : Mode | Int) : Void
-      godot_bind(@@mb_set_mode, "VisualShaderNodeParticleAccelerator", "set_mode", 3457585749_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleAccelerator.mb_set_mode
       val_0 = mode.is_a?(Int) ? mode.to_i64 : mode.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_mode, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_mode : Void* = Pointer(Void).null
     def get_mode() : Mode
-      godot_bind(@@mb_get_mode, "VisualShaderNodeParticleAccelerator", "get_mode", 2660365633_i64)
-      godot_ptrcall_enum(@@mb_get_mode, @pointer, Pointer(Pointer(Void)).null, Mode)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleAccelerator.mb_get_mode
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Mode)
     end
     # Property `mode` getter
     def mode
@@ -4996,22 +8336,42 @@ module Godot
       set_mode(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeParticleEmitter
+      @@mb_set_mode_2d : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_mode_2d : Void*
+        addr = @@mb_set_mode_2d
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleEmitter", "set_mode_2d", 2586408642_i64)
+        @@mb_set_mode_2d = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_mode_2d : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_mode_2d : Void*
+        addr = @@mb_is_mode_2d
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleEmitter", "is_mode_2d", 36873697_i64)
+        @@mb_is_mode_2d = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeParticleEmitter < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_mode_2d : Void* = Pointer(Void).null
     def set_mode_2d(enabled : Bool) : Void
-      godot_bind(@@mb_set_mode_2d, "VisualShaderNodeParticleEmitter", "set_mode_2d", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleEmitter.mb_set_mode_2d
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_mode_2d, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_mode_2d : Void* = Pointer(Void).null
     def is_mode_2d() : Bool
-      godot_bind(@@mb_is_mode_2d, "VisualShaderNodeParticleEmitter", "is_mode_2d", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_mode_2d, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleEmitter.mb_is_mode_2d
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_mode_2d`
     def is_mode_2d?() : Bool
@@ -5040,6 +8400,28 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeParticleEmit
+      @@mb_set_flags : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_flags : Void*
+        addr = @@mb_set_flags
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleEmit", "set_flags", 3960756792_i64)
+        @@mb_set_flags = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_flags : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_flags : Void*
+        addr = @@mb_get_flags
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleEmit", "get_flags", 171277835_i64)
+        @@mb_get_flags = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeParticleEmit < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -5051,18 +8433,16 @@ module Godot
       EmitFlagColor = 8_i64
       EmitFlagCustom = 16_i64
     end
-    @@mb_set_flags : Void* = Pointer(Void).null
     def set_flags(flags : EmitFlags | Int) : Void
-      godot_bind(@@mb_set_flags, "VisualShaderNodeParticleEmit", "set_flags", 3960756792_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleEmit.mb_set_flags
       val_0 = flags.is_a?(Int) ? flags.to_i64 : flags.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_flags, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_flags : Void* = Pointer(Void).null
     def get_flags() : EmitFlags
-      godot_bind(@@mb_get_flags, "VisualShaderNodeParticleEmit", "get_flags", 171277835_i64)
-      godot_ptrcall_enum(@@mb_get_flags, @pointer, Pointer(Pointer(Void)).null, EmitFlags)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleEmit.mb_get_flags
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, EmitFlags)
     end
     # Property `flags` getter
     def flags
@@ -5073,35 +8453,89 @@ module Godot
       set_flags(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeParticleMeshEmitter
+      @@mb_set_mesh : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_mesh : Void*
+        addr = @@mb_set_mesh
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleMeshEmitter", "set_mesh", 194775623_i64)
+        @@mb_set_mesh = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_mesh : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_mesh : Void*
+        addr = @@mb_get_mesh
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleMeshEmitter", "get_mesh", 1808005922_i64)
+        @@mb_get_mesh = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_use_all_surfaces : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_use_all_surfaces : Void*
+        addr = @@mb_set_use_all_surfaces
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleMeshEmitter", "set_use_all_surfaces", 2586408642_i64)
+        @@mb_set_use_all_surfaces = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_use_all_surfaces : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_use_all_surfaces : Void*
+        addr = @@mb_is_use_all_surfaces
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleMeshEmitter", "is_use_all_surfaces", 36873697_i64)
+        @@mb_is_use_all_surfaces = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_surface_index : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_surface_index : Void*
+        addr = @@mb_set_surface_index
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleMeshEmitter", "set_surface_index", 1286410249_i64)
+        @@mb_set_surface_index = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_surface_index : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_surface_index : Void*
+        addr = @@mb_get_surface_index
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleMeshEmitter", "get_surface_index", 3905245786_i64)
+        @@mb_get_surface_index = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeParticleMeshEmitter < Godot::VisualShaderNodeParticleEmitter
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_mesh : Void* = Pointer(Void).null
     def set_mesh(mesh : Mesh?) : Void
-      godot_bind(@@mb_set_mesh, "VisualShaderNodeParticleMeshEmitter", "set_mesh", 194775623_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleMeshEmitter.mb_set_mesh
       arg_ptr_0 = mesh ? mesh.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_mesh, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_mesh : Void* = Pointer(Void).null
     def get_mesh() : Mesh
-      godot_bind(@@mb_get_mesh, "VisualShaderNodeParticleMeshEmitter", "get_mesh", 1808005922_i64)
-      godot_ptrcall_obj(@@mb_get_mesh, @pointer, Pointer(Pointer(Void)).null, Mesh)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleMeshEmitter.mb_get_mesh
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Mesh)
     end
-    @@mb_set_use_all_surfaces : Void* = Pointer(Void).null
     def set_use_all_surfaces(enabled : Bool) : Void
-      godot_bind(@@mb_set_use_all_surfaces, "VisualShaderNodeParticleMeshEmitter", "set_use_all_surfaces", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleMeshEmitter.mb_set_use_all_surfaces
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_use_all_surfaces, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_use_all_surfaces : Void* = Pointer(Void).null
     def is_use_all_surfaces() : Bool
-      godot_bind(@@mb_is_use_all_surfaces, "VisualShaderNodeParticleMeshEmitter", "is_use_all_surfaces", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_use_all_surfaces, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleMeshEmitter.mb_is_use_all_surfaces
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_use_all_surfaces`
     def is_use_all_surfaces?() : Bool
@@ -5111,18 +8545,16 @@ module Godot
     def use_all_surfaces?() : Bool
       is_use_all_surfaces()
     end
-    @@mb_set_surface_index : Void* = Pointer(Void).null
     def set_surface_index(surface_index : Int64) : Void
-      godot_bind(@@mb_set_surface_index, "VisualShaderNodeParticleMeshEmitter", "set_surface_index", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleMeshEmitter.mb_set_surface_index
       val_0 = surface_index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_surface_index, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_surface_index : Void* = Pointer(Void).null
     def get_surface_index() : Int64
-      godot_bind(@@mb_get_surface_index, "VisualShaderNodeParticleMeshEmitter", "get_surface_index", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_surface_index, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleMeshEmitter.mb_get_surface_index
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `mesh` getter
     def mesh
@@ -5149,22 +8581,42 @@ module Godot
       set_surface_index(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeParticleMultiplyByAxisAngle
+      @@mb_set_degrees_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_degrees_mode : Void*
+        addr = @@mb_set_degrees_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleMultiplyByAxisAngle", "set_degrees_mode", 2586408642_i64)
+        @@mb_set_degrees_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_degrees_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_degrees_mode : Void*
+        addr = @@mb_is_degrees_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleMultiplyByAxisAngle", "is_degrees_mode", 36873697_i64)
+        @@mb_is_degrees_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeParticleMultiplyByAxisAngle < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_degrees_mode : Void* = Pointer(Void).null
     def set_degrees_mode(enabled : Bool) : Void
-      godot_bind(@@mb_set_degrees_mode, "VisualShaderNodeParticleMultiplyByAxisAngle", "set_degrees_mode", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleMultiplyByAxisAngle.mb_set_degrees_mode
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_degrees_mode, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_degrees_mode : Void* = Pointer(Void).null
     def is_degrees_mode() : Bool
-      godot_bind(@@mb_is_degrees_mode, "VisualShaderNodeParticleMultiplyByAxisAngle", "is_degrees_mode", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_degrees_mode, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleMultiplyByAxisAngle.mb_is_degrees_mode
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_degrees_mode`
     def is_degrees_mode?() : Bool
@@ -5188,6 +8640,28 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeParticleRandomness
+      @@mb_set_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_op_type : Void*
+        addr = @@mb_set_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleRandomness", "set_op_type", 2060089061_i64)
+        @@mb_set_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_op_type : Void*
+        addr = @@mb_get_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeParticleRandomness", "get_op_type", 3597061078_i64)
+        @@mb_get_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeParticleRandomness < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -5199,18 +8673,16 @@ module Godot
       OpTypeVector4d = 3_i64
       OpTypeMax = 4_i64
     end
-    @@mb_set_op_type : Void* = Pointer(Void).null
     def set_op_type(get_type : OpType | Int) : Void
-      godot_bind(@@mb_set_op_type, "VisualShaderNodeParticleRandomness", "set_op_type", 2060089061_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleRandomness.mb_set_op_type
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_op_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_op_type : Void* = Pointer(Void).null
     def get_op_type() : OpType
-      godot_bind(@@mb_get_op_type, "VisualShaderNodeParticleRandomness", "get_op_type", 3597061078_i64)
-      godot_ptrcall_enum(@@mb_get_op_type, @pointer, Pointer(Pointer(Void)).null, OpType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeParticleRandomness.mb_get_op_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, OpType)
     end
     # Property `op_type` getter
     def op_type
@@ -5241,6 +8713,28 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeRemap
+      @@mb_set_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_op_type : Void*
+        addr = @@mb_set_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeRemap", "set_op_type", 1703697889_i64)
+        @@mb_set_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_op_type : Void*
+        addr = @@mb_get_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeRemap", "get_op_type", 1678380563_i64)
+        @@mb_get_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeRemap < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -5255,18 +8749,16 @@ module Godot
       OpTypeVector4dScalar = 6_i64
       OpTypeMax = 7_i64
     end
-    @@mb_set_op_type : Void* = Pointer(Void).null
     def set_op_type(op_type : OpType | Int) : Void
-      godot_bind(@@mb_set_op_type, "VisualShaderNodeRemap", "set_op_type", 1703697889_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeRemap.mb_set_op_type
       val_0 = op_type.is_a?(Int) ? op_type.to_i64 : op_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_op_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_op_type : Void* = Pointer(Void).null
     def get_op_type() : OpType
-      godot_bind(@@mb_get_op_type, "VisualShaderNodeRemap", "get_op_type", 1678380563_i64)
-      godot_ptrcall_enum(@@mb_get_op_type, @pointer, Pointer(Pointer(Void)).null, OpType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeRemap.mb_get_op_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, OpType)
     end
     # Property `op_type` getter
     def op_type
@@ -5277,14 +8769,26 @@ module Godot
       set_op_type(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeReroute
+      @@mb_get_port_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_port_type : Void*
+        addr = @@mb_get_port_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeReroute", "get_port_type", 1287173294_i64)
+        @@mb_get_port_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeReroute < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_get_port_type : Void* = Pointer(Void).null
     def get_port_type() : Godot::VisualShaderNode::PortType
-      godot_bind(@@mb_get_port_type, "VisualShaderNodeReroute", "get_port_type", 1287173294_i64)
-      godot_ptrcall_enum(@@mb_get_port_type, @pointer, Pointer(Pointer(Void)).null, Godot::VisualShaderNode::PortType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeReroute.mb_get_port_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::VisualShaderNode::PortType)
     end
     # Property `port_type` getter
     def port_type
@@ -5306,6 +8810,28 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeSample3D
+      @@mb_set_source : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_source : Void*
+        addr = @@mb_set_source
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeSample3D", "set_source", 3315130991_i64)
+        @@mb_set_source = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_source : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_source : Void*
+        addr = @@mb_get_source
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeSample3D", "get_source", 1079494121_i64)
+        @@mb_get_source = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeSample3D < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -5315,18 +8841,16 @@ module Godot
       SourcePort = 1_i64
       SourceMax = 2_i64
     end
-    @@mb_set_source : Void* = Pointer(Void).null
     def set_source(value : Source | Int) : Void
-      godot_bind(@@mb_set_source, "VisualShaderNodeSample3D", "set_source", 3315130991_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeSample3D.mb_set_source
       val_0 = value.is_a?(Int) ? value.to_i64 : value.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_source, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_source : Void* = Pointer(Void).null
     def get_source() : Source
-      godot_bind(@@mb_get_source, "VisualShaderNodeSample3D", "get_source", 1079494121_i64)
-      godot_ptrcall_enum(@@mb_get_source, @pointer, Pointer(Pointer(Void)).null, Source)
+      mb = ::Godot::MethodBinds::VisualShaderNodeSample3D.mb_get_source
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Source)
     end
     # Property `source` getter
     def source
@@ -5347,6 +8871,28 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeSmoothStep
+      @@mb_set_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_op_type : Void*
+        addr = @@mb_set_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeSmoothStep", "set_op_type", 2427426148_i64)
+        @@mb_set_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_op_type : Void*
+        addr = @@mb_get_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeSmoothStep", "get_op_type", 359640855_i64)
+        @@mb_get_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeSmoothStep < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -5361,18 +8907,16 @@ module Godot
       OpTypeVector4dScalar = 6_i64
       OpTypeMax = 7_i64
     end
-    @@mb_set_op_type : Void* = Pointer(Void).null
     def set_op_type(op_type : OpType | Int) : Void
-      godot_bind(@@mb_set_op_type, "VisualShaderNodeSmoothStep", "set_op_type", 2427426148_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeSmoothStep.mb_set_op_type
       val_0 = op_type.is_a?(Int) ? op_type.to_i64 : op_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_op_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_op_type : Void* = Pointer(Void).null
     def get_op_type() : OpType
-      godot_bind(@@mb_get_op_type, "VisualShaderNodeSmoothStep", "get_op_type", 359640855_i64)
-      godot_ptrcall_enum(@@mb_get_op_type, @pointer, Pointer(Pointer(Void)).null, OpType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeSmoothStep.mb_get_op_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, OpType)
     end
     # Property `op_type` getter
     def op_type
@@ -5381,6 +8925,28 @@ module Godot
     # Property `op_type` setter
     def op_type=(val : Int | Enum)
       set_op_type(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeStep
+      @@mb_set_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_op_type : Void*
+        addr = @@mb_set_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeStep", "set_op_type", 715172489_i64)
+        @@mb_set_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_op_type : Void*
+        addr = @@mb_get_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeStep", "get_op_type", 3274022781_i64)
+        @@mb_get_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeStep < Godot::VisualShaderNode
@@ -5397,18 +8963,16 @@ module Godot
       OpTypeVector4dScalar = 6_i64
       OpTypeMax = 7_i64
     end
-    @@mb_set_op_type : Void* = Pointer(Void).null
     def set_op_type(op_type : OpType | Int) : Void
-      godot_bind(@@mb_set_op_type, "VisualShaderNodeStep", "set_op_type", 715172489_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeStep.mb_set_op_type
       val_0 = op_type.is_a?(Int) ? op_type.to_i64 : op_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_op_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_op_type : Void* = Pointer(Void).null
     def get_op_type() : OpType
-      godot_bind(@@mb_get_op_type, "VisualShaderNodeStep", "get_op_type", 3274022781_i64)
-      godot_ptrcall_enum(@@mb_get_op_type, @pointer, Pointer(Pointer(Void)).null, OpType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeStep.mb_get_op_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, OpType)
     end
     # Property `op_type` getter
     def op_type
@@ -5417,6 +8981,28 @@ module Godot
     # Property `op_type` setter
     def op_type=(val : Int | Enum)
       set_op_type(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeSwitch
+      @@mb_set_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_op_type : Void*
+        addr = @@mb_set_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeSwitch", "set_op_type", 510471861_i64)
+        @@mb_set_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_op_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_op_type : Void*
+        addr = @@mb_get_op_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeSwitch", "get_op_type", 2517845071_i64)
+        @@mb_get_op_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeSwitch < Godot::VisualShaderNode
@@ -5434,18 +9020,16 @@ module Godot
       OpTypeTransform = 7_i64
       OpTypeMax = 8_i64
     end
-    @@mb_set_op_type : Void* = Pointer(Void).null
     def set_op_type(get_type : OpType | Int) : Void
-      godot_bind(@@mb_set_op_type, "VisualShaderNodeSwitch", "set_op_type", 510471861_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeSwitch.mb_set_op_type
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_op_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_op_type : Void* = Pointer(Void).null
     def get_op_type() : OpType
-      godot_bind(@@mb_get_op_type, "VisualShaderNodeSwitch", "get_op_type", 2517845071_i64)
-      godot_ptrcall_enum(@@mb_get_op_type, @pointer, Pointer(Pointer(Void)).null, OpType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeSwitch.mb_get_op_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, OpType)
     end
     # Property `op_type` getter
     def op_type
@@ -5454,6 +9038,64 @@ module Godot
     # Property `op_type` setter
     def op_type=(val : Int | Enum)
       set_op_type(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeTexture
+      @@mb_set_source : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_source : Void*
+        addr = @@mb_set_source
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTexture", "set_source", 905262939_i64)
+        @@mb_set_source = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_source : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_source : Void*
+        addr = @@mb_get_source
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTexture", "get_source", 2896297444_i64)
+        @@mb_get_source = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_texture : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_texture : Void*
+        addr = @@mb_set_texture
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTexture", "set_texture", 4051416890_i64)
+        @@mb_set_texture = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_texture : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_texture : Void*
+        addr = @@mb_get_texture
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTexture", "get_texture", 3635182373_i64)
+        @@mb_get_texture = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_texture_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_texture_type : Void*
+        addr = @@mb_set_texture_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTexture", "set_texture_type", 986314081_i64)
+        @@mb_set_texture_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_texture_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_texture_type : Void*
+        addr = @@mb_get_texture_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTexture", "get_texture_type", 3290430153_i64)
+        @@mb_get_texture_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeTexture < Godot::VisualShaderNode
@@ -5477,44 +9119,38 @@ module Godot
       TypeNormalMap = 2_i64
       TypeMax = 3_i64
     end
-    @@mb_set_source : Void* = Pointer(Void).null
     def set_source(value : Source | Int) : Void
-      godot_bind(@@mb_set_source, "VisualShaderNodeTexture", "set_source", 905262939_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTexture.mb_set_source
       val_0 = value.is_a?(Int) ? value.to_i64 : value.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_source, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_source : Void* = Pointer(Void).null
     def get_source() : Source
-      godot_bind(@@mb_get_source, "VisualShaderNodeTexture", "get_source", 2896297444_i64)
-      godot_ptrcall_enum(@@mb_get_source, @pointer, Pointer(Pointer(Void)).null, Source)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTexture.mb_get_source
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Source)
     end
-    @@mb_set_texture : Void* = Pointer(Void).null
     def set_texture(value : Texture2D?) : Void
-      godot_bind(@@mb_set_texture, "VisualShaderNodeTexture", "set_texture", 4051416890_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTexture.mb_set_texture
       arg_ptr_0 = value ? value.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_texture, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_texture : Void* = Pointer(Void).null
     def get_texture() : Texture2D
-      godot_bind(@@mb_get_texture, "VisualShaderNodeTexture", "get_texture", 3635182373_i64)
-      godot_ptrcall_obj(@@mb_get_texture, @pointer, Pointer(Pointer(Void)).null, Texture2D)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTexture.mb_get_texture
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
     end
-    @@mb_set_texture_type : Void* = Pointer(Void).null
     def set_texture_type(value : TextureType | Int) : Void
-      godot_bind(@@mb_set_texture_type, "VisualShaderNodeTexture", "set_texture_type", 986314081_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTexture.mb_set_texture_type
       val_0 = value.is_a?(Int) ? value.to_i64 : value.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_texture_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_texture_type : Void* = Pointer(Void).null
     def get_texture_type() : TextureType
-      godot_bind(@@mb_get_texture_type, "VisualShaderNodeTexture", "get_texture_type", 3290430153_i64)
-      godot_ptrcall_enum(@@mb_get_texture_type, @pointer, Pointer(Pointer(Void)).null, TextureType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTexture.mb_get_texture_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, TextureType)
     end
     # Property `source` getter
     def source
@@ -5541,22 +9177,42 @@ module Godot
       set_texture_type(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeTexture2DArray
+      @@mb_set_texture_array : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_texture_array : Void*
+        addr = @@mb_set_texture_array
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTexture2DArray", "set_texture_array", 1278366092_i64)
+        @@mb_set_texture_array = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_texture_array : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_texture_array : Void*
+        addr = @@mb_get_texture_array
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTexture2DArray", "get_texture_array", 3984243839_i64)
+        @@mb_get_texture_array = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeTexture2DArray < Godot::VisualShaderNodeSample3D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_texture_array : Void* = Pointer(Void).null
     def set_texture_array(value : TextureLayered?) : Void
-      godot_bind(@@mb_set_texture_array, "VisualShaderNodeTexture2DArray", "set_texture_array", 1278366092_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTexture2DArray.mb_set_texture_array
       arg_ptr_0 = value ? value.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_texture_array, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_texture_array : Void* = Pointer(Void).null
     def get_texture_array() : TextureLayered
-      godot_bind(@@mb_get_texture_array, "VisualShaderNodeTexture2DArray", "get_texture_array", 3984243839_i64)
-      godot_ptrcall_obj(@@mb_get_texture_array, @pointer, Pointer(Pointer(Void)).null, TextureLayered)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTexture2DArray.mb_get_texture_array
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, TextureLayered)
     end
     # Property `texture_array` getter
     def texture_array
@@ -5577,22 +9233,42 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeTexture3D
+      @@mb_set_texture : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_texture : Void*
+        addr = @@mb_set_texture
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTexture3D", "set_texture", 1188404210_i64)
+        @@mb_set_texture = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_texture : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_texture : Void*
+        addr = @@mb_get_texture
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTexture3D", "get_texture", 373985333_i64)
+        @@mb_get_texture = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeTexture3D < Godot::VisualShaderNodeSample3D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_texture : Void* = Pointer(Void).null
     def set_texture(value : Texture3D?) : Void
-      godot_bind(@@mb_set_texture, "VisualShaderNodeTexture3D", "set_texture", 1188404210_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTexture3D.mb_set_texture
       arg_ptr_0 = value ? value.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_texture, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_texture : Void* = Pointer(Void).null
     def get_texture() : Texture3D
-      godot_bind(@@mb_get_texture, "VisualShaderNodeTexture3D", "get_texture", 373985333_i64)
-      godot_ptrcall_obj(@@mb_get_texture, @pointer, Pointer(Pointer(Void)).null, Texture3D)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTexture3D.mb_get_texture
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture3D)
     end
     # Property `texture` getter
     def texture
@@ -5628,22 +9304,42 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeTransformConstant
+      @@mb_set_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_constant : Void*
+        addr = @@mb_set_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTransformConstant", "set_constant", 2952846383_i64)
+        @@mb_set_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_constant : Void*
+        addr = @@mb_get_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTransformConstant", "get_constant", 3229777777_i64)
+        @@mb_get_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeTransformConstant < Godot::VisualShaderNodeConstant
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_constant : Void* = Pointer(Void).null
     def set_constant(constant : Transform3D) : Void
-      godot_bind(@@mb_set_constant, "VisualShaderNodeTransformConstant", "set_constant", 2952846383_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTransformConstant.mb_set_constant
       val_0 = constant
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_constant, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_constant : Void* = Pointer(Void).null
     def get_constant() : Transform3D
-      godot_bind(@@mb_get_constant, "VisualShaderNodeTransformConstant", "get_constant", 3229777777_i64)
-      godot_ptrcall_val(@@mb_get_constant, @pointer, Pointer(Pointer(Void)).null, Transform3D)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTransformConstant.mb_get_constant
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Transform3D)
     end
     # Property `constant` getter
     def constant
@@ -5659,6 +9355,28 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeTransformFunc
+      @@mb_set_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_function : Void*
+        addr = @@mb_set_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTransformFunc", "set_function", 2900990409_i64)
+        @@mb_set_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_function : Void*
+        addr = @@mb_get_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTransformFunc", "get_function", 2839926569_i64)
+        @@mb_get_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeTransformFunc < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -5668,18 +9386,16 @@ module Godot
       FuncTranspose = 1_i64
       FuncMax = 2_i64
     end
-    @@mb_set_function : Void* = Pointer(Void).null
     def set_function(func : Function | Int) : Void
-      godot_bind(@@mb_set_function, "VisualShaderNodeTransformFunc", "set_function", 2900990409_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTransformFunc.mb_set_function
       val_0 = func.is_a?(Int) ? func.to_i64 : func.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_function, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_function : Void* = Pointer(Void).null
     def get_function() : Function
-      godot_bind(@@mb_get_function, "VisualShaderNodeTransformFunc", "get_function", 2839926569_i64)
-      godot_ptrcall_enum(@@mb_get_function, @pointer, Pointer(Pointer(Void)).null, Function)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTransformFunc.mb_get_function
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Function)
     end
     # Property `function` getter
     def function
@@ -5688,6 +9404,28 @@ module Godot
     # Property `function` setter
     def function=(val : Int | Enum)
       set_function(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeTransformOp
+      @@mb_set_operator : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_operator : Void*
+        addr = @@mb_set_operator
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTransformOp", "set_operator", 2287310733_i64)
+        @@mb_set_operator = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_operator : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_operator : Void*
+        addr = @@mb_get_operator
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTransformOp", "get_operator", 1238663601_i64)
+        @@mb_get_operator = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeTransformOp < Godot::VisualShaderNode
@@ -5706,18 +9444,16 @@ module Godot
       OpBDivA = 8_i64
       OpMax = 9_i64
     end
-    @@mb_set_operator : Void* = Pointer(Void).null
     def set_operator(op : Operator | Int) : Void
-      godot_bind(@@mb_set_operator, "VisualShaderNodeTransformOp", "set_operator", 2287310733_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTransformOp.mb_set_operator
       val_0 = op.is_a?(Int) ? op.to_i64 : op.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_operator, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_operator : Void* = Pointer(Void).null
     def get_operator() : Operator
-      godot_bind(@@mb_get_operator, "VisualShaderNodeTransformOp", "get_operator", 1238663601_i64)
-      godot_ptrcall_enum(@@mb_get_operator, @pointer, Pointer(Pointer(Void)).null, Operator)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTransformOp.mb_get_operator
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Operator)
     end
     # Property `operator` getter
     def operator
@@ -5728,22 +9464,60 @@ module Godot
       set_operator(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeTransformParameter
+      @@mb_set_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value_enabled : Void*
+        addr = @@mb_set_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTransformParameter", "set_default_value_enabled", 2586408642_i64)
+        @@mb_set_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_default_value_enabled : Void*
+        addr = @@mb_is_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTransformParameter", "is_default_value_enabled", 36873697_i64)
+        @@mb_is_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value : Void*
+        addr = @@mb_set_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTransformParameter", "set_default_value", 2952846383_i64)
+        @@mb_set_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_default_value : Void*
+        addr = @@mb_get_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTransformParameter", "get_default_value", 3229777777_i64)
+        @@mb_get_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeTransformParameter < Godot::VisualShaderNodeParameter
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_default_value_enabled : Void* = Pointer(Void).null
     def set_default_value_enabled(enabled : Bool) : Void
-      godot_bind(@@mb_set_default_value_enabled, "VisualShaderNodeTransformParameter", "set_default_value_enabled", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTransformParameter.mb_set_default_value_enabled
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value_enabled, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_default_value_enabled : Void* = Pointer(Void).null
     def is_default_value_enabled() : Bool
-      godot_bind(@@mb_is_default_value_enabled, "VisualShaderNodeTransformParameter", "is_default_value_enabled", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_default_value_enabled, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTransformParameter.mb_is_default_value_enabled
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_default_value_enabled`
     def is_default_value_enabled?() : Bool
@@ -5753,18 +9527,16 @@ module Godot
     def default_value_enabled?() : Bool
       is_default_value_enabled()
     end
-    @@mb_set_default_value : Void* = Pointer(Void).null
     def set_default_value(value : Transform3D) : Void
-      godot_bind(@@mb_set_default_value, "VisualShaderNodeTransformParameter", "set_default_value", 2952846383_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTransformParameter.mb_set_default_value
       val_0 = value
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_default_value : Void* = Pointer(Void).null
     def get_default_value() : Transform3D
-      godot_bind(@@mb_get_default_value, "VisualShaderNodeTransformParameter", "get_default_value", 3229777777_i64)
-      godot_ptrcall_val(@@mb_get_default_value, @pointer, Pointer(Pointer(Void)).null, Transform3D)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTransformParameter.mb_get_default_value
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Transform3D)
     end
     # Property `default_value_enabled` getter
     def default_value_enabled
@@ -5783,6 +9555,28 @@ module Godot
       set_default_value(val)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeTransformVecMult
+      @@mb_set_operator : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_operator : Void*
+        addr = @@mb_set_operator
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTransformVecMult", "set_operator", 1785665912_i64)
+        @@mb_set_operator = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_operator : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_operator : Void*
+        addr = @@mb_get_operator
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeTransformVecMult", "get_operator", 1622088722_i64)
+        @@mb_get_operator = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeTransformVecMult < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -5794,18 +9588,16 @@ module Godot
       Op3x3Bxa = 3_i64
       OpMax = 4_i64
     end
-    @@mb_set_operator : Void* = Pointer(Void).null
     def set_operator(op : Operator | Int) : Void
-      godot_bind(@@mb_set_operator, "VisualShaderNodeTransformVecMult", "set_operator", 1785665912_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTransformVecMult.mb_set_operator
       val_0 = op.is_a?(Int) ? op.to_i64 : op.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_operator, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_operator : Void* = Pointer(Void).null
     def get_operator() : Operator
-      godot_bind(@@mb_get_operator, "VisualShaderNodeTransformVecMult", "get_operator", 1622088722_i64)
-      godot_ptrcall_enum(@@mb_get_operator, @pointer, Pointer(Pointer(Void)).null, Operator)
+      mb = ::Godot::MethodBinds::VisualShaderNodeTransformVecMult.mb_get_operator
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Operator)
     end
     # Property `operator` getter
     def operator
@@ -5816,22 +9608,42 @@ module Godot
       set_operator(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeUIntConstant
+      @@mb_set_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_constant : Void*
+        addr = @@mb_set_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeUIntConstant", "set_constant", 1286410249_i64)
+        @@mb_set_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_constant : Void*
+        addr = @@mb_get_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeUIntConstant", "get_constant", 3905245786_i64)
+        @@mb_get_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeUIntConstant < Godot::VisualShaderNodeConstant
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_constant : Void* = Pointer(Void).null
     def set_constant(constant : Int64) : Void
-      godot_bind(@@mb_set_constant, "VisualShaderNodeUIntConstant", "set_constant", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeUIntConstant.mb_set_constant
       val_0 = constant.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_constant, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_constant : Void* = Pointer(Void).null
     def get_constant() : Int64
-      godot_bind(@@mb_get_constant, "VisualShaderNodeUIntConstant", "get_constant", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_constant, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeUIntConstant.mb_get_constant
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `constant` getter
     def constant
@@ -5840,6 +9652,28 @@ module Godot
     # Property `constant` setter
     def constant=(val : Int | Enum)
       set_constant(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeUIntFunc
+      @@mb_set_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_function : Void*
+        addr = @@mb_set_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeUIntFunc", "set_function", 2273148961_i64)
+        @@mb_set_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_function : Void*
+        addr = @@mb_get_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeUIntFunc", "get_function", 4187123296_i64)
+        @@mb_get_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeUIntFunc < Godot::VisualShaderNode
@@ -5851,18 +9685,16 @@ module Godot
       FuncBitwiseNot = 1_i64
       FuncMax = 2_i64
     end
-    @@mb_set_function : Void* = Pointer(Void).null
     def set_function(func : Function | Int) : Void
-      godot_bind(@@mb_set_function, "VisualShaderNodeUIntFunc", "set_function", 2273148961_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeUIntFunc.mb_set_function
       val_0 = func.is_a?(Int) ? func.to_i64 : func.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_function, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_function : Void* = Pointer(Void).null
     def get_function() : Function
-      godot_bind(@@mb_get_function, "VisualShaderNodeUIntFunc", "get_function", 4187123296_i64)
-      godot_ptrcall_enum(@@mb_get_function, @pointer, Pointer(Pointer(Void)).null, Function)
+      mb = ::Godot::MethodBinds::VisualShaderNodeUIntFunc.mb_get_function
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Function)
     end
     # Property `function` getter
     def function
@@ -5871,6 +9703,28 @@ module Godot
     # Property `function` setter
     def function=(val : Int | Enum)
       set_function(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeUIntOp
+      @@mb_set_operator : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_operator : Void*
+        addr = @@mb_set_operator
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeUIntOp", "set_operator", 3463048345_i64)
+        @@mb_set_operator = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_operator : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_operator : Void*
+        addr = @@mb_get_operator
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeUIntOp", "get_operator", 256631461_i64)
+        @@mb_get_operator = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeUIntOp < Godot::VisualShaderNode
@@ -5892,18 +9746,16 @@ module Godot
       OpBitwiseRightShift = 11_i64
       OpEnumSize = 12_i64
     end
-    @@mb_set_operator : Void* = Pointer(Void).null
     def set_operator(op : Operator | Int) : Void
-      godot_bind(@@mb_set_operator, "VisualShaderNodeUIntOp", "set_operator", 3463048345_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeUIntOp.mb_set_operator
       val_0 = op.is_a?(Int) ? op.to_i64 : op.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_operator, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_operator : Void* = Pointer(Void).null
     def get_operator() : Operator
-      godot_bind(@@mb_get_operator, "VisualShaderNodeUIntOp", "get_operator", 256631461_i64)
-      godot_ptrcall_enum(@@mb_get_operator, @pointer, Pointer(Pointer(Void)).null, Operator)
+      mb = ::Godot::MethodBinds::VisualShaderNodeUIntOp.mb_get_operator
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Operator)
     end
     # Property `operator` getter
     def operator
@@ -5914,22 +9766,60 @@ module Godot
       set_operator(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeUIntParameter
+      @@mb_set_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value_enabled : Void*
+        addr = @@mb_set_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeUIntParameter", "set_default_value_enabled", 2586408642_i64)
+        @@mb_set_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_default_value_enabled : Void*
+        addr = @@mb_is_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeUIntParameter", "is_default_value_enabled", 36873697_i64)
+        @@mb_is_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value : Void*
+        addr = @@mb_set_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeUIntParameter", "set_default_value", 1286410249_i64)
+        @@mb_set_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_default_value : Void*
+        addr = @@mb_get_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeUIntParameter", "get_default_value", 3905245786_i64)
+        @@mb_get_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeUIntParameter < Godot::VisualShaderNodeParameter
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_default_value_enabled : Void* = Pointer(Void).null
     def set_default_value_enabled(enabled : Bool) : Void
-      godot_bind(@@mb_set_default_value_enabled, "VisualShaderNodeUIntParameter", "set_default_value_enabled", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeUIntParameter.mb_set_default_value_enabled
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value_enabled, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_default_value_enabled : Void* = Pointer(Void).null
     def is_default_value_enabled() : Bool
-      godot_bind(@@mb_is_default_value_enabled, "VisualShaderNodeUIntParameter", "is_default_value_enabled", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_default_value_enabled, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeUIntParameter.mb_is_default_value_enabled
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_default_value_enabled`
     def is_default_value_enabled?() : Bool
@@ -5939,18 +9829,16 @@ module Godot
     def default_value_enabled?() : Bool
       is_default_value_enabled()
     end
-    @@mb_set_default_value : Void* = Pointer(Void).null
     def set_default_value(value : Int64) : Void
-      godot_bind(@@mb_set_default_value, "VisualShaderNodeUIntParameter", "set_default_value", 1286410249_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeUIntParameter.mb_set_default_value
       val_0 = value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_default_value : Void* = Pointer(Void).null
     def get_default_value() : Int64
-      godot_bind(@@mb_get_default_value, "VisualShaderNodeUIntParameter", "get_default_value", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_default_value, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeUIntParameter.mb_get_default_value
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `default_value_enabled` getter
     def default_value_enabled
@@ -5969,6 +9857,28 @@ module Godot
       set_default_value(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeUVFunc
+      @@mb_set_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_function : Void*
+        addr = @@mb_set_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeUVFunc", "set_function", 765791915_i64)
+        @@mb_set_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_function : Void*
+        addr = @@mb_get_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeUVFunc", "get_function", 3772902164_i64)
+        @@mb_get_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeUVFunc < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -5978,18 +9888,16 @@ module Godot
       FuncScaling = 1_i64
       FuncMax = 2_i64
     end
-    @@mb_set_function : Void* = Pointer(Void).null
     def set_function(func : Function | Int) : Void
-      godot_bind(@@mb_set_function, "VisualShaderNodeUVFunc", "set_function", 765791915_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeUVFunc.mb_set_function
       val_0 = func.is_a?(Int) ? func.to_i64 : func.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_function, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_function : Void* = Pointer(Void).null
     def get_function() : Function
-      godot_bind(@@mb_get_function, "VisualShaderNodeUVFunc", "get_function", 3772902164_i64)
-      godot_ptrcall_enum(@@mb_get_function, @pointer, Pointer(Pointer(Void)).null, Function)
+      mb = ::Godot::MethodBinds::VisualShaderNodeUVFunc.mb_get_function
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Function)
     end
     # Property `function` getter
     def function
@@ -6005,37 +9913,72 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeVarying
+      @@mb_set_varying_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_varying_name : Void*
+        addr = @@mb_set_varying_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVarying", "set_varying_name", 83702148_i64)
+        @@mb_set_varying_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_varying_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_varying_name : Void*
+        addr = @@mb_get_varying_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVarying", "get_varying_name", 201670096_i64)
+        @@mb_get_varying_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_varying_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_varying_type : Void*
+        addr = @@mb_set_varying_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVarying", "set_varying_type", 3565867981_i64)
+        @@mb_set_varying_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_varying_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_varying_type : Void*
+        addr = @@mb_get_varying_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVarying", "get_varying_type", 523183580_i64)
+        @@mb_get_varying_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeVarying < Godot::VisualShaderNode
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_varying_name : Void* = Pointer(Void).null
     def set_varying_name(name : String) : Void
-      godot_bind(@@mb_set_varying_name, "VisualShaderNodeVarying", "set_varying_name", 83702148_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVarying.mb_set_varying_name
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_varying_name, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_varying_name : Void* = Pointer(Void).null
     def get_varying_name() : String
-      godot_bind(@@mb_get_varying_name, "VisualShaderNodeVarying", "get_varying_name", 201670096_i64)
       godot_call_str("get_varying_name")
     end
-    @@mb_set_varying_type : Void* = Pointer(Void).null
     def set_varying_type(get_type : Godot::VisualShader::VaryingType | Int) : Void
-      godot_bind(@@mb_set_varying_type, "VisualShaderNodeVarying", "set_varying_type", 3565867981_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVarying.mb_set_varying_type
       val_0 = get_type.is_a?(Int) ? get_type.to_i64 : get_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_varying_type, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_varying_type : Void* = Pointer(Void).null
     def get_varying_type() : Godot::VisualShader::VaryingType
-      godot_bind(@@mb_get_varying_type, "VisualShaderNodeVarying", "get_varying_type", 523183580_i64)
-      godot_ptrcall_enum(@@mb_get_varying_type, @pointer, Pointer(Pointer(Void)).null, Godot::VisualShader::VaryingType)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVarying.mb_get_varying_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::VisualShader::VaryingType)
     end
     # Property `varying_name` getter
     def varying_name
@@ -6064,22 +10007,42 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeVec2Constant
+      @@mb_set_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_constant : Void*
+        addr = @@mb_set_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec2Constant", "set_constant", 743155724_i64)
+        @@mb_set_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_constant : Void*
+        addr = @@mb_get_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec2Constant", "get_constant", 3341600327_i64)
+        @@mb_get_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeVec2Constant < Godot::VisualShaderNodeConstant
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_constant : Void* = Pointer(Void).null
     def set_constant(constant : Vector2) : Void
-      godot_bind(@@mb_set_constant, "VisualShaderNodeVec2Constant", "set_constant", 743155724_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec2Constant.mb_set_constant
       val_0 = constant
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_constant, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_constant : Void* = Pointer(Void).null
     def get_constant() : Vector2
-      godot_bind(@@mb_get_constant, "VisualShaderNodeVec2Constant", "get_constant", 3341600327_i64)
-      godot_ptrcall_val(@@mb_get_constant, @pointer, Pointer(Pointer(Void)).null, Vector2)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec2Constant.mb_get_constant
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector2)
     end
     # Property `constant` getter
     def constant
@@ -6088,24 +10051,62 @@ module Godot
     # Property `constant` setter
     def constant=(val)
       set_constant(val)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeVec2Parameter
+      @@mb_set_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value_enabled : Void*
+        addr = @@mb_set_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec2Parameter", "set_default_value_enabled", 2586408642_i64)
+        @@mb_set_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_default_value_enabled : Void*
+        addr = @@mb_is_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec2Parameter", "is_default_value_enabled", 36873697_i64)
+        @@mb_is_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value : Void*
+        addr = @@mb_set_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec2Parameter", "set_default_value", 743155724_i64)
+        @@mb_set_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_default_value : Void*
+        addr = @@mb_get_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec2Parameter", "get_default_value", 3341600327_i64)
+        @@mb_get_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeVec2Parameter < Godot::VisualShaderNodeParameter
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_default_value_enabled : Void* = Pointer(Void).null
     def set_default_value_enabled(enabled : Bool) : Void
-      godot_bind(@@mb_set_default_value_enabled, "VisualShaderNodeVec2Parameter", "set_default_value_enabled", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec2Parameter.mb_set_default_value_enabled
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value_enabled, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_default_value_enabled : Void* = Pointer(Void).null
     def is_default_value_enabled() : Bool
-      godot_bind(@@mb_is_default_value_enabled, "VisualShaderNodeVec2Parameter", "is_default_value_enabled", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_default_value_enabled, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec2Parameter.mb_is_default_value_enabled
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_default_value_enabled`
     def is_default_value_enabled?() : Bool
@@ -6115,18 +10116,16 @@ module Godot
     def default_value_enabled?() : Bool
       is_default_value_enabled()
     end
-    @@mb_set_default_value : Void* = Pointer(Void).null
     def set_default_value(value : Vector2) : Void
-      godot_bind(@@mb_set_default_value, "VisualShaderNodeVec2Parameter", "set_default_value", 743155724_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec2Parameter.mb_set_default_value
       val_0 = value
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_default_value : Void* = Pointer(Void).null
     def get_default_value() : Vector2
-      godot_bind(@@mb_get_default_value, "VisualShaderNodeVec2Parameter", "get_default_value", 3341600327_i64)
-      godot_ptrcall_val(@@mb_get_default_value, @pointer, Pointer(Pointer(Void)).null, Vector2)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec2Parameter.mb_get_default_value
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector2)
     end
     # Property `default_value_enabled` getter
     def default_value_enabled
@@ -6143,24 +10142,44 @@ module Godot
     # Property `default_value` setter
     def default_value=(val)
       set_default_value(val)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeVec3Constant
+      @@mb_set_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_constant : Void*
+        addr = @@mb_set_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec3Constant", "set_constant", 3460891852_i64)
+        @@mb_set_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_constant : Void*
+        addr = @@mb_get_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec3Constant", "get_constant", 3360562783_i64)
+        @@mb_get_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeVec3Constant < Godot::VisualShaderNodeConstant
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_constant : Void* = Pointer(Void).null
     def set_constant(constant : Vector3) : Void
-      godot_bind(@@mb_set_constant, "VisualShaderNodeVec3Constant", "set_constant", 3460891852_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec3Constant.mb_set_constant
       val_0 = constant
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_constant, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_constant : Void* = Pointer(Void).null
     def get_constant() : Vector3
-      godot_bind(@@mb_get_constant, "VisualShaderNodeVec3Constant", "get_constant", 3360562783_i64)
-      godot_ptrcall_val(@@mb_get_constant, @pointer, Pointer(Pointer(Void)).null, Vector3)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec3Constant.mb_get_constant
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector3)
     end
     # Property `constant` getter
     def constant
@@ -6171,22 +10190,60 @@ module Godot
       set_constant(val)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeVec3Parameter
+      @@mb_set_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value_enabled : Void*
+        addr = @@mb_set_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec3Parameter", "set_default_value_enabled", 2586408642_i64)
+        @@mb_set_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_default_value_enabled : Void*
+        addr = @@mb_is_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec3Parameter", "is_default_value_enabled", 36873697_i64)
+        @@mb_is_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value : Void*
+        addr = @@mb_set_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec3Parameter", "set_default_value", 3460891852_i64)
+        @@mb_set_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_default_value : Void*
+        addr = @@mb_get_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec3Parameter", "get_default_value", 3360562783_i64)
+        @@mb_get_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeVec3Parameter < Godot::VisualShaderNodeParameter
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_default_value_enabled : Void* = Pointer(Void).null
     def set_default_value_enabled(enabled : Bool) : Void
-      godot_bind(@@mb_set_default_value_enabled, "VisualShaderNodeVec3Parameter", "set_default_value_enabled", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec3Parameter.mb_set_default_value_enabled
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value_enabled, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_default_value_enabled : Void* = Pointer(Void).null
     def is_default_value_enabled() : Bool
-      godot_bind(@@mb_is_default_value_enabled, "VisualShaderNodeVec3Parameter", "is_default_value_enabled", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_default_value_enabled, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec3Parameter.mb_is_default_value_enabled
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_default_value_enabled`
     def is_default_value_enabled?() : Bool
@@ -6196,18 +10253,16 @@ module Godot
     def default_value_enabled?() : Bool
       is_default_value_enabled()
     end
-    @@mb_set_default_value : Void* = Pointer(Void).null
     def set_default_value(value : Vector3) : Void
-      godot_bind(@@mb_set_default_value, "VisualShaderNodeVec3Parameter", "set_default_value", 3460891852_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec3Parameter.mb_set_default_value
       val_0 = value
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_default_value : Void* = Pointer(Void).null
     def get_default_value() : Vector3
-      godot_bind(@@mb_get_default_value, "VisualShaderNodeVec3Parameter", "get_default_value", 3360562783_i64)
-      godot_ptrcall_val(@@mb_get_default_value, @pointer, Pointer(Pointer(Void)).null, Vector3)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec3Parameter.mb_get_default_value
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector3)
     end
     # Property `default_value_enabled` getter
     def default_value_enabled
@@ -6226,22 +10281,42 @@ module Godot
       set_default_value(val)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeVec4Constant
+      @@mb_set_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_constant : Void*
+        addr = @@mb_set_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec4Constant", "set_constant", 1727505552_i64)
+        @@mb_set_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_constant : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_constant : Void*
+        addr = @@mb_get_constant
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec4Constant", "get_constant", 1222331677_i64)
+        @@mb_get_constant = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeVec4Constant < Godot::VisualShaderNodeConstant
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_constant : Void* = Pointer(Void).null
     def set_constant(constant : Quaternion) : Void
-      godot_bind(@@mb_set_constant, "VisualShaderNodeVec4Constant", "set_constant", 1727505552_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec4Constant.mb_set_constant
       val_0 = constant
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_constant, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_constant : Void* = Pointer(Void).null
     def get_constant() : Quaternion
-      godot_bind(@@mb_get_constant, "VisualShaderNodeVec4Constant", "get_constant", 1222331677_i64)
-      godot_ptrcall_val(@@mb_get_constant, @pointer, Pointer(Pointer(Void)).null, Quaternion)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec4Constant.mb_get_constant
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Quaternion)
     end
     # Property `constant` getter
     def constant
@@ -6252,22 +10327,60 @@ module Godot
       set_constant(val)
     end
   end
+  module MethodBinds
+    module VisualShaderNodeVec4Parameter
+      @@mb_set_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value_enabled : Void*
+        addr = @@mb_set_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec4Parameter", "set_default_value_enabled", 2586408642_i64)
+        @@mb_set_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_default_value_enabled : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_default_value_enabled : Void*
+        addr = @@mb_is_default_value_enabled
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec4Parameter", "is_default_value_enabled", 36873697_i64)
+        @@mb_is_default_value_enabled = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_value : Void*
+        addr = @@mb_set_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec4Parameter", "set_default_value", 643568085_i64)
+        @@mb_set_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_default_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_default_value : Void*
+        addr = @@mb_get_default_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVec4Parameter", "get_default_value", 2435802345_i64)
+        @@mb_get_default_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VisualShaderNodeVec4Parameter < Godot::VisualShaderNodeParameter
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_default_value_enabled : Void* = Pointer(Void).null
     def set_default_value_enabled(enabled : Bool) : Void
-      godot_bind(@@mb_set_default_value_enabled, "VisualShaderNodeVec4Parameter", "set_default_value_enabled", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec4Parameter.mb_set_default_value_enabled
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value_enabled, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_default_value_enabled : Void* = Pointer(Void).null
     def is_default_value_enabled() : Bool
-      godot_bind(@@mb_is_default_value_enabled, "VisualShaderNodeVec4Parameter", "is_default_value_enabled", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_default_value_enabled, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec4Parameter.mb_is_default_value_enabled
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_default_value_enabled`
     def is_default_value_enabled?() : Bool
@@ -6277,18 +10390,16 @@ module Godot
     def default_value_enabled?() : Bool
       is_default_value_enabled()
     end
-    @@mb_set_default_value : Void* = Pointer(Void).null
     def set_default_value(value : Vector4) : Void
-      godot_bind(@@mb_set_default_value, "VisualShaderNodeVec4Parameter", "set_default_value", 643568085_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec4Parameter.mb_set_default_value
       val_0 = value
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_value, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_default_value : Void* = Pointer(Void).null
     def get_default_value() : Vector4
-      godot_bind(@@mb_get_default_value, "VisualShaderNodeVec4Parameter", "get_default_value", 2435802345_i64)
-      godot_ptrcall_val(@@mb_get_default_value, @pointer, Pointer(Pointer(Void)).null, Vector4)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVec4Parameter.mb_get_default_value
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector4)
     end
     # Property `default_value_enabled` getter
     def default_value_enabled
@@ -6320,6 +10431,28 @@ module Godot
   class VisualShaderNodeVectorDistance < Godot::VisualShaderNodeVectorBase
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeVectorFunc
+      @@mb_set_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_function : Void*
+        addr = @@mb_set_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVectorFunc", "set_function", 629964457_i64)
+        @@mb_set_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_function : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_function : Void*
+        addr = @@mb_get_function
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVectorFunc", "get_function", 4047776843_i64)
+        @@mb_get_function = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeVectorFunc < Godot::VisualShaderNodeVectorBase
@@ -6362,18 +10495,16 @@ module Godot
       FuncOneminus = 32_i64
       FuncMax = 33_i64
     end
-    @@mb_set_function : Void* = Pointer(Void).null
     def set_function(func : Function | Int) : Void
-      godot_bind(@@mb_set_function, "VisualShaderNodeVectorFunc", "set_function", 629964457_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVectorFunc.mb_set_function
       val_0 = func.is_a?(Int) ? func.to_i64 : func.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_function, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_function : Void* = Pointer(Void).null
     def get_function() : Function
-      godot_bind(@@mb_get_function, "VisualShaderNodeVectorFunc", "get_function", 4047776843_i64)
-      godot_ptrcall_enum(@@mb_get_function, @pointer, Pointer(Pointer(Void)).null, Function)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVectorFunc.mb_get_function
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Function)
     end
     # Property `function` getter
     def function
@@ -6387,6 +10518,28 @@ module Godot
   class VisualShaderNodeVectorLen < Godot::VisualShaderNodeVectorBase
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
+    end
+  end
+  module MethodBinds
+    module VisualShaderNodeVectorOp
+      @@mb_set_operator : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_operator : Void*
+        addr = @@mb_set_operator
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVectorOp", "set_operator", 3371507302_i64)
+        @@mb_set_operator = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_operator : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_operator : Void*
+        addr = @@mb_get_operator
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VisualShaderNodeVectorOp", "get_operator", 11793929_i64)
+        @@mb_get_operator = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class VisualShaderNodeVectorOp < Godot::VisualShaderNodeVectorBase
@@ -6408,18 +10561,16 @@ module Godot
       OpStep = 11_i64
       OpEnumSize = 12_i64
     end
-    @@mb_set_operator : Void* = Pointer(Void).null
     def set_operator(op : Operator | Int) : Void
-      godot_bind(@@mb_set_operator, "VisualShaderNodeVectorOp", "set_operator", 3371507302_i64)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVectorOp.mb_set_operator
       val_0 = op.is_a?(Int) ? op.to_i64 : op.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_operator, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_operator : Void* = Pointer(Void).null
     def get_operator() : Operator
-      godot_bind(@@mb_get_operator, "VisualShaderNodeVectorOp", "get_operator", 11793929_i64)
-      godot_ptrcall_enum(@@mb_get_operator, @pointer, Pointer(Pointer(Void)).null, Operator)
+      mb = ::Godot::MethodBinds::VisualShaderNodeVectorOp.mb_get_operator
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Operator)
     end
     # Property `operator` getter
     def operator
@@ -6440,6 +10591,100 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module VoxelGI
+      @@mb_set_probe_data : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_probe_data : Void*
+        addr = @@mb_set_probe_data
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGI", "set_probe_data", 1637849675_i64)
+        @@mb_set_probe_data = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_probe_data : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_probe_data : Void*
+        addr = @@mb_get_probe_data
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGI", "get_probe_data", 1730645405_i64)
+        @@mb_get_probe_data = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_subdiv : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_subdiv : Void*
+        addr = @@mb_set_subdiv
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGI", "set_subdiv", 2240898472_i64)
+        @@mb_set_subdiv = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_subdiv : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_subdiv : Void*
+        addr = @@mb_get_subdiv
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGI", "get_subdiv", 4261647950_i64)
+        @@mb_get_subdiv = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_size : Void*
+        addr = @@mb_set_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGI", "set_size", 3460891852_i64)
+        @@mb_set_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_size : Void*
+        addr = @@mb_get_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGI", "get_size", 3360562783_i64)
+        @@mb_get_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_camera_attributes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_camera_attributes : Void*
+        addr = @@mb_set_camera_attributes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGI", "set_camera_attributes", 2817810567_i64)
+        @@mb_set_camera_attributes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_camera_attributes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_camera_attributes : Void*
+        addr = @@mb_get_camera_attributes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGI", "get_camera_attributes", 3921283215_i64)
+        @@mb_get_camera_attributes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_bake : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_bake : Void*
+        addr = @@mb_bake
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGI", "bake", 2781551026_i64)
+        @@mb_bake = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_debug_bake : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_debug_bake : Void*
+        addr = @@mb_debug_bake
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGI", "debug_bake", 3218959716_i64)
+        @@mb_debug_bake = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VoxelGI < Godot::VisualInstance3D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -6451,72 +10696,62 @@ module Godot
       Subdiv512 = 3_i64
       SubdivMax = 4_i64
     end
-    @@mb_set_probe_data : Void* = Pointer(Void).null
     def set_probe_data(data : VoxelGIData?) : Void
-      godot_bind(@@mb_set_probe_data, "VoxelGI", "set_probe_data", 1637849675_i64)
+      mb = ::Godot::MethodBinds::VoxelGI.mb_set_probe_data
       arg_ptr_0 = data ? data.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_probe_data, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_probe_data : Void* = Pointer(Void).null
     def get_probe_data() : VoxelGIData
-      godot_bind(@@mb_get_probe_data, "VoxelGI", "get_probe_data", 1730645405_i64)
-      godot_ptrcall_obj(@@mb_get_probe_data, @pointer, Pointer(Pointer(Void)).null, VoxelGIData)
+      mb = ::Godot::MethodBinds::VoxelGI.mb_get_probe_data
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, VoxelGIData)
     end
-    @@mb_set_subdiv : Void* = Pointer(Void).null
     def set_subdiv(subdiv : Subdiv | Int) : Void
-      godot_bind(@@mb_set_subdiv, "VoxelGI", "set_subdiv", 2240898472_i64)
+      mb = ::Godot::MethodBinds::VoxelGI.mb_set_subdiv
       val_0 = subdiv.is_a?(Int) ? subdiv.to_i64 : subdiv.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_subdiv, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_subdiv : Void* = Pointer(Void).null
     def get_subdiv() : Subdiv
-      godot_bind(@@mb_get_subdiv, "VoxelGI", "get_subdiv", 4261647950_i64)
-      godot_ptrcall_enum(@@mb_get_subdiv, @pointer, Pointer(Pointer(Void)).null, Subdiv)
+      mb = ::Godot::MethodBinds::VoxelGI.mb_get_subdiv
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Subdiv)
     end
-    @@mb_set_size : Void* = Pointer(Void).null
     def set_size(size : Vector3) : Void
-      godot_bind(@@mb_set_size, "VoxelGI", "set_size", 3460891852_i64)
+      mb = ::Godot::MethodBinds::VoxelGI.mb_set_size
       val_0 = size
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_size, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_size : Void* = Pointer(Void).null
     def get_size() : Vector3
-      godot_bind(@@mb_get_size, "VoxelGI", "get_size", 3360562783_i64)
-      godot_ptrcall_val(@@mb_get_size, @pointer, Pointer(Pointer(Void)).null, Vector3)
+      mb = ::Godot::MethodBinds::VoxelGI.mb_get_size
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector3)
     end
-    @@mb_set_camera_attributes : Void* = Pointer(Void).null
     def set_camera_attributes(camera_attributes : CameraAttributes?) : Void
-      godot_bind(@@mb_set_camera_attributes, "VoxelGI", "set_camera_attributes", 2817810567_i64)
+      mb = ::Godot::MethodBinds::VoxelGI.mb_set_camera_attributes
       arg_ptr_0 = camera_attributes ? camera_attributes.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_camera_attributes, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_camera_attributes : Void* = Pointer(Void).null
     def get_camera_attributes() : CameraAttributes
-      godot_bind(@@mb_get_camera_attributes, "VoxelGI", "get_camera_attributes", 3921283215_i64)
-      godot_ptrcall_obj(@@mb_get_camera_attributes, @pointer, Pointer(Pointer(Void)).null, CameraAttributes)
+      mb = ::Godot::MethodBinds::VoxelGI.mb_get_camera_attributes
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, CameraAttributes)
     end
-    @@mb_bake : Void* = Pointer(Void).null
     def bake(from_node : Node? = nil, create_visual_debug : Bool = false) : Void
-      godot_bind(@@mb_bake, "VoxelGI", "bake", 2781551026_i64)
+      mb = ::Godot::MethodBinds::VoxelGI.mb_bake
       arg_ptr_0 = from_node ? from_node.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = create_visual_debug
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_bake, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_debug_bake : Void* = Pointer(Void).null
     def debug_bake() : Void
-      godot_bind(@@mb_debug_bake, "VoxelGI", "debug_bake", 3218959716_i64)
-      godot_ptrcall_void(@@mb_debug_bake, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VoxelGI.mb_debug_bake
+      godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `subdiv` getter
     def subdiv
@@ -6551,143 +10786,322 @@ module Godot
       set_probe_data(val)
     end
   end
+  module MethodBinds
+    module VoxelGIData
+      @@mb_allocate : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_allocate : Void*
+        addr = @@mb_allocate
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "allocate", 4041601946_i64)
+        @@mb_allocate = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_bounds : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_bounds : Void*
+        addr = @@mb_get_bounds
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "get_bounds", 1068685055_i64)
+        @@mb_get_bounds = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_octree_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_octree_size : Void*
+        addr = @@mb_get_octree_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "get_octree_size", 3360562783_i64)
+        @@mb_get_octree_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_to_cell_xform : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_to_cell_xform : Void*
+        addr = @@mb_get_to_cell_xform
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "get_to_cell_xform", 3229777777_i64)
+        @@mb_get_to_cell_xform = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_octree_cells : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_octree_cells : Void*
+        addr = @@mb_get_octree_cells
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "get_octree_cells", 2362200018_i64)
+        @@mb_get_octree_cells = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_data_cells : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_data_cells : Void*
+        addr = @@mb_get_data_cells
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "get_data_cells", 2362200018_i64)
+        @@mb_get_data_cells = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_level_counts : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_level_counts : Void*
+        addr = @@mb_get_level_counts
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "get_level_counts", 1930428628_i64)
+        @@mb_get_level_counts = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_dynamic_range : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_dynamic_range : Void*
+        addr = @@mb_set_dynamic_range
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "set_dynamic_range", 373806689_i64)
+        @@mb_set_dynamic_range = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_dynamic_range : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_dynamic_range : Void*
+        addr = @@mb_get_dynamic_range
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "get_dynamic_range", 1740695150_i64)
+        @@mb_get_dynamic_range = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_energy : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_energy : Void*
+        addr = @@mb_set_energy
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "set_energy", 373806689_i64)
+        @@mb_set_energy = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_energy : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_energy : Void*
+        addr = @@mb_get_energy
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "get_energy", 1740695150_i64)
+        @@mb_get_energy = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_bias : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_bias : Void*
+        addr = @@mb_set_bias
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "set_bias", 373806689_i64)
+        @@mb_set_bias = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_bias : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_bias : Void*
+        addr = @@mb_get_bias
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "get_bias", 1740695150_i64)
+        @@mb_get_bias = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_normal_bias : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_normal_bias : Void*
+        addr = @@mb_set_normal_bias
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "set_normal_bias", 373806689_i64)
+        @@mb_set_normal_bias = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_normal_bias : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_normal_bias : Void*
+        addr = @@mb_get_normal_bias
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "get_normal_bias", 1740695150_i64)
+        @@mb_get_normal_bias = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_propagation : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_propagation : Void*
+        addr = @@mb_set_propagation
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "set_propagation", 373806689_i64)
+        @@mb_set_propagation = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_propagation : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_propagation : Void*
+        addr = @@mb_get_propagation
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "get_propagation", 1740695150_i64)
+        @@mb_get_propagation = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_interior : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_interior : Void*
+        addr = @@mb_set_interior
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "set_interior", 2586408642_i64)
+        @@mb_set_interior = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_interior : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_interior : Void*
+        addr = @@mb_is_interior
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "is_interior", 36873697_i64)
+        @@mb_is_interior = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_use_two_bounces : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_use_two_bounces : Void*
+        addr = @@mb_set_use_two_bounces
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "set_use_two_bounces", 2586408642_i64)
+        @@mb_set_use_two_bounces = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_using_two_bounces : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_using_two_bounces : Void*
+        addr = @@mb_is_using_two_bounces
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("VoxelGIData", "is_using_two_bounces", 36873697_i64)
+        @@mb_is_using_two_bounces = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class VoxelGIData < Godot::Resource
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_allocate : Void* = Pointer(Void).null
-    def godot_allocate(to_cell_xform : Transform3D, aabb : AABB, octree_size : Vector3, octree_cells : Pointer(Void), data_cells : Pointer(Void), distance_field : Pointer(Void), level_counts : Pointer(Void)) : Void
-      godot_bind(@@mb_allocate, "VoxelGIData", "allocate", 4041601946_i64)
+    def godot_allocate(to_cell_xform : Transform3D, aabb : AABB, octree_size : Vector3, octree_cells : Godot::PackedByteArray | Bytes | ::Array(UInt8), data_cells : Godot::PackedByteArray | Bytes | ::Array(UInt8), distance_field : Godot::PackedByteArray | Bytes | ::Array(UInt8), level_counts : Godot::PackedInt32Array | ::Array(Int32)) : Void
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_allocate
       val_0 = to_cell_xform
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = aabb
       arg_1 = pointerof(val_1).as(Void*)
       val_2 = octree_size
       arg_2 = pointerof(val_2).as(Void*)
-      val_3 = octree_cells
-      arg_3 = pointerof(val_3).as(Void*)
-      val_4 = data_cells
-      arg_4 = pointerof(val_4).as(Void*)
-      val_5 = distance_field
-      arg_5 = pointerof(val_5).as(Void*)
-      val_6 = level_counts
-      arg_6 = pointerof(val_6).as(Void*)
+      pba_3 = Bridge.make_packed_array(29, octree_cells)
+      arg_3 = pba_3
+      pba_4 = Bridge.make_packed_array(29, data_cells)
+      arg_4 = pba_4
+      pba_5 = Bridge.make_packed_array(29, distance_field)
+      arg_5 = pba_5
+      pba_6 = Bridge.make_packed_array(30, level_counts)
+      arg_6 = pba_6
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, arg_6]
-      godot_ptrcall_void(@@mb_allocate, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
+    ensure
+      Bridge.free_godot_container(29, pba_3)
+      Bridge.free_godot_container(29, pba_4)
+      Bridge.free_godot_container(29, pba_5)
+      Bridge.free_godot_container(30, pba_6)
     end
-    @@mb_get_bounds : Void* = Pointer(Void).null
     def get_bounds() : AABB
-      godot_bind(@@mb_get_bounds, "VoxelGIData", "get_bounds", 1068685055_i64)
-      godot_ptrcall_val(@@mb_get_bounds, @pointer, Pointer(Pointer(Void)).null, AABB)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_get_bounds
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, AABB)
     end
-    @@mb_get_octree_size : Void* = Pointer(Void).null
     def get_octree_size() : Vector3
-      godot_bind(@@mb_get_octree_size, "VoxelGIData", "get_octree_size", 3360562783_i64)
-      godot_ptrcall_val(@@mb_get_octree_size, @pointer, Pointer(Pointer(Void)).null, Vector3)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_get_octree_size
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector3)
     end
-    @@mb_get_to_cell_xform : Void* = Pointer(Void).null
     def get_to_cell_xform() : Transform3D
-      godot_bind(@@mb_get_to_cell_xform, "VoxelGIData", "get_to_cell_xform", 3229777777_i64)
-      godot_ptrcall_val(@@mb_get_to_cell_xform, @pointer, Pointer(Pointer(Void)).null, Transform3D)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_get_to_cell_xform
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Transform3D)
     end
-    @@mb_get_octree_cells : Void* = Pointer(Void).null
-    def get_octree_cells() : Pointer(Void)
-      godot_bind(@@mb_get_octree_cells, "VoxelGIData", "get_octree_cells", 2362200018_i64)
+    def get_octree_cells() : Godot::PackedByteArray
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_get_octree_cells
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
-      godot_ptrcall(@@mb_get_octree_cells, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_packed_array(29, ret_buf.to_unsafe.as(Void*), Godot::PackedByteArray, destroy: true)
     end
-    @@mb_get_data_cells : Void* = Pointer(Void).null
-    def get_data_cells() : Pointer(Void)
-      godot_bind(@@mb_get_data_cells, "VoxelGIData", "get_data_cells", 2362200018_i64)
+    def get_data_cells() : Godot::PackedByteArray
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_get_data_cells
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
-      godot_ptrcall(@@mb_get_data_cells, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_packed_array(29, ret_buf.to_unsafe.as(Void*), Godot::PackedByteArray, destroy: true)
     end
-    @@mb_get_level_counts : Void* = Pointer(Void).null
-    def get_level_counts() : Pointer(Void)
-      godot_bind(@@mb_get_level_counts, "VoxelGIData", "get_level_counts", 1930428628_i64)
+    def get_level_counts() : Godot::PackedInt32Array
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_get_level_counts
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
-      godot_ptrcall(@@mb_get_level_counts, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_packed_array(30, ret_buf.to_unsafe.as(Void*), Godot::PackedInt32Array, destroy: true)
     end
-    @@mb_set_dynamic_range : Void* = Pointer(Void).null
     def set_dynamic_range(dynamic_range : Float64) : Void
-      godot_bind(@@mb_set_dynamic_range, "VoxelGIData", "set_dynamic_range", 373806689_i64)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_set_dynamic_range
       val_0 = dynamic_range.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_dynamic_range, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_dynamic_range : Void* = Pointer(Void).null
     def get_dynamic_range() : Float64
-      godot_bind(@@mb_get_dynamic_range, "VoxelGIData", "get_dynamic_range", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_dynamic_range, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_get_dynamic_range
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_energy : Void* = Pointer(Void).null
     def set_energy(energy : Float64) : Void
-      godot_bind(@@mb_set_energy, "VoxelGIData", "set_energy", 373806689_i64)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_set_energy
       val_0 = energy.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_energy, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_energy : Void* = Pointer(Void).null
     def get_energy() : Float64
-      godot_bind(@@mb_get_energy, "VoxelGIData", "get_energy", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_energy, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_get_energy
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_bias : Void* = Pointer(Void).null
     def set_bias(bias : Float64) : Void
-      godot_bind(@@mb_set_bias, "VoxelGIData", "set_bias", 373806689_i64)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_set_bias
       val_0 = bias.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_bias, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_bias : Void* = Pointer(Void).null
     def get_bias() : Float64
-      godot_bind(@@mb_get_bias, "VoxelGIData", "get_bias", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_bias, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_get_bias
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_normal_bias : Void* = Pointer(Void).null
     def set_normal_bias(bias : Float64) : Void
-      godot_bind(@@mb_set_normal_bias, "VoxelGIData", "set_normal_bias", 373806689_i64)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_set_normal_bias
       val_0 = bias.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_normal_bias, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_normal_bias : Void* = Pointer(Void).null
     def get_normal_bias() : Float64
-      godot_bind(@@mb_get_normal_bias, "VoxelGIData", "get_normal_bias", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_normal_bias, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_get_normal_bias
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_propagation : Void* = Pointer(Void).null
     def set_propagation(propagation : Float64) : Void
-      godot_bind(@@mb_set_propagation, "VoxelGIData", "set_propagation", 373806689_i64)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_set_propagation
       val_0 = propagation.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_propagation, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_propagation : Void* = Pointer(Void).null
     def get_propagation() : Float64
-      godot_bind(@@mb_get_propagation, "VoxelGIData", "get_propagation", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_propagation, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_get_propagation
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_interior : Void* = Pointer(Void).null
     def set_interior(interior : Bool) : Void
-      godot_bind(@@mb_set_interior, "VoxelGIData", "set_interior", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_set_interior
       val_0 = interior
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_interior, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_interior : Void* = Pointer(Void).null
     def is_interior() : Bool
-      godot_bind(@@mb_is_interior, "VoxelGIData", "is_interior", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_interior, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_is_interior
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_interior`
     def is_interior?() : Bool
@@ -6697,18 +11111,16 @@ module Godot
     def interior?() : Bool
       is_interior()
     end
-    @@mb_set_use_two_bounces : Void* = Pointer(Void).null
     def set_use_two_bounces(enable : Bool) : Void
-      godot_bind(@@mb_set_use_two_bounces, "VoxelGIData", "set_use_two_bounces", 2586408642_i64)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_set_use_two_bounces
       val_0 = enable
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_use_two_bounces, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_using_two_bounces : Void* = Pointer(Void).null
     def is_using_two_bounces() : Bool
-      godot_bind(@@mb_is_using_two_bounces, "VoxelGIData", "is_using_two_bounces", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_using_two_bounces, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::VoxelGIData.mb_is_using_two_bounces
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_using_two_bounces`
     def is_using_two_bounces?() : Bool
@@ -6778,16 +11190,158 @@ module Godot
       set_interior(val)
     end
   end
+  module MethodBinds
+    module WeakRef
+      @@mb_get_ref : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_ref : Void*
+        addr = @@mb_get_ref
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WeakRef", "get_ref", 1214101251_i64)
+        @@mb_get_ref = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class WeakRef < Godot::RefCounted
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_get_ref : Void* = Pointer(Void).null
     def get_ref() : Pointer(Void)
-      godot_bind(@@mb_get_ref, "WeakRef", "get_ref", 1214101251_i64)
+      mb = ::Godot::MethodBinds::WeakRef.mb_get_ref
       ret_var = StaticArray(UInt8, 24).new(0_u8)
-      godot_ptrcall(@@mb_get_ref, @pointer, Pointer(Pointer(Void)).null, ret_var.to_unsafe.as(Void*))
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_var.to_unsafe.as(Void*))
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
+    end
+  end
+  module MethodBinds
+    module WebRTCDataChannel
+      @@mb_poll : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_poll : Void*
+        addr = @@mb_poll
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCDataChannel", "poll", 166280745_i64)
+        @@mb_poll = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_close : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_close : Void*
+        addr = @@mb_close
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCDataChannel", "close", 3218959716_i64)
+        @@mb_close = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_was_string_packet : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_was_string_packet : Void*
+        addr = @@mb_was_string_packet
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCDataChannel", "was_string_packet", 36873697_i64)
+        @@mb_was_string_packet = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_write_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_write_mode : Void*
+        addr = @@mb_set_write_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCDataChannel", "set_write_mode", 1999768052_i64)
+        @@mb_set_write_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_write_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_write_mode : Void*
+        addr = @@mb_get_write_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCDataChannel", "get_write_mode", 2848495172_i64)
+        @@mb_get_write_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_ready_state : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_ready_state : Void*
+        addr = @@mb_get_ready_state
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCDataChannel", "get_ready_state", 3501143017_i64)
+        @@mb_get_ready_state = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_label : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_label : Void*
+        addr = @@mb_get_label
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCDataChannel", "get_label", 201670096_i64)
+        @@mb_get_label = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_ordered : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_ordered : Void*
+        addr = @@mb_is_ordered
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCDataChannel", "is_ordered", 36873697_i64)
+        @@mb_is_ordered = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_id : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_id : Void*
+        addr = @@mb_get_id
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCDataChannel", "get_id", 3905245786_i64)
+        @@mb_get_id = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_max_packet_life_time : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_max_packet_life_time : Void*
+        addr = @@mb_get_max_packet_life_time
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCDataChannel", "get_max_packet_life_time", 3905245786_i64)
+        @@mb_get_max_packet_life_time = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_max_retransmits : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_max_retransmits : Void*
+        addr = @@mb_get_max_retransmits
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCDataChannel", "get_max_retransmits", 3905245786_i64)
+        @@mb_get_max_retransmits = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_protocol : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_protocol : Void*
+        addr = @@mb_get_protocol
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCDataChannel", "get_protocol", 201670096_i64)
+        @@mb_get_protocol = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_negotiated : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_negotiated : Void*
+        addr = @@mb_is_negotiated
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCDataChannel", "is_negotiated", 36873697_i64)
+        @@mb_is_negotiated = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_buffered_amount : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_buffered_amount : Void*
+        addr = @@mb_get_buffered_amount
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCDataChannel", "get_buffered_amount", 3905245786_i64)
+        @@mb_get_buffered_amount = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class WebRTCDataChannel < Godot::PacketPeer
@@ -6804,52 +11358,43 @@ module Godot
       StateClosing = 2_i64
       StateClosed = 3_i64
     end
-    @@mb_poll : Void* = Pointer(Void).null
     def poll() : Godot::Error
-      godot_bind(@@mb_poll, "WebRTCDataChannel", "poll", 166280745_i64)
-      godot_ptrcall_enum(@@mb_poll, @pointer, Pointer(Pointer(Void)).null, Godot::Error)
+      mb = ::Godot::MethodBinds::WebRTCDataChannel.mb_poll
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::Error)
     end
-    @@mb_close : Void* = Pointer(Void).null
     def close() : Void
-      godot_bind(@@mb_close, "WebRTCDataChannel", "close", 3218959716_i64)
-      godot_ptrcall_void(@@mb_close, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebRTCDataChannel.mb_close
+      godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_was_string_packet : Void* = Pointer(Void).null
     def was_string_packet() : Bool
-      godot_bind(@@mb_was_string_packet, "WebRTCDataChannel", "was_string_packet", 36873697_i64)
-      godot_ptrcall_bool(@@mb_was_string_packet, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebRTCDataChannel.mb_was_string_packet
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `was_string_packet`
     def was_string_packet?() : Bool
       was_string_packet()
     end
-    @@mb_set_write_mode : Void* = Pointer(Void).null
     def set_write_mode(write_mode : WriteMode | Int) : Void
-      godot_bind(@@mb_set_write_mode, "WebRTCDataChannel", "set_write_mode", 1999768052_i64)
+      mb = ::Godot::MethodBinds::WebRTCDataChannel.mb_set_write_mode
       val_0 = write_mode.is_a?(Int) ? write_mode.to_i64 : write_mode.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_write_mode, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_write_mode : Void* = Pointer(Void).null
     def get_write_mode() : WriteMode
-      godot_bind(@@mb_get_write_mode, "WebRTCDataChannel", "get_write_mode", 2848495172_i64)
-      godot_ptrcall_enum(@@mb_get_write_mode, @pointer, Pointer(Pointer(Void)).null, WriteMode)
+      mb = ::Godot::MethodBinds::WebRTCDataChannel.mb_get_write_mode
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, WriteMode)
     end
-    @@mb_get_ready_state : Void* = Pointer(Void).null
     def get_ready_state() : ChannelState
-      godot_bind(@@mb_get_ready_state, "WebRTCDataChannel", "get_ready_state", 3501143017_i64)
-      godot_ptrcall_enum(@@mb_get_ready_state, @pointer, Pointer(Pointer(Void)).null, ChannelState)
+      mb = ::Godot::MethodBinds::WebRTCDataChannel.mb_get_ready_state
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, ChannelState)
     end
-    @@mb_get_label : Void* = Pointer(Void).null
     def get_label() : String
-      godot_bind(@@mb_get_label, "WebRTCDataChannel", "get_label", 201670096_i64)
       godot_call_str("get_label")
     end
-    @@mb_is_ordered : Void* = Pointer(Void).null
     def is_ordered() : Bool
-      godot_bind(@@mb_is_ordered, "WebRTCDataChannel", "is_ordered", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_ordered, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebRTCDataChannel.mb_is_ordered
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_ordered`
     def is_ordered?() : Bool
@@ -6859,30 +11404,24 @@ module Godot
     def ordered?() : Bool
       is_ordered()
     end
-    @@mb_get_id : Void* = Pointer(Void).null
     def get_id() : Int64
-      godot_bind(@@mb_get_id, "WebRTCDataChannel", "get_id", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_id, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebRTCDataChannel.mb_get_id
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_max_packet_life_time : Void* = Pointer(Void).null
     def get_max_packet_life_time() : Int64
-      godot_bind(@@mb_get_max_packet_life_time, "WebRTCDataChannel", "get_max_packet_life_time", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_max_packet_life_time, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebRTCDataChannel.mb_get_max_packet_life_time
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_max_retransmits : Void* = Pointer(Void).null
     def get_max_retransmits() : Int64
-      godot_bind(@@mb_get_max_retransmits, "WebRTCDataChannel", "get_max_retransmits", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_max_retransmits, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebRTCDataChannel.mb_get_max_retransmits
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_protocol : Void* = Pointer(Void).null
     def get_protocol() : String
-      godot_bind(@@mb_get_protocol, "WebRTCDataChannel", "get_protocol", 201670096_i64)
       godot_call_str("get_protocol")
     end
-    @@mb_is_negotiated : Void* = Pointer(Void).null
     def is_negotiated() : Bool
-      godot_bind(@@mb_is_negotiated, "WebRTCDataChannel", "is_negotiated", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_negotiated, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebRTCDataChannel.mb_is_negotiated
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_negotiated`
     def is_negotiated?() : Bool
@@ -6892,10 +11431,9 @@ module Godot
     def negotiated?() : Bool
       is_negotiated()
     end
-    @@mb_get_buffered_amount : Void* = Pointer(Void).null
     def get_buffered_amount() : Int64
-      godot_bind(@@mb_get_buffered_amount, "WebRTCDataChannel", "get_buffered_amount", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_buffered_amount, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebRTCDataChannel.mb_get_buffered_amount
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `write_mode` getter
     def write_mode
@@ -6911,41 +11449,119 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module WebRTCMultiplayerPeer
+      @@mb_create_server : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_create_server : Void*
+        addr = @@mb_create_server
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCMultiplayerPeer", "create_server", 2865356025_i64)
+        @@mb_create_server = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_create_client : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_create_client : Void*
+        addr = @@mb_create_client
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCMultiplayerPeer", "create_client", 2641732907_i64)
+        @@mb_create_client = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_create_mesh : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_create_mesh : Void*
+        addr = @@mb_create_mesh
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCMultiplayerPeer", "create_mesh", 2641732907_i64)
+        @@mb_create_mesh = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_peer : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_peer : Void*
+        addr = @@mb_add_peer
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCMultiplayerPeer", "add_peer", 4078953270_i64)
+        @@mb_add_peer = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_remove_peer : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_remove_peer : Void*
+        addr = @@mb_remove_peer
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCMultiplayerPeer", "remove_peer", 1286410249_i64)
+        @@mb_remove_peer = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_has_peer : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_has_peer : Void*
+        addr = @@mb_has_peer
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCMultiplayerPeer", "has_peer", 3067735520_i64)
+        @@mb_has_peer = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_peer : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_peer : Void*
+        addr = @@mb_get_peer
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCMultiplayerPeer", "get_peer", 3554694381_i64)
+        @@mb_get_peer = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_peers : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_peers : Void*
+        addr = @@mb_get_peers
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCMultiplayerPeer", "get_peers", 2382534195_i64)
+        @@mb_get_peers = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class WebRTCMultiplayerPeer < Godot::MultiplayerPeer
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_create_server : Void* = Pointer(Void).null
-    def create_server(channels_config : Pointer(Void)) : Godot::Error
-      godot_bind(@@mb_create_server, "WebRTCMultiplayerPeer", "create_server", 2865356025_i64)
-      val_0 = channels_config
-      arg_0 = pointerof(val_0).as(Void*)
+    def create_server(channels_config : Godot::GodotArray | ::Array = Godot::GodotArray(Godot::Variant).new) : Godot::Error
+      mb = ::Godot::MethodBinds::WebRTCMultiplayerPeer.mb_create_server
+      arr_0 = Bridge.make_godot_array(channels_config)
+      arg_0 = arr_0
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_create_server, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+    ensure
+      Bridge.free_godot_container(28, arr_0)
     end
-    @@mb_create_client : Void* = Pointer(Void).null
-    def create_client(peer_id : Int64, channels_config : Pointer(Void)) : Godot::Error
-      godot_bind(@@mb_create_client, "WebRTCMultiplayerPeer", "create_client", 2641732907_i64)
+    def create_client(peer_id : Int64, channels_config : Godot::GodotArray | ::Array = Godot::GodotArray(Godot::Variant).new) : Godot::Error
+      mb = ::Godot::MethodBinds::WebRTCMultiplayerPeer.mb_create_client
       val_0 = peer_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      val_1 = channels_config
-      arg_1 = pointerof(val_1).as(Void*)
+      arr_1 = Bridge.make_godot_array(channels_config)
+      arg_1 = arr_1
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_enum(@@mb_create_client, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+    ensure
+      Bridge.free_godot_container(28, arr_1)
     end
-    @@mb_create_mesh : Void* = Pointer(Void).null
-    def create_mesh(peer_id : Int64, channels_config : Pointer(Void)) : Godot::Error
-      godot_bind(@@mb_create_mesh, "WebRTCMultiplayerPeer", "create_mesh", 2641732907_i64)
+    def create_mesh(peer_id : Int64, channels_config : Godot::GodotArray | ::Array = Godot::GodotArray(Godot::Variant).new) : Godot::Error
+      mb = ::Godot::MethodBinds::WebRTCMultiplayerPeer.mb_create_mesh
       val_0 = peer_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      val_1 = channels_config
-      arg_1 = pointerof(val_1).as(Void*)
+      arr_1 = Bridge.make_godot_array(channels_config)
+      arg_1 = arr_1
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_enum(@@mb_create_mesh, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+    ensure
+      Bridge.free_godot_container(28, arr_1)
     end
-    @@mb_add_peer : Void* = Pointer(Void).null
     def add_peer(peer : WebRTCPeerConnection?, peer_id : Int64, unreliable_lifetime : Int64 = 1_i64) : Godot::Error
-      godot_bind(@@mb_add_peer, "WebRTCMultiplayerPeer", "add_peer", 4078953270_i64)
+      mb = ::Godot::MethodBinds::WebRTCMultiplayerPeer.mb_add_peer
       arg_ptr_0 = peer ? peer.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = peer_id.to_i64
@@ -6953,44 +11569,152 @@ module Godot
       val_2 = unreliable_lifetime.to_i64
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_enum(@@mb_add_peer, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     end
-    @@mb_remove_peer : Void* = Pointer(Void).null
     def remove_peer(peer_id : Int64) : Void
-      godot_bind(@@mb_remove_peer, "WebRTCMultiplayerPeer", "remove_peer", 1286410249_i64)
+      mb = ::Godot::MethodBinds::WebRTCMultiplayerPeer.mb_remove_peer
       val_0 = peer_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_remove_peer, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_has_peer : Void* = Pointer(Void).null
     def has_peer(peer_id : Int64) : Bool
-      godot_bind(@@mb_has_peer, "WebRTCMultiplayerPeer", "has_peer", 3067735520_i64)
+      mb = ::Godot::MethodBinds::WebRTCMultiplayerPeer.mb_has_peer
       val_0 = peer_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_bool(@@mb_has_peer, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Predicate alias for `has_peer`
     def has_peer?(peer_id : Int64) : Bool
       has_peer(peer_id)
     end
-    @@mb_get_peer : Void* = Pointer(Void).null
-    def get_peer(peer_id : Int64) : Pointer(Void)
-      godot_bind(@@mb_get_peer, "WebRTCMultiplayerPeer", "get_peer", 3554694381_i64)
+    def get_peer(peer_id : Int64) : Godot::Dictionary
+      mb = ::Godot::MethodBinds::WebRTCMultiplayerPeer.mb_get_peer
       val_0 = peer_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      ret_ptr = Pointer(Void).null
-      godot_ptrcall(@@mb_get_peer, @pointer, args.to_unsafe.as(Void**), pointerof(ret_ptr).as(Void*))
-      ret_ptr
+      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_godot_dictionary(ret_buf.to_unsafe.as(Void*), destroy: true)
     end
-    @@mb_get_peers : Void* = Pointer(Void).null
-    def get_peers() : Pointer(Void)
-      godot_bind(@@mb_get_peers, "WebRTCMultiplayerPeer", "get_peers", 2382534195_i64)
-      ret_ptr = Pointer(Void).null
-      godot_ptrcall(@@mb_get_peers, @pointer, Pointer(Pointer(Void)).null, pointerof(ret_ptr).as(Void*))
-      ret_ptr
+    def get_peers() : Godot::Dictionary
+      mb = ::Godot::MethodBinds::WebRTCMultiplayerPeer.mb_get_peers
+      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_godot_dictionary(ret_buf.to_unsafe.as(Void*), destroy: true)
+    end
+  end
+  module MethodBinds
+    module WebRTCPeerConnection
+      @@mb_set_default_extension : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_default_extension : Void*
+        addr = @@mb_set_default_extension
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCPeerConnection", "set_default_extension", 3304788590_i64)
+        @@mb_set_default_extension = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_initialize : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_initialize : Void*
+        addr = @@mb_initialize
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCPeerConnection", "initialize", 2625064318_i64)
+        @@mb_initialize = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_create_data_channel : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_create_data_channel : Void*
+        addr = @@mb_create_data_channel
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCPeerConnection", "create_data_channel", 1288557393_i64)
+        @@mb_create_data_channel = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_create_offer : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_create_offer : Void*
+        addr = @@mb_create_offer
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCPeerConnection", "create_offer", 166280745_i64)
+        @@mb_create_offer = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_local_description : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_local_description : Void*
+        addr = @@mb_set_local_description
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCPeerConnection", "set_local_description", 852856452_i64)
+        @@mb_set_local_description = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_remote_description : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_remote_description : Void*
+        addr = @@mb_set_remote_description
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCPeerConnection", "set_remote_description", 852856452_i64)
+        @@mb_set_remote_description = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_ice_candidate : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_ice_candidate : Void*
+        addr = @@mb_add_ice_candidate
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCPeerConnection", "add_ice_candidate", 3958950400_i64)
+        @@mb_add_ice_candidate = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_poll : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_poll : Void*
+        addr = @@mb_poll
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCPeerConnection", "poll", 166280745_i64)
+        @@mb_poll = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_close : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_close : Void*
+        addr = @@mb_close
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCPeerConnection", "close", 3218959716_i64)
+        @@mb_close = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_connection_state : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_connection_state : Void*
+        addr = @@mb_get_connection_state
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCPeerConnection", "get_connection_state", 2275710506_i64)
+        @@mb_get_connection_state = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_gathering_state : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_gathering_state : Void*
+        addr = @@mb_get_gathering_state
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCPeerConnection", "get_gathering_state", 4262591401_i64)
+        @@mb_get_gathering_state = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_signaling_state : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_signaling_state : Void*
+        addr = @@mb_get_signaling_state
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebRTCPeerConnection", "get_signaling_state", 3342956226_i64)
+        @@mb_get_signaling_state = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class WebRTCPeerConnection < Godot::RefCounted
@@ -7018,13 +11742,12 @@ module Godot
       SignalingStateHaveRemotePranswer = 4_i64
       SignalingStateClosed = 5_i64
     end
-    @@mb_set_default_extension : Void* = Pointer(Void).null
     def self.set_default_extension(extension_class : String) : Void
-      godot_bind(@@mb_set_default_extension, "WebRTCPeerConnection", "set_default_extension", 3304788590_i64)
+      mb = ::Godot::MethodBinds::WebRTCPeerConnection.mb_set_default_extension
       sn_0 = Bridge.make_string_name(extension_class)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_default_extension, Pointer(Void).null, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, Pointer(Void).null, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_0)
     end
@@ -7032,60 +11755,57 @@ module Godot
     def set_default_extension(extension_class : String) : Void
       self.class.set_default_extension(extension_class)
     end
-    @@mb_initialize : Void* = Pointer(Void).null
-    def godot_initialize(configuration : Pointer(Void)) : Godot::Error
-      godot_bind(@@mb_initialize, "WebRTCPeerConnection", "initialize", 2625064318_i64)
-      val_0 = configuration
-      arg_0 = pointerof(val_0).as(Void*)
+    def godot_initialize(configuration : Godot::Dictionary | ::Hash = Godot::Dictionary.new) : Godot::Error
+      mb = ::Godot::MethodBinds::WebRTCPeerConnection.mb_initialize
+      dict_0 = Bridge.make_godot_dictionary(configuration)
+      arg_0 = dict_0
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_initialize, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+    ensure
+      Bridge.free_godot_container(27, dict_0)
     end
-    @@mb_create_data_channel : Void* = Pointer(Void).null
-    def create_data_channel(label : String, options : Pointer(Void)) : WebRTCDataChannel
-      godot_bind(@@mb_create_data_channel, "WebRTCPeerConnection", "create_data_channel", 1288557393_i64)
+    def create_data_channel(label : String, options : Godot::Dictionary | ::Hash = Godot::Dictionary.new) : WebRTCDataChannel
+      mb = ::Godot::MethodBinds::WebRTCPeerConnection.mb_create_data_channel
       str_0 = Bridge.make_string(label)
       arg_0 = str_0
-      val_1 = options
-      arg_1 = pointerof(val_1).as(Void*)
+      dict_1 = Bridge.make_godot_dictionary(options)
+      arg_1 = dict_1
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_obj(@@mb_create_data_channel, @pointer, args.to_unsafe.as(Void**), WebRTCDataChannel)
+      godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), WebRTCDataChannel)
     ensure
       Bridge.free_string(str_0)
+      Bridge.free_godot_container(27, dict_1)
     end
-    @@mb_create_offer : Void* = Pointer(Void).null
     def create_offer() : Godot::Error
-      godot_bind(@@mb_create_offer, "WebRTCPeerConnection", "create_offer", 166280745_i64)
-      godot_ptrcall_enum(@@mb_create_offer, @pointer, Pointer(Pointer(Void)).null, Godot::Error)
+      mb = ::Godot::MethodBinds::WebRTCPeerConnection.mb_create_offer
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::Error)
     end
-    @@mb_set_local_description : Void* = Pointer(Void).null
     def set_local_description(get_type : String, sdp : String) : Godot::Error
-      godot_bind(@@mb_set_local_description, "WebRTCPeerConnection", "set_local_description", 852856452_i64)
+      mb = ::Godot::MethodBinds::WebRTCPeerConnection.mb_set_local_description
       str_0 = Bridge.make_string(get_type)
       arg_0 = str_0
       str_1 = Bridge.make_string(sdp)
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_enum(@@mb_set_local_description, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     ensure
       Bridge.free_string(str_0)
       Bridge.free_string(str_1)
     end
-    @@mb_set_remote_description : Void* = Pointer(Void).null
     def set_remote_description(get_type : String, sdp : String) : Godot::Error
-      godot_bind(@@mb_set_remote_description, "WebRTCPeerConnection", "set_remote_description", 852856452_i64)
+      mb = ::Godot::MethodBinds::WebRTCPeerConnection.mb_set_remote_description
       str_0 = Bridge.make_string(get_type)
       arg_0 = str_0
       str_1 = Bridge.make_string(sdp)
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_enum(@@mb_set_remote_description, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     ensure
       Bridge.free_string(str_0)
       Bridge.free_string(str_1)
     end
-    @@mb_add_ice_candidate : Void* = Pointer(Void).null
     def add_ice_candidate(media : String, index : Int64, name : String) : Godot::Error
-      godot_bind(@@mb_add_ice_candidate, "WebRTCPeerConnection", "add_ice_candidate", 3958950400_i64)
+      mb = ::Godot::MethodBinds::WebRTCPeerConnection.mb_add_ice_candidate
       str_0 = Bridge.make_string(media)
       arg_0 = str_0
       val_1 = index.to_i64
@@ -7093,35 +11813,30 @@ module Godot
       str_2 = Bridge.make_string(name)
       arg_2 = str_2
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_enum(@@mb_add_ice_candidate, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     ensure
       Bridge.free_string(str_0)
       Bridge.free_string(str_2)
     end
-    @@mb_poll : Void* = Pointer(Void).null
     def poll() : Godot::Error
-      godot_bind(@@mb_poll, "WebRTCPeerConnection", "poll", 166280745_i64)
-      godot_ptrcall_enum(@@mb_poll, @pointer, Pointer(Pointer(Void)).null, Godot::Error)
+      mb = ::Godot::MethodBinds::WebRTCPeerConnection.mb_poll
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::Error)
     end
-    @@mb_close : Void* = Pointer(Void).null
     def close() : Void
-      godot_bind(@@mb_close, "WebRTCPeerConnection", "close", 3218959716_i64)
-      godot_ptrcall_void(@@mb_close, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebRTCPeerConnection.mb_close
+      godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_connection_state : Void* = Pointer(Void).null
     def get_connection_state() : ConnectionState
-      godot_bind(@@mb_get_connection_state, "WebRTCPeerConnection", "get_connection_state", 2275710506_i64)
-      godot_ptrcall_enum(@@mb_get_connection_state, @pointer, Pointer(Pointer(Void)).null, ConnectionState)
+      mb = ::Godot::MethodBinds::WebRTCPeerConnection.mb_get_connection_state
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, ConnectionState)
     end
-    @@mb_get_gathering_state : Void* = Pointer(Void).null
     def get_gathering_state() : GatheringState
-      godot_bind(@@mb_get_gathering_state, "WebRTCPeerConnection", "get_gathering_state", 4262591401_i64)
-      godot_ptrcall_enum(@@mb_get_gathering_state, @pointer, Pointer(Pointer(Void)).null, GatheringState)
+      mb = ::Godot::MethodBinds::WebRTCPeerConnection.mb_get_gathering_state
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, GatheringState)
     end
-    @@mb_get_signaling_state : Void* = Pointer(Void).null
     def get_signaling_state() : SignalingState
-      godot_bind(@@mb_get_signaling_state, "WebRTCPeerConnection", "get_signaling_state", 3342956226_i64)
-      godot_ptrcall_enum(@@mb_get_signaling_state, @pointer, Pointer(Pointer(Void)).null, SignalingState)
+      mb = ::Godot::MethodBinds::WebRTCPeerConnection.mb_get_signaling_state
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, SignalingState)
     end
     godot_signal session_description_created, String, String
     godot_signal ice_candidate_created, String, Int64, String
@@ -7132,25 +11847,180 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module WebSocketMultiplayerPeer
+      @@mb_create_client : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_create_client : Void*
+        addr = @@mb_create_client
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "create_client", 1966198364_i64)
+        @@mb_create_client = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_create_server : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_create_server : Void*
+        addr = @@mb_create_server
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "create_server", 2400822951_i64)
+        @@mb_create_server = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_peer : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_peer : Void*
+        addr = @@mb_get_peer
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "get_peer", 1381378851_i64)
+        @@mb_get_peer = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_peer_address : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_peer_address : Void*
+        addr = @@mb_get_peer_address
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "get_peer_address", 844755477_i64)
+        @@mb_get_peer_address = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_peer_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_peer_port : Void*
+        addr = @@mb_get_peer_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "get_peer_port", 923996154_i64)
+        @@mb_get_peer_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_supported_protocols : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_supported_protocols : Void*
+        addr = @@mb_get_supported_protocols
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "get_supported_protocols", 1139954409_i64)
+        @@mb_get_supported_protocols = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_supported_protocols : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_supported_protocols : Void*
+        addr = @@mb_set_supported_protocols
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "set_supported_protocols", 4015028928_i64)
+        @@mb_set_supported_protocols = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_handshake_headers : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_handshake_headers : Void*
+        addr = @@mb_get_handshake_headers
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "get_handshake_headers", 1139954409_i64)
+        @@mb_get_handshake_headers = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_handshake_headers : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_handshake_headers : Void*
+        addr = @@mb_set_handshake_headers
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "set_handshake_headers", 4015028928_i64)
+        @@mb_set_handshake_headers = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_inbound_buffer_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_inbound_buffer_size : Void*
+        addr = @@mb_get_inbound_buffer_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "get_inbound_buffer_size", 3905245786_i64)
+        @@mb_get_inbound_buffer_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_inbound_buffer_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_inbound_buffer_size : Void*
+        addr = @@mb_set_inbound_buffer_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "set_inbound_buffer_size", 1286410249_i64)
+        @@mb_set_inbound_buffer_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_outbound_buffer_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_outbound_buffer_size : Void*
+        addr = @@mb_get_outbound_buffer_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "get_outbound_buffer_size", 3905245786_i64)
+        @@mb_get_outbound_buffer_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_outbound_buffer_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_outbound_buffer_size : Void*
+        addr = @@mb_set_outbound_buffer_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "set_outbound_buffer_size", 1286410249_i64)
+        @@mb_set_outbound_buffer_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_handshake_timeout : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_handshake_timeout : Void*
+        addr = @@mb_get_handshake_timeout
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "get_handshake_timeout", 1740695150_i64)
+        @@mb_get_handshake_timeout = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_handshake_timeout : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_handshake_timeout : Void*
+        addr = @@mb_set_handshake_timeout
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "set_handshake_timeout", 373806689_i64)
+        @@mb_set_handshake_timeout = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_max_queued_packets : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_max_queued_packets : Void*
+        addr = @@mb_set_max_queued_packets
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "set_max_queued_packets", 1286410249_i64)
+        @@mb_set_max_queued_packets = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_max_queued_packets : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_max_queued_packets : Void*
+        addr = @@mb_get_max_queued_packets
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketMultiplayerPeer", "get_max_queued_packets", 3905245786_i64)
+        @@mb_get_max_queued_packets = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class WebSocketMultiplayerPeer < Godot::MultiplayerPeer
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_create_client : Void* = Pointer(Void).null
     def create_client(url : String, tls_client_options : TLSOptions? = nil) : Godot::Error
-      godot_bind(@@mb_create_client, "WebSocketMultiplayerPeer", "create_client", 1966198364_i64)
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_create_client
       str_0 = Bridge.make_string(url)
       arg_0 = str_0
       arg_ptr_1 = tls_client_options ? tls_client_options.pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_enum(@@mb_create_client, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_create_server : Void* = Pointer(Void).null
     def create_server(port : Int64, bind_address : String = "*", tls_server_options : TLSOptions? = nil) : Godot::Error
-      godot_bind(@@mb_create_server, "WebSocketMultiplayerPeer", "create_server", 2400822951_i64)
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_create_server
       val_0 = port.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       str_1 = Bridge.make_string(bind_address)
@@ -7158,115 +12028,103 @@ module Godot
       arg_ptr_2 = tls_server_options ? tls_server_options.pointer : Pointer(Void).null
       arg_2 = pointerof(arg_ptr_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_enum(@@mb_create_server, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     ensure
       Bridge.free_string(str_1)
     end
-    @@mb_get_peer : Void* = Pointer(Void).null
     def get_peer(peer_id : Int64) : WebSocketPeer
-      godot_bind(@@mb_get_peer, "WebSocketMultiplayerPeer", "get_peer", 1381378851_i64)
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_get_peer
       val_0 = peer_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_obj(@@mb_get_peer, @pointer, args.to_unsafe.as(Void**), WebSocketPeer)
+      godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), WebSocketPeer)
     end
-    @@mb_get_peer_address : Void* = Pointer(Void).null
     def get_peer_address(id : Int64) : String
-      godot_bind(@@mb_get_peer_address, "WebSocketMultiplayerPeer", "get_peer_address", 844755477_i64)
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_call_str("get_peer_address", id)
     end
-    @@mb_get_peer_port : Void* = Pointer(Void).null
     def get_peer_port(id : Int64) : Int64
-      godot_bind(@@mb_get_peer_port, "WebSocketMultiplayerPeer", "get_peer_port", 923996154_i64)
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_get_peer_port
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_int(@@mb_get_peer_port, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_supported_protocols : Void* = Pointer(Void).null
-    def get_supported_protocols() : Pointer(Void)
-      godot_bind(@@mb_get_supported_protocols, "WebSocketMultiplayerPeer", "get_supported_protocols", 1139954409_i64)
+    def get_supported_protocols() : Godot::PackedStringArray
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_get_supported_protocols
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
-      godot_ptrcall(@@mb_get_supported_protocols, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
-    @@mb_set_supported_protocols : Void* = Pointer(Void).null
-    def set_supported_protocols(protocols : Pointer(Void)) : Void
-      godot_bind(@@mb_set_supported_protocols, "WebSocketMultiplayerPeer", "set_supported_protocols", 4015028928_i64)
-      val_0 = protocols
-      arg_0 = pointerof(val_0).as(Void*)
+    def set_supported_protocols(protocols : Godot::PackedStringArray | ::Array(String)) : Void
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_set_supported_protocols
+      pba_0 = Bridge.make_packed_array(34, protocols)
+      arg_0 = pba_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_supported_protocols, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
+    ensure
+      Bridge.free_godot_container(34, pba_0)
     end
-    @@mb_get_handshake_headers : Void* = Pointer(Void).null
-    def get_handshake_headers() : Pointer(Void)
-      godot_bind(@@mb_get_handshake_headers, "WebSocketMultiplayerPeer", "get_handshake_headers", 1139954409_i64)
+    def get_handshake_headers() : Godot::PackedStringArray
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_get_handshake_headers
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
-      godot_ptrcall(@@mb_get_handshake_headers, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
-    @@mb_set_handshake_headers : Void* = Pointer(Void).null
-    def set_handshake_headers(protocols : Pointer(Void)) : Void
-      godot_bind(@@mb_set_handshake_headers, "WebSocketMultiplayerPeer", "set_handshake_headers", 4015028928_i64)
-      val_0 = protocols
-      arg_0 = pointerof(val_0).as(Void*)
+    def set_handshake_headers(protocols : Godot::PackedStringArray | ::Array(String)) : Void
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_set_handshake_headers
+      pba_0 = Bridge.make_packed_array(34, protocols)
+      arg_0 = pba_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_handshake_headers, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
+    ensure
+      Bridge.free_godot_container(34, pba_0)
     end
-    @@mb_get_inbound_buffer_size : Void* = Pointer(Void).null
     def get_inbound_buffer_size() : Int64
-      godot_bind(@@mb_get_inbound_buffer_size, "WebSocketMultiplayerPeer", "get_inbound_buffer_size", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_inbound_buffer_size, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_get_inbound_buffer_size
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_inbound_buffer_size : Void* = Pointer(Void).null
     def set_inbound_buffer_size(buffer_size : Int64) : Void
-      godot_bind(@@mb_set_inbound_buffer_size, "WebSocketMultiplayerPeer", "set_inbound_buffer_size", 1286410249_i64)
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_set_inbound_buffer_size
       val_0 = buffer_size.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_inbound_buffer_size, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_outbound_buffer_size : Void* = Pointer(Void).null
     def get_outbound_buffer_size() : Int64
-      godot_bind(@@mb_get_outbound_buffer_size, "WebSocketMultiplayerPeer", "get_outbound_buffer_size", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_outbound_buffer_size, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_get_outbound_buffer_size
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_outbound_buffer_size : Void* = Pointer(Void).null
     def set_outbound_buffer_size(buffer_size : Int64) : Void
-      godot_bind(@@mb_set_outbound_buffer_size, "WebSocketMultiplayerPeer", "set_outbound_buffer_size", 1286410249_i64)
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_set_outbound_buffer_size
       val_0 = buffer_size.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_outbound_buffer_size, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_handshake_timeout : Void* = Pointer(Void).null
     def get_handshake_timeout() : Float64
-      godot_bind(@@mb_get_handshake_timeout, "WebSocketMultiplayerPeer", "get_handshake_timeout", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_handshake_timeout, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_get_handshake_timeout
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_handshake_timeout : Void* = Pointer(Void).null
     def set_handshake_timeout(timeout : Float64) : Void
-      godot_bind(@@mb_set_handshake_timeout, "WebSocketMultiplayerPeer", "set_handshake_timeout", 373806689_i64)
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_set_handshake_timeout
       val_0 = timeout.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_handshake_timeout, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_set_max_queued_packets : Void* = Pointer(Void).null
     def set_max_queued_packets(max_queued_packets : Int64) : Void
-      godot_bind(@@mb_set_max_queued_packets, "WebSocketMultiplayerPeer", "set_max_queued_packets", 1286410249_i64)
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_set_max_queued_packets
       val_0 = max_queued_packets.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_max_queued_packets, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_max_queued_packets : Void* = Pointer(Void).null
     def get_max_queued_packets() : Int64
-      godot_bind(@@mb_get_max_queued_packets, "WebSocketMultiplayerPeer", "get_max_queued_packets", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_max_queued_packets, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebSocketMultiplayerPeer.mb_get_max_queued_packets
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `supported_protocols` getter
     def supported_protocols
@@ -7317,6 +12175,262 @@ module Godot
       set_max_queued_packets(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module WebSocketPeer
+      @@mb_connect_to_url : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_connect_to_url : Void*
+        addr = @@mb_connect_to_url
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "connect_to_url", 1966198364_i64)
+        @@mb_connect_to_url = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_accept_stream : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_accept_stream : Void*
+        addr = @@mb_accept_stream
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "accept_stream", 255125695_i64)
+        @@mb_accept_stream = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_send : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_send : Void*
+        addr = @@mb_send
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "send", 2780360567_i64)
+        @@mb_send = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_send_text : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_send_text : Void*
+        addr = @@mb_send_text
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "send_text", 166001499_i64)
+        @@mb_send_text = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_was_string_packet : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_was_string_packet : Void*
+        addr = @@mb_was_string_packet
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "was_string_packet", 36873697_i64)
+        @@mb_was_string_packet = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_poll : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_poll : Void*
+        addr = @@mb_poll
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "poll", 3218959716_i64)
+        @@mb_poll = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_close : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_close : Void*
+        addr = @@mb_close
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "close", 1047156615_i64)
+        @@mb_close = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_connected_host : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_connected_host : Void*
+        addr = @@mb_get_connected_host
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "get_connected_host", 201670096_i64)
+        @@mb_get_connected_host = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_connected_port : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_connected_port : Void*
+        addr = @@mb_get_connected_port
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "get_connected_port", 3905245786_i64)
+        @@mb_get_connected_port = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_selected_protocol : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_selected_protocol : Void*
+        addr = @@mb_get_selected_protocol
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "get_selected_protocol", 201670096_i64)
+        @@mb_get_selected_protocol = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_requested_url : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_requested_url : Void*
+        addr = @@mb_get_requested_url
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "get_requested_url", 201670096_i64)
+        @@mb_get_requested_url = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_no_delay : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_no_delay : Void*
+        addr = @@mb_set_no_delay
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "set_no_delay", 2586408642_i64)
+        @@mb_set_no_delay = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_current_outbound_buffered_amount : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_current_outbound_buffered_amount : Void*
+        addr = @@mb_get_current_outbound_buffered_amount
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "get_current_outbound_buffered_amount", 3905245786_i64)
+        @@mb_get_current_outbound_buffered_amount = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_ready_state : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_ready_state : Void*
+        addr = @@mb_get_ready_state
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "get_ready_state", 346482985_i64)
+        @@mb_get_ready_state = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_close_code : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_close_code : Void*
+        addr = @@mb_get_close_code
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "get_close_code", 3905245786_i64)
+        @@mb_get_close_code = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_close_reason : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_close_reason : Void*
+        addr = @@mb_get_close_reason
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "get_close_reason", 201670096_i64)
+        @@mb_get_close_reason = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_supported_protocols : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_supported_protocols : Void*
+        addr = @@mb_get_supported_protocols
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "get_supported_protocols", 1139954409_i64)
+        @@mb_get_supported_protocols = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_supported_protocols : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_supported_protocols : Void*
+        addr = @@mb_set_supported_protocols
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "set_supported_protocols", 4015028928_i64)
+        @@mb_set_supported_protocols = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_handshake_headers : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_handshake_headers : Void*
+        addr = @@mb_get_handshake_headers
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "get_handshake_headers", 1139954409_i64)
+        @@mb_get_handshake_headers = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_handshake_headers : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_handshake_headers : Void*
+        addr = @@mb_set_handshake_headers
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "set_handshake_headers", 4015028928_i64)
+        @@mb_set_handshake_headers = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_inbound_buffer_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_inbound_buffer_size : Void*
+        addr = @@mb_get_inbound_buffer_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "get_inbound_buffer_size", 3905245786_i64)
+        @@mb_get_inbound_buffer_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_inbound_buffer_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_inbound_buffer_size : Void*
+        addr = @@mb_set_inbound_buffer_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "set_inbound_buffer_size", 1286410249_i64)
+        @@mb_set_inbound_buffer_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_outbound_buffer_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_outbound_buffer_size : Void*
+        addr = @@mb_get_outbound_buffer_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "get_outbound_buffer_size", 3905245786_i64)
+        @@mb_get_outbound_buffer_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_outbound_buffer_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_outbound_buffer_size : Void*
+        addr = @@mb_set_outbound_buffer_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "set_outbound_buffer_size", 1286410249_i64)
+        @@mb_set_outbound_buffer_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_max_queued_packets : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_max_queued_packets : Void*
+        addr = @@mb_set_max_queued_packets
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "set_max_queued_packets", 1286410249_i64)
+        @@mb_set_max_queued_packets = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_max_queued_packets : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_max_queued_packets : Void*
+        addr = @@mb_get_max_queued_packets
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "get_max_queued_packets", 3905245786_i64)
+        @@mb_get_max_queued_packets = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_heartbeat_interval : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_heartbeat_interval : Void*
+        addr = @@mb_set_heartbeat_interval
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "set_heartbeat_interval", 373806689_i64)
+        @@mb_set_heartbeat_interval = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_heartbeat_interval : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_heartbeat_interval : Void*
+        addr = @@mb_get_heartbeat_interval
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebSocketPeer", "get_heartbeat_interval", 1740695150_i64)
+        @@mb_get_heartbeat_interval = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class WebSocketPeer < Godot::PacketPeer
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -7331,201 +12445,175 @@ module Godot
       StateClosing = 2_i64
       StateClosed = 3_i64
     end
-    @@mb_connect_to_url : Void* = Pointer(Void).null
     def connect_to_url(url : String, tls_client_options : TLSOptions? = nil) : Godot::Error
-      godot_bind(@@mb_connect_to_url, "WebSocketPeer", "connect_to_url", 1966198364_i64)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_connect_to_url
       str_0 = Bridge.make_string(url)
       arg_0 = str_0
       arg_ptr_1 = tls_client_options ? tls_client_options.pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_enum(@@mb_connect_to_url, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_accept_stream : Void* = Pointer(Void).null
     def accept_stream(stream : StreamPeer?) : Godot::Error
-      godot_bind(@@mb_accept_stream, "WebSocketPeer", "accept_stream", 255125695_i64)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_accept_stream
       arg_ptr_0 = stream ? stream.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_accept_stream, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     end
-    @@mb_send : Void* = Pointer(Void).null
-    def send(message : Pointer(Void), write_mode : WriteMode | Int = 1) : Godot::Error
-      godot_bind(@@mb_send, "WebSocketPeer", "send", 2780360567_i64)
-      val_0 = message
-      arg_0 = pointerof(val_0).as(Void*)
+    def send(message : Godot::PackedByteArray | Bytes | ::Array(UInt8), write_mode : WriteMode | Int = 1) : Godot::Error
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_send
+      pba_0 = Bridge.make_packed_array(29, message)
+      arg_0 = pba_0
       val_1 = write_mode.is_a?(Int) ? write_mode.to_i64 : write_mode.value.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_enum(@@mb_send, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+    ensure
+      Bridge.free_godot_container(29, pba_0)
     end
-    @@mb_send_text : Void* = Pointer(Void).null
     def send_text(message : String) : Godot::Error
-      godot_bind(@@mb_send_text, "WebSocketPeer", "send_text", 166001499_i64)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_send_text
       str_0 = Bridge.make_string(message)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_send_text, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_was_string_packet : Void* = Pointer(Void).null
     def was_string_packet() : Bool
-      godot_bind(@@mb_was_string_packet, "WebSocketPeer", "was_string_packet", 36873697_i64)
-      godot_ptrcall_bool(@@mb_was_string_packet, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_was_string_packet
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `was_string_packet`
     def was_string_packet?() : Bool
       was_string_packet()
     end
-    @@mb_poll : Void* = Pointer(Void).null
     def poll() : Void
-      godot_bind(@@mb_poll, "WebSocketPeer", "poll", 3218959716_i64)
-      godot_ptrcall_void(@@mb_poll, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_poll
+      godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_close : Void* = Pointer(Void).null
     def close(code : Int64 = 1000_i64, reason : String = "") : Void
-      godot_bind(@@mb_close, "WebSocketPeer", "close", 1047156615_i64)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_close
       val_0 = code.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       str_1 = Bridge.make_string(reason)
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_close, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_1)
     end
-    @@mb_get_connected_host : Void* = Pointer(Void).null
     def get_connected_host() : String
-      godot_bind(@@mb_get_connected_host, "WebSocketPeer", "get_connected_host", 201670096_i64)
       godot_call_str("get_connected_host")
     end
-    @@mb_get_connected_port : Void* = Pointer(Void).null
     def get_connected_port() : Int64
-      godot_bind(@@mb_get_connected_port, "WebSocketPeer", "get_connected_port", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_connected_port, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_get_connected_port
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_selected_protocol : Void* = Pointer(Void).null
     def get_selected_protocol() : String
-      godot_bind(@@mb_get_selected_protocol, "WebSocketPeer", "get_selected_protocol", 201670096_i64)
       godot_call_str("get_selected_protocol")
     end
-    @@mb_get_requested_url : Void* = Pointer(Void).null
     def get_requested_url() : String
-      godot_bind(@@mb_get_requested_url, "WebSocketPeer", "get_requested_url", 201670096_i64)
       godot_call_str("get_requested_url")
     end
-    @@mb_set_no_delay : Void* = Pointer(Void).null
     def set_no_delay(enabled : Bool) : Void
-      godot_bind(@@mb_set_no_delay, "WebSocketPeer", "set_no_delay", 2586408642_i64)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_set_no_delay
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_no_delay, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_current_outbound_buffered_amount : Void* = Pointer(Void).null
     def get_current_outbound_buffered_amount() : Int64
-      godot_bind(@@mb_get_current_outbound_buffered_amount, "WebSocketPeer", "get_current_outbound_buffered_amount", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_current_outbound_buffered_amount, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_get_current_outbound_buffered_amount
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_ready_state : Void* = Pointer(Void).null
     def get_ready_state() : State
-      godot_bind(@@mb_get_ready_state, "WebSocketPeer", "get_ready_state", 346482985_i64)
-      godot_ptrcall_enum(@@mb_get_ready_state, @pointer, Pointer(Pointer(Void)).null, State)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_get_ready_state
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, State)
     end
-    @@mb_get_close_code : Void* = Pointer(Void).null
     def get_close_code() : Int64
-      godot_bind(@@mb_get_close_code, "WebSocketPeer", "get_close_code", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_close_code, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_get_close_code
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_close_reason : Void* = Pointer(Void).null
     def get_close_reason() : String
-      godot_bind(@@mb_get_close_reason, "WebSocketPeer", "get_close_reason", 201670096_i64)
       godot_call_str("get_close_reason")
     end
-    @@mb_get_supported_protocols : Void* = Pointer(Void).null
-    def get_supported_protocols() : Pointer(Void)
-      godot_bind(@@mb_get_supported_protocols, "WebSocketPeer", "get_supported_protocols", 1139954409_i64)
+    def get_supported_protocols() : Godot::PackedStringArray
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_get_supported_protocols
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
-      godot_ptrcall(@@mb_get_supported_protocols, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
-    @@mb_set_supported_protocols : Void* = Pointer(Void).null
-    def set_supported_protocols(protocols : Pointer(Void)) : Void
-      godot_bind(@@mb_set_supported_protocols, "WebSocketPeer", "set_supported_protocols", 4015028928_i64)
-      val_0 = protocols
-      arg_0 = pointerof(val_0).as(Void*)
+    def set_supported_protocols(protocols : Godot::PackedStringArray | ::Array(String)) : Void
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_set_supported_protocols
+      pba_0 = Bridge.make_packed_array(34, protocols)
+      arg_0 = pba_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_supported_protocols, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
+    ensure
+      Bridge.free_godot_container(34, pba_0)
     end
-    @@mb_get_handshake_headers : Void* = Pointer(Void).null
-    def get_handshake_headers() : Pointer(Void)
-      godot_bind(@@mb_get_handshake_headers, "WebSocketPeer", "get_handshake_headers", 1139954409_i64)
+    def get_handshake_headers() : Godot::PackedStringArray
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_get_handshake_headers
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
-      godot_ptrcall(@@mb_get_handshake_headers, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
-    @@mb_set_handshake_headers : Void* = Pointer(Void).null
-    def set_handshake_headers(protocols : Pointer(Void)) : Void
-      godot_bind(@@mb_set_handshake_headers, "WebSocketPeer", "set_handshake_headers", 4015028928_i64)
-      val_0 = protocols
-      arg_0 = pointerof(val_0).as(Void*)
+    def set_handshake_headers(protocols : Godot::PackedStringArray | ::Array(String)) : Void
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_set_handshake_headers
+      pba_0 = Bridge.make_packed_array(34, protocols)
+      arg_0 = pba_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_handshake_headers, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
+    ensure
+      Bridge.free_godot_container(34, pba_0)
     end
-    @@mb_get_inbound_buffer_size : Void* = Pointer(Void).null
     def get_inbound_buffer_size() : Int64
-      godot_bind(@@mb_get_inbound_buffer_size, "WebSocketPeer", "get_inbound_buffer_size", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_inbound_buffer_size, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_get_inbound_buffer_size
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_inbound_buffer_size : Void* = Pointer(Void).null
     def set_inbound_buffer_size(buffer_size : Int64) : Void
-      godot_bind(@@mb_set_inbound_buffer_size, "WebSocketPeer", "set_inbound_buffer_size", 1286410249_i64)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_set_inbound_buffer_size
       val_0 = buffer_size.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_inbound_buffer_size, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_outbound_buffer_size : Void* = Pointer(Void).null
     def get_outbound_buffer_size() : Int64
-      godot_bind(@@mb_get_outbound_buffer_size, "WebSocketPeer", "get_outbound_buffer_size", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_outbound_buffer_size, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_get_outbound_buffer_size
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_outbound_buffer_size : Void* = Pointer(Void).null
     def set_outbound_buffer_size(buffer_size : Int64) : Void
-      godot_bind(@@mb_set_outbound_buffer_size, "WebSocketPeer", "set_outbound_buffer_size", 1286410249_i64)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_set_outbound_buffer_size
       val_0 = buffer_size.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_outbound_buffer_size, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_set_max_queued_packets : Void* = Pointer(Void).null
     def set_max_queued_packets(buffer_size : Int64) : Void
-      godot_bind(@@mb_set_max_queued_packets, "WebSocketPeer", "set_max_queued_packets", 1286410249_i64)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_set_max_queued_packets
       val_0 = buffer_size.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_max_queued_packets, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_max_queued_packets : Void* = Pointer(Void).null
     def get_max_queued_packets() : Int64
-      godot_bind(@@mb_get_max_queued_packets, "WebSocketPeer", "get_max_queued_packets", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_max_queued_packets, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_get_max_queued_packets
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_heartbeat_interval : Void* = Pointer(Void).null
     def set_heartbeat_interval(interval : Float64) : Void
-      godot_bind(@@mb_set_heartbeat_interval, "WebSocketPeer", "set_heartbeat_interval", 373806689_i64)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_set_heartbeat_interval
       val_0 = interval.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_heartbeat_interval, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_heartbeat_interval : Void* = Pointer(Void).null
     def get_heartbeat_interval() : Float64
-      godot_bind(@@mb_get_heartbeat_interval, "WebSocketPeer", "get_heartbeat_interval", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_heartbeat_interval, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebSocketPeer.mb_get_heartbeat_interval
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `supported_protocols` getter
     def supported_protocols
@@ -7576,6 +12664,190 @@ module Godot
       set_heartbeat_interval(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module WebXRInterface
+      @@mb_is_session_supported : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_session_supported : Void*
+        addr = @@mb_is_session_supported
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "is_session_supported", 83702148_i64)
+        @@mb_is_session_supported = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_session_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_session_mode : Void*
+        addr = @@mb_set_session_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "set_session_mode", 83702148_i64)
+        @@mb_set_session_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_session_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_session_mode : Void*
+        addr = @@mb_get_session_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "get_session_mode", 201670096_i64)
+        @@mb_get_session_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_required_features : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_required_features : Void*
+        addr = @@mb_set_required_features
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "set_required_features", 83702148_i64)
+        @@mb_set_required_features = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_required_features : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_required_features : Void*
+        addr = @@mb_get_required_features
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "get_required_features", 201670096_i64)
+        @@mb_get_required_features = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_optional_features : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_optional_features : Void*
+        addr = @@mb_set_optional_features
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "set_optional_features", 83702148_i64)
+        @@mb_set_optional_features = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_optional_features : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_optional_features : Void*
+        addr = @@mb_get_optional_features
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "get_optional_features", 201670096_i64)
+        @@mb_get_optional_features = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_reference_space_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_reference_space_type : Void*
+        addr = @@mb_get_reference_space_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "get_reference_space_type", 201670096_i64)
+        @@mb_get_reference_space_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_enabled_features : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_enabled_features : Void*
+        addr = @@mb_get_enabled_features
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "get_enabled_features", 201670096_i64)
+        @@mb_get_enabled_features = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_requested_reference_space_types : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_requested_reference_space_types : Void*
+        addr = @@mb_set_requested_reference_space_types
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "set_requested_reference_space_types", 83702148_i64)
+        @@mb_set_requested_reference_space_types = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_requested_reference_space_types : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_requested_reference_space_types : Void*
+        addr = @@mb_get_requested_reference_space_types
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "get_requested_reference_space_types", 201670096_i64)
+        @@mb_get_requested_reference_space_types = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_disable_webxr_layers : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_disable_webxr_layers : Void*
+        addr = @@mb_set_disable_webxr_layers
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "set_disable_webxr_layers", 2586408642_i64)
+        @@mb_set_disable_webxr_layers = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_disable_webxr_layers : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_disable_webxr_layers : Void*
+        addr = @@mb_get_disable_webxr_layers
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "get_disable_webxr_layers", 36873697_i64)
+        @@mb_get_disable_webxr_layers = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_input_source_active : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_input_source_active : Void*
+        addr = @@mb_is_input_source_active
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "is_input_source_active", 1116898809_i64)
+        @@mb_is_input_source_active = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_input_source_tracker : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_input_source_tracker : Void*
+        addr = @@mb_get_input_source_tracker
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "get_input_source_tracker", 399776966_i64)
+        @@mb_get_input_source_tracker = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_input_source_target_ray_mode : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_input_source_target_ray_mode : Void*
+        addr = @@mb_get_input_source_target_ray_mode
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "get_input_source_target_ray_mode", 2852387453_i64)
+        @@mb_get_input_source_target_ray_mode = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_visibility_state : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_visibility_state : Void*
+        addr = @@mb_get_visibility_state
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "get_visibility_state", 201670096_i64)
+        @@mb_get_visibility_state = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_display_refresh_rate : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_display_refresh_rate : Void*
+        addr = @@mb_get_display_refresh_rate
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "get_display_refresh_rate", 1740695150_i64)
+        @@mb_get_display_refresh_rate = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_display_refresh_rate : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_display_refresh_rate : Void*
+        addr = @@mb_set_display_refresh_rate
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "set_display_refresh_rate", 373806689_i64)
+        @@mb_set_display_refresh_rate = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_available_display_refresh_rates : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_available_display_refresh_rates : Void*
+        addr = @@mb_get_available_display_refresh_rates
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WebXRInterface", "get_available_display_refresh_rates", 3995934104_i64)
+        @@mb_get_available_display_refresh_rates = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class WebXRInterface < Godot::XRInterface
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -7586,110 +12858,90 @@ module Godot
       TargetRayModeTrackedPointer = 2_i64
       TargetRayModeScreen = 3_i64
     end
-    @@mb_is_session_supported : Void* = Pointer(Void).null
     def is_session_supported(session_mode : String) : Void
-      godot_bind(@@mb_is_session_supported, "WebXRInterface", "is_session_supported", 83702148_i64)
+      mb = ::Godot::MethodBinds::WebXRInterface.mb_is_session_supported
       str_0 = Bridge.make_string(session_mode)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_is_session_supported, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_set_session_mode : Void* = Pointer(Void).null
     def set_session_mode(session_mode : String) : Void
-      godot_bind(@@mb_set_session_mode, "WebXRInterface", "set_session_mode", 83702148_i64)
+      mb = ::Godot::MethodBinds::WebXRInterface.mb_set_session_mode
       str_0 = Bridge.make_string(session_mode)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_session_mode, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_session_mode : Void* = Pointer(Void).null
     def get_session_mode() : String
-      godot_bind(@@mb_get_session_mode, "WebXRInterface", "get_session_mode", 201670096_i64)
       godot_call_str("get_session_mode")
     end
-    @@mb_set_required_features : Void* = Pointer(Void).null
     def set_required_features(required_features : String) : Void
-      godot_bind(@@mb_set_required_features, "WebXRInterface", "set_required_features", 83702148_i64)
+      mb = ::Godot::MethodBinds::WebXRInterface.mb_set_required_features
       str_0 = Bridge.make_string(required_features)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_required_features, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_required_features : Void* = Pointer(Void).null
     def get_required_features() : String
-      godot_bind(@@mb_get_required_features, "WebXRInterface", "get_required_features", 201670096_i64)
       godot_call_str("get_required_features")
     end
-    @@mb_set_optional_features : Void* = Pointer(Void).null
     def set_optional_features(optional_features : String) : Void
-      godot_bind(@@mb_set_optional_features, "WebXRInterface", "set_optional_features", 83702148_i64)
+      mb = ::Godot::MethodBinds::WebXRInterface.mb_set_optional_features
       str_0 = Bridge.make_string(optional_features)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_optional_features, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_optional_features : Void* = Pointer(Void).null
     def get_optional_features() : String
-      godot_bind(@@mb_get_optional_features, "WebXRInterface", "get_optional_features", 201670096_i64)
       godot_call_str("get_optional_features")
     end
-    @@mb_get_reference_space_type : Void* = Pointer(Void).null
     def get_reference_space_type() : String
-      godot_bind(@@mb_get_reference_space_type, "WebXRInterface", "get_reference_space_type", 201670096_i64)
       godot_call_str("get_reference_space_type")
     end
-    @@mb_get_enabled_features : Void* = Pointer(Void).null
     def get_enabled_features() : String
-      godot_bind(@@mb_get_enabled_features, "WebXRInterface", "get_enabled_features", 201670096_i64)
       godot_call_str("get_enabled_features")
     end
-    @@mb_set_requested_reference_space_types : Void* = Pointer(Void).null
     def set_requested_reference_space_types(requested_reference_space_types : String) : Void
-      godot_bind(@@mb_set_requested_reference_space_types, "WebXRInterface", "set_requested_reference_space_types", 83702148_i64)
+      mb = ::Godot::MethodBinds::WebXRInterface.mb_set_requested_reference_space_types
       str_0 = Bridge.make_string(requested_reference_space_types)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_requested_reference_space_types, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_requested_reference_space_types : Void* = Pointer(Void).null
     def get_requested_reference_space_types() : String
-      godot_bind(@@mb_get_requested_reference_space_types, "WebXRInterface", "get_requested_reference_space_types", 201670096_i64)
       godot_call_str("get_requested_reference_space_types")
     end
-    @@mb_set_disable_webxr_layers : Void* = Pointer(Void).null
     def set_disable_webxr_layers(disable : Bool) : Void
-      godot_bind(@@mb_set_disable_webxr_layers, "WebXRInterface", "set_disable_webxr_layers", 2586408642_i64)
+      mb = ::Godot::MethodBinds::WebXRInterface.mb_set_disable_webxr_layers
       val_0 = disable
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_disable_webxr_layers, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_disable_webxr_layers : Void* = Pointer(Void).null
     def get_disable_webxr_layers() : Bool
-      godot_bind(@@mb_get_disable_webxr_layers, "WebXRInterface", "get_disable_webxr_layers", 36873697_i64)
-      godot_ptrcall_bool(@@mb_get_disable_webxr_layers, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebXRInterface.mb_get_disable_webxr_layers
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `get_disable_webxr_layers`
     def get_disable_webxr_layers?() : Bool
       get_disable_webxr_layers()
     end
-    @@mb_is_input_source_active : Void* = Pointer(Void).null
     def is_input_source_active(input_source_id : Int64) : Bool
-      godot_bind(@@mb_is_input_source_active, "WebXRInterface", "is_input_source_active", 1116898809_i64)
+      mb = ::Godot::MethodBinds::WebXRInterface.mb_is_input_source_active
       val_0 = input_source_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_bool(@@mb_is_input_source_active, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Predicate alias for `is_input_source_active`
     def is_input_source_active?(input_source_id : Int64) : Bool
@@ -7699,46 +12951,39 @@ module Godot
     def input_source_active?(input_source_id : Int64) : Bool
       is_input_source_active(input_source_id)
     end
-    @@mb_get_input_source_tracker : Void* = Pointer(Void).null
     def get_input_source_tracker(input_source_id : Int64) : XRControllerTracker
-      godot_bind(@@mb_get_input_source_tracker, "WebXRInterface", "get_input_source_tracker", 399776966_i64)
+      mb = ::Godot::MethodBinds::WebXRInterface.mb_get_input_source_tracker
       val_0 = input_source_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_obj(@@mb_get_input_source_tracker, @pointer, args.to_unsafe.as(Void**), XRControllerTracker)
+      godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), XRControllerTracker)
     end
-    @@mb_get_input_source_target_ray_mode : Void* = Pointer(Void).null
     def get_input_source_target_ray_mode(input_source_id : Int64) : TargetRayMode
-      godot_bind(@@mb_get_input_source_target_ray_mode, "WebXRInterface", "get_input_source_target_ray_mode", 2852387453_i64)
+      mb = ::Godot::MethodBinds::WebXRInterface.mb_get_input_source_target_ray_mode
       val_0 = input_source_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_get_input_source_target_ray_mode, @pointer, args.to_unsafe.as(Void**), TargetRayMode)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), TargetRayMode)
     end
-    @@mb_get_visibility_state : Void* = Pointer(Void).null
     def get_visibility_state() : String
-      godot_bind(@@mb_get_visibility_state, "WebXRInterface", "get_visibility_state", 201670096_i64)
       godot_call_str("get_visibility_state")
     end
-    @@mb_get_display_refresh_rate : Void* = Pointer(Void).null
     def get_display_refresh_rate() : Float64
-      godot_bind(@@mb_get_display_refresh_rate, "WebXRInterface", "get_display_refresh_rate", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_display_refresh_rate, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WebXRInterface.mb_get_display_refresh_rate
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_display_refresh_rate : Void* = Pointer(Void).null
     def set_display_refresh_rate(refresh_rate : Float64) : Void
-      godot_bind(@@mb_set_display_refresh_rate, "WebXRInterface", "set_display_refresh_rate", 373806689_i64)
+      mb = ::Godot::MethodBinds::WebXRInterface.mb_set_display_refresh_rate
       val_0 = refresh_rate.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_display_refresh_rate, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_available_display_refresh_rates : Void* = Pointer(Void).null
-    def get_available_display_refresh_rates() : Pointer(Void)
-      godot_bind(@@mb_get_available_display_refresh_rates, "WebXRInterface", "get_available_display_refresh_rates", 3995934104_i64)
-      ret_ptr = Pointer(Void).null
-      godot_ptrcall(@@mb_get_available_display_refresh_rates, @pointer, Pointer(Pointer(Void)).null, pointerof(ret_ptr).as(Void*))
-      ret_ptr
+    def get_available_display_refresh_rates() : Godot::GodotArray(Godot::Variant)
+      mb = ::Godot::MethodBinds::WebXRInterface.mb_get_available_display_refresh_rates
+      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Variant, destroy: true)
     end
     # Property `session_mode` getter
     def session_mode
@@ -7808,13 +13053,97 @@ module Godot
     godot_signal reference_space_reset
     godot_signal display_refresh_rate_changed
   end
+  module MethodBinds
+    module WorkerThreadPool
+      @@mb_add_task : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_task : Void*
+        addr = @@mb_add_task
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorkerThreadPool", "add_task", 3745067146_i64)
+        @@mb_add_task = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_task_completed : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_task_completed : Void*
+        addr = @@mb_is_task_completed
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorkerThreadPool", "is_task_completed", 1116898809_i64)
+        @@mb_is_task_completed = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_wait_for_task_completion : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_wait_for_task_completion : Void*
+        addr = @@mb_wait_for_task_completion
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorkerThreadPool", "wait_for_task_completion", 844576869_i64)
+        @@mb_wait_for_task_completion = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_caller_task_id : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_caller_task_id : Void*
+        addr = @@mb_get_caller_task_id
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorkerThreadPool", "get_caller_task_id", 3905245786_i64)
+        @@mb_get_caller_task_id = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_group_task : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_group_task : Void*
+        addr = @@mb_add_group_task
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorkerThreadPool", "add_group_task", 1801953219_i64)
+        @@mb_add_group_task = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_group_task_completed : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_group_task_completed : Void*
+        addr = @@mb_is_group_task_completed
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorkerThreadPool", "is_group_task_completed", 1116898809_i64)
+        @@mb_is_group_task_completed = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_group_processed_element_count : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_group_processed_element_count : Void*
+        addr = @@mb_get_group_processed_element_count
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorkerThreadPool", "get_group_processed_element_count", 923996154_i64)
+        @@mb_get_group_processed_element_count = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_wait_for_group_task_completion : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_wait_for_group_task_completion : Void*
+        addr = @@mb_wait_for_group_task_completion
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorkerThreadPool", "wait_for_group_task_completion", 1286410249_i64)
+        @@mb_wait_for_group_task_completion = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_caller_group_id : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_caller_group_id : Void*
+        addr = @@mb_get_caller_group_id
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorkerThreadPool", "get_caller_group_id", 3905245786_i64)
+        @@mb_get_caller_group_id = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class WorkerThreadPool < Godot::Object
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_add_task : Void* = Pointer(Void).null
     def add_task(action : Pointer(Void), high_priority : Bool = false, description : String = "") : Int64
-      godot_bind(@@mb_add_task, "WorkerThreadPool", "add_task", 3745067146_i64)
+      mb = ::Godot::MethodBinds::WorkerThreadPool.mb_add_task
       val_0 = action
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = high_priority
@@ -7822,7 +13151,7 @@ module Godot
       str_2 = Bridge.make_string(description)
       arg_2 = str_2
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_int(@@mb_add_task, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_2)
     end
@@ -7830,13 +13159,12 @@ module Godot
     def self.add_task(action : Pointer(Void), high_priority : Bool = false, description : String = "") : Int64
       instance.add_task(action, high_priority, description)
     end
-    @@mb_is_task_completed : Void* = Pointer(Void).null
     def is_task_completed(task_id : Int64) : Bool
-      godot_bind(@@mb_is_task_completed, "WorkerThreadPool", "is_task_completed", 1116898809_i64)
+      mb = ::Godot::MethodBinds::WorkerThreadPool.mb_is_task_completed
       val_0 = task_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_bool(@@mb_is_task_completed, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Class-level singleton delegator for `is_task_completed`
     def self.is_task_completed(task_id : Int64) : Bool
@@ -7858,30 +13186,27 @@ module Godot
     def self.task_completed?(task_id : Int64) : Bool
       instance.task_completed?(task_id)
     end
-    @@mb_wait_for_task_completion : Void* = Pointer(Void).null
     def wait_for_task_completion(task_id : Int64) : Godot::Error
-      godot_bind(@@mb_wait_for_task_completion, "WorkerThreadPool", "wait_for_task_completion", 844576869_i64)
+      mb = ::Godot::MethodBinds::WorkerThreadPool.mb_wait_for_task_completion
       val_0 = task_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_wait_for_task_completion, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     end
     # Class-level singleton delegator for `wait_for_task_completion`
     def self.wait_for_task_completion(task_id : Int64) : Godot::Error
       instance.wait_for_task_completion(task_id)
     end
-    @@mb_get_caller_task_id : Void* = Pointer(Void).null
     def get_caller_task_id() : Int64
-      godot_bind(@@mb_get_caller_task_id, "WorkerThreadPool", "get_caller_task_id", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_caller_task_id, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WorkerThreadPool.mb_get_caller_task_id
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Class-level singleton delegator for `get_caller_task_id`
     def self.get_caller_task_id() : Int64
       instance.get_caller_task_id()
     end
-    @@mb_add_group_task : Void* = Pointer(Void).null
     def add_group_task(action : Pointer(Void), elements : Int64, tasks_needed : Int64 = -1_i64, high_priority : Bool = false, description : String = "") : Int64
-      godot_bind(@@mb_add_group_task, "WorkerThreadPool", "add_group_task", 1801953219_i64)
+      mb = ::Godot::MethodBinds::WorkerThreadPool.mb_add_group_task
       val_0 = action
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = elements.to_i64
@@ -7893,7 +13218,7 @@ module Godot
       str_4 = Bridge.make_string(description)
       arg_4 = str_4
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
-      godot_ptrcall_int(@@mb_add_group_task, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_4)
     end
@@ -7901,13 +13226,12 @@ module Godot
     def self.add_group_task(action : Pointer(Void), elements : Int64, tasks_needed : Int64 = -1_i64, high_priority : Bool = false, description : String = "") : Int64
       instance.add_group_task(action, elements, tasks_needed, high_priority, description)
     end
-    @@mb_is_group_task_completed : Void* = Pointer(Void).null
     def is_group_task_completed(group_id : Int64) : Bool
-      godot_bind(@@mb_is_group_task_completed, "WorkerThreadPool", "is_group_task_completed", 1116898809_i64)
+      mb = ::Godot::MethodBinds::WorkerThreadPool.mb_is_group_task_completed
       val_0 = group_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_bool(@@mb_is_group_task_completed, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Class-level singleton delegator for `is_group_task_completed`
     def self.is_group_task_completed(group_id : Int64) : Bool
@@ -7929,63 +13253,96 @@ module Godot
     def self.group_task_completed?(group_id : Int64) : Bool
       instance.group_task_completed?(group_id)
     end
-    @@mb_get_group_processed_element_count : Void* = Pointer(Void).null
     def get_group_processed_element_count(group_id : Int64) : Int64
-      godot_bind(@@mb_get_group_processed_element_count, "WorkerThreadPool", "get_group_processed_element_count", 923996154_i64)
+      mb = ::Godot::MethodBinds::WorkerThreadPool.mb_get_group_processed_element_count
       val_0 = group_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_int(@@mb_get_group_processed_element_count, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Class-level singleton delegator for `get_group_processed_element_count`
     def self.get_group_processed_element_count(group_id : Int64) : Int64
       instance.get_group_processed_element_count(group_id)
     end
-    @@mb_wait_for_group_task_completion : Void* = Pointer(Void).null
     def wait_for_group_task_completion(group_id : Int64) : Void
-      godot_bind(@@mb_wait_for_group_task_completion, "WorkerThreadPool", "wait_for_group_task_completion", 1286410249_i64)
+      mb = ::Godot::MethodBinds::WorkerThreadPool.mb_wait_for_group_task_completion
       val_0 = group_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_wait_for_group_task_completion, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Class-level singleton delegator for `wait_for_group_task_completion`
     def self.wait_for_group_task_completion(group_id : Int64) : Void
       instance.wait_for_group_task_completion(group_id)
     end
-    @@mb_get_caller_group_id : Void* = Pointer(Void).null
     def get_caller_group_id() : Int64
-      godot_bind(@@mb_get_caller_group_id, "WorkerThreadPool", "get_caller_group_id", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_caller_group_id, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WorkerThreadPool.mb_get_caller_group_id
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Class-level singleton delegator for `get_caller_group_id`
     def self.get_caller_group_id() : Int64
       instance.get_caller_group_id()
     end
   end
+  module MethodBinds
+    module World2D
+      @@mb_get_canvas : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_canvas : Void*
+        addr = @@mb_get_canvas
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("World2D", "get_canvas", 2944877500_i64)
+        @@mb_get_canvas = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_navigation_map : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_navigation_map : Void*
+        addr = @@mb_get_navigation_map
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("World2D", "get_navigation_map", 2944877500_i64)
+        @@mb_get_navigation_map = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_space : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_space : Void*
+        addr = @@mb_get_space
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("World2D", "get_space", 2944877500_i64)
+        @@mb_get_space = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_direct_space_state : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_direct_space_state : Void*
+        addr = @@mb_get_direct_space_state
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("World2D", "get_direct_space_state", 2506717822_i64)
+        @@mb_get_direct_space_state = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class World2D < Godot::Resource
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_get_canvas : Void* = Pointer(Void).null
     def get_canvas() : Int64
-      godot_bind(@@mb_get_canvas, "World2D", "get_canvas", 2944877500_i64)
-      godot_ptrcall_int(@@mb_get_canvas, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::World2D.mb_get_canvas
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_navigation_map : Void* = Pointer(Void).null
     def get_navigation_map() : Int64
-      godot_bind(@@mb_get_navigation_map, "World2D", "get_navigation_map", 2944877500_i64)
-      godot_ptrcall_int(@@mb_get_navigation_map, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::World2D.mb_get_navigation_map
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_space : Void* = Pointer(Void).null
     def get_space() : Int64
-      godot_bind(@@mb_get_space, "World2D", "get_space", 2944877500_i64)
-      godot_ptrcall_int(@@mb_get_space, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::World2D.mb_get_space
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_direct_space_state : Void* = Pointer(Void).null
     def get_direct_space_state() : PhysicsDirectSpaceState2D
-      godot_bind(@@mb_get_direct_space_state, "World2D", "get_direct_space_state", 2506717822_i64)
-      godot_ptrcall_obj(@@mb_get_direct_space_state, @pointer, Pointer(Pointer(Void)).null, PhysicsDirectSpaceState2D)
+      mb = ::Godot::MethodBinds::World2D.mb_get_direct_space_state
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, PhysicsDirectSpaceState2D)
     end
     # Property `canvas` getter
     def canvas
@@ -8004,68 +13361,152 @@ module Godot
       get_direct_space_state
     end
   end
+  module MethodBinds
+    module World3D
+      @@mb_get_space : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_space : Void*
+        addr = @@mb_get_space
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("World3D", "get_space", 2944877500_i64)
+        @@mb_get_space = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_navigation_map : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_navigation_map : Void*
+        addr = @@mb_get_navigation_map
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("World3D", "get_navigation_map", 2944877500_i64)
+        @@mb_get_navigation_map = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_scenario : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_scenario : Void*
+        addr = @@mb_get_scenario
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("World3D", "get_scenario", 2944877500_i64)
+        @@mb_get_scenario = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_environment : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_environment : Void*
+        addr = @@mb_set_environment
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("World3D", "set_environment", 4143518816_i64)
+        @@mb_set_environment = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_environment : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_environment : Void*
+        addr = @@mb_get_environment
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("World3D", "get_environment", 3082064660_i64)
+        @@mb_get_environment = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_fallback_environment : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_fallback_environment : Void*
+        addr = @@mb_set_fallback_environment
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("World3D", "set_fallback_environment", 4143518816_i64)
+        @@mb_set_fallback_environment = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_fallback_environment : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_fallback_environment : Void*
+        addr = @@mb_get_fallback_environment
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("World3D", "get_fallback_environment", 3082064660_i64)
+        @@mb_get_fallback_environment = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_camera_attributes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_camera_attributes : Void*
+        addr = @@mb_set_camera_attributes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("World3D", "set_camera_attributes", 2817810567_i64)
+        @@mb_set_camera_attributes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_camera_attributes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_camera_attributes : Void*
+        addr = @@mb_get_camera_attributes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("World3D", "get_camera_attributes", 3921283215_i64)
+        @@mb_get_camera_attributes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_direct_space_state : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_direct_space_state : Void*
+        addr = @@mb_get_direct_space_state
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("World3D", "get_direct_space_state", 2069328350_i64)
+        @@mb_get_direct_space_state = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class World3D < Godot::Resource
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_get_space : Void* = Pointer(Void).null
     def get_space() : Int64
-      godot_bind(@@mb_get_space, "World3D", "get_space", 2944877500_i64)
-      godot_ptrcall_int(@@mb_get_space, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::World3D.mb_get_space
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_navigation_map : Void* = Pointer(Void).null
     def get_navigation_map() : Int64
-      godot_bind(@@mb_get_navigation_map, "World3D", "get_navigation_map", 2944877500_i64)
-      godot_ptrcall_int(@@mb_get_navigation_map, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::World3D.mb_get_navigation_map
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_scenario : Void* = Pointer(Void).null
     def get_scenario() : Int64
-      godot_bind(@@mb_get_scenario, "World3D", "get_scenario", 2944877500_i64)
-      godot_ptrcall_int(@@mb_get_scenario, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::World3D.mb_get_scenario
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_environment : Void* = Pointer(Void).null
     def set_environment(env : Environment?) : Void
-      godot_bind(@@mb_set_environment, "World3D", "set_environment", 4143518816_i64)
+      mb = ::Godot::MethodBinds::World3D.mb_set_environment
       arg_ptr_0 = env ? env.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_environment, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_environment : Void* = Pointer(Void).null
     def get_environment() : Environment
-      godot_bind(@@mb_get_environment, "World3D", "get_environment", 3082064660_i64)
-      godot_ptrcall_obj(@@mb_get_environment, @pointer, Pointer(Pointer(Void)).null, Environment)
+      mb = ::Godot::MethodBinds::World3D.mb_get_environment
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Environment)
     end
-    @@mb_set_fallback_environment : Void* = Pointer(Void).null
     def set_fallback_environment(env : Environment?) : Void
-      godot_bind(@@mb_set_fallback_environment, "World3D", "set_fallback_environment", 4143518816_i64)
+      mb = ::Godot::MethodBinds::World3D.mb_set_fallback_environment
       arg_ptr_0 = env ? env.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_fallback_environment, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_fallback_environment : Void* = Pointer(Void).null
     def get_fallback_environment() : Environment
-      godot_bind(@@mb_get_fallback_environment, "World3D", "get_fallback_environment", 3082064660_i64)
-      godot_ptrcall_obj(@@mb_get_fallback_environment, @pointer, Pointer(Pointer(Void)).null, Environment)
+      mb = ::Godot::MethodBinds::World3D.mb_get_fallback_environment
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Environment)
     end
-    @@mb_set_camera_attributes : Void* = Pointer(Void).null
     def set_camera_attributes(attributes : CameraAttributes?) : Void
-      godot_bind(@@mb_set_camera_attributes, "World3D", "set_camera_attributes", 2817810567_i64)
+      mb = ::Godot::MethodBinds::World3D.mb_set_camera_attributes
       arg_ptr_0 = attributes ? attributes.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_camera_attributes, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_camera_attributes : Void* = Pointer(Void).null
     def get_camera_attributes() : CameraAttributes
-      godot_bind(@@mb_get_camera_attributes, "World3D", "get_camera_attributes", 3921283215_i64)
-      godot_ptrcall_obj(@@mb_get_camera_attributes, @pointer, Pointer(Pointer(Void)).null, CameraAttributes)
+      mb = ::Godot::MethodBinds::World3D.mb_get_camera_attributes
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, CameraAttributes)
     end
-    @@mb_get_direct_space_state : Void* = Pointer(Void).null
     def get_direct_space_state() : PhysicsDirectSpaceState3D
-      godot_bind(@@mb_get_direct_space_state, "World3D", "get_direct_space_state", 2069328350_i64)
-      godot_ptrcall_obj(@@mb_get_direct_space_state, @pointer, Pointer(Pointer(Void)).null, PhysicsDirectSpaceState3D)
+      mb = ::Godot::MethodBinds::World3D.mb_get_direct_space_state
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, PhysicsDirectSpaceState3D)
     end
     # Property `environment` getter
     def environment
@@ -8108,35 +13549,71 @@ module Godot
       get_direct_space_state
     end
   end
+  module MethodBinds
+    module WorldBoundaryShape2D
+      @@mb_set_normal : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_normal : Void*
+        addr = @@mb_set_normal
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorldBoundaryShape2D", "set_normal", 743155724_i64)
+        @@mb_set_normal = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_normal : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_normal : Void*
+        addr = @@mb_get_normal
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorldBoundaryShape2D", "get_normal", 3341600327_i64)
+        @@mb_get_normal = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_distance : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_distance : Void*
+        addr = @@mb_set_distance
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorldBoundaryShape2D", "set_distance", 373806689_i64)
+        @@mb_set_distance = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_distance : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_distance : Void*
+        addr = @@mb_get_distance
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorldBoundaryShape2D", "get_distance", 1740695150_i64)
+        @@mb_get_distance = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class WorldBoundaryShape2D < Godot::Shape2D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_normal : Void* = Pointer(Void).null
     def set_normal(normal : Vector2) : Void
-      godot_bind(@@mb_set_normal, "WorldBoundaryShape2D", "set_normal", 743155724_i64)
+      mb = ::Godot::MethodBinds::WorldBoundaryShape2D.mb_set_normal
       val_0 = normal
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_normal, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_normal : Void* = Pointer(Void).null
     def get_normal() : Vector2
-      godot_bind(@@mb_get_normal, "WorldBoundaryShape2D", "get_normal", 3341600327_i64)
-      godot_ptrcall_val(@@mb_get_normal, @pointer, Pointer(Pointer(Void)).null, Vector2)
+      mb = ::Godot::MethodBinds::WorldBoundaryShape2D.mb_get_normal
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector2)
     end
-    @@mb_set_distance : Void* = Pointer(Void).null
     def set_distance(distance : Float64) : Void
-      godot_bind(@@mb_set_distance, "WorldBoundaryShape2D", "set_distance", 373806689_i64)
+      mb = ::Godot::MethodBinds::WorldBoundaryShape2D.mb_set_distance
       val_0 = distance.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_distance, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_distance : Void* = Pointer(Void).null
     def get_distance() : Float64
-      godot_bind(@@mb_get_distance, "WorldBoundaryShape2D", "get_distance", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_distance, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::WorldBoundaryShape2D.mb_get_distance
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Property `normal` getter
     def normal
@@ -8155,22 +13632,42 @@ module Godot
       set_distance(val.to_f64)
     end
   end
+  module MethodBinds
+    module WorldBoundaryShape3D
+      @@mb_set_plane : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_plane : Void*
+        addr = @@mb_set_plane
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorldBoundaryShape3D", "set_plane", 3505987427_i64)
+        @@mb_set_plane = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_plane : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_plane : Void*
+        addr = @@mb_get_plane
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorldBoundaryShape3D", "get_plane", 2753500971_i64)
+        @@mb_get_plane = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class WorldBoundaryShape3D < Godot::Shape3D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_plane : Void* = Pointer(Void).null
     def set_plane(plane : Plane) : Void
-      godot_bind(@@mb_set_plane, "WorldBoundaryShape3D", "set_plane", 3505987427_i64)
+      mb = ::Godot::MethodBinds::WorldBoundaryShape3D.mb_set_plane
       val_0 = plane
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_plane, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_plane : Void* = Pointer(Void).null
     def get_plane() : Plane
-      godot_bind(@@mb_get_plane, "WorldBoundaryShape3D", "get_plane", 2753500971_i64)
-      godot_ptrcall_val(@@mb_get_plane, @pointer, Pointer(Pointer(Void)).null, Plane)
+      mb = ::Godot::MethodBinds::WorldBoundaryShape3D.mb_get_plane
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Plane)
     end
     # Property `plane` getter
     def plane
@@ -8181,48 +13678,100 @@ module Godot
       set_plane(val)
     end
   end
+  module MethodBinds
+    module WorldEnvironment
+      @@mb_set_environment : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_environment : Void*
+        addr = @@mb_set_environment
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorldEnvironment", "set_environment", 4143518816_i64)
+        @@mb_set_environment = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_environment : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_environment : Void*
+        addr = @@mb_get_environment
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorldEnvironment", "get_environment", 3082064660_i64)
+        @@mb_get_environment = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_camera_attributes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_camera_attributes : Void*
+        addr = @@mb_set_camera_attributes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorldEnvironment", "set_camera_attributes", 2817810567_i64)
+        @@mb_set_camera_attributes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_camera_attributes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_camera_attributes : Void*
+        addr = @@mb_get_camera_attributes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorldEnvironment", "get_camera_attributes", 3921283215_i64)
+        @@mb_get_camera_attributes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_compositor : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_compositor : Void*
+        addr = @@mb_set_compositor
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorldEnvironment", "set_compositor", 1586754307_i64)
+        @@mb_set_compositor = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_compositor : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_compositor : Void*
+        addr = @@mb_get_compositor
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("WorldEnvironment", "get_compositor", 3647707413_i64)
+        @@mb_get_compositor = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class WorldEnvironment < Godot::Node
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_environment : Void* = Pointer(Void).null
     def set_environment(env : Environment?) : Void
-      godot_bind(@@mb_set_environment, "WorldEnvironment", "set_environment", 4143518816_i64)
+      mb = ::Godot::MethodBinds::WorldEnvironment.mb_set_environment
       arg_ptr_0 = env ? env.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_environment, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_environment : Void* = Pointer(Void).null
     def get_environment() : Environment
-      godot_bind(@@mb_get_environment, "WorldEnvironment", "get_environment", 3082064660_i64)
-      godot_ptrcall_obj(@@mb_get_environment, @pointer, Pointer(Pointer(Void)).null, Environment)
+      mb = ::Godot::MethodBinds::WorldEnvironment.mb_get_environment
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Environment)
     end
-    @@mb_set_camera_attributes : Void* = Pointer(Void).null
     def set_camera_attributes(camera_attributes : CameraAttributes?) : Void
-      godot_bind(@@mb_set_camera_attributes, "WorldEnvironment", "set_camera_attributes", 2817810567_i64)
+      mb = ::Godot::MethodBinds::WorldEnvironment.mb_set_camera_attributes
       arg_ptr_0 = camera_attributes ? camera_attributes.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_camera_attributes, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_camera_attributes : Void* = Pointer(Void).null
     def get_camera_attributes() : CameraAttributes
-      godot_bind(@@mb_get_camera_attributes, "WorldEnvironment", "get_camera_attributes", 3921283215_i64)
-      godot_ptrcall_obj(@@mb_get_camera_attributes, @pointer, Pointer(Pointer(Void)).null, CameraAttributes)
+      mb = ::Godot::MethodBinds::WorldEnvironment.mb_get_camera_attributes
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, CameraAttributes)
     end
-    @@mb_set_compositor : Void* = Pointer(Void).null
     def set_compositor(compositor : Compositor?) : Void
-      godot_bind(@@mb_set_compositor, "WorldEnvironment", "set_compositor", 1586754307_i64)
+      mb = ::Godot::MethodBinds::WorldEnvironment.mb_set_compositor
       arg_ptr_0 = compositor ? compositor.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_compositor, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_compositor : Void* = Pointer(Void).null
     def get_compositor() : Compositor
-      godot_bind(@@mb_get_compositor, "WorldEnvironment", "get_compositor", 3647707413_i64)
-      godot_ptrcall_obj(@@mb_get_compositor, @pointer, Pointer(Pointer(Void)).null, Compositor)
+      mb = ::Godot::MethodBinds::WorldEnvironment.mb_get_compositor
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Compositor)
     end
     # Property `environment` getter
     def environment
@@ -8249,44 +13798,236 @@ module Godot
       set_compositor(val)
     end
   end
+  module MethodBinds
+    module X509Certificate
+      @@mb_save : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_save : Void*
+        addr = @@mb_save
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("X509Certificate", "save", 166001499_i64)
+        @@mb_save = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_load : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_load : Void*
+        addr = @@mb_load
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("X509Certificate", "load", 166001499_i64)
+        @@mb_load = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_save_to_string : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_save_to_string : Void*
+        addr = @@mb_save_to_string
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("X509Certificate", "save_to_string", 2841200299_i64)
+        @@mb_save_to_string = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_load_from_string : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_load_from_string : Void*
+        addr = @@mb_load_from_string
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("X509Certificate", "load_from_string", 166001499_i64)
+        @@mb_load_from_string = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class X509Certificate < Godot::Resource
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_save : Void* = Pointer(Void).null
     def save(path : String) : Godot::Error
-      godot_bind(@@mb_save, "X509Certificate", "save", 166001499_i64)
+      mb = ::Godot::MethodBinds::X509Certificate.mb_save
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_save, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_load : Void* = Pointer(Void).null
     def load(path : String) : Godot::Error
-      godot_bind(@@mb_load, "X509Certificate", "load", 166001499_i64)
+      mb = ::Godot::MethodBinds::X509Certificate.mb_load
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_load, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_save_to_string : Void* = Pointer(Void).null
     def save_to_string() : String
-      godot_bind(@@mb_save_to_string, "X509Certificate", "save_to_string", 2841200299_i64)
       godot_call_str("save_to_string")
     end
-    @@mb_load_from_string : Void* = Pointer(Void).null
     def load_from_string(string : String) : Godot::Error
-      godot_bind(@@mb_load_from_string, "X509Certificate", "load_from_string", 166001499_i64)
+      mb = ::Godot::MethodBinds::X509Certificate.mb_load_from_string
       str_0 = Bridge.make_string(string)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_load_from_string, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     ensure
       Bridge.free_string(str_0)
+    end
+  end
+  module MethodBinds
+    module XMLParser
+      @@mb_read : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_read : Void*
+        addr = @@mb_read
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "read", 166280745_i64)
+        @@mb_read = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_node_type : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_node_type : Void*
+        addr = @@mb_get_node_type
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "get_node_type", 2984359541_i64)
+        @@mb_get_node_type = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_node_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_node_name : Void*
+        addr = @@mb_get_node_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "get_node_name", 201670096_i64)
+        @@mb_get_node_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_node_data : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_node_data : Void*
+        addr = @@mb_get_node_data
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "get_node_data", 201670096_i64)
+        @@mb_get_node_data = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_node_offset : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_node_offset : Void*
+        addr = @@mb_get_node_offset
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "get_node_offset", 3905245786_i64)
+        @@mb_get_node_offset = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_attribute_count : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_attribute_count : Void*
+        addr = @@mb_get_attribute_count
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "get_attribute_count", 3905245786_i64)
+        @@mb_get_attribute_count = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_attribute_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_attribute_name : Void*
+        addr = @@mb_get_attribute_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "get_attribute_name", 844755477_i64)
+        @@mb_get_attribute_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_attribute_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_attribute_value : Void*
+        addr = @@mb_get_attribute_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "get_attribute_value", 844755477_i64)
+        @@mb_get_attribute_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_has_attribute : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_has_attribute : Void*
+        addr = @@mb_has_attribute
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "has_attribute", 3927539163_i64)
+        @@mb_has_attribute = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_named_attribute_value : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_named_attribute_value : Void*
+        addr = @@mb_get_named_attribute_value
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "get_named_attribute_value", 3135753539_i64)
+        @@mb_get_named_attribute_value = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_named_attribute_value_safe : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_named_attribute_value_safe : Void*
+        addr = @@mb_get_named_attribute_value_safe
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "get_named_attribute_value_safe", 3135753539_i64)
+        @@mb_get_named_attribute_value_safe = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_empty : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_empty : Void*
+        addr = @@mb_is_empty
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "is_empty", 36873697_i64)
+        @@mb_is_empty = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_current_line : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_current_line : Void*
+        addr = @@mb_get_current_line
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "get_current_line", 3905245786_i64)
+        @@mb_get_current_line = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_skip_section : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_skip_section : Void*
+        addr = @@mb_skip_section
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "skip_section", 3218959716_i64)
+        @@mb_skip_section = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_seek : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_seek : Void*
+        addr = @@mb_seek
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "seek", 844576869_i64)
+        @@mb_seek = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_open : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_open : Void*
+        addr = @@mb_open
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "open", 166001499_i64)
+        @@mb_open = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_open_buffer : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_open_buffer : Void*
+        addr = @@mb_open_buffer
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XMLParser", "open_buffer", 680677267_i64)
+        @@mb_open_buffer = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class XMLParser < Godot::RefCounted
@@ -8302,59 +14043,46 @@ module Godot
       NodeCdata = 5_i64
       NodeUnknown = 6_i64
     end
-    @@mb_read : Void* = Pointer(Void).null
     def read() : Godot::Error
-      godot_bind(@@mb_read, "XMLParser", "read", 166280745_i64)
-      godot_ptrcall_enum(@@mb_read, @pointer, Pointer(Pointer(Void)).null, Godot::Error)
+      mb = ::Godot::MethodBinds::XMLParser.mb_read
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::Error)
     end
-    @@mb_get_node_type : Void* = Pointer(Void).null
     def get_node_type() : NodeType
-      godot_bind(@@mb_get_node_type, "XMLParser", "get_node_type", 2984359541_i64)
-      godot_ptrcall_enum(@@mb_get_node_type, @pointer, Pointer(Pointer(Void)).null, NodeType)
+      mb = ::Godot::MethodBinds::XMLParser.mb_get_node_type
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, NodeType)
     end
-    @@mb_get_node_name : Void* = Pointer(Void).null
     def get_node_name() : String
-      godot_bind(@@mb_get_node_name, "XMLParser", "get_node_name", 201670096_i64)
       godot_call_str("get_node_name")
     end
-    @@mb_get_node_data : Void* = Pointer(Void).null
     def get_node_data() : String
-      godot_bind(@@mb_get_node_data, "XMLParser", "get_node_data", 201670096_i64)
       godot_call_str("get_node_data")
     end
-    @@mb_get_node_offset : Void* = Pointer(Void).null
     def get_node_offset() : Int64
-      godot_bind(@@mb_get_node_offset, "XMLParser", "get_node_offset", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_node_offset, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XMLParser.mb_get_node_offset
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_attribute_count : Void* = Pointer(Void).null
     def get_attribute_count() : Int64
-      godot_bind(@@mb_get_attribute_count, "XMLParser", "get_attribute_count", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_attribute_count, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XMLParser.mb_get_attribute_count
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_attribute_name : Void* = Pointer(Void).null
     def get_attribute_name(idx : Int64) : String
-      godot_bind(@@mb_get_attribute_name, "XMLParser", "get_attribute_name", 844755477_i64)
       val_0 = idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_call_str("get_attribute_name", idx)
     end
-    @@mb_get_attribute_value : Void* = Pointer(Void).null
     def get_attribute_value(idx : Int64) : String
-      godot_bind(@@mb_get_attribute_value, "XMLParser", "get_attribute_value", 844755477_i64)
       val_0 = idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_call_str("get_attribute_value", idx)
     end
-    @@mb_has_attribute : Void* = Pointer(Void).null
     def has_attribute(name : String) : Bool
-      godot_bind(@@mb_has_attribute, "XMLParser", "has_attribute", 3927539163_i64)
+      mb = ::Godot::MethodBinds::XMLParser.mb_has_attribute
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_bool(@@mb_has_attribute, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
@@ -8362,9 +14090,7 @@ module Godot
     def has_attribute?(name : String) : Bool
       has_attribute(name)
     end
-    @@mb_get_named_attribute_value : Void* = Pointer(Void).null
     def get_named_attribute_value(name : String) : String
-      godot_bind(@@mb_get_named_attribute_value, "XMLParser", "get_named_attribute_value", 3135753539_i64)
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
@@ -8372,9 +14098,7 @@ module Godot
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_get_named_attribute_value_safe : Void* = Pointer(Void).null
     def get_named_attribute_value_safe(name : String) : String
-      godot_bind(@@mb_get_named_attribute_value_safe, "XMLParser", "get_named_attribute_value_safe", 3135753539_i64)
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
@@ -8382,10 +14106,9 @@ module Godot
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_is_empty : Void* = Pointer(Void).null
     def is_empty() : Bool
-      godot_bind(@@mb_is_empty, "XMLParser", "is_empty", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_empty, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XMLParser.mb_is_empty
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_empty`
     def is_empty?() : Bool
@@ -8395,120 +14118,199 @@ module Godot
     def empty?() : Bool
       is_empty()
     end
-    @@mb_get_current_line : Void* = Pointer(Void).null
     def get_current_line() : Int64
-      godot_bind(@@mb_get_current_line, "XMLParser", "get_current_line", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_current_line, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XMLParser.mb_get_current_line
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_skip_section : Void* = Pointer(Void).null
     def skip_section() : Void
-      godot_bind(@@mb_skip_section, "XMLParser", "skip_section", 3218959716_i64)
-      godot_ptrcall_void(@@mb_skip_section, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XMLParser.mb_skip_section
+      godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_seek : Void* = Pointer(Void).null
     def seek(position : Int64) : Godot::Error
-      godot_bind(@@mb_seek, "XMLParser", "seek", 844576869_i64)
+      mb = ::Godot::MethodBinds::XMLParser.mb_seek
       val_0 = position.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_seek, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     end
-    @@mb_open : Void* = Pointer(Void).null
     def open(file : String) : Godot::Error
-      godot_bind(@@mb_open, "XMLParser", "open", 166001499_i64)
+      mb = ::Godot::MethodBinds::XMLParser.mb_open
       str_0 = Bridge.make_string(file)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_open, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_open_buffer : Void* = Pointer(Void).null
-    def open_buffer(buffer : Pointer(Void)) : Godot::Error
-      godot_bind(@@mb_open_buffer, "XMLParser", "open_buffer", 680677267_i64)
-      val_0 = buffer
-      arg_0 = pointerof(val_0).as(Void*)
+    def open_buffer(buffer : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Godot::Error
+      mb = ::Godot::MethodBinds::XMLParser.mb_open_buffer
+      pba_0 = Bridge.make_packed_array(29, buffer)
+      arg_0 = pba_0
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_open_buffer, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+    ensure
+      Bridge.free_godot_container(29, pba_0)
+    end
+  end
+  module MethodBinds
+    module XRNode3D
+      @@mb_set_tracker : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_tracker : Void*
+        addr = @@mb_set_tracker
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRNode3D", "set_tracker", 3304788590_i64)
+        @@mb_set_tracker = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_tracker : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_tracker : Void*
+        addr = @@mb_get_tracker
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRNode3D", "get_tracker", 2002593661_i64)
+        @@mb_get_tracker = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_pose_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_pose_name : Void*
+        addr = @@mb_set_pose_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRNode3D", "set_pose_name", 3304788590_i64)
+        @@mb_set_pose_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_pose_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_pose_name : Void*
+        addr = @@mb_get_pose_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRNode3D", "get_pose_name", 2002593661_i64)
+        @@mb_get_pose_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_show_when_tracked : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_show_when_tracked : Void*
+        addr = @@mb_set_show_when_tracked
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRNode3D", "set_show_when_tracked", 2586408642_i64)
+        @@mb_set_show_when_tracked = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_show_when_tracked : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_show_when_tracked : Void*
+        addr = @@mb_get_show_when_tracked
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRNode3D", "get_show_when_tracked", 36873697_i64)
+        @@mb_get_show_when_tracked = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_is_active : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_is_active : Void*
+        addr = @@mb_get_is_active
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRNode3D", "get_is_active", 36873697_i64)
+        @@mb_get_is_active = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_has_tracking_data : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_has_tracking_data : Void*
+        addr = @@mb_get_has_tracking_data
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRNode3D", "get_has_tracking_data", 36873697_i64)
+        @@mb_get_has_tracking_data = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_pose : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_pose : Void*
+        addr = @@mb_get_pose
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRNode3D", "get_pose", 2806551826_i64)
+        @@mb_get_pose = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_trigger_haptic_pulse : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_trigger_haptic_pulse : Void*
+        addr = @@mb_trigger_haptic_pulse
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRNode3D", "trigger_haptic_pulse", 508576839_i64)
+        @@mb_trigger_haptic_pulse = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class XRNode3D < Godot::Node3D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_tracker : Void* = Pointer(Void).null
     def set_tracker(tracker_name : String) : Void
-      godot_bind(@@mb_set_tracker, "XRNode3D", "set_tracker", 3304788590_i64)
+      mb = ::Godot::MethodBinds::XRNode3D.mb_set_tracker
       sn_0 = Bridge.make_string_name(tracker_name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_tracker, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_0)
     end
-    @@mb_get_tracker : Void* = Pointer(Void).null
     def get_tracker() : String
-      godot_bind(@@mb_get_tracker, "XRNode3D", "get_tracker", 2002593661_i64)
       godot_call_str("get_tracker")
     end
-    @@mb_set_pose_name : Void* = Pointer(Void).null
     def set_pose_name(pose : String) : Void
-      godot_bind(@@mb_set_pose_name, "XRNode3D", "set_pose_name", 3304788590_i64)
+      mb = ::Godot::MethodBinds::XRNode3D.mb_set_pose_name
       sn_0 = Bridge.make_string_name(pose)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_pose_name, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_0)
     end
-    @@mb_get_pose_name : Void* = Pointer(Void).null
     def get_pose_name() : String
-      godot_bind(@@mb_get_pose_name, "XRNode3D", "get_pose_name", 2002593661_i64)
       godot_call_str("get_pose_name")
     end
-    @@mb_set_show_when_tracked : Void* = Pointer(Void).null
     def set_show_when_tracked(show : Bool) : Void
-      godot_bind(@@mb_set_show_when_tracked, "XRNode3D", "set_show_when_tracked", 2586408642_i64)
+      mb = ::Godot::MethodBinds::XRNode3D.mb_set_show_when_tracked
       val_0 = show
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_show_when_tracked, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_show_when_tracked : Void* = Pointer(Void).null
     def get_show_when_tracked() : Bool
-      godot_bind(@@mb_get_show_when_tracked, "XRNode3D", "get_show_when_tracked", 36873697_i64)
-      godot_ptrcall_bool(@@mb_get_show_when_tracked, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XRNode3D.mb_get_show_when_tracked
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `get_show_when_tracked`
     def get_show_when_tracked?() : Bool
       get_show_when_tracked()
     end
-    @@mb_get_is_active : Void* = Pointer(Void).null
     def get_is_active() : Bool
-      godot_bind(@@mb_get_is_active, "XRNode3D", "get_is_active", 36873697_i64)
-      godot_ptrcall_bool(@@mb_get_is_active, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XRNode3D.mb_get_is_active
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `get_is_active`
     def get_is_active?() : Bool
       get_is_active()
     end
-    @@mb_get_has_tracking_data : Void* = Pointer(Void).null
     def get_has_tracking_data() : Bool
-      godot_bind(@@mb_get_has_tracking_data, "XRNode3D", "get_has_tracking_data", 36873697_i64)
-      godot_ptrcall_bool(@@mb_get_has_tracking_data, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XRNode3D.mb_get_has_tracking_data
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `get_has_tracking_data`
     def get_has_tracking_data?() : Bool
       get_has_tracking_data()
     end
-    @@mb_get_pose : Void* = Pointer(Void).null
     def get_pose() : XRPose
-      godot_bind(@@mb_get_pose, "XRNode3D", "get_pose", 2806551826_i64)
-      godot_ptrcall_obj(@@mb_get_pose, @pointer, Pointer(Pointer(Void)).null, XRPose)
+      mb = ::Godot::MethodBinds::XRNode3D.mb_get_pose
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, XRPose)
     end
-    @@mb_trigger_haptic_pulse : Void* = Pointer(Void).null
     def trigger_haptic_pulse(action_name : String, frequency : Float64, amplitude : Float64, duration_sec : Float64, delay_sec : Float64) : Void
-      godot_bind(@@mb_trigger_haptic_pulse, "XRNode3D", "trigger_haptic_pulse", 508576839_i64)
+      mb = ::Godot::MethodBinds::XRNode3D.mb_trigger_haptic_pulse
       str_0 = Bridge.make_string(action_name)
       arg_0 = str_0
       val_1 = frequency.to_f64
@@ -8520,7 +14322,7 @@ module Godot
       val_4 = delay_sec.to_f64
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
-      godot_ptrcall_void(@@mb_trigger_haptic_pulse, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
@@ -8553,19 +14355,97 @@ module Godot
     end
     godot_signal tracking_changed, Bool
   end
+  module MethodBinds
+    module XRAnchor3D
+      @@mb_get_size : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_size : Void*
+        addr = @@mb_get_size
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRAnchor3D", "get_size", 3360562783_i64)
+        @@mb_get_size = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_plane : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_plane : Void*
+        addr = @@mb_get_plane
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRAnchor3D", "get_plane", 2753500971_i64)
+        @@mb_get_plane = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class XRAnchor3D < Godot::XRNode3D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_get_size : Void* = Pointer(Void).null
     def get_size() : Vector3
-      godot_bind(@@mb_get_size, "XRAnchor3D", "get_size", 3360562783_i64)
-      godot_ptrcall_val(@@mb_get_size, @pointer, Pointer(Pointer(Void)).null, Vector3)
+      mb = ::Godot::MethodBinds::XRAnchor3D.mb_get_size
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector3)
     end
-    @@mb_get_plane : Void* = Pointer(Void).null
     def get_plane() : Plane
-      godot_bind(@@mb_get_plane, "XRAnchor3D", "get_plane", 2753500971_i64)
-      godot_ptrcall_val(@@mb_get_plane, @pointer, Pointer(Pointer(Void)).null, Plane)
+      mb = ::Godot::MethodBinds::XRAnchor3D.mb_get_plane
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Plane)
+    end
+  end
+  module MethodBinds
+    module XRBodyModifier3D
+      @@mb_set_body_tracker : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_body_tracker : Void*
+        addr = @@mb_set_body_tracker
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRBodyModifier3D", "set_body_tracker", 3304788590_i64)
+        @@mb_set_body_tracker = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_body_tracker : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_body_tracker : Void*
+        addr = @@mb_get_body_tracker
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRBodyModifier3D", "get_body_tracker", 2002593661_i64)
+        @@mb_get_body_tracker = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_body_update : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_body_update : Void*
+        addr = @@mb_set_body_update
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRBodyModifier3D", "set_body_update", 2211199417_i64)
+        @@mb_set_body_update = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_body_update : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_body_update : Void*
+        addr = @@mb_get_body_update
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRBodyModifier3D", "get_body_update", 2642335328_i64)
+        @@mb_get_body_update = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_bone_update : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_bone_update : Void*
+        addr = @@mb_set_bone_update
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRBodyModifier3D", "set_bone_update", 3356796943_i64)
+        @@mb_set_bone_update = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_bone_update : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_bone_update : Void*
+        addr = @@mb_get_bone_update
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRBodyModifier3D", "get_bone_update", 1309305964_i64)
+        @@mb_get_bone_update = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class XRBodyModifier3D < Godot::SkeletonModifier3D
@@ -8582,46 +14462,39 @@ module Godot
       BoneUpdateRotationOnly = 1_i64
       BoneUpdateMax = 2_i64
     end
-    @@mb_set_body_tracker : Void* = Pointer(Void).null
     def set_body_tracker(tracker_name : String) : Void
-      godot_bind(@@mb_set_body_tracker, "XRBodyModifier3D", "set_body_tracker", 3304788590_i64)
+      mb = ::Godot::MethodBinds::XRBodyModifier3D.mb_set_body_tracker
       sn_0 = Bridge.make_string_name(tracker_name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_body_tracker, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_0)
     end
-    @@mb_get_body_tracker : Void* = Pointer(Void).null
     def get_body_tracker() : String
-      godot_bind(@@mb_get_body_tracker, "XRBodyModifier3D", "get_body_tracker", 2002593661_i64)
       godot_call_str("get_body_tracker")
     end
-    @@mb_set_body_update : Void* = Pointer(Void).null
     def set_body_update(body_update : BodyUpdate | Int) : Void
-      godot_bind(@@mb_set_body_update, "XRBodyModifier3D", "set_body_update", 2211199417_i64)
+      mb = ::Godot::MethodBinds::XRBodyModifier3D.mb_set_body_update
       val_0 = body_update.is_a?(Int) ? body_update.to_i64 : body_update.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_body_update, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_body_update : Void* = Pointer(Void).null
     def get_body_update() : BodyUpdate
-      godot_bind(@@mb_get_body_update, "XRBodyModifier3D", "get_body_update", 2642335328_i64)
-      godot_ptrcall_enum(@@mb_get_body_update, @pointer, Pointer(Pointer(Void)).null, BodyUpdate)
+      mb = ::Godot::MethodBinds::XRBodyModifier3D.mb_get_body_update
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, BodyUpdate)
     end
-    @@mb_set_bone_update : Void* = Pointer(Void).null
     def set_bone_update(bone_update : BoneUpdate | Int) : Void
-      godot_bind(@@mb_set_bone_update, "XRBodyModifier3D", "set_bone_update", 3356796943_i64)
+      mb = ::Godot::MethodBinds::XRBodyModifier3D.mb_set_bone_update
       val_0 = bone_update.is_a?(Int) ? bone_update.to_i64 : bone_update.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_bone_update, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_bone_update : Void* = Pointer(Void).null
     def get_bone_update() : BoneUpdate
-      godot_bind(@@mb_get_bone_update, "XRBodyModifier3D", "get_bone_update", 1309305964_i64)
-      godot_ptrcall_enum(@@mb_get_bone_update, @pointer, Pointer(Pointer(Void)).null, BoneUpdate)
+      mb = ::Godot::MethodBinds::XRBodyModifier3D.mb_get_bone_update
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, BoneUpdate)
     end
     # Property `body_tracker` getter
     def body_tracker
@@ -8646,6 +14519,82 @@ module Godot
     # Property `bone_update` setter
     def bone_update=(val : Int | Enum)
       set_bone_update(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module XRBodyTracker
+      @@mb_set_has_tracking_data : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_has_tracking_data : Void*
+        addr = @@mb_set_has_tracking_data
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRBodyTracker", "set_has_tracking_data", 2586408642_i64)
+        @@mb_set_has_tracking_data = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_has_tracking_data : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_has_tracking_data : Void*
+        addr = @@mb_get_has_tracking_data
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRBodyTracker", "get_has_tracking_data", 36873697_i64)
+        @@mb_get_has_tracking_data = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_body_flags : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_body_flags : Void*
+        addr = @@mb_set_body_flags
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRBodyTracker", "set_body_flags", 2103235750_i64)
+        @@mb_set_body_flags = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_body_flags : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_body_flags : Void*
+        addr = @@mb_get_body_flags
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRBodyTracker", "get_body_flags", 3543166366_i64)
+        @@mb_get_body_flags = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_joint_flags : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_joint_flags : Void*
+        addr = @@mb_set_joint_flags
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRBodyTracker", "set_joint_flags", 592144999_i64)
+        @@mb_set_joint_flags = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_joint_flags : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_joint_flags : Void*
+        addr = @@mb_get_joint_flags
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRBodyTracker", "get_joint_flags", 1030162609_i64)
+        @@mb_get_joint_flags = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_joint_transform : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_joint_transform : Void*
+        addr = @@mb_set_joint_transform
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRBodyTracker", "set_joint_transform", 2635424328_i64)
+        @@mb_set_joint_transform = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_joint_transform : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_joint_transform : Void*
+        addr = @@mb_get_joint_transform
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRBodyTracker", "get_joint_transform", 3474811534_i64)
+        @@mb_get_joint_transform = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class XRBodyTracker < Godot::XRPositionalTracker
@@ -8753,71 +14702,63 @@ module Godot
       JointFlagPositionValid = 4_i64
       JointFlagPositionTracked = 8_i64
     end
-    @@mb_set_has_tracking_data : Void* = Pointer(Void).null
     def set_has_tracking_data(has_data : Bool) : Void
-      godot_bind(@@mb_set_has_tracking_data, "XRBodyTracker", "set_has_tracking_data", 2586408642_i64)
+      mb = ::Godot::MethodBinds::XRBodyTracker.mb_set_has_tracking_data
       val_0 = has_data
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_has_tracking_data, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_has_tracking_data : Void* = Pointer(Void).null
     def get_has_tracking_data() : Bool
-      godot_bind(@@mb_get_has_tracking_data, "XRBodyTracker", "get_has_tracking_data", 36873697_i64)
-      godot_ptrcall_bool(@@mb_get_has_tracking_data, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XRBodyTracker.mb_get_has_tracking_data
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `get_has_tracking_data`
     def get_has_tracking_data?() : Bool
       get_has_tracking_data()
     end
-    @@mb_set_body_flags : Void* = Pointer(Void).null
     def set_body_flags(flags : BodyFlags | Int) : Void
-      godot_bind(@@mb_set_body_flags, "XRBodyTracker", "set_body_flags", 2103235750_i64)
+      mb = ::Godot::MethodBinds::XRBodyTracker.mb_set_body_flags
       val_0 = flags.is_a?(Int) ? flags.to_i64 : flags.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_body_flags, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_body_flags : Void* = Pointer(Void).null
     def get_body_flags() : BodyFlags
-      godot_bind(@@mb_get_body_flags, "XRBodyTracker", "get_body_flags", 3543166366_i64)
-      godot_ptrcall_enum(@@mb_get_body_flags, @pointer, Pointer(Pointer(Void)).null, BodyFlags)
+      mb = ::Godot::MethodBinds::XRBodyTracker.mb_get_body_flags
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, BodyFlags)
     end
-    @@mb_set_joint_flags : Void* = Pointer(Void).null
     def set_joint_flags(joint : Joint | Int, flags : JointFlags | Int) : Void
-      godot_bind(@@mb_set_joint_flags, "XRBodyTracker", "set_joint_flags", 592144999_i64)
+      mb = ::Godot::MethodBinds::XRBodyTracker.mb_set_joint_flags
       val_0 = joint.is_a?(Int) ? joint.to_i64 : joint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = flags.is_a?(Int) ? flags.to_i64 : flags.value.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_joint_flags, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_joint_flags : Void* = Pointer(Void).null
     def get_joint_flags(joint : Joint | Int) : JointFlags
-      godot_bind(@@mb_get_joint_flags, "XRBodyTracker", "get_joint_flags", 1030162609_i64)
+      mb = ::Godot::MethodBinds::XRBodyTracker.mb_get_joint_flags
       val_0 = joint.is_a?(Int) ? joint.to_i64 : joint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_get_joint_flags, @pointer, args.to_unsafe.as(Void**), JointFlags)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), JointFlags)
     end
-    @@mb_set_joint_transform : Void* = Pointer(Void).null
     def set_joint_transform(joint : Joint | Int, transform : Transform3D) : Void
-      godot_bind(@@mb_set_joint_transform, "XRBodyTracker", "set_joint_transform", 2635424328_i64)
+      mb = ::Godot::MethodBinds::XRBodyTracker.mb_set_joint_transform
       val_0 = joint.is_a?(Int) ? joint.to_i64 : joint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = transform
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_joint_transform, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_joint_transform : Void* = Pointer(Void).null
     def get_joint_transform(joint : Joint | Int) : Transform3D
-      godot_bind(@@mb_get_joint_transform, "XRBodyTracker", "get_joint_transform", 3474811534_i64)
+      mb = ::Godot::MethodBinds::XRBodyTracker.mb_get_joint_transform
       val_0 = joint.is_a?(Int) ? joint.to_i64 : joint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_val(@@mb_get_joint_transform, @pointer, args.to_unsafe.as(Void**), Transform3D)
+      godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Transform3D)
     end
     # Property `has_tracking_data` getter
     def has_tracking_data
@@ -8839,23 +14780,42 @@ module Godot
       set_body_flags(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module XRCamera3D
+      @@mb_set_tracker : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_tracker : Void*
+        addr = @@mb_set_tracker
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRCamera3D", "set_tracker", 3304788590_i64)
+        @@mb_set_tracker = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_tracker : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_tracker : Void*
+        addr = @@mb_get_tracker
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRCamera3D", "get_tracker", 2002593661_i64)
+        @@mb_get_tracker = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class XRCamera3D < Godot::Camera3D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_tracker : Void* = Pointer(Void).null
     def set_tracker(tracker_name : String) : Void
-      godot_bind(@@mb_set_tracker, "XRCamera3D", "set_tracker", 3304788590_i64)
+      mb = ::Godot::MethodBinds::XRCamera3D.mb_set_tracker
       sn_0 = Bridge.make_string_name(tracker_name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_tracker, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_0)
     end
-    @@mb_get_tracker : Void* = Pointer(Void).null
     def get_tracker() : String
-      godot_bind(@@mb_get_tracker, "XRCamera3D", "get_tracker", 2002593661_i64)
       godot_call_str("get_tracker")
     end
     # Property `tracker` getter
@@ -8867,17 +14827,65 @@ module Godot
       set_tracker(val)
     end
   end
+  module MethodBinds
+    module XRController3D
+      @@mb_is_button_pressed : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_button_pressed : Void*
+        addr = @@mb_is_button_pressed
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRController3D", "is_button_pressed", 2619796661_i64)
+        @@mb_is_button_pressed = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_input : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_input : Void*
+        addr = @@mb_get_input
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRController3D", "get_input", 2760726917_i64)
+        @@mb_get_input = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_float : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_float : Void*
+        addr = @@mb_get_float
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRController3D", "get_float", 2349060816_i64)
+        @@mb_get_float = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_vector2 : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_vector2 : Void*
+        addr = @@mb_get_vector2
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRController3D", "get_vector2", 3100822709_i64)
+        @@mb_get_vector2 = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_tracker_hand : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_tracker_hand : Void*
+        addr = @@mb_get_tracker_hand
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRController3D", "get_tracker_hand", 4181770860_i64)
+        @@mb_get_tracker_hand = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class XRController3D < Godot::XRNode3D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_is_button_pressed : Void* = Pointer(Void).null
     def is_button_pressed(name : String) : Bool
-      godot_bind(@@mb_is_button_pressed, "XRController3D", "is_button_pressed", 2619796661_i64)
+      mb = ::Godot::MethodBinds::XRController3D.mb_is_button_pressed
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_bool(@@mb_is_button_pressed, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_0)
     end
@@ -8889,42 +14897,38 @@ module Godot
     def button_pressed?(name : String) : Bool
       is_button_pressed(name)
     end
-    @@mb_get_input : Void* = Pointer(Void).null
     def get_input(name : String) : Pointer(Void)
-      godot_bind(@@mb_get_input, "XRController3D", "get_input", 2760726917_i64)
+      mb = ::Godot::MethodBinds::XRController3D.mb_get_input
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       ret_var = StaticArray(UInt8, 24).new(0_u8)
-      godot_ptrcall(@@mb_get_input, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
     ensure
       Bridge.free_string_name(sn_0)
     end
-    @@mb_get_float : Void* = Pointer(Void).null
     def get_float(name : String) : Float64
-      godot_bind(@@mb_get_float, "XRController3D", "get_float", 2349060816_i64)
+      mb = ::Godot::MethodBinds::XRController3D.mb_get_float
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_float(@@mb_get_float, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_float(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_0)
     end
-    @@mb_get_vector2 : Void* = Pointer(Void).null
     def get_vector2(name : String) : Vector2
-      godot_bind(@@mb_get_vector2, "XRController3D", "get_vector2", 3100822709_i64)
+      mb = ::Godot::MethodBinds::XRController3D.mb_get_vector2
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_val(@@mb_get_vector2, @pointer, args.to_unsafe.as(Void**), Vector2)
+      godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Vector2)
     ensure
       Bridge.free_string_name(sn_0)
     end
-    @@mb_get_tracker_hand : Void* = Pointer(Void).null
     def get_tracker_hand() : Godot::XRPositionalTracker::TrackerHand
-      godot_bind(@@mb_get_tracker_hand, "XRController3D", "get_tracker_hand", 4181770860_i64)
-      godot_ptrcall_enum(@@mb_get_tracker_hand, @pointer, Pointer(Pointer(Void)).null, Godot::XRPositionalTracker::TrackerHand)
+      mb = ::Godot::MethodBinds::XRController3D.mb_get_tracker_hand
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::XRPositionalTracker::TrackerHand)
     end
     godot_signal button_pressed, String
     godot_signal button_released, String
@@ -8937,38 +14941,72 @@ module Godot
       super(pointer)
     end
   end
+  module MethodBinds
+    module XRFaceModifier3D
+      @@mb_set_face_tracker : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_face_tracker : Void*
+        addr = @@mb_set_face_tracker
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRFaceModifier3D", "set_face_tracker", 3304788590_i64)
+        @@mb_set_face_tracker = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_face_tracker : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_face_tracker : Void*
+        addr = @@mb_get_face_tracker
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRFaceModifier3D", "get_face_tracker", 2002593661_i64)
+        @@mb_get_face_tracker = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_target : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_target : Void*
+        addr = @@mb_set_target
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRFaceModifier3D", "set_target", 1348162250_i64)
+        @@mb_set_target = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_target : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_target : Void*
+        addr = @@mb_get_target
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRFaceModifier3D", "get_target", 4075236667_i64)
+        @@mb_get_target = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class XRFaceModifier3D < Godot::Node3D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_face_tracker : Void* = Pointer(Void).null
     def set_face_tracker(tracker_name : String) : Void
-      godot_bind(@@mb_set_face_tracker, "XRFaceModifier3D", "set_face_tracker", 3304788590_i64)
+      mb = ::Godot::MethodBinds::XRFaceModifier3D.mb_set_face_tracker
       sn_0 = Bridge.make_string_name(tracker_name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_face_tracker, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_0)
     end
-    @@mb_get_face_tracker : Void* = Pointer(Void).null
     def get_face_tracker() : String
-      godot_bind(@@mb_get_face_tracker, "XRFaceModifier3D", "get_face_tracker", 2002593661_i64)
       godot_call_str("get_face_tracker")
     end
-    @@mb_set_target : Void* = Pointer(Void).null
     def set_target(target : NodePath | String) : Void
-      godot_bind(@@mb_set_target, "XRFaceModifier3D", "set_target", 1348162250_i64)
+      mb = ::Godot::MethodBinds::XRFaceModifier3D.mb_set_target
       np_0 = Bridge.make_nodepath(target.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_target, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_nodepath(np_0)
     end
-    @@mb_get_target : Void* = Pointer(Void).null
     def get_target() : NodePath
-      godot_bind(@@mb_get_target, "XRFaceModifier3D", "get_target", 4075236667_i64)
       NodePath.new(godot_call_str("get_target"))
     end
     # Property `face_tracker` getter
@@ -8986,6 +15024,46 @@ module Godot
     # Property `target` setter
     def target=(val)
       set_target(val)
+    end
+  end
+  module MethodBinds
+    module XRFaceTracker
+      @@mb_get_blend_shape : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_blend_shape : Void*
+        addr = @@mb_get_blend_shape
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRFaceTracker", "get_blend_shape", 330010046_i64)
+        @@mb_get_blend_shape = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_blend_shape : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_blend_shape : Void*
+        addr = @@mb_set_blend_shape
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRFaceTracker", "set_blend_shape", 2352588791_i64)
+        @@mb_set_blend_shape = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_blend_shapes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_blend_shapes : Void*
+        addr = @@mb_get_blend_shapes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRFaceTracker", "get_blend_shapes", 675695659_i64)
+        @@mb_get_blend_shapes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_blend_shapes : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_blend_shapes : Void*
+        addr = @@mb_set_blend_shapes
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRFaceTracker", "set_blend_shapes", 2899603908_i64)
+        @@mb_set_blend_shapes = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class XRFaceTracker < Godot::XRTracker
@@ -9138,38 +15216,36 @@ module Godot
       FtMouthPress = 142_i64
       FtMax = 143_i64
     end
-    @@mb_get_blend_shape : Void* = Pointer(Void).null
     def get_blend_shape(blend_shape : BlendShapeEntry | Int) : Float64
-      godot_bind(@@mb_get_blend_shape, "XRFaceTracker", "get_blend_shape", 330010046_i64)
+      mb = ::Godot::MethodBinds::XRFaceTracker.mb_get_blend_shape
       val_0 = blend_shape.is_a?(Int) ? blend_shape.to_i64 : blend_shape.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_float(@@mb_get_blend_shape, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_float(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_set_blend_shape : Void* = Pointer(Void).null
     def set_blend_shape(blend_shape : BlendShapeEntry | Int, weight : Float64) : Void
-      godot_bind(@@mb_set_blend_shape, "XRFaceTracker", "set_blend_shape", 2352588791_i64)
+      mb = ::Godot::MethodBinds::XRFaceTracker.mb_set_blend_shape
       val_0 = blend_shape.is_a?(Int) ? blend_shape.to_i64 : blend_shape.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = weight.to_f64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_blend_shape, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_blend_shapes : Void* = Pointer(Void).null
-    def get_blend_shapes() : Pointer(Void)
-      godot_bind(@@mb_get_blend_shapes, "XRFaceTracker", "get_blend_shapes", 675695659_i64)
+    def get_blend_shapes() : Godot::PackedFloat32Array
+      mb = ::Godot::MethodBinds::XRFaceTracker.mb_get_blend_shapes
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
-      godot_ptrcall(@@mb_get_blend_shapes, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_packed_array(32, ret_buf.to_unsafe.as(Void*), Godot::PackedFloat32Array, destroy: true)
     end
-    @@mb_set_blend_shapes : Void* = Pointer(Void).null
-    def set_blend_shapes(weights : Pointer(Void)) : Void
-      godot_bind(@@mb_set_blend_shapes, "XRFaceTracker", "set_blend_shapes", 2899603908_i64)
-      val_0 = weights
-      arg_0 = pointerof(val_0).as(Void*)
+    def set_blend_shapes(weights : Godot::PackedFloat32Array | ::Array(Float32)) : Void
+      mb = ::Godot::MethodBinds::XRFaceTracker.mb_set_blend_shapes
+      pba_0 = Bridge.make_packed_array(32, weights)
+      arg_0 = pba_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_blend_shapes, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
+    ensure
+      Bridge.free_godot_container(32, pba_0)
     end
     # Property `blend_shapes` getter
     def blend_shapes
@@ -9178,6 +15254,46 @@ module Godot
     # Property `blend_shapes` setter
     def blend_shapes=(val)
       set_blend_shapes(val)
+    end
+  end
+  module MethodBinds
+    module XRHandModifier3D
+      @@mb_set_hand_tracker : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_hand_tracker : Void*
+        addr = @@mb_set_hand_tracker
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandModifier3D", "set_hand_tracker", 3304788590_i64)
+        @@mb_set_hand_tracker = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_hand_tracker : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_hand_tracker : Void*
+        addr = @@mb_get_hand_tracker
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandModifier3D", "get_hand_tracker", 2002593661_i64)
+        @@mb_get_hand_tracker = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_bone_update : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_bone_update : Void*
+        addr = @@mb_set_bone_update
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandModifier3D", "set_bone_update", 3635701455_i64)
+        @@mb_set_bone_update = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_bone_update : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_bone_update : Void*
+        addr = @@mb_get_bone_update
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandModifier3D", "get_bone_update", 2873665691_i64)
+        @@mb_get_bone_update = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class XRHandModifier3D < Godot::SkeletonModifier3D
@@ -9189,33 +15305,28 @@ module Godot
       BoneUpdateRotationOnly = 1_i64
       BoneUpdateMax = 2_i64
     end
-    @@mb_set_hand_tracker : Void* = Pointer(Void).null
     def set_hand_tracker(tracker_name : String) : Void
-      godot_bind(@@mb_set_hand_tracker, "XRHandModifier3D", "set_hand_tracker", 3304788590_i64)
+      mb = ::Godot::MethodBinds::XRHandModifier3D.mb_set_hand_tracker
       sn_0 = Bridge.make_string_name(tracker_name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_hand_tracker, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_0)
     end
-    @@mb_get_hand_tracker : Void* = Pointer(Void).null
     def get_hand_tracker() : String
-      godot_bind(@@mb_get_hand_tracker, "XRHandModifier3D", "get_hand_tracker", 2002593661_i64)
       godot_call_str("get_hand_tracker")
     end
-    @@mb_set_bone_update : Void* = Pointer(Void).null
     def set_bone_update(bone_update : BoneUpdate | Int) : Void
-      godot_bind(@@mb_set_bone_update, "XRHandModifier3D", "set_bone_update", 3635701455_i64)
+      mb = ::Godot::MethodBinds::XRHandModifier3D.mb_set_bone_update
       val_0 = bone_update.is_a?(Int) ? bone_update.to_i64 : bone_update.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_bone_update, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_bone_update : Void* = Pointer(Void).null
     def get_bone_update() : BoneUpdate
-      godot_bind(@@mb_get_bone_update, "XRHandModifier3D", "get_bone_update", 2873665691_i64)
-      godot_ptrcall_enum(@@mb_get_bone_update, @pointer, Pointer(Pointer(Void)).null, BoneUpdate)
+      mb = ::Godot::MethodBinds::XRHandModifier3D.mb_get_bone_update
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, BoneUpdate)
     end
     # Property `hand_tracker` getter
     def hand_tracker
@@ -9232,6 +15343,136 @@ module Godot
     # Property `bone_update` setter
     def bone_update=(val : Int | Enum)
       set_bone_update(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
+    end
+  end
+  module MethodBinds
+    module XRHandTracker
+      @@mb_set_has_tracking_data : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_has_tracking_data : Void*
+        addr = @@mb_set_has_tracking_data
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandTracker", "set_has_tracking_data", 2586408642_i64)
+        @@mb_set_has_tracking_data = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_has_tracking_data : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_has_tracking_data : Void*
+        addr = @@mb_get_has_tracking_data
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandTracker", "get_has_tracking_data", 36873697_i64)
+        @@mb_get_has_tracking_data = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_hand_tracking_source : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_hand_tracking_source : Void*
+        addr = @@mb_set_hand_tracking_source
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandTracker", "set_hand_tracking_source", 2958308861_i64)
+        @@mb_set_hand_tracking_source = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_hand_tracking_source : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_hand_tracking_source : Void*
+        addr = @@mb_get_hand_tracking_source
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandTracker", "get_hand_tracking_source", 2475045250_i64)
+        @@mb_get_hand_tracking_source = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_hand_joint_flags : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_hand_joint_flags : Void*
+        addr = @@mb_set_hand_joint_flags
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandTracker", "set_hand_joint_flags", 3028437365_i64)
+        @@mb_set_hand_joint_flags = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_hand_joint_flags : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_hand_joint_flags : Void*
+        addr = @@mb_get_hand_joint_flags
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandTracker", "get_hand_joint_flags", 1730972401_i64)
+        @@mb_get_hand_joint_flags = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_hand_joint_transform : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_hand_joint_transform : Void*
+        addr = @@mb_set_hand_joint_transform
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandTracker", "set_hand_joint_transform", 2529959613_i64)
+        @@mb_set_hand_joint_transform = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_hand_joint_transform : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_hand_joint_transform : Void*
+        addr = @@mb_get_hand_joint_transform
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandTracker", "get_hand_joint_transform", 1090840196_i64)
+        @@mb_get_hand_joint_transform = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_hand_joint_radius : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_hand_joint_radius : Void*
+        addr = @@mb_set_hand_joint_radius
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandTracker", "set_hand_joint_radius", 2723659615_i64)
+        @@mb_set_hand_joint_radius = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_hand_joint_radius : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_hand_joint_radius : Void*
+        addr = @@mb_get_hand_joint_radius
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandTracker", "get_hand_joint_radius", 3400025734_i64)
+        @@mb_get_hand_joint_radius = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_hand_joint_linear_velocity : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_hand_joint_linear_velocity : Void*
+        addr = @@mb_set_hand_joint_linear_velocity
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandTracker", "set_hand_joint_linear_velocity", 1978646737_i64)
+        @@mb_set_hand_joint_linear_velocity = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_hand_joint_linear_velocity : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_hand_joint_linear_velocity : Void*
+        addr = @@mb_get_hand_joint_linear_velocity
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandTracker", "get_hand_joint_linear_velocity", 547240792_i64)
+        @@mb_get_hand_joint_linear_velocity = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_hand_joint_angular_velocity : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_hand_joint_angular_velocity : Void*
+        addr = @@mb_set_hand_joint_angular_velocity
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandTracker", "set_hand_joint_angular_velocity", 1978646737_i64)
+        @@mb_set_hand_joint_angular_velocity = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_hand_joint_angular_velocity : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_hand_joint_angular_velocity : Void*
+        addr = @@mb_get_hand_joint_angular_velocity
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRHandTracker", "get_hand_joint_angular_velocity", 547240792_i64)
+        @@mb_get_hand_joint_angular_velocity = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class XRHandTracker < Godot::XRPositionalTracker
@@ -9282,125 +15523,111 @@ module Godot
       HandJointFlagLinearVelocityValid = 16_i64
       HandJointFlagAngularVelocityValid = 32_i64
     end
-    @@mb_set_has_tracking_data : Void* = Pointer(Void).null
     def set_has_tracking_data(has_data : Bool) : Void
-      godot_bind(@@mb_set_has_tracking_data, "XRHandTracker", "set_has_tracking_data", 2586408642_i64)
+      mb = ::Godot::MethodBinds::XRHandTracker.mb_set_has_tracking_data
       val_0 = has_data
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_has_tracking_data, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_has_tracking_data : Void* = Pointer(Void).null
     def get_has_tracking_data() : Bool
-      godot_bind(@@mb_get_has_tracking_data, "XRHandTracker", "get_has_tracking_data", 36873697_i64)
-      godot_ptrcall_bool(@@mb_get_has_tracking_data, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XRHandTracker.mb_get_has_tracking_data
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `get_has_tracking_data`
     def get_has_tracking_data?() : Bool
       get_has_tracking_data()
     end
-    @@mb_set_hand_tracking_source : Void* = Pointer(Void).null
     def set_hand_tracking_source(source : HandTrackingSource | Int) : Void
-      godot_bind(@@mb_set_hand_tracking_source, "XRHandTracker", "set_hand_tracking_source", 2958308861_i64)
+      mb = ::Godot::MethodBinds::XRHandTracker.mb_set_hand_tracking_source
       val_0 = source.is_a?(Int) ? source.to_i64 : source.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_hand_tracking_source, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_hand_tracking_source : Void* = Pointer(Void).null
     def get_hand_tracking_source() : HandTrackingSource
-      godot_bind(@@mb_get_hand_tracking_source, "XRHandTracker", "get_hand_tracking_source", 2475045250_i64)
-      godot_ptrcall_enum(@@mb_get_hand_tracking_source, @pointer, Pointer(Pointer(Void)).null, HandTrackingSource)
+      mb = ::Godot::MethodBinds::XRHandTracker.mb_get_hand_tracking_source
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, HandTrackingSource)
     end
-    @@mb_set_hand_joint_flags : Void* = Pointer(Void).null
     def set_hand_joint_flags(joint : HandJoint | Int, flags : HandJointFlags | Int) : Void
-      godot_bind(@@mb_set_hand_joint_flags, "XRHandTracker", "set_hand_joint_flags", 3028437365_i64)
+      mb = ::Godot::MethodBinds::XRHandTracker.mb_set_hand_joint_flags
       val_0 = joint.is_a?(Int) ? joint.to_i64 : joint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = flags.is_a?(Int) ? flags.to_i64 : flags.value.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_hand_joint_flags, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_hand_joint_flags : Void* = Pointer(Void).null
     def get_hand_joint_flags(joint : HandJoint | Int) : HandJointFlags
-      godot_bind(@@mb_get_hand_joint_flags, "XRHandTracker", "get_hand_joint_flags", 1730972401_i64)
+      mb = ::Godot::MethodBinds::XRHandTracker.mb_get_hand_joint_flags
       val_0 = joint.is_a?(Int) ? joint.to_i64 : joint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_get_hand_joint_flags, @pointer, args.to_unsafe.as(Void**), HandJointFlags)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), HandJointFlags)
     end
-    @@mb_set_hand_joint_transform : Void* = Pointer(Void).null
     def set_hand_joint_transform(joint : HandJoint | Int, transform : Transform3D) : Void
-      godot_bind(@@mb_set_hand_joint_transform, "XRHandTracker", "set_hand_joint_transform", 2529959613_i64)
+      mb = ::Godot::MethodBinds::XRHandTracker.mb_set_hand_joint_transform
       val_0 = joint.is_a?(Int) ? joint.to_i64 : joint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = transform
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_hand_joint_transform, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_hand_joint_transform : Void* = Pointer(Void).null
     def get_hand_joint_transform(joint : HandJoint | Int) : Transform3D
-      godot_bind(@@mb_get_hand_joint_transform, "XRHandTracker", "get_hand_joint_transform", 1090840196_i64)
+      mb = ::Godot::MethodBinds::XRHandTracker.mb_get_hand_joint_transform
       val_0 = joint.is_a?(Int) ? joint.to_i64 : joint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_val(@@mb_get_hand_joint_transform, @pointer, args.to_unsafe.as(Void**), Transform3D)
+      godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Transform3D)
     end
-    @@mb_set_hand_joint_radius : Void* = Pointer(Void).null
     def set_hand_joint_radius(joint : HandJoint | Int, radius : Float64) : Void
-      godot_bind(@@mb_set_hand_joint_radius, "XRHandTracker", "set_hand_joint_radius", 2723659615_i64)
+      mb = ::Godot::MethodBinds::XRHandTracker.mb_set_hand_joint_radius
       val_0 = joint.is_a?(Int) ? joint.to_i64 : joint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = radius.to_f64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_hand_joint_radius, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_hand_joint_radius : Void* = Pointer(Void).null
     def get_hand_joint_radius(joint : HandJoint | Int) : Float64
-      godot_bind(@@mb_get_hand_joint_radius, "XRHandTracker", "get_hand_joint_radius", 3400025734_i64)
+      mb = ::Godot::MethodBinds::XRHandTracker.mb_get_hand_joint_radius
       val_0 = joint.is_a?(Int) ? joint.to_i64 : joint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_float(@@mb_get_hand_joint_radius, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_float(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_set_hand_joint_linear_velocity : Void* = Pointer(Void).null
     def set_hand_joint_linear_velocity(joint : HandJoint | Int, linear_velocity : Vector3) : Void
-      godot_bind(@@mb_set_hand_joint_linear_velocity, "XRHandTracker", "set_hand_joint_linear_velocity", 1978646737_i64)
+      mb = ::Godot::MethodBinds::XRHandTracker.mb_set_hand_joint_linear_velocity
       val_0 = joint.is_a?(Int) ? joint.to_i64 : joint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = linear_velocity
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_hand_joint_linear_velocity, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_hand_joint_linear_velocity : Void* = Pointer(Void).null
     def get_hand_joint_linear_velocity(joint : HandJoint | Int) : Vector3
-      godot_bind(@@mb_get_hand_joint_linear_velocity, "XRHandTracker", "get_hand_joint_linear_velocity", 547240792_i64)
+      mb = ::Godot::MethodBinds::XRHandTracker.mb_get_hand_joint_linear_velocity
       val_0 = joint.is_a?(Int) ? joint.to_i64 : joint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_val(@@mb_get_hand_joint_linear_velocity, @pointer, args.to_unsafe.as(Void**), Vector3)
+      godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Vector3)
     end
-    @@mb_set_hand_joint_angular_velocity : Void* = Pointer(Void).null
     def set_hand_joint_angular_velocity(joint : HandJoint | Int, angular_velocity : Vector3) : Void
-      godot_bind(@@mb_set_hand_joint_angular_velocity, "XRHandTracker", "set_hand_joint_angular_velocity", 1978646737_i64)
+      mb = ::Godot::MethodBinds::XRHandTracker.mb_set_hand_joint_angular_velocity
       val_0 = joint.is_a?(Int) ? joint.to_i64 : joint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = angular_velocity
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_set_hand_joint_angular_velocity, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_hand_joint_angular_velocity : Void* = Pointer(Void).null
     def get_hand_joint_angular_velocity(joint : HandJoint | Int) : Vector3
-      godot_bind(@@mb_get_hand_joint_angular_velocity, "XRHandTracker", "get_hand_joint_angular_velocity", 547240792_i64)
+      mb = ::Godot::MethodBinds::XRHandTracker.mb_get_hand_joint_angular_velocity
       val_0 = joint.is_a?(Int) ? joint.to_i64 : joint.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_val(@@mb_get_hand_joint_angular_velocity, @pointer, args.to_unsafe.as(Void**), Vector3)
+      godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Vector3)
     end
     # Property `has_tracking_data` getter
     def has_tracking_data
@@ -9422,28 +15649,73 @@ module Godot
       set_hand_tracking_source(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module XRInterfaceExtension
+      @@mb_get_color_texture : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_color_texture : Void*
+        addr = @@mb_get_color_texture
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRInterfaceExtension", "get_color_texture", 529393457_i64)
+        @@mb_get_color_texture = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_depth_texture : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_depth_texture : Void*
+        addr = @@mb_get_depth_texture
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRInterfaceExtension", "get_depth_texture", 529393457_i64)
+        @@mb_get_depth_texture = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_velocity_texture : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_velocity_texture : Void*
+        addr = @@mb_get_velocity_texture
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRInterfaceExtension", "get_velocity_texture", 529393457_i64)
+        @@mb_get_velocity_texture = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_blit : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_blit : Void*
+        addr = @@mb_add_blit
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRInterfaceExtension", "add_blit", 258596971_i64)
+        @@mb_add_blit = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_render_target_texture : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_render_target_texture : Void*
+        addr = @@mb_get_render_target_texture
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRInterfaceExtension", "get_render_target_texture", 41030802_i64)
+        @@mb_get_render_target_texture = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class XRInterfaceExtension < Godot::XRInterface
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_get_color_texture : Void* = Pointer(Void).null
     def get_color_texture() : Int64
-      godot_bind(@@mb_get_color_texture, "XRInterfaceExtension", "get_color_texture", 529393457_i64)
-      godot_ptrcall_int(@@mb_get_color_texture, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XRInterfaceExtension.mb_get_color_texture
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_depth_texture : Void* = Pointer(Void).null
     def get_depth_texture() : Int64
-      godot_bind(@@mb_get_depth_texture, "XRInterfaceExtension", "get_depth_texture", 529393457_i64)
-      godot_ptrcall_int(@@mb_get_depth_texture, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XRInterfaceExtension.mb_get_depth_texture
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_get_velocity_texture : Void* = Pointer(Void).null
     def get_velocity_texture() : Int64
-      godot_bind(@@mb_get_velocity_texture, "XRInterfaceExtension", "get_velocity_texture", 529393457_i64)
-      godot_ptrcall_int(@@mb_get_velocity_texture, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XRInterfaceExtension.mb_get_velocity_texture
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_add_blit : Void* = Pointer(Void).null
     def add_blit(render_target : Int64, src_rect : Rect2, dst_rect : Rect2i, use_layer : Bool, layer : Int64, apply_lens_distortion : Bool, eye_center : Vector2, k1 : Float64, k2 : Float64, upscale : Float64, aspect_ratio : Float64) : Void
-      godot_bind(@@mb_add_blit, "XRInterfaceExtension", "add_blit", 258596971_i64)
+      mb = ::Godot::MethodBinds::XRInterfaceExtension.mb_add_blit
       val_0 = render_target
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = src_rect
@@ -9467,46 +15739,81 @@ module Godot
       val_10 = aspect_ratio.to_f64
       arg_10 = pointerof(val_10).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, arg_6, arg_7, arg_8, arg_9, arg_10]
-      godot_ptrcall_void(@@mb_add_blit, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_render_target_texture : Void* = Pointer(Void).null
     def get_render_target_texture(render_target : Int64) : Int64
-      godot_bind(@@mb_get_render_target_texture, "XRInterfaceExtension", "get_render_target_texture", 41030802_i64)
+      mb = ::Godot::MethodBinds::XRInterfaceExtension.mb_get_render_target_texture
       val_0 = render_target
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_int(@@mb_get_render_target_texture, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
+    end
+  end
+  module MethodBinds
+    module XROrigin3D
+      @@mb_set_world_scale : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_world_scale : Void*
+        addr = @@mb_set_world_scale
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XROrigin3D", "set_world_scale", 373806689_i64)
+        @@mb_set_world_scale = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_world_scale : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_world_scale : Void*
+        addr = @@mb_get_world_scale
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XROrigin3D", "get_world_scale", 1740695150_i64)
+        @@mb_get_world_scale = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_current : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_current : Void*
+        addr = @@mb_set_current
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XROrigin3D", "set_current", 2586408642_i64)
+        @@mb_set_current = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_current : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_current : Void*
+        addr = @@mb_is_current
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XROrigin3D", "is_current", 36873697_i64)
+        @@mb_is_current = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
     end
   end
   class XROrigin3D < Godot::Node3D
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_set_world_scale : Void* = Pointer(Void).null
     def set_world_scale(world_scale : Float64) : Void
-      godot_bind(@@mb_set_world_scale, "XROrigin3D", "set_world_scale", 373806689_i64)
+      mb = ::Godot::MethodBinds::XROrigin3D.mb_set_world_scale
       val_0 = world_scale.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_world_scale, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_world_scale : Void* = Pointer(Void).null
     def get_world_scale() : Float64
-      godot_bind(@@mb_get_world_scale, "XROrigin3D", "get_world_scale", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_world_scale, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XROrigin3D.mb_get_world_scale
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_current : Void* = Pointer(Void).null
     def set_current(enabled : Bool) : Void
-      godot_bind(@@mb_set_current, "XROrigin3D", "set_current", 2586408642_i64)
+      mb = ::Godot::MethodBinds::XROrigin3D.mb_set_current
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_current, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_is_current : Void* = Pointer(Void).null
     def is_current() : Bool
-      godot_bind(@@mb_is_current, "XROrigin3D", "is_current", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_current, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XROrigin3D.mb_is_current
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_current`
     def is_current?() : Bool
@@ -9533,6 +15840,127 @@ module Godot
       set_current(val)
     end
   end
+  module MethodBinds
+    module XRPose
+      @@mb_set_has_tracking_data : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_has_tracking_data : Void*
+        addr = @@mb_set_has_tracking_data
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRPose", "set_has_tracking_data", 2586408642_i64)
+        @@mb_set_has_tracking_data = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_has_tracking_data : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_has_tracking_data : Void*
+        addr = @@mb_get_has_tracking_data
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRPose", "get_has_tracking_data", 36873697_i64)
+        @@mb_get_has_tracking_data = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_name : Void*
+        addr = @@mb_set_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRPose", "set_name", 3304788590_i64)
+        @@mb_set_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_name : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_name : Void*
+        addr = @@mb_get_name
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRPose", "get_name", 2002593661_i64)
+        @@mb_get_name = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_transform : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_transform : Void*
+        addr = @@mb_set_transform
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRPose", "set_transform", 2952846383_i64)
+        @@mb_set_transform = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_transform : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_transform : Void*
+        addr = @@mb_get_transform
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRPose", "get_transform", 3229777777_i64)
+        @@mb_get_transform = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_adjusted_transform : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_adjusted_transform : Void*
+        addr = @@mb_get_adjusted_transform
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRPose", "get_adjusted_transform", 3229777777_i64)
+        @@mb_get_adjusted_transform = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_linear_velocity : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_linear_velocity : Void*
+        addr = @@mb_set_linear_velocity
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRPose", "set_linear_velocity", 3460891852_i64)
+        @@mb_set_linear_velocity = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_linear_velocity : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_linear_velocity : Void*
+        addr = @@mb_get_linear_velocity
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRPose", "get_linear_velocity", 3360562783_i64)
+        @@mb_get_linear_velocity = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_angular_velocity : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_angular_velocity : Void*
+        addr = @@mb_set_angular_velocity
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRPose", "set_angular_velocity", 3460891852_i64)
+        @@mb_set_angular_velocity = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_angular_velocity : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_angular_velocity : Void*
+        addr = @@mb_get_angular_velocity
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRPose", "get_angular_velocity", 3360562783_i64)
+        @@mb_get_angular_velocity = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_tracking_confidence : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_tracking_confidence : Void*
+        addr = @@mb_set_tracking_confidence
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRPose", "set_tracking_confidence", 4171656666_i64)
+        @@mb_set_tracking_confidence = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_tracking_confidence : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_tracking_confidence : Void*
+        addr = @@mb_get_tracking_confidence
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRPose", "get_tracking_confidence", 2064923680_i64)
+        @@mb_get_tracking_confidence = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class XRPose < Godot::RefCounted
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -9542,94 +15970,80 @@ module Godot
       XrTrackingConfidenceLow = 1_i64
       XrTrackingConfidenceHigh = 2_i64
     end
-    @@mb_set_has_tracking_data : Void* = Pointer(Void).null
     def set_has_tracking_data(has_tracking_data : Bool) : Void
-      godot_bind(@@mb_set_has_tracking_data, "XRPose", "set_has_tracking_data", 2586408642_i64)
+      mb = ::Godot::MethodBinds::XRPose.mb_set_has_tracking_data
       val_0 = has_tracking_data
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_has_tracking_data, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_has_tracking_data : Void* = Pointer(Void).null
     def get_has_tracking_data() : Bool
-      godot_bind(@@mb_get_has_tracking_data, "XRPose", "get_has_tracking_data", 36873697_i64)
-      godot_ptrcall_bool(@@mb_get_has_tracking_data, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XRPose.mb_get_has_tracking_data
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `get_has_tracking_data`
     def get_has_tracking_data?() : Bool
       get_has_tracking_data()
     end
-    @@mb_set_name : Void* = Pointer(Void).null
     def set_name(name : String) : Void
-      godot_bind(@@mb_set_name, "XRPose", "set_name", 3304788590_i64)
+      mb = ::Godot::MethodBinds::XRPose.mb_set_name
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_name, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string_name(sn_0)
     end
-    @@mb_get_name : Void* = Pointer(Void).null
     def get_name() : String
-      godot_bind(@@mb_get_name, "XRPose", "get_name", 2002593661_i64)
       godot_call_str("get_name")
     end
-    @@mb_set_transform : Void* = Pointer(Void).null
     def set_transform(transform : Transform3D) : Void
-      godot_bind(@@mb_set_transform, "XRPose", "set_transform", 2952846383_i64)
+      mb = ::Godot::MethodBinds::XRPose.mb_set_transform
       val_0 = transform
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_transform, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_transform : Void* = Pointer(Void).null
     def get_transform() : Transform3D
-      godot_bind(@@mb_get_transform, "XRPose", "get_transform", 3229777777_i64)
-      godot_ptrcall_val(@@mb_get_transform, @pointer, Pointer(Pointer(Void)).null, Transform3D)
+      mb = ::Godot::MethodBinds::XRPose.mb_get_transform
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Transform3D)
     end
-    @@mb_get_adjusted_transform : Void* = Pointer(Void).null
     def get_adjusted_transform() : Transform3D
-      godot_bind(@@mb_get_adjusted_transform, "XRPose", "get_adjusted_transform", 3229777777_i64)
-      godot_ptrcall_val(@@mb_get_adjusted_transform, @pointer, Pointer(Pointer(Void)).null, Transform3D)
+      mb = ::Godot::MethodBinds::XRPose.mb_get_adjusted_transform
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Transform3D)
     end
-    @@mb_set_linear_velocity : Void* = Pointer(Void).null
     def set_linear_velocity(velocity : Vector3) : Void
-      godot_bind(@@mb_set_linear_velocity, "XRPose", "set_linear_velocity", 3460891852_i64)
+      mb = ::Godot::MethodBinds::XRPose.mb_set_linear_velocity
       val_0 = velocity
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_linear_velocity, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_linear_velocity : Void* = Pointer(Void).null
     def get_linear_velocity() : Vector3
-      godot_bind(@@mb_get_linear_velocity, "XRPose", "get_linear_velocity", 3360562783_i64)
-      godot_ptrcall_val(@@mb_get_linear_velocity, @pointer, Pointer(Pointer(Void)).null, Vector3)
+      mb = ::Godot::MethodBinds::XRPose.mb_get_linear_velocity
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector3)
     end
-    @@mb_set_angular_velocity : Void* = Pointer(Void).null
     def set_angular_velocity(velocity : Vector3) : Void
-      godot_bind(@@mb_set_angular_velocity, "XRPose", "set_angular_velocity", 3460891852_i64)
+      mb = ::Godot::MethodBinds::XRPose.mb_set_angular_velocity
       val_0 = velocity
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_angular_velocity, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_angular_velocity : Void* = Pointer(Void).null
     def get_angular_velocity() : Vector3
-      godot_bind(@@mb_get_angular_velocity, "XRPose", "get_angular_velocity", 3360562783_i64)
-      godot_ptrcall_val(@@mb_get_angular_velocity, @pointer, Pointer(Pointer(Void)).null, Vector3)
+      mb = ::Godot::MethodBinds::XRPose.mb_get_angular_velocity
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector3)
     end
-    @@mb_set_tracking_confidence : Void* = Pointer(Void).null
     def set_tracking_confidence(tracking_confidence : TrackingConfidence | Int) : Void
-      godot_bind(@@mb_set_tracking_confidence, "XRPose", "set_tracking_confidence", 4171656666_i64)
+      mb = ::Godot::MethodBinds::XRPose.mb_set_tracking_confidence
       val_0 = tracking_confidence.is_a?(Int) ? tracking_confidence.to_i64 : tracking_confidence.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_tracking_confidence, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_tracking_confidence : Void* = Pointer(Void).null
     def get_tracking_confidence() : TrackingConfidence
-      godot_bind(@@mb_get_tracking_confidence, "XRPose", "get_tracking_confidence", 2064923680_i64)
-      godot_ptrcall_enum(@@mb_get_tracking_confidence, @pointer, Pointer(Pointer(Void)).null, TrackingConfidence)
+      mb = ::Godot::MethodBinds::XRPose.mb_get_tracking_confidence
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, TrackingConfidence)
     end
     # Property `has_tracking_data` getter
     def has_tracking_data
@@ -9683,6 +16097,226 @@ module Godot
       set_tracking_confidence(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module XRServer
+      @@mb_get_world_scale : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_world_scale : Void*
+        addr = @@mb_get_world_scale
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "get_world_scale", 1740695150_i64)
+        @@mb_get_world_scale = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_world_scale : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_world_scale : Void*
+        addr = @@mb_set_world_scale
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "set_world_scale", 373806689_i64)
+        @@mb_set_world_scale = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_world_origin : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_world_origin : Void*
+        addr = @@mb_get_world_origin
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "get_world_origin", 3229777777_i64)
+        @@mb_get_world_origin = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_world_origin : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_world_origin : Void*
+        addr = @@mb_set_world_origin
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "set_world_origin", 2952846383_i64)
+        @@mb_set_world_origin = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_reference_frame : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_reference_frame : Void*
+        addr = @@mb_get_reference_frame
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "get_reference_frame", 3229777777_i64)
+        @@mb_get_reference_frame = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_clear_reference_frame : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_clear_reference_frame : Void*
+        addr = @@mb_clear_reference_frame
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "clear_reference_frame", 3218959716_i64)
+        @@mb_clear_reference_frame = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_center_on_hmd : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_center_on_hmd : Void*
+        addr = @@mb_center_on_hmd
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "center_on_hmd", 1450904707_i64)
+        @@mb_center_on_hmd = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_hmd_transform : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_hmd_transform : Void*
+        addr = @@mb_get_hmd_transform
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "get_hmd_transform", 4183770049_i64)
+        @@mb_get_hmd_transform = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_camera_locked_to_origin : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_camera_locked_to_origin : Void*
+        addr = @@mb_set_camera_locked_to_origin
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "set_camera_locked_to_origin", 2586408642_i64)
+        @@mb_set_camera_locked_to_origin = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_is_camera_locked_to_origin : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_is_camera_locked_to_origin : Void*
+        addr = @@mb_is_camera_locked_to_origin
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "is_camera_locked_to_origin", 36873697_i64)
+        @@mb_is_camera_locked_to_origin = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_interface : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_interface : Void*
+        addr = @@mb_add_interface
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "add_interface", 1898711491_i64)
+        @@mb_add_interface = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_interface_count : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_interface_count : Void*
+        addr = @@mb_get_interface_count
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "get_interface_count", 3905245786_i64)
+        @@mb_get_interface_count = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_remove_interface : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_remove_interface : Void*
+        addr = @@mb_remove_interface
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "remove_interface", 1898711491_i64)
+        @@mb_remove_interface = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_interface : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_interface : Void*
+        addr = @@mb_get_interface
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "get_interface", 4237347919_i64)
+        @@mb_get_interface = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_interfaces : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_interfaces : Void*
+        addr = @@mb_get_interfaces
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "get_interfaces", 3995934104_i64)
+        @@mb_get_interfaces = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_find_interface : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_find_interface : Void*
+        addr = @@mb_find_interface
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "find_interface", 1395192955_i64)
+        @@mb_find_interface = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_tracker : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_tracker : Void*
+        addr = @@mb_add_tracker
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "add_tracker", 684804553_i64)
+        @@mb_add_tracker = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_remove_tracker : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_remove_tracker : Void*
+        addr = @@mb_remove_tracker
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "remove_tracker", 684804553_i64)
+        @@mb_remove_tracker = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_trackers : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_trackers : Void*
+        addr = @@mb_get_trackers
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "get_trackers", 3554694381_i64)
+        @@mb_get_trackers = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_tracker : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_tracker : Void*
+        addr = @@mb_get_tracker
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "get_tracker", 147382240_i64)
+        @@mb_get_tracker = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_camera_projections : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_camera_projections : Void*
+        addr = @@mb_get_camera_projections
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "get_camera_projections", 2969235509_i64)
+        @@mb_get_camera_projections = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_camera_offsets : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_camera_offsets : Void*
+        addr = @@mb_get_camera_offsets
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "get_camera_offsets", 689397652_i64)
+        @@mb_get_camera_offsets = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_primary_interface : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_primary_interface : Void*
+        addr = @@mb_get_primary_interface
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "get_primary_interface", 2143545064_i64)
+        @@mb_get_primary_interface = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_primary_interface : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_primary_interface : Void*
+        addr = @@mb_set_primary_interface
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRServer", "set_primary_interface", 1898711491_i64)
+        @@mb_set_primary_interface = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class XRServer < Godot::Object
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -9705,105 +16339,95 @@ module Godot
       ResetButKeepTilt = 1_i64
       DontResetRotation = 2_i64
     end
-    @@mb_get_world_scale : Void* = Pointer(Void).null
     def get_world_scale() : Float64
-      godot_bind(@@mb_get_world_scale, "XRServer", "get_world_scale", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_world_scale, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XRServer.mb_get_world_scale
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Class-level singleton delegator for `get_world_scale`
     def self.get_world_scale() : Float64
       instance.get_world_scale()
     end
-    @@mb_set_world_scale : Void* = Pointer(Void).null
     def set_world_scale(scale : Float64) : Void
-      godot_bind(@@mb_set_world_scale, "XRServer", "set_world_scale", 373806689_i64)
+      mb = ::Godot::MethodBinds::XRServer.mb_set_world_scale
       val_0 = scale.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_world_scale, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Class-level singleton delegator for `set_world_scale`
     def self.set_world_scale(scale : Float64) : Void
       instance.set_world_scale(scale)
     end
-    @@mb_get_world_origin : Void* = Pointer(Void).null
     def get_world_origin() : Transform3D
-      godot_bind(@@mb_get_world_origin, "XRServer", "get_world_origin", 3229777777_i64)
-      godot_ptrcall_val(@@mb_get_world_origin, @pointer, Pointer(Pointer(Void)).null, Transform3D)
+      mb = ::Godot::MethodBinds::XRServer.mb_get_world_origin
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Transform3D)
     end
     # Class-level singleton delegator for `get_world_origin`
     def self.get_world_origin() : Transform3D
       instance.get_world_origin()
     end
-    @@mb_set_world_origin : Void* = Pointer(Void).null
     def set_world_origin(world_origin : Transform3D) : Void
-      godot_bind(@@mb_set_world_origin, "XRServer", "set_world_origin", 2952846383_i64)
+      mb = ::Godot::MethodBinds::XRServer.mb_set_world_origin
       val_0 = world_origin
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_world_origin, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Class-level singleton delegator for `set_world_origin`
     def self.set_world_origin(world_origin : Transform3D) : Void
       instance.set_world_origin(world_origin)
     end
-    @@mb_get_reference_frame : Void* = Pointer(Void).null
     def get_reference_frame() : Transform3D
-      godot_bind(@@mb_get_reference_frame, "XRServer", "get_reference_frame", 3229777777_i64)
-      godot_ptrcall_val(@@mb_get_reference_frame, @pointer, Pointer(Pointer(Void)).null, Transform3D)
+      mb = ::Godot::MethodBinds::XRServer.mb_get_reference_frame
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Transform3D)
     end
     # Class-level singleton delegator for `get_reference_frame`
     def self.get_reference_frame() : Transform3D
       instance.get_reference_frame()
     end
-    @@mb_clear_reference_frame : Void* = Pointer(Void).null
     def clear_reference_frame() : Void
-      godot_bind(@@mb_clear_reference_frame, "XRServer", "clear_reference_frame", 3218959716_i64)
-      godot_ptrcall_void(@@mb_clear_reference_frame, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XRServer.mb_clear_reference_frame
+      godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Class-level singleton delegator for `clear_reference_frame`
     def self.clear_reference_frame() : Void
       instance.clear_reference_frame()
     end
-    @@mb_center_on_hmd : Void* = Pointer(Void).null
     def center_on_hmd(rotation_mode : RotationMode | Int, keep_height : Bool) : Void
-      godot_bind(@@mb_center_on_hmd, "XRServer", "center_on_hmd", 1450904707_i64)
+      mb = ::Godot::MethodBinds::XRServer.mb_center_on_hmd
       val_0 = rotation_mode.is_a?(Int) ? rotation_mode.to_i64 : rotation_mode.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = keep_height
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_void(@@mb_center_on_hmd, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Class-level singleton delegator for `center_on_hmd`
     def self.center_on_hmd(rotation_mode : RotationMode | Int, keep_height : Bool) : Void
       instance.center_on_hmd(rotation_mode, keep_height)
     end
-    @@mb_get_hmd_transform : Void* = Pointer(Void).null
     def get_hmd_transform() : Transform3D
-      godot_bind(@@mb_get_hmd_transform, "XRServer", "get_hmd_transform", 4183770049_i64)
-      godot_ptrcall_val(@@mb_get_hmd_transform, @pointer, Pointer(Pointer(Void)).null, Transform3D)
+      mb = ::Godot::MethodBinds::XRServer.mb_get_hmd_transform
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Transform3D)
     end
     # Class-level singleton delegator for `get_hmd_transform`
     def self.get_hmd_transform() : Transform3D
       instance.get_hmd_transform()
     end
-    @@mb_set_camera_locked_to_origin : Void* = Pointer(Void).null
     def set_camera_locked_to_origin(enabled : Bool) : Void
-      godot_bind(@@mb_set_camera_locked_to_origin, "XRServer", "set_camera_locked_to_origin", 2586408642_i64)
+      mb = ::Godot::MethodBinds::XRServer.mb_set_camera_locked_to_origin
       val_0 = enabled
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_camera_locked_to_origin, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Class-level singleton delegator for `set_camera_locked_to_origin`
     def self.set_camera_locked_to_origin(enabled : Bool) : Void
       instance.set_camera_locked_to_origin(enabled)
     end
-    @@mb_is_camera_locked_to_origin : Void* = Pointer(Void).null
     def is_camera_locked_to_origin() : Bool
-      godot_bind(@@mb_is_camera_locked_to_origin, "XRServer", "is_camera_locked_to_origin", 36873697_i64)
-      godot_ptrcall_bool(@@mb_is_camera_locked_to_origin, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XRServer.mb_is_camera_locked_to_origin
+      godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Class-level singleton delegator for `is_camera_locked_to_origin`
     def self.is_camera_locked_to_origin() : Bool
@@ -9825,69 +16449,63 @@ module Godot
     def self.camera_locked_to_origin?() : Bool
       instance.camera_locked_to_origin?()
     end
-    @@mb_add_interface : Void* = Pointer(Void).null
     def add_interface(interface : XRInterface?) : Void
-      godot_bind(@@mb_add_interface, "XRServer", "add_interface", 1898711491_i64)
+      mb = ::Godot::MethodBinds::XRServer.mb_add_interface
       arg_ptr_0 = interface ? interface.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_add_interface, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Class-level singleton delegator for `add_interface`
     def self.add_interface(interface : XRInterface?) : Void
       instance.add_interface(interface)
     end
-    @@mb_get_interface_count : Void* = Pointer(Void).null
     def get_interface_count() : Int64
-      godot_bind(@@mb_get_interface_count, "XRServer", "get_interface_count", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_interface_count, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XRServer.mb_get_interface_count
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Class-level singleton delegator for `get_interface_count`
     def self.get_interface_count() : Int64
       instance.get_interface_count()
     end
-    @@mb_remove_interface : Void* = Pointer(Void).null
     def remove_interface(interface : XRInterface?) : Void
-      godot_bind(@@mb_remove_interface, "XRServer", "remove_interface", 1898711491_i64)
+      mb = ::Godot::MethodBinds::XRServer.mb_remove_interface
       arg_ptr_0 = interface ? interface.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_remove_interface, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Class-level singleton delegator for `remove_interface`
     def self.remove_interface(interface : XRInterface?) : Void
       instance.remove_interface(interface)
     end
-    @@mb_get_interface : Void* = Pointer(Void).null
     def get_interface(idx : Int64) : XRInterface
-      godot_bind(@@mb_get_interface, "XRServer", "get_interface", 4237347919_i64)
+      mb = ::Godot::MethodBinds::XRServer.mb_get_interface
       val_0 = idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_obj(@@mb_get_interface, @pointer, args.to_unsafe.as(Void**), XRInterface)
+      godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), XRInterface)
     end
     # Class-level singleton delegator for `get_interface`
     def self.get_interface(idx : Int64) : XRInterface
       instance.get_interface(idx)
     end
-    @@mb_get_interfaces : Void* = Pointer(Void).null
-    def get_interfaces() : Pointer(Void)
-      godot_bind(@@mb_get_interfaces, "XRServer", "get_interfaces", 3995934104_i64)
-      ret_ptr = Pointer(Void).null
-      godot_ptrcall(@@mb_get_interfaces, @pointer, Pointer(Pointer(Void)).null, pointerof(ret_ptr).as(Void*))
-      ret_ptr
+    def get_interfaces() : Godot::GodotArray(Godot::Dictionary)
+      mb = ::Godot::MethodBinds::XRServer.mb_get_interfaces
+      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Dictionary, destroy: true)
     end
     # Class-level singleton delegator for `get_interfaces`
-    def self.get_interfaces() : Pointer(Void)
+    def self.get_interfaces() : Godot::GodotArray(Godot::Dictionary)
       instance.get_interfaces()
     end
-    @@mb_find_interface : Void* = Pointer(Void).null
     def find_interface(name : String) : XRInterface
-      godot_bind(@@mb_find_interface, "XRServer", "find_interface", 1395192955_i64)
+      mb = ::Godot::MethodBinds::XRServer.mb_find_interface
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_obj(@@mb_find_interface, @pointer, args.to_unsafe.as(Void**), XRInterface)
+      godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), XRInterface)
     ensure
       Bridge.free_string(str_0)
     end
@@ -9895,51 +16513,47 @@ module Godot
     def self.find_interface(name : String) : XRInterface
       instance.find_interface(name)
     end
-    @@mb_add_tracker : Void* = Pointer(Void).null
     def add_tracker(tracker : XRTracker?) : Void
-      godot_bind(@@mb_add_tracker, "XRServer", "add_tracker", 684804553_i64)
+      mb = ::Godot::MethodBinds::XRServer.mb_add_tracker
       arg_ptr_0 = tracker ? tracker.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_add_tracker, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Class-level singleton delegator for `add_tracker`
     def self.add_tracker(tracker : XRTracker?) : Void
       instance.add_tracker(tracker)
     end
-    @@mb_remove_tracker : Void* = Pointer(Void).null
     def remove_tracker(tracker : XRTracker?) : Void
-      godot_bind(@@mb_remove_tracker, "XRServer", "remove_tracker", 684804553_i64)
+      mb = ::Godot::MethodBinds::XRServer.mb_remove_tracker
       arg_ptr_0 = tracker ? tracker.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_remove_tracker, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Class-level singleton delegator for `remove_tracker`
     def self.remove_tracker(tracker : XRTracker?) : Void
       instance.remove_tracker(tracker)
     end
-    @@mb_get_trackers : Void* = Pointer(Void).null
-    def get_trackers(tracker_types : Int64) : Pointer(Void)
-      godot_bind(@@mb_get_trackers, "XRServer", "get_trackers", 3554694381_i64)
+    def get_trackers(tracker_types : Int64) : Godot::Dictionary
+      mb = ::Godot::MethodBinds::XRServer.mb_get_trackers
       val_0 = tracker_types.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      ret_ptr = Pointer(Void).null
-      godot_ptrcall(@@mb_get_trackers, @pointer, args.to_unsafe.as(Void**), pointerof(ret_ptr).as(Void*))
-      ret_ptr
+      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_godot_dictionary(ret_buf.to_unsafe.as(Void*), destroy: true)
     end
     # Class-level singleton delegator for `get_trackers`
-    def self.get_trackers(tracker_types : Int64) : Pointer(Void)
+    def self.get_trackers(tracker_types : Int64) : Godot::Dictionary
       instance.get_trackers(tracker_types)
     end
-    @@mb_get_tracker : Void* = Pointer(Void).null
     def get_tracker(tracker_name : String) : XRTracker
-      godot_bind(@@mb_get_tracker, "XRServer", "get_tracker", 147382240_i64)
+      mb = ::Godot::MethodBinds::XRServer.mb_get_tracker
       sn_0 = Bridge.make_string_name(tracker_name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      godot_ptrcall_obj(@@mb_get_tracker, @pointer, args.to_unsafe.as(Void**), XRTracker)
+      godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), XRTracker)
     ensure
       Bridge.free_string_name(sn_0)
     end
@@ -9947,9 +16561,8 @@ module Godot
     def self.get_tracker(tracker_name : String) : XRTracker
       instance.get_tracker(tracker_name)
     end
-    @@mb_get_camera_projections : Void* = Pointer(Void).null
-    def get_camera_projections(tracker_name : String, aspect : Float64, near : Float64, far : Float64) : Pointer(Void)
-      godot_bind(@@mb_get_camera_projections, "XRServer", "get_camera_projections", 2969235509_i64)
+    def get_camera_projections(tracker_name : String, aspect : Float64, near : Float64, far : Float64) : Godot::GodotArray(Godot::Projection)
+      mb = ::Godot::MethodBinds::XRServer.mb_get_camera_projections
       sn_0 = Bridge.make_string_name(tracker_name)
       arg_0 = sn_0
       val_1 = aspect.to_f64
@@ -9959,48 +16572,45 @@ module Godot
       val_3 = far.to_f64
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
-      ret_ptr = Pointer(Void).null
-      godot_ptrcall(@@mb_get_camera_projections, @pointer, args.to_unsafe.as(Void**), pointerof(ret_ptr).as(Void*))
-      ret_ptr
+      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Projection, destroy: true)
     ensure
       Bridge.free_string_name(sn_0)
     end
     # Class-level singleton delegator for `get_camera_projections`
-    def self.get_camera_projections(tracker_name : String, aspect : Float64, near : Float64, far : Float64) : Pointer(Void)
+    def self.get_camera_projections(tracker_name : String, aspect : Float64, near : Float64, far : Float64) : Godot::GodotArray(Godot::Projection)
       instance.get_camera_projections(tracker_name, aspect, near, far)
     end
-    @@mb_get_camera_offsets : Void* = Pointer(Void).null
-    def get_camera_offsets(tracker_name : String) : Pointer(Void)
-      godot_bind(@@mb_get_camera_offsets, "XRServer", "get_camera_offsets", 689397652_i64)
+    def get_camera_offsets(tracker_name : String) : Godot::GodotArray(Godot::Transform3D)
+      mb = ::Godot::MethodBinds::XRServer.mb_get_camera_offsets
       sn_0 = Bridge.make_string_name(tracker_name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
-      ret_ptr = Pointer(Void).null
-      godot_ptrcall(@@mb_get_camera_offsets, @pointer, args.to_unsafe.as(Void**), pointerof(ret_ptr).as(Void*))
-      ret_ptr
+      ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Transform3D, destroy: true)
     ensure
       Bridge.free_string_name(sn_0)
     end
     # Class-level singleton delegator for `get_camera_offsets`
-    def self.get_camera_offsets(tracker_name : String) : Pointer(Void)
+    def self.get_camera_offsets(tracker_name : String) : Godot::GodotArray(Godot::Transform3D)
       instance.get_camera_offsets(tracker_name)
     end
-    @@mb_get_primary_interface : Void* = Pointer(Void).null
     def get_primary_interface() : XRInterface
-      godot_bind(@@mb_get_primary_interface, "XRServer", "get_primary_interface", 2143545064_i64)
-      godot_ptrcall_obj(@@mb_get_primary_interface, @pointer, Pointer(Pointer(Void)).null, XRInterface)
+      mb = ::Godot::MethodBinds::XRServer.mb_get_primary_interface
+      godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, XRInterface)
     end
     # Class-level singleton delegator for `get_primary_interface`
     def self.get_primary_interface() : XRInterface
       instance.get_primary_interface()
     end
-    @@mb_set_primary_interface : Void* = Pointer(Void).null
     def set_primary_interface(interface : XRInterface?) : Void
-      godot_bind(@@mb_set_primary_interface, "XRServer", "set_primary_interface", 1898711491_i64)
+      mb = ::Godot::MethodBinds::XRServer.mb_set_primary_interface
       arg_ptr_0 = interface ? interface.pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_primary_interface, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     # Class-level singleton delegator for `set_primary_interface`
     def self.set_primary_interface(interface : XRInterface?) : Void
@@ -10070,58 +16680,120 @@ module Godot
     godot_signal tracker_removed, String, Int64
     godot_signal world_origin_changed
   end
+  module MethodBinds
+    module XRVRS
+      @@mb_get_vrs_min_radius : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_vrs_min_radius : Void*
+        addr = @@mb_get_vrs_min_radius
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRVRS", "get_vrs_min_radius", 1740695150_i64)
+        @@mb_get_vrs_min_radius = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_vrs_min_radius : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_vrs_min_radius : Void*
+        addr = @@mb_set_vrs_min_radius
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRVRS", "set_vrs_min_radius", 373806689_i64)
+        @@mb_set_vrs_min_radius = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_vrs_strength : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_vrs_strength : Void*
+        addr = @@mb_get_vrs_strength
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRVRS", "get_vrs_strength", 1740695150_i64)
+        @@mb_get_vrs_strength = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_vrs_strength : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_vrs_strength : Void*
+        addr = @@mb_set_vrs_strength
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRVRS", "set_vrs_strength", 373806689_i64)
+        @@mb_set_vrs_strength = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_vrs_render_region : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_vrs_render_region : Void*
+        addr = @@mb_get_vrs_render_region
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRVRS", "get_vrs_render_region", 410525958_i64)
+        @@mb_get_vrs_render_region = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_vrs_render_region : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_vrs_render_region : Void*
+        addr = @@mb_set_vrs_render_region
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRVRS", "set_vrs_render_region", 1763793166_i64)
+        @@mb_set_vrs_render_region = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_make_vrs_texture : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_make_vrs_texture : Void*
+        addr = @@mb_make_vrs_texture
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("XRVRS", "make_vrs_texture", 3647044786_i64)
+        @@mb_make_vrs_texture = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class XRVRS < Godot::Object
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_get_vrs_min_radius : Void* = Pointer(Void).null
     def get_vrs_min_radius() : Float64
-      godot_bind(@@mb_get_vrs_min_radius, "XRVRS", "get_vrs_min_radius", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_vrs_min_radius, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XRVRS.mb_get_vrs_min_radius
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_vrs_min_radius : Void* = Pointer(Void).null
     def set_vrs_min_radius(radius : Float64) : Void
-      godot_bind(@@mb_set_vrs_min_radius, "XRVRS", "set_vrs_min_radius", 373806689_i64)
+      mb = ::Godot::MethodBinds::XRVRS.mb_set_vrs_min_radius
       val_0 = radius.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_vrs_min_radius, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_vrs_strength : Void* = Pointer(Void).null
     def get_vrs_strength() : Float64
-      godot_bind(@@mb_get_vrs_strength, "XRVRS", "get_vrs_strength", 1740695150_i64)
-      godot_ptrcall_float(@@mb_get_vrs_strength, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::XRVRS.mb_get_vrs_strength
+      godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_set_vrs_strength : Void* = Pointer(Void).null
     def set_vrs_strength(strength : Float64) : Void
-      godot_bind(@@mb_set_vrs_strength, "XRVRS", "set_vrs_strength", 373806689_i64)
+      mb = ::Godot::MethodBinds::XRVRS.mb_set_vrs_strength
       val_0 = strength.to_f64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_vrs_strength, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_vrs_render_region : Void* = Pointer(Void).null
     def get_vrs_render_region() : Rect2i
-      godot_bind(@@mb_get_vrs_render_region, "XRVRS", "get_vrs_render_region", 410525958_i64)
-      godot_ptrcall_val(@@mb_get_vrs_render_region, @pointer, Pointer(Pointer(Void)).null, Rect2i)
+      mb = ::Godot::MethodBinds::XRVRS.mb_get_vrs_render_region
+      godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Rect2i)
     end
-    @@mb_set_vrs_render_region : Void* = Pointer(Void).null
     def set_vrs_render_region(render_region : Rect2i) : Void
-      godot_bind(@@mb_set_vrs_render_region, "XRVRS", "set_vrs_render_region", 1763793166_i64)
+      mb = ::Godot::MethodBinds::XRVRS.mb_set_vrs_render_region
       val_0 = render_region
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_vrs_render_region, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_make_vrs_texture : Void* = Pointer(Void).null
-    def make_vrs_texture(target_size : Vector2, eye_foci : Pointer(Void)) : Int64
-      godot_bind(@@mb_make_vrs_texture, "XRVRS", "make_vrs_texture", 3647044786_i64)
+    def make_vrs_texture(target_size : Vector2, eye_foci : Godot::PackedVector2Array | ::Array(Godot::Vector2)) : Int64
+      mb = ::Godot::MethodBinds::XRVRS.mb_make_vrs_texture
       val_0 = target_size
       arg_0 = pointerof(val_0).as(Void*)
-      val_1 = eye_foci
-      arg_1 = pointerof(val_1).as(Void*)
+      pba_1 = Bridge.make_packed_array(35, eye_foci)
+      arg_1 = pba_1
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_int(@@mb_make_vrs_texture, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
+    ensure
+      Bridge.free_godot_container(35, pba_1)
     end
     # Property `vrs_min_radius` getter
     def vrs_min_radius
@@ -10148,6 +16820,82 @@ module Godot
       set_vrs_render_region(val)
     end
   end
+  module MethodBinds
+    module ZIPPacker
+      @@mb_open : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_open : Void*
+        addr = @@mb_open
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ZIPPacker", "open", 1936816515_i64)
+        @@mb_open = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_set_compression_level : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_set_compression_level : Void*
+        addr = @@mb_set_compression_level
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ZIPPacker", "set_compression_level", 1286410249_i64)
+        @@mb_set_compression_level = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_compression_level : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_compression_level : Void*
+        addr = @@mb_get_compression_level
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ZIPPacker", "get_compression_level", 3905245786_i64)
+        @@mb_get_compression_level = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_add_directory : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_add_directory : Void*
+        addr = @@mb_add_directory
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ZIPPacker", "add_directory", 934773537_i64)
+        @@mb_add_directory = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_start_file : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_start_file : Void*
+        addr = @@mb_start_file
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ZIPPacker", "start_file", 4260848715_i64)
+        @@mb_start_file = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_write_file : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_write_file : Void*
+        addr = @@mb_write_file
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ZIPPacker", "write_file", 680677267_i64)
+        @@mb_write_file = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_close_file : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_close_file : Void*
+        addr = @@mb_close_file
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ZIPPacker", "close_file", 166280745_i64)
+        @@mb_close_file = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_close : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_close : Void*
+        addr = @@mb_close
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ZIPPacker", "close", 166280745_i64)
+        @@mb_close = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class ZIPPacker < Godot::RefCounted
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
@@ -10163,34 +16911,30 @@ module Godot
       CompressionFast = 1_i64
       CompressionBest = 9_i64
     end
-    @@mb_open : Void* = Pointer(Void).null
     def open(path : String, append : ZipAppend | Int = 0) : Godot::Error
-      godot_bind(@@mb_open, "ZIPPacker", "open", 1936816515_i64)
+      mb = ::Godot::MethodBinds::ZIPPacker.mb_open
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       val_1 = append.is_a?(Int) ? append.to_i64 : append.value.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_enum(@@mb_open, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_set_compression_level : Void* = Pointer(Void).null
     def set_compression_level(compression_level : Int64) : Void
-      godot_bind(@@mb_set_compression_level, "ZIPPacker", "set_compression_level", 1286410249_i64)
+      mb = ::Godot::MethodBinds::ZIPPacker.mb_set_compression_level
       val_0 = compression_level.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
-      godot_ptrcall_void(@@mb_set_compression_level, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
-    @@mb_get_compression_level : Void* = Pointer(Void).null
     def get_compression_level() : Int64
-      godot_bind(@@mb_get_compression_level, "ZIPPacker", "get_compression_level", 3905245786_i64)
-      godot_ptrcall_int(@@mb_get_compression_level, @pointer, Pointer(Pointer(Void)).null)
+      mb = ::Godot::MethodBinds::ZIPPacker.mb_get_compression_level
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
-    @@mb_add_directory : Void* = Pointer(Void).null
     def add_directory(path : String, permissions : Godot::FileAccess::UnixPermissionFlags | Int = 493, modified_time : Int64 = 0_i64) : Godot::Error
-      godot_bind(@@mb_add_directory, "ZIPPacker", "add_directory", 934773537_i64)
+      mb = ::Godot::MethodBinds::ZIPPacker.mb_add_directory
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       val_1 = permissions.is_a?(Int) ? permissions.to_i64 : permissions.value.to_i64
@@ -10198,13 +16942,12 @@ module Godot
       val_2 = modified_time.to_i64
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_enum(@@mb_add_directory, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_start_file : Void* = Pointer(Void).null
     def start_file(path : String, permissions : Godot::FileAccess::UnixPermissionFlags | Int = 420, modified_time : Int64 = 0_i64) : Godot::Error
-      godot_bind(@@mb_start_file, "ZIPPacker", "start_file", 4260848715_i64)
+      mb = ::Godot::MethodBinds::ZIPPacker.mb_start_file
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       val_1 = permissions.is_a?(Int) ? permissions.to_i64 : permissions.value.to_i64
@@ -10212,27 +16955,26 @@ module Godot
       val_2 = modified_time.to_i64
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
-      godot_ptrcall_enum(@@mb_start_file, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_write_file : Void* = Pointer(Void).null
-    def write_file(data : Pointer(Void)) : Godot::Error
-      godot_bind(@@mb_write_file, "ZIPPacker", "write_file", 680677267_i64)
-      val_0 = data
-      arg_0 = pointerof(val_0).as(Void*)
+    def write_file(data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Godot::Error
+      mb = ::Godot::MethodBinds::ZIPPacker.mb_write_file
+      pba_0 = Bridge.make_packed_array(29, data)
+      arg_0 = pba_0
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_write_file, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+    ensure
+      Bridge.free_godot_container(29, pba_0)
     end
-    @@mb_close_file : Void* = Pointer(Void).null
     def close_file() : Godot::Error
-      godot_bind(@@mb_close_file, "ZIPPacker", "close_file", 166280745_i64)
-      godot_ptrcall_enum(@@mb_close_file, @pointer, Pointer(Pointer(Void)).null, Godot::Error)
+      mb = ::Godot::MethodBinds::ZIPPacker.mb_close_file
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::Error)
     end
-    @@mb_close : Void* = Pointer(Void).null
     def close() : Godot::Error
-      godot_bind(@@mb_close, "ZIPPacker", "close", 166280745_i64)
-      godot_ptrcall_enum(@@mb_close, @pointer, Pointer(Pointer(Void)).null, Godot::Error)
+      mb = ::Godot::MethodBinds::ZIPPacker.mb_close
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::Error)
     end
     # Property `compression_level` getter
     def compression_level
@@ -10243,55 +16985,108 @@ module Godot
       set_compression_level(val.is_a?(Enum) ? val.value.to_i64 : val.to_i64)
     end
   end
+  module MethodBinds
+    module ZIPReader
+      @@mb_open : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_open : Void*
+        addr = @@mb_open
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ZIPReader", "open", 166001499_i64)
+        @@mb_open = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_close : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_close : Void*
+        addr = @@mb_close
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ZIPReader", "close", 166280745_i64)
+        @@mb_close = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_files : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_files : Void*
+        addr = @@mb_get_files
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ZIPReader", "get_files", 2981934095_i64)
+        @@mb_get_files = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_read_file : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_read_file : Void*
+        addr = @@mb_read_file
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ZIPReader", "read_file", 740857591_i64)
+        @@mb_read_file = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_file_exists : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_file_exists : Void*
+        addr = @@mb_file_exists
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ZIPReader", "file_exists", 35364943_i64)
+        @@mb_file_exists = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+      @@mb_get_compression_level : UInt64 = 0_u64
+      @[AlwaysInline]
+      def self.mb_get_compression_level : Void*
+        addr = @@mb_get_compression_level
+        return Pointer(Void).new(addr) if addr != 0_u64
+        ptr = ::Godot::Bridge.get_method_bind("ZIPReader", "get_compression_level", 3694577386_i64)
+        @@mb_get_compression_level = ptr.address.to_u64 unless ptr.null?
+        ptr
+      end
+    end
+  end
   class ZIPReader < Godot::RefCounted
     def initialize(pointer : Void* = Pointer(Void).null)
       super(pointer)
     end
-    @@mb_open : Void* = Pointer(Void).null
     def open(path : String) : Godot::Error
-      godot_bind(@@mb_open, "ZIPReader", "open", 166001499_i64)
+      mb = ::Godot::MethodBinds::ZIPReader.mb_open
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       args = StaticArray[arg_0]
-      godot_ptrcall_enum(@@mb_open, @pointer, args.to_unsafe.as(Void**), Godot::Error)
+      godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_close : Void* = Pointer(Void).null
     def close() : Godot::Error
-      godot_bind(@@mb_close, "ZIPReader", "close", 166280745_i64)
-      godot_ptrcall_enum(@@mb_close, @pointer, Pointer(Pointer(Void)).null, Godot::Error)
+      mb = ::Godot::MethodBinds::ZIPReader.mb_close
+      godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::Error)
     end
-    @@mb_get_files : Void* = Pointer(Void).null
-    def get_files() : Pointer(Void)
-      godot_bind(@@mb_get_files, "ZIPReader", "get_files", 2981934095_i64)
+    def get_files() : Godot::PackedStringArray
+      mb = ::Godot::MethodBinds::ZIPReader.mb_get_files
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
-      godot_ptrcall(@@mb_get_files, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      godot_ptrcall(mb, @pointer, Pointer(Pointer(Void)).null, ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
-    @@mb_read_file : Void* = Pointer(Void).null
-    def read_file(path : String, case_sensitive : Bool = true) : Pointer(Void)
-      godot_bind(@@mb_read_file, "ZIPReader", "read_file", 740857591_i64)
+    def read_file(path : String, case_sensitive : Bool = true) : Godot::PackedByteArray
+      mb = ::Godot::MethodBinds::ZIPReader.mb_read_file
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       val_1 = case_sensitive
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
-      godot_ptrcall(@@mb_read_file, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
-      ret_buf[0].null? ? ret_buf[1] : ret_buf[0]
+      godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
+      Bridge.unpack_packed_array(29, ret_buf.to_unsafe.as(Void*), Godot::PackedByteArray, destroy: true)
     ensure
       Bridge.free_string(str_0)
     end
-    @@mb_file_exists : Void* = Pointer(Void).null
     def file_exists(path : String, case_sensitive : Bool = true) : Bool
-      godot_bind(@@mb_file_exists, "ZIPReader", "file_exists", 35364943_i64)
+      mb = ::Godot::MethodBinds::ZIPReader.mb_file_exists
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       val_1 = case_sensitive
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_bool(@@mb_file_exists, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end
@@ -10299,15 +17094,14 @@ module Godot
     def file_exists?(path : String, case_sensitive : Bool = true) : Bool
       file_exists(path, case_sensitive)
     end
-    @@mb_get_compression_level : Void* = Pointer(Void).null
     def get_compression_level(path : String, case_sensitive : Bool = true) : Int64
-      godot_bind(@@mb_get_compression_level, "ZIPReader", "get_compression_level", 3694577386_i64)
+      mb = ::Godot::MethodBinds::ZIPReader.mb_get_compression_level
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       val_1 = case_sensitive
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
-      godot_ptrcall_int(@@mb_get_compression_level, @pointer, args.to_unsafe.as(Void**))
+      godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     ensure
       Bridge.free_string(str_0)
     end

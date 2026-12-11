@@ -20,7 +20,7 @@ node EditorSignalTargetNode < Godot::Node do
   end
 end
 
-{% if flag?(:release) %}
+{% if flag?(:release) || flag?(:no_editor) || flag?(:wasm) || flag?(:web) %}
   test_suite "EditorSignals" do
     test "ClassRegistry signal metadata registration" do
       entry = Godot::ClassRegistry.find("EditorSignalTargetNode")

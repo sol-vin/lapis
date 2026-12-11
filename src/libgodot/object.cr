@@ -8,6 +8,12 @@ require "./types"
 require "./macros/annotations"
 
 module Godot
+  # Returns true when the native Godot C++ bridge is initialized and live.
+  @[AlwaysInline]
+  def self.engine_ready? : Bool
+    Bridge.ready?
+  end
+
   # Returns true if the code is currently executing inside the Godot Editor
   def self.editor_hint? : Bool
     engine = Bridge.get_singleton("Engine")
@@ -91,28 +97,54 @@ module Godot
 
   # Constructs a new native Godot engine object and wraps it in the given Crystal class
   def self.create(type : T.class) : T forall T
-    class_name = {{ T.name.stringify.split("::").last }}
-    ptr = Bridge.construct_object(class_name)
-    if !ptr.null? && (inst = Bridge.find_alive_instance(ptr))
-      if casted = inst.as?(T)
-        if casted.is_a?(RefCounted)
-          casted._acquire_extension_self_ref!
+    {% if T <= ::Godot::Object %}
+      type._godot_construct
+    {% else %}
+      class_name = {{ T.name.stringify.split("::").last }}
+      ptr = Bridge.construct_object(class_name)
+      if !ptr.null? && (inst = Bridge.find_alive_instance(ptr))
+        if casted = inst.as?(T)
+          if casted.is_a?(RefCounted)
+            casted._acquire_extension_self_ref!
+          end
+          return casted
         end
-        return casted
       end
-    end
-    res = T.new(ptr)
-    {% unless T <= ::Godot::RefCounted %}
+      res = T.new(ptr)
       if !ptr.null? && !res.is_a?(RefCounted) && (Bridge.api.null? || !Bridge.object_is_class(ptr, "RefCounted"))
         Bridge.register_alive_instance_by_ptr(ptr, res)
       end
+      res
     {% end %}
-    res
   end
 
   # Constructs a new native Godot engine object, wraps it in T, and configures it in a block
   def self.create(type : T.class, &block : T ->) : T forall T
     inst = create(type)
+    with inst yield inst
+    inst
+  end
+
+  # Context-aware factory matching `context`'s backing mode (`create` when engine-backed, pure-Crystal detached `new` otherwise).
+  def self.create(type : T.class, *, for context : Godot::Object?) : T forall T
+    {% if T <= ::Godot::Object %}
+      if ctx = context
+        ctx.engine_backed? ? type._godot_construct : type._godot_new_detached
+      else
+        engine_ready? ? type._godot_construct : type._godot_new_detached
+      end
+    {% else %}
+      if ctx = context
+        ctx.engine_backed? ? create(type) : type.new
+      else
+        engine_ready? ? create(type) : type.new
+      end
+    {% end %}
+  end
+
+  # Context-aware factory matching `context`'s backing mode and configuring the instance in a block.
+  def self.create(type : T.class, *, for context : Godot::Object?, &block : T ->) : T forall T
+    inst = create(type, for: context)
     with inst yield inst
     inst
   end

@@ -12,6 +12,33 @@
 #include <pthread.h>
 #endif
 
+#ifdef __EMSCRIPTEN__
+#include <unistd.h>
+
+extern "C" void GC_add_roots(void *low_address, void *high_address_plus_1);
+
+static uintptr_t g_lapis_wasm_dso_low = 0;
+static uintptr_t g_lapis_wasm_dso_high = 0;
+
+__attribute__((constructor(101)))
+static void lapis_capture_wasm_dso_bounds() {
+#ifdef LAPIS_STATIC_BRIDGE
+    uintptr_t base = 0;
+    __asm__(".globaltype __memory_base, i32\nglobal.get __memory_base\nlocal.set %0" : "=r"(base));
+    g_lapis_wasm_dso_low = base;
+    g_lapis_wasm_dso_high = (uintptr_t)sbrk(0);
+#endif
+}
+
+extern "C" void lapis_wasm_register_dso_roots() {
+#ifdef LAPIS_STATIC_BRIDGE
+    if (g_lapis_wasm_dso_high > g_lapis_wasm_dso_low && g_lapis_wasm_dso_low != 0) {
+        GC_add_roots((void*)g_lapis_wasm_dso_low, (void*)g_lapis_wasm_dso_high);
+    }
+#endif
+}
+#endif
+
 struct GC_stack_base {
     void *mem_base;
 };
@@ -110,8 +137,8 @@ static thread_local GCThreadRegistrationGuard t_gc_registration_guard;
 #ifndef _WIN32
 inline void bridge_get_gc_signals(int *out_suspend, int *out_restart) {
     if (!out_suspend || !out_restart) return;
-#if defined(__APPLE__)
-    // On macOS, Boehm GC uses Mach kernel threads (thread_suspend/thread_resume).
+#if defined(__APPLE__) || defined(__EMSCRIPTEN__)
+    // On macOS (Mach threads) and Emscripten WASM, POSIX RT signals are unused for GC suspension.
     *out_suspend = 0;
     *out_restart = 0;
 #elif (defined(SIGRTMIN) && defined(SIGRTMAX)) || (defined(__SIGRTMIN) && defined(__SIGRTMAX))
@@ -134,10 +161,22 @@ inline void bridge_get_gc_signals(int *out_suspend, int *out_restart) {
     snprintf(next_buf, sizeof(next_buf), "%d", offset + 1);
     setenv(env_key, next_buf, 1);
 
-    // Boehm GC default starts at SIGRTMIN + 6.
-    // Allocate distinct pairs of real-time signals for each loaded Crystal module
-    // to prevent signal handler overwrites and delivery failures.
-    int base = rt_min + 6 + (offset * 2);
+    // Boehm GC default starts at SIGRTMIN + 6 on glibc (or SIGRTMIN + 2 on Android Bionic,
+    // where Bionic already offsets SIGRTMIN=40 above internal pthread signals 32..39).
+    // Reserve slots 0..1 permanently (for libplugin.so & liblapis_compiler.so) and wrap
+    // hot-reload offsets >= 2 modularly within [slot 2 .. max_slot] so 100+ hot-reloads
+    // never exhaust SIGRTMAX or clobber plugin/compiler GC handlers.
+#if defined(__ANDROID__) || defined(ANDROID)
+    int first_base = rt_min + 2;
+#else
+    int first_base = rt_min + 6;
+#endif
+    int max_slots = (rt_max - first_base + 1) / 2;
+    int slot = offset;
+    if (max_slots > 2 && slot >= max_slots) {
+        slot = 2 + ((slot - 2) % (max_slots - 2));
+    }
+    int base = first_base + (slot * 2);
     if (base + 1 <= rt_max) {
         *out_suspend = base;
         *out_restart = base + 1;
@@ -237,6 +276,10 @@ inline void init_gc_library(void *game_module_handle = nullptr) {
             g_gc_modules.push_back(entry);
         }
     }
+#elif defined(__EMSCRIPTEN__) && !defined(__EMSCRIPTEN_PTHREADS__)
+    // Single-threaded WebAssembly links bdwgc statically and initializes via Crystal's GC.init.
+    (void)game_module_handle;
+    return;
 #else
     // --- Segment 3: POSIX Single-Instance GC Registration ---
     // On POSIX platforms where Boehm GC is statically linked into shared libraries,
@@ -312,6 +355,9 @@ inline void init_gc_library(void *game_module_handle = nullptr) {
  * - Segment 4: Foreign thread registration and RAII unregistration guard activation.
  */
 inline void ensure_gc_thread_registered() {
+#if defined(__EMSCRIPTEN__) && !defined(__EMSCRIPTEN_PTHREADS__)
+    return;
+#endif
 #ifndef _WIN32
     record_main_thread();
 #endif

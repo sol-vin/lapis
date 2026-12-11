@@ -11,7 +11,7 @@ module Lapis
   module Debugger
     # Reconstructed method metadata from binary.
     struct ReconstructedMethod
-      include JSON::Serializable
+      include ::JSON::Serializable
 
       getter name : String
       getter address : UInt64
@@ -24,7 +24,7 @@ module Lapis
 
     # Reconstructed class metadata from binary.
     class ReconstructedClass
-      include JSON::Serializable
+      include ::JSON::Serializable
 
       getter name : String
       getter parent_name : String

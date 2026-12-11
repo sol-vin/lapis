@@ -44,13 +44,22 @@ module Lapis
   end
 {% end %}
 
-  # Guarded, fail-safe LSP worker for Crystalline.
-  # Strictly sandboxed: failures, crashes, or unresponsiveness in Crystalline
+  # Guarded, fail-safe LSP worker for Lapis LSP (Ameba + Ameba-Security)
+  # or any custom Crystal language server configured via LAPIS_LSP_PATH.
+  # Strictly sandboxed: failures, crashes, or unresponsiveness in the LSP server
   # will NEVER freeze Godot or degrade the in-editor editing experience.
   class CrystalLSP
+    MAX_LSP_MESSAGE_BYTES = 16 * 1024 * 1024
+
     @@instance : CrystalLSP? = nil
     getter? enabled : Bool = false
-    getter server_path : String = "crystalline"
+    getter server_path : String = ""
+    getter server_args : Array(String) = ["--stdio"]
+    getter server_name : String = ""
+    getter? supports_completion : Bool = false
+    getter? supports_definition : Bool = false
+    getter? supports_hover : Bool = false
+    getter? supports_code_action : Bool = false
     @process : Process? = nil
     @is_running : Bool = false
     @starting : Bool = false
@@ -65,23 +74,85 @@ module Lapis
     end
 
     def initialize
-      exe_name = {% if flag?(:windows) %} "crystalline.exe" {% else %} "crystalline" {% end %}
-      local_app = ENV["LOCALAPPDATA"]?
-      installed_path = local_app ? File.join(local_app, "Programs", "Lapis", "bin", exe_name) : nil
+      refresh_discovery
+    end
 
-      if found = Process.find_executable("crystalline")
-        @server_path = File.expand_path(found)
-        @enabled = true
-      elsif File.exists?(File.join(Dir.current, "bin", exe_name))
-        @server_path = File.expand_path(File.join(Dir.current, "bin", exe_name))
-        @enabled = true
-      elsif installed_path && File.exists?(installed_path)
-        @server_path = File.expand_path(installed_path)
-        @enabled = true
-      else
-        @server_path = ""
-        @enabled = false
+    def refresh_discovery : Void
+      @enabled = false
+      @server_path = ""
+      @server_args = ["--stdio"]
+
+      # 1. Explicit environment override (e.g. custom semantic or linter LSP)
+      if (custom = ENV["LAPIS_LSP_PATH"]?.try(&.strip)) && !custom.empty?
+        resolved_custom = if File.exists?(custom)
+                            File.expand_path(custom)
+                          else
+                            Process.find_executable(custom).try { |p| File.expand_path(p) }
+                          end
+        if resolved_custom
+          @server_path = resolved_custom
+          @server_args = default_args_for_binary(resolved_custom)
+          @enabled = true
+          return
+        end
       end
+
+      # 2. Built-in Lapis CLI (`lapis lsp --stdio` providing Ameba + Ameba-Security)
+      lapis_exe = {% if flag?(:windows) %} "lapis.exe" {% else %} "lapis" {% end %}
+      lapis_candidates = [] of String
+      lapis_candidates << File.join(Dir.current, "bin", lapis_exe)
+      if found_lapis = Process.find_executable("lapis")
+        lapis_candidates << found_lapis
+      end
+      {% if flag?(:windows) %}
+        if local_app = ENV["LOCALAPPDATA"]?
+          lapis_candidates << File.join(local_app, "Programs", "Lapis", "bin", lapis_exe)
+        end
+        if pf = ENV["ProgramFiles"]?
+          lapis_candidates << File.join(pf, "Lapis", "bin", lapis_exe)
+        end
+      {% else %}
+        if home = ENV["HOME"]?
+          lapis_candidates << File.join(home, ".local", "bin", lapis_exe)
+        end
+        lapis_candidates << "/usr/local/bin/lapis"
+        lapis_candidates << "/usr/bin/lapis"
+      {% end %}
+
+      if resolved_lapis = lapis_candidates.find { |cand| !cand.empty? && File.exists?(cand) }
+        @server_path = File.expand_path(resolved_lapis)
+        @server_args = ["lsp", "--stdio"]
+        @enabled = true
+        return
+      end
+
+      # 3. Standalone ameba-ls fallback in PATH or local bin/
+      ameba_ls_exe = {% if flag?(:windows) %} "ameba-ls.exe" {% else %} "ameba-ls" {% end %}
+      if found_als = Process.find_executable("ameba-ls")
+        @server_path = File.expand_path(found_als)
+        @server_args = ["--stdio"]
+        @enabled = true
+      elsif File.exists?(File.join(Dir.current, "bin", ameba_ls_exe))
+        @server_path = File.expand_path(File.join(Dir.current, "bin", ameba_ls_exe))
+        @server_args = ["--stdio"]
+        @enabled = true
+      end
+    end
+
+    private def default_args_for_binary(bin_path : String) : Array(String)
+      if (custom_args = ENV["LAPIS_LSP_ARGS"]?.try(&.strip)) && !custom_args.empty?
+        return custom_args.split(/\s+/).reject(&.empty?)
+      end
+      stem = File.basename(bin_path).downcase.sub(/\.exe$/, "")
+      stem == "lapis" ? ["lsp", "--stdio"] : ["--stdio"]
+    end
+
+    private def capability_truthy?(val : ::JSON::Any?) : Bool
+      return false unless val
+      return false if val.raw.nil?
+      b = val.as_bool?
+      return b unless b.nil?
+      true
     end
 
     def available? : Bool
@@ -110,7 +181,7 @@ module Lapis
       end
     end
 
-    # Safely starts the Crystalline LSP server in background with stdio
+    # Safely starts the Lapis LSP server in background with stdio
     def start(workspace_root : String? = nil) : Bool
       return false unless available?
       return true if running?
@@ -120,10 +191,10 @@ module Lapis
 
         begin
           @workspace_root = workspace_root || Dir.current
-          # Launch crystalline with LSP stdio mode
+          # Launch LSP daemon with configured stdio arguments
           proc = Process.new(
             @server_path,
-            args: ["--stdio"],
+            args: @server_args,
             input: Process::Redirect::Pipe,
             output: Process::Redirect::Pipe,
             error: Process::Redirect::Pipe
@@ -162,6 +233,19 @@ module Lapis
           # Await initialize response (timeout 2000ms for reliable spawn)
           res = read_message(2000)
           if res
+            parsed_init = ::JSON.parse(res) rescue nil
+            if result = parsed_init.try(&.["result"]?)
+              if sinfo = result["serverInfo"]?
+                @server_name = sinfo["name"]?.try(&.as_s?) || ""
+              end
+              if caps = result["capabilities"]?
+                @supports_completion = capability_truthy?(caps["completionProvider"]?)
+                @supports_definition = capability_truthy?(caps["definitionProvider"]?)
+                @supports_hover = capability_truthy?(caps["hoverProvider"]?)
+                @supports_code_action = capability_truthy?(caps["codeActionProvider"]?)
+              end
+            end
+
             # Send initialized notification
             initialized_ntf = {
               jsonrpc: "2.0",
@@ -171,7 +255,8 @@ module Lapis
             write_message(initialized_ntf)
             @is_running = true
             @next_id = 2
-            Godot.log_debug("LSP", "[CrystalLSP] Crystalline background language server started successfully.")
+            label = @server_name.empty? ? File.basename(@server_path) : @server_name
+            Godot.log_debug("LSP", "[CrystalLSP] Background language server (#{label}) started successfully.")
             return true
           else
             stop_internal
@@ -180,7 +265,7 @@ module Lapis
         rescue ex
           stop_internal
           # Fail silently and safely without crashing Godot
-          Godot.log_debug("LSP", "[CrystalLSP] Notice: Crystalline not started (#{ex.message}). Continuing with built-in editor intelligence.")
+          Godot.log_debug("LSP", "[CrystalLSP] Notice: Language server not started (#{ex.message}). Continuing with built-in editor intelligence.")
           return false
         end
       end
@@ -229,12 +314,13 @@ module Lapis
       end
     end
 
-    # Requests code completion from Crystalline LSP with timeout
+    # Requests code completion from LSP with timeout (short-circuits when server is diagnostics-only)
     def request_completion(code : String, path : String, line : Int32, column : Int32, timeout_ms : Int32 = 60) : Array(CompletionItem)?
       unless running?
         ensure_started_async
         return nil
       end
+      return nil unless @supports_completion
 
       @mutex.synchronize do
         return nil unless running?
@@ -303,12 +389,13 @@ module Lapis
       end
     end
 
-    # Requests definition jump target from Crystalline LSP with timeout
+    # Requests definition jump target from LSP with timeout (short-circuits when server is diagnostics-only)
     def request_definition(code : String, path : String, line : Int32, column : Int32, timeout_ms : Int32 = 100) : Tuple(String, Int32)?
       unless running?
         ensure_started_async
         return nil
       end
+      return nil unless @supports_definition
 
       @mutex.synchronize do
         return nil unless running?
@@ -359,12 +446,13 @@ module Lapis
       end
     end
 
-    # Requests hover documentation from Crystalline LSP with timeout
+    # Requests hover documentation from LSP with timeout (short-circuits when server is diagnostics-only)
     def request_hover(code : String, path : String, line : Int32, column : Int32, timeout_ms : Int32 = 100) : String?
       unless running?
         ensure_started_async
         return nil
       end
+      return nil unless @supports_hover
 
       @mutex.synchronize do
         return nil unless running?
@@ -490,6 +578,11 @@ module Lapis
       ensure
         @process = nil
         @is_running = false
+        @server_name = ""
+        @supports_completion = false
+        @supports_definition = false
+        @supports_hover = false
+        @supports_code_action = false
         @open_docs.clear
         @diagnostics_by_uri.clear
       end
@@ -516,14 +609,24 @@ module Lapis
       end
 
       out_io = proc.output
-      header = out_io.gets
-      return nil unless header
+      content_len : Int32? = nil
+      loop do
+        line = out_io.gets
+        return nil unless line
+        trimmed = line.chomp
+        break if trimmed.empty?
+        if trimmed =~ /\AContent-Length:\s*(\d+)\z/i
+          parsed_len = $1.to_i64?
+          if parsed_len && parsed_len >= 0 && parsed_len <= MAX_LSP_MESSAGE_BYTES
+            content_len = parsed_len.to_i32
+          else
+            stop_internal
+            return nil
+          end
+        end
+      end
 
-      # Consume empty delimiter line
-      out_io.gets
-
-      if header =~ /Content-Length:\s*(\d+)/
-        len = $1.to_i
+      if len = content_len
         buf = Bytes.new(len)
         out_io.read_fully(buf)
         String.new(buf)

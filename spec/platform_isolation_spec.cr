@@ -89,6 +89,7 @@ begin
   File.write(mock_dir.join("native_file.dll"), "mock dll")
   File.write(mock_dir.join("foreign_file.so"), "mock so")
   File.write(mock_dir.join("foreign_file.dylib"), "mock dylib")
+  File.write(mock_dir.join("game.wasm"), "mock wasm")
   File.write(mock_dir.join("documentation.txt"), "plain text")
 
   purged = Lapis::Core::Env.purge_foreign_binaries(mock_dir)
@@ -99,6 +100,9 @@ begin
     end
     unless File.exists?(mock_dir.join("native_file.dll"))
       abort "ERROR: native_file.dll was erroneously purged on Windows!"
+    end
+    unless File.exists?(mock_dir.join("game.wasm"))
+      abort "ERROR: game.wasm WebAssembly module was erroneously purged!"
     end
     unless File.exists?(mock_dir.join("documentation.txt"))
       abort "ERROR: documentation.txt was erroneously purged on Windows!"

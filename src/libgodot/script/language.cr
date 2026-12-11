@@ -136,9 +136,7 @@ module Lapis
       singleton_instance
     end
 
-    def initialize(pointer : Void* = Pointer(Void).null)
-      super(pointer)
-    end
+    godot_initialize
 
     def get_name : String
       "Crystal"
@@ -158,7 +156,7 @@ module Lapis
 
     def get_reserved_words : Array(String)
       [
-        "node", "resource", "gdclass", "class", "module", "struct", "def", "end", "property", "getter", "setter",
+        "node", "resource", "gdclass", "godot_initialize", "class", "module", "struct", "def", "end", "property", "getter", "setter",
         "signal", "alias", "enum", "lib", "fun", "macro", "onready",
         "if", "else", "elsif", "unless", "while", "until", "for", "in", "case", "when",
         "return", "break", "next", "yield", "begin", "rescue", "ensure", "raise", "do",
@@ -337,6 +335,7 @@ module Lapis
       # 7. Node DSL macros & declarations (kind: 10 Keyword / Macro)
       completions << CompletionItem.new("macro", "node <Class> < <Parent>", "node Name < Node do\n  \nend", kind_id: 10_i64, location: 0_i64)
       completions << CompletionItem.new("macro", "resource <Class> do", "resource Name do\n  \nend", kind_id: 10_i64, location: 0_i64)
+      completions << CompletionItem.new("macro", "godot_initialize do", "godot_initialize do\n  \nend", kind_id: 10_i64, location: 0_i64)
       completions << CompletionItem.new("keyword", "property <name> : <Type>", "property name : String", kind_id: 4_i64, location: 0_i64)
       completions << CompletionItem.new("keyword", "getter <name> : <Type>", "getter name : String", kind_id: 4_i64, location: 0_i64)
       completions << CompletionItem.new("keyword", "setter <name> : <Type>", "setter name : String", kind_id: 4_i64, location: 0_i64)
@@ -442,7 +441,7 @@ module Lapis
         Bridge.ret_packed_string_array(ret, ["cr"])
       when "_get_reserved_words"
         words = [
-          "node", "resource", "gdclass", "class", "module", "struct", "def", "end", "property", "getter", "setter",
+          "node", "resource", "gdclass", "godot_initialize", "class", "module", "struct", "def", "end", "property", "getter", "setter",
           "signal", "alias", "enum", "lib", "fun", "macro", "onready",
           "if", "else", "elsif", "unless", "while", "until", "for", "in", "case", "when",
           "return", "break", "next", "yield", "begin", "rescue", "ensure", "raise", "do",
@@ -507,7 +506,7 @@ module Lapis
           # 1. Fast static syntax analysis (< 1ms)
           val_res = CrystalValidator.validate(script_code, script_path)
 
-          # 2. Check Crystalline LSP diagnostics if syntax is clean
+          # 2. Check Lapis LSP (Ameba + Ameba-Security) diagnostics if syntax is clean
           all_errors = val_res.errors.dup
           all_warnings = val_res.warnings.dup
 
@@ -522,6 +521,8 @@ module Lapis
                 end
               end
             end
+          elsif CrystalLSP.instance.available?
+            CrystalLSP.instance.ensure_started_async
           end
 
           is_valid = all_errors.empty?
@@ -625,7 +626,7 @@ module Lapis
                         trimmed_cp.ends_with?("def") ||
                         trimmed_cp.ends_with?("def ")
 
-          # 1. Query Crystalline LSP only if it is already running (non-blocking)
+          # 1. Query LSP only if running and advertising completion support (non-blocking)
           items : Array(CompletionItem)? = nil
           if CrystalLSP.instance.running?
             items = CrystalLSP.instance.request_completion(clean_code, path, caret_line, caret_col, timeout_ms: 60)
@@ -692,7 +693,7 @@ module Lapis
             end
           end
 
-          # 1. Query Crystalline LSP definition and hover documentation if running
+          # 1. Query LSP definition and hover documentation if running and supported
           target = CrystalLSP.instance.request_definition(code, path, caret_line, caret_col, timeout_ms: 150)
           hover_doc = CrystalLSP.instance.request_hover(code, path, caret_line, caret_col, timeout_ms: 80)
           doc_text = hover_doc || (target ? "Defined in #{target[0]}:#{target[1]}" : "")

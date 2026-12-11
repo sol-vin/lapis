@@ -29,17 +29,17 @@ This skill outlines how to use `lapis doctor` to comprehensively audit developer
     <tr>
       <td><a href="#2-the-14-core-diagnostic-categories"><strong>2. The 14 Core Diagnostic Categories</strong></a></td>
       <td>lapis doctor audits 14 distinct subsystems required for building, debugging, and packaging Lapis games:</td>
-      <td align="center"><code>L67–L169</code></td>
+      <td align="center"><code>L67–L175</code></td>
     </tr>
     <tr>
       <td><a href="#3-automated-repair-with-lapis-doctor---fix"><strong>3. Automated Repair with `lapis doctor --fix`</strong></a></td>
       <td>When invoked with --fix, lapis doctor executes safe, non-destructive automated repairs:</td>
-      <td align="center"><code>L170–L179</code></td>
+      <td align="center"><code>L176–L186</code></td>
     </tr>
     <tr>
       <td><a href="#4-common-diagnostics-solutions"><strong>4. Common Diagnostics & Solutions</strong></a></td>
       <td>### Scenario A: "Godot version mismatch"</td>
-      <td align="center"><code>L180–L193</code></td>
+      <td align="center"><code>L187–L196</code></td>
     </tr>
   </tbody>
 </table>
@@ -81,7 +81,7 @@ lapis doctor --path examples/basic_demo
     <tr>
       <td>1</td>
       <td><strong>Crystal Compiler</strong></td>
-      <td>Crystal 1.10.0+ (1.20+ recommended)</td>
+      <td>Crystal 1.22.3+</td>
       <td>Executes <code>crystal --version</code>; checks <code>CRYSTAL_PATH</code>. Fix: Install via Scoop/system package manager.</td>
     </tr>
     <tr>
@@ -104,9 +104,9 @@ lapis doctor --path examples/basic_demo
     </tr>
     <tr>
       <td>5</td>
-      <td><strong>Crystalline LSP</strong></td>
-      <td>Crystalline binary in PATH or bin/</td>
-      <td>Checks language server availability for IDE code intelligence. Fix: <code>lapis deps</code> pulls bundled binary.</td>
+      <td><strong>Ameba & Security LSP</strong></td>
+      <td>Built-in <code>lapis lsp --stdio</code> (Ameba + Ameba-Security + Ameba-LS)</td>
+      <td>Verifies built-in linter, 30 security rules, and real-time LSP diagnostics for Godot & external IDEs.</td>
     </tr>
     <tr>
       <td>6</td>
@@ -140,9 +140,9 @@ lapis doctor --path examples/basic_demo
     </tr>
     <tr>
       <td>11</td>
-      <td><strong>Inno Setup Compiler</strong></td>
-      <td>Inno Setup 6 (<code>ISCC.exe</code>)</td>
-      <td>Searches Program Files, LocalAppData, and PATH for Windows installer creation.</td>
+      <td><strong>Windows GUI Packager</strong></td>
+      <td><code>lapis_installer_stub.exe</code></td>
+      <td>Verifies built-in Lapis native Win32 GUI installer stub &amp; embedded sources.</td>
     </tr>
     <tr>
       <td>12</td>
@@ -162,6 +162,12 @@ lapis doctor --path examples/basic_demo
       <td><code>shard.yml</code> and <code>shard.lock</code></td>
       <td>Validates Crystal package graph. Fix: <code>lapis shard check</code> / <code>lapis shard install</code>.</td>
     </tr>
+    <tr>
+      <td>15</td>
+      <td><strong>Workspace Links &amp; Portability</strong></td>
+      <td>Symlink-free <code>lib/</code> &amp; matching workspace root</td>
+      <td>Detects dead SMB symlinks (e.g. <code>C:/...</code> vs <code>Z:/...</code>), converts local <code>path:</code> shards to portable directories, repairs <code>project_metadata.cfg</code>, and remakes relocated binaries.</td>
+    </tr>
   </tbody>
 </table>
 
@@ -174,6 +180,7 @@ When invoked with `--fix`, `lapis doctor` executes safe, non-destructive automat
 2. **Prunes Stale Shadow DLLs**: Scans `bin/` for orphaned `game_loaded_<PID>_*.dll` files where `<PID>` is no longer alive.
 3. **Synchronizes GDExtension Manifests**: Updates `.gdextension` files with matching library filenames and entry symbols.
 4. **Validates Shard Dependencies**: Executes `shards check` and runs `shards install` if dependencies are missing.
+5. **Heals Relocated Network Workspaces & Dead Symlinks**: Unlinks broken/foreign NTFS symlinks and junctions (`C:/...` <-> `Z:/...`), materializes local `path:` shards into symlink-free `lib/<name>` folders, updates `.godot/editor/project_metadata.cfg` and `.vscode/*.json`, purges stale host build manifests, and recompiles addons and `game.dll` cleanly.
 
 ---
 
@@ -186,7 +193,3 @@ When invoked with `--fix`, `lapis doctor` executes safe, non-destructive automat
 ### Scenario B: "Missing runtime DLL (0xC0000005 on game launch)"
 - **Symptom**: Game or editor crashes immediately on startup without log output.
 - **Solution**: Run `lapis deps` or `lapis doctor --fix` to stage all required DLLs into the same folder as `godot.exe` and `game.dll`.
-
-### Scenario C: "Inno Setup Compiler (ISCC.exe) not found"
-- **Symptom**: `make windows-installer` fails because `ISCC.exe` is absent.
-- **Solution**: Install Inno Setup via Scoop (`scoop install inno-setup`) or Winget (`winget install JRSoftware.InnoSetup`).

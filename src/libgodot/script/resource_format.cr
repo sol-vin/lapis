@@ -86,9 +86,7 @@ module Lapis
       @@instance || new
     end
 
-    def initialize(pointer : Void* = Pointer(Void).null)
-      super(pointer)
-    end
+    godot_initialize
 
     def self.clear_instance : Void
       @@instance = nil
@@ -293,9 +291,7 @@ module Lapis
       @@instance || new
     end
 
-    def initialize(pointer : Void* = Pointer(Void).null)
-      super(pointer)
-    end
+    godot_initialize
 
     def self.clear_instance : Void
       @@instance = nil

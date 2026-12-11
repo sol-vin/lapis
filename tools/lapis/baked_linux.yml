@@ -14,8 +14,10 @@ volumes:
       - src/lapis/**/*.cr
       - src/editor/**/*.cr
       - src/bridge/**/*
+      - rsrc/gdextension_interface.h
       - shard.yml
       - godot-version.yml
+      - crystal-toolchain.yml
     exclude:
       - src/main.cr
       - src/libgodot/docs/**
@@ -58,6 +60,7 @@ volumes:
     files:
       - template/**/*
       - template/.gitignore
+      - template/.ameba.yml
       - template/.github/**/*
       - template/.githooks/**/*
     exclude:
@@ -73,9 +76,15 @@ volumes:
       - "**/*.a"
       - "**/bin/**"
       - "**/lib/**"
+      - "**/dist/**"
       - "**/.godot/**"
       - "**/log/**"
       - "**/scratch/**"
+      - "**/*.apk"
+      - "**/*.aab"
+      - "**/*.idsig"
+      - "**/*.zip"
+      - "**/*.wasm"
       - "**/test_report.*"
       - "**/.tool_tests_passed"
       - "**/.bind_manifest.json"
@@ -85,6 +94,7 @@ volumes:
     files:
       - template-addon/**/*
       - template-addon/.gitignore
+      - template-addon/.ameba.yml
       - template-addon/.github/**/*
       - template-addon/.githooks/**/*
     exclude:
@@ -100,9 +110,15 @@ volumes:
       - "**/*.a"
       - "**/bin/**"
       - "**/lib/**"
+      - "**/dist/**"
       - "**/.godot/**"
       - "**/log/**"
       - "**/scratch/**"
+      - "**/*.apk"
+      - "**/*.aab"
+      - "**/*.idsig"
+      - "**/*.zip"
+      - "**/*.wasm"
       - "**/test_report.*"
       - "**/.tool_tests_passed"
       - "**/.bind_manifest.json"
@@ -123,4 +139,5 @@ volumes:
       - "**/*.lib"
       - "**/*.a"
       - "**/bin/**"
+      - "**/rsrc/**"
       - "**/.godot/**"

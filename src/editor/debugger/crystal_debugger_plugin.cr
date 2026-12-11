@@ -22,8 +22,7 @@ module Godot
     getter sessions : Hash(Int32, DebuggerSessionController) = Hash(Int32, DebuggerSessionController).new
     getter active_breakpoints : Hash(String, Set(Int32)) = Hash(String, Set(Int32)).new
 
-    def initialize(pointer : Void* = Pointer(Void).null)
-      super(pointer)
+    godot_initialize do
       @@instance = self
       cleanup_proc = -> {
         if inst = @@instance

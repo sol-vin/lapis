@@ -14,11 +14,11 @@ puts "[Spec 1] Verifying compile-time crystal version macros..."
 target_ver = Lapis::Core::ToolChecker::TARGET_CRYSTAL_VERSION
 min_ver = Lapis::Core::ToolChecker::MIN_CRYSTAL_VERSION
 
-if target_ver.empty?
-  abort "ERROR: TARGET_CRYSTAL_VERSION is empty!"
+if target_ver != "1.22.3"
+  abort "ERROR: Expected TARGET_CRYSTAL_VERSION '1.22.3', got '#{target_ver}'"
 end
-if min_ver.empty?
-  abort "ERROR: MIN_CRYSTAL_VERSION is empty!"
+if min_ver != "1.22.3"
+  abort "ERROR: Expected MIN_CRYSTAL_VERSION '1.22.3', got '#{min_ver}'"
 end
 
 puts "  ✓ TARGET_CRYSTAL_VERSION: '#{target_ver}'"
@@ -29,9 +29,9 @@ puts "  ✓ MIN_CRYSTAL_VERSION: '#{min_ver}'"
 # -------------------------------------------------------------
 puts "[Spec 2] Verifying parse_semver..."
 test_cases = [
-  {"1.21.0", {1, 21, 0}},
-  {"1.20.1", {1, 20, 1}},
-  {"Crystal 1.20.0 [57cf7da] (2026-03-01)", {1, 20, 0}},
+  {"1.22.3", {1, 22, 3}},
+  {"1.23.0-dev", {1, 23, 0}},
+  {"Crystal 1.22.3 [3462c07] (2026-11-13)", {1, 22, 3}},
   {"2.0", {2, 0, 0}},
   {"invalid", {0, 0, 0}},
 ]
@@ -66,21 +66,21 @@ puts "  ✓ compare_semver correctly orders versions"
 # [Spec 4] Crystal Version Support Checking
 # -------------------------------------------------------------
 puts "[Spec 4] Verifying crystal_version_supported?..."
-unless Lapis::Core::ToolChecker.crystal_version_supported?("1.20.0", "1.20.0")
-  abort "ERROR: Expected 1.20.0 to be supported against min 1.20.0"
+unless Lapis::Core::ToolChecker.crystal_version_supported?("1.22.3", "1.22.3")
+  abort "ERROR: Expected 1.22.3 to be supported against min 1.22.3"
 end
-unless Lapis::Core::ToolChecker.crystal_version_supported?("1.21.0", "1.20.0")
-  abort "ERROR: Expected 1.21.0 to be supported against min 1.20.0"
+unless Lapis::Core::ToolChecker.crystal_version_supported?("1.23.0-dev", "1.22.3")
+  abort "ERROR: Expected 1.23.0-dev to be supported against min 1.22.3"
 end
-if Lapis::Core::ToolChecker.crystal_version_supported?("1.19.5", "1.20.0")
-  abort "ERROR: Expected 1.19.5 NOT to be supported against min 1.20.0"
+if Lapis::Core::ToolChecker.crystal_version_supported?("1.21.1", "1.22.3")
+  abort "ERROR: Expected 1.21.1 NOT to be supported against min 1.22.3"
 end
 puts "  ✓ crystal_version_supported? enforces minimum thresholds"
 
 # -------------------------------------------------------------
-# [Spec 5] Crystal Compiler Discovery on Current System
+# [Spec 5] Crystal Compiler Discovery (Host or Embedded liblapis_compiler)
 # -------------------------------------------------------------
-puts "[Spec 5] Verifying check_crystal on host..."
+puts "[Spec 5] Verifying check_crystal on host (and without external crystal when embedded compiler is present)..."
 crystal_status = Lapis::Core::ToolChecker.check_crystal
 puts "  - Found Crystal: #{crystal_status.installed} (path: #{crystal_status.path}, ver: #{crystal_status.version})"
 unless crystal_status.installed
@@ -89,29 +89,47 @@ end
 unless crystal_status.supported
   abort "ERROR: Host crystal #{crystal_status.version} is not supported!"
 end
+
+if emb = Lapis::Core::ToolChecker.find_embedded_compiler
+  orig_path = ENV["PATH"]?
+  begin
+    ENV["PATH"] = Lapis::Core::Env.windows? ? "C:\\Windows\\System32" : "/bin"
+    emb_status = Lapis::Core::ToolChecker.check_crystal
+    unless emb_status.installed && emb_status.supported && !emb_status.required
+      abort "ERROR: Expected embedded compiler fallback in check_crystal to report installed=true, supported=true, required=false when external crystal is absent!"
+    end
+    puts "  ✓ Embedded compiler (#{emb}) satisfies check_crystal with external crystal stripped from PATH"
+  ensure
+    if orig_path
+      ENV["PATH"] = orig_path
+    else
+      ENV.delete("PATH")
+    end
+  end
+end
 puts "  ✓ check_crystal passed"
 
 # -------------------------------------------------------------
-# [Spec 6] Make Discovery on Current System
+# [Spec 6] Optional Make Discovery on Current System
 # -------------------------------------------------------------
-puts "[Spec 6] Verifying check_make on host..."
+puts "[Spec 6] Verifying check_make is strictly optional..."
 make_status = Lapis::Core::ToolChecker.check_make
-puts "  - Found Make: #{make_status.installed} (path: #{make_status.path}, ver: #{make_status.version})"
-unless make_status.installed
-  abort "ERROR: Make was not found on host!"
+puts "  - Found Make (optional): #{make_status.installed} (required: #{make_status.required}, path: #{make_status.path})"
+if make_status.required
+  abort "ERROR: GNU Make must NOT be marked as required (required=false expected)!"
 end
-puts "  ✓ check_make passed"
+puts "  ✓ check_make verified as optional (required=false)"
 
 # -------------------------------------------------------------
-# [Spec 7] Crystalline LSP Discovery
+# [Spec 7] Built-in Lapis Ameba & Security LSP Discovery
 # -------------------------------------------------------------
-puts "[Spec 7] Verifying check_crystalline..."
-c_status = Lapis::Core::ToolChecker.check_crystalline
-puts "  - Found Crystalline: #{c_status.installed} (path: #{c_status.path}, ver: #{c_status.version})"
-if c_status.installed && c_status.version.nil?
-  abort "ERROR: Crystalline is installed but version was not parsed!"
+puts "[Spec 7] Verifying check_lsp..."
+lsp_status = Lapis::Core::ToolChecker.check_lsp
+puts "  - Found Lapis LSP: #{lsp_status.installed} (path: #{lsp_status.path}, ver: #{lsp_status.version})"
+unless lsp_status.installed && lsp_status.supported && !lsp_status.version.nil?
+  abort "ERROR: Expected check_lsp to report installed=true, supported=true, and non-nil version!"
 end
-puts "  ✓ check_crystalline passed"
+puts "  ✓ check_lsp passed"
 
 # -------------------------------------------------------------
 # [Spec 8] radare2 Debugger Discovery

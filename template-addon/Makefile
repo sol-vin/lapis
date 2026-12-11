@@ -40,7 +40,7 @@ ifeq ($(strip $(RELEASE)),1)
 	CRYSTAL_FLAGS += --release
 endif
 
-.PHONY: all build deps bridge extension_list addons project_bindings project-bindings bindings package package_addon package-addon export export_release export-release rebuild run editor run_editor run-editor test spec docs setup_dev setup-dev clean help
+.PHONY: all build web wasm package_web package-web android package_android package-android setup_android setup-android deps bridge extension_list addons project_bindings project-bindings bindings package package_addon package-addon export export_release export-release rebuild run editor run_editor run-editor test spec docs setup_dev setup-dev setup_web setup-web clean help
 
 all: dirs deps bridge extension_list addons project_bindings build
 	@echo ===================================================================
@@ -77,6 +77,28 @@ build: dirs deps bridge extension_list addons project_bindings
 package package_addon package-addon: all
 	@echo [Addon] Packaging distributable zip for '$(ADDON_NAME)'...
 	@$(LAPIS) package addon -p . -n $(ADDON_NAME) $(if $(TARGET_DIR),-t "$(TARGET_DIR)",)
+
+web wasm:
+	@echo [Addon] Cross-compiling $(ADDON_BIN_DIR)/web/game.wasm from $(ENTRY)...
+	@$(LAPIS) build web -p . $(if $(filter 1,$(RELEASE)),-r,) $(if $(filter 1,$(FORCE)),-F,) $(if $(filter 1,$(THREADS)),--threads,) -s $(SOURCE_DIR)
+
+package_web package-web: web
+	@echo [Addon] Packaging WebAssembly addon archive and HTML5 demo...
+	@$(LAPIS) package addon -p . -n $(ADDON_NAME) --platform web $(if $(TARGET_DIR),-t "$(TARGET_DIR)",)
+
+setup_web setup-web:
+	@$(LAPIS) setup web $(if $(VERSION),-v "$(VERSION)",) $(if $(filter 1,$(FORCE)),-f,)
+
+android:
+	@echo [Addon] Cross-compiling Android $(ADDON_BIN_DIR)/android/{arm64-v8a,x86_64}/libgame.so (16KB page-aligned)...
+	@$(LAPIS) build android -p . --abi="$(or $(ABI),arm64-v8a,x86_64)" $(if $(filter 0,$(RELEASE)),,-r) $(if $(filter 1,$(FORCE)),-F,) -s $(SOURCE_DIR)
+
+package_android package-android: android
+	@echo [Addon] Packaging Android addon archive for '$(ADDON_NAME)'...
+	@$(LAPIS) package addon -p . -n $(ADDON_NAME) --platform android $(if $(TARGET_DIR),-t "$(TARGET_DIR)",)
+
+setup_android setup-android:
+	@$(LAPIS) setup android $(if $(VERSION),-v "$(VERSION)",) $(if $(filter 1,$(FORCE)),-f,)
 
 export: package
 
@@ -137,6 +159,8 @@ help:
 	@echo   make build          Compile addon Crystal library (game.$(SO_EXT))
 	@echo   make project-bindings Generate typed Crystal wrappers for GDScript nodes
 	@echo   make package        Create redistributable zip in dist/
+	@echo   make web            Cross-compile addon WebAssembly module (bin/web/game.wasm)
+	@echo   make package-web    Package WebAssembly addon zip in dist/
 	@echo   make export-release Build optimized release zip in dist/
 	@echo   make test           Run Crystal specifications (spec/ and spec/editor/)
 	@echo   make docs           Generate offline HTML API documentation in docs/

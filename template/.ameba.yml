@@ -1,0 +1,23 @@
+# Lapis Game Project - Ameba & Security Linter Configuration
+Globs:
+  - src/**/*.cr
+  - spec/**/*.cr
+
+Excluded:
+  - lib
+  - "**/lib/**/*.cr"
+  - src/generated
+  - src/docs
+  - src/docs.cr
+  - addons
+  - dist
+  - scratch
+
+# Lapis Node DSL & GDExtension virtual callbacks idiomatically return `: Void`
+# (e.g. `def _ready : Void`, `def _process(delta : Float64) : Void`).
+Lint/VoidOutsideLib:
+  Enabled: false
+
+Lint/NotNil:
+  Excluded:
+    - spec

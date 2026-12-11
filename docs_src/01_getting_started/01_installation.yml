@@ -40,13 +40,13 @@ sections:
         <tbody>
           <tr>
             <td><strong>Crystal</strong></td>
-            <td>1.20.0 to 1.21.0</td>
+            <td>1.22.3+</td>
             <td>Primary compiled gameplay language</td>
             <td><a href="https://crystal-lang.org/install/">crystal-lang.org/install</a></td>
           </tr>
           <tr>
             <td><strong>Godot Engine</strong></td>
-            <td>4.8-beta5</td>
+            <td>4.8-rc1</td>
             <td>Target game engine executable</td>
             <td><a href="https://godotengine.org">godotengine.org</a></td>
           </tr>
@@ -86,7 +86,7 @@ sections:
       #### Method 1: Official Windows Installer (Recommended)
       Download and run `lapis-setup-windows-x86_64.exe` from the GitHub Releases page:
       - Automatically stages `lapis.exe` into `%LOCALAPPDATA%\Programs\Lapis\bin`.
-      - Bundles the Crystalline LSP language server daemon and radare2 native debugger.
+      - Bundles the built-in Ameba & Security LSP daemon (`lapis lsp --stdio`) and radare2 native debugger.
       - Adds Lapis to the user `PATH` environment variable.
       - Configures file associations and shell completions for PowerShell.
 
@@ -143,15 +143,15 @@ sections:
       ```text
       [Doctor] Diagnosing Lapis development environment...
       Diagnostic Results:
-        [✓] Crystal Compiler: Crystal 1.21.0 (2026-07-16)
+        [✓] Crystal Compiler: Crystal 1.22.3 (2026-11-13)
         [✓] Godot Engine: C:\Users\Dev\Documents\libgodot\godot.exe (v4.8.beta1.official)
         [✓] C++ Bridge Compiler: g++ (g++ (GCC) 15.2.0)
         [✓] Native Debugger (radare2): radare2 6.2.2 [native decompiler: pdc]
         [✓] GNU Make: Found at C:\Users\Dev\scoop\shims\make.exe
         [✓] Git Version Control: Found at C:\Program Files\Git\cmd\git.exe
         [✓] Crystal Shards Manager: Found at C:\Users\Dev\scoop\apps\crystal\current\shards.exe
-        [✓] Crystalline LSP: C:\Users\Dev\AppData\Local\Programs\Lapis\bin\crystalline.exe (0.20.0)
-        [✓] Inno Setup Compiler: Found at C:\Users\Dev\AppData\Local\Programs\Inno Setup 6\ISCC.exe
+        [✓] Ameba & Security LSP: C:\Users\Dev\AppData\Local\Programs\Lapis\bin\lapis.exe (ameba-ls v0.2.1-dev, ameba v1.7.1-dev, 30 security rules)
+        [✓] Windows GUI Packager: Built-in Lapis installer stub ready (bin\lapis_installer_stub.exe)
         [✓] Runtime Libraries: All 5 platform libraries verified in bin/
         [✓] Project Configuration: Godot project (libgodot) is fully configured for Crystal!
 
@@ -162,9 +162,9 @@ sections:
     title: "Installation Pitfalls & FAQ"
     summary: "Solutions to common installation, environment, and path issues."
     pitfalls:
-      - "Running with Crystal < 1.20.0 will cause compilation errors due to missing ExecutionContext APIs."
+      - "Running with Crystal < 1.22.3 is unsupported by Lapis doctor and shard constraints."
       - "Missing g++ on Windows: ensure MinGW-w64 is in your system PATH (test with `g++ --version`)."
-      - "Godot binary mismatch: Lapis targets Godot 4.8-beta5; using 4.2 or 4.3 will trigger GDExtension ABI incompatibilities."
+      - "Godot binary mismatch: Lapis targets Godot 4.8-rc1; using 4.2 or 4.3 will trigger GDExtension ABI incompatibilities."
     faqs:
       - q: "Can I use MSVC instead of MinGW-w64 on Windows?"
         a: "Yes. Set CXX=cl in your environment or Makefile, though g++ is the default tested bridge compiler."

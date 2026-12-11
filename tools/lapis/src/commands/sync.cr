@@ -1,6 +1,7 @@
 require "../core/env"
 require "../core/logger"
 require "../core/baked_file_system"
+require "../core/workspace_relocator"
 require "./deps"
 require "./shard_manager"
 require "file_utils"
@@ -21,6 +22,9 @@ module Lapis
 
         begin
           dst_path = dst.to_s
+          if Core::WorkspaceRelocator.reparse_point_or_symlink?(dst_path)
+            Core::WorkspaceRelocator.unlink_reparse_point!(dst_path)
+          end
           src_info = File.info(src)
           if File.exists?(dst_path)
             dst_info = File.info(dst_path)
@@ -53,6 +57,7 @@ module Lapis
           rel = Path.new(file).relative_to(src_addon)
           rel_str = rel.to_s.gsub('\\', '/')
           next if rel_str == "bin" || rel_str.starts_with?("bin/")
+          next if rel_str == "rsrc" || rel_str.starts_with?("rsrc/")
           next if rel_str.ends_with?(".uid") || rel_str.ends_with?(".import")
 
           dst_file = dst_addon.join(rel)
@@ -144,15 +149,7 @@ module Lapis
       # Returns true if `path` is a symlink or Windows NTFS reparse point (both `<SYMLINKD>` and `<JUNCTION>`),
       # without following the link target. Real directories always return false.
       def self.reparse_point_or_symlink?(path : Path) : Bool
-        info = File.info?(path, follow_symlinks: false)
-        return false unless info
-        return true if info.symlink?
-        {% if flag?(:win32) %}
-          attrs = LibC.GetFileAttributesW(Crystal::System.to_wstr(path.to_s))
-          attrs != LibC::INVALID_FILE_ATTRIBUTES && (attrs & LibC::FILE_ATTRIBUTE_REPARSE_POINT) != 0
-        {% else %}
-          false
-        {% end %}
+        Core::WorkspaceRelocator.reparse_point_or_symlink?(path)
       end
 
       # Remove recursive Crystal shard symlinks (lib/<shard>/lib -> .. and addons/<addon>/lib/<shard>/lib -> ..)
@@ -427,13 +424,25 @@ HELP
           # Purge foreign binaries from root bin directory
           Core::Env.purge_foreign_binaries(bin_dir) unless dry_run
 
-          # For standalone projects, refresh crystal_bridge, plugin, and runtime DLLs from candidate runtime dirs
+          # For standalone projects, refresh crystal_bridge, plugin, and runtime DLLs from version-verified candidate runtime dirs
           if !is_monorepo
+            expected_ver = Core::GodotFinder.expected_version(root.to_s)
+            Commands::Deps.ensure_bridge_and_plugin(root, need_plugin: true) unless dry_run
             cand_dirs = Core::Env.candidate_runtime_dirs(root)
             FileUtils.mkdir_p(bin_dir) unless dry_run || Dir.exists?(bin_dir)
+            versioned_libs = [Core::Env.bridge_file, Core::Env.plugin_file]
             (platform_files + [Core::Env.plugin_file]).each do |bin_name|
-              if src_cand = cand_dirs.find { |d| d != bin_dir && File.exists?(d.join(bin_name)) }
-                safe_copy(src_cand.join(bin_name), bin_dir.join(bin_name), dry_run: dry_run)
+              is_ver_lib = versioned_libs.includes?(bin_name)
+              src_cand = cand_dirs.find do |d|
+                next false if d == bin_dir || !File.exists?(d.join(bin_name))
+                is_ver_lib ? Core::GodotFinder.binary_matches_godot_version?(d.join(bin_name), expected_ver) : true
+              end
+              if src_cand
+                if is_ver_lib && !dry_run
+                  Commands::Deps.copy_versioned_binary(src_cand.join(bin_name), bin_dir.join(bin_name), expected_ver)
+                else
+                  safe_copy(src_cand.join(bin_name), bin_dir.join(bin_name), dry_run: dry_run)
+                end
               end
             end
             Commands::Deps.run(["-t", bin_dir.to_s]) unless dry_run
@@ -589,6 +598,9 @@ HELP
           end
 
           purge_recursive_shard_symlinks(proj_dir, dry_run: dry_run)
+          unless Core::Env.is_libgodot_repo?(proj_dir)
+            Core::WorkspaceRelocator.heal!(proj_dir, dry_run: dry_run)
+          end
 
           lib_gd = proj_dir.join("lib/.gdignore")
           if Dir.exists?(proj_dir.join("lib")) && !File.exists?(lib_gd)

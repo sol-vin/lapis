@@ -1,5 +1,9 @@
 {% unless @top_level.has_constant?(:Godot) %}
-require "./libgodot/crash_handler"
+require "./libgodot/platform"
+{% unless flag?(:wasm) || flag?(:web) %}
+  require "file_utils"
+  require "./libgodot/crash_handler"
+{% end %}
 require "./libgodot/gc_safety"
 require "./libgodot/types"
 require "./libgodot/variant"
@@ -15,8 +19,10 @@ require "./libgodot/bridge"
 require "./libgodot/channel"
 require "./libgodot/collections"
 require "./libgodot/gdextension_interface"
-require "./libgodot/c_api"
-require "./libgodot/instance"
+{% unless flag?(:wasm) || flag?(:web) || flag?(:android) %}
+  require "./libgodot/c_api"
+  require "./libgodot/instance"
+{% end %}
 require "./libgodot/generated/global_enums"
 require "./libgodot/generated/classes/all_classes"
 require "./libgodot/generated/singletons"
@@ -24,28 +30,32 @@ require "./libgodot/autoload"
 require "./libgodot/thread_safety"
 require "./libgodot/extensions"
 require "./libgodot/timer"
-require "./libgodot/docs"
+{% unless flag?(:release) || flag?(:no_doc) || flag?(:wasm) || flag?(:web) %}
+  require "./libgodot/docs"
+{% end %}
 require "./libgodot/multiplayer/harness"
 require "./lapis/color"
 require "./lapis/math"
 require "./lapis/extras"
 require "./lapis/gd_extras"
 require "./lapis/cs_extras"
-{% if flag?(:testing) || flag?(:editor) || (!flag?(:release) && !flag?(:no_testing)) %}
+{% if flag?(:testing) || (!flag?(:wasm) && !flag?(:web) && (flag?(:editor) || (!flag?(:release) && !flag?(:no_testing)))) %}
   require "./libgodot/testing"
 {% end %}
-{% if flag?(:benchmarks) || flag?(:editor) || (!flag?(:release) && !flag?(:no_benchmarks)) %}
+{% if flag?(:benchmarks) || (!flag?(:wasm) && !flag?(:web) && (flag?(:editor) || (!flag?(:release) && !flag?(:no_benchmarks)))) %}
   require "./libgodot/benchmarks"
 {% end %}
-{% if flag?(:testing) || flag?(:benchmarks) || flag?(:editor) || (!flag?(:release) && !flag?(:no_profiler)) %}
+{% if flag?(:profiler) || (!flag?(:wasm) && !flag?(:web) && (flag?(:testing) || flag?(:benchmarks) || flag?(:editor) || (!flag?(:release) && !flag?(:no_profiler)))) %}
   require "./libgodot/profiler"
 {% end %}
-{% unless flag?(:release) %}
+{% unless flag?(:release) || flag?(:wasm) || flag?(:web) || flag?(:android_export) || flag?(:no_debugger) %}
   require "./libgodot/debugger/agent"
 {% end %}
-{% unless flag?(:release) || flag?(:libgodot_addon) || flag?(:no_editor) %}
+{% unless flag?(:release) || flag?(:libgodot_addon) || flag?(:no_editor) || flag?(:wasm) || flag?(:web) || flag?(:android_export) %}
   require "./libgodot/script"
-  require "./libgodot/debugger/radare_driver"
+  {% unless flag?(:android) %}
+    require "./libgodot/debugger/radare_driver"
+  {% end %}
   require "./libgodot/editor"
 {% end %}
 
@@ -114,7 +124,7 @@ module Godot
                 .strip
             }}
   TARGET_GODOT_VERSION = {{
-                           (read_file?("#{__DIR__}/../godot-version.yml") || "version: 4.8-beta5")
+                           (read_file?("#{__DIR__}/../godot-version.yml") || "version: 4.8-rc1")
                              .split("\n")
                              .find(&.includes?("version:"))
                              .split(":")[1]
@@ -217,15 +227,19 @@ def on_main_thread(&block : -> Void) : Void
   Godot.on_main_thread(&block)
 end
 
-{% unless flag?(:release) || flag?(:libgodot_addon) || flag?(:no_editor) %}
+{% unless flag?(:release) || flag?(:libgodot_addon) || flag?(:no_editor) || flag?(:wasm) || flag?(:web) || flag?(:android_export) %}
   require "./libgodot/editor/toolchain"
   require "./libgodot/editor/async_command_runner"
+  require "./editor/compile_progress_dialog"
+  require "./libgodot/editor/compile_progress_controller"
   require "./editor/benchmark_graph_control"
   require "./editor/crystal_console_dock"
   require "./editor/crystal_panel"
-  require "./editor/debugger/debugger_session_tab"
-  require "./editor/debugger/session_controller"
-  require "./editor/debugger/crystal_debugger_plugin"
+  {% unless flag?(:android) || flag?(:no_debugger) %}
+    require "./editor/debugger/debugger_session_tab"
+    require "./editor/debugger/session_controller"
+    require "./editor/debugger/crystal_debugger_plugin"
+  {% end %}
   require "./editor/script_create_dialog"
 {% end %}
 {% end %}

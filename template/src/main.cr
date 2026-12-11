@@ -3,9 +3,9 @@ require "./**"
 
 include Godot
 
-# In non-release builds, load in-editor test suites so they register with Lapis::Test
+# In non-release desktop/editor builds, load in-editor test suites so they register with Lapis::Test
 # and appear in the Crystal Editor Hub (Unit Test Runner tab)
-{% unless flag?(:release) %}
+{% unless flag?(:release) || flag?(:no_testing) || flag?(:wasm) || flag?(:web) %}
   require "../spec/editor/**"
 {% end %}
 
@@ -66,12 +66,11 @@ node MainNode < Node3D do
 
   # Updates camera position along the orbit path and points it at the cube
   def update_camera_orbit(delta : Float64 = 0.0) : Void
-
     target_pos = cube.global_position
     cam_x = target_pos.x + (Math.sin(@orbit_angle) * @orbit_radius).to_f32
     cam_z = target_pos.z + (Math.cos(@orbit_angle) * @orbit_radius).to_f32
     cam_y = target_pos.y + @orbit_height
-    
+
     # Cycle particle colors smoothly using intermediary HSV color struct
     if qm = particles.draw_pass_1.as?(QuadMesh)
       if mat = (qm.material || qm.surface_get_material(0)).as?(StandardMaterial3D)

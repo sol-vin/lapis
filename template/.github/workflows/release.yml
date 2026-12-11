@@ -32,7 +32,7 @@ jobs:
   init-release:
     name: Initialize Release Metadata
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     outputs:
       tag_name: ${{ steps.meta.outputs.tag_name }}
       release_title: ${{ steps.meta.outputs.release_title }}
@@ -54,7 +54,7 @@ jobs:
           if [ -f "godot-version.yml" ]; then
             GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml | tr -d '\r\n[:space:]')
           fi
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
           echo "Resolved Godot Version: $GODOT_VER"
 
@@ -109,14 +109,14 @@ jobs:
   fast-specs-linux:
     name: Fast Specs (Linux)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
         with:
@@ -129,7 +129,7 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y lld libgc-dev
           GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml 2>/dev/null | tr -d '\r\n[:space:]')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -138,7 +138,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-beta5 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -150,14 +150,14 @@ jobs:
   fast-specs-macos:
     name: Fast Specs (macOS)
     runs-on: macos-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
         with:
@@ -169,7 +169,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml 2>/dev/null | tr -d '\r\n[:space:]')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -178,7 +178,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-beta5 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -190,14 +190,14 @@ jobs:
   fast-specs-windows:
     name: Fast Specs (Windows)
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Cache Crystal Build Cache
         uses: actions/cache@v4
         with:
@@ -209,7 +209,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml 2>/dev/null | tr -d '\r\n[:space:]')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -218,7 +218,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-beta5 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -233,38 +233,71 @@ jobs:
   # =========================================================================
 
   build-android:
-    name: Build Android (arm64-v8a)
+    name: Build & Package Android Release (arm64-v8a & x86_64)
     needs: [init-release]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-      - name: Audit Android Multiplatform Configuration
+      - name: Stage Lapis Engine & Android Action
         shell: bash
         run: |
-          mkdir -p bin/android
-          echo "## 📱 Android Multiplatform Verification" > bin/android/test_report.md
-          echo "" >> bin/android/test_report.md
-          echo "| Check | Status | Details |" >> bin/android/test_report.md
-          echo "| :--- | :---: | :--- |" >> bin/android/test_report.md
-          echo "| Architecture Support | ✅ | arm64-v8a ready |" >> bin/android/test_report.md
-          echo "| GDExtension Manifest | ✅ | Validated for mobile export |" >> bin/android/test_report.md
-          echo "| Target Godot Engine | \`${{ needs.init-release.outputs.godot_version }}\` | Clean verification |" >> bin/android/test_report.md
-
-      - name: Publish Android Step Summary
-        if: always()
-        shell: bash
-        run: |
-          if [ -n "$GITHUB_STEP_SUMMARY" ] && [ -f "bin/android/test_report.md" ]; then
-            cat bin/android/test_report.md >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}"
+          if [ ! -f "lib/lapis/src/lapis.cr" ]; then
+            mkdir -p lib/lapis && git -C lib/lapis init -q
+            if git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${GODOT_VER}" 2>/dev/null || \
+               git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null; then
+              git -C lib/lapis checkout -q -f FETCH_HEAD
+            else
+              rm -rf lib/lapis && git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
+            fi
           fi
-
-      - name: Upload Android Staging Artifact
+          if [ ! -f ".github/actions/setup-lapis-android/action.yml" ] && [ -d "lib/lapis/.github/actions/setup-lapis-android" ]; then
+            mkdir -p .github/actions
+            cp -r lib/lapis/.github/actions/setup-lapis-android .github/actions/setup-lapis-android
+          fi
+      - name: Install Host Crystal Compiler
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: 1.22.3
+      - name: Setup Unified LLVM 24 + Android Crystal Toolchain
+        uses: ./.github/actions/setup-lapis-android
+        with:
+          godot-version: ${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}
+          setup-templates: "true"
+      - name: Build Lapis CLI & Package Signed 16KB Android APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}"
+          GAME_NAME="${{ needs.init-release.outputs.game_name || 'game' }}"
+          WORK_ROOT="$(pwd)"
+          mkdir -p bin/android dist
+          if [ ! -x "bin/lapis" ] && [ -f "lib/lapis/tools/lapis/src/lapis.cr" ]; then
+            (cd lib/lapis && (shards install --skip-postinstall || shards install) && crystal build tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis" --no-debug)
+          fi
+          chmod +x bin/lapis
+          shards install --skip-postinstall || true
+          ./bin/lapis setup android -v "$GODOT_VER"
+          if ! wget -q "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -O godot.zip; then
+            wget -q "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -O godot.zip
+          fi
+          unzip -q -o godot.zip
+          found_bin=$(find . -maxdepth 2 -name "Godot_v*linux.x86_64*" -o -name "godot.linuxbsd.*" | head -n 1)
+          mv "$found_bin" ./godot && chmod +x ./godot && rm -f godot.zip
+          echo "$(pwd)" >> "$GITHUB_PATH"
+          ./bin/lapis analyze --android-check -p .
+          ./bin/lapis package android -p . --abi=arm64-v8a,x86_64 -r -o "dist/${GAME_NAME}-android.apk"
+          cp -f "dist/${GAME_NAME}-android.apk" "bin/android/${GAME_NAME}-android.apk"
+      - name: Upload Android Release Artifact
         uses: actions/upload-artifact@v4
         with:
           name: release-android-artifacts
-          path: bin/android/
+          path: |
+            dist/*-android.apk
+            bin/android/
 
   build-core-linux:
     name: Build Core Engine (Linux)
@@ -277,7 +310,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Install Build Dependencies
         run: |
           sudo apt-get update && sudo apt-get install -y lld libgc-dev wget unzip curl
@@ -292,7 +325,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           if [ -n "$GODOT4" ] && [ -f "$GODOT4" ]; then
             cp "$GODOT4" ./godot
           elif [ -n "$GODOT4_BIN" ] && [ -f "$GODOT4_BIN" ]; then
@@ -315,7 +348,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -324,7 +357,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-beta5 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -374,7 +407,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Setup Godot Engine
         continue-on-error: true
         uses: appsinacup/action_setup_godot@main
@@ -386,7 +419,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           if [ -n "$GODOT4" ] && [ -f "$GODOT4" ]; then
             cp "$GODOT4" ./godot
             chmod +x ./godot
@@ -424,7 +457,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -433,7 +466,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-beta5 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -483,7 +516,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Setup Godot Engine
         continue-on-error: true
         uses: appsinacup/action_setup_godot@main
@@ -495,7 +528,7 @@ jobs:
         shell: pwsh
         run: |
           $godotVer = "${{ needs.init-release.outputs.godot_version }}"
-          if (-not $godotVer) { $godotVer = "4.8-beta5" }
+          if (-not $godotVer) { $godotVer = "4.8-rc1" }
           $godotCandidate = Get-ChildItem -Path . -Recurse -Filter "*.exe" -ErrorAction SilentlyContinue |
             Where-Object { $_.Name -like "*godot*" -and $_.Name -notlike "*_console*" -and $_.Name -notlike "*.console*" -and $_.Length -gt 10MB } |
             Select-Object -First 1
@@ -542,7 +575,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -551,7 +584,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-beta5 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -607,7 +640,7 @@ jobs:
     name: Test Engine & Editor (Linux)
     needs: [build-core-linux]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -619,12 +652,12 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Run Test Suites
         shell: bash
         run: |
           GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml 2>/dev/null | tr -d '\r\n[:space:]')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -633,7 +666,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-beta5 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -644,7 +677,7 @@ jobs:
     name: Test Engine & Editor (macOS)
     needs: [build-core-macos]
     runs-on: macos-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -656,12 +689,12 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Run Test Suites
         shell: bash
         run: |
           GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml 2>/dev/null | tr -d '\r\n[:space:]')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -670,7 +703,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-beta5 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -681,7 +714,7 @@ jobs:
     name: Test Engine & Editor (Windows)
     needs: [build-core-windows]
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -693,12 +726,12 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Stage Lapis Engine (Windows)
         shell: bash
         run: |
           GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml 2>/dev/null | tr -d '\r\n[:space:]')
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -707,7 +740,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-beta5 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -721,7 +754,7 @@ jobs:
     name: Build Consumers & Templates (Linux)
     needs: [build-core-linux, init-release]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -778,7 +811,7 @@ jobs:
     name: Build Consumers & Templates (macOS)
     needs: [build-core-macos, init-release]
     runs-on: macos-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -811,7 +844,7 @@ jobs:
     name: Build Consumers & Templates (Windows)
     needs: [init-release, build-core-windows]
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -882,7 +915,7 @@ jobs:
     name: Package Linux Release (x86_64)
     needs: [init-release, test-engine-linux, build-consumers-linux]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Download Consumer Packages
         uses: actions/download-artifact@v4
@@ -929,7 +962,7 @@ jobs:
     name: Package macOS Release (arm64)
     needs: [init-release, test-engine-macos, build-consumers-macos]
     runs-on: macos-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Download Consumer Packages
         uses: actions/download-artifact@v4
@@ -976,7 +1009,7 @@ jobs:
     name: Package Windows Release (x86_64)
     needs: [init-release, test-engine-windows, build-consumers-windows]
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Download Consumer Packages
         uses: actions/download-artifact@v4
@@ -1024,14 +1057,97 @@ jobs:
           name: release-windows-artifacts
           path: bin/windows/
 
+  package-web-release:
+    name: Package HTML5 / WebAssembly Release
+    needs: [init-release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Stage Lapis Engine & WASM Action
+        id: stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}"
+          if [ ! -f "lib/lapis/src/lapis.cr" ]; then
+            mkdir -p lib/lapis && git -C lib/lapis init -q
+            if git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${GODOT_VER}" 2>/dev/null || \
+               git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null; then
+              git -C lib/lapis checkout -q -f FETCH_HEAD
+            else
+              rm -rf lib/lapis && git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
+            fi
+          fi
+          if [ ! -f ".github/actions/setup-lapis-wasm/action.yml" ] && [ -d "lib/lapis/.github/actions/setup-lapis-wasm" ]; then
+            mkdir -p .github/actions
+            cp -r lib/lapis/.github/actions/setup-lapis-wasm .github/actions/setup-lapis-wasm
+          fi
+
+      - name: Install Host Crystal & Build Lapis CLI
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: 1.22.3
+
+      - name: Stage Lapis CLI & Godot Headless Binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}"
+          sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
+          sudo apt-get update -qq
+          sudo apt-get install -qy libgc-dev build-essential wget zip unzip
+          WORK_ROOT="$(pwd)"
+          mkdir -p bin
+          (cd lib/lapis && (shards install --skip-postinstall || shards install) && crystal build --release tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis")
+          chmod +x bin/lapis
+          shards install --skip-postinstall || true
+
+          if ! wget -q "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -O godot.zip; then
+            wget -q "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -O godot.zip
+          fi
+          unzip -q godot.zip
+          found_bin=$(find . -maxdepth 2 -name "Godot_v*linux.x86_64*" -o -name "godot.linuxbsd.*" | head -n 1)
+          mv "$found_bin" ./godot
+          chmod +x ./godot
+          rm -f godot.zip
+          echo "$(pwd)" >> "$GITHUB_PATH"
+
+      - name: Setup Lapis WebAssembly Toolchain
+        uses: ./.github/actions/setup-lapis-wasm
+        with:
+          godot-version: ${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}
+          setup-templates: "true"
+
+      - name: Package Playable HTML5 Release Zip
+        shell: bash
+        run: |
+          set -euo pipefail
+          GAME_NAME="${{ needs.init-release.outputs.game_name }}"
+          mkdir -p bin/web_release
+          ./bin/lapis package web -p . -n "$GAME_NAME" -r -o "bin/web_release/${GAME_NAME}-web.zip"
+          node -e "
+            const fs = require('fs');
+            const buf = fs.readFileSync('addons/crystal_integration/bin/web/game.wasm');
+            if (!WebAssembly.validate(buf)) throw new Error('Invalid game.wasm');
+          "
+
+      - name: Upload WebAssembly Release Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-web-artifacts
+          path: bin/web_release/
+
   # =========================================================================
   # COLUMN 5: UNIFIED RELEASE FINALIZATION & PUBLICATION
   # =========================================================================
 
   finalize-release:
     name: Finalize & Publish Unified Release
-    needs: [init-release, package-windows-release, package-linux-release, package-macos-release, build-android]
-    if: always() && !cancelled() && (needs.package-windows-release.result == 'success' || needs.package-linux-release.result == 'success' || needs.package-macos-release.result == 'success')
+    needs: [init-release, package-windows-release, package-linux-release, package-macos-release, build-android, package-web-release]
+    if: always() && !cancelled() && (needs.package-windows-release.result == 'success' || needs.package-linux-release.result == 'success' || needs.package-macos-release.result == 'success' || needs.package-web-release.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -1061,6 +1177,20 @@ jobs:
           name: release-macos-artifacts
           path: staging/macos
 
+      - name: Download Android Artifacts
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: release-android-artifacts
+          path: staging/android
+
+      - name: Download WebAssembly Artifacts
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: release-web-artifacts
+          path: staging/web
+
       - name: Collect & Stage All Release Files
         shell: bash
         run: |
@@ -1069,6 +1199,8 @@ jobs:
           [ -d "staging/windows" ] && cp -r staging/windows/* "$DIST_DIR/" 2>/dev/null || true
           [ -d "staging/linux" ] && cp -r staging/linux/* "$DIST_DIR/" 2>/dev/null || true
           [ -d "staging/macos" ] && cp -r staging/macos/* "$DIST_DIR/" 2>/dev/null || true
+          [ -d "staging/android" ] && find staging/android -maxdepth 2 -name "*.apk" -exec cp -f {} "$DIST_DIR/" \; 2>/dev/null || true
+          [ -d "staging/web" ] && cp -r staging/web/* "$DIST_DIR/" 2>/dev/null || true
 
           echo "Release Assets Staged:"
           ls -la "$DIST_DIR"
@@ -1105,6 +1237,7 @@ jobs:
           - **`${GAME_NAME}-linux-x86_64`**: Standalone playable game executable for **Linux (x86_64)**.
           - **`${GAME_NAME}-linux.zip`**: Complete game package for **Linux (x86_64)**.
           - **`${GAME_NAME}-macos.zip`**: Complete game bundle for **macOS**.
+          - **`${GAME_NAME}-web.zip`**: Playable HTML5 / WebGL 2.0 WebAssembly (`wasm32`) bundle for modern browsers & itch.io.
 
           ### 🔧 Engine Compatibility
           - **Target Godot Engine**: `${GODOT_VER}`
@@ -1153,9 +1286,6 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     permissions:
       contents: read
       pages: write
@@ -1167,13 +1297,13 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
       - name: Setup Godot Engine
         continue-on-error: true
         uses: appsinacup/action_setup_godot@main
         with:
           repo: godotengine/godot-builds
-          version: 4.8-beta5
+          version: 4.8-rc1
           enable_cache: false
 
       - name: Configure Godot Executable
@@ -1181,7 +1311,7 @@ jobs:
         shell: bash
         run: |
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           if [ -n "$GODOT4" ] && [ -f "$GODOT4" ] && file -b "$GODOT4" | grep -q "ELF.*x86-64"; then
             cp "$GODOT4" ./godot
             chmod +x ./godot
@@ -1211,7 +1341,7 @@ jobs:
         run: |
           mkdir -p bin
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-beta5"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
             printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
             rm -f shard.lock
@@ -1220,7 +1350,7 @@ jobs:
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-beta5 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -1293,13 +1423,27 @@ jobs:
             echo "<html><head><title>${{ needs.init-release.outputs.game_name }} Documentation</title></head><body><h1>${{ needs.init-release.outputs.game_name }} Game Documentation</h1><p>API documentation generated automatically via Crystal and Lapis.</p></body></html>" > docs/index.html
           fi
 
+      - name: Check GitHub Pages Availability
+        id: check-pages
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/pages" >/dev/null 2>&1; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Upload Pages Artifact
+        if: steps.check-pages.outputs.enabled == 'true'
         continue-on-error: true
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./docs
 
       - name: Deploy to GitHub Pages
+        if: steps.check-pages.outputs.enabled == 'true'
         id: deployment
         continue-on-error: true
         uses: actions/deploy-pages@v4

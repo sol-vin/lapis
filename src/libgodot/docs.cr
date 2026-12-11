@@ -9,7 +9,7 @@ module Lapis
   #
   # ## Learning Tracks & Topic Index
   #
-  # The documentation is paced into 10 distinct tracks:
+  # The documentation is paced into 11 distinct tracks:
   #
   # ### 1. Getting started (`A_GETTING_STARTED`)
   # <table>
@@ -91,8 +91,8 @@ module Lapis
   #     </tr>
   #     <tr>
   #       <td><code>H_IDE_AND_LSP</code></td>
-  #       <td><strong>IDE Integration & Language Server (LSP)</strong></td>
-  #       <td>Configuring VS Code, Cursor, Zed, and Neovim with Crystalline LSP and radare2 debugging.</td>
+  #       <td><strong>IDE Integration, Linting & Language Server (LSP)</strong></td>
+  #       <td>Configuring VS Code, Cursor, Zed, and Neovim with built-in Lapis Ameba & Security LSP and radare2 debugging.</td>
   #     </tr>
   #     <tr>
   #       <td><code>I_PACKAGING_AND_DISTRIBUTION</code></td>
@@ -254,7 +254,7 @@ module Lapis
   #     <tr>
   #       <td><code>A_FIRST_CLASS_CRYSTAL_SCRIPTS</code></td>
   #       <td><strong>First-Class Crystal Scripts in Godot Editor</strong></td>
-  #       <td>Writing .cr files directly inside Godot Script Editor with native syntax highlighting and Crystalline LSP.</td>
+  #       <td>Writing .cr files directly inside Godot Script Editor with native syntax highlighting, ClassDB completion, and live Lapis LSP diagnostics.</td>
   #     </tr>
   #     <tr>
   #       <td><code>B_GDSCRIPT_INTEROP</code></td>
@@ -269,7 +269,25 @@ module Lapis
   #   </tbody>
   # </table>
   #
-  # ### 7. Debugging and diagnostics (`G_DEBUGGING_AND_DIAGNOSTICS`)
+  # ### 7. Gdd (`GDD`)
+  # <table>
+  #   <thead>
+  #     <tr>
+  #       <th>Submodule</th>
+  #       <th>Title</th>
+  #       <th>Description</th>
+  #     </tr>
+  #   </thead>
+  #   <tbody>
+  #     <tr>
+  #       <td><code>K_PROJECT_CELESTINE_GDD</code></td>
+  #       <td><strong>Project Celestine: Canonical Game Design Document</strong></td>
+  #       <td>Canonical Game Design Document for the 3D retro movement-platformer Project Celestine built with Godot 4.8 and Lapis.</td>
+  #     </tr>
+  #   </tbody>
+  # </table>
+  #
+  # ### 8. Debugging and diagnostics (`G_DEBUGGING_AND_DIAGNOSTICS`)
   # <table>
   #   <thead>
   #     <tr>
@@ -297,7 +315,7 @@ module Lapis
   #   </tbody>
   # </table>
   #
-  # ### 8. Testing and benchmarks (`H_TESTING_AND_BENCHMARKS`)
+  # ### 9. Testing and benchmarks (`H_TESTING_AND_BENCHMARKS`)
   # <table>
   #   <thead>
   #     <tr>
@@ -325,7 +343,7 @@ module Lapis
   #   </tbody>
   # </table>
   #
-  # ### 9. Architecture and extensions (`I_ARCHITECTURE_AND_EXTENSIONS`)
+  # ### 10. Architecture and extensions (`I_ARCHITECTURE_AND_EXTENSIONS`)
   # <table>
   #   <thead>
   #     <tr>
@@ -358,7 +376,7 @@ module Lapis
   #   </tbody>
   # </table>
   #
-  # ### 10. Modern cli and tui (`J_MODERN_CLI_AND_TUI`)
+  # ### 11. Modern cli and tui (`J_MODERN_CLI_AND_TUI`)
   # <table>
   #   <thead>
   #     <tr>
@@ -413,7 +431,7 @@ module Lapis
     # - `B_LAPIS_CLI_AND_TOOLCHAIN::E_TEST_AND_BENCHMARKS`: **Testing Framework & Benchmark Suite** &mdash; Running the unified multi-phase test runner, interactive ANSI TUI, and performance benchmarks.
     # - `B_LAPIS_CLI_AND_TOOLCHAIN::F_CLEAN_AND_MAINTENANCE`: **Workspace Cleaning & Disk Reclamation** &mdash; Using lapis clean, pruning shadow DLLs (--shadows), dry-runs, and directory safety.
     # - `B_LAPIS_CLI_AND_TOOLCHAIN::G_ADDON_AND_SHARD_MANAGEMENT`: **Addon & Shard Dependency Management** &mdash; Installing GDExtension addons and managing Crystal shards with lapis addon and lapis shard.
-    # - `B_LAPIS_CLI_AND_TOOLCHAIN::H_IDE_AND_LSP`: **IDE Integration & Language Server (LSP)** &mdash; Configuring VS Code, Cursor, Zed, and Neovim with Crystalline LSP and radare2 debugging.
+    # - `B_LAPIS_CLI_AND_TOOLCHAIN::H_IDE_AND_LSP`: **IDE Integration, Linting & Language Server (LSP)** &mdash; Configuring VS Code, Cursor, Zed, and Neovim with built-in Lapis Ameba & Security LSP and radare2 debugging.
     # - `B_LAPIS_CLI_AND_TOOLCHAIN::I_PACKAGING_AND_DISTRIBUTION`: **Packaging & Release Distribution** &mdash; Exporting playable standalone games, zip archives, Windows installers, and Debian packages.
     # - `B_LAPIS_CLI_AND_TOOLCHAIN::J_COMMON_PITFALLS_AND_FAQ`: **Common CLI Pitfalls & Frequently Asked Questions** &mdash; Solutions to common command-line errors, file locking, path resolution, and developer FAQ.
     # - `B_LAPIS_CLI_AND_TOOLCHAIN::K_LOGGING_AND_TELEMETRY`: **Logging Framework & Telemetry** &mdash; Diagnostic logging with Godot.log, custom filters, BBCode console output, compile-time elision, and lapis log.
@@ -443,27 +461,30 @@ module Lapis
     # - `E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::C_BOEHM_GC_VS_REFCOUNTING`: **Boehm GC vs Godot Reference Counting** &mdash; Bridging Crystal's garbage collector and Godot's atomic reference counter.
     #
     # ##### 6. Scripting and interoperability (`F_SCRIPTING_AND_INTEROPERABILITY`)
-    # - `F_SCRIPTING_AND_INTEROPERABILITY::A_FIRST_CLASS_CRYSTAL_SCRIPTS`: **First-Class Crystal Scripts in Godot Editor** &mdash; Writing .cr files directly inside Godot Script Editor with native syntax highlighting and Crystalline LSP.
+    # - `F_SCRIPTING_AND_INTEROPERABILITY::A_FIRST_CLASS_CRYSTAL_SCRIPTS`: **First-Class Crystal Scripts in Godot Editor** &mdash; Writing .cr files directly inside Godot Script Editor with native syntax highlighting, ClassDB completion, and live Lapis LSP diagnostics.
     # - `F_SCRIPTING_AND_INTEROPERABILITY::B_GDSCRIPT_INTEROP`: **GDScript Interoperability & Project Bindings** &mdash; Bidirectional calling between Crystal and GDScript, automated typed wrappers, and Variant marshaling.
     # - `F_SCRIPTING_AND_INTEROPERABILITY::C_DOC_COMMENTS_AND_F1_HELP`: **Doc Comments & Godot In-Editor F1 Help** &mdash; Compile-time doc comment harvesting, DocData XML synthesis, and Godot offline documentation.
     #
-    # ##### 7. Debugging and diagnostics (`G_DEBUGGING_AND_DIAGNOSTICS`)
+    # ##### 7. Gdd (`GDD`)
+    # - `GDD::K_PROJECT_CELESTINE_GDD`: **Project Celestine: Canonical Game Design Document** &mdash; Canonical Game Design Document for the 3D retro movement-platformer Project Celestine built with Godot 4.8 and Lapis.
+    #
+    # ##### 8. Debugging and diagnostics (`G_DEBUGGING_AND_DIAGNOSTICS`)
     # - `G_DEBUGGING_AND_DIAGNOSTICS::A_RADARE2_NATIVE_DEBUGGING`: **Native radare2 Debugging, Decompilation & Gutter Breakpoints** &mdash; Attaching radare2 to Godot processes, native pseudo-C decompilation (pdc), disassembly, and multiplayer lockstep.
     # - `G_DEBUGGING_AND_DIAGNOSTICS::B_CRASH_HANDLER_AND_WATCHPOINTS`: **Crash Diagnostics, Watchpoints & Memory Inspection** &mdash; Debugging segmentation faults (0xC0000005), hardware watchpoints, and dead-pointer forensics.
     # - `G_DEBUGGING_AND_DIAGNOSTICS::C_LEAK_AND_DISPATCH_DIAGNOSTICS`: **Leak Tracking & Latency Profiling** &mdash; Using LeakTracker, TombstoneTracker, and DispatchProfiler for runtime introspection.
     #
-    # ##### 8. Testing and benchmarks (`H_TESTING_AND_BENCHMARKS`)
+    # ##### 9. Testing and benchmarks (`H_TESTING_AND_BENCHMARKS`)
     # - `H_TESTING_AND_BENCHMARKS::A_TESTING_FRAMEWORK`: **Unified Testing Framework & Leak Verification** &mdash; Writing test suites, assertions, frame-stepping, and zero memory leak validation (assert_no_leak).
     # - `H_TESTING_AND_BENCHMARKS::B_PERFORMANCE_BENCHMARKS`: **Performance Profiling & Benchmark Reports** &mdash; Running Crystal vs GDScript benchmarks, SVG chart generation, and CI tracking.
     # - `H_TESTING_AND_BENCHMARKS::C_TESTING_ARCHITECTURE`: **Exhaustive Multi-Tier Test Suite Inventory & Phase Guide** &mdash; Comprehensive directory of all 6 test phases, 84 modular runtime suites, 70 engine specs, 19 CLI specs, in-editor tool runners, and zero-leak invariants.
     #
-    # ##### 9. Architecture and extensions (`I_ARCHITECTURE_AND_EXTENSIONS`)
+    # ##### 10. Architecture and extensions (`I_ARCHITECTURE_AND_EXTENSIONS`)
     # - `I_ARCHITECTURE_AND_EXTENSIONS::A_DUAL_PARADIGM_MODEL`: **The Dual-Paradigm Execution Model** &mdash; Mode A (GDExtension In-Editor Tool) vs Mode B (Standalone LibGodot Host Executable).
     # - `I_ARCHITECTURE_AND_EXTENSIONS::B_CPP_BRIDGE_LOADER`: **Native C++ Loader Bridge Architecture** &mdash; Flat C-ABI mapping, GDExtension function pointers, memory layouts, and crash guards.
     # - `I_ARCHITECTURE_AND_EXTENSIONS::C_ADDONS_AND_MULTI_PLUGIN_ISOLATION`: **GDExtension Addons & Multi-Plugin Isolation** &mdash; ClassDB namespace isolation, inter-addon dependencies, and compilation topologies across Crystal addons.
     # - `I_ARCHITECTURE_AND_EXTENSIONS::D_GODOT_VERSION_UPGRADE`: **Godot Engine Version Upgrade Guide** &mdash; Upgrading target Godot versions, dumping extension_api.json, and regenerating Crystal class bindings.
     #
-    # ##### 10. Modern cli and tui (`J_MODERN_CLI_AND_TUI`)
+    # ##### 11. Modern cli and tui (`J_MODERN_CLI_AND_TUI`)
     # - `J_MODERN_CLI_AND_TUI::A_INTERACTIVE_COMMAND_CENTER`: **Interactive Terminal Command Center & Differential TUI** &mdash; High-density telemetry dashboard, split-pane layout, differential cell rendering, and keyboard shortcuts.
     # - `J_MODERN_CLI_AND_TUI::B_TUI_HUB_AND_SPECIALIZED_VIEWS`: **Interactive TUI Hub & Domain Workspaces** &mdash; Operational guide to lapis cli hub, folder-picker new/editor wizards, context-aware package forms, r2 crash forensics, and benchmark analytics.
     #
@@ -487,7 +508,7 @@ module Lapis
     # - `B_LAPIS_CLI_AND_TOOLCHAIN::E_TEST_AND_BENCHMARKS`: **Testing Framework & Benchmark Suite** &mdash; Running the unified multi-phase test runner, interactive ANSI TUI, and performance benchmarks.
     # - `B_LAPIS_CLI_AND_TOOLCHAIN::F_CLEAN_AND_MAINTENANCE`: **Workspace Cleaning & Disk Reclamation** &mdash; Using lapis clean, pruning shadow DLLs (--shadows), dry-runs, and directory safety.
     # - `B_LAPIS_CLI_AND_TOOLCHAIN::G_ADDON_AND_SHARD_MANAGEMENT`: **Addon & Shard Dependency Management** &mdash; Installing GDExtension addons and managing Crystal shards with lapis addon and lapis shard.
-    # - `B_LAPIS_CLI_AND_TOOLCHAIN::H_IDE_AND_LSP`: **IDE Integration & Language Server (LSP)** &mdash; Configuring VS Code, Cursor, Zed, and Neovim with Crystalline LSP and radare2 debugging.
+    # - `B_LAPIS_CLI_AND_TOOLCHAIN::H_IDE_AND_LSP`: **IDE Integration, Linting & Language Server (LSP)** &mdash; Configuring VS Code, Cursor, Zed, and Neovim with built-in Lapis Ameba & Security LSP and radare2 debugging.
     # - `B_LAPIS_CLI_AND_TOOLCHAIN::I_PACKAGING_AND_DISTRIBUTION`: **Packaging & Release Distribution** &mdash; Exporting playable standalone games, zip archives, Windows installers, and Debian packages.
     # - `B_LAPIS_CLI_AND_TOOLCHAIN::J_COMMON_PITFALLS_AND_FAQ`: **Common CLI Pitfalls & Frequently Asked Questions** &mdash; Solutions to common command-line errors, file locking, path resolution, and developer FAQ.
     # - `B_LAPIS_CLI_AND_TOOLCHAIN::K_LOGGING_AND_TELEMETRY`: **Logging Framework & Telemetry** &mdash; Diagnostic logging with Godot.log, custom filters, BBCode console output, compile-time elision, and lapis log.
@@ -517,9 +538,12 @@ module Lapis
     # - `E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::C_BOEHM_GC_VS_REFCOUNTING`: **Boehm GC vs Godot Reference Counting** &mdash; Bridging Crystal's garbage collector and Godot's atomic reference counter.
     #
     # ##### `F_SCRIPTING_AND_INTEROPERABILITY`
-    # - `F_SCRIPTING_AND_INTEROPERABILITY::A_FIRST_CLASS_CRYSTAL_SCRIPTS`: **First-Class Crystal Scripts in Godot Editor** &mdash; Writing .cr files directly inside Godot Script Editor with native syntax highlighting and Crystalline LSP.
+    # - `F_SCRIPTING_AND_INTEROPERABILITY::A_FIRST_CLASS_CRYSTAL_SCRIPTS`: **First-Class Crystal Scripts in Godot Editor** &mdash; Writing .cr files directly inside Godot Script Editor with native syntax highlighting, ClassDB completion, and live Lapis LSP diagnostics.
     # - `F_SCRIPTING_AND_INTEROPERABILITY::B_GDSCRIPT_INTEROP`: **GDScript Interoperability & Project Bindings** &mdash; Bidirectional calling between Crystal and GDScript, automated typed wrappers, and Variant marshaling.
     # - `F_SCRIPTING_AND_INTEROPERABILITY::C_DOC_COMMENTS_AND_F1_HELP`: **Doc Comments & Godot In-Editor F1 Help** &mdash; Compile-time doc comment harvesting, DocData XML synthesis, and Godot offline documentation.
+    #
+    # ##### `GDD`
+    # - `GDD::K_PROJECT_CELESTINE_GDD`: **Project Celestine: Canonical Game Design Document** &mdash; Canonical Game Design Document for the 3D retro movement-platformer Project Celestine built with Godot 4.8 and Lapis.
     #
     # ##### `G_DEBUGGING_AND_DIAGNOSTICS`
     # - `G_DEBUGGING_AND_DIAGNOSTICS::A_RADARE2_NATIVE_DEBUGGING`: **Native radare2 Debugging, Decompilation & Gutter Breakpoints** &mdash; Attaching radare2 to Godot processes, native pseudo-C decompilation (pdc), disassembly, and multiplayer lockstep.
@@ -601,8 +625,9 @@ require "./docs/i_architecture_and_extensions/c_addons_and_multi_plugin_isolatio
 require "./docs/i_architecture_and_extensions/d_godot_version_upgrade"
 require "./docs/j_modern_cli_and_tui/a_interactive_command_center"
 require "./docs/j_modern_cli_and_tui/b_tui_hub_and_specialized_views"
-{% end %}
+require "./docs/gdd/k_project_celestine_gdd"
 
+{% end %}
 alias Docs = ::Lapis::Docs
 
 module Godot

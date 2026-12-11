@@ -38,6 +38,17 @@
       @@in_crash_handler = val
     end
 
+    # Tolerate ERROR_INVALID_PARAMETER (87) when another Crystal DLL in the same process
+    # (e.g. plugin.dll + game.dll) has already initialized DbgHelp for GetCurrentProcess.
+    private def self.load_debug_info_impl : Nil
+      executable_path = Process.executable_path
+      executable_path_ptr = executable_path ? Crystal::System.to_wstr(File.dirname(executable_path)) : Pointer(LibC::WCHAR).null
+      if LibC.SymInitializeW(LibC.GetCurrentProcess, executable_path_ptr, 1) == 0
+        return if WinError.value == WinError::ERROR_INVALID_PARAMETER
+      end
+      LibC.SymSetOptions(LibC.SymGetOptions | LibC::SYMOPT_UNDNAME | LibC::SYMOPT_LOAD_LINES | LibC::SYMOPT_FAIL_CRITICAL_ERRORS | LibC::SYMOPT_NO_PROMPTS)
+    end
+
     def self.setup_crash_handler
       LibC.AddVectoredExceptionHandler(0, ->(exception_info) do
         case exception_info.value.exceptionRecord.value.exceptionCode

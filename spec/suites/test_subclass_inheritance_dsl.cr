@@ -58,6 +58,45 @@ node SuiteChildEntity < SuiteParentEntity do
   end
 end
 
+resource SuiteIngredientDef < Godot::Resource do
+  @[Export]
+  property is_potion : Bool = false
+
+  @[Export]
+  property flask_id : String = ""
+
+  @[Export]
+  property base_tier : Int32 = 0
+
+  godot_initialize do
+    @base_tier = 1
+  end
+end
+
+resource SuitePotionDef < SuiteIngredientDef do
+  getter was_alive_during_init : Bool = false
+
+  godot_initialize do
+    @is_potion = true
+    @flask_id = "test_tube" if @flask_id.empty?
+    @was_alive_during_init = self.alive?
+  end
+
+  def potion? : Bool
+    true
+  end
+end
+
+resource SuiteElixirDef < SuitePotionDef do
+  @[Export]
+  property potency_bonus : Int32 = 0
+
+  godot_initialize do
+    @flask_id = "crystal_ampoule"
+    @potency_bonus = 50
+  end
+end
+
 test_suite "SubclassInheritance" do
   test "Pillar 1: ClassRegistry partitions properties and signals without ancestor collisions" do
     gp = Godot::ClassRegistry.find("SuiteGrandparentEntity")
@@ -210,6 +249,124 @@ test_suite "SubclassInheritance" do
       end
       nodes.each(&.destroy)
       nodes.clear
+    end
+  end
+
+  test "Pillar 6: Resource multi-tier godot_initialize chaining, live ObjectDB pointer, .tres persistence, and zero leaks" do
+    potion = Godot.create(SuitePotionDef)
+    assert_true potion.alive?, "SuitePotionDef must be alive in ObjectDB"
+    assert_true potion.was_alive_during_init, "godot_initialize must run with live @pointer and ObjectDB instance_id"
+    assert_true potion.potion?
+    assert_true potion.is_potion, "SuitePotionDef godot_initialize must set @is_potion = true"
+    assert_eq potion.flask_id, "test_tube", "SuitePotionDef godot_initialize must default @flask_id"
+    assert_eq potion.base_tier, 1, "Parent SuiteIngredientDef godot_initialize must run before child"
+
+    elixir = Godot.create(SuiteElixirDef)
+    assert_true elixir.alive?
+    assert_true elixir.was_alive_during_init
+    assert_true elixir.is_potion
+    assert_eq elixir.base_tier, 1
+    assert_eq elixir.flask_id, "crystal_ampoule"
+    assert_eq elixir.potency_bonus, 50
+
+    # Verify polymorphic downcasting via as_a? preserves live state
+    as_base : Godot::Resource = elixir
+    downcast = as_base.as_a(SuitePotionDef)
+    assert_true downcast.is_potion
+    assert_eq downcast.flask_id, "crystal_ampoule"
+
+    # Verify ResourceSaver / ResourceLoader round-trip preserves customized fields alongside godot_initialize defaults
+    save_path = "user://test_suite_potion_def.tres"
+    potion.flask_id = "erlenmeyer"
+    save_err = Godot.resource_saver.save(potion, save_path)
+    assert_eq save_err.to_i64, 0_i64, "ResourceSaver.save must succeed for custom resource with godot_initialize"
+
+    loaded_raw = Godot.load(save_path, cache_mode: 0_i64) # CACHE_MODE_IGNORE to force fresh C++ create_proc instantiation
+    loaded_potion = loaded_raw.as_a(SuitePotionDef)
+    assert_true loaded_potion.alive?
+    assert_true loaded_potion.was_alive_during_init, "C++ ResourceLoader create_proc must pass live godot_ptr into godot_initialize"
+    assert_true loaded_potion.is_potion
+    assert_eq loaded_potion.flask_id, "erlenmeyer"
+    assert_eq loaded_potion.base_tier, 1
+
+    loaded_potion.take_over_path("")
+    loaded_potion.destroy
+    potion.take_over_path("")
+    potion.destroy
+    elixir.destroy
+
+    assert_no_leak do
+      potions = Array(SuitePotionDef).new(25)
+      25.times do
+        tmp_p = Godot.create(SuitePotionDef)
+        assert_true tmp_p.is_potion
+        assert_eq tmp_p.flask_id, "test_tube"
+        potions << tmp_p
+      end
+      potions.each(&.destroy)
+      potions.clear
+    end
+  end
+
+  test "Pillar 7: Context-aware create(Type), Type.create(for: owner), polymorphic metaclass dispatch, and detached zero-leak spawning" do
+    assert_true Godot.engine_ready?, "Godot.engine_ready? must be true in live runtime"
+
+    live_owner = Godot.create(SuiteChildEntity)
+    assert_true live_owner.engine_backed?, "Engine-created node must report engine_backed? == true"
+    assert_false live_owner.detached?
+
+    # Polymorphic runtime metaclass union on engine-backed receiver
+    live_pot = live_owner.create([true].first ? SuitePotionDef : SuiteIngredientDef)
+    assert_true live_pot.is_a?(SuitePotionDef), "Polymorphic create(...) must construct concrete SuitePotionDef"
+    assert_true live_pot.engine_backed?, "Child resource created from engine-backed owner must be engine-backed"
+    assert_true live_pot.alive?
+    assert_true live_pot.is_potion
+    assert_eq live_pot.flask_id, "test_tube"
+
+    live_ing = ([false].first ? SuitePotionDef : SuiteIngredientDef).create(for: live_owner) do |r|
+      r.flask_id = "beaker"
+    end
+    assert_false live_ing.is_a?(SuitePotionDef)
+    assert_true live_ing.engine_backed?
+    assert_false live_ing.is_potion
+    assert_eq live_ing.flask_id, "beaker"
+
+    live_elixir = Godot.create([true].first ? SuiteElixirDef : SuiteIngredientDef)
+    assert_true live_elixir.is_a?(SuiteElixirDef), "Godot.create must dispatch polymorphically on virtual metaclasses"
+    assert_true live_elixir.engine_backed?
+    assert_eq live_elixir.flask_id, "crystal_ampoule"
+
+    live_pot.destroy
+    live_ing.destroy
+    live_elixir.destroy
+    live_owner.destroy
+
+    # Detached pure-Crystal owner inside live Godot runtime must allocate 0 C++ ObjectDB objects (no .destroy needed!)
+    assert_no_leak do
+      25.times do |i|
+        detached_owner = SuiteChildEntity.new
+        assert_true detached_owner.detached?, "SuiteChildEntity.new must report detached? == true"
+        assert_false detached_owner.engine_backed?
+
+        is_pot = i.even?
+        def_res = detached_owner.create(is_pot ? SuitePotionDef : SuiteIngredientDef)
+        assert_true def_res.detached?, "Detached owner.create(...) must produce detached resource with 0 ObjectDB allocations"
+        assert_eq def_res.is_potion, is_pot
+        if is_pot
+          assert_true def_res.is_a?(SuitePotionDef)
+          assert_eq def_res.flask_id, "test_tube"
+        end
+
+        via_for = (is_pot ? SuitePotionDef : SuiteIngredientDef).create(for: detached_owner)
+        assert_true via_for.detached?
+
+        spawned_child = detached_owner.add_child(SuiteChildEntity) do |c|
+          c.faction = "detached_squad"
+        end
+        assert_true spawned_child.detached?, "Detached parent.add_child(Type) must not allocate orphaned C++ ObjectDB nodes"
+        assert_eq detached_owner.child_count, 1
+        assert_eq spawned_child.faction, "detached_squad"
+      end
     end
   end
 end

@@ -123,10 +123,14 @@ describe "Lapis Extended CLI Commands" do
 
         settings_json = File.read(scratch_dir.join(".vscode/settings.json"))
         settings_json.should contain("crystal-lang.server")
-        settings_json.should contain("crystalline")
+        settings_json.should contain("lapis")
+        settings_json.should contain("\"lsp\"")
+        settings_json.should contain("--stdio")
+        File.exists?(scratch_dir.join(".ameba.yml")).should be_true
 
         tasks_json = File.read(scratch_dir.join(".vscode/tasks.json"))
         tasks_json.should contain("Lapis: Build Game (F5)")
+        tasks_json.should contain("Lapis: Lint & Security Audit")
       ensure
         FileUtils.rm_rf(scratch_dir) if Dir.exists?(scratch_dir)
       end

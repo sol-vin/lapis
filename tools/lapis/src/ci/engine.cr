@@ -15,6 +15,7 @@ module Lapis
       getter run_specs : Bool
       getter run_headless : Bool
       getter run_benchmarks : Bool
+      getter enable_wasm : Bool
       getter install_libvlc : String
       getter os_matrix : Array(String)
       getter extra_apt_packages : Array(String)
@@ -24,13 +25,14 @@ module Lapis
         @working_directory : String = ".",
         @addon_name : String = "",
         @entry_point : String = "",
-        @godot_version : String = "4.8-beta5",
-        @crystal_version : String = "1.21.0",
-        @lapis_ref : String = "4.8-beta5",
+        @godot_version : String = "4.8-rc1",
+        @crystal_version : String = "1.22.3",
+        @lapis_ref : String = "4.8-rc1",
         @release : Bool = false,
         @run_specs : Bool = true,
         @run_headless : Bool = true,
         @run_benchmarks : Bool = true,
+        @enable_wasm : Bool = true,
         @install_libvlc : String = "auto",
         @os_matrix : Array(String) = ["ubuntu-latest", "windows-latest", "macos-latest"],
         @extra_apt_packages : Array(String) = [] of String,
@@ -186,7 +188,7 @@ module Lapis
         )
       end
 
-      def self.resolve_godot_version(project_dir : Path, fallback : String = "4.8-beta5") : String
+      def self.resolve_godot_version(project_dir : Path, fallback : String = "4.8-rc1") : String
         candidates = [
           project_dir.join("godot-version.yml"),
           project_dir.parent.join("godot-version.yml"),
@@ -286,11 +288,12 @@ module Lapis
           io << "  lapis-addon-ci:\n"
           io << "    uses: sol-vin/lapis/.github/workflows/reusable-lapis-ci.yml@#{config.lapis_ref}\n"
           has_with = !config.addon_name.empty? || config.working_directory != "." ||
-                     config.install_libvlc != "auto" || !config.extra_apt_packages.empty?
+                     !config.enable_wasm || config.install_libvlc != "auto" || !config.extra_apt_packages.empty?
           if has_with
             io << "    with:\n"
             io << "      addon-name: #{config.addon_name}\n" unless config.addon_name.empty?
             io << "      working-directory: #{config.working_directory}\n" if config.working_directory != "."
+            io << "      enable-wasm: #{config.enable_wasm}\n" unless config.enable_wasm
             io << "      install-libvlc: #{config.install_libvlc}\n" if config.install_libvlc != "auto"
             unless config.extra_apt_packages.empty?
               io << "      extra-apt-packages: #{config.extra_apt_packages.join(" ")}\n"
@@ -315,6 +318,7 @@ module Lapis
           has_with = !config.game_name.empty? || config.working_directory != "." ||
                      config.entry_point != "src/main.cr" || config.release ||
                      !config.package_game || !config.embed_pck || config.portable ||
+                     !config.enable_wasm || !config.package_web ||
                      config.install_libvlc != "auto" || !config.extra_apt_packages.empty?
           if has_with
             io << "    with:\n"
@@ -325,6 +329,8 @@ module Lapis
             io << "      package-game: #{config.package_game}\n" unless config.package_game
             io << "      embed-pck: #{config.embed_pck}\n" unless config.embed_pck
             io << "      portable: #{config.portable}\n" if config.portable
+            io << "      enable-wasm: #{config.enable_wasm}\n" unless config.enable_wasm
+            io << "      package-web: #{config.package_web}\n" unless config.package_web
             io << "      install-libvlc: #{config.install_libvlc}\n" if config.install_libvlc != "auto"
             unless config.extra_apt_packages.empty?
               io << "      extra-apt-packages: #{config.extra_apt_packages.join(" ")}\n"
@@ -346,6 +352,8 @@ module Lapis
       getter package_game : Bool
       getter embed_pck : Bool
       getter portable : Bool
+      getter enable_wasm : Bool
+      getter package_web : Bool
       getter run_specs : Bool
       getter run_headless : Bool
       getter run_benchmarks : Bool
@@ -358,13 +366,15 @@ module Lapis
         @working_directory : String = ".",
         @game_name : String = "",
         @entry_point : String = "src/main.cr",
-        @godot_version : String = "4.8-beta5",
-        @crystal_version : String = "1.21.0",
-        @lapis_ref : String = "4.8-beta5",
+        @godot_version : String = "4.8-rc1",
+        @crystal_version : String = "1.22.3",
+        @lapis_ref : String = "4.8-rc1",
         @release : Bool = false,
         @package_game : Bool = true,
         @embed_pck : Bool = true,
         @portable : Bool = false,
+        @enable_wasm : Bool = true,
+        @package_web : Bool = true,
         @run_specs : Bool = true,
         @run_headless : Bool = true,
         @run_benchmarks : Bool = true,

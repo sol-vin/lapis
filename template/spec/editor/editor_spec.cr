@@ -27,7 +27,7 @@ test_suite "Nodes" do
       sc.sync_class_metadata
 
       assert_true sc.has_script_signal("initialized"), "Script should have 'initialized' signal"
-      assert_true sc.signal_defs.any? { |s| s.name == "initialized" }, "Signal 'initialized' must exist in signal_defs"
+      assert_true sc.signal_defs.any? { |sig| sig.name == "initialized" }, "Signal 'initialized' must exist in signal_defs"
 
       # Verify virtual call return buffer does not crash
       sc.get_script_signal_list

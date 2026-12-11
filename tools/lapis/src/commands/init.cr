@@ -1,6 +1,7 @@
 require "../core/env"
 require "../core/logger"
 require "../core/baked_file_system"
+require "../core/ameba_ext"
 require "./deps"
 require "./sync"
 require "./scaffold"
@@ -88,10 +89,11 @@ HELP
 
         Core::Logger.step("Init", "Initializing Lapis Crystal integration in #{target_dir}...")
 
-        # 1. Ensure minimal project.godot if missing
+        # 1. Ensure minimal project.godot if missing (never modify an existing project.godot's boot splash!)
         godot_proj = target_dir.join("project.godot")
         unless File.exists?(godot_proj)
           Core::Logger.info("Creating default project.godot...")
+          Scaffold.stage_default_boot_splash_logo(target_dir, root, overwrite: false)
           cfg_content = <<-GODOT
 ; Engine configuration file.
 config_version=5
@@ -100,6 +102,9 @@ config_version=5
 
 config/name="#{proj_name || target_dir.basename}"
 config/features=PackedStringArray("4.8")
+boot_splash/bg_color=Color(1, 1, 1, 1)
+boot_splash/image="res://logo.png"
+boot_splash/fullsize=false
 GODOT
           File.write(godot_proj, cfg_content)
         end
@@ -131,6 +136,13 @@ targets:
 YAML
           File.write(shard_yml, shard_content)
           Core::Logger.debug("Created shard.yml")
+        end
+
+        # 2b. Setup .ameba.yml for Lapis linter & security LSP
+        ameba_yml = target_dir.join(".ameba.yml")
+        if !File.exists?(ameba_yml) || force
+          File.write(ameba_yml, Core::AmebaExt.default_project_ameba_yml(addon: false))
+          Core::Logger.debug("Created .ameba.yml")
         end
 
         # 3. Setup starter src/main.cr
@@ -165,8 +177,17 @@ CR
         # 4. Copy crystal_integration addon
         addons_dir = target_dir.join("addons/crystal_integration")
         FileUtils.mkdir_p(addons_dir) unless Dir.exists?(addons_dir)
-        src_addon = root.join("addons/crystal_integration")
-        if Dir.exists?(src_addon)
+        src_addon_candidates = [
+          root.join("addons/crystal_integration"),
+          root.join("share/lapis/addons/crystal_integration"),
+          Path.new("/usr/share/lapis/addons/crystal_integration"),
+        ]
+        if exe_p = Process.executable_path
+          ep = Path.new(exe_p)
+          src_addon_candidates << ep.parent.parent.join("addons/crystal_integration")
+          src_addon_candidates << ep.parent.parent.join("share/lapis/addons/crystal_integration")
+        end
+        if src_addon = src_addon_candidates.find { |p| Dir.exists?(p) }
           Sync.sync_addon_directory(src_addon, addons_dir)
         else
           # Fallback to baked filesystem assets

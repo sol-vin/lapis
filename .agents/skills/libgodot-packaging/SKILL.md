@@ -24,43 +24,43 @@ This skill outlines how to build installers, redistributable archives, standalon
   <tbody>
     <tr>
       <td><a href="#1-cardinal-rule-always-use-make-package-target-or-lapis-package"><strong>1. Cardinal Rule: Always Use `make <package-target>` or `lapis package`</strong></a></td>
-      <td>NEVER manually locate compiler utilities (like iscc.exe), execute recursive filesystem searches, or craft a...</td>
+      <td>NEVER manually locate external packaging utilities, execute recursive filesystem searches, or craft ad-hoc...</td>
       <td align="center"><code>L70–L77</code></td>
     </tr>
     <tr>
       <td><a href="#2-windows-installer-exe"><strong>2. Windows Installer (`.exe`)</strong></a></td>
-      <td>To compile the Windows Inno Setup installer executable:</td>
-      <td align="center"><code>L78–L110</code></td>
+      <td>To assemble the standalone native Windows GUI installer executable:</td>
+      <td align="center"><code>L78–L109</code></td>
     </tr>
     <tr>
       <td><a href="#3-full-release-distribution-binreleasedist"><strong>3. Full Release Distribution (`bin/release_dist/`)</strong></a></td>
       <td>To package all release archives, installers, and SHA-256 checksums:</td>
-      <td align="center"><code>L111–L144</code></td>
+      <td align="center"><code>L110–L143</code></td>
     </tr>
     <tr>
       <td><a href="#4-official-addon-packaging-crystalintegration"><strong>4. Official Addon Packaging (`crystal_integration`)</strong></a></td>
       <td>To package the official redistributable GDExtension addon into godot-crystal-addon.zip:</td>
-      <td align="center"><code>L145–L157</code></td>
+      <td align="center"><code>L144–L156</code></td>
     </tr>
     <tr>
       <td><a href="#5-playable-standalone-game-packaging"><strong>5. Playable Standalone Game Packaging</strong></a></td>
       <td>To export a Godot + Crystal project as a standalone playable game directory (containing executable, PCK pac...</td>
-      <td align="center"><code>L158–L197</code></td>
+      <td align="center"><code>L157–L196</code></td>
     </tr>
     <tr>
       <td><a href="#6-portable-source-code-packaging-lapis-package-source"><strong>6. Portable Source Code Packaging (`lapis package source`)</strong></a></td>
       <td>To package a clean, portable source archive (<name>-source.zip) with project files placed directly at the a...</td>
-      <td align="center"><code>L198–L224</code></td>
+      <td align="center"><code>L197–L223</code></td>
     </tr>
     <tr>
       <td><a href="#7-comprehensive-packaging-targets-reference"><strong>7. Comprehensive Packaging Targets Reference</strong></a></td>
       <td><table></td>
-      <td align="center"><code>L225–L307</code></td>
+      <td align="center"><code>L224–L306</code></td>
     </tr>
     <tr>
       <td><a href="#8-cli-direct-invocation-alternative"><strong>8. CLI Direct Invocation Alternative</strong></a></td>
       <td>All make targets map directly to lapis package:</td>
-      <td align="center"><code>L308–L319</code></td>
+      <td align="center"><code>L307–L318</code></td>
     </tr>
   </tbody>
 </table>
@@ -69,7 +69,7 @@ This skill outlines how to build installers, redistributable archives, standalon
 
 ## 1. Cardinal Rule: Always Use `make <package-target>` or `lapis package`
 
-**NEVER manually locate compiler utilities (like `iscc.exe`), execute recursive filesystem searches, or craft ad-hoc packaging scripts.**
+**NEVER manually locate external packaging utilities, execute recursive filesystem searches, or craft ad-hoc packaging scripts.**
 
 The build system (`Makefile`) and the Lapis toolchain (`tools/lapis/src/commands/package.cr`) handle all prerequisite discovery, staging directory management (`scratch/installer_stage`), binary collection, symbol stripping, and output synchronization automatically.
 
@@ -77,7 +77,7 @@ The build system (`Makefile`) and the Lapis toolchain (`tools/lapis/src/commands
 
 ## 2. Windows Installer (`.exe`)
 
-To compile the Windows Inno Setup installer executable:
+To assemble the standalone native Windows GUI installer executable:
 
 ```bash
 make windows-installer
@@ -100,11 +100,10 @@ make windows-installer RELEASE=1
 ```
 
 ### What `make windows-installer` does automatically:
-1. Recompiles `bin/lapis.exe` if sources changed.
-2. Stages `lapis.exe`, `crystalline.exe` (LSP server), and runtime DLLs (`gc.dll`, `pcre2-8.dll`, `iconv-2.dll`) into `scratch/installer_stage/`.
-3. Discovers Inno Setup Compiler (`ISCC.exe`) via standard installation directories (`%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe`, `C:\Program Files (x86)\Inno Setup 6\`, Scoop, Chocolatey, or PATH).
-4. Compiles `packaging/windows/lapis_installer.iss` into `bin/windows/lapis-setup-windows-x86_64.exe`.
-5. Synchronizes the generated installer into `bin/release_dist/`.
+1. Recompiles `bin/lapis_installer_stub.exe` and `bin/lapis.exe` if sources changed.
+2. Stages `lapis.exe` (including built-in Ameba & Security LSP), `lapis_installer_stub.exe`, `lapis_compiler.dll`, static `.lib` archives, and runtime DLLs into `scratch/installer_stage/`.
+3. Packs the compressed payload, manifest JSON, and 32-byte `LPSI` trailer onto `lapis_installer_stub.exe` to produce `bin/windows/lapis-setup-windows-x86_64.exe` (including built-in `uninstall.exe` generation and Windows `Uninstall` registry setup).
+4. Synchronizes the generated installer into `bin/release_dist/`.
 
 ---
 
@@ -238,7 +237,7 @@ lapis package source -t dist/
       <td><strong>Windows Installer</strong></td>
       <td><code>make windows-installer</code></td>
       <td>Windows</td>
-      <td>Compiles Inno Setup installer executable with PATH and file associations.</td>
+      <td>Assembles native Lapis Windows GUI installer executable with uninstaller, shortcuts, and PATH setup.</td>
     </tr>
     <tr>
       <td><strong>Debian Package</strong></td>

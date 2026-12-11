@@ -114,7 +114,11 @@ HELP
           {"linux_release_x86_64", "Linux 64-bit Release"},
           {"linux_debug_x86_64", "Linux 64-bit Debug"},
           {"macos.zip", "macOS Universal Release/Debug"},
-          {"web_release.zip", "Web / WebAssembly Release"},
+          {"web_release.zip", "Web / WebAssembly Monolithic Release"},
+          {"web_dlink_nothreads_release.zip", "Web GDExtension DLink Release (nothreads)"},
+          {"web_dlink_nothreads_debug.zip", "Web GDExtension DLink Debug (nothreads)"},
+          {"web_dlink_release.zip", "Web GDExtension DLink Release (threads)"},
+          {"web_dlink_debug.zip", "Web GDExtension DLink Debug (threads)"},
           {"android_release.apk", "Android APK Release"},
         ]
 
@@ -218,7 +222,7 @@ EXPLAIN
         FileUtils.mkdir_p(target_dir)
 
         # Download URL for official Godot export templates .tpz
-        # e.g., https://github.com/godotengine/godot-builds/releases/download/4.8-beta5/Godot_v4.8-beta5_export_templates.tpz
+        # e.g., https://github.com/godotengine/godot-builds/releases/download/4.8-rc1/Godot_v4.8-rc1_export_templates.tpz
         # Format tag for Godot GitHub release (convert last '.' before stage token to '-')
         gh_tag = version.sub(/\.(stable|dev\d*|alpha\d*|beta\d*|rc\d*)$/, "-\\1")
         tpz_url = "https://github.com/godotengine/godot-builds/releases/download/#{gh_tag}/Godot_v#{gh_tag}_export_templates.tpz"

@@ -22,12 +22,12 @@ This skill is the authoritative conversion guide and Rosetta Stone for translati
     <tr>
       <td><a href="#1-quick-syntax-comparison-matrix"><strong>1. Quick Syntax Comparison Matrix</strong></a></td>
       <td><table></td>
-      <td align="center"><code>L37–L202</code></td>
+      <td align="center"><code>L37–L207</code></td>
     </tr>
     <tr>
       <td><a href="#2-core-architectural-idiomatic-patterns"><strong>2. Core Architectural & Idiomatic Patterns</strong></a></td>
       <td>### 1.</td>
-      <td align="center"><code>L203–L316</code></td>
+      <td align="center"><code>L208–L321</code></td>
     </tr>
   </tbody>
 </table>
@@ -144,6 +144,11 @@ This skill is the authoritative conversion guide and Rosetta Stone for translati
       <td><code>signal health_changed(curr, max)</code></td>
       <td><code>signal health_changed(current : Int32, max_health : Int32)</code></td>
       <td>First-class signal accessors: <code>health_changed.emit(curr, max)</code>, <code>connect</code>, and piping (<code>&gt;</code>, <code>&gt;&gt;</code>).</td>
+    </tr>
+    <tr>
+      <td><code>func _init():</code></td>
+      <td><code>godot_initialize do<br>&nbsp;&nbsp;...<br>end</code></td>
+      <td>Abstracts away <code>Void*</code> pointer and <code>super(pointer)</code> boilerplate across <code>resource</code>, <code>node</code>, <code>gdclass</code>, and <code>gmodule</code> hierarchies.</td>
     </tr>
     <tr>
       <td><code>func _ready():</code></td>

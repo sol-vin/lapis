@@ -22,9 +22,9 @@ on:
         description: "Crystal compiler version to install"
         required: false
         type: string
-        default: "1.21.0"
+        default: "1.22.3"
       godot-version:
-        description: "Target Godot Engine version (resolved from godot-version.yml or defaults to 4.8-beta5)"
+        description: "Target Godot Engine version (resolved from godot-version.yml or defaults to 4.8-rc1)"
         required: false
         type: string
         default: ""
@@ -32,7 +32,7 @@ on:
         description: "Git branch or ref of sol-vin/lapis to stage composite actions from"
         required: false
         type: string
-        default: "4.8-beta5"
+        default: "4.8-rc1"
       os-matrix:
         description: "JSON array of runner OS images"
         required: false
@@ -58,6 +58,11 @@ on:
         required: false
         type: boolean
         default: true
+      enable-wasm:
+        description: "Cross-compile addon WebAssembly (wasm32) side module and verify V8 validation"
+        required: false
+        type: boolean
+        default: true
       install-libvlc:
         description: "Install LibVLC runtime dependencies ('auto', 'true', or 'false')"
         required: false
@@ -76,11 +81,12 @@ on:
 
   pull_request:
     branches:
-      - "4.8-beta5"
+      - "4.8-rc1"
       - "[0-9]*.[0-9]*-*"
     paths:
       - ".github/actions/build-lapis-addon/**"
       - ".github/actions/setup-lapis/**"
+      - ".github/actions/setup-lapis-wasm/**"
       - ".github/workflows/reusable-lapis-ci.yml"
       - ".github/workflows/build-addon.yml"
       - "template-addon/**"
@@ -115,7 +121,7 @@ jobs:
         if: hashFiles('.github/actions/build-lapis-addon/action.yml') == ''
         shell: bash
         run: |
-          LAPIS_REF="${{ inputs.lapis-ref || '4.8-beta5' }}"
+          LAPIS_REF="${{ inputs.lapis-ref || '4.8-rc1' }}"
           STAGE_TMP="$RUNNER_TEMP/lapis-ci-actions"
           rm -rf "$STAGE_TMP"
           echo "Staging build-lapis-addon composite action from sol-vin/lapis (${LAPIS_REF})..."
@@ -137,7 +143,7 @@ jobs:
           working-directory: ${{ inputs.working-directory || '.' }}
           addon-name: ${{ inputs.addon-name || '' }}
           entry-point: ${{ inputs.entry-point || '' }}
-          crystal-version: ${{ inputs.crystal-version || '1.21.0' }}
+          crystal-version: ${{ inputs.crystal-version || '1.22.3' }}
           godot-version: ${{ inputs.godot-version || '' }}
           release: ${{ inputs.release && 'true' || 'false' }}
           run-specs: ${{ (inputs.run-specs == false) && 'false' || 'true' }}
@@ -154,16 +160,20 @@ jobs:
           rm -rf .github/actions/build-lapis-addon .github/actions/setup-lapis
 
   android-verify:
-    name: Lapis Addon Android Verification (arm64-v8a)
+    name: Lapis Addon Android Build & Verification (arm64-v8a & x86_64)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - name: Checkout Addon Repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Audit Android Multiplatform Configuration
+      - name: Resolve Addon Project & Stage Lapis Android Action
+        id: resolve
         shell: bash
         run: |
+          set -euo pipefail
           WORK_DIR="${{ inputs.working-directory || '.' }}"
           if [ "$WORK_DIR" = "." ] && [ ! -d "addons/crystal_addon" ] && [ -d "template-addon/addons/crystal_addon" ] && [ -f "src/libgodot.cr" ]; then
             WORK_DIR="template-addon"
@@ -175,21 +185,180 @@ jobs:
           if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
             GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' "godot-version.yml" | tr -d '\r\n[:space:]')
           fi
-          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-beta5"
+          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-rc1"
 
-          cd "$WORK_DIR"
-          manifest=$(find addons -name "*.gdextension" ! -path "*/crystal_integration/*" 2>/dev/null | head -n 1)
-          if [ -z "$manifest" ]; then
-            echo "::error::No .gdextension manifest found in $WORK_DIR/addons"
+          echo "work_dir=$WORK_DIR" >> "$GITHUB_OUTPUT"
+          echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
+
+          if [ ! -f ".github/actions/setup-lapis-android/action.yml" ]; then
+            LAPIS_REF="${{ inputs.lapis-ref || '4.8-rc1' }}"
+            STAGE_TMP="$RUNNER_TEMP/lapis-android-actions"
+            rm -rf "$STAGE_TMP" && mkdir -p "$STAGE_TMP" && git -C "$STAGE_TMP" init -q
+            if git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${LAPIS_REF}" 2>/dev/null || \
+               git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null || \
+               git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "${LAPIS_REF}" 2>/dev/null; then
+              git -C "$STAGE_TMP" checkout -q -f FETCH_HEAD
+            else
+              rm -rf "$STAGE_TMP"
+              git clone --depth 1 https://github.com/sol-vin/lapis.git "$STAGE_TMP"
+            fi
+            mkdir -p .github/actions
+            cp -r "$STAGE_TMP/.github/actions/setup-lapis-android" .github/actions/setup-lapis-android
+            if [ ! -f "$WORK_DIR/lib/lapis/src/lapis.cr" ] && [ ! -f "src/lapis.cr" ]; then
+              mkdir -p "$WORK_DIR/lib"
+              cp -r "$STAGE_TMP" "$WORK_DIR/lib/lapis"
+            fi
+          fi
+
+      - name: Setup Unified LLVM 24 + Android Crystal Toolchain
+        uses: ./.github/actions/setup-lapis-android
+        with:
+          working-directory: ${{ steps.resolve.outputs.work_dir }}
+          crystal-version: ${{ inputs.crystal-version || '1.22.3' }}
+          godot-version: ${{ steps.resolve.outputs.godot_version }}
+          setup-templates: "false"
+
+      - name: Build Lapis CLI & Cross-Compile Addon 16KB ELF (arm64-v8a & x86_64)
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK_DIR="${{ steps.resolve.outputs.work_dir }}"
+          mkdir -p bin
+          if [ -f "tools/lapis/src/lapis.cr" ]; then
+            shards install --skip-postinstall || true
+            crystal build tools/lapis/src/lapis.cr -o bin/lapis --no-debug
+          elif [ -f "$WORK_DIR/lib/lapis/tools/lapis/src/lapis.cr" ]; then
+            WORK_ROOT="$(pwd)"
+            (cd "$WORK_DIR/lib/lapis" && (shards install --skip-postinstall || shards install) && crystal build tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis" --no-debug)
+          fi
+          ./bin/lapis analyze --android-check -p "$WORK_DIR"
+          ./bin/lapis build android -p "$WORK_DIR" --abi=arm64-v8a,x86_64 -r
+
+  wasm-build:
+    name: Lapis Addon WebAssembly Build (wasm32)
+    if: github.event_name != 'workflow_call' || inputs.enable-wasm == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Addon Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve Addon Project & Stage Lapis Actions
+        id: resolve
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK_DIR="${{ inputs.working-directory || '.' }}"
+          if [ "$WORK_DIR" = "." ] && [ ! -d "addons/crystal_addon" ] && [ -d "template-addon/addons/crystal_addon" ] && [ -f "src/libgodot.cr" ]; then
+            WORK_DIR="template-addon"
+          fi
+          GODOT_VER="${{ inputs.godot-version }}"
+          if [ -z "$GODOT_VER" ] && [ -f "$WORK_DIR/godot-version.yml" ]; then
+            GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' "$WORK_DIR/godot-version.yml" | tr -d '\r\n[:space:]')
+          fi
+          if [ -z "$GODOT_VER" ] && [ -f "godot-version.yml" ]; then
+            GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' "godot-version.yml" | tr -d '\r\n[:space:]')
+          fi
+          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-rc1"
+
+          echo "work_dir=$WORK_DIR" >> "$GITHUB_OUTPUT"
+          echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
+
+          if [ ! -f ".github/actions/setup-lapis-wasm/action.yml" ]; then
+            LAPIS_REF="${{ inputs.lapis-ref || '4.8-rc1' }}"
+            STAGE_TMP="$RUNNER_TEMP/lapis-wasm-actions"
+            rm -rf "$STAGE_TMP" && mkdir -p "$STAGE_TMP" && git -C "$STAGE_TMP" init -q
+            if git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${LAPIS_REF}" 2>/dev/null || \
+               git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null || \
+               git -C "$STAGE_TMP" fetch --depth 1 https://github.com/sol-vin/lapis.git "${LAPIS_REF}" 2>/dev/null; then
+              git -C "$STAGE_TMP" checkout -q -f FETCH_HEAD
+            else
+              rm -rf "$STAGE_TMP"
+              git clone --depth 1 https://github.com/sol-vin/lapis.git "$STAGE_TMP"
+            fi
+            mkdir -p .github/actions
+            cp -r "$STAGE_TMP/.github/actions/setup-lapis-wasm" .github/actions/setup-lapis-wasm
+            if [ ! -f "$WORK_DIR/lib/lapis/src/lapis.cr" ] && [ ! -f "src/lapis.cr" ]; then
+              mkdir -p "$WORK_DIR/lib"
+              cp -r "$STAGE_TMP" "$WORK_DIR/lib/lapis"
+            fi
+            echo "staged=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Host Crystal Compiler
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: ${{ inputs.crystal-version || '1.22.3' }}
+
+      - name: Build Lapis CLI Toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK_DIR="${{ steps.resolve.outputs.work_dir }}"
+          sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
+          sudo apt-get update -qq
+          sudo apt-get install -qy libgc-dev build-essential zip unzip
+          mkdir -p bin
+          if [ -f "tools/lapis/src/lapis.cr" ]; then
+            shards install --skip-postinstall || true
+            crystal build tools/lapis/src/lapis.cr -o bin/lapis --no-debug
+          elif [ -f "$WORK_DIR/lib/lapis/tools/lapis/src/lapis.cr" ]; then
+            WORK_ROOT="$(pwd)"
+            (cd "$WORK_DIR/lib/lapis" && (shards install --skip-postinstall || shards install) && crystal build tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis" --no-debug)
+          fi
+          chmod +x bin/lapis
+          echo "$(pwd)/bin" >> "$GITHUB_PATH"
+
+      - name: Setup Lapis WebAssembly Toolchain
+        uses: ./.github/actions/setup-lapis-wasm
+        with:
+          working-directory: ${{ steps.resolve.outputs.work_dir }}
+          crystal-version: ${{ inputs.crystal-version || '1.22.3' }}
+          godot-version: ${{ steps.resolve.outputs.godot_version }}
+          setup-templates: "false"
+
+      - name: Audit, Cross-Compile & Validate Addon WebAssembly Module
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK_DIR="${{ steps.resolve.outputs.work_dir }}"
+          ./bin/lapis analyze --web-check -p "$WORK_DIR"
+          ./bin/lapis build web -p "$WORK_DIR" -r
+
+          WASM_FILE=$(find "$WORK_DIR/addons" "$WORK_DIR/bin" -name "game.wasm" 2>/dev/null | head -n 1)
+          if [ -z "$WASM_FILE" ] || [ ! -f "$WASM_FILE" ]; then
+            echo "::error::Failed to locate compiled addon game.wasm under $WORK_DIR"
             exit 1
           fi
-          echo "Audited GDExtension manifest $manifest for target Godot $GODOT_VER (arm64-v8a ready)"
-          if [ -n "$GITHUB_STEP_SUMMARY" ]; then
-            echo "### Android Multiplatform CI Summary" >> "$GITHUB_STEP_SUMMARY"
-            echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo "| Check | Status | Details |" >> "$GITHUB_STEP_SUMMARY"
-            echo "| :--- | :---: | :--- |" >> "$GITHUB_STEP_SUMMARY"
-            echo "| Architecture | Passed | \`arm64-v8a\` ABI target verified |" >> "$GITHUB_STEP_SUMMARY"
-            echo "| Target Engine | Passed | \`$GODOT_VER\` |" >> "$GITHUB_STEP_SUMMARY"
-            echo "| GDExtension Manifest | Passed | \`$manifest\` validated |" >> "$GITHUB_STEP_SUMMARY"
-          fi
+
+          node -e "
+            const fs = require('fs');
+            const buf = fs.readFileSync('$WASM_FILE');
+            if (!WebAssembly.validate(buf)) throw new Error('Invalid WebAssembly module: $WASM_FILE');
+            const mod = new WebAssembly.Module(buf);
+            const exps = WebAssembly.Module.exports(mod).map(e => e.name);
+            if (!exps.includes('crystal_library_init') && !exps.includes('_crystal_library_init')) {
+              throw new Error('Missing crystal_library_init export');
+            }
+            const mb = (buf.length / (1024 * 1024)).toFixed(2);
+            console.log('Validated addon ' + '$WASM_FILE' + ' (' + mb + ' MB)');
+            if (process.env.GITHUB_STEP_SUMMARY) {
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+                '### WebAssembly (wasm32) Addon CI Summary\n\n' +
+                '| Check | Status | Details |\n| :--- | :---: | :--- |\n' +
+                '| Target | Passed | \`wasm32-unknown-emscripten\` (\`SIDE_MODULE=2\`) |\n' +
+                '| Artifact | Passed | \`$WASM_FILE\` (\`' + mb + ' MB\`) |\n' +
+                '| V8 Validation | Passed | \`WebAssembly.validate\` + \`crystal_library_init\` verified |\n');
+            }
+          "
+
+      - name: Upload Addon WebAssembly Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lapis-addon-wasm
+          path: |
+            ${{ steps.resolve.outputs.work_dir }}/addons/*/bin/web/game.wasm
+            ${{ steps.resolve.outputs.work_dir }}/bin/web/game.wasm
+          if-no-files-found: warn

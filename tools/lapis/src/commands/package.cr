@@ -5,6 +5,9 @@ require "../core/godot_finder"
 require "./build"
 require "./sync"
 require "./deps"
+require "./android_audit"
+require "../../../../src/libgodot/editor/apk_signer"
+require "../../../installer/manifest"
 require "compress/zip"
 require "digest/sha256"
 require "file_utils"
@@ -224,20 +227,30 @@ module Lapis
           case plat
           when "windows"
             win_libs = if addon_name == "crystal_integration"
-                         ["crystal_bridge.dll", "plugin.dll", "gc.dll", "iconv-2.dll", "pcre2-8.dll"]
+                         ["crystal_bridge.dll", "plugin.dll", "lapis_compiler.dll", "gc.dll", "iconv-2.dll", "pcre2-8.dll", "libz.dll", "yaml.dll", "libffi-8.dll", "libcrypto-4-x64.dll", "libssl-4-x64.dll"]
                        else
                          addon_lib = "#{addon_name}.dll"
                          has_addon_lib = src_bins.any? { |b| File.exists?(b.join(addon_lib)) }
                          main_lib = has_addon_lib ? addon_lib : "game.dll"
-                         ["crystal_bridge.dll", main_lib, "gc.dll", "iconv-2.dll", "pcre2-8.dll"]
+                         ["crystal_bridge.dll", main_lib, "gc.dll", "iconv-2.dll", "pcre2-8.dll", "libz.dll", "yaml.dll", "libffi-8.dll", "libcrypto-4-x64.dll", "libssl-4-x64.dll"]
                        end
             win_libs.each do |lib_file|
               src = src_bins.compact_map { |b| b.join(lib_file) if File.exists?(b.join(lib_file)) }.first?
               safe_copy(src, dest_bin.join(lib_file)) if src
             end
+            if addon_name == "crystal_integration"
+              win_link_libs = root.join("rsrc/windows/libs")
+              if Dir.exists?(win_link_libs)
+                dest_win_libs = dest_addon.join("lib/windows")
+                FileUtils.mkdir_p(dest_win_libs)
+                Dir.each_child(win_link_libs) do |lf|
+                  safe_copy(win_link_libs.join(lf), dest_win_libs.join(lf)) if lf.ends_with?(".lib")
+                end
+              end
+            end
           when "linux"
             nix_libs = if addon_name == "crystal_integration"
-                         ["crystal_bridge.so", "plugin.so"]
+                         ["crystal_bridge.so", "plugin.so", "liblapis_compiler.so", "libgc.so", "libgc.so.1", "libpcre2-8.so", "libpcre2-8.so.0"]
                        else
                          addon_lib = "#{addon_name}.so"
                          has_addon_lib = src_bins.any? { |b| File.exists?(b.join(addon_lib)) }
@@ -250,7 +263,7 @@ module Lapis
             end
           when "macos"
             mac_libs = if addon_name == "crystal_integration"
-                         ["crystal_bridge.dylib", "plugin.dylib"]
+                         ["crystal_bridge.dylib", "plugin.dylib", "liblapis_compiler.dylib"]
                        else
                          addon_lib = "#{addon_name}.dylib"
                          has_addon_lib = src_bins.any? { |b| File.exists?(b.join(addon_lib)) }
@@ -261,11 +274,29 @@ module Lapis
               src = src_bins.compact_map { |b| b.join(lib_file) if File.exists?(b.join(lib_file)) }.first?
               safe_copy(src, dest_bin.join(lib_file)) if src
             end
+            if addon_name == "crystal_integration"
+              src_bins.each do |bdir|
+                next unless Dir.exists?(bdir)
+                Dir.each_child(bdir) do |fn|
+                  next unless fn.starts_with?("lib") && (fn.ends_with?(".dylib") || fn.ends_with?(".a"))
+                  next if fn == "libgodot.dylib"
+                  safe_copy(bdir.join(fn), dest_bin.join(fn)) unless File.exists?(dest_bin.join(fn))
+                end
+              end
+            end
           when "android"
             android_arm = addon_dir.join("bin/android/arm64-v8a")
             if Dir.exists?(android_arm)
               FileUtils.mkdir_p(dest_bin.join("android/arm64-v8a"))
               FileUtils.cp_r(android_arm.to_s, dest_bin.join("android").to_s)
+            end
+          when "web", "wasm"
+            web_candidates = [addon_dir.join("bin/web"), base.join("bin/web"), root.join("bin/web")]
+            if web_src = web_candidates.find { |d| Dir.exists?(d) && !Dir.glob(d.join("*.wasm").to_s.gsub('\\', '/')).empty? }
+              FileUtils.mkdir_p(dest_bin.join("web"))
+              Dir.each_child(web_src) do |wf|
+                safe_copy(web_src.join(wf), dest_bin.join("web", wf)) if wf.ends_with?(".wasm")
+              end
             end
           end
 
@@ -317,6 +348,12 @@ module Lapis
           Core::Logger.warn("Lapis executable not found at #{lapis_exe}")
         end
 
+        if plat == "windows"
+          if stub_exe = find_prebuilt_installer_stub(root)
+            safe_copy(stub_exe, stage_dir.join("lapis_installer_stub.exe"))
+          end
+        end
+
         # Include bundled addon if available, including prebuilt bridge & editor plugin binaries
         addon_src = root.join("addons/crystal_integration")
         if Dir.exists?(addon_src)
@@ -327,15 +364,39 @@ module Lapis
           FileUtils.mkdir_p(stage_addon_bin) unless Dir.exists?(stage_addon_bin)
           addon_libs = case plat
                        when "windows"
-                         ["crystal_bridge.dll", "plugin.dll", "gc.dll", "iconv-2.dll", "pcre2-8.dll"]
+                         ["crystal_bridge.dll", "plugin.dll", "lapis_compiler.dll", "gc.dll", "iconv-2.dll", "pcre2-8.dll", "libz.dll", "yaml.dll", "libffi-8.dll", "libcrypto-4-x64.dll", "libssl-4-x64.dll"]
                        when "macos"
-                         ["crystal_bridge.dylib", "plugin.dylib"]
+                         ["crystal_bridge.dylib", "plugin.dylib", "liblapis_compiler.dylib"]
                        else
-                         ["crystal_bridge.so", "plugin.so"]
+                         ["crystal_bridge.so", "plugin.so", "liblapis_compiler.so", "libgc.so", "libgc.so.1", "libpcre2-8.so", "libpcre2-8.so.0"]
                        end
           addon_libs.each do |lib_name|
             src_lib = [root.join("bin", lib_name), addon_src.join("bin", lib_name)].find { |p| File.exists?(p) }
             safe_copy(src_lib, stage_addon_bin.join(lib_name)) if src_lib
+          end
+          if plat == "macos"
+            [root.join("bin"), addon_src.join("bin")].each do |bdir|
+              next unless Dir.exists?(bdir)
+              Dir.each_child(bdir) do |fn|
+                next unless fn.starts_with?("lib") && (fn.ends_with?(".dylib") || fn.ends_with?(".a"))
+                next if fn == "libgodot.dylib"
+                safe_copy(bdir.join(fn), stage_addon_bin.join(fn)) unless File.exists?(stage_addon_bin.join(fn))
+                if fn.ends_with?(".dylib") && fn != "liblapis_compiler.dylib"
+                  safe_copy(bdir.join(fn), stage_dir.join(fn)) unless File.exists?(stage_dir.join(fn))
+                end
+              end
+            end
+          end
+          if plat == "windows" && Dir.exists?(root.join("rsrc/windows/libs"))
+            stage_win_lib = stage_dir.join("lib")
+            stage_addon_win_lib = stage_addon.join("lib/windows")
+            FileUtils.mkdir_p(stage_win_lib)
+            FileUtils.mkdir_p(stage_addon_win_lib)
+            Dir.each_child(root.join("rsrc/windows/libs")) do |lf|
+              next unless lf.ends_with?(".lib")
+              safe_copy(root.join("rsrc/windows/libs", lf), stage_win_lib.join(lf))
+              safe_copy(root.join("rsrc/windows/libs", lf), stage_addon_win_lib.join(lf))
+            end
           end
           Core::Env.purge_foreign_binaries(stage_addon)
         end
@@ -391,13 +452,15 @@ Version: #{deb_control_ver}
 Section: devel
 Priority: optional
 Architecture: #{arch}
-Depends: crystal, radare2
-Recommends: make, git, g++ | clang
+Depends: libc6, libstdc++6, zlib1g
+Recommends: radare2, git, g++ | clang
+Suggests: crystal
 Maintainer: LibGodot Crystal Contributors <https://github.com/sol-vin/lapis>
 Homepage: https://github.com/sol-vin/lapis
-Description: Lapis: Unified Crystal Engine Toolchain for Godot
- Lapis provides unified project management, compilation, GDExtension bindings,
- testing, and packaging for Godot games developed with Crystal.
+Description: Lapis: Self-Contained Crystal Engine Toolchain for Godot
+ Lapis provides unified project management, embedded LLVM 24 Crystal compilation,
+ in-process LLD linking, GDExtension bindings, testing, and packaging for Godot
+ games developed with Crystal — without requiring an external Crystal install.
 CONTROL
         File.write(stage_dir.join("DEBIAN/control"), control_content.strip + "\n")
 
@@ -413,10 +476,11 @@ CONTROL
 
         addon_src = root.join("addons/crystal_integration")
         if Dir.exists?(addon_src)
+          FileUtils.mkdir_p(stage_dir.join("usr/share/lapis/addons"))
           FileUtils.cp_r(addon_src.to_s, stage_dir.join("usr/share/lapis/addons").to_s)
           deb_addon_bin = stage_dir.join("usr/share/lapis/addons/crystal_integration/bin")
           FileUtils.mkdir_p(deb_addon_bin) unless Dir.exists?(deb_addon_bin)
-          ["crystal_bridge.so", "plugin.so"].each do |lib_name|
+          ["crystal_bridge.so", "plugin.so", "liblapis_compiler.so", "libgc.so", "libgc.so.1", "libpcre2-8.so", "libpcre2-8.so.0"].each do |lib_name|
             src_lib = [root.join("bin", lib_name), addon_src.join("bin", lib_name)].find { |p| File.exists?(p) }
             if src_lib
               safe_copy(src_lib, deb_addon_bin.join(lib_name))
@@ -457,29 +521,158 @@ CONTROL
         0
       end
 
-      def self.find_iscc : String?
-        if path = Process.find_executable("iscc") || Process.find_executable("iscc.exe")
-          return path
+      def self.find_prebuilt_installer_stub(root : Path? = nil) : Path?
+        candidates = [] of Path
+        if r = root
+          candidates << r.join("bin/lapis_installer_stub.exe")
+          candidates << r.join("addons/crystal_integration/bin/lapis_installer_stub.exe")
         end
+        if exe_p = Process.executable_path
+          exe_dir = Path.new(exe_p).parent
+          candidates << exe_dir.join("lapis_installer_stub.exe")
+          candidates << exe_dir.parent.join("bin/lapis_installer_stub.exe")
+        end
+        candidates.find { |c| File.exists?(c) }
+      end
 
+      private def self.installer_stub_stale?(stub_exe : Path, root : Path) : Bool
+        return true unless File.exists?(stub_exe)
+        src_dir = root.join("tools/installer")
+        return false unless Dir.exists?(src_dir)
+        stub_mtime = File.info(stub_exe).modification_time
+        ["manifest.cr", "win32_bindings.cr", "engine.cr", "lapis_installer_stub.cr"].each do |f|
+          p = src_dir.join(f)
+          return true if File.exists?(p) && File.info(p).modification_time > stub_mtime
+        end
+        res_p = root.join("rsrc/windows/installer_manifest.res")
+        return true if File.exists?(res_p) && File.info(res_p).modification_time > stub_mtime
+        false
+      rescue
+        false
+      end
+
+      def self.ensure_windows_installer_stub(root : Path, release : Bool = true) : Path?
         {% if flag?(:windows) %}
-          user_profile = ENV["USERPROFILE"]? || ""
-          local_app_data = ENV["LOCALAPPDATA"]? || ""
-          candidates = [
-            "C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe",
-            "C:\\Program Files\\Inno Setup 6\\ISCC.exe",
-            "C:\\Program Files (x86)\\Inno Setup 7\\ISCC.exe",
-            "C:\\Program Files\\Inno Setup 7\\ISCC.exe",
-            "C:\\ProgramData\\chocolatey\\bin\\iscc.exe",
-            File.join(local_app_data, "Programs", "Inno Setup 6", "ISCC.exe"),
-            File.join(local_app_data, "Programs", "Inno Setup 7", "ISCC.exe"),
-            File.join(user_profile, "scoop", "apps", "innosetup", "current", "ISCC.exe"),
-          ]
-          candidates.each do |cand|
-            return cand if File.exists?(cand)
+          prebuilt = find_prebuilt_installer_stub(root)
+          if prebuilt && !installer_stub_stale?(prebuilt, root)
+            return prebuilt
           end
+
+          # Prepare source directory (either in repo or extracted from BakedFileSystem)
+          repo_stub_src = root.join("tools/installer/lapis_installer_stub.cr")
+          temp_src_root : Path? = nil
+          work_root = if File.exists?(repo_stub_src)
+                        root
+                      else
+                        tmp = Path.new(Dir.tempdir, "lapis_stub_build_#{Process.pid}")
+                        FileUtils.rm_rf(tmp) if Dir.exists?(tmp)
+                        FileUtils.mkdir_p(tmp.join("tools/installer"))
+                        FileUtils.mkdir_p(tmp.join("rsrc/windows"))
+                        [
+                          "tools/installer/manifest.cr",
+                          "tools/installer/win32_bindings.cr",
+                          "tools/installer/engine.cr",
+                          "tools/installer/lapis_installer_stub.cr",
+                          "rsrc/windows/installer_manifest.res",
+                        ].each do |rel|
+                          Core::BakedFileSystem.extract_file(rel, tmp.join(rel))
+                        end
+                        temp_src_root = tmp
+                        tmp
+                      end
+
+          begin
+            entry_cr = work_root.join("tools/installer/lapis_installer_stub.cr")
+            return prebuilt unless File.exists?(entry_cr)
+
+            out_stub = if Dir.exists?(root.join("bin")) || File.exists?(repo_stub_src)
+                         FileUtils.mkdir_p(root.join("bin"))
+                         root.join("bin/lapis_installer_stub.exe")
+                       else
+                         Path.new(Dir.tempdir, "lapis_installer_stub_#{Process.pid}.exe")
+                       end
+
+            link_flags = "/SUBSYSTEM:WINDOWS /ENTRY:wmainCRTStartup"
+
+            lib_dirs = [] of String
+            [
+              root.join("rsrc/windows/libs"),
+              root.join("lib"),
+              (Process.executable_path ? Path.new(Process.executable_path.not_nil!).parent.parent.join("lib") : nil),
+            ].compact.each do |ld|
+              lib_dirs << ld.to_s if Dir.exists?(ld)
+            end
+
+            Core::Logger.step("Package", "Compiling native Windows GUI installer stub...")
+            if Lapis::EmbeddedCompiler.available?(root.to_s)
+              spec = Lapis::EmbeddedCompiler::BuildSpec.new(
+                entry: entry_cr.to_s,
+                output: out_stub.to_s,
+                working_dir: work_root.to_s,
+                library_paths: lib_dirs,
+                flags: ["static"],
+                link_flags: link_flags,
+                release: release,
+                debug: false
+              )
+              res = Lapis::EmbeddedCompiler.build(spec, search_hint: root.to_s)
+              return out_stub if res.success && File.exists?(out_stub)
+            end
+
+            if crystal_exe = Process.find_executable("crystal")
+              c_args = ["build"]
+              c_args << "--release" if release
+              c_args << "--static"
+              c_args << "--link-flags" << link_flags
+              c_args << entry_cr.to_s << "-o" << out_stub.to_s
+              status = Core::ProcessRunner.run(crystal_exe, c_args)
+              return out_stub if status.success? && File.exists?(out_stub)
+            end
+
+            prebuilt
+          ensure
+            if t = temp_src_root
+              FileUtils.rm_rf(t) if Dir.exists?(t)
+            end
+          end
+        {% else %}
+          nil
         {% end %}
-        nil
+      end
+
+      def self.lapis_toolchain_companion_tasks : Array(Lapis::Installer::CompanionTask)
+        [
+          Lapis::Installer::CompanionTask.new(
+            id: "vctools",
+            title_missing: "Install MSVC C++ Build Tools & Windows SDK (Needed for Windows system .lib linking)",
+            title_present: "MSVC C++ Build Tools & Windows SDK (Found on system)",
+            probe_kind: "msvc",
+            default_when_missing: true
+          ),
+          Lapis::Installer::CompanionTask.new(
+            id: "radare2",
+            title_missing: "Install radare2 Native Debugger (Recommended for in-editor debugging & decompilation)",
+            title_present: "radare2 Native Debugger & Decompiler (Verified in PATH)",
+            probe_kind: "exe_in_path",
+            probe_arg: "radare2.exe|-v",
+            default_when_missing: true
+          ),
+          Lapis::Installer::CompanionTask.new(
+            id: "git",
+            title_missing: "Install & Register Git (Recommended for shard repository fetching)",
+            title_present: "Git for Windows (Verified in PATH)",
+            probe_kind: "exe_in_path",
+            probe_arg: "git.exe|--version",
+            default_when_missing: true
+          ),
+          Lapis::Installer::CompanionTask.new(
+            id: "crystal",
+            title_missing: "Standalone Crystal CLI & Shards (Optional — Crystal compiler is already embedded in Lapis)",
+            title_present: "Standalone Crystal CLI (Verified in PATH — optional; compiler is already embedded)",
+            probe_kind: "crystal",
+            default_when_missing: false
+          ),
+        ]
       end
 
       def self.package_windows_installer(
@@ -493,54 +686,44 @@ CONTROL
           return 1
         end
 
-        pkg_ver = version || Lapis::VERSION
-        pkg_ver = pkg_ver.lstrip('v')
+        pkg_ver = (version || Lapis::VERSION).lstrip('v')
         dest_exe = out_path || root.join("bin/windows/lapis-setup-windows-x86_64.exe")
+
+        stub_exe = ensure_windows_installer_stub(root, release: true)
+        unless stub_exe && File.exists?(stub_exe)
+          Core::Logger.error("Unable to locate or compile lapis_installer_stub.exe for Windows installer packaging.")
+          return 1
+        end
 
         Core::Logger.step("Package", "Packaging Windows Installer for Lapis v#{pkg_ver}...")
         stage_dir = root.join("scratch/installer_stage")
         FileUtils.rm_rf(stage_dir) if Dir.exists?(stage_dir)
-        FileUtils.mkdir_p(stage_dir)
+        stage_bin = stage_dir.join("bin")
+        FileUtils.mkdir_p(stage_bin)
 
-        # 1. Stage standalone lapis.exe
+        # 1. Stage standalone lapis.exe + lapis_installer_stub.exe into {app}\bin
         lapis_exe = root.join("bin/lapis#{Core::Env.exe_ext}")
         lapis_exe = Path.new(Process.executable_path.not_nil!) if !File.exists?(lapis_exe) && Process.executable_path
         if File.exists?(lapis_exe)
-          safe_copy(lapis_exe, stage_dir.join("lapis.exe"))
+          safe_copy(lapis_exe, stage_bin.join("lapis.exe"))
         else
           Core::Logger.warn("Lapis executable not found at #{lapis_exe}")
         end
+        safe_copy(stub_exe, stage_bin.join("lapis_installer_stub.exe"))
 
-        # 2. Stage temporary install_deps.ps1 (used by installer in {tmp} then deleted)
+        # 2. Stage temporary install_deps.ps1 into _installer_temp/ (extracted only to %TEMP% during post-install)
         deps_script = root.join("scripts/windows/install_deps.ps1")
         if File.exists?(deps_script)
-          safe_copy(deps_script, stage_dir.join("install_deps.ps1"))
+          stage_tmp = stage_dir.join("_installer_temp")
+          FileUtils.mkdir_p(stage_tmp)
+          safe_copy(deps_script, stage_tmp.join("install_deps.ps1"))
+        elsif Core::BakedFileSystem.has_file?("scripts/windows/install_deps.ps1")
+          stage_tmp = stage_dir.join("_installer_temp")
+          FileUtils.mkdir_p(stage_tmp)
+          Core::BakedFileSystem.extract_file("scripts/windows/install_deps.ps1", stage_tmp.join("install_deps.ps1"))
         end
 
-        # 3. Stage crystalline.exe if present (for bundling into {app}\bin)
-        crystalline_candidates = [
-          root.join("bin/crystalline#{Core::Env.exe_ext}"),
-          root.join("scratch/crystalline/bin/crystalline#{Core::Env.exe_ext}"),
-        ]
-        {% if flag?(:windows) %}
-          if local_app_data = ENV["LOCALAPPDATA"]?
-            crystalline_candidates << Path.new(local_app_data, "Programs", "Lapis", "bin", "crystalline.exe")
-          end
-        {% end %}
-        if found_sys = Process.find_executable("crystalline")
-          crystalline_candidates << Path.new(found_sys)
-        end
-
-        if crystalline_exe = crystalline_candidates.find { |p| File.exists?(p) }
-          safe_copy(crystalline_exe, stage_dir.join("crystalline.exe"))
-          Core::Logger.info("Staged Crystalline LSP binary (#{crystalline_exe}) for installer payload")
-        end
-
-        # 3b. Stage standalone make.exe and vswhere.exe if available (for 100% offline build readiness in {app}\bin)
-        make_candidates = [
-          root.join("bin/make#{Core::Env.exe_ext}"),
-          root.join("scratch/installer_tools/make#{Core::Env.exe_ext}"),
-        ]
+        # 3. Stage vswhere.exe if available (into {app}\bin)
         vswhere_candidates = [
           root.join("bin/vswhere#{Core::Env.exe_ext}"),
           root.join("scratch/installer_tools/vswhere#{Core::Env.exe_ext}"),
@@ -550,119 +733,116 @@ CONTROL
           local_app = ENV["LOCALAPPDATA"]? || ""
           pf86 = ENV["ProgramFiles(x86)"]? || ""
           pf = ENV["ProgramFiles"]? || ""
-          if !user_profile.empty?
-            # Prefer Scoop/ezwinports standalone make.exe (zero external DLL dependencies)
-            make_candidates << Path.new(user_profile, "scoop", "apps", "make", "current", "bin", "make.exe")
-            make_candidates << Path.new(user_profile, "scoop", "apps", "make", "current", "make.exe")
-            vswhere_candidates << Path.new(user_profile, "scoop", "apps", "vswhere", "current", "vswhere.exe")
-          end
-          if !local_app.empty?
-            make_candidates << Path.new(local_app, "Programs", "Lapis", "bin", "make.exe")
-            vswhere_candidates << Path.new(local_app, "Programs", "Lapis", "bin", "vswhere.exe")
-          end
-          if !pf86.empty?
-            vswhere_candidates << Path.new(pf86, "Microsoft Visual Studio", "Installer", "vswhere.exe")
-          end
-          if !pf.empty?
-            vswhere_candidates << Path.new(pf, "Microsoft Visual Studio", "Installer", "vswhere.exe")
-          end
+          vswhere_candidates << Path.new(user_profile, "scoop", "apps", "vswhere", "current", "vswhere.exe") unless user_profile.empty?
+          vswhere_candidates << Path.new(local_app, "Programs", "Lapis", "bin", "vswhere.exe") unless local_app.empty?
+          vswhere_candidates << Path.new(pf86, "Microsoft Visual Studio", "Installer", "vswhere.exe") unless pf86.empty?
+          vswhere_candidates << Path.new(pf, "Microsoft Visual Studio", "Installer", "vswhere.exe") unless pf.empty?
         {% end %}
 
-        if make_exe = make_candidates.find { |p| File.exists?(p) }
-          safe_copy(make_exe, stage_dir.join("make.exe"))
-          Core::Logger.info("Staged standalone GNU Make binary (#{make_exe}) for installer payload")
-        end
-
         if vswhere_exe = vswhere_candidates.find { |p| File.exists?(p) }
-          safe_copy(vswhere_exe, stage_dir.join("vswhere.exe"))
+          safe_copy(vswhere_exe, stage_bin.join("vswhere.exe"))
           Core::Logger.info("Staged vswhere.exe binary (#{vswhere_exe}) for installer payload")
         end
 
-        # 3c. Stage radare2.exe only from self-contained local bundles (never stage Chocolatey/Scoop wrapper shims without libr_*.dll)
+        # 3c. Stage radare2.exe only from self-contained local bundles
         radare2_candidates = [
           root.join("bin/radare2#{Core::Env.exe_ext}"),
           root.join("scratch/radare2/bin/radare2#{Core::Env.exe_ext}"),
         ]
         if radare2_exe = radare2_candidates.find { |p| File.exists?(p) }
-          safe_copy(radare2_exe, stage_dir.join("radare2.exe"))
+          safe_copy(radare2_exe, stage_bin.join("radare2.exe"))
           Core::Logger.info("Staged radare2 debugger binary (#{radare2_exe}) for installer payload")
           r2_companion = radare2_exe.parent.join("r2#{Core::Env.exe_ext}")
-          if File.exists?(r2_companion)
-            safe_copy(r2_companion, stage_dir.join("r2.exe"))
-          end
+          safe_copy(r2_companion, stage_bin.join("r2.exe")) if File.exists?(r2_companion)
         end
 
-        # 4. Stage runtime & editor plugin DLLs (crystal_bridge.dll, plugin.dll, libgodot.dll, gc.dll, pcre2-8.dll, iconv-2.dll)
-        ["crystal_bridge.dll", "plugin.dll", "libgodot.dll", "gc.dll", "pcre2-8.dll", "iconv-2.dll"].each do |dll|
-          dll_path = root.join("bin/#{dll}")
-          if File.exists?(dll_path)
-            safe_copy(dll_path, stage_dir.join(dll))
+        # 4. Stage runtime, embedded compiler & editor plugin DLLs into {app}\bin
+        ["crystal_bridge.dll", "plugin.dll", "lapis_compiler.dll", "libgodot.dll", "gc.dll", "pcre2-8.dll", "iconv-2.dll", "libz.dll", "yaml.dll", "libffi-8.dll", "libcrypto-4-x64.dll", "libssl-4-x64.dll"].each do |dll|
+          dll_path = [root.join("bin", dll), root.join("addons/crystal_integration/bin", dll)].find { |p| File.exists?(p) }
+          if dll_path
+            safe_copy(dll_path, stage_bin.join(dll))
             Core::Logger.info("Staged runtime dependency #{dll} for installer payload")
           end
         end
 
-        # 4b. Stage Inno Setup installer if available in scratch/ or bin/ (for offline installation)
-        inno_candidates = [
-          root.join("scratch/innosetup-installer.exe"),
-          root.join("scratch/innosetup-setup.exe"),
-          root.join("bin/innosetup-installer.exe"),
-        ]
-        if inno_exe = inno_candidates.find { |p| File.exists?(p) }
-          safe_copy(inno_exe, stage_dir.join("innosetup-installer.exe"))
-          Core::Logger.info("Staged Inno Setup installer (#{inno_exe}) for offline installer payload")
+        # 4a. Stage Windows runtime import/static .lib files into {app}\lib
+        win_libs_src = root.join("rsrc/windows/libs")
+        if Dir.exists?(win_libs_src)
+          stage_lib_dir = stage_dir.join("lib")
+          FileUtils.mkdir_p(stage_lib_dir)
+          Dir.each_child(win_libs_src) do |lf|
+            safe_copy(win_libs_src.join(lf), stage_lib_dir.join(lf)) if lf.ends_with?(".lib")
+          end
+          Core::Logger.info("Staged Windows runtime .lib archives into installer payload")
         end
 
-        # Stage docs and license
+        # 4b. Stage lightweight addons/crystal_integration metadata/scripts
+        addon_src = root.join("addons/crystal_integration")
+        if Dir.exists?(addon_src)
+          stage_addon = stage_dir.join("addons/crystal_integration")
+          FileUtils.mkdir_p(stage_addon)
+          Dir.each_child(addon_src) do |entry|
+            next if entry == "bin" || entry == ".godot"
+            src_e = addon_src.join(entry)
+            if File.directory?(src_e)
+              FileUtils.cp_r(src_e.to_s, stage_addon.join(entry).to_s)
+            else
+              safe_copy(src_e, stage_addon.join(entry))
+            end
+          end
+        end
+
+        # Stage docs and license into {app}
         ["README.md", "LICENSE"].each do |doc|
           doc_path = root.join(doc)
           safe_copy(doc_path, stage_dir.join(doc)) if File.exists?(doc_path)
         end
 
-        # 5. Compile with Inno Setup Compiler (ISCC)
-        iss_path = root.join("packaging/windows/lapis_installer.iss")
-        unless File.exists?(iss_path)
-          Core::Logger.error("Inno Setup script not found at #{iss_path}")
-          return 1
-        end
+        # 5. Assemble self-contained Lapis Windows Setup GUI executable (stub + DEFLATE ZIP + Manifest + LPSI trailer)
+        manifest = Lapis::Installer::Manifest.new(
+          app_id: "{D1A2E3B4-5C6D-7E8F-9A0B-1C2D3E4F5A6B}",
+          app_name: "Lapis",
+          app_version: pkg_ver,
+          default_dir_name: "Lapis",
+          publisher: "LibGodot Crystal Contributors",
+          publisher_url: "https://github.com/sol-vin/lapis",
+          support_url: "https://github.com/sol-vin/lapis/issues",
+          updates_url: "https://github.com/sol-vin/lapis/releases",
+          start_menu_group: "Lapis Toolchain",
+          main_exe_rel: nil,
+          display_icon_rel: "bin\\lapis.exe",
+          add_to_path_rel: "bin",
+          add_to_path_default: true,
+          start_menu_default: true,
+          desktop_shortcut_default: false,
+          launch_after_install_default: false,
+          shortcuts: [
+            Lapis::Installer::ShortcutSpec.new(
+              name: "Lapis Command Prompt",
+              target_rel: "{cmd}",
+              arguments: "/k \"\"{install_dir}\\bin\\lapis.exe\" --help\"",
+              working_dir_rel: "{userprofile}",
+              icon_rel: "bin\\lapis.exe",
+              description: "Open Lapis Toolchain Command Prompt",
+              location: "start_menu"
+            ),
+          ],
+          companion_tasks: lapis_toolchain_companion_tasks,
+          post_install_ps1_rel: "_installer_temp/install_deps.ps1"
+        )
 
-        FileUtils.mkdir_p(dest_exe.parent) unless Dir.exists?(dest_exe.parent)
-        File.delete(dest_exe) if File.exists?(dest_exe)
-
-        iscc = find_iscc
-        if iscc
-          Core::Logger.step("Package", "Compiling Inno Setup installer via #{iscc}...")
-          out_dir = dest_exe.parent.to_s.gsub('/', '\\')
-          base_name = dest_exe.basename(".exe")
-          args = [
-            "/DAppVersion=#{pkg_ver}",
-            "/DSourceDir=#{stage_dir.to_s.gsub('/', '\\')}",
-            "/DOutputDir=#{out_dir}",
-            "/DOutputBaseFilename=#{base_name}",
-            "/Q",
-            iss_path.to_s.gsub('/', '\\'),
-          ]
-          status = Core::ProcessRunner.run(iscc, args)
-          if status.success? && File.exists?(dest_exe)
-            Core::Logger.success("Successfully generated Windows installer: #{dest_exe.basename} (#{File.size(dest_exe)} bytes)")
-            rel_dist = root.join("bin/release_dist")
-            if Dir.exists?(rel_dist) && dest_exe.parent != rel_dist
-              safe_copy(dest_exe, rel_dist.join(dest_exe.basename))
-            end
-            FileUtils.rm_rf(stage_dir) if Dir.exists?(stage_dir)
-            return 0
-          else
-            Core::Logger.error("Inno Setup compiler failed to build #{dest_exe.basename}")
-            return 1
+        begin
+          total_size = Lapis::Installer::Trailer.pack_installer(stub_exe, stage_dir, manifest, dest_exe)
+          Core::Logger.success("Successfully generated native Lapis Windows installer: #{dest_exe.basename} (#{total_size} bytes)")
+          rel_dist = root.join("bin/release_dist")
+          if Dir.exists?(rel_dist) && dest_exe.parent != rel_dist
+            safe_copy(dest_exe, rel_dist.join(dest_exe.basename))
           end
-        else
-          if ENV["CI"]? == "true"
-            Core::Logger.error("Inno Setup compiler ('iscc') was not found on CI runner. Cannot build #{dest_exe.basename}.")
-            return 1
-          end
-          Core::Logger.warn("Inno Setup compiler ('iscc') was not found in PATH or standard directories.")
-          Core::Logger.info("Tip: Install Inno Setup via 'choco install innosetup -y' or 'winget install JRSoftware.InnoSetup' to compile.")
-          Core::Logger.info("Staged installer files preserved at #{stage_dir}")
-          return 0
+          FileUtils.rm_rf(stage_dir) if Dir.exists?(stage_dir)
+          0
+        rescue ex
+          Core::Logger.error("Failed to pack Windows installer #{dest_exe.basename}: #{ex.message}")
+          1
         end
       end
 
@@ -1564,11 +1744,11 @@ CONTROL
         FileUtils.mkdir_p(dist_dir) unless Dir.exists?(dist_dir)
 
         if Core::Env.windows?
-          iscc = find_iscc
-          unless iscc
-            Core::Logger.warn("Inno Setup compiler ('iscc') was not found in PATH or standard directories.")
-            Core::Logger.info("Tip: Install Inno Setup via 'scoop install innosetup' or 'winget install JRSoftware.InnoSetup'.")
-            return 0
+          repo_or_proj_root = Core::Env.is_libgodot_repo?(Core::Env::ROOT_DIR) ? Core::Env::ROOT_DIR : proj_dir
+          stub_exe = ensure_windows_installer_stub(repo_or_proj_root, release: true)
+          unless stub_exe && File.exists?(stub_exe)
+            Core::Logger.error("Unable to locate or compile lapis_installer_stub.exe for Windows game installer packaging.")
+            return 1
           end
 
           stage_dir = proj_dir.join("scratch/game_installer_stage")
@@ -1587,54 +1767,48 @@ CONTROL
           end
 
           dest_exe = out_path || dist_dir.join("#{clean_name}-setup-windows-x86_64.exe")
-          out_dir = dest_exe.parent.to_s.gsub('/', '\\')
-          base_filename = dest_exe.basename(".exe")
-          iss_file = stage_dir.join("game_installer.iss")
-
           main_exe_name = if File.exists?(stage_dir.join("#{game_name}.exe"))
                             "#{game_name}.exe"
+                          elsif File.exists?(stage_dir.join("#{clean_name}.exe"))
+                            "#{clean_name}.exe"
                           else
-                            Dir.children(stage_dir).find { |f| f.ends_with?(".exe") } || "game.exe"
+                            Dir.children(stage_dir).find { |f| f.ends_with?(".exe") && f != "uninstall.exe" } || "game.exe"
                           end
 
-          iss_content = <<-ISS
-[Setup]
-AppId={{#{clean_name}-Game-Installer}}
-AppName=#{game_name}
-AppVersion=#{game_version}
-AppPublisher=#{game_name}
-DefaultDirName={autopf}\\#{game_name}
-DefaultGroupName=#{game_name}
-OutputDir=#{out_dir}
-OutputBaseFilename=#{base_filename}
-Compression=lzma2/ultra64
-SolidCompression=yes
-WizardStyle=modern
+          manifest = Lapis::Installer::Manifest.new(
+            app_id: "LapisGame.#{clean_name}",
+            app_name: game_name,
+            app_version: game_version.lstrip('v'),
+            default_dir_name: game_name,
+            publisher: game_name,
+            start_menu_group: game_name,
+            main_exe_rel: main_exe_name,
+            display_icon_rel: main_exe_name,
+            add_to_path_rel: nil,
+            add_to_path_default: false,
+            start_menu_default: true,
+            desktop_shortcut_default: false,
+            launch_after_install_default: true,
+            shortcuts: [
+              Lapis::Installer::ShortcutSpec.new(
+                name: game_name,
+                target_rel: main_exe_name,
+                working_dir_rel: "",
+                icon_rel: main_exe_name,
+                description: "Play #{game_name}",
+                location: "start_menu"
+              ),
+            ]
+          )
 
-[Tasks]
-Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-
-[Files]
-Source: "#{stage_dir.to_s.gsub('/', '\\')}\\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-
-[Icons]
-Name: "{group}\\#{game_name}"; Filename: "{app}\\#{main_exe_name}"
-Name: "{group}\\{cm:UninstallProgram,#{game_name}}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\\#{game_name}"; Filename: "{app}\\#{main_exe_name}"; Tasks: desktopicon
-
-[Run]
-Filename: "{app}\\#{main_exe_name}"; Description: "{cm:LaunchProgram,#{game_name}}"; Flags: nowait postinstall skipifsilent
-ISS
-          File.write(iss_file, iss_content)
-
-          Core::Logger.step("PackageInstaller", "Compiling Windows installer via Inno Setup...")
-          status = Core::ProcessRunner.run(iscc, ["/Q", iss_file.to_s.gsub('/', '\\')])
-          if status.success? && File.exists?(dest_exe)
-            Core::Logger.success("Successfully generated game installer: #{dest_exe} (#{File.size(dest_exe)} bytes)!")
+          Core::Logger.step("PackageInstaller", "Assembling native Windows GUI installer for '#{game_name}'...")
+          begin
+            total_size = Lapis::Installer::Trailer.pack_installer(stub_exe, stage_dir, manifest, dest_exe)
+            Core::Logger.success("Successfully generated game installer: #{dest_exe} (#{total_size} bytes)!")
             FileUtils.rm_rf(stage_dir) if Dir.exists?(stage_dir)
             return 0
-          else
-            Core::Logger.error("Failed to compile installer with Inno Setup.")
+          rescue ex
+            Core::Logger.error("Failed to assemble Windows game installer: #{ex.message}")
             return 1
           end
         elsif Core::Env.linux?
@@ -1746,7 +1920,7 @@ CONTROL
           package_deb(root, out_dir.join("lapis_#{Lapis::VERSION}_amd64.deb"))
         end
 
-        if Core::Env.windows? && File.exists?(root.join("packaging/windows/lapis_installer.iss"))
+        if Core::Env.windows?
           package_windows_installer(root, out_dir.join("lapis-setup-windows-x86_64.exe"), version: Lapis::VERSION, release: release)
         end
 
@@ -1776,6 +1950,591 @@ CONTROL
         0
       end
 
+      def self.ensure_web_export_preset(
+        proj_dir : Path,
+        threads : Bool = false,
+        monolithic : Bool = false,
+        custom_template : String? = nil,
+      ) : Nil
+        presets_file = proj_dir.join("export_presets.cfg")
+        ext_val = monolithic ? "false" : "true"
+        thr_val = threads ? "true" : "false"
+        tpl_val = custom_template || ""
+
+        if !File.exists?(presets_file)
+          content = <<-CFG
+[preset.0]
+
+name="Web"
+platform="Web"
+runnable=true
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter="*.gdextension,*.cfg,*.map,*.pal,*.fgd,*.tres,*.ogg,*.gdshader,*.gdshaderinc,*.txt,*.json"
+exclude_filter=""
+export_path="dist/web/index.html"
+encryption_include_filters=""
+encryption_exclude_filters=""
+encrypt_pck=false
+encrypt_directory=false
+
+[preset.0.options]
+
+custom_template/debug="#{tpl_val}"
+custom_template/release="#{tpl_val}"
+variant/extensions_support=#{ext_val}
+variant/thread_support=#{thr_val}
+vram_texture_compression/for_desktop=true
+vram_texture_compression/for_mobile=false
+html/export_icon=true
+html/custom_html_shell=""
+html/head_include=""
+html/canvas_resize_policy=2
+html/focus_canvas_on_start=true
+html/experimental_virtual_keyboard=false
+progressive_web_app/enabled=false
+CFG
+          File.write(presets_file, content + "\n")
+          return
+        end
+
+        raw_existing = File.read(presets_file)
+        existing = raw_existing.lstrip('\uFEFF')
+        if existing.includes?("name=\"Web\"") && existing.includes?("platform=\"Web\"")
+          # Update Web preset options in-place cleanly
+          lines = existing.lines
+          in_web_preset = false
+          in_web_options = false
+          web_preset_idx : String? = nil
+          updated_lines = lines.map do |line|
+            stripped = line.strip
+            if stripped =~ /^\[preset\.(\d+)\]$/
+              in_web_preset = false
+              in_web_options = false
+              web_preset_idx = $1
+              line
+            elsif web_preset_idx && stripped == "name=\"Web\""
+              in_web_preset = true
+              line
+            elsif web_preset_idx && in_web_preset && stripped == "[preset.#{web_preset_idx}.options]"
+              in_web_options = true
+              line
+            elsif stripped.starts_with?("[") && stripped != "[preset.#{web_preset_idx}.options]"
+              in_web_options = false
+              web_preset_idx = nil if !in_web_preset
+              line
+            elsif in_web_options && stripped.starts_with?("variant/extensions_support=")
+              "variant/extensions_support=#{ext_val}"
+            elsif in_web_options && stripped.starts_with?("variant/thread_support=")
+              "variant/thread_support=#{thr_val}"
+            elsif in_web_options && custom_template && stripped.starts_with?("custom_template/release=")
+              "custom_template/release=\"#{tpl_val}\""
+            elsif in_web_options && custom_template && stripped.starts_with?("custom_template/debug=")
+              "custom_template/debug=\"#{tpl_val}\""
+            else
+              line
+            end
+          end
+          new_text = updated_lines.join("\n") + (existing.ends_with?("\n") ? "\n" : "")
+          File.write(presets_file, new_text) if new_text != raw_existing
+        else
+          max_idx = -1
+          existing.scan(/^\[preset\.(\d+)\]/m) do |m|
+            idx = m[1].to_i? || 0
+            max_idx = idx if idx > max_idx
+          end
+          next_idx = max_idx + 1
+          block = <<-CFG
+
+[preset.#{next_idx}]
+
+name="Web"
+platform="Web"
+runnable=true
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter="*.gdextension,*.cfg,*.map,*.pal,*.fgd,*.tres,*.ogg,*.gdshader,*.gdshaderinc,*.txt,*.json"
+exclude_filter=""
+export_path="dist/web/index.html"
+encryption_include_filters=""
+encryption_exclude_filters=""
+encrypt_pck=false
+encrypt_directory=false
+
+[preset.#{next_idx}.options]
+
+custom_template/debug="#{tpl_val}"
+custom_template/release="#{tpl_val}"
+variant/extensions_support=#{ext_val}
+variant/thread_support=#{thr_val}
+vram_texture_compression/for_desktop=true
+vram_texture_compression/for_mobile=false
+html/export_icon=true
+html/custom_html_shell=""
+html/head_include=""
+html/canvas_resize_policy=2
+html/focus_canvas_on_start=true
+html/experimental_virtual_keyboard=false
+progressive_web_app/enabled=false
+CFG
+          File.write(presets_file, existing.rstrip + "\n" + block + "\n")
+        end
+      end
+
+      # Injects lightweight HTML5 browser lifecycle shims into Godot's exported index.html:
+      # 1. Guards HTMLCanvasElement.prototype.requestPointerLock against unhandled Promise rejections on unfocused tabs.
+      # 2. Tracks WebAudio AudioContext instances and automatically calls .resume() on first user gesture.
+      # 3. Hooks Engine(config) to capture rtenv.GodotFS and flushes IDBFS (user://) to IndexedDB on visibilitychange/pagehide.
+      def self.inject_web_browser_shims(html_src : String) : String
+        return html_src if html_src.includes?("__lapisBrowserShimsInstalled")
+
+        pre_shim = <<-HTML
+<script>(function(){if(window.__lapisBrowserShimsInstalled)return;window.__lapisBrowserShimsInstalled=true;window.__lapisPointerLockGuarded=true;if(typeof HTMLCanvasElement!=='undefined'){var origPL=HTMLCanvasElement.prototype.requestPointerLock;if(typeof origPL==='function'){HTMLCanvasElement.prototype.requestPointerLock=function(){try{var p=origPL.apply(this,arguments);if(p&&typeof p.catch==='function')p.catch(function(){});return p;}catch(_e){}};}}var audioCtxs=[];function wrapAC(k){var Orig=window[k];if(typeof Orig!=='function'||Orig.__lapisWrapped)return;var W=function(){var ctx=Reflect.construct(Orig,arguments);if(audioCtxs.indexOf(ctx)===-1)audioCtxs.push(ctx);return ctx;};W.prototype=Orig.prototype;Object.setPrototypeOf(W,Orig);W.__lapisWrapped=true;window[k]=W;}wrapAC('AudioContext');wrapAC('webkitAudioContext');function unlockAudio(){for(var i=audioCtxs.length-1;i>=0;i--){var c=audioCtxs[i];if(!c||c.state==='closed'){audioCtxs.splice(i,1);continue;}if(c.state==='suspended'&&typeof c.resume==='function'){try{var r=c.resume();if(r&&typeof r.catch==='function')r.catch(function(){});}catch(_e){}}}var eng=window.__lapisGodotEngine;if(eng&&eng.rtenv&&eng.rtenv.GodotAudio&&eng.rtenv.GodotAudio.ctx&&eng.rtenv.GodotAudio.ctx.state==='suspended'){try{var gr=eng.rtenv.GodotAudio.ctx.resume();if(gr&&typeof gr.catch==='function')gr.catch(function(){});}catch(_e){}}}['pointerdown','keydown','touchend'].forEach(function(ev){window.addEventListener(ev,unlockAudio,{capture:true,passive:true});});window.__lapisSyncUserFs=function(){try{var eng=window.__lapisGodotEngine;var rt=eng&&eng.rtenv;if(rt&&rt.GodotFS&&typeof rt.GodotFS.sync==='function'){if(!rt.GodotFS.is_persistent||!rt.GodotFS.is_persistent())return false;if(rt.GodotFS._syncing){window.__lapisPendingFsSync=true;return true;}var p=rt.GodotFS.sync();if(p&&typeof p.then==='function'){p.then(function(){if(window.__lapisPendingFsSync){window.__lapisPendingFsSync=false;window.__lapisSyncUserFs();}},function(){window.__lapisPendingFsSync=false;});}return true;}if(typeof FS!=='undefined'&&typeof FS.syncfs==='function'){if(window.__lapisFsSyncInFlight){window.__lapisPendingFsSync=true;return true;}window.__lapisFsSyncInFlight=true;FS.syncfs(false,function(){window.__lapisFsSyncInFlight=false;if(window.__lapisPendingFsSync){window.__lapisPendingFsSync=false;window.__lapisSyncUserFs();}});return true;}}catch(_e){}return false;};if(typeof document!=='undefined'){document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')window.__lapisSyncUserFs();});}window.addEventListener('pagehide',function(){window.__lapisSyncUserFs();});})();</script>
+HTML
+        post_shim = "\n<script>(function(){if(typeof window.Engine==='function'&&!window.Engine.__lapisWrapped){var OrigE=window.Engine;var WE=function(cfg){var inst=new OrigE(cfg);window.__lapisGodotEngine=inst;return inst;};Object.assign(WE,OrigE);WE.prototype=OrigE.prototype;WE.__lapisWrapped=true;window.Engine=WE;}})();</script>"
+
+        if html_src.includes?("<script src=\"index.js\"></script>")
+          html_src.sub("<script src=\"index.js\"></script>", "#{pre_shim}\n<script src=\"index.js\"></script>#{post_shim}")
+        elsif html_src.includes?("<script src=\"index.js\">")
+          html_src.sub("<script src=\"index.js\">", "#{pre_shim}\n<script src=\"index.js\">")
+        else
+          "#{pre_shim}\n#{html_src}#{post_shim}"
+        end
+      end
+
+      def self.package_web(
+        project_path : Path,
+        name : String? = nil,
+        release : Bool = true,
+        target_dir : Path? = nil,
+        out_path : Path? = nil,
+        force_compile : Bool = false,
+        threads : Bool = false,
+        monolithic : Bool = false,
+        fibers : Bool? = nil,
+        without_benchmarks : Bool = true,
+        browser_shims : Bool = true,
+      ) : Int32
+        root = Core::Env::ROOT_DIR
+        proj_dir = project_path.expand
+        unless Dir.exists?(proj_dir) && File.exists?(proj_dir.join("project.godot"))
+          Core::Logger.error("Web Packaging Error: No project.godot found in '#{proj_dir}'.")
+          return 1
+        end
+
+        game_name = name || detect_project_name(proj_dir)
+        clean_name = game_name.gsub(/[^a-zA-Z0-9_\-]/, "-").downcase
+        Core::Logger.step("PackageWeb", "Packaging HTML5 / WebAssembly build for '#{game_name}' (#{threads ? "threads" : "nothreads"}#{monolithic ? ", monolithic" : ", GDExtension dlink"})...")
+
+        build_args = ["-p", proj_dir.to_s]
+        build_args << "-r" if release
+        build_args << "-F" if force_compile
+        build_args << "--threads" if threads
+        if !(fb = fibers).nil?
+          build_args << (fb ? "--fibers" : "--no-fibers")
+        end
+        build_args << (without_benchmarks ? "--without-benchmarks" : "--with-benchmarks")
+
+        build_code = Build.build_web(build_args)
+        return build_code if build_code != 0
+
+        custom_tpl : String? = nil
+        if monolithic
+          godot_src = ENV["GODOT_SOURCE_DIR"]?
+          if godot_src.nil? || godot_src.empty? || !Dir.exists?(godot_src)
+            Core::Logger.error("Monolithic Web build (--monolithic) requires GODOT_SOURCE_DIR pointing to a Godot 4.8 source checkout.")
+            Core::Logger.info("Standard zero-SCons Web builds work out of the box without --monolithic (`lapis package web -r`).")
+            return 1
+          end
+
+          tc = WebToolchain.resolve(proj_dir)
+          deps_dir = threads ? tc.threads_deps_dir : tc.nothreads_deps_dir
+          em_dir = tc.empp_bin ? Path.new(tc.empp_bin.not_nil!).parent : nil
+          emar_bin = em_dir ? (Core::Env.windows? ? em_dir.join("emar.exe").to_s : em_dir.join("emar").to_s) : Process.find_executable("emar")
+          unless emar_bin && deps_dir
+            Core::Logger.error("Could not locate emar / web static archives for monolithic link.")
+            return 1
+          end
+
+          work_dir = proj_dir.join(".godot/lapis_web")
+          mono_a = work_dir.join("liblapis_monolithic.a")
+          File.delete(mono_a) if File.exists?(mono_a)
+          Core::ProcessRunner.run(emar_bin, ["rcs", mono_a.to_s, work_dir.join("crystal_bridge.o").to_s, work_dir.join("game.o").to_s])
+
+          scons_bin = Process.find_executable("scons") || "scons"
+          scons_args = [
+            "platform=web",
+            "target=#{release ? "template_release" : "template_debug"}",
+            "dlink_enabled=no",
+            "threads=#{threads ? "yes" : "no"}",
+            "LINKFLAGS=#{mono_a} #{!threads ? deps_dir.join("libgc.a") : ""} #{deps_dir.join("libpcre2-8.a")} -fwasm-exceptions",
+          ]
+          scons_status = Core::ProcessRunner.run(scons_bin, scons_args, chdir: godot_src)
+          unless scons_status.success?
+            Core::Logger.error("Monolithic Godot SCons Web build failed.")
+            return 1
+          end
+          tpl_zip = Dir.glob(Path.new(godot_src, "bin").to_s.gsub('\\', '/') + "/godot.web*.zip").first?
+          custom_tpl = tpl_zip if tpl_zip
+        end
+
+        ensure_web_export_preset(proj_dir, threads: threads, monolithic: monolithic, custom_template: custom_tpl)
+        Sync.ensure_extension_list(proj_dir)
+
+        godot_exe = Commands::Setup.ensure_godot_binary(proj_dir)
+        unless godot_exe && File.exists?(godot_exe)
+          Core::Logger.error("Godot binary not found. Run 'lapis setup' first.")
+          return 1
+        end
+
+        expected_ver = Core::GodotFinder.expected_version(proj_dir.to_s)
+        ver_folder = expected_ver.gsub('-', '.')
+        tpl_base = if Core::Env.windows?
+                     Path.new(ENV["APPDATA"]? || Path.home.join("AppData/Roaming").to_s).join("Godot/export_templates", ver_folder)
+                   elsif Core::Env.macos?
+                     Path.home.join("Library/Application Support/Godot/export_templates", ver_folder)
+                   else
+                     Path.home.join(".local/share/godot/export_templates", ver_folder)
+                   end
+        dlink_tpl_name = "web_dlink_#{threads ? "threads" : "nothreads"}_#{release ? "release" : "debug"}.zip"
+        if !File.exists?(tpl_base.join(dlink_tpl_name)) && custom_tpl.nil?
+          Core::Logger.step("PackageWeb", "Installing Godot #{expected_ver} export templates...")
+          Setup.install_templates(root, expected_ver)
+        end
+
+        # Ensure Godot's resource/import cache is warm before headless Web export
+        if !Dir.exists?(proj_dir.join(".godot/imported"))
+          Core::Logger.step("PackageWeb", "Importing project assets via headless Godot...")
+          Core::ProcessRunner.run(godot_exe, ["--headless", "--path", proj_dir.to_s, "--import"])
+        end
+
+        web_dir = target_dir || proj_dir.join("dist/web")
+        FileUtils.rm_rf(web_dir) if Dir.exists?(web_dir)
+        FileUtils.mkdir_p(web_dir)
+        if web_dir.parent.expand != proj_dir.expand && web_dir.expand.to_s.starts_with?(proj_dir.expand.to_s)
+          gdignore = web_dir.parent.join(".gdignore")
+          File.write(gdignore, "") unless File.exists?(gdignore)
+        end
+
+        index_html = web_dir.join("index.html")
+        export_flag = release ? "--export-release" : "--export-debug"
+        Core::Logger.step("PackageWeb", "Exporting HTML5 bundle -> #{index_html}...")
+        exp_status = Core::ProcessRunner.run(
+          godot_exe,
+          ["--headless", "--path", proj_dir.to_s, export_flag, "Web", index_html.to_s.gsub('\\', '/')],
+          env: {"LAPIS_SKIP_EXPORT_AUTO_BUILD" => "1"}
+        )
+
+        unless exp_status.success? && File.exists?(index_html)
+          Core::Logger.error("Godot headless Web export failed (exit #{exp_status.exit_code? || -1}).")
+          return 1
+        end
+
+        if browser_shims && File.exists?(index_html)
+          html_src = File.read(index_html)
+          patched_html = inject_web_browser_shims(html_src)
+          File.write(index_html, patched_html) if patched_html != html_src
+        end
+
+        # Verify side module game.wasm was exported alongside index.wasm
+        if !monolithic && !File.exists?(web_dir.join("game.wasm"))
+          src_wasm = proj_dir.join("addons/crystal_integration/bin/web/game.wasm")
+          safe_copy(src_wasm, web_dir.join("game.wasm")) if File.exists?(src_wasm)
+        end
+
+        zip_file = out_path || proj_dir.join("dist/#{clean_name}-web.zip")
+        zip_directory(web_dir, zip_file, strip_prefix: web_dir)
+        Core::Logger.success("Web bundle ready at #{web_dir} (archive: #{zip_file.basename})")
+        0
+      end
+
+      def self.ensure_android_export_preset(
+        proj_dir : Path,
+        abis : Array(String),
+        use_gradle : Bool = false,
+        unique_pkg : String? = nil,
+      ) : Nil
+        presets_file = proj_dir.join("export_presets.cfg")
+        arm64_val = abis.includes?("arm64-v8a") ? "true" : "false"
+        x64_val = abis.includes?("x86_64") ? "true" : "false"
+        gradle_val = use_gradle ? "true" : "false"
+        export_fmt = use_gradle ? "1" : "0" # 1 = AAB when Gradle build requested via --aab, 0 = APK
+        clean_slug = detect_project_name(proj_dir).gsub(/[^a-zA-Z0-9]/, "").downcase
+        clean_slug = "game" if clean_slug.empty?
+        default_pkg = unique_pkg || "org.lapis.#{clean_slug}"
+
+        raw_existing = File.exists?(presets_file) ? File.read(presets_file) : ""
+        existing = raw_existing.lstrip('\uFEFF')
+        if existing.includes?("platform=\"Android\"")
+          lines = existing.lines
+          in_and_preset = false
+          in_and_options = false
+          and_preset_idx : String? = nil
+          updated_lines = lines.map do |line|
+            stripped = line.strip
+            if stripped =~ /^\[preset\.(\d+)\]$/
+              in_and_preset = false
+              in_and_options = false
+              and_preset_idx = $1
+              line
+            elsif and_preset_idx && stripped == "platform=\"Android\""
+              in_and_preset = true
+              line
+            elsif and_preset_idx && in_and_preset && stripped.starts_with?("include_filter=")
+              if stripped == "include_filter=\"\""
+                "include_filter=\"*.gdextension,*.cfg\""
+              else
+                line
+              end
+            elsif and_preset_idx && in_and_preset && stripped == "[preset.#{and_preset_idx}.options]"
+              in_and_options = true
+              line
+            elsif stripped.starts_with?("[") && stripped != "[preset.#{and_preset_idx}.options]"
+              in_and_options = false
+              and_preset_idx = nil if !in_and_preset
+              line
+            elsif in_and_options && stripped.starts_with?("architectures/arm64-v8a=")
+              "architectures/arm64-v8a=#{arm64_val}"
+            elsif in_and_options && stripped.starts_with?("architectures/x86_64=")
+              "architectures/x86_64=#{x64_val}"
+            elsif in_and_options && stripped.starts_with?("architectures/armeabi-v7a=")
+              "architectures/armeabi-v7a=false"
+            elsif in_and_options && stripped.starts_with?("architectures/x86=")
+              "architectures/x86=false"
+            elsif in_and_options && stripped.starts_with?("gradle_build/use_gradle_build=")
+              "gradle_build/use_gradle_build=#{gradle_val}"
+            elsif in_and_options && stripped.starts_with?("gradle_build/export_format=")
+              "gradle_build/export_format=#{export_fmt}"
+            elsif in_and_options && stripped.starts_with?("package/show_as_launcher_app=")
+              "package/show_as_launcher_app=true"
+            elsif in_and_options && unique_pkg && stripped.starts_with?("package/unique_name=")
+              "package/unique_name=\"#{default_pkg}\""
+            else
+              line
+            end
+          end
+          new_text = updated_lines.join("\n") + (existing.ends_with?("\n") ? "\n" : "")
+          File.write(presets_file, new_text) if new_text != raw_existing
+        else
+          max_idx = -1
+          existing.scan(/^\[preset\.(\d+)\]/m) do |m|
+            idx = m[1].to_i? || 0
+            max_idx = idx if idx > max_idx
+          end
+          next_idx = max_idx + 1
+          block = <<-CFG
+
+[preset.#{next_idx}]
+
+name="Android"
+platform="Android"
+runnable=true
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter="*.gdextension,*.cfg"
+exclude_filter=""
+export_path="dist/#{clean_slug}.apk"
+encryption_include_filters=""
+encryption_exclude_filters=""
+encrypt_pck=false
+encrypt_directory=false
+
+[preset.#{next_idx}.options]
+
+custom_template/debug=""
+custom_template/release=""
+gradle_build/use_gradle_build=#{gradle_val}
+gradle_build/export_format=#{export_fmt}
+gradle_build/compress_native_libraries=false
+architectures/armeabi-v7a=false
+architectures/arm64-v8a=#{arm64_val}
+architectures/x86=false
+architectures/x86_64=#{x64_val}
+version/code=1
+version/name="1.0.0"
+package/unique_name="#{default_pkg}"
+package/name=""
+package/signed=true
+package/show_in_android_tv=false
+package/show_in_app_library=true
+package/show_as_launcher_app=true
+screen/immersive_mode=true
+CFG
+          File.write(presets_file, existing.rstrip + "\n" + block + "\n")
+        end
+      end
+
+      def self.package_android(
+        project_path : Path,
+        name : String? = nil,
+        release : Bool = true,
+        target_dir : Path? = nil,
+        out_path : Path? = nil,
+        force_compile : Bool = false,
+        abi_arg : String = "arm64-v8a",
+        aab : Bool = false,
+        include_testing : Bool = false,
+        without_benchmarks : Bool = true,
+        keystore_path : String? = nil,
+        keystore_user : String? = nil,
+        keystore_pass : String? = nil,
+      ) : Int32
+        root = Core::Env::ROOT_DIR
+        proj_dir = project_path.expand
+        unless Dir.exists?(proj_dir) && File.exists?(proj_dir.join("project.godot"))
+          Core::Logger.error("Android Packaging Error: No project.godot found in '#{proj_dir}'.")
+          return 1
+        end
+
+        requested_abis = if abi_arg.downcase == "all" || abi_arg.downcase == "universal"
+                           ["arm64-v8a", "x86_64"]
+                         else
+                           abi_arg.split(',').map do |a|
+                             norm = a.strip.downcase
+                             norm == "arm64" || norm == "aarch64" ? "arm64-v8a" : norm
+                           end.reject(&.empty?).uniq
+                         end
+
+        game_name = name || detect_project_name(proj_dir)
+        clean_name = game_name.gsub(/[^a-zA-Z0-9_\-]/, "-").downcase
+        ext = aab ? ".aab" : ".apk"
+        Core::Logger.step("PackageAndroid", "Packaging Android #{aab ? "App Bundle (.aab)" : "APK (.apk)"} for '#{game_name}' (ABIs: #{requested_abis.join(", ")})...")
+
+        build_args = ["-p", proj_dir.to_s, "--abi=#{requested_abis.join(",")}"]
+        build_args << "-r" if release
+        build_args << "-F" if force_compile
+        build_args << "--testing" if include_testing
+        build_args << (without_benchmarks ? "--without-benchmarks" : "--with-benchmarks")
+
+        build_code = Build.build_android(build_args)
+        return build_code if build_code != 0
+
+        tc = AndroidToolchain.resolve(proj_dir)
+        Setup.ensure_debug_keystore(tc)
+        Setup.configure_godot_android_settings(tc)
+
+        ensure_android_export_preset(proj_dir, requested_abis, use_gradle: aab)
+        Sync.ensure_extension_list(proj_dir)
+
+        godot_exe = Commands::Setup.ensure_godot_binary(proj_dir)
+        unless godot_exe && File.exists?(godot_exe)
+          Core::Logger.error("Godot binary not found. Run 'lapis setup' first.")
+          return 1
+        end
+
+        expected_ver = Core::GodotFinder.expected_version(proj_dir.to_s)
+        ver_folder = expected_ver.gsub('-', '.')
+        tpl_base = if Core::Env.windows?
+                     Path.new(ENV["APPDATA"]? || Path.home.join("AppData/Roaming").to_s).join("Godot/export_templates", ver_folder)
+                   elsif Core::Env.macos?
+                     Path.home.join("Library/Application Support/Godot/export_templates", ver_folder)
+                   else
+                     Path.home.join(".local/share/godot/export_templates", ver_folder)
+                   end
+        tpl_apk_name = release ? "android_release.apk" : "android_debug.apk"
+        if !File.exists?(tpl_base.join(tpl_apk_name))
+          Core::Logger.step("PackageAndroid", "Installing Godot #{expected_ver} Android export templates...")
+          Setup.install_templates(root, expected_ver)
+        end
+
+        if !Dir.exists?(proj_dir.join(".godot/imported"))
+          Core::Logger.step("PackageAndroid", "Importing project assets via headless Godot...")
+          Core::ProcessRunner.run(godot_exe, ["--headless", "--path", proj_dir.to_s, "--import"])
+        end
+
+        # Configure editor_settings AFTER --import because headless --import re-saves EditorSettings without export platform keys
+        Setup.configure_godot_android_settings(tc)
+
+        dist_dir = target_dir || proj_dir.join("dist")
+        FileUtils.mkdir_p(dist_dir) unless Dir.exists?(dist_dir)
+        if dist_dir.expand != proj_dir.expand && dist_dir.expand.to_s.starts_with?(proj_dir.expand.to_s)
+          gdignore = dist_dir.join(".gdignore")
+          File.write(gdignore, "") unless File.exists?(gdignore)
+        end
+
+        final_apk = out_path || dist_dir.join("#{clean_name}#{ext}")
+        FileUtils.mkdir_p(final_apk.parent) unless Dir.exists?(final_apk.parent)
+        File.delete(final_apk) if File.exists?(final_apk)
+
+        ks_file = keystore_path || tc.debug_keystore.to_s
+        ks_user = keystore_user || "androiddebugkey"
+        ks_pass = keystore_pass || "android"
+
+        export_env = {
+          "PATH"                                    => tc.tool_env_path,
+          "LAPIS_SKIP_EXPORT_AUTO_BUILD"            => "1",
+          "GODOT_ANDROID_KEYSTORE_DEBUG_PATH"       => ks_file,
+          "GODOT_ANDROID_KEYSTORE_DEBUG_USER"       => ks_user,
+          "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD"   => ks_pass,
+          "GODOT_ANDROID_KEYSTORE_RELEASE_PATH"     => ks_file,
+          "GODOT_ANDROID_KEYSTORE_RELEASE_USER"     => ks_user,
+          "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD" => ks_pass,
+        }
+        if sd = tc.sdk_dir
+          export_env["ANDROID_HOME"] = sd.to_s
+          export_env["ANDROID_SDK_ROOT"] = sd.to_s
+        end
+        if jb = tc.java_bin
+          export_env["JAVA_HOME"] = Path.new(jb).parent.parent.to_s
+        end
+
+        # Strip editor-only plugin.dll / plugin.so / .pdb temporarily from addons/crystal_integration/bin during export if release
+        export_flag = release ? "--export-release" : "--export-debug"
+        Core::Logger.step("PackageAndroid", "Exporting signed Android package -> #{final_apk}...")
+        exp_status = Core::ProcessRunner.run(
+          godot_exe,
+          ["--headless", "--path", proj_dir.to_s, export_flag, "Android", final_apk.to_s.gsub('\\', '/')],
+          env: export_env
+        )
+
+        unless exp_status.success? && File.exists?(final_apk)
+          Core::Logger.error("Godot headless Android export failed (exit #{exp_status.exit_code? || -1}).")
+          return 1
+        end
+
+        # If Godot exported an unsigned APK (e.g. apksigner path wasn't picked up), align with 16KB page size and sign via apksigner
+        if !aab
+          pre_check = AndroidAudit.verify_apk(final_apk, expected_abis: requested_abis)
+          if !pre_check.has_v2_or_v1_sig
+            if (apksigner = tc.apksigner_bin) && File.exists?(ks_file)
+              if zipalign = tc.zipalign_bin
+                aligned_tmp = Path.new("#{final_apk}.aligned")
+                File.delete(aligned_tmp) if File.exists?(aligned_tmp)
+                if Core::ProcessRunner.run(zipalign, ["-P", "16", "-f", "4", final_apk.to_s, aligned_tmp.to_s], env: export_env).success? && File.exists?(aligned_tmp)
+                  FileUtils.mv(aligned_tmp.to_s, final_apk.to_s)
+                end
+              end
+              Core::Logger.step("PackageAndroid", "Signing #{final_apk.basename} with APK Signature Scheme v2/v3...")
+              Core::ProcessRunner.run(apksigner, [
+                "sign",
+                "--ks", ks_file,
+                "--ks-key-alias", ks_user,
+                "--ks-pass", "pass:#{ks_pass}",
+                "--key-pass", "pass:#{ks_pass}",
+                final_apk.to_s,
+              ], env: export_env)
+            else
+              Core::Logger.step("PackageAndroid", "Aligning (16KB) & signing #{final_apk.basename} via pure-Crystal Lapis::ApkSigner (APK Signature Scheme v2)...")
+              Lapis::ApkSigner.align_and_sign_apk(final_apk, final_apk)
+            end
+          end
+
+          verify_res = AndroidAudit.verify_apk(final_apk, expected_abis: requested_abis)
+          unless verify_res.valid
+            Core::Logger.error("PACKAGE VALIDITY CHECK FAILED for #{final_apk.basename}:")
+            verify_res.errors.each { |e| puts "  \e[1;31m[FAIL]\e[0m #{e}" }
+            return 1
+          end
+        end
+
+        sz_mb = (File.size(final_apk).to_f64 / (1024.0 * 1024.0)).round(2)
+        Core::Logger.success("Android package verified & ready: #{final_apk} (#{sz_mb} MB, signed, 16KB aligned, ABIs: #{requested_abis.join(", ")})")
+        0
+      end
+
       def self.print_help
         puts <<-HELP
 \e[35m=== Lapis: Release & Archive Packaging Tool ===\e[0m
@@ -1785,6 +2544,8 @@ Usage: lapis package <target> [options]
 Targets:
   installer             Package standalone game installer (.exe on Windows, .deb on Linux)
   game                  Package a playable standalone Godot game (PCK + runner + DLLs)
+  android               Package a signed, 16KB page-aligned Android APK or AAB (dist/<name>.apk)
+  web                   Package playable HTML5 / WebAssembly game bundle (dist/web/ + <name>-web.zip)
   source                Package portable project source into <name>-source.zip (excludes bin, lib, log, .godot, .git)
   pck                   Export standalone Godot pack file (.pck)
   template              Package the starter game template into template-project.zip
@@ -1792,7 +2553,7 @@ Targets:
   addon                 Package the official crystal_integration addon into godot-crystal-addon.zip
   lapis                 Package standalone Lapis CLI toolchain archive (zip or tar.gz)
   deb                   Package Lapis Debian (.deb) package [Linux only]
-  windows-installer     Package Windows Inno Setup installer executable (.exe) [Windows only]
+  windows-installer     Package standalone Windows GUI installer executable (.exe) [Windows only]
   examples              Package standalone examples into examples-<platform>.zip
   tests                 Package standalone test runner into tests-<platform>.zip
   perf                  Package performance benchmark into perf-<platform>.zip
@@ -1865,18 +2626,39 @@ HELP
         skip_benchmarks = false
         without_benchmarks = false
         debug_diagnostics = false
+        web_threads = false
+        web_monolithic = false
+        web_fibers : Bool? = nil
+        web_browser_shims = true
+        android_abi = "arm64-v8a"
+        android_aab = false
+        android_testing = false
+        keystore_path : String? = nil
+        keystore_user : String? = nil
+        keystore_pass : String? = nil
 
         parser = OptionParser.new do |opts|
           opts.banner = "Usage: lapis package #{target} [options]"
           opts.on("-p PATH", "--project=PATH", "Project directory path or platform") { |p| project_path = p }
-          opts.on("--platform=NAME", "Target platform name (windows, linux, macos, android)") { |pl| platform_arg = pl }
+          opts.on("--platform=NAME", "Target platform name (windows, linux, macos, android, web)") { |pl| platform_arg = pl }
           opts.on("-n NAME", "--name=NAME", "Target name") { |n| name = n }
           opts.on("-t DIR", "--target-dir=DIR", "Target staging directory") { |t| target_dir = t }
           opts.on("-o PATH", "--output=PATH", "Explicit output archive path") { |o| output_file = o }
           opts.on("-v VER", "--version=VER", "Package version") { |v| version_arg = v }
           opts.on("-a ARCH", "--arch=ARCH", "Package architecture (amd64, arm64)") { |a| arch_arg = a }
+          opts.on("--abi=ABIS", "Android ABI(s): arm64-v8a, x86_64, or all (default: arm64-v8a)") { |ab| android_abi = ab }
+          opts.on("--aab", "Export Google Play Android App Bundle (.aab) via Gradle") { android_aab = true }
+          opts.on("--testing", "Include Lapis::Test runner apparatus in Android APK") { android_testing = true }
+          opts.on("--keystore=PATH", "Custom Android signing keystore path") { |kp| keystore_path = kp }
+          opts.on("--keystore-user=ALIAS", "Custom Android keystore key alias") { |ku| keystore_user = ku }
+          opts.on("--keystore-pass=PASS", "Custom Android keystore password") { |kw| keystore_pass = kw }
           opts.on("-r", "--release", "Compile/package with optimizations") { release = true }
           opts.on("-f", "--force", "Force compilation") { force = true }
+          opts.on("--threads", "Enable SharedArrayBuffer pthreads for Web packaging") { web_threads = true }
+          opts.on("--monolithic", "Link monolithic WebAssembly template via Godot SCons") { web_monolithic = true }
+          opts.on("--fibers", "Force full Binaryen Asyncify fiber instrumentation for Web") { web_fibers = true }
+          opts.on("--no-fibers", "Skip full Asyncify call-graph transform for Web") { web_fibers = false }
+          opts.on("--no-browser-shims", "Skip injecting Lapis WebAudio/PointerLock/IDBFS shims into index.html") { web_browser_shims = false }
           opts.on("--debug", "Package game with diagnostic crash reporter and portable radare2 harness") { debug_diagnostics = true }
           opts.on("--diagnostics", "Alias for --debug") { debug_diagnostics = true }
           opts.on("--pck", "Package project into a standalone Godot PCK (.pck)") { target = "pck" }
@@ -1966,9 +2748,27 @@ HELP
           final_out = out_path || (td_path ? td_path.join("benchmarks-#{plat}.zip") : nil)
           package_benchmarks(root, final_out, platform_name: plat, release: release)
         when "game"
-          proj_str = (pp = project_path) && !["windows", "linux", "macos", "android"].includes?(pp.downcase) ? pp : "."
+          if platform_arg.try(&.downcase) == "web"
+            proj_str = (pp = project_path) && !["windows", "linux", "macos", "android", "web"].includes?(pp.downcase) ? pp : "."
+            proj = Path.new(proj_str).expand
+            package_web(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, threads: web_threads, monolithic: web_monolithic, fibers: web_fibers, without_benchmarks: without_benchmarks, browser_shims: web_browser_shims)
+          elsif platform_arg.try(&.downcase) == "android"
+            proj_str = (pp = project_path) && !["windows", "linux", "macos", "android", "web"].includes?(pp.downcase) ? pp : "."
+            proj = Path.new(proj_str).expand
+            package_android(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, abi_arg: android_abi, aab: android_aab, include_testing: android_testing, without_benchmarks: without_benchmarks, keystore_path: keystore_path, keystore_user: keystore_user, keystore_pass: keystore_pass)
+          else
+            proj_str = (pp = project_path) && !["windows", "linux", "macos", "android"].includes?(pp.downcase) ? pp : "."
+            proj = Path.new(proj_str).expand
+            package_game(proj, name: name, release: release, target_dir: td_path, force_compile: force, embed_pck: embed_pck, portable: portable, without_benchmarks: without_benchmarks, debug_diagnostics: debug_diagnostics)
+          end
+        when "android", "apk", "aab"
+          proj_str = (pp = project_path) && !["windows", "linux", "macos", "android", "web"].includes?(pp.downcase) ? pp : "."
           proj = Path.new(proj_str).expand
-          package_game(proj, name: name, release: release, target_dir: td_path, force_compile: force, embed_pck: embed_pck, portable: portable, without_benchmarks: without_benchmarks, debug_diagnostics: debug_diagnostics)
+          package_android(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, abi_arg: android_abi, aab: android_aab || target == "aab", include_testing: android_testing, without_benchmarks: without_benchmarks, keystore_path: keystore_path, keystore_user: keystore_user, keystore_pass: keystore_pass)
+        when "web", "html5", "wasm"
+          proj_str = (pp = project_path) && !["windows", "linux", "macos", "android", "web"].includes?(pp.downcase) ? pp : "."
+          proj = Path.new(proj_str).expand
+          package_web(proj, name: name, release: release, target_dir: td_path, out_path: out_path, force_compile: force, threads: web_threads, monolithic: web_monolithic, fibers: web_fibers, without_benchmarks: without_benchmarks, browser_shims: web_browser_shims)
         when "debug"
           proj_str = (pp = project_path) && !["windows", "linux", "macos", "android"].includes?(pp.downcase) ? pp : "."
           proj = Path.new(proj_str).expand

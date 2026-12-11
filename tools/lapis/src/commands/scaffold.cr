@@ -52,6 +52,90 @@ Examples:
 HELP
       end
 
+      record PreservedBootSplash,
+        lines : Array(String),
+        logo_bytes : Bytes?
+
+      def self.stage_default_boot_splash_logo(dest : Path, root : Path, overwrite : Bool = false) : Bool
+        logo_dest = dest.join("logo.png")
+        return false if !overwrite && File.exists?(logo_dest)
+
+        if Core::BakedFileSystem.has_file?("template/logo.png")
+          return Core::BakedFileSystem.extract_file("template/logo.png", logo_dest, overwrite: overwrite)
+        end
+
+        [
+          root.join("logo.png"),
+          root.join("template/logo.png"),
+        ].each do |cand|
+          if File.exists?(cand)
+            FileUtils.mkdir_p(logo_dest.parent) unless Dir.exists?(logo_dest.parent)
+            FileUtils.cp(cand.to_s, logo_dest.to_s)
+            return true
+          end
+        end
+
+        if (exe = Process.executable_path)
+          exe_root = Path.new(exe).parent.parent
+          [exe_root.join("logo.png"), exe_root.join("template/logo.png")].each do |cand|
+            if File.exists?(cand)
+              FileUtils.mkdir_p(logo_dest.parent) unless Dir.exists?(logo_dest.parent)
+              FileUtils.cp(cand.to_s, logo_dest.to_s)
+              return true
+            end
+          end
+        end
+
+        false
+      end
+
+      def self.capture_existing_boot_splash(dest : Path) : PreservedBootSplash?
+        godot_proj = dest.join("project.godot")
+        has_proj = File.exists?(godot_proj)
+        lines = if has_proj
+                  (File.read(godot_proj) rescue "").lines.select(&.lstrip.starts_with?("boot_splash/"))
+                else
+                  [] of String
+                end
+        logo_path = dest.join("logo.png")
+        has_custom_logo = File.exists?(logo_path)
+        return nil if lines.empty? && !has_custom_logo
+        logo_bytes = has_custom_logo ? (File.open(logo_path.to_s, "rb") { |io| io.getb_to_end } rescue nil) : nil
+        PreservedBootSplash.new(lines: lines, logo_bytes: logo_bytes)
+      end
+
+      def self.restore_existing_boot_splash!(dest : Path, preserved : PreservedBootSplash?) : Void
+        return unless p = preserved
+        if lb = p.logo_bytes
+          File.write(dest.join("logo.png"), lb)
+        end
+        return if p.lines.empty?
+        godot_proj = dest.join("project.godot")
+        return unless File.exists?(godot_proj)
+        content = File.read(godot_proj)
+        stripped = content.lines.reject(&.lstrip.starts_with?("boot_splash/"))
+        out_lines = [] of String
+        inserted = false
+        stripped.each do |line|
+          out_lines << line
+          if !inserted && line.lstrip.starts_with?("config/features=")
+            p.lines.each { |bl| out_lines << bl }
+            inserted = true
+          end
+        end
+        if !inserted
+          if app_idx = out_lines.index { |l| l.strip == "[application]" }
+            insert_pos = app_idx + 1
+            p.lines.reverse_each { |bl| out_lines.insert(insert_pos, bl) }
+          else
+            out_lines << ""
+            out_lines << "[application]"
+            p.lines.each { |bl| out_lines << bl }
+          end
+        end
+        File.write(godot_proj, out_lines.join("\n") + (content.ends_with?("\n") ? "\n" : ""))
+      end
+
       private def self.customize_project_files(
         dst_dir : Path,
         proj_title : String,
@@ -216,6 +300,8 @@ MD
           created_dest = true
         end
 
+        preserved_splash = created_dest ? nil : capture_existing_boot_splash(dest)
+
         Core::Logger.step("Scaffold", "Creating new Lapis game '#{proj_title}' at #{dest}...")
 
         # 5. Copy and customize template files
@@ -245,37 +331,37 @@ MD
           end
         end
 
+        restore_existing_boot_splash!(dest, preserved_splash)
+
         # Apply feature configuration if provided
         if features || !addons.empty?
           FeatureConfigurator.apply(dest, features || ProjectFeatures.new, addons)
         end
 
-        # Ensure godot-version.yml exists
+        # Ensure godot-version.yml exists and matches the current Lapis engine target
         ver_dest = dest.join("godot-version.yml")
-        unless File.exists?(ver_dest)
-          if File.exists?(root.join("godot-version.yml"))
-            FileUtils.cp(root.join("godot-version.yml"), ver_dest)
-          elsif Core::BakedFileSystem.has_file?("godot-version.yml")
-            Core::BakedFileSystem.extract_file("godot-version.yml", ver_dest)
-          end
+        if Core::Env.is_libgodot_repo?(root) && File.exists?(root.join("godot-version.yml"))
+          FileUtils.cp(root.join("godot-version.yml"), ver_dest)
+        elsif Core::BakedFileSystem.has_file?("godot-version.yml")
+          Core::BakedFileSystem.extract_file("godot-version.yml", ver_dest)
+        elsif !File.exists?(ver_dest)
+          File.write(ver_dest, "version: \"#{Core::GodotFinder::EMBEDDED_GODOT_VERSION}\"\n")
         end
 
-        # 6. Bundle compiled Crystal plugin libraries into addons/crystal_integration/bin/ and dependencies into bin/
+        expected_ver = Core::GodotFinder.expected_version(dest.to_s)
+
+        # 6. Bundle version-verified Crystal bridge, editor plugin, and CRT dependencies into addons/crystal_integration/bin/ and bin/
         game_bin = dest.join("bin")
         FileUtils.mkdir_p(game_bin)
 
         addon_bin = dest.join("addons/crystal_integration/bin")
         FileUtils.mkdir_p(addon_bin)
 
-        # First, ensure any libraries embedded in BakedFileSystem are copied to both addon_bin and game_bin
-        ["crystal_bridge.dll", "crystal_bridge.so", "crystal_bridge.dylib", "gc.dll", "iconv-2.dll", "pcre2-8.dll"].each do |lib_name|
-          src_in_addon = addon_bin.join(lib_name)
-          if File.exists?(src_in_addon)
-            Commands::Deps.safe_copy(src_in_addon, game_bin.join(lib_name))
-          end
-        end
+        Commands::Deps.ensure_bridge_and_plugin(dest, need_plugin: true)
+        Commands::Deps.run(["-t", game_bin.to_s])
+        Commands::Deps.run(["-t", addon_bin.to_s, "--addon"])
 
-        candidate_bin_dirs = Core::Env.candidate_runtime_dirs(root)
+        candidate_bin_dirs = (Core::Env.candidate_runtime_dirs(dest) + Core::Env.candidate_runtime_dirs(root)).uniq
 
         needed_libs = if Core::Env.windows?
                         ["crystal_bridge.dll", "plugin.dll", "gc.dll", "iconv-2.dll", "pcre2-8.dll", "libgodot.dll"]
@@ -285,46 +371,63 @@ MD
                         ["crystal_bridge.so", "plugin.so", "libgodot.so"]
                       end
 
+        versioned_libs = [Core::Env.bridge_file, Core::Env.plugin_file]
         needed_libs.each do |lib_name|
+          is_ver_lib = versioned_libs.includes?(lib_name)
           target_addon_file = addon_bin.join(lib_name)
-          unless File.exists?(target_addon_file)
-            src = candidate_bin_dirs.compact_map { |d| d.join(lib_name) if File.exists?(d.join(lib_name)) }.first?
+          if !File.exists?(target_addon_file) || (is_ver_lib && !Core::GodotFinder.binary_matches_godot_version?(target_addon_file, expected_ver))
+            src = candidate_bin_dirs.compact_map do |d|
+              cand = d.join(lib_name)
+              next nil unless File.exists?(cand)
+              next nil if is_ver_lib && !Core::GodotFinder.binary_matches_godot_version?(cand, expected_ver)
+              cand
+            end.first?
             if src
-              Commands::Deps.safe_copy(src, target_addon_file)
-              Commands::Deps.safe_copy(src, game_bin.join(lib_name)) if ["crystal_bridge.dll", "crystal_bridge.so", "crystal_bridge.dylib", "gc.dll", "iconv-2.dll", "pcre2-8.dll"].includes?(lib_name)
+              if is_ver_lib
+                Commands::Deps.copy_versioned_binary(src, target_addon_file, expected_ver, force: true)
+                Commands::Deps.copy_versioned_binary(src, game_bin.join(lib_name), expected_ver, force: true) if lib_name == Core::Env.bridge_file
+              else
+                Commands::Deps.safe_copy(src, target_addon_file) unless lib_name.starts_with?("libgodot")
+                Commands::Deps.safe_copy(src, game_bin.join(lib_name)) if ["gc.dll", "iconv-2.dll", "pcre2-8.dll", "libgodot.dll", "libgodot.so", "libgodot.dylib"].includes?(lib_name)
+              end
             end
           end
         end
 
-        # Safety: purge any foreign platform binaries in newly scaffolded project
+        # Safety: purge any foreign platform binaries or libgodot inside GDExtension addon bin
         Core::Env.purge_foreign_binaries(addon_bin)
         Core::Env.purge_foreign_binaries(game_bin)
+        ["libgodot.dll", "libgodot.lib", "libgodot.so", "libgodot.dylib"].each do |lg|
+          stray = addon_bin.join(lg)
+          File.delete(stray) if File.exists?(stray)
+        end
 
-        # Verification: ensure GDExtension loader bridge exists
+        # Verification: ensure GDExtension loader bridge exists and matches expected Godot version
         bridge_file = Core::Env.bridge_file
-        unless File.exists?(addon_bin.join(bridge_file))
+        unless File.exists?(addon_bin.join(bridge_file)) && Core::GodotFinder.binary_matches_godot_version?(addon_bin.join(bridge_file), expected_ver)
           FileUtils.rm_rf(dest) if created_dest
-          Core::Logger.error("Failed to bundle required GDExtension bridge (#{bridge_file}) into #{addon_bin}.")
+          Core::Logger.error("Failed to bundle required GDExtension bridge (#{bridge_file} for Godot #{expected_ver}) into #{addon_bin}.")
           return 1
         end
 
-        # 7. Automatically download and install current Godot engine version into project root
+        # 7. Automatically download and install matching Godot engine version into project root
         unless skip_godot
           godot_dest = dest.join("godot#{Core::Env.exe_ext}")
-          if File.exists?(godot_dest)
-            Core::Logger.info("Godot binary already exists at #{godot_dest}")
+          target_ver = Commands::Setup.resolve_version(dest, nil)
+          if File.exists?(godot_dest) && Core::GodotFinder.verify_version(godot_dest.to_s, target_ver)
+            Core::Logger.info("Godot binary (#{target_ver}) already exists at #{godot_dest}")
           else
-            target_ver = Commands::Setup.resolve_version(dest, nil)
+            File.delete(godot_dest) if File.exists?(godot_dest) rescue nil
             begin
               Core::Logger.step("Scaffold", "Downloading Godot engine (#{target_ver}) to #{godot_dest.basename}...")
               success = Commands::Setup.download_godot_for_version(target_ver, godot_dest)
               if success && File.exists?(godot_dest)
                 Core::Logger.success("Installed Godot engine binary at #{godot_dest}!")
               else
-                Core::Logger.warn("Notice: Could not download Godot engine automatically. Please place your Godot binary at #{godot_dest}")
+                Core::Logger.warn("Notice: Could not download Godot engine automatically. Please place your Godot #{target_ver} binary at #{godot_dest}")
               end
             rescue ex
-              Core::Logger.warn("Notice: Godot engine download skipped (offline or network error: #{ex.message}). Please place your Godot binary at #{godot_dest}")
+              Core::Logger.warn("Notice: Godot engine download skipped (offline or network error: #{ex.message}). Please place your Godot #{target_ver} binary at #{godot_dest}")
             end
           end
         end
@@ -355,7 +458,14 @@ MD
         FileUtils.mkdir_p(ex_dir.join("scenes"))
         FileUtils.mkdir_p(ex_dir.join("bin"))
 
-        # project.godot
+        # logo.png + icon.svg + project.godot
+        stage_default_boot_splash_logo(ex_dir, root, overwrite: false)
+        if Core::BakedFileSystem.has_file?("template/icon.svg")
+          Core::BakedFileSystem.extract_file("template/icon.svg", ex_dir.join("icon.svg"), overwrite: false)
+        elsif File.exists?(root.join("icon.svg"))
+          FileUtils.cp(root.join("icon.svg").to_s, ex_dir.join("icon.svg").to_s)
+        end
+
         target_v = Core::GodotFinder.expected_version(root.to_s)
         feat_ver = target_v.split(/[\.-]/)[0..1].join(".")
         File.write(ex_dir.join("project.godot"), <<-GODOT
@@ -366,6 +476,10 @@ config_version=5
 config/name="#{name}"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("#{feat_ver}")
+boot_splash/bg_color=Color(1, 1, 1, 1)
+boot_splash/image="res://logo.png"
+boot_splash/fullsize=false
+config/icon="res://icon.svg"
 GODOT
         )
 
@@ -667,6 +781,10 @@ macos.debug.arm64 = "res://addons/#{slug}/bin/crystal_bridge.dylib"
 macos.release.arm64 = "res://addons/#{slug}/bin/crystal_bridge.dylib"
 macos.debug.x86_64 = "res://addons/#{slug}/bin/crystal_bridge.dylib"
 macos.release.x86_64 = "res://addons/#{slug}/bin/crystal_bridge.dylib"
+web.debug.wasm32 = "res://addons/#{slug}/bin/web/game.wasm"
+web.release.wasm32 = "res://addons/#{slug}/bin/web/game.wasm"
+web.debug.threads.wasm32 = "res://addons/#{slug}/bin/web/game.wasm"
+web.release.threads.wasm32 = "res://addons/#{slug}/bin/web/game.wasm"
 
 [dependencies]
 macos.debug = { "res://addons/#{slug}/bin/game.dylib": "" }
@@ -678,8 +796,9 @@ macos.release.x86_64 = { "res://addons/#{slug}/bin/game.dylib": "" }
 GDM
           )
 
-          # Stage initial runtime dependencies
-          Deps.run(["-t", addon_dir.join("bin").to_s])
+          # Stage initial runtime dependencies (verified for project's Godot version)
+          Deps.ensure_bridge_and_plugin(project_root, need_plugin: false)
+          Deps.run(["-t", addon_dir.join("bin").to_s, "--addon"])
 
           # 4. shard.yml
           dep_str = if local_dep
@@ -720,7 +839,7 @@ YAML
           File.write(addon_dir.join("src/main.cr"), <<-CR
 require "lapis"
 
-{% unless flag?(:release) %}
+{% unless flag?(:release) || flag?(:no_testing) || flag?(:wasm) || flag?(:web) %}
   require "../spec/editor/**"
 {% end %}
 
@@ -888,6 +1007,8 @@ CR
             FileUtils.mkdir_p(dest)
           end
 
+          preserved_addon_splash = capture_existing_boot_splash(dest)
+
           Core::Logger.step("Scaffold", "Creating standalone GDExtension addon project '#{title}' at #{dest}...")
 
           if use_baked
@@ -924,14 +1045,16 @@ CR
 
           # Customize files in dest
           customize_addon_project_files(dest, title, slug, pascal, author, desc, root, local_dep)
+          restore_existing_boot_splash!(dest, preserved_addon_splash)
 
           # Also provide root .gdextension for root discovery and backwards compatibility
           if File.exists?(new_gdm)
             FileUtils.cp(new_gdm.to_s, dest.join("#{slug}.gdextension").to_s)
           end
 
-          # Stage runtime dependencies (bridge DLL, gc.dll, libgodot.dll) into addon bin and root bin
-          Deps.run(["-t", addon_bin.to_s])
+          # Stage runtime dependencies (version-verified bridge DLL, plugin, gc.dll) into addon bin and root bin
+          Deps.ensure_bridge_and_plugin(dest, need_plugin: true)
+          Deps.run(["-t", addon_bin.to_s, "--addon"])
           Deps.run(["-t", root_bin.to_s])
 
           # Resolve shards dependencies only if embedded engine libraries were not already extracted

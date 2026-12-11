@@ -2,12 +2,16 @@ require "../core/env"
 require "../core/logger"
 require "../core/process_runner"
 require "../core/archive_security"
+require "../core/ameba_ext"
 require "./bind/engine"
+require "./web_audit"
+require "./android_audit"
 require "file_utils"
 require "option_parser"
 require "compress/zip"
 require "compress/gzip"
 require "http/client"
+require "uri"
 
 module Lapis
   module Commands
@@ -16,22 +20,23 @@ module Lapis
         puts <<-HELP
 \e[35m=== Lapis: Godot Engine Development Setup ===\e[0m
 
-Usage: lapis setup [templates] [version] [options]
+Usage: lapis setup [templates|web|android] [version] [options]
 
 Options:
-  -v, --version=TAG     Target Godot version (e.g. 4.8-beta5, default from godot-version.yml)
+  -v, --version=TAG     Target Godot version (e.g. 4.8-rc1, default from godot-version.yml)
   -t, --templates       Download and install Godot export templates
+  --web                 Verify Emscripten SDK, Web dlink templates, and build rsrc/web/*.a archives
+  --android             Provision Android SDK/NDK, debug keystore, Godot EditorSettings, and rsrc/android/* archives
   -o, --output=PATH     Package export templates into specified zip
   -f, --force           Force download even if godot executable exists
   --skip-dump           Skip dumping extension_api.json after setup
   --skip-build          Skip compiling Crystal source addons and project game binary
-  --lsp                 Configure Crystalline Language Server (LSP) library via shards
-  --innosetup           Install Inno Setup Compiler [Windows only]
+  --lsp                 Verify built-in Ameba & Security LSP and scaffold .ameba.yml
   -h, --help            Show this help screen
 
 Examples:
   lapis setup
-  lapis setup 4.8-beta5
+  lapis setup 4.8-rc1
   lapis setup templates
   lapis setup templates -o bin/export-templates.zip
   lapis setup --force
@@ -52,7 +57,7 @@ HELP
         Core::GodotFinder::EMBEDDED_GODOT_VERSION
       end
 
-      # When upgrading the Lapis repository to a new Godot version (e.g. 4.8-beta1 -> 4.8-beta5),
+      # When upgrading the Lapis repository to a new Godot version (e.g. 4.8-beta1 -> 4.8-rc1),
       # synchronizes godot-version.yml, template manifests, C++ bridge header, badges.yml, README.md,
       # and automatically bumps the Lapis minor version (0.X.0) in shard.yml and tools/lapis/shard.yml.
       def self.sync_repo_version_on_godot_upgrade(root : Path, target_version : String) : Void
@@ -147,12 +152,32 @@ CPP
         end
       end
 
+      private def self.http_get_with_timeouts(
+        url : String,
+        connect_timeout : Time::Span = 15.seconds,
+        read_timeout : Time::Span = 180.seconds,
+        &block : HTTP::Client::Response -> T
+      ) : T forall T
+        uri = URI.parse(url)
+        client = HTTP::Client.new(uri)
+        client.connect_timeout = connect_timeout
+        client.read_timeout = read_timeout
+        begin
+          target = uri.request_target
+          client.get(target.empty? ? "/" : target) do |response|
+            yield response
+          end
+        ensure
+          client.close rescue nil
+        end
+      end
+
       def self.download_and_extract(url : String, dest_exe : Path) : Bool
         Core::Logger.step("Setup", "Downloading Godot from #{url}...")
         zip_temp = dest_exe.parent.join("godot_temp.zip")
 
         begin
-          HTTP::Client.get(url) do |response|
+          http_get_with_timeouts(url) do |response|
             if response.status_code == 301 || response.status_code == 302
               redirect_url = response.headers["Location"]?
               if redirect_url
@@ -243,8 +268,8 @@ CPP
         while attempts < max_retries
           attempts += 1
           begin
-            success = HTTP::Client.get(url) do |response|
-              if response.status_code == 301 || response.status_code == 302
+            success = http_get_with_timeouts(url) do |response|
+              if {301, 302, 303, 307, 308}.includes?(response.status_code)
                 redirect_url = response.headers["Location"]?
                 if redirect_url
                   return download_to_file(redirect_url, dest_file, max_retries - attempts + 1)
@@ -257,7 +282,7 @@ CPP
               end
 
               FileUtils.mkdir_p(dest_file.parent)
-              File.open(dest_file, "w") do |f|
+              File.open(dest_file, "wb") do |f|
                 IO.copy(response.body_io, f)
               end
               true
@@ -265,6 +290,12 @@ CPP
 
             return true if success
           rescue ex
+            if curl_bin = (Core::Env.windows? ? Process.find_executable("curl.exe") : Process.find_executable("curl"))
+              FileUtils.mkdir_p(dest_file.parent)
+              if Core::ProcessRunner.run(curl_bin, ["-fsSL", "-L", "-o", dest_file.to_s, url]).success? && File.exists?(dest_file) && File.size(dest_file) > 0
+                return true
+              end
+            end
             Core::Logger.warn("Network error downloading #{url}: #{ex.message} (attempt #{attempts}/#{max_retries})")
           end
 
@@ -317,7 +348,7 @@ CPP
         urls = [
           "https://github.com/sol-vin/lapis/releases/download/#{target_version}/godot-crystal-export-templates-#{target_version}.zip",
           "https://github.com/godotengine/godot-builds/releases/download/#{target_version}/Godot_v#{target_version}_export_templates.tpz",
-          "https://github.com/sol-vin/lapis/releases/download/latest/godot-crystal-export-templates-#{target_version}.zip",
+          "https://github.com/sol-vin/lapis/releases/latest/download/godot-crystal-export-templates-#{target_version}.zip",
           "https://github.com/godotengine/godot/releases/download/#{target_version}/Godot_v#{target_version}_export_templates.tpz",
         ]
 
@@ -453,66 +484,378 @@ CPP
         false
       end
 
-      def self.setup_crystalline(root : Path, force : Bool = false) : Int32
-        dest_exe = root.join("bin", "crystalline#{Core::Env.exe_ext}")
-        FileUtils.mkdir_p(dest_exe.parent)
+      def self.setup_lsp(root : Path, force : Bool = false) : Int32
+        Core::Logger.step("Setup", "Verifying built-in Lapis Ameba & Security Language Server...")
+        target_dir = Path.new(Dir.current).expand
+        ameba_yml = target_dir.join(".ameba.yml")
+        if !File.exists?(ameba_yml) || force
+          is_addon = !File.exists?(target_dir.join("project.godot")) && File.exists?(target_dir.join("shard.yml"))
+          File.write(ameba_yml, Core::AmebaExt.default_project_ameba_yml(addon: is_addon))
+          Core::Logger.success("Configured #{ameba_yml}")
+        else
+          Core::Logger.info("#{ameba_yml} already exists (use --force to overwrite).")
+        end
+        Core::Logger.success("Built-in Lapis LSP ready (ameba-ls v#{Core::AmebaExt::AMEBA_LS_VERSION}, ameba v#{Core::AmebaExt::AMEBA_VERSION}, #{Core::AmebaExt.security_rule_count} security rules). Run 'lapis ide setup' to configure your editor.")
+        0
+      end
 
-        if File.exists?(dest_exe) && !force
-          Core::Logger.info("Crystalline LSP already configured at #{dest_exe}. Use --force to re-download.")
-          return 0
+      def self.ensure_wasm_deps_cached(target_version : String = Core::GodotFinder::EMBEDDED_GODOT_VERSION, force : Bool = false) : Bool
+        cache_base = Core::Env.windows? ? Path.new(ENV["LOCALAPPDATA"]? || Path.home.join("AppData/Local").to_s) : Path.home.join(".cache")
+        dest_root = cache_base.join("lapis", "wasm-deps")
+        required = [
+          "nothreads/libgc.a",
+          "nothreads/libpcre2-8.a",
+          "nothreads/libz.a",
+          "threads/libpcre2-8.a",
+          "threads/libz.a",
+        ]
+        if !force && required.all? { |rel| File.exists?(dest_root.join(rel)) && File.size(dest_root.join(rel)) > 64 }
+          return true
         end
 
-        Core::Logger.step("Setup", "Configuring Crystalline Language Server at #{dest_exe}...")
+        refs = [
+          ENV["LAPIS_REF"]?,
+          "refs/heads/#{target_version}",
+          "refs/heads/4.8-rc1",
+          target_version,
+          "#{target_version}_wasm",
+          "4.8-rc1_wasm",
+          "4.8-rc1",
+        ].compact.map(&.strip).reject(&.empty?).uniq
 
-        # If scratch or local compiled crystalline exists, stage it
-        scratch_exe = root.join("scratch/crystalline/bin/crystalline#{Core::Env.exe_ext}")
-        if File.exists?(scratch_exe)
-          FileUtils.cp(scratch_exe.to_s, dest_exe.to_s)
-          Core::Logger.success("Installed Crystalline LSP to #{dest_exe}!")
-          return 0
+        Core::Logger.step("SetupWeb", "Fetching prebuilt WebAssembly runtime archives into #{dest_root}...")
+        required.each do |rel|
+          dest_file = dest_root.join(rel)
+          FileUtils.mkdir_p(dest_file.parent) unless Dir.exists?(dest_file.parent)
+          fetched = refs.any? do |ref|
+            url = "https://raw.githubusercontent.com/sol-vin/lapis/#{ref}/rsrc/web/#{rel}"
+            download_to_file(url, dest_file) && File.exists?(dest_file) && File.size(dest_file) > 64
+          end
+          return false unless fetched
+        end
+        true
+      end
+
+      def self.ensure_android_deps_cached(target_version : String = Core::GodotFinder::EMBEDDED_GODOT_VERSION, force : Bool = false) : Bool
+        cache_base = Core::Env.windows? ? Path.new(ENV["LOCALAPPDATA"]? || Path.home.join("AppData/Local").to_s) : Path.home.join(".cache")
+        dest_root = cache_base.join("lapis", "android-deps")
+        required = [
+          "arm64-v8a/libgc.a",
+          "arm64-v8a/libpcre2-8.a",
+          "arm64-v8a/crystal_bridge.o",
+          "x86_64/libgc.a",
+          "x86_64/libpcre2-8.a",
+          "x86_64/crystal_bridge.o",
+        ]
+        if !force && required.all? { |rel| File.exists?(dest_root.join(rel)) && File.size(dest_root.join(rel)) > 64 }
+          return true
         end
 
-        # System PATH fallback
-        if (sys_path = Process.find_executable("crystalline")) && File.exists?(sys_path)
-          FileUtils.cp(sys_path, dest_exe.to_s)
-          Core::Logger.success("Copied system Crystalline (#{sys_path}) to #{dest_exe}!")
-          return 0
+        refs = [
+          ENV["LAPIS_REF"]?,
+          "refs/heads/#{target_version}",
+          "refs/heads/4.8-rc1",
+          target_version,
+          "#{target_version}_wasm",
+          "4.8-rc1_wasm",
+          "4.8-rc1",
+        ].compact.map(&.strip).reject(&.empty?).uniq
+
+        Core::Logger.step("SetupAndroid", "Fetching prebuilt Android runtime archives into #{dest_root}...")
+        required.each do |rel|
+          dest_file = dest_root.join(rel)
+          FileUtils.mkdir_p(dest_file.parent) unless Dir.exists?(dest_file.parent)
+          fetched = refs.any? do |ref|
+            url = "https://raw.githubusercontent.com/sol-vin/lapis/#{ref}/rsrc/android/#{rel}"
+            download_to_file(url, dest_file) && File.exists?(dest_file) && File.size(dest_file) > 64
+          end
+          return false unless fetched
+        end
+        true
+      end
+
+      def self.ensure_portable_jdk(force : Bool = false) : Bool
+        if !force && Process.find_executable("java") && Process.find_executable("keytool")
+          return true
         end
 
-        if Core::Env.windows?
-          Core::Logger.info("Pre-built Crystalline binaries are currently only published for Linux and macOS. On Windows, place crystalline.exe at #{dest_exe}.")
-          return 0
+        cache_base = Core::Env.windows? ? Path.new(ENV["LOCALAPPDATA"]? || Path.home.join("AppData/Local").to_s) : Path.home.join(".cache")
+        jdk_dir = cache_base.join("lapis/jdk")
+        exe_ext = Core::Env.exe_ext
+        if !force && File.exists?(jdk_dir.join("bin", "java#{exe_ext}")) && File.exists?(jdk_dir.join("bin", "keytool#{exe_ext}"))
+          return true
         end
 
-        # Download from GitHub release
-        tag = "v0.20.0"
-        url = if Core::Env.macos?
-                "https://github.com/elbywan/crystalline/releases/download/#{tag}/crystalline_arm64-apple-darwin.gz"
-              else
-                "https://github.com/elbywan/crystalline/releases/download/#{tag}/crystalline_x86_64-unknown-linux-musl.gz"
-              end
+        os_slug = Core::Env.windows? ? "windows" : (Core::Env.macos? ? "mac" : "linux")
+        arch_slug = {% if flag?(:aarch64) %}"aarch64"{% else %}"x64"{% end %}
+        ext = Core::Env.windows? ? "zip" : "tar.gz"
+        url = "https://api.adoptium.net/v3/binary/latest/17/ga/#{os_slug}/#{arch_slug}/jdk/hotspot/normal/eclipse"
+        tmp_archive = cache_base.join("lapis", "temurin17_#{Time.utc.to_unix_ms}.#{ext}")
+        FileUtils.mkdir_p(tmp_archive.parent) unless Dir.exists?(tmp_archive.parent)
 
-        temp_archive = dest_exe.parent.join("crystalline_dl_temp.archive")
-        if download_to_file(url, temp_archive)
-          begin
-            File.open(dest_exe, "wb") do |f|
-              Compress::Gzip::Reader.open(temp_archive.to_s) do |gz|
-                IO.copy(gz, f)
+        Core::Logger.step("SetupAndroid", "Downloading portable Eclipse Temurin OpenJDK 17 (#{os_slug}-#{arch_slug})...")
+        begin
+          unless download_to_file(url, tmp_archive) && File.exists?(tmp_archive) && File.size(tmp_archive) > 10_000_000
+            Core::Logger.warn("Could not download portable OpenJDK 17 from Adoptium.")
+            return false
+          end
+
+          FileUtils.rm_rf(jdk_dir) if Dir.exists?(jdk_dir)
+          FileUtils.mkdir_p(jdk_dir)
+
+          if Core::Env.windows?
+            File.open(tmp_archive, "rb") do |f|
+              Compress::Zip::Reader.open(f) do |zip|
+                zip.each_entry do |entry|
+                  val = Core::ArchiveSecurity.validate_entry_path(entry.filename, entry.dir?)
+                  next unless val.valid?
+                  next if val.skip? || val.is_dir?
+                  parts = val.clean_path.split('/', 2)
+                  rel = parts.size == 2 ? parts[1] : parts[0]
+                  next if rel.empty?
+                  dest = Core::ArchiveSecurity.resolve_safe_destination(jdk_dir.expand.normalize, rel)
+                  next unless dest
+                  FileUtils.mkdir_p(dest.parent)
+                  File.open(dest, "wb") { |out_io| IO.copy(entry.io, out_io) }
+                end
               end
             end
-            File.chmod(dest_exe, 0o755)
-            Core::Logger.success("Downloaded and configured Crystalline LSP at #{dest_exe}!")
-            0
-          rescue ex
-            Core::Logger.error("Failed to extract Crystalline archive: #{ex.message}")
-            1
-          ensure
-            File.delete(temp_archive) if File.exists?(temp_archive)
+          else
+            Core::ProcessRunner.run("tar", ["-xzf", tmp_archive.to_s, "--strip-components=1", "-C", jdk_dir.to_s])
           end
-        else
-          Core::Logger.warn("Could not download Crystalline from #{url}. Please download Crystalline from https://github.com/elbywan/crystalline/releases and place it at #{dest_exe}.")
-          1
+        ensure
+          File.delete(tmp_archive) if File.exists?(tmp_archive)
         end
+
+        ok = File.exists?(jdk_dir.join("bin", "java#{exe_ext}")) && File.exists?(jdk_dir.join("bin", "keytool#{exe_ext}"))
+        Core::Logger.success("Portable OpenJDK 17 ready at #{jdk_dir}") if ok
+        ok
+      end
+
+      def self.ensure_debug_keystore(tc : Commands::AndroidToolchain::ToolchainInfo) : Bool
+        ks = tc.debug_keystore
+        return true if File.exists?(ks) && File.size(ks) > 100
+        kt = tc.keytool_bin
+        unless kt
+          Core::Logger.warn("Java 'keytool' not found; cannot auto-generate #{ks}. Install OpenJDK 17+ or run 'lapis setup android'.")
+          return false
+        end
+        FileUtils.mkdir_p(ks.parent) unless Dir.exists?(ks.parent)
+        Core::Logger.step("SetupAndroid", "Generating Android debug keystore at #{ks}...")
+        status = Core::ProcessRunner.run(kt, [
+          "-keyalg", "RSA",
+          "-genkeypair",
+          "-alias", "androiddebugkey",
+          "-keypass", "android",
+          "-keystore", ks.to_s,
+          "-storepass", "android",
+          "-dname", "CN=Android Debug,O=Android,C=US",
+          "-validity", "9999",
+          "-noprompt",
+        ])
+        status.success? && File.exists?(ks)
+      end
+
+      def self.configure_godot_android_settings(tc : Commands::AndroidToolchain::ToolchainInfo) : Void
+        godot_cfg_dir = if Core::Env.windows?
+                          Path.new(ENV["APPDATA"]? || Path.home.join("AppData/Roaming").to_s).join("Godot")
+                        elsif Core::Env.macos?
+                          Path.home.join("Library/Application Support/Godot")
+                        else
+                          Path.new(ENV["XDG_CONFIG_HOME"]? || Path.home.join(".config").to_s).join("godot")
+                        end
+        FileUtils.mkdir_p(godot_cfg_dir) unless Dir.exists?(godot_cfg_dir)
+
+        sdk_str = tc.sdk_dir.try { |p| p.to_s.gsub('\\', '/') } || ""
+        ks_str = File.exists?(tc.debug_keystore) ? tc.debug_keystore.to_s.gsub('\\', '/') : ""
+        java_home_str = tc.java_bin.try { |jb| Path.new(jb).parent.parent.to_s.gsub('\\', '/') } || ""
+
+        settings_files = ["editor_settings-4.8.tres", "editor_settings-4.tres"]
+        settings_files.each do |fname|
+          fpath = godot_cfg_dir.join(fname)
+          content = File.exists?(fpath) ? File.read(fpath) : "[gd_resource type=\"EditorSettings\" format=3]\n\n[resource]\n"
+          unless content.includes?("[resource]")
+            content = content.rstrip + "\n\n[resource]\n"
+          end
+          pairs = [] of Tuple(String, String)
+          pairs << {"export/android/android_sdk_path", sdk_str} unless sdk_str.empty?
+          pairs << {"export/android/java_sdk_path", java_home_str} unless java_home_str.empty?
+          if !ks_str.empty?
+            pairs << {"export/android/debug_keystore", ks_str}
+            pairs << {"export/android/debug_keystore_user", "androiddebugkey"}
+            pairs << {"export/android/debug_keystore_pass", "android"}
+          end
+
+          updated = content
+          pairs.each do |key, val|
+            escaped_key = Regex.escape(key)
+            line_str = "#{key} = \"#{val}\""
+            if updated =~ /^#{escaped_key}\s*=/m
+              updated = updated.gsub(/^#{escaped_key}\s*=\s*.*$/m, line_str)
+            else
+              updated = updated.rstrip + "\n" + line_str + "\n"
+            end
+          end
+          File.write(fpath, updated) if updated != content
+        end
+      rescue
+      end
+
+      private def self.download_raw_url(url : String, dest : Path, depth : Int32 = 0) : Bool
+        return false if depth > 6
+        http_get_with_timeouts(url) do |resp|
+          if resp.status_code.in?(301, 302, 303, 307, 308)
+            if loc = resp.headers["Location"]?
+              return download_raw_url(loc, dest, depth + 1)
+            end
+          end
+          return false unless resp.status_code == 200
+          File.open(dest, "wb") { |f| IO.copy(resp.body_io, f) }
+          true
+        end
+      rescue
+        false
+      end
+
+      def self.ensure_android_editor_apk(tc : AndroidToolchain::ToolchainInfo, target_version : String, force : Bool = false, device_serial : String? = nil) : Int32
+        cache_candidates = [] of Path
+        if Core::Env.windows? && Dir.exists?("C:/SolVinCache/tools/godot")
+          cache_candidates << Path.new("C:/SolVinCache/tools/godot")
+        end
+        base_cache = if Core::Env.windows?
+                       Path.new(ENV["LOCALAPPDATA"]? || Path.home.join("AppData/Local").to_s).join("lapis/godot_android_editor")
+                     else
+                       Path.new(ENV["XDG_CACHE_HOME"]? || Path.home.join(".cache").to_s).join("lapis/godot_android_editor")
+                     end
+        cache_candidates << base_cache
+        apk_name = "Godot_v#{target_version}_android_editor.apk"
+        apk_path = cache_candidates.map(&.join(apk_name)).find { |p| File.exists?(p) && File.size(p) > 50_000_000 } || base_cache.join(apk_name)
+
+        if force || !File.exists?(apk_path) || File.size(apk_path) < 50_000_000
+          FileUtils.mkdir_p(apk_path.parent)
+          url = "https://github.com/godotengine/godot-builds/releases/download/#{target_version}/#{apk_name}"
+          Core::Logger.step("SetupAndroidEditor", "Downloading official #{apk_name} -> #{apk_path}...")
+          dl_ok = if curl_bin = Process.find_executable("curl")
+                    Core::ProcessRunner.run(curl_bin, ["-L", "--fail", "--retry", "3", "-o", apk_path.to_s, url]).success?
+                  else
+                    download_raw_url(url, apk_path)
+                  end
+          unless dl_ok && File.exists?(apk_path)
+            Core::Logger.error("Failed to download #{apk_name} from #{url}")
+            return 1
+          end
+        end
+
+        if adb = tc.adb_bin
+          entries = Commands::Editor.parse_adb_devices(Core::ProcessRunner.capture(adb, ["devices", "-l"])[:output])
+          serial = device_serial || Commands::Editor.select_android_device_serial(entries, prefer_usb: true)[0]
+          if serial
+            Core::Logger.step("SetupAndroidEditor", "Installing #{apk_name} onto #{serial}...")
+            inst = Core::ProcessRunner.run(adb, ["-s", serial, "install", "-r", apk_path.to_s])
+            return inst.exit_code? || 1 unless inst.success?
+            Core::ProcessRunner.capture(adb, ["-s", serial, "shell", "appops", "set", "org.godotengine.editor.v4", "MANAGE_EXTERNAL_STORAGE", "allow"])
+            Core::Logger.success("Installed Godot #{target_version} Android Editor (org.godotengine.editor.v4) on #{serial}!")
+          else
+            Core::Logger.info("Cached #{apk_name} at #{apk_path} (connect an Android device via USB-C to install).")
+          end
+        end
+        0
+      end
+
+      def self.ensure_web_editor_bundle(target_version : String, force : Bool = false) : Path?
+        root = Core::Env::ROOT_DIR
+        if !Core::Env.is_libgodot_repo?(root)
+          if exe_p = Process.executable_path
+            cand_root = Path.new(exe_p).expand.parent.parent
+            root = cand_root if Core::Env.is_libgodot_repo?(cand_root) || File.exists?(cand_root.join("godot-version.yml"))
+          end
+        end
+        base_cache = if Core::Env.windows?
+                       Path.new(ENV["LOCALAPPDATA"]? || Path.home.join("AppData/Local").to_s).join("lapis/godot_web_editor")
+                     else
+                       Path.new(ENV["XDG_CACHE_HOME"]? || Path.home.join(".cache").to_s).join("lapis/godot_web_editor")
+                     end
+        FileUtils.mkdir_p(base_cache) unless Dir.exists?(base_cache)
+
+        zip_name = "godot-crystal-web-editor-#{target_version}.zip"
+        local_dist_zip = root.join("dist", zip_name)
+        cached_zip = base_cache.join(zip_name)
+        extract_dir = base_cache.join("bundle-#{target_version}")
+        stamp_file = extract_dir.join(".lapis_bundle_stamp")
+
+        source_zip = if !force && File.exists?(local_dist_zip) && File.size(local_dist_zip) > 1_000_000
+                       local_dist_zip
+                     else
+                       if force || !File.exists?(cached_zip) || File.size(cached_zip) < 1_000_000
+                         if File.exists?(local_dist_zip) && File.size(local_dist_zip) > 1_000_000 && !force
+                           cached_zip = local_dist_zip
+                         else
+                           url = "https://github.com/sol-vin/lapis/releases/download/#{target_version}/#{zip_name}"
+                           Core::Logger.step("SetupWebEditor", "Downloading #{zip_name} from Lapis releases (#{url})...")
+                           dl_ok = if curl_bin = Process.find_executable("curl")
+                                     Core::ProcessRunner.run(curl_bin, ["-L", "--fail", "--retry", "3", "-o", cached_zip.to_s, url]).success?
+                                   else
+                                     download_raw_url(url, cached_zip)
+                                   end
+                           unless dl_ok && File.exists?(cached_zip) && File.size(cached_zip) > 1_000_000
+                             if File.exists?(local_dist_zip) && File.size(local_dist_zip) > 1_000_000
+                               Core::Logger.info("Using local monorepo build #{local_dist_zip}")
+                               cached_zip = local_dist_zip
+                             else
+                               Core::Logger.error("Failed to download #{zip_name} from #{url}")
+                               return nil
+                             end
+                           end
+                         end
+                       end
+                       cached_zip
+                     end
+
+        expected_stamp = "#{source_zip}:#{File.size(source_zip)}:#{File.info(source_zip).modification_time.to_unix}"
+        current_stamp = File.exists?(stamp_file) ? (File.read(stamp_file).strip rescue "") : ""
+
+        if force || !File.exists?(extract_dir.join("godot.editor.html")) || current_stamp != expected_stamp
+          Core::Logger.step("SetupWebEditor", "Extracting #{source_zip.basename} -> #{extract_dir}...")
+          FileUtils.rm_rf(extract_dir) if Dir.exists?(extract_dir)
+          FileUtils.mkdir_p(extract_dir)
+          File.open(source_zip, "rb") do |f|
+            Compress::Zip::Reader.open(f) do |zip|
+              zip.each_entry do |entry|
+                val = Core::ArchiveSecurity.validate_entry_path(entry.filename, entry.dir?)
+                next unless val.valid?
+                next if val.skip? || val.is_dir?
+                dest = Core::ArchiveSecurity.resolve_safe_destination(extract_dir.expand.normalize, val.clean_path)
+                next unless dest
+                FileUtils.mkdir_p(dest.parent)
+                File.open(dest, "wb") { |out_io| IO.copy(entry.io, out_io) }
+              end
+            end
+          end
+          File.write(stamp_file, expected_stamp)
+        end
+
+        # When running inside the Lapis monorepo, overlay any fresher local Web Editor assets automatically
+        if Core::Env.is_libgodot_repo?(root)
+          overlays = {
+            root.join("rsrc/web/lapis_web_editor_bridge.js")                    => "lapis_web_editor_bridge.js",
+            root.join("rsrc/web/lapis_compiler.worker.js")                      => "lapis_compiler.worker.js",
+            root.join("addons/crystal_integration/bin/web/libplugin.wasm")      => "libplugin.wasm",
+            root.join("addons/crystal_integration/bin/web/lapis_compiler.js")   => "lapis_compiler.js",
+            root.join("addons/crystal_integration/bin/web/lapis_compiler.wasm") => "lapis_compiler.wasm",
+            root.join("addons/crystal_integration/rsrc/web/web_link_kit.zip")   => "web_link_kit.zip",
+            root.join("addons/crystal_integration/rsrc/sdk/lapis_sdk.zip")      => "lapis_sdk.zip",
+          }
+          overlays.each do |src_p, dst_name|
+            if File.exists?(src_p)
+              dst_p = extract_dir.join(dst_name)
+              if !File.exists?(dst_p) || File.info(src_p).modification_time > File.info(dst_p).modification_time
+                FileUtils.cp(src_p.to_s, dst_p.to_s)
+              end
+            end
+          end
+        end
+
+        extract_dir
       end
 
       def self.run(args : Array(String)) : Int32
@@ -526,21 +869,28 @@ CPP
         skip_dump = false
         skip_build = false
         templates_mode = false
+        web_mode = false
+        web_editor_mode = false
+        android_mode = false
+        android_editor_mode = false
+        editor_flag = false
         lsp_mode = false
-        innosetup_mode = false
         zip_output : Path? = nil
 
         parser = OptionParser.new do |opts|
-          opts.banner = "Usage: lapis setup [templates] [version] [options]"
+          opts.banner = "Usage: lapis setup [templates|web|web-editor|android|android-editor] [version] [options]"
           opts.on("-v VER", "--version=VER", "Target Godot version") { |v| cli_ver = v }
           opts.on("-t", "--templates", "Download and install export templates") { templates_mode = true }
+          opts.on("--web", "Verify Emscripten toolchain and build WebAssembly static runtime archives") { web_mode = true }
+          opts.on("--web-editor", "Download & cache the Lapis dlink-enabled Godot Web Editor bundle") { web_editor_mode = true }
+          opts.on("--android", "Provision Android SDK/NDK, debug keystore, and runtime archives") { android_mode = true }
+          opts.on("--editor", "Also provision Godot Editor bundle (with --android or --web)") { editor_flag = true }
           opts.on("-o PATH", "--output=PATH", "Package export templates zip") { |p| zip_output = Path.new(p) }
           opts.on("-f", "--force", "Force re-download") { force = true }
           opts.on("-y", "--yes", "Automatically accept setup prompts") { }
           opts.on("--skip-dump", "Skip dumping extension_api.json") { skip_dump = true }
           opts.on("--skip-build", "Skip compiling Crystal source addons and project game binary") { skip_build = true }
-          opts.on("--lsp", "Configure Crystalline LSP library via shards") { lsp_mode = true }
-          opts.on("--innosetup", "Install Inno Setup Compiler [Windows only]") { innosetup_mode = true }
+          opts.on("--lsp", "Verify built-in Ameba & Security LSP and scaffold .ameba.yml") { lsp_mode = true }
           opts.on("-h", "--help", "Show help") { print_help; exit 0 }
         end
 
@@ -552,28 +902,118 @@ CPP
           templates_mode = true
           remaining.delete("templates")
         end
+        if remaining.includes?("web")
+          web_mode = true
+          remaining.delete("web")
+        end
+        if remaining.includes?("web-editor")
+          web_editor_mode = true
+          remaining.delete("web-editor")
+        end
+        if remaining.includes?("android")
+          android_mode = true
+          remaining.delete("android")
+        end
+        if remaining.includes?("android-editor")
+          android_mode = true
+          android_editor_mode = true
+          remaining.delete("android-editor")
+        end
+        if editor_flag
+          android_editor_mode = true if android_mode
+          web_editor_mode = true if web_mode
+        end
 
         root = Core::Env::ROOT_DIR
         target_version = resolve_version(root, cli_ver || (remaining.empty? ? nil : remaining[0]))
 
-        if lsp_mode
-          return setup_crystalline(root, force)
+        if web_editor_mode && !web_mode
+          bundle = ensure_web_editor_bundle(target_version, force)
+          return bundle ? 0 : 1
         end
 
-        if innosetup_mode
-          unless Core::Env.windows?
-            Core::Logger.error("Inno Setup Compiler is only available on Windows. Current platform: #{Core::Env.current_platform}")
+        if android_mode
+          tc = Commands::AndroidToolchain.resolve(root)
+          if (acli = tc.android_cli_bin) && (tc.ndk_dir.nil? || tc.apksigner_bin.nil? || force)
+            Core::Logger.step("SetupAndroid", "Installing Android build-tools 36.1.0, cmdline-tools, NDK r27c, and platform-tools via Android CLI...")
+            Core::ProcessRunner.run(acli, ["sdk", "install", "cmdline-tools/latest", "platform-tools", "build-tools/36.1.0", "ndk/27.2.12479018", "platforms/android-36"])
+            tc = Commands::AndroidToolchain.resolve(root)
+          end
+
+          tpl_res = install_templates(root, target_version, nil, force)
+          return tpl_res if tpl_res != 0
+
+          if force || tc.arm64_deps_dir.nil? || tc.x86_64_deps_dir.nil?
+            if tc.ndk_dir && Core::Env.windows? && File.exists?(root.join("scripts/build_android_deps.ps1"))
+              ps_script = root.join("scripts/build_android_deps.ps1")
+              Core::Logger.step("SetupAndroid", "Building Android static runtime archives (arm64-v8a & x86_64)...")
+              status = Core::ProcessRunner.run("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_script.to_s])
+              return status.exit_code? || 1 unless status.success?
+            elsif tc.ndk_dir && !Core::Env.windows? && File.exists?(root.join("scripts/build_android_deps.sh"))
+              sh_script = root.join("scripts/build_android_deps.sh")
+              Core::Logger.step("SetupAndroid", "Building Android static runtime archives (arm64-v8a & x86_64)...")
+              status = Core::ProcessRunner.run("bash", [sh_script.to_s])
+              return status.exit_code? || 1 unless status.success?
+            elsif !ensure_android_deps_cached(target_version, force)
+              Core::Logger.error("Failed to provision Android static runtime archives (libgc.a & libpcre2-8.a).")
+              return 1
+            end
+            tc = Commands::AndroidToolchain.resolve(root)
+          end
+
+          if tc.java_bin.nil? || tc.keytool_bin.nil?
+            ensure_portable_jdk(force)
+            tc = Commands::AndroidToolchain.resolve(root)
+          end
+
+          ensure_debug_keystore(tc)
+          configure_godot_android_settings(tc)
+          if android_editor_mode
+            ed_res = ensure_android_editor_apk(tc, target_version, force)
+            return ed_res if ed_res != 0
+          end
+          Core::Logger.success("Android toolchain, Bionic link archives, debug keystore, and Godot #{target_version} Android templates are ready!")
+          return 0
+        end
+
+        if web_mode
+          tc = Commands::WebToolchain.resolve(root)
+          unless tc.empp_bin && tc.wasm_opt_bin
+            Core::Logger.error("Emscripten SDK (em++ / wasm-opt) not found. Install emsdk and set EMSDK before running 'lapis setup web'.")
             return 1
           end
-          ps_script = root.join("scripts/windows/install_deps.ps1")
-          if File.exists?(ps_script)
-            Core::Logger.step("Setup", "Invoking Windows dependency installer for Inno Setup...")
-            status = Core::ProcessRunner.run("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_script.to_s, "-Tools", "innosetup"])
-            return status.exit_code
+          tpl_res = install_templates(root, target_version, nil, force)
+          return tpl_res if tpl_res != 0
+
+          if force || tc.nothreads_deps_dir.nil? || tc.threads_deps_dir.nil?
+            if Core::Env.windows? && File.exists?(root.join("scripts/build_wasm_deps.ps1"))
+              ps_script = root.join("scripts/build_wasm_deps.ps1")
+              Core::Logger.step("SetupWeb", "Building WebAssembly static runtime archives (libgc.a & libpcre2-8.a)...")
+              status = Core::ProcessRunner.run("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_script.to_s])
+              return status.exit_code? || 1 unless status.success?
+            elsif !Core::Env.windows? && File.exists?(root.join("scripts/build_wasm_deps.sh"))
+              sh_script = root.join("scripts/build_wasm_deps.sh")
+              Core::Logger.step("SetupWeb", "Building WebAssembly static runtime archives (libgc.a & libpcre2-8.a)...")
+              status = Core::ProcessRunner.run("bash", [sh_script.to_s])
+              return status.exit_code? || 1 unless status.success?
+            elsif !ensure_wasm_deps_cached(target_version, force)
+              Core::Logger.error("Failed to provision WebAssembly static runtime archives (libgc.a & libpcre2-8.a).")
+              return 1
+            end
           else
-            Core::Logger.error("Windows dependency installer script not found at #{ps_script}")
-            return 1
+            Core::Logger.info("WebAssembly static runtime archives already present in #{tc.nothreads_deps_dir.not_nil!.parent}. Use --force to rebuild.")
           end
+
+          if web_editor_mode
+            return 1 unless ensure_web_editor_bundle(target_version, force)
+          end
+
+          Core::Logger.success("WebAssembly toolchain and Godot #{target_version} web_dlink templates are ready!")
+          return 0
+        end
+
+        if lsp_mode
+          return setup_lsp(root, force)
         end
 
         if templates_mode

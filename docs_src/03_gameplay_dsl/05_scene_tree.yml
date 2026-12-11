@@ -22,18 +22,23 @@ sections:
 
   - id: "topic_01_creating_nodes"
     title: "Instantiating Nodes Programmatically"
-    summary: "Using Godot.create to allocate typed engine nodes and adding to the tree."
+    summary: "Using spawn, add_child(Type), create(Type), and Godot.create to allocate typed nodes across live engine and headless specs."
     content: |
       ```crystal
-      # 1. Create a typed node instance
-      bullet = Godot.create(Godot::Sprite2D)
-      bullet.texture = bullet_texture
-      bullet.position = position
+      # 1. Context-aware child spawning (matches self.engine_backed? automatically):
+      bullet = spawn(Godot::Sprite2D) do
+        self.texture = bullet_texture
+        self.position = spawn_pos
+      end
 
-      # 2. Add to active scene tree (tree assumes ownership)
-      get_parent.not_nil!.add_child(bullet)
+      # 2. Context-aware standalone / resource allocation inside any Godot::Object:
+      item_def = create(is_potion ? PotionDef : IngredientDef)
 
-      # 3. Queue deletion at end of frame
+      # 3. Direct global engine allocation (unparented nodes require .destroy if not added to tree):
+      marker = Godot.create(Godot::Marker2D)
+      add_child(marker)
+
+      # 4. Queue deletion at end of frame once owned by SceneTree:
       bullet.queue_free
       ```
 

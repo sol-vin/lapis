@@ -75,13 +75,14 @@ module Lapis
         end
 
         start_time = ::Time.instant
-        Logger.debug("Executing (with live capture): #{command} #{actual_args.join(" ")} (chdir: #{chdir || Dir.current})")
+        exec_cmd, exec_args = prepare_invocation(command, actual_args)
+        Logger.debug("Executing (with live capture): #{exec_cmd} #{exec_args.join(" ")} (chdir: #{chdir || Dir.current})")
         tee_out = TeeIO.new(passthrough ? STDOUT : nil, max_lines, on_line)
         tee_err = TeeIO.new(passthrough ? STDERR : nil, max_lines, on_line)
 
         status = Process.run(
-          command: command,
-          args: actual_args,
+          command: exec_cmd,
+          args: exec_args,
           env: proc_env,
           chdir: chdir,
           output: tee_out,
@@ -126,7 +127,8 @@ module Lapis
         end
 
         start_time = ::Time.instant
-        Logger.debug("Executing: #{command} #{actual_args.join(" ")} (chdir: #{chdir || Dir.current})")
+        exec_cmd, exec_args = prepare_invocation(command, actual_args)
+        Logger.debug("Executing: #{exec_cmd} #{exec_args.join(" ")} (chdir: #{chdir || Dir.current})")
 
         log_handle : File? = nil
         if tf = tee_file
@@ -139,8 +141,8 @@ module Lapis
         err_io = log_handle ? IO::MultiWriter.new(STDERR, log_handle) : Process::Redirect::Inherit
 
         status = Process.run(
-          command: command,
-          args: actual_args,
+          command: exec_cmd,
+          args: exec_args,
           env: proc_env,
           chdir: chdir,
           input: Process::Redirect::Inherit,
@@ -177,11 +179,56 @@ module Lapis
 
         start_time = ::Time.instant
         Logger.debug("Capturing: #{command} #{actual_args.join(" ")}")
+        if Path.new(command).stem.downcase == "adb"
+          first_arg = actual_args.first? || ""
+          if first_arg != "start-server" && first_arg != "kill-server"
+            begin
+              Process.run(
+                command: command,
+                args: ["start-server"],
+                env: proc_env,
+                chdir: chdir,
+                input: Process::Redirect::Close,
+                output: Process::Redirect::Close,
+                error: Process::Redirect::Close
+              )
+            rescue
+            end
+          end
+          out_tmp = File.tempfile("lapis_adb_out", ".log")
+          err_tmp = File.tempfile("lapis_adb_err", ".log")
+          begin
+            status = Process.run(
+              command: command,
+              args: actual_args,
+              env: proc_env,
+              chdir: chdir,
+              input: Process::Redirect::Close,
+              output: out_tmp,
+              error: err_tmp
+            )
+            out_tmp.close
+            err_tmp.close
+            out_str = File.read(out_tmp.path) rescue ""
+            err_str = File.read(err_tmp.path) rescue ""
+            duration_ms = (::Time.instant - start_time).total_milliseconds
+            exit_code = status.normal_exit? ? status.exit_code : -1
+            Logger.trace("Process", "Captured #{Path.new(command).basename} -> exit #{exit_code} (#{duration_ms.round(1)}ms)")
+            return {status: status, output: out_str, error: err_str}
+          ensure
+            out_tmp.close rescue nil
+            err_tmp.close rescue nil
+            File.delete(out_tmp.path) rescue nil
+            File.delete(err_tmp.path) rescue nil
+          end
+        end
+
         stdout = IO::Memory.new
         stderr = IO::Memory.new
+        exec_cmd, exec_args = prepare_invocation(command, actual_args)
         status = Process.run(
-          command: command,
-          args: actual_args,
+          command: exec_cmd,
+          args: exec_args,
           env: proc_env,
           chdir: chdir,
           output: stdout,
@@ -193,21 +240,82 @@ module Lapis
         {status: status, output: stdout.to_s, error: stderr.to_s}
       end
 
-      # Find an executable in PATH or check if an absolute/relative path exists and is executable
-      def self.find_executable(name : String) : String?
-        # If it contains directory separators and exists
-        if (name.includes?('/') || name.includes?('\\')) && File.exists?(name)
-          return File.expand_path(name)
+      # Resolves a Windows executable or `.cmd` / `.bat` / `.ps1` shim (including Scoop shims).
+      def self.resolve_windows_command(command : String) : String?
+        return nil unless Env.windows?
+
+        if found = find_executable(command)
+          return found
         end
 
-        exts = Env.windows? ? [".exe", ".cmd", ".bat", ""] : [""]
+        if !command.includes?('/') && !command.includes?('\\') && ENV["LAPIS_STRICT_PATH"]? != "1"
+          shim_dirs = [] of Path
+          if (scoop_dir = ENV["SCOOP"]?) && !scoop_dir.empty?
+            shim_dirs << Path.new(scoop_dir).join("shims")
+          end
+          if (user_prof = ENV["USERPROFILE"]?) && !user_prof.empty?
+            shim_dirs << Path.new(user_prof).join("scoop", "shims")
+          end
+
+          exts = Path.new(command).extension.empty? ? [".exe", ".cmd", ".bat", ".ps1"] : [""]
+          shim_dirs.each do |dir|
+            next unless (Dir.exists?(dir) rescue false)
+            exts.each do |ext|
+              cand = dir.join("#{command}#{ext}")
+              if (File.exists?(cand) && !Dir.exists?(cand) rescue false)
+                return cand.expand.to_s
+              end
+            end
+          end
+        end
+
+        nil
+      end
+
+      # Wraps Windows `.cmd`, `.bat`, and `.ps1` shims so Win32 `CreateProcessW` (`shell: false`) executes them reliably.
+      def self.prepare_invocation(command : String, args : Array(String)) : Tuple(String, Array(String))
+        return {command, args} unless Env.windows?
+
+        resolved = resolve_windows_command(command) || command
+        case Path.new(resolved).extension.downcase
+        when ".ps1"
+          ps_bin = find_executable("powershell.exe") || "powershell.exe"
+          {ps_bin, ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", resolved] + args}
+        when ".cmd", ".bat"
+          cmd_bin = (ENV["ComSpec"]?.try { |c| c unless c.empty? }) || find_executable("cmd.exe") || "cmd.exe"
+          {cmd_bin, ["/d", "/c", "call", resolved] + args}
+        else
+          {resolved, args}
+        end
+      end
+
+      # Find an executable in PATH or check if an absolute/relative path exists and is executable
+      def self.find_executable(name : String) : String?
+        # If it contains directory separators and exists (or matches a Windows PATHEXT extension)
+        if name.includes?('/') || name.includes?('\\')
+          if File.exists?(name) && !Dir.exists?(name)
+            return File.expand_path(name)
+          end
+          if Env.windows? && Path.new(name).extension.empty?
+            [".exe", ".cmd", ".bat", ".ps1"].each do |ext|
+              cand = "#{name}#{ext}"
+              if File.exists?(cand) && !Dir.exists?(cand)
+                return File.expand_path(cand)
+              end
+            end
+          end
+          return nil
+        end
+
+        exts = Env.windows? ? (Path.new(name).extension.empty? ? [".exe", ".cmd", ".bat", ".ps1", ""] : [""]) : [""]
         paths = (ENV["PATH"]? || "").split(Env.path_sep)
 
-        paths.each do |p|
+        paths.each do |raw_p|
+          p = raw_p.strip.gsub(/^"|"$/, "")
           next if p.empty?
           exts.each do |ext|
             candidate = Path.new(p).join("#{name}#{ext}")
-            if File.exists?(candidate) && !Dir.exists?(candidate)
+            if (File.exists?(candidate) && !Dir.exists?(candidate) rescue false)
               return candidate.expand.to_s
             end
           end

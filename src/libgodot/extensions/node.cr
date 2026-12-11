@@ -38,7 +38,7 @@ module Godot
 
     # Overload: Instantiates a Node of class T, configures it in block, adds it as child, and returns it.
     def add_child(type : T.class, force_readable_name : Bool = false, internal : InternalMode | Int = 0, &block : T -> Void) : T forall T
-      node = ::Godot.create(type)
+      node = create(type)
       with node yield node
       add_child(node.as(Node), force_readable_name, internal)
       node
@@ -46,7 +46,7 @@ module Godot
 
     # Overload: Instantiates a Node of class T, adds it as child, and returns it.
     def add_child(type : T.class, force_readable_name : Bool = false, internal : InternalMode | Int = 0) : T forall T
-      node = ::Godot.create(type)
+      node = create(type)
       add_child(node.as(Node), force_readable_name, internal)
       node
     end
@@ -222,7 +222,7 @@ module Godot
 
     # Overload: Instantiates a Node of class T, configures it in block, adds it as sibling, and returns it.
     def add_sibling(type : T.class, force_readable_name : Bool = false, &block : T -> Void) : T forall T
-      node = ::Godot.create(type)
+      node = create(type)
       with node yield node
       add_sibling(node.as(Node), force_readable_name)
       node
@@ -230,7 +230,7 @@ module Godot
 
     # Overload: Instantiates a Node of class T, adds it as sibling, and returns it.
     def add_sibling(type : T.class, force_readable_name : Bool = false) : T forall T
-      node = ::Godot.create(type)
+      node = create(type)
       add_sibling(node.as(Node), force_readable_name)
       node
     end
@@ -687,7 +687,7 @@ module Godot
 
     # Spawns a child node of type T, configures it in a block, and attaches it to this node
     def spawn_child(type : T.class, &block : T ->) : T forall T
-      inst = ::Godot.create(type)
+      inst = create(type)
       with inst yield inst
       add_child(inst)
       inst
@@ -695,7 +695,7 @@ module Godot
 
     # Spawns a child node of type T and attaches it to this node
     def spawn_child(type : T.class) : T forall T
-      inst = ::Godot.create(type)
+      inst = create(type)
       add_child(inst)
       inst
     end
