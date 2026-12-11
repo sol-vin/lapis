@@ -2104,6 +2104,66 @@ HTML
         end
       end
 
+      # Ensures the host platform's crystal_bridge, runtime dependencies, and compiled Crystal
+      # GDExtension binary exist in `proj_dir` before invoking headless Godot (`--import` /
+      # `--export-release`), so Godot's ClassDB registers all custom Crystal Node and Resource
+      # classes during asset import and binary `.scn` / `.res` serialization without
+      # `ClassDB::_instantiate_internal` errors.
+      def self.ensure_host_gdextension_for_export(proj_dir : Path, without_benchmarks : Bool = true) : Nil
+        return unless File.exists?(proj_dir.join("src/main.cr")) || Dir.exists?(proj_dir.join("addons"))
+
+        Deps.ensure_bridge_and_plugin(proj_dir, need_plugin: false)
+
+        proj_bin = proj_dir.join("bin")
+        FileUtils.mkdir_p(proj_bin) unless Dir.exists?(proj_bin)
+        File.write(proj_bin.join(".gdignore"), "") unless File.exists?(proj_bin.join(".gdignore"))
+        Deps.run(["-t", proj_bin.to_s])
+        if Dir.exists?(proj_dir.join("addons/crystal_integration"))
+          addon_bin = proj_dir.join("addons/crystal_integration/bin")
+          FileUtils.mkdir_p(addon_bin) unless Dir.exists?(addon_bin)
+          Deps.run(["-t", addon_bin.to_s, "--addon"])
+        end
+
+        is_addon_project = false
+        addon_subfolder : Path? = nil
+        if File.exists?(proj_dir.join("shard.yml"))
+          shard_txt = File.read(proj_dir.join("shard.yml")) rescue ""
+          if shard_txt =~ /targets:\s*\n\s*addon:/
+            is_addon_project = true
+            if Dir.exists?(proj_dir.join("addons"))
+              Dir.children(proj_dir.join("addons")).each do |child|
+                next if child == "crystal_integration"
+                if File.exists?(proj_dir.join("addons", child, "plugin.cfg"))
+                  addon_subfolder = proj_dir.join("addons", child)
+                  break
+                end
+              end
+            end
+          end
+        end
+
+        if !is_addon_project && !Core::Env.is_libgodot_repo?(proj_dir) && Dir.exists?(proj_dir.join("addons"))
+          Build.build_addons(["-p", proj_dir.to_s])
+        end
+
+        if File.exists?(proj_dir.join("src/main.cr"))
+          host_bin_dir = addon_subfolder ? addon_subfolder.join("bin") : proj_bin
+          host_game_lib = host_bin_dir.join(Core::Env.game_file)
+          unless File.exists?(host_game_lib) && File.size(host_game_lib) > 0
+            Core::Logger.step("PackageExport", "Compiling host GDExtension library so headless Godot registers custom classes during export...")
+            host_args = ["-p", proj_dir.to_s]
+            host_args << "--without-benchmarks" if without_benchmarks
+            Build.build_game(host_args)
+            Deps.ensure_bridge_and_plugin(proj_dir, need_plugin: false)
+          end
+          if File.exists?(host_game_lib) && Dir.exists?(proj_dir.join("addons/crystal_integration/bin"))
+            Deps.safe_copy(host_game_lib, proj_dir.join("addons/crystal_integration/bin", host_game_lib.basename))
+          end
+        end
+
+        Sync.ensure_extension_list(proj_dir)
+      end
+
       def self.package_web(
         project_path : Path,
         name : String? = nil,
@@ -2181,6 +2241,7 @@ HTML
         end
 
         ensure_web_export_preset(proj_dir, threads: threads, monolithic: monolithic, custom_template: custom_tpl)
+        ensure_host_gdextension_for_export(proj_dir, without_benchmarks: without_benchmarks)
         Sync.ensure_extension_list(proj_dir)
 
         godot_exe = Commands::Setup.ensure_godot_binary(proj_dir)
@@ -2417,6 +2478,7 @@ CFG
         Setup.configure_godot_android_settings(tc)
 
         ensure_android_export_preset(proj_dir, requested_abis, use_gradle: aab)
+        ensure_host_gdextension_for_export(proj_dir, without_benchmarks: without_benchmarks)
         Sync.ensure_extension_list(proj_dir)
 
         godot_exe = Commands::Setup.ensure_godot_binary(proj_dir)

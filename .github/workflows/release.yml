@@ -360,6 +360,7 @@ jobs:
           fi
           shards install --skip-postinstall || true
           mkdir -p bin
+          g++ -shared -std=c++17 -O2 -fPIC -I rsrc -I src/bridge -DLIBGODOT_RELEASE=1 -DNDEBUG src/bridge/crystal_bridge.cpp -o bin/crystal_bridge.so
           crystal build tools/lapis/src/lapis.cr -o bin/lapis --no-debug
           bin/lapis setup android -v "${GODOT_VERSION}"
 
@@ -2573,7 +2574,8 @@ jobs:
           sudo apt-get install -qy libgc-dev build-essential ninja-build scons python3-zstandard zip unzip
           shards install --skip-postinstall
           mkdir -p bin
-          crystal build --release tools/lapis/src/lapis.cr -o bin/lapis
+          g++ -shared -std=c++17 -O2 -fPIC -I rsrc -I src/bridge -DLIBGODOT_RELEASE=1 -DNDEBUG src/bridge/crystal_bridge.cpp -o bin/crystal_bridge.so
+          crystal build tools/lapis/src/lapis.cr -o bin/lapis --no-debug
           chmod +x bin/lapis
 
       - name: Setup Godot Engine (for HTML5 Export)
