@@ -2047,7 +2047,20 @@ macro node(decl, &block)
     end
 
     # Macro block containing fields, signals, and methods
-    {{ yield }}
+    {% if raw_stmts.any? { |s| s.is_a?(VisibilityModifier) && s.exp.doc } %}
+      {% for _nd_s in raw_stmts %}
+        {% if _nd_s.is_a?(VisibilityModifier) && _nd_s.exp.doc %}
+          {% for _nd_dl in _nd_s.exp.doc.split("\n") %}
+            # {{ _nd_dl.id }}
+          {% end %}
+          {{ _nd_s.visibility.id }} {{ _nd_s.exp.stringify.gsub(/^(\s*#[^\n]*\n)+/, "").id }}
+        {% else %}
+          {{ _nd_s }}
+        {% end %}
+      {% end %}
+    {% else %}
+      {{ yield }}
+    {% end %}
 
     {% if shader_uniforms.size > 0 %}
       {% for u in shader_uniforms %}
@@ -4132,18 +4145,69 @@ macro resource(decl)
 end
 
 macro resource(decl, &block)
+  {%
+    _res_stmts = if block.is_a?(Nop)
+                   [] of Nil
+                 elsif block.body.is_a?(Expressions)
+                   block.body.expressions
+                 elsif block.body.is_a?(Nop)
+                   [] of Nil
+                 else
+                   [block.body]
+                 end
+    _res_has_vis_doc = _res_stmts.any? { |s| s.is_a?(VisibilityModifier) && s.exp.doc }
+  %}
   {% if decl.is_a?(Call) && decl.name == "<" %}
     node {{decl}} do
-      {{block.body}}
+      {% if _res_has_vis_doc %}
+        {% for _rs in _res_stmts %}
+          {% if _rs.is_a?(VisibilityModifier) && _rs.exp.doc %}
+            {% for _rdl in _rs.exp.doc.split("\n") %}
+              # {{ _rdl.id }}
+            {% end %}
+            {{ _rs.visibility.id }} {{ _rs.exp.stringify.gsub(/^(\s*#[^\n]*\n)+/, "").id }}
+          {% else %}
+            {{ _rs }}
+          {% end %}
+        {% end %}
+      {% else %}
+        {{block.body}}
+      {% end %}
     end
   {% else %}
     {% if decl.resolve? %}
       node {{decl}} do
-        {{block.body}}
+        {% if _res_has_vis_doc %}
+          {% for _rs in _res_stmts %}
+            {% if _rs.is_a?(VisibilityModifier) && _rs.exp.doc %}
+              {% for _rdl in _rs.exp.doc.split("\n") %}
+                # {{ _rdl.id }}
+              {% end %}
+              {{ _rs.visibility.id }} {{ _rs.exp.stringify.gsub(/^(\s*#[^\n]*\n)+/, "").id }}
+            {% else %}
+              {{ _rs }}
+            {% end %}
+          {% end %}
+        {% else %}
+          {{block.body}}
+        {% end %}
       end
     {% else %}
       node {{decl}} < Resource do
-        {{block.body}}
+        {% if _res_has_vis_doc %}
+          {% for _rs in _res_stmts %}
+            {% if _rs.is_a?(VisibilityModifier) && _rs.exp.doc %}
+              {% for _rdl in _rs.exp.doc.split("\n") %}
+                # {{ _rdl.id }}
+              {% end %}
+              {{ _rs.visibility.id }} {{ _rs.exp.stringify.gsub(/^(\s*#[^\n]*\n)+/, "").id }}
+            {% else %}
+              {{ _rs }}
+            {% end %}
+          {% end %}
+        {% else %}
+          {{block.body}}
+        {% end %}
       end
     {% end %}
   {% end %}
@@ -4173,9 +4237,34 @@ macro resource_card(decl)
 end
 
 macro resource_card(decl, &block)
+  {%
+    _rc_stmts = if block.is_a?(Nop)
+                  [] of Nil
+                elsif block.body.is_a?(Expressions)
+                  block.body.expressions
+                elsif block.body.is_a?(Nop)
+                  [] of Nil
+                else
+                  [block.body]
+                end
+    _rc_has_vis_doc = _rc_stmts.any? { |s| s.is_a?(VisibilityModifier) && s.exp.doc }
+  %}
   {% if decl.is_a?(Call) && decl.name == "<" %}
     node {{decl}} do
-      {{block.body}}
+      {% if _rc_has_vis_doc %}
+        {% for _rcs in _rc_stmts %}
+          {% if _rcs.is_a?(VisibilityModifier) && _rcs.exp.doc %}
+            {% for _rcdl in _rcs.exp.doc.split("\n") %}
+              # {{ _rcdl.id }}
+            {% end %}
+            {{ _rcs.visibility.id }} {{ _rcs.exp.stringify.gsub(/^(\s*#[^\n]*\n)+/, "").id }}
+          {% else %}
+            {{ _rcs }}
+          {% end %}
+        {% end %}
+      {% else %}
+        {{block.body}}
+      {% end %}
 
       # Creates an independent deep clone of this resource card
       def clone_card : self
@@ -4191,7 +4280,20 @@ macro resource_card(decl, &block)
   {% else %}
     {% if decl.resolve? %}
       node {{decl}} do
-        {{block.body}}
+        {% if _rc_has_vis_doc %}
+          {% for _rcs in _rc_stmts %}
+            {% if _rcs.is_a?(VisibilityModifier) && _rcs.exp.doc %}
+              {% for _rcdl in _rcs.exp.doc.split("\n") %}
+                # {{ _rcdl.id }}
+              {% end %}
+              {{ _rcs.visibility.id }} {{ _rcs.exp.stringify.gsub(/^(\s*#[^\n]*\n)+/, "").id }}
+            {% else %}
+              {{ _rcs }}
+            {% end %}
+          {% end %}
+        {% else %}
+          {{block.body}}
+        {% end %}
 
         # Creates an independent deep clone of this resource card
         def clone_card : self
@@ -4206,7 +4308,20 @@ macro resource_card(decl, &block)
       end
     {% else %}
       node {{decl}} < Godot::Resource do
-        {{block.body}}
+        {% if _rc_has_vis_doc %}
+          {% for _rcs in _rc_stmts %}
+            {% if _rcs.is_a?(VisibilityModifier) && _rcs.exp.doc %}
+              {% for _rcdl in _rcs.exp.doc.split("\n") %}
+                # {{ _rcdl.id }}
+              {% end %}
+              {{ _rcs.visibility.id }} {{ _rcs.exp.stringify.gsub(/^(\s*#[^\n]*\n)+/, "").id }}
+            {% else %}
+              {{ _rcs }}
+            {% end %}
+          {% end %}
+        {% else %}
+          {{block.body}}
+        {% end %}
 
         # Creates an independent deep clone of this resource card
         def clone_card : self
@@ -4241,18 +4356,69 @@ macro gdclass(decl)
 end
 
 macro gdclass(decl, &block)
+  {%
+    _gdc_stmts = if block.is_a?(Nop)
+                   [] of Nil
+                 elsif block.body.is_a?(Expressions)
+                   block.body.expressions
+                 elsif block.body.is_a?(Nop)
+                   [] of Nil
+                 else
+                   [block.body]
+                 end
+    _gdc_has_vis_doc = _gdc_stmts.any? { |s| s.is_a?(VisibilityModifier) && s.exp.doc }
+  %}
   {% if decl.is_a?(Call) && decl.name == "<" %}
     node {{decl}} do
-      {{yield}}
+      {% if _gdc_has_vis_doc %}
+        {% for _gs in _gdc_stmts %}
+          {% if _gs.is_a?(VisibilityModifier) && _gs.exp.doc %}
+            {% for _gdl in _gs.exp.doc.split("\n") %}
+              # {{ _gdl.id }}
+            {% end %}
+            {{ _gs.visibility.id }} {{ _gs.exp.stringify.gsub(/^(\s*#[^\n]*\n)+/, "").id }}
+          {% else %}
+            {{ _gs }}
+          {% end %}
+        {% end %}
+      {% else %}
+        {{yield}}
+      {% end %}
     end
   {% else %}
     {% if decl.resolve? %}
       node {{decl}} do
-        {{yield}}
+        {% if _gdc_has_vis_doc %}
+          {% for _gs in _gdc_stmts %}
+            {% if _gs.is_a?(VisibilityModifier) && _gs.exp.doc %}
+              {% for _gdl in _gs.exp.doc.split("\n") %}
+                # {{ _gdl.id }}
+              {% end %}
+              {{ _gs.visibility.id }} {{ _gs.exp.stringify.gsub(/^(\s*#[^\n]*\n)+/, "").id }}
+            {% else %}
+              {{ _gs }}
+            {% end %}
+          {% end %}
+        {% else %}
+          {{yield}}
+        {% end %}
       end
     {% else %}
       node {{decl}} < RefCounted do
-        {{yield}}
+        {% if _gdc_has_vis_doc %}
+          {% for _gs in _gdc_stmts %}
+            {% if _gs.is_a?(VisibilityModifier) && _gs.exp.doc %}
+              {% for _gdl in _gs.exp.doc.split("\n") %}
+                # {{ _gdl.id }}
+              {% end %}
+              {{ _gs.visibility.id }} {{ _gs.exp.stringify.gsub(/^(\s*#[^\n]*\n)+/, "").id }}
+            {% else %}
+              {{ _gs }}
+            {% end %}
+          {% end %}
+        {% else %}
+          {{yield}}
+        {% end %}
       end
     {% end %}
   {% end %}
@@ -5342,7 +5508,20 @@ macro gmodule(decl, &block)
       end
     end
 
-    {{ yield }}
+    {% if raw_stmts.any? { |s| s.is_a?(VisibilityModifier) && s.exp.doc } %}
+      {% for _gm_s in raw_stmts %}
+        {% if _gm_s.is_a?(VisibilityModifier) && _gm_s.exp.doc %}
+          {% for _gm_dl in _gm_s.exp.doc.split("\n") %}
+            # {{ _gm_dl.id }}
+          {% end %}
+          {{ _gm_s.visibility.id }} {{ _gm_s.exp.stringify.gsub(/^(\s*#[^\n]*\n)+/, "").id }}
+        {% else %}
+          {{ _gm_s }}
+        {% end %}
+      {% end %}
+    {% else %}
+      {{ yield }}
+    {% end %}
 
     {% if self_static_signals.size > 0 %}
       @[ZeroAllocation]
@@ -5466,8 +5645,32 @@ macro gmodule(decl, &block)
 end
 
 macro godot_module(decl, &block)
+  {%
+    _gmod_stmts = if block.is_a?(Nop)
+                    [] of Nil
+                  elsif block.body.is_a?(Expressions)
+                    block.body.expressions
+                  elsif block.body.is_a?(Nop)
+                    [] of Nil
+                  else
+                    [block.body]
+                  end
+  %}
   gmodule {{decl}} do
-    {{yield}}
+    {% if _gmod_stmts.any? { |s| s.is_a?(VisibilityModifier) && s.exp.doc } %}
+      {% for _gms in _gmod_stmts %}
+        {% if _gms.is_a?(VisibilityModifier) && _gms.exp.doc %}
+          {% for _gmdl in _gms.exp.doc.split("\n") %}
+            # {{ _gmdl.id }}
+          {% end %}
+          {{ _gms.visibility.id }} {{ _gms.exp.stringify.gsub(/^(\s*#[^\n]*\n)+/, "").id }}
+        {% else %}
+          {{ _gms }}
+        {% end %}
+      {% end %}
+    {% else %}
+      {{yield}}
+    {% end %}
   end
 end
 

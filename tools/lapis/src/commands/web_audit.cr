@@ -191,17 +191,27 @@ module Lapis
         end
 
         nt_dir : Path? = nil
+        nt_fallback : Path? = nil
         mt_dir : Path? = nil
+        mt_fallback : Path? = nil
         dep_roots.each do |dr|
           cand_nt = dr.join("nothreads")
-          if nt_dir.nil? && File.exists?(cand_nt.join("libgc.a")) && File.exists?(cand_nt.join("libpcre2-8.a"))
-            nt_dir = cand_nt.expand
+          if File.exists?(cand_nt.join("libgc.a")) && File.exists?(cand_nt.join("libpcre2-8.a"))
+            nt_fallback ||= cand_nt.expand
+            if nt_dir.nil? && File.exists?(cand_nt.join("crystal_bridge.o"))
+              nt_dir = cand_nt.expand
+            end
           end
           cand_mt = dr.join("threads")
-          if mt_dir.nil? && File.exists?(cand_mt.join("libpcre2-8.a"))
-            mt_dir = cand_mt.expand
+          if File.exists?(cand_mt.join("libpcre2-8.a"))
+            mt_fallback ||= cand_mt.expand
+            if mt_dir.nil? && File.exists?(cand_mt.join("crystal_bridge.o"))
+              mt_dir = cand_mt.expand
+            end
           end
         end
+        nt_dir ||= nt_fallback
+        mt_dir ||= mt_fallback
 
         ToolchainInfo.new(
           crystal_bin: resolved_crystal,

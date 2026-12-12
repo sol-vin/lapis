@@ -178,4 +178,32 @@ describe "Lapis Web Browser Shims & WebAudit" do
       end
     end
   end
+
+  describe "Lapis::Commands::Package.embed_pck_in_executable" do
+    it "embeds GDPC footer for PE/ELF binaries and skips Mach-O binaries to preserve Apple Silicon code signatures" do
+      LapisSpecHelper.with_temp_dir("embed_pck_macho_guard") do |dir|
+        pck = dir.join("game.pck")
+        File.write(pck, "GODOT_PCK_PAYLOAD")
+
+        pe_exe = dir.join("game_pe.exe")
+        File.open(pe_exe.to_s, "wb") { |f| f.write(Bytes[0x4D, 0x5A, 0x90, 0x00, 0x01, 0x02]) }
+        pe_out = dir.join("game_pe_portable.exe")
+        Lapis::Commands::Package.embed_pck_in_executable(pe_exe, pck, pe_out).should be_true
+        File.exists?(pe_out).should be_true
+        File.size(pe_out).should eq(6 + "GODOT_PCK_PAYLOAD".bytesize + 12)
+
+        macho64_exe = dir.join("game_macho64")
+        File.open(macho64_exe.to_s, "wb") { |f| f.write(Bytes[0xCF, 0xFA, 0xED, 0xFE, 0x0C, 0x00, 0x00, 0x01]) }
+        macho64_out = dir.join("game_macho64_portable")
+        Lapis::Commands::Package.embed_pck_in_executable(macho64_exe, pck, macho64_out).should be_false
+        File.exists?(macho64_out).should be_false
+
+        fat_exe = dir.join("game_universal")
+        File.open(fat_exe.to_s, "wb") { |f| f.write(Bytes[0xCA, 0xFE, 0xBA, 0xBE, 0x00, 0x00, 0x00, 0x02]) }
+        fat_out = dir.join("game_universal_portable")
+        Lapis::Commands::Package.embed_pck_in_executable(fat_exe, pck, fat_out).should be_false
+        File.exists?(fat_out).should be_false
+      end
+    end
+  end
 end

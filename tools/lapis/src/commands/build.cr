@@ -1420,7 +1420,7 @@ module Lapis
         end
 
         deps_dir = threads ? tc.threads_deps_dir : tc.nothreads_deps_dir
-        if deps_dir.nil?
+        if deps_dir.nil? || !File.exists?(deps_dir.not_nil!.join("crystal_bridge.o"))
           target_ver = Core::GodotFinder.expected_version(proj_dir.to_s)
           if Setup.ensure_wasm_deps_cached(target_ver)
             tc = WebToolchain.resolve(proj_dir)

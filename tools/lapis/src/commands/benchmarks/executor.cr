@@ -20,15 +20,25 @@ module Lapis
           return true unless needs_build
 
           cmd = "crystal"
-          flags = ["build", src_path.to_s, "-o", out_path.to_s]
+          flags = ["build", src_path.to_s, "-o", out_path.to_s, "-Dbenchmarks"]
           if release
             flags << "--release"
             flags << "-O3"
           end
 
           root_dir = Core::Env.find_root
+          bench_env = Hash(String, String).new
+          sys_cpath = Core::ProcessRunner.capture("crystal", ["env", "CRYSTAL_PATH"])[:output].strip rescue ""
+          sep = Core::Env.windows? ? ";" : ":"
+          cpaths = [] of String
+          cpaths << root_dir.join("addons").to_s if Dir.exists?(root_dir.join("addons"))
+          cpaths << root_dir.join("lib").to_s if Dir.exists?(root_dir.join("lib"))
+          cpaths << root_dir.join("src").to_s if Core::Env.is_libgodot_repo?(root_dir) && Dir.exists?(root_dir.join("src"))
+          cpaths << sys_cpath unless sys_cpath.empty?
+          bench_env["CRYSTAL_PATH"] = cpaths.uniq.join(sep) unless cpaths.empty?
+
           Core::Logger.trace("Benchmark", "crystal #{flags.join(" ")}")
-          res = Core::ProcessRunner.run(cmd, flags, chdir: root_dir.to_s)
+          res = Core::ProcessRunner.run(cmd, flags, env: bench_env, chdir: root_dir.to_s)
           res.success? && File.exists?(out_path)
         end
 

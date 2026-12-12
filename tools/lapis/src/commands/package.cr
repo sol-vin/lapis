@@ -79,8 +79,27 @@ module Lapis
       end
 
       # Embeds a Godot PCK directly into an executable binary using Godot's GDPC footer format.
+      # Note: On macOS (Mach-O / fat universal binaries or shell wrappers), appending trailing bytes
+      # past LC_CODE_SIGNATURE invalidates Apple Silicon arm64 code signatures and triggers SIGKILL,
+      # so macOS executables preserve their signature and load the sidecar `<name>.pck` instead.
       def self.embed_pck_in_executable(exe_path : Path, pck_path : Path, output_path : Path) : Bool
         return false unless File.exists?(exe_path) && File.exists?(pck_path)
+
+        header = Bytes.new(4)
+        bytes_read = File.open(exe_path.to_s, "rb") { |f| f.read(header) }
+        if bytes_read >= 4
+          magic_be = IO::ByteFormat::BigEndian.decode(UInt32, header)
+          is_macho = {
+            0xFEEDFACE_u32, 0xFEEDFACF_u32, 0xCEFAEDFE_u32, 0xCFFAEDFE_u32,
+            0xCAFEBABE_u32, 0xBEBAFECA_u32, 0xCAFEBABF_u32, 0xBFBAFECA_u32,
+          }.includes?(magic_be)
+          is_shebang = header[0] == 0x23_u8 && header[1] == 0x21_u8
+          if is_macho || (Core::Env.macos? && is_shebang)
+            Core::Logger.info("Skipping raw binary PCK footer append on macOS executable '#{exe_path.basename}' (using sidecar #{pck_path.basename} to preserve Mach-O code signature).")
+            return false
+          end
+        end
+
         pck_size = File.size(pck_path)
 
         File.open(output_path.to_s, "wb") do |out_f|
@@ -1168,67 +1187,38 @@ CONTROL
         gdignore = bin_dir.join(".gdignore")
         File.write(gdignore, "") unless File.exists?(gdignore)
 
-        # 2. Synchronize crystal_integration addon
+        # 2. Synchronize crystal_integration addon & runtime dependencies
+        Deps.ensure_bridge_and_plugin(proj_dir, need_plugin: false)
         root_addon = root.join("addons/crystal_integration")
         proj_addon = proj_dir.join("addons/crystal_integration")
         if Dir.exists?(root_addon) && root_addon != proj_addon
           Sync.sync_addon_directory(root_addon, proj_addon)
         end
 
-        # 3. Ensure .godot/extension_list.cfg
-        godot_cfg_dir = proj_dir.join(".godot")
-        FileUtils.mkdir_p(godot_cfg_dir) unless Dir.exists?(godot_cfg_dir)
-        ext_list_file = godot_cfg_dir.join("extension_list.cfg")
-
-        all_exts = [] of String
-        proj_addons_dir = proj_dir.join("addons")
-        if Dir.exists?(proj_addons_dir)
-          Dir.glob(proj_addons_dir.to_s.gsub('\\', '/') + "/**/*.gdextension").each do |gdext|
-            rel = Path.new(gdext).relative_to(proj_dir).to_s.gsub('\\', '/')
-            all_exts << "res://#{rel}"
-          end
-        end
-        if all_exts.empty?
-          all_exts << "res://addons/crystal_integration/crystal.gdextension"
-        end
-        File.write(ext_list_file, all_exts.join("\n") + "\n")
-
-        # Also copy extension_list.cfg and addons to bin_dir for standalone runner
-        bin_godot = bin_dir.join(".godot")
-        FileUtils.mkdir_p(bin_godot) unless Dir.exists?(bin_godot)
-        safe_copy(ext_list_file, bin_godot.join("extension_list.cfg"))
-
-        if Dir.exists?(proj_addons_dir)
-          dst_addons = bin_dir.join("addons")
-          FileUtils.mkdir_p(dst_addons) unless Dir.exists?(dst_addons)
-          Dir.each_child(proj_addons_dir) do |addon_name|
-            src_addon_dir = proj_addons_dir.join(addon_name)
-            next unless Dir.exists?(src_addon_dir)
-            dst_addon_dir = dst_addons.join(addon_name)
-            FileUtils.mkdir_p(dst_addon_dir) unless Dir.exists?(dst_addon_dir)
-            Sync.sync_addon_directory(src_addon_dir, dst_addon_dir)
-            src_addon_bin = src_addon_dir.join("bin")
-            if Dir.exists?(src_addon_bin)
-              dst_addon_bin = dst_addon_dir.join("bin")
-              FileUtils.mkdir_p(dst_addon_bin) unless Dir.exists?(dst_addon_bin)
-              Dir.each_child(src_addon_bin) do |b_file|
-                next if b_file.starts_with?("~") || b_file.ends_with?(".log")
-                if release
-                  next if b_file.starts_with?("plugin.") || b_file.ends_with?(".pdb") || b_file.ends_with?(".exp") || b_file.ends_with?(".lib")
-                end
-                safe_copy(src_addon_bin.join(b_file), dst_addon_bin.join(b_file))
-              end
-            end
-            Dir.glob(src_addon_dir.to_s.gsub('\\', '/') + "/*.gdextension").each do |gdext|
-              safe_copy(Path.new(gdext), dst_addon_dir.join(Path.new(gdext).basename))
-            end
-          end
-        end
-
-        # 4. Copy runtime dependencies
+        # 3. Copy runtime dependencies into bin/ and addons/crystal_integration/bin/
         Deps.run(["-t", bin_dir.to_s])
         bridge_src = root.join("bin/#{Core::Env.bridge_file}")
-        safe_copy(bridge_src, bin_dir.join(Core::Env.bridge_file))
+        safe_copy(bridge_src, bin_dir.join(Core::Env.bridge_file)) if File.exists?(bridge_src)
+        if Dir.exists?(proj_addon)
+          proj_ci_bin = proj_addon.join("bin")
+          FileUtils.mkdir_p(proj_ci_bin) unless Dir.exists?(proj_ci_bin)
+          Deps.run(["-t", proj_ci_bin.to_s, "--addon"])
+          if File.exists?(bin_dir.join(Core::Env.bridge_file)) && !File.exists?(proj_ci_bin.join(Core::Env.bridge_file))
+            safe_copy(bin_dir.join(Core::Env.bridge_file), proj_ci_bin.join(Core::Env.bridge_file))
+          end
+        end
+
+        # 4. Build any in-project Crystal addons and sync shard addons before compiling game library
+        proj_addons_dir = proj_dir.join("addons")
+        is_addon_proj = if File.exists?(proj_dir.join("shard.yml"))
+                          ((File.read(proj_dir.join("shard.yml")) rescue "") =~ /targets:\s*\n\s*addon:/) != nil
+                        else
+                          false
+                        end
+        if !is_addon_proj && !Core::Env.is_libgodot_repo?(proj_dir) && Dir.exists?(proj_addons_dir)
+          Build.build_addons(["-p", proj_dir.to_s])
+          Sync.run(["-p", proj_dir.to_s, "--addons-only"])
+        end
 
         # 5. Compile game library if needed
         main_cr = proj_dir.join("src/main.cr")
@@ -1267,23 +1257,68 @@ CONTROL
 
         # Ensure freshly compiled game library is synchronized into crystal_integration/bin
         if File.exists?(game_lib)
-          [
-            proj_dir.join("addons/crystal_integration/bin"),
-            bin_dir.join("addons/crystal_integration/bin"),
-          ].each do |ci_bin|
-            FileUtils.mkdir_p(ci_bin) unless Dir.exists?(ci_bin)
-            safe_copy(game_lib, ci_bin.join(Core::Env.game_file))
-            if release && Dir.exists?(ci_bin)
-              Dir.each_child(ci_bin) do |f|
-                if f.starts_with?("plugin.") || f.includes?("_loaded_") || f.ends_with?(".pdb") || f.ends_with?(".exp") || f.ends_with?(".lib")
-                  File.delete(ci_bin.join(f)) rescue nil
-                end
+          proj_ci_bin = proj_dir.join("addons/crystal_integration/bin")
+          FileUtils.mkdir_p(proj_ci_bin) unless Dir.exists?(proj_ci_bin)
+          safe_copy(game_lib, proj_ci_bin.join(Core::Env.game_file))
+          if release && Dir.exists?(proj_ci_bin)
+            Dir.each_child(proj_ci_bin) do |f|
+              if f.starts_with?("plugin.") || f.includes?("_loaded_") || f.ends_with?(".pdb") || f.ends_with?(".exp") || f.ends_with?(".lib")
+                File.delete(proj_ci_bin.join(f)) rescue nil
               end
             end
           end
         end
 
-        # 6. Locate Godot and create playable executable + pack
+        # 6. Ensure .godot/extension_list.cfg and stage complete addons (including bridge, game lib & built addons) to bin_dir
+        godot_cfg_dir = proj_dir.join(".godot")
+        FileUtils.mkdir_p(godot_cfg_dir) unless Dir.exists?(godot_cfg_dir)
+        ext_list_file = godot_cfg_dir.join("extension_list.cfg")
+
+        all_exts = [] of String
+        if Dir.exists?(proj_addons_dir)
+          Dir.glob(proj_addons_dir.to_s.gsub('\\', '/') + "/**/*.gdextension").each do |gdext|
+            rel = Path.new(gdext).relative_to(proj_dir).to_s.gsub('\\', '/')
+            all_exts << "res://#{rel}"
+          end
+        end
+        if all_exts.empty?
+          all_exts << "res://addons/crystal_integration/crystal.gdextension"
+        end
+        File.write(ext_list_file, all_exts.uniq.join("\n") + "\n")
+
+        bin_godot = bin_dir.join(".godot")
+        FileUtils.mkdir_p(bin_godot) unless Dir.exists?(bin_godot)
+        safe_copy(ext_list_file, bin_godot.join("extension_list.cfg"))
+
+        if Dir.exists?(proj_addons_dir)
+          dst_addons = bin_dir.join("addons")
+          FileUtils.mkdir_p(dst_addons) unless Dir.exists?(dst_addons)
+          Dir.each_child(proj_addons_dir) do |addon_name|
+            src_addon_dir = proj_addons_dir.join(addon_name)
+            next unless Dir.exists?(src_addon_dir)
+            dst_addon_dir = dst_addons.join(addon_name)
+            FileUtils.mkdir_p(dst_addon_dir) unless Dir.exists?(dst_addon_dir)
+            Sync.sync_addon_directory(src_addon_dir, dst_addon_dir)
+            src_addon_bin = src_addon_dir.join("bin")
+            if Dir.exists?(src_addon_bin)
+              dst_addon_bin = dst_addon_dir.join("bin")
+              FileUtils.mkdir_p(dst_addon_bin) unless Dir.exists?(dst_addon_bin)
+              Dir.each_child(src_addon_bin) do |b_file|
+                next if b_file.starts_with?("~") || b_file.ends_with?(".log")
+                if release
+                  next if b_file.starts_with?("plugin.") || b_file.includes?("_loaded_") || b_file.ends_with?(".pdb") || b_file.ends_with?(".exp") || b_file.ends_with?(".lib")
+                end
+                src_bf = src_addon_bin.join(b_file)
+                safe_copy(src_bf, dst_addon_bin.join(b_file)) if File.file?(src_bf)
+              end
+            end
+            Dir.glob(src_addon_dir.to_s.gsub('\\', '/') + "/*.gdextension").each do |gdext|
+              safe_copy(Path.new(gdext), dst_addon_dir.join(Path.new(gdext).basename))
+            end
+          end
+        end
+
+        # 7. Locate Godot and create playable executable + pack
         godot_exe = Core::GodotFinder.resolve(nil, proj_dir.to_s)
         if godot_exe
           # On Windows, ensure we never use a console wrapper as the main game binary
@@ -1299,6 +1334,7 @@ CONTROL
 
           named_exe = bin_dir.join("#{game_name}#{Core::Env.exe_ext}")
           safe_copy(Path.new(godot_exe), named_exe)
+          File.chmod(named_exe, 0o755) unless Core::Env.windows?
 
           # Determine export preset
           preset = if Core::Env.windows?
@@ -1309,6 +1345,16 @@ CONTROL
                      "Linux"
                    end
 
+          # Warm Godot's resource import cache with host GDExtensions active before --export-pack
+          if !Dir.exists?(proj_dir.join(".godot/imported"))
+            Core::Logger.step("PackageGame", "Importing project assets via headless Godot...")
+            Core::ProcessRunner.run(
+              godot_exe,
+              ["--headless", "--path", proj_dir.expand.to_s, "--import"],
+              env: {"LAPIS_SKIP_EXPORT_AUTO_BUILD" => "1"}
+            )
+          end
+
           exported_cache = proj_dir.join(".godot/exported")
           FileUtils.rm_rf(exported_cache) if Dir.exists?(exported_cache)
 
@@ -1317,7 +1363,8 @@ CONTROL
           Core::Logger.step("PackageGame", "Generating standalone project pack: #{pck_file.basename}...")
           pack_status = Core::ProcessRunner.run(
             godot_exe,
-            ["--headless", "--path", proj_dir.expand.to_s, "--export-pack", preset, pck_path_str]
+            ["--headless", "--path", proj_dir.expand.to_s, "--export-pack", preset, pck_path_str],
+            env: {"LAPIS_SKIP_EXPORT_AUTO_BUILD" => "1"}
           )
 
           if pack_status.success? && File.exists?(pck_file)
@@ -1336,14 +1383,16 @@ CONTROL
             end
 
             # Verify the packaged binary is actually runnable
-            target_test_exe = (embed_pck && !portable) ? named_exe : (portable ? bin_dir.join("#{game_name}_portable#{Core::Env.exe_ext}") : named_exe)
+            portable_cand = bin_dir.join("#{game_name}_portable#{Core::Env.exe_ext}")
+            target_test_exe = (portable && File.exists?(portable_cand)) ? portable_cand : named_exe
             if File.exists?(target_test_exe)
               Core::Logger.step("PackageGame", "Verifying packaged executable boot capability: #{target_test_exe.basename}...")
-              test_status = Core::ProcessRunner.run(target_test_exe.to_s, ["--headless", "--quit-after", "20"])
+              test_status = Core::ProcessRunner.run(target_test_exe.to_s, ["--headless", "--quit-after", "20"], chdir: bin_dir.to_s)
               if test_status.success?
                 Core::Logger.success("Packaged executable verified successfully runnable!")
               else
-                Core::Logger.error("VERIFICATION FAILED: Packaged executable '#{target_test_exe.basename}' failed to boot headlessly (exit code: #{test_status.exit_code})!")
+                exit_info = test_status.normal_exit? ? "exit code: #{test_status.exit_code}" : "signal: #{test_status.exit_signal?}"
+                Core::Logger.error("VERIFICATION FAILED: Packaged executable '#{target_test_exe.basename}' failed to boot headlessly (#{exit_info})!")
                 return 1
               end
             end
