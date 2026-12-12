@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<benchmark_comparison current_version="0.7.7" current_tag="4.8-stable" previous_version="0.6.0" previous_tag="4.8-rc1" mode="comparative" timestamp="2026-12-12T13:01:49Z">
-  <summary total_cases="29" prev_geomean="30.47" curr_geomean="36.89" diff_pct="21.06" />
+<benchmark_comparison current_version="0.7.9" current_tag="4.8-stable" previous_version="0.6.0" previous_tag="4.8-rc1" mode="comparative" timestamp="2026-12-12T16:59:11Z">
+  <summary total_cases="29" prev_geomean="30.47" curr_geomean="38.91" diff_pct="27.68" />
   <case name="AStar2D" category="EngineCore">
     <description>AStar2D pathfinding on 100x100 grid (10k points, 500 queries)</description>
-    <progression prev_speedup="1757.12" curr_speedup="2689.5" diff_pct="53.06" status="improved" />
+    <progression prev_speedup="1757.12" curr_speedup="2087.5" diff_pct="18.8" status="improved" />
   </case>
   <case name="Base64" category="Compute">
     <description>Base64 strict encode &amp; decode loop (64 KiB, 100 iter)</description>
-    <progression prev_speedup="14.18" curr_speedup="16.52" diff_pct="16.53" status="improved" />
+    <progression prev_speedup="14.18" curr_speedup="15.34" diff_pct="8.2" status="improved" />
   </case>
   <case name="BinaryTrees" category="Compute">
     <description>GC pressure, bottom-up binary tree allocation &amp; depth traversal</description>
-    <progression prev_speedup="31.49" curr_speedup="36.81" diff_pct="16.9" status="improved" />
+    <progression prev_speedup="31.49" curr_speedup="33.26" diff_pct="5.62" status="improved" />
   </case>
   <case name="Brainfuck" category="Compute">
     <description>Brainfuck AST interpreter + dynamic tape (bench_quick.b)</description>
-    <progression prev_speedup="88.77" curr_speedup="94.68" diff_pct="6.66" status="improved" />
+    <progression prev_speedup="88.77" curr_speedup="105.63" diff_pct="18.99" status="improved" />
   </case>
   <case name="CellularNoise" category="EngineCore">
     <description>FastNoiseLite 2D Cellular Voronoi noise across 500x500 grid (250k samples)</description>
-    <progression prev_speedup="53.49" curr_speedup="133.68" diff_pct="149.91" status="improved" />
+    <progression prev_speedup="53.49" curr_speedup="196.87" diff_pct="268.05" status="improved" />
   </case>
   <case name="CompileTimes" category="Toolchain">
     <description>Compilation latency and output binary size across Crystal, C++, C#, Rust (Debug vs Release)</description>
@@ -27,15 +27,15 @@
   </case>
   <case name="ConfigFileOps" category="EngineCore">
     <description>ConfigFile parsing, querying and encoding 1,000 section INI config</description>
-    <progression prev_speedup="74.67" curr_speedup="68.62" diff_pct="-8.1" status="regressed" />
+    <progression prev_speedup="74.67" curr_speedup="78.43" diff_pct="5.03" status="improved" />
   </case>
   <case name="DictionaryOps" category="EngineCore">
     <description>Godot Dictionary 50,000 insertions and random access lookups</description>
-    <progression prev_speedup="2.27" curr_speedup="2.05" diff_pct="-9.71" status="regressed" />
+    <progression prev_speedup="2.27" curr_speedup="2.36" diff_pct="3.99" status="improved" />
   </case>
   <case name="ImageProcessing" category="EngineCore">
     <description>512x512 Image procedural pixel computation and gamma blending (262k px)</description>
-    <progression prev_speedup="18.8" curr_speedup="18.83" diff_pct="0.15" status="parity" />
+    <progression prev_speedup="18.8" curr_speedup="18.19" diff_pct="-3.27" status="regressed" />
   </case>
   <case name="Interop_GdToCr_Dictionary" category="EngineCore">
     <description>GDScript calling Crystal (Dictionary, 50k calls)</description>
@@ -43,78 +43,78 @@
   </case>
   <case name="JSON" category="Compute">
     <description>JSON parse &amp; 3D coordinate aggregation (10k items)</description>
-    <progression prev_speedup="2.5" curr_speedup="1.91" diff_pct="-23.69" status="regressed" />
+    <progression prev_speedup="2.5" curr_speedup="2.11" diff_pct="-15.76" status="regressed" />
   </case>
   <case name="Mandelbrot" category="Compute">
     <description>2D coordinate escape-time fractal rasterization (500x500)</description>
-    <progression prev_speedup="64.12" curr_speedup="64.21" diff_pct="0.14" status="parity" />
+    <progression prev_speedup="64.12" curr_speedup="68.17" diff_pct="6.32" status="improved" />
   </case>
   <case name="MaterialResources" category="EngineCore">
     <description>StandardMaterial3D allocation, properties, duplication, refcounting (10k)</description>
-    <progression prev_speedup="335.44" curr_speedup="375.5" diff_pct="11.94" status="improved" />
+    <progression prev_speedup="335.44" curr_speedup="446.01" diff_pct="32.96" status="improved" />
   </case>
   <case name="Matmul" category="Compute">
     <description>Dense 2D matrix multiplication (N=300, float64)</description>
-    <progression prev_speedup="62.9" curr_speedup="66.01" diff_pct="4.94" status="improved" />
+    <progression prev_speedup="62.9" curr_speedup="72.59" diff_pct="15.4" status="improved" />
   </case>
   <case name="NBody" category="Compute">
     <description>3D orbital dynamics physics integration (Velocity-Verlet, 50k steps)</description>
-    <progression prev_speedup="122.58" curr_speedup="122.24" diff_pct="-0.28" status="parity" />
+    <progression prev_speedup="122.58" curr_speedup="139.17" diff_pct="13.54" status="improved" />
   </case>
   <case name="NodeGroups" category="EngineCore">
     <description>20,000 nodes partitioned into 10 groups, group assignment &amp; queries</description>
-    <progression prev_speedup="6.26" curr_speedup="6.72" diff_pct="7.41" status="improved" />
+    <progression prev_speedup="6.26" curr_speedup="6.48" diff_pct="3.44" status="improved" />
   </case>
   <case name="NodeLifecycle" category="EngineCore">
     <description>Node2D allocation, property mutation, add_child, remove_child, free (20k)</description>
-    <progression prev_speedup="4.86" curr_speedup="5.78" diff_pct="18.89" status="improved" />
+    <progression prev_speedup="4.86" curr_speedup="6.2" diff_pct="27.65" status="improved" />
   </case>
   <case name="PerlinNoise" category="EngineCore">
     <description>FastNoiseLite 2D Perlin noise across 500x500 grid (250k samples)</description>
-    <progression prev_speedup="29.82" curr_speedup="70.86" diff_pct="137.63" status="improved" />
+    <progression prev_speedup="29.82" curr_speedup="96.65" diff_pct="224.11" status="improved" />
   </case>
   <case name="Primes" category="Compute">
     <description>Sieve of Atkin + Prefix Trie search (Limit=500k)</description>
-    <progression prev_speedup="24.8" curr_speedup="27.04" diff_pct="9.01" status="improved" />
+    <progression prev_speedup="24.8" curr_speedup="27.78" diff_pct="12.0" status="improved" />
   </case>
   <case name="ShaderCompilation" category="EngineCore">
     <description>Shader compilation throughput across 1,000 permutations</description>
-    <progression prev_speedup="160.69" curr_speedup="178.85" diff_pct="11.3" status="improved" />
+    <progression prev_speedup="160.69" curr_speedup="262.83" diff_pct="63.56" status="improved" />
   </case>
   <case name="ShaderUniforms" category="EngineCore">
     <description>High-frequency uniform parameter dispatch (50k updates)</description>
-    <progression prev_speedup="69.0" curr_speedup="67.13" diff_pct="-2.71" status="regressed" />
+    <progression prev_speedup="69.0" curr_speedup="76.88" diff_pct="11.42" status="improved" />
   </case>
   <case name="Signals" category="EngineCore">
     <description>Signal connection, argument marshalling &amp; dynamic emission (50k calls)</description>
-    <progression prev_speedup="4.26" curr_speedup="5.29" diff_pct="24.15" status="improved" />
+    <progression prev_speedup="4.26" curr_speedup="6.45" diff_pct="51.4" status="improved" />
   </case>
   <case name="SimplexNoise" category="EngineCore">
     <description>FastNoiseLite 3D Simplex Smooth noise across 100k samples</description>
-    <progression prev_speedup="43.59" curr_speedup="106.0" diff_pct="143.18" status="improved" />
+    <progression prev_speedup="43.59" curr_speedup="126.88" diff_pct="191.06" status="improved" />
   </case>
   <case name="SurfaceTool" category="EngineCore">
     <description>SurfaceTool procedural mesh generation with normals/UVs (10k triangles)</description>
-    <progression prev_speedup="39.23" curr_speedup="123.0" diff_pct="213.54" status="improved" />
+    <progression prev_speedup="39.23" curr_speedup="104.0" diff_pct="165.1" status="improved" />
   </case>
   <case name="TransformHierarchy" category="EngineCore">
     <description>15,000 Node3D hierarchy transformations &amp; global position resolution</description>
-    <progression prev_speedup="566.0" curr_speedup="1087.86" diff_pct="92.2" status="improved" />
+    <progression prev_speedup="566.0" curr_speedup="391.36" diff_pct="-30.85" status="regressed" />
   </case>
   <case name="TransformMath" category="Compute">
     <description>Transform3D translations, rotations &amp; Vector3 projections (200k ops)</description>
-    <progression prev_speedup="22.26" curr_speedup="21.14" diff_pct="-5.04" status="regressed" />
+    <progression prev_speedup="22.26" curr_speedup="19.43" diff_pct="-12.71" status="regressed" />
   </case>
   <case name="TreeTraversal" category="EngineCore">
     <description>Scene tree recursive traversal &amp; property inspection (20k nodes)</description>
-    <progression prev_speedup="17.15" curr_speedup="17.83" diff_pct="3.96" status="improved" />
+    <progression prev_speedup="17.15" curr_speedup="31.13" diff_pct="81.51" status="improved" />
   </case>
   <case name="VectorMath2D" category="Compute">
     <description>Vector2 lerp, dot, distance, and normalization across 500k ops</description>
-    <progression prev_speedup="43.38" curr_speedup="40.57" diff_pct="-6.49" status="regressed" />
+    <progression prev_speedup="43.38" curr_speedup="41.68" diff_pct="-3.93" status="regressed" />
   </case>
   <case name="VisualShader" category="EngineCore">
     <description>VisualShader node graph creation and connection (200 graphs)</description>
-    <progression prev_speedup="128.67" curr_speedup="132.0" diff_pct="2.59" status="improved" />
+    <progression prev_speedup="128.67" curr_speedup="146.25" diff_pct="13.66" status="improved" />
   </case>
 </benchmark_comparison>
