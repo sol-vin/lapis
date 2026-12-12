@@ -91,9 +91,10 @@ describe "Lapis Web Browser Shims & WebAudit" do
     it "cross-compiles a Crystal GDExtension side-module (.wasm) via embedded compiler or CRYSTAL_WASM_BIN and validates exports via V8" do
       root = LapisSpecHelper.repo_root
       wtc = Lapis::Commands::WebToolchain.resolve(root)
-      has_compiler = !wtc.embedded_compiler_lib.nil? || !wtc.crystal_bin.nil?
+      emb_ready = Lapis::EmbeddedCompiler.available?(root.to_s)
+      has_compiler = emb_ready || !wtc.crystal_bin.nil?
       next unless has_compiler && wtc.wasm_opt_bin && wtc.nothreads_deps_dir
-      has_linker = !wtc.embedded_compiler_lib.nil? || !wtc.empp_bin.nil?
+      has_linker = emb_ready || !wtc.empp_bin.nil?
       next unless has_linker
 
       LapisSpecHelper.with_temp_dir("wasm_build_spec") do |dir|
@@ -116,7 +117,7 @@ describe "Lapis Web Browser Shims & WebAudit" do
 
         prev_wasm_bin = ENV["CRYSTAL_WASM_BIN"]?
         begin
-          ENV.delete("CRYSTAL_WASM_BIN") if wtc.embedded_compiler_lib
+          ENV.delete("CRYSTAL_WASM_BIN") if emb_ready
           rc = Lapis::Commands::Build.build_web(["-p", proj.to_s, "-r"])
           rc.should eq(0)
         ensure
@@ -143,7 +144,7 @@ describe "Lapis Web Browser Shims & WebAudit" do
     it "cross-compiles a fiber-using project via embedded liblapis_compiler + in-process wasm-ld without CRYSTAL_WASM_BIN" do
       root = LapisSpecHelper.repo_root
       wtc = Lapis::Commands::WebToolchain.resolve(root)
-      next unless wtc.embedded_compiler_lib && wtc.wasm_opt_bin && wtc.nothreads_deps_dir
+      next unless Lapis::EmbeddedCompiler.available?(root.to_s) && wtc.wasm_opt_bin && wtc.nothreads_deps_dir
       next unless File.exists?(wtc.nothreads_deps_dir.not_nil!.join("crystal_bridge.o"))
 
       LapisSpecHelper.with_temp_dir("wasm_embedded_inproc_spec") do |dir|

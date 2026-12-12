@@ -194,6 +194,38 @@ module Lapis
       {% end %}
     end
 
+    {% if flag?(:darwin) %}
+      lib LibDarwinDlAddr
+        struct DlInfo
+          dli_fname : LibC::Char*
+          dli_fbase : Void*
+          dli_sname : LibC::Char*
+          dli_saddr : Void*
+        end
+
+        fun dladdr(addr : Void*, info : DlInfo*) : LibC::Int
+      end
+
+      # On macOS, BoehmGC's Darwin world-stopper (`task_threads(mach_task_self())`)
+      # requires all Crystal modules in a process to share a single `libgc.1.dylib`.
+      # `bin/lapis`, `libplugin.dylib`, and `liblapis_compiler.dylib` all link
+      # shared `@rpath/libgc.1.dylib`, whereas bare `crystal spec` binaries from
+      # upstream Crystal tarballs statically bake `libgc.a` unless `-L.../bdw-gc/lib`
+      # is passed. Skip in-process `dlopen` when the host statically linked `libgc.a`
+      # or when `liblapis_compiler.dylib`'s companion `libgc.1.dylib` is a separate inode.
+      def self.darwin_gc_compatible? : Bool
+        rtld_default = Pointer(Void).new(-2_i64.to_u64)
+        sym = LibPosixDynCompiler.dlsym(rtld_default, "GC_malloc")
+        return false if sym.null?
+        info = uninitialized LibDarwinDlAddr::DlInfo
+        return false if LibDarwinDlAddr.dladdr(sym, pointerof(info)) == 0
+        return false if info.dli_fname.null?
+        host_gc_path = String.new(info.dli_fname)
+        fname = File.basename(host_gc_path)
+        fname.starts_with?("libgc.") || fname.starts_with?("libgc-")
+      end
+    {% end %}
+
     def self.find_library_path(search_hint : String? = nil) : String?
       {% if flag?(:wasm) %}
         return nil
@@ -252,43 +284,46 @@ module Lapis
       candidates << "../bin/#{fname}"
 
       {% unless flag?(:android) %}
-        runtime_vers = [] of String
-        (hints + ["."]).each do |dir_h|
-          gv = File.join(dir_h, "godot-version.yml")
-          if File.exists?(gv)
-            if (File.read(gv) rescue "") =~ /version:\s*["']?([^"'\r\n]+)["']?/
-              v = $1.strip.gsub(/[^a-zA-Z0-9._\-]/, "_")
-              runtime_vers << v unless v.empty? || runtime_vers.includes?(v)
+        in_monorepo = (hints + ["."]).any? { |dir_h| File.exists?(File.join(dir_h, "src/lapis.cr")) && Dir.exists?(File.join(dir_h, "tools/lapis")) }
+        unless in_monorepo
+          runtime_vers = [] of String
+          (hints + ["."]).each do |dir_h|
+            gv = File.join(dir_h, "godot-version.yml")
+            if File.exists?(gv)
+              if (File.read(gv) rescue "") =~ /version:\s*["']?([^"'\r\n]+)["']?/
+                v = $1.strip.gsub(/[^a-zA-Z0-9._\-]/, "_")
+                runtime_vers << v unless v.empty? || runtime_vers.includes?(v)
+              end
             end
           end
-        end
-        runtime_vers << "4.8-stable" unless runtime_vers.includes?("4.8-stable")
+          runtime_vers << "4.8-stable" unless runtime_vers.includes?("4.8-stable")
 
-        runtime_roots = [] of String
-        {% if flag?(:win32) %}
-          if local_app = (::ENV["LOCALAPPDATA"]? || ::ENV["APPDATA"]?)
-            runtime_roots << File.join(local_app, "lapis", "runtime")
-            runtime_roots << File.join(local_app, "Lapis", "runtime")
-          end
-        {% elsif flag?(:darwin) %}
-          if home = ::ENV["HOME"]?
-            runtime_roots << File.join(home, "Library", "Caches", "lapis", "runtime")
-          end
-        {% else %}
-          if (xdg = ::ENV["XDG_CACHE_HOME"]?) && !xdg.empty?
-            runtime_roots << File.join(xdg, "lapis", "runtime")
-          elsif home = ::ENV["HOME"]?
-            runtime_roots << File.join(home, ".cache", "lapis", "runtime")
-          end
-        {% end %}
+          runtime_roots = [] of String
+          {% if flag?(:win32) %}
+            if local_app = (::ENV["LOCALAPPDATA"]? || ::ENV["APPDATA"]?)
+              runtime_roots << File.join(local_app, "lapis", "runtime")
+              runtime_roots << File.join(local_app, "Lapis", "runtime")
+            end
+          {% elsif flag?(:darwin) %}
+            if home = ::ENV["HOME"]?
+              runtime_roots << File.join(home, "Library", "Caches", "lapis", "runtime")
+            end
+          {% else %}
+            if (xdg = ::ENV["XDG_CACHE_HOME"]?) && !xdg.empty?
+              runtime_roots << File.join(xdg, "lapis", "runtime")
+            elsif home = ::ENV["HOME"]?
+              runtime_roots << File.join(home, ".cache", "lapis", "runtime")
+            end
+          {% end %}
 
-        runtime_roots.uniq.each do |rt_root|
-          next unless Dir.exists?(rt_root)
-          runtime_vers.each do |rv|
-            candidates << File.join(rt_root, rv, fname)
-          end
-          (Dir.children(rt_root).sort.reverse rescue [] of String).each do |sub|
-            candidates << File.join(rt_root, sub, fname)
+          runtime_roots.uniq.each do |rt_root|
+            next unless Dir.exists?(rt_root)
+            runtime_vers.each do |rv|
+              candidates << File.join(rt_root, rv, fname)
+            end
+            (Dir.children(rt_root).sort.reverse rescue [] of String).each do |sub|
+              candidates << File.join(rt_root, sub, fname)
+            end
           end
         end
       {% end %}
@@ -324,7 +359,12 @@ module Lapis
         return false
       {% else %}
         return true unless @@handle.null?
-        !find_library_path(search_hint).nil?
+        lp = find_library_path(search_hint)
+        return false unless lp
+        {% if flag?(:darwin) %}
+          return false unless darwin_gc_compatible?
+        {% end %}
+        true
       {% end %}
     end
 
@@ -341,6 +381,9 @@ module Lapis
 
         lib_path = find_library_path(search_hint)
         return false unless lib_path
+        {% if flag?(:darwin) %}
+          return false unless darwin_gc_compatible?
+        {% end %}
 
         h = Pointer(Void).null
         v_ptr = Pointer(Void).null
