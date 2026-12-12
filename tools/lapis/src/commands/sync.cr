@@ -45,23 +45,31 @@ module Lapis
         end
       end
 
-      # Sync addons directory tree recursively, preserving structure
+      # Sync addons directory tree recursively, preserving structure while skipping build/dependency dirs
       def self.sync_addon_directory(src_addon : Path, dst_addon : Path, dry_run : Bool = false)
         return unless Dir.exists?(src_addon)
         FileUtils.mkdir_p(dst_addon) unless dry_run || Dir.exists?(dst_addon)
+        sync_addon_tree_step(src_addon, src_addon, dst_addon, dry_run)
+      end
 
-        pattern = src_addon.to_s.gsub('\\', '/') + "/**/*"
-        Dir.glob(pattern).each do |file|
-          next if Dir.exists?(file)
-          # Skip bin directory inside addon (handled separately by bin sync) and editor-generated .uid/.import files
-          rel = Path.new(file).relative_to(src_addon)
+      private def self.sync_addon_tree_step(root_addon : Path, current_src : Path, dst_addon : Path, dry_run : Bool) : Nil
+        Dir.each_child(current_src) do |entry|
+          full_src = current_src.join(entry)
+          rel = full_src.relative_to(root_addon)
           rel_str = rel.to_s.gsub('\\', '/')
-          next if rel_str == "bin" || rel_str.starts_with?("bin/")
-          next if rel_str == "rsrc" || rel_str.starts_with?("rsrc/")
-          next if rel_str.ends_with?(".uid") || rel_str.ends_with?(".import")
+          top_seg = rel_str.split('/').first
+          next if {"bin", "rsrc", "lib", ".shards", ".crystal", ".git", ".godot"}.includes?(top_seg)
 
-          dst_file = dst_addon.join(rel)
-          safe_copy(file, dst_file, dry_run: dry_run)
+          if reparse_point_or_symlink?(full_src)
+            next if Dir.exists?(full_src)
+          end
+
+          if Dir.exists?(full_src)
+            sync_addon_tree_step(root_addon, full_src, dst_addon, dry_run)
+          else
+            next if rel_str.ends_with?(".uid") || rel_str.ends_with?(".import")
+            safe_copy(full_src, dst_addon.join(rel), dry_run: dry_run)
+          end
         end
       end
 
@@ -179,7 +187,8 @@ module Lapis
               Core::Logger.info("[Dry Run] Would remove recursive shard symlink: #{nested_lib}")
             else
               begin
-                File.delete(nested_lib)
+                Core::WorkspaceRelocator.unlink_reparse_point!(nested_lib.to_s)
+                File.delete(nested_lib) if reparse_point_or_symlink?(nested_lib)
                 Core::Logger.debug("Removed recursive shard symlink: #{nested_lib}")
               rescue ex
                 Core::Logger.debug("Skipped removing recursive shard symlink #{nested_lib}: #{ex.message}")
@@ -350,6 +359,7 @@ HELP
           return 0
         end
 
+        proj_path : String? = nil
         target_bin : String? = nil
         addons_only = false
         bins_only = false
@@ -357,6 +367,7 @@ HELP
 
         OptionParser.parse(args) do |parser|
           parser.banner = "Usage: lapis sync [options]"
+          parser.on("-p PATH", "--path=PATH", "Project directory (default: current project)") { |dir| proj_path = dir }
           parser.on("-t DIR", "--target-bin=DIR", "Explicit target bin directory") { |dir| target_bin = dir }
           parser.on("--target=DIR", "Explicit target bin directory") { |dir| target_bin = dir }
           parser.on("-n", "--dry-run", "Preview synchronization actions without modifying files") { dry_run = true }
@@ -365,11 +376,12 @@ HELP
           parser.on("-h", "--help", "Show help") { print_help; exit 0 }
         end
 
-        root = Core::Env.find_root
+        root = (pp = proj_path) ? Path.new(pp).expand : Core::Env.find_root
         is_monorepo = Core::Env.is_libgodot_repo?(root)
         bin_dir = root.join("bin")
         target_dirs = Core::Env.collect_target_bin_dirs(root, target_bin)
 
+        purge_recursive_shard_symlinks(root, dry_run: dry_run)
         unless is_monorepo
           purge_stray_monorepo_dirs(root, dry_run: dry_run)
           ensure_extension_list(root) unless dry_run

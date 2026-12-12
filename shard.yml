@@ -1,5 +1,5 @@
 name: lapis
-version: 0.7.8
+version: 0.7.9
 crystal: ">= 1.22.3, < 2.0.0"
 
 authors:
