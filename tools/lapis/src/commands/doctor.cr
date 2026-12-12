@@ -141,7 +141,10 @@ HELP
         end
 
         # 1. Crystal Compiler (Embedded liblapis_compiler + optional external crystal CLI)
-        emb_compiler = Core::ToolChecker.find_embedded_compiler
+        root = Core::Env::ROOT_DIR
+        curr = Path.new(Dir.current).expand
+        target_dir = Core::Env.find_project_dir(curr) || (File.exists?(curr.join("project.godot")) ? curr : root)
+        emb_compiler = Core::ToolChecker.find_embedded_compiler(target_dir)
         crystal_exe = Process.find_executable("crystal")
         if emb_compiler
           ext_note = if crystal_exe
@@ -246,9 +249,6 @@ HELP
         end
 
         # 2. Godot Engine Binary
-        root = Core::Env::ROOT_DIR
-        curr = Path.new(Dir.current).expand
-        target_dir = Core::Env.find_project_dir(curr) || (File.exists?(curr.join("project.godot")) ? curr : root)
         expected_ver = Core::GodotFinder.expected_version(target_dir.to_s)
         godot_exe = Core::GodotFinder.resolve(nil, target_dir.to_s, filter_version: false)
 
@@ -407,25 +407,36 @@ HELP
         end
 
         if (w_em = web_tc.empp_bin) && (w_opt = web_tc.wasm_opt_bin)
-          items << CheckItem.new("Emscripten SDK", :pass, "#{w_em} + #{File.basename(w_opt)}")
+          items << CheckItem.new("Web Linker & Optimizer", :pass, "#{w_em} + #{File.basename(w_opt)}")
+        elsif emb_compiler && (w_opt = web_tc.wasm_opt_bin)
+          items << CheckItem.new("Web Linker & Optimizer", :pass, "Embedded in-process wasm-ld + #{w_opt} (zero-EMSDK mode)")
+        elsif emb_compiler
+          items << CheckItem.new(
+            "Web Linker & Optimizer",
+            :info,
+            "Embedded wasm-ld ready; Binaryen wasm-opt will be auto-cached on first Web build",
+            "Run 'lapis setup web' to pre-cache standalone Binaryen wasm-opt and web_dlink templates."
+          )
         else
           items << CheckItem.new(
-            "Emscripten SDK",
+            "Web Linker & Optimizer",
             :info,
             "em++ / wasm-opt not detected (optional — needed for Web exports)",
-            "Set EMSDK or run 'lapis setup web'."
+            "Run 'lapis setup web' or set EMSDK."
           )
         end
 
         if nt_deps = web_tc.nothreads_deps_dir
           mt_label = web_tc.threads_deps_dir ? "nothreads + threads" : "nothreads"
-          items << CheckItem.new("Web Static Libraries", :pass, "libgc.a & libpcre2-8.a (#{mt_label}) in #{nt_deps.parent}")
+          has_bridge = File.exists?(nt_deps.join("crystal_bridge.o"))
+          kit_detail = has_bridge ? "crystal_bridge.o, libgc.a, libpcre2-8.a, libz.a" : "libgc.a & libpcre2-8.a"
+          items << CheckItem.new("Web Link Kit", :pass, "#{kit_detail} (#{mt_label}) in #{nt_deps.parent}")
         else
           items << CheckItem.new(
-            "Web Static Libraries",
+            "Web Link Kit",
             :info,
-            "rsrc/web/ static archives not built (optional — needed for Web exports)",
-            "Run 'lapis setup web' to build libgc.a and libpcre2-8.a."
+            "rsrc/web/ link kit not cached yet (auto-fetched on first Web build)",
+            "Run 'lapis setup web' to pre-cache WebAssembly static runtime archives."
           )
         end
 

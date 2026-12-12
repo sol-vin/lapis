@@ -103,13 +103,27 @@ if (-not $pcreMtLib) {
 Copy-Item -Force $pcreMtLib.FullName (Join-Path $outThreads "libpcre2-8.a")
 
 # 4. zlib (-fPIC via embuilder)
-$pyExe = Join-Path $pyDir "python.exe"
+$pyExe = (Get-ChildItem -Path "$EmsdkDir\python" -Recurse -Filter "python.exe" | Select-Object -First 1).FullName
 $embuilder = Join-Path $EmsdkDir "upstream\emscripten\embuilder.py"
 & $pyExe $embuilder build zlib --pic
 if ($LASTEXITCODE -ne 0) { throw "embuilder zlib --pic failed" }
 $zlibPic = Join-Path $EmsdkDir "upstream\emscripten\cache\sysroot\lib\wasm32-emscripten\pic\libz.a"
 Copy-Item -Force $zlibPic (Join-Path $outNoThreads "libz.a")
 Copy-Item -Force $zlibPic (Join-Path $outThreads "libz.a")
+
+# 5. Precompiled static GDExtension bridge (crystal_bridge.o) & pthread TLS crtbegin-mt.o
+$empp = if (Test-Path "$EmsdkDir\upstream\emscripten\em++.exe") { "$EmsdkDir\upstream\emscripten\em++.exe" } else { "$EmsdkDir\upstream\emscripten\em++.bat" }
+$bridgeCpp = Join-Path $repoRoot "src\bridge\crystal_bridge.cpp"
+if (Test-Path $bridgeCpp) {
+  & $empp -c $bridgeCpp -std=c++17 -O3 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -fwasm-exceptions -DLAPIS_STATIC_BRIDGE=1 "-I$repoRoot\rsrc" "-I$repoRoot\src\bridge" -o (Join-Path $outNoThreads "crystal_bridge.o")
+  if ($LASTEXITCODE -ne 0) { throw "em++ crystal_bridge.o (nothreads) failed" }
+  & $empp -c $bridgeCpp -std=c++17 -O3 -fPIC -pthread -fvisibility=hidden -fvisibility-inlines-hidden -fwasm-exceptions -DLAPIS_STATIC_BRIDGE=1 "-I$repoRoot\rsrc" "-I$repoRoot\src\bridge" -o (Join-Path $outThreads "crystal_bridge.o")
+  if ($LASTEXITCODE -ne 0) { throw "em++ crystal_bridge.o (threads) failed" }
+}
+$crtMt = Join-Path $EmsdkDir "upstream\emscripten\cache\sysroot\lib\wasm32-emscripten\pic\crtbegin-mt.o"
+if (Test-Path $crtMt) {
+  Copy-Item -Force $crtMt (Join-Path $outThreads "crtbegin-mt.o")
+}
 
 Get-ChildItem $outNoThreads, $outThreads | Select-Object FullName, Length
 Write-Output "=== WebAssembly Static Runtime Libraries Staged Successfully ==="

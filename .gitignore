@@ -156,6 +156,7 @@ shard.override.yml
 # Bundled cross-link & host runtime libraries for zero-dependency embedded compilation
 !/rsrc/android/**/*.o
 !/rsrc/android/**/*.so
+!/rsrc/web/**/*.o
 !/rsrc/windows/libs/
 !/rsrc/windows/libs/*.lib
 !/rsrc/compiler/stdlib_vfs.zip

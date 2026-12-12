@@ -101,13 +101,21 @@ module Lapis
         end
       end
 
-      def self.find_embedded_compiler : String?
+      def self.find_embedded_compiler(proj_dir : Path = Env::ROOT_DIR) : String?
         if (env_lib = ENV["LAPIS_COMPILER_LIB"]?) && !env_lib.empty? && File.exists?(env_lib)
           return File.expand_path(env_lib)
         end
 
         fname = embedded_compiler_filename
         candidates = [] of Path
+        Env.candidate_runtime_dirs(proj_dir).each do |rt_dir|
+          candidates << rt_dir.join(fname)
+        end
+        if proj_dir != Env::ROOT_DIR
+          Env.candidate_runtime_dirs(Env::ROOT_DIR).each do |rt_dir|
+            candidates << rt_dir.join(fname)
+          end
+        end
         if exe = Process.executable_path
           exe_dir = Path.new(exe).parent
           candidates << exe_dir.join(fname)
@@ -115,6 +123,8 @@ module Lapis
           candidates << exe_dir.join("../share/lapis/addons/crystal_integration/bin", fname)
           candidates << exe_dir.join("../bin", fname)
         end
+        candidates << proj_dir.join("addons/crystal_integration/bin", fname)
+        candidates << proj_dir.join("bin", fname)
         candidates << Env::ROOT_DIR.join("addons/crystal_integration/bin", fname)
         candidates << Env::ROOT_DIR.join("bin", fname)
         candidates << Path.new("addons/crystal_integration/bin", fname)
@@ -134,7 +144,7 @@ module Lapis
           candidates << Path.home.join(".local/share/lapis/addons/crystal_integration/bin", fname)
         {% end %}
 
-        candidates.each do |cand|
+        candidates.uniq.each do |cand|
           return cand.expand.to_s if File.exists?(cand)
         end
         nil

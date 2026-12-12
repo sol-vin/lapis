@@ -503,11 +503,16 @@ CPP
         cache_base = Core::Env.windows? ? Path.new(ENV["LOCALAPPDATA"]? || Path.home.join("AppData/Local").to_s) : Path.home.join(".cache")
         dest_root = cache_base.join("lapis", "wasm-deps")
         required = [
+          "nothreads/crystal_bridge.o",
           "nothreads/libgc.a",
           "nothreads/libpcre2-8.a",
           "nothreads/libz.a",
+          "threads/crystal_bridge.o",
           "threads/libpcre2-8.a",
           "threads/libz.a",
+        ]
+        optional = [
+          "threads/crtbegin-mt.o",
         ]
         if !force && required.all? { |rel| File.exists?(dest_root.join(rel)) && File.size(dest_root.join(rel)) > 64 }
           return true
@@ -533,7 +538,76 @@ CPP
           end
           return false unless fetched
         end
+        optional.each do |rel|
+          dest_file = dest_root.join(rel)
+          FileUtils.mkdir_p(dest_file.parent) unless Dir.exists?(dest_file.parent)
+          refs.any? do |ref|
+            url = "https://raw.githubusercontent.com/sol-vin/lapis/#{ref}/rsrc/web/#{rel}"
+            download_to_file(url, dest_file) && File.exists?(dest_file) && File.size(dest_file) > 64
+          end
+        end
         true
+      end
+
+      def self.ensure_portable_binaryen(force : Bool = false) : Bool
+        if !force && Process.find_executable("wasm-opt")
+          return true
+        end
+
+        wopt_dest = Commands::WebToolchain.portable_wasm_opt_path
+        if !force && File.exists?(wopt_dest) && File.size(wopt_dest) > 10_000
+          return true
+        end
+
+        bin_dir = Commands::WebToolchain.portable_binaryen_dir
+        os_slug = Core::Env.windows? ? "windows" : (Core::Env.macos? ? "macos" : "linux")
+        arch_slug = {% if flag?(:aarch64) %}
+                      (Core::Env.windows? || Core::Env.macos?) ? "arm64" : "aarch64"
+                    {% else %}
+                      "x86_64"
+                    {% end %}
+
+        tar_bin = Process.find_executable("tar")
+        if tar_bin.nil? && Core::Env.windows? && File.exists?("C:/Windows/System32/tar.exe")
+          tar_bin = "C:/Windows/System32/tar.exe"
+        end
+        unless tar_bin
+          Core::Logger.warn("System 'tar' utility not found; cannot extract portable Binaryen archive.")
+          return false
+        end
+
+        versions = ["version_134.a", "version_126"]
+        tmp_archive = bin_dir.parent.join("binaryen_#{Time.utc.to_unix_ms}.tar.gz")
+        FileUtils.mkdir_p(tmp_archive.parent) unless Dir.exists?(tmp_archive.parent)
+
+        Core::Logger.step("SetupWeb", "Downloading standalone Binaryen wasm-opt (#{arch_slug}-#{os_slug})...")
+        begin
+          downloaded = versions.any? do |ver|
+            url = "https://github.com/WebAssembly/binaryen/releases/download/#{ver}/binaryen-#{ver}-#{arch_slug}-#{os_slug}.tar.gz"
+            download_to_file(url, tmp_archive) && File.exists?(tmp_archive) && File.size(tmp_archive) > 500_000
+          end
+          unless downloaded
+            Core::Logger.warn("Could not download standalone Binaryen release from GitHub.")
+            return false
+          end
+
+          FileUtils.rm_rf(bin_dir) if Dir.exists?(bin_dir)
+          FileUtils.mkdir_p(bin_dir)
+          ext_res = Core::ProcessRunner.run(tar_bin, ["-xzf", tmp_archive.to_s, "--strip-components=1", "-C", bin_dir.to_s])
+          unless ext_res.success?
+            Core::Logger.warn("Failed to extract standalone Binaryen archive into #{bin_dir}.")
+            return false
+          end
+          {% unless flag?(:win32) %}
+            File.chmod(wopt_dest, 0o755) if File.exists?(wopt_dest)
+          {% end %}
+        ensure
+          File.delete(tmp_archive) if File.exists?(tmp_archive)
+        end
+
+        ok = File.exists?(wopt_dest) && File.size(wopt_dest) > 10_000
+        Core::Logger.success("Standalone Binaryen wasm-opt ready at #{wopt_dest}") if ok
+        ok
       end
 
       def self.ensure_android_deps_cached(target_version : String = Core::GodotFinder::EMBEDDED_GODOT_VERSION, force : Bool = false) : Bool
@@ -978,26 +1052,40 @@ CPP
 
         if web_mode
           tc = Commands::WebToolchain.resolve(root)
-          unless tc.empp_bin && tc.wasm_opt_bin
-            Core::Logger.error("Emscripten SDK (em++ / wasm-opt) not found. Install emsdk and set EMSDK before running 'lapis setup web'.")
+          if tc.wasm_opt_bin.nil? || force
+            if ensure_portable_binaryen(force && tc.empp_bin.nil?)
+              tc = Commands::WebToolchain.resolve(root)
+            end
+          end
+          unless tc.wasm_opt_bin
+            Core::Logger.error("Binaryen 'wasm-opt' could not be found or provisioned. Install Binaryen or Emscripten SDK (EMSDK).")
             return 1
           end
+          if tc.embedded_compiler_lib.nil? && tc.crystal_bin.nil?
+            Core::Logger.warn("Neither embedded liblapis_compiler nor CRYSTAL_WASM_BIN was detected yet; syncing runtime binaries...")
+            Commands::Deps.ensure_bridge_and_plugin(root, need_plugin: false)
+            if Dir.exists?(root.join("addons/crystal_integration"))
+              Commands::Deps.run(["-t", root.join("addons/crystal_integration/bin").to_s, "--addon"])
+            end
+            tc = Commands::WebToolchain.resolve(root)
+          end
+
           tpl_res = install_templates(root, target_version, nil, force)
           return tpl_res if tpl_res != 0
 
           if force || tc.nothreads_deps_dir.nil? || tc.threads_deps_dir.nil?
-            if Core::Env.windows? && File.exists?(root.join("scripts/build_wasm_deps.ps1"))
+            if tc.empp_bin && Core::Env.windows? && File.exists?(root.join("scripts/build_wasm_deps.ps1"))
               ps_script = root.join("scripts/build_wasm_deps.ps1")
               Core::Logger.step("SetupWeb", "Building WebAssembly static runtime archives (libgc.a & libpcre2-8.a)...")
               status = Core::ProcessRunner.run("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_script.to_s])
               return status.exit_code? || 1 unless status.success?
-            elsif !Core::Env.windows? && File.exists?(root.join("scripts/build_wasm_deps.sh"))
+            elsif tc.empp_bin && !Core::Env.windows? && File.exists?(root.join("scripts/build_wasm_deps.sh"))
               sh_script = root.join("scripts/build_wasm_deps.sh")
               Core::Logger.step("SetupWeb", "Building WebAssembly static runtime archives (libgc.a & libpcre2-8.a)...")
               status = Core::ProcessRunner.run("bash", [sh_script.to_s])
               return status.exit_code? || 1 unless status.success?
             elsif !ensure_wasm_deps_cached(target_version, force)
-              Core::Logger.error("Failed to provision WebAssembly static runtime archives (libgc.a & libpcre2-8.a).")
+              Core::Logger.error("Failed to provision WebAssembly static runtime archives (crystal_bridge.o, libgc.a & libpcre2-8.a).")
               return 1
             end
           else

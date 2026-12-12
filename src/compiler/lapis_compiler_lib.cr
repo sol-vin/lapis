@@ -1071,13 +1071,23 @@ module LapisEmbeddedCompiler
           "wasm-ld",
           "-o", output_filename,
           "-Bdynamic",
+        ]
+        if is_threads
+          lld_argv << "--import-memory"
+          lld_argv << "--shared-memory"
+        end
+        lld_argv.concat([
           "--Bsymbolic",
-          "--strip-debug",
+          "--gc-sections",
           "--export=crystal_library_init",
           "--export=crystal_godot_init",
           "--export-if-defined=crystal_godot_frame",
           "--export-if-defined=crystal_godot_main_loop_shutdown",
           "--export=__wasm_call_ctors",
+        ])
+        lld_argv << "--export=_emscripten_tls_init" if is_threads
+        lld_argv << "--strip-debug" if req.release && !req.debug
+        lld_argv.concat([
           "--export-if-defined=__start_em_asm",
           "--export-if-defined=__stop_em_asm",
           "--export-if-defined=__start_em_lib_deps",
@@ -1092,7 +1102,11 @@ module LapisEmbeddedCompiler
           "--no-export-dynamic",
           "--stack-first",
           File.join(kit_cand, "crystal_bridge.o"),
-        ]
+        ])
+        if is_threads
+          crt_mt = File.join(kit_cand, "crtbegin-mt.o")
+          lld_argv << crt_mt if File.exists?(crt_mt)
+        end
         lld_argv.concat(object_names)
         ar_names = is_threads ? ["libpcre2-8.a", "libz.a"] : ["libgc.a", "libpcre2-8.a", "libz.a"]
         ar_names.each do |ar_name|
@@ -1289,8 +1303,13 @@ module LapisEmbeddedCompiler
       end
 
       active_cache = req.cache_dir.presence || @@default_cache_dir
+      FileUtils.mkdir_p(active_cache) unless active_cache.empty? || Dir.exists?(active_cache)
       ENV["CRYSTAL_CACHE_DIR"] = active_cache
-      Crystal::CacheDir.instance.reset_for_lapis! if Crystal::CacheDir.instance.responds_to?(:reset_for_lapis!)
+      {% if Crystal::CacheDir.class.has_method?(:instance=) %}
+        Crystal::CacheDir.instance = Crystal::CacheDir.new(active_cache)
+      {% else %}
+        Crystal::CacheDir.instance.reset_for_lapis! if Crystal::CacheDir.instance.responds_to?(:reset_for_lapis!)
+      {% end %}
 
       cpaths = req.crystal_paths.dup
       cpaths << "lib" if cpaths.empty? && Dir.exists?("lib")

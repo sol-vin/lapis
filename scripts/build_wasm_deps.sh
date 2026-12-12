@@ -71,5 +71,14 @@ EM_CACHE_DIR="$(em-config CACHE)"
 cp "${EM_CACHE_DIR}/sysroot/lib/wasm32-emscripten/pic/libz.a" "${OUT_NOTHREADS}/libz.a"
 cp "${EM_CACHE_DIR}/sysroot/lib/wasm32-emscripten/pic/libz.a" "${OUT_THREADS}/libz.a"
 
+# 5. Precompiled static GDExtension bridge (crystal_bridge.o) & pthread TLS crtbegin-mt.o
+if [ -f "${REPO_ROOT}/src/bridge/crystal_bridge.cpp" ]; then
+  em++ -c "${REPO_ROOT}/src/bridge/crystal_bridge.cpp" -std=c++17 -O3 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -fwasm-exceptions -DLAPIS_STATIC_BRIDGE=1 -I"${REPO_ROOT}/rsrc" -I"${REPO_ROOT}/src/bridge" -o "${OUT_NOTHREADS}/crystal_bridge.o"
+  em++ -c "${REPO_ROOT}/src/bridge/crystal_bridge.cpp" -std=c++17 -O3 -fPIC -pthread -fvisibility=hidden -fvisibility-inlines-hidden -fwasm-exceptions -DLAPIS_STATIC_BRIDGE=1 -I"${REPO_ROOT}/rsrc" -I"${REPO_ROOT}/src/bridge" -o "${OUT_THREADS}/crystal_bridge.o"
+fi
+if [ -f "${EM_CACHE_DIR}/sysroot/lib/wasm32-emscripten/pic/crtbegin-mt.o" ]; then
+  cp "${EM_CACHE_DIR}/sysroot/lib/wasm32-emscripten/pic/crtbegin-mt.o" "${OUT_THREADS}/crtbegin-mt.o"
+fi
+
 ls -lh "${OUT_NOTHREADS}" "${OUT_THREADS}"
 echo "=== WebAssembly Static Runtime Libraries Staged Successfully ==="

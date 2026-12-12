@@ -43,7 +43,7 @@ fi
 OUT_LIB="$REPO_ROOT/addons/crystal_integration/bin/liblapis_compiler${EXT}"
 mkdir -p "$BUILD_DIR" "$(dirname "$OUT_LIB")" "$REPO_ROOT/bin"
 
-if [ ! -f "$REPO_ROOT/src/compiler/stdlib_vfs_blob.c" ]; then
+if [ ! -f "$REPO_ROOT/src/compiler/stdlib_vfs_blob.c" ] || [ "${LAPIS_FORCE_VFS:-0}" = "1" ] || [ "$REPO_ROOT/rsrc/compiler/stdlib_vfs.zip" -nt "$REPO_ROOT/src/compiler/stdlib_vfs_blob.c" ]; then
   "$CRYSTAL_BIN" run "$REPO_ROOT/scripts/pack_stdlib_vfs.cr" -- "$CRYSTAL_REPO/src" "$REPO_ROOT/rsrc/compiler/stdlib_vfs.zip" "$REPO_ROOT/src/compiler/stdlib_vfs_blob.c"
 fi
 

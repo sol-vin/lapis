@@ -74,11 +74,27 @@ describe "Lapis Web Browser Shims & WebAudit" do
     end
   end
 
+  describe "WebToolchain & Embedded Compiler Discovery" do
+    it "discovers embedded liblapis_compiler for standalone project directories when present" do
+      root = LapisSpecHelper.repo_root
+      emb = Lapis::Core::ToolChecker.find_embedded_compiler(root)
+      if emb
+        File.exists?(emb).should be_true
+        Lapis::EmbeddedCompiler.find_library_path(root.to_s).should_not be_nil
+        wtc = Lapis::Commands::WebToolchain.resolve(root)
+        wtc.embedded_compiler_lib.should_not be_nil
+      end
+    end
+  end
+
   describe "WebAssembly Side-Module Cross-Compilation & V8 Validation" do
-    it "cross-compiles a Crystal GDExtension side-module (.wasm) and validates exports via V8 when toolchain is available" do
+    it "cross-compiles a Crystal GDExtension side-module (.wasm) via embedded compiler or CRYSTAL_WASM_BIN and validates exports via V8" do
       root = LapisSpecHelper.repo_root
       wtc = Lapis::Commands::WebToolchain.resolve(root)
-      next unless wtc.crystal_bin && wtc.empp_bin && wtc.wasm_opt_bin && wtc.nothreads_deps_dir
+      has_compiler = !wtc.embedded_compiler_lib.nil? || !wtc.crystal_bin.nil?
+      next unless has_compiler && wtc.wasm_opt_bin && wtc.nothreads_deps_dir
+      has_linker = !wtc.embedded_compiler_lib.nil? || !wtc.empp_bin.nil?
+      next unless has_linker
 
       LapisSpecHelper.with_temp_dir("wasm_build_spec") do |dir|
         proj = dir.join("mini_wasm_game")
@@ -98,8 +114,18 @@ describe "Lapis Web Browser Shims & WebAudit" do
           end
         CR
 
-        rc = Lapis::Commands::Build.build_web(["-p", proj.to_s, "-r"])
-        rc.should eq(0)
+        prev_wasm_bin = ENV["CRYSTAL_WASM_BIN"]?
+        begin
+          ENV.delete("CRYSTAL_WASM_BIN") if wtc.embedded_compiler_lib
+          rc = Lapis::Commands::Build.build_web(["-p", proj.to_s, "-r"])
+          rc.should eq(0)
+        ensure
+          if prev_wasm_bin
+            ENV["CRYSTAL_WASM_BIN"] = prev_wasm_bin
+          else
+            ENV.delete("CRYSTAL_WASM_BIN")
+          end
+        end
 
         wasm_file = proj.join("addons/crystal_integration/bin/web/game.wasm")
         File.exists?(wasm_file).should be_true
@@ -107,7 +133,44 @@ describe "Lapis Web Browser Shims & WebAudit" do
         bytes[0, 4].should eq(Bytes[0x00, 0x61, 0x73, 0x6d]) # "\0asm" magic
 
         if node_bin = wtc.node_bin
-          js_check = "const fs=require('fs');const b=fs.readFileSync(process.argv[1]);if(!WebAssembly.validate(b))process.exit(2);const m=new WebAssembly.Module(b);const ex=WebAssembly.Module.exports(m).map(e=>e.name);if(!ex.includes('crystal_library_init')&&!ex.includes('_crystal_library_init'))process.exit(3);"
+          js_check = "const fs=require('fs');const b=fs.readFileSync(process.argv[1]);if(!WebAssembly.validate(b))process.exit(2);const m=new WebAssembly.Module(b);const dylink=WebAssembly.Module.customSections(m,'dylink.0');if(dylink.length===0)process.exit(4);const ex=WebAssembly.Module.exports(m).map(e=>e.name);if(!ex.includes('crystal_library_init')&&!ex.includes('_crystal_library_init'))process.exit(3);"
+          v_res = Lapis::Core::ProcessRunner.capture(node_bin, ["-e", js_check, wasm_file.to_s])
+          v_res[:status].success?.should be_true
+        end
+      end
+    end
+
+    it "cross-compiles a fiber-using project via embedded liblapis_compiler + in-process wasm-ld without CRYSTAL_WASM_BIN" do
+      root = LapisSpecHelper.repo_root
+      wtc = Lapis::Commands::WebToolchain.resolve(root)
+      next unless wtc.embedded_compiler_lib && wtc.wasm_opt_bin && wtc.nothreads_deps_dir
+      next unless File.exists?(wtc.nothreads_deps_dir.not_nil!.join("crystal_bridge.o"))
+
+      LapisSpecHelper.with_temp_dir("wasm_embedded_inproc_spec") do |dir|
+        proj = dir.join("mini_fiber_wasm_game")
+        FileUtils.mkdir_p(proj.join("src"))
+        FileUtils.mkdir_p(proj.join("addons/crystal_integration"))
+        File.copy(root.join("addons/crystal_integration/crystal.gdextension").to_s, proj.join("addons/crystal_integration/crystal.gdextension").to_s)
+        File.write(proj.join("project.godot"), "config_version=5\n[application]\nconfig/name=\"MiniFiberWasm\"\nconfig/features=PackedStringArray(\"4.8\")\n")
+        File.write(proj.join("godot-version.yml"), "version: \"4.8-stable\"\n")
+        File.write(proj.join("src/main.cr"), "require \"lapis\"\n\nnode MiniFiberWasmNode < Node do\n  def _ready : Void\n    Fiber.yield\n    Godot.print(\"Fiber WASM ready\")\n  end\nend\n")
+
+        prev_wasm_bin = ENV["CRYSTAL_WASM_BIN"]?
+        prev_linker = ENV["LAPIS_WEB_LINKER"]?
+        begin
+          ENV.delete("CRYSTAL_WASM_BIN")
+          ENV.delete("LAPIS_WEB_LINKER")
+          rc = Lapis::Commands::Build.build_web(["-p", proj.to_s, "--fibers"])
+          rc.should eq(0)
+        ensure
+          prev_wasm_bin ? (ENV["CRYSTAL_WASM_BIN"] = prev_wasm_bin) : ENV.delete("CRYSTAL_WASM_BIN")
+          prev_linker ? (ENV["LAPIS_WEB_LINKER"] = prev_linker) : ENV.delete("LAPIS_WEB_LINKER")
+        end
+
+        wasm_file = proj.join("addons/crystal_integration/bin/web/game.wasm")
+        File.exists?(wasm_file).should be_true
+        if node_bin = wtc.node_bin
+          js_check = "const fs=require('fs');const b=fs.readFileSync(process.argv[1]);if(!WebAssembly.validate(b))process.exit(2);const m=new WebAssembly.Module(b);const ex=WebAssembly.Module.exports(m).map(e=>e.name);if(!ex.includes('crystal_library_init')||!ex.includes('crystal_godot_init'))process.exit(3);if(!ex.includes('asyncify_start_unwind'))process.exit(5);"
           v_res = Lapis::Core::ProcessRunner.capture(node_bin, ["-e", js_check, wasm_file.to_s])
           v_res[:status].success?.should be_true
         end

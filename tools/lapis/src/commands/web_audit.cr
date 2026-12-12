@@ -2,6 +2,7 @@ require "../core/env"
 require "../core/logger"
 require "../core/process_runner"
 require "../core/crystal_toolchain"
+require "../core/tool_checker"
 require "http/server"
 require "socket"
 require "file_utils"
@@ -20,7 +21,17 @@ module Lapis
         python_bin : String?,
         emsdk_env_path : String,
         nothreads_deps_dir : Path?,
-        threads_deps_dir : Path?
+        threads_deps_dir : Path?,
+        embedded_compiler_lib : String? = nil
+
+      def self.portable_binaryen_dir : Path
+        cache_base = Core::Env.windows? ? Path.new(ENV["LOCALAPPDATA"]? || Path.home.join("AppData/Local").to_s) : Path.home.join(".cache")
+        cache_base.join("lapis", "binaryen")
+      end
+
+      def self.portable_wasm_opt_path : Path
+        portable_binaryen_dir.join("bin", "wasm-opt#{Core::Env.exe_ext}")
+      end
 
       def self.resolve(project_dir : Path = Core::Env::ROOT_DIR) : ToolchainInfo
         root = Core::Env::ROOT_DIR
@@ -145,11 +156,27 @@ module Lapis
         empp_bin ||= Process.find_executable("em++")
         emcc_bin ||= Process.find_executable("emcc")
         wasm_opt_bin ||= Process.find_executable("wasm-opt")
+        if wasm_opt_bin.nil?
+          portable_wopt = portable_wasm_opt_path
+          if File.exists?(portable_wopt)
+            wasm_opt_bin = portable_wopt.expand.to_s
+            extra_paths << portable_wopt.parent.expand.to_s
+          end
+        end
         node_bin ||= Process.find_executable("node")
 
-        # 3. Resolve static libgc.a & libpcre2-8.a directories
+        emb_lib = if ENV["LAPIS_DISABLE_EMBEDDED_COMPILER"]? == "1"
+                    nil
+                  else
+                    Core::ToolChecker.find_embedded_compiler(project_dir)
+                  end
+
+        # 3. Resolve static libgc.a, libpcre2-8.a & crystal_bridge.o directories
         dep_roots = [
+          project_dir.join("addons/crystal_integration/rsrc/web"),
           project_dir.join("lib/lapis/rsrc/web"),
+          project_dir.join("rsrc/web"),
+          root.join("addons/crystal_integration/rsrc/web"),
           root.join("rsrc/web"),
           cache_base.join("lapis", "wasm-deps"),
         ]
@@ -188,6 +215,7 @@ module Lapis
           emsdk_env_path: (extra_paths + [ENV["PATH"]? || ""]).reject(&.empty?).join(sep),
           nothreads_deps_dir: nt_dir,
           threads_deps_dir: mt_dir,
+          embedded_compiler_lib: emb_lib,
         )
       end
     end

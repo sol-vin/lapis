@@ -204,11 +204,22 @@ module Lapis
 
       fname = library_filename
       candidates = [] of String
+      hints = [] of String
+      if hint = search_hint
+        hint.split(Process::PATH_DELIMITER, remove_empty: true).each do |part|
+          cleaned = part.strip
+          hints << cleaned unless cleaned.empty?
+        end
+      end
+      if (env_lp = ::ENV["LIBGODOT_PATH"]? || ::ENV["LAPIS_PATH"]?) && !env_lp.empty?
+        hints << env_lp
+      end
+
       {% if flag?(:android) %}
         abi_sub = {% if flag?(:aarch64) %}"arm64-v8a"{% else %}"x86_64"{% end %}
-        if hint = search_hint
-          candidates << File.join(hint, "addons/crystal_integration/bin/android", abi_sub, fname)
-          candidates << File.join(hint, "bin/android", abi_sub, fname)
+        hints.each do |h|
+          candidates << File.join(h, "addons/crystal_integration/bin/android", abi_sub, fname)
+          candidates << File.join(h, "bin/android", abi_sub, fname)
         end
         candidates << "addons/crystal_integration/bin/android/#{abi_sub}/#{fname}"
         candidates << "../addons/crystal_integration/bin/android/#{abi_sub}/#{fname}"
@@ -222,12 +233,12 @@ module Lapis
         candidates << File.join(exe_dir, fname)
         candidates << File.join(exe_dir, "addons/crystal_integration/bin", fname)
       end
-      if hint = search_hint
-        candidates << File.join(hint, "addons/crystal_integration/bin", fname)
-        candidates << File.join(hint, "bin", fname)
-        {% if flag?(:android) %}
-          candidates << File.join(hint, fname)
-        {% end %}
+      hints.each do |h|
+        candidates << File.join(h, "addons/crystal_integration/bin", fname)
+        candidates << File.join(h, "bin", fname)
+        candidates << File.join(h, "lib/lapis/addons/crystal_integration/bin", fname)
+        candidates << File.join(h, "lib/lapis/bin", fname)
+        candidates << File.join(h, fname)
       end
       if exe_p = Process.executable_path
         exe_dir = File.dirname(exe_p)
@@ -239,6 +250,49 @@ module Lapis
       candidates << "../addons/crystal_integration/bin/#{fname}"
       candidates << "bin/#{fname}"
       candidates << "../bin/#{fname}"
+
+      {% unless flag?(:android) %}
+        runtime_vers = [] of String
+        (hints + ["."]).each do |dir_h|
+          gv = File.join(dir_h, "godot-version.yml")
+          if File.exists?(gv)
+            if (File.read(gv) rescue "") =~ /version:\s*["']?([^"'\r\n]+)["']?/
+              v = $1.strip.gsub(/[^a-zA-Z0-9._\-]/, "_")
+              runtime_vers << v unless v.empty? || runtime_vers.includes?(v)
+            end
+          end
+        end
+        runtime_vers << "4.8-stable" unless runtime_vers.includes?("4.8-stable")
+
+        runtime_roots = [] of String
+        {% if flag?(:win32) %}
+          if local_app = (::ENV["LOCALAPPDATA"]? || ::ENV["APPDATA"]?)
+            runtime_roots << File.join(local_app, "lapis", "runtime")
+            runtime_roots << File.join(local_app, "Lapis", "runtime")
+          end
+        {% elsif flag?(:darwin) %}
+          if home = ::ENV["HOME"]?
+            runtime_roots << File.join(home, "Library", "Caches", "lapis", "runtime")
+          end
+        {% else %}
+          if (xdg = ::ENV["XDG_CACHE_HOME"]?) && !xdg.empty?
+            runtime_roots << File.join(xdg, "lapis", "runtime")
+          elsif home = ::ENV["HOME"]?
+            runtime_roots << File.join(home, ".cache", "lapis", "runtime")
+          end
+        {% end %}
+
+        runtime_roots.uniq.each do |rt_root|
+          next unless Dir.exists?(rt_root)
+          runtime_vers.each do |rv|
+            candidates << File.join(rt_root, rv, fname)
+          end
+          (Dir.children(rt_root).sort.reverse rescue [] of String).each do |sub|
+            candidates << File.join(rt_root, sub, fname)
+          end
+        end
+      {% end %}
+
       {% if flag?(:win32) %}
         if local_app = ::ENV["LOCALAPPDATA"]?
           candidates << File.join(local_app, "Programs", "Lapis", "bin", fname)
@@ -251,6 +305,9 @@ module Lapis
       {% elsif !flag?(:android) %}
         candidates << "/usr/share/lapis/addons/crystal_integration/bin/#{fname}"
         candidates << "/usr/local/share/lapis/addons/crystal_integration/bin/#{fname}"
+        if home = ::ENV["HOME"]?
+          candidates << File.join(home, ".local/share/lapis/addons/crystal_integration/bin", fname)
+        end
       {% end %}
 
       candidates.each do |cand|

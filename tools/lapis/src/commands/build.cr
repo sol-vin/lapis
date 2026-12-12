@@ -1311,6 +1311,20 @@ module Lapis
         false
       end
 
+      # Resolves the multi-module LLVM bitcode/object cache directory for WebAssembly builds.
+      # On Windows, deeply nested project directories can exceed MAX_PATH (260 chars) once
+      # Crystal's CacheDir appends mangled source paths, so paths > 55 chars use `%TEMP%\lpc_w\<hash>`.
+      def self.web_cache_dir(proj_dir : Path, flavor : String) : Path
+        expanded = proj_dir.expand
+        {% if flag?(:win32) %}
+          if expanded.to_s.size > 55
+            hash = Digest::SHA256.hexdigest("#{expanded.to_s.downcase}|web|#{flavor}")[0, 12]
+            return Path.new(Dir.tempdir, "lpc_w", hash)
+          end
+        {% end %}
+        expanded.join(".godot/lapis_web", flavor, "cache")
+      end
+
       # Cross-compiles and links the project + Lapis C++ static bridge into a Godot 4.8 SIDE_MODULE=2 .wasm
       def self.build_web(args : Array(String)) : Int32
         release = false
@@ -1388,19 +1402,20 @@ module Lapis
         end
 
         tc = WebToolchain.resolve(proj_dir)
+        emb_hint = "#{proj_dir}#{Process::PATH_DELIMITER}#{root}"
+        explicit_wasm_bin = if (ewb = ENV["CRYSTAL_WASM_BIN"]?) && !ewb.strip.empty?
+                              true
+                            else
+                              false
+                            end
+        use_embedded_web = !explicit_wasm_bin &&
+                           ENV["LAPIS_DISABLE_EMBEDDED_COMPILER"]? != "1" &&
+                           Lapis::EmbeddedCompiler.available?(emb_hint)
         crystal_bin = tc.crystal_bin
-        unless crystal_bin
+        if !use_embedded_web && crystal_bin.nil?
           prov = Core::CrystalToolchain.active_config
           Core::Logger.error("WASM-capable Crystal compiler not found.")
           Core::Logger.info("Active Crystal provider: #{prov.name} (#{prov.display_spec}). Set CRYSTAL_WASM_BIN or use embedded liblapis_compiler.")
-          return 1
-        end
-
-        empp_bin = tc.empp_bin
-        wasm_opt_bin = tc.wasm_opt_bin
-        unless empp_bin && wasm_opt_bin
-          Core::Logger.error("Emscripten toolchain (em++ / wasm-opt) not found.")
-          Core::Logger.info("Set EMSDK or run 'lapis setup web' to configure Emscripten.")
           return 1
         end
 
@@ -1414,7 +1429,32 @@ module Lapis
         end
         unless deps_dir
           Core::Logger.error("WebAssembly static runtime libraries (#{threads ? "threads" : "nothreads"}) not found in rsrc/web/.")
-          Core::Logger.info("Run 'lapis setup web' or 'scripts/build_wasm_deps.ps1' to build libgc.a & libpcre2-8.a.")
+          Core::Logger.info("Run 'lapis setup web' or 'scripts/build_wasm_deps.ps1' to provision crystal_bridge.o, libgc.a & libpcre2-8.a.")
+          return 1
+        end
+
+        empp_bin = tc.empp_bin
+        wasm_opt_bin = tc.wasm_opt_bin
+        if wasm_opt_bin.nil?
+          if Setup.ensure_portable_binaryen
+            tc = WebToolchain.resolve(proj_dir)
+            wasm_opt_bin = tc.wasm_opt_bin
+          end
+        end
+        unless wasm_opt_bin
+          Core::Logger.error("Binaryen 'wasm-opt' not found and could not be auto-provisioned.")
+          Core::Logger.info("Run 'lapis setup web' or set EMSDK.")
+          return 1
+        end
+
+        prebuilt_bridge = deps_dir.join("crystal_bridge.o")
+        can_inproc_wasm_ld = use_embedded_web &&
+                             ENV["LAPIS_WEB_LINKER"]? != "empp" &&
+                             (File.exists?(prebuilt_bridge) || !empp_bin.nil?) &&
+                             (!threads || File.exists?(deps_dir.join("crtbegin-mt.o")) || empp_bin.nil?)
+        if !can_inproc_wasm_ld && empp_bin.nil?
+          Core::Logger.error("Emscripten linker (em++) not found and prebuilt crystal_bridge.o / embedded wasm-ld is unavailable.")
+          Core::Logger.info("Run 'lapis setup web' or set EMSDK.")
           return 1
         end
 
@@ -1481,23 +1521,25 @@ module Lapis
           bridge_cpp_candidates << global_lp.join("src/bridge/crystal_bridge.cpp")
         end
         bridge_cpp = bridge_cpp_candidates.find { |p| File.exists?(p) }
-        unless bridge_cpp
-          Core::Logger.error("Static WebAssembly bridge source (src/bridge/crystal_bridge.cpp) not found.")
+        if !File.exists?(prebuilt_bridge) && bridge_cpp.nil?
+          Core::Logger.error("Neither precompiled #{prebuilt_bridge} nor static WebAssembly bridge source (src/bridge/crystal_bridge.cpp) was found.")
           return 1
         end
         rsrc_dirs = [
-          bridge_cpp.parent.parent.parent.join("rsrc"),
+          bridge_cpp.try(&.parent.parent.parent.join("rsrc")),
           proj_dir.join("lib/lapis/rsrc"),
           root.join("rsrc"),
-          bridge_cpp.parent,
-        ].select { |d| Dir.exists?(d) }.uniq
+          bridge_cpp.try(&.parent),
+        ].compact.select { |d| Dir.exists?(d) }.uniq
 
-        cpath_parts = [lapis_src.to_s]
-        cpath_parts << proj_dir.join("src").to_s if Dir.exists?(proj_dir.join("src"))
-        cpath_parts << proj_dir.join("addons").to_s if Dir.exists?(proj_dir.join("addons"))
-        cpath_parts << proj_dir.join("lib").to_s if Dir.exists?(proj_dir.join("lib"))
-        cpath_parts << root.join("lib").to_s if Dir.exists?(root.join("lib")) && root.join("lib") != proj_dir.join("lib")
-        cpath_parts << root.join("addons").to_s if Dir.exists?(root.join("addons")) && root.join("addons") != proj_dir.join("addons")
+        emb_cpath_parts = [lapis_src.to_s]
+        emb_cpath_parts << proj_dir.join("src").to_s if Dir.exists?(proj_dir.join("src"))
+        emb_cpath_parts << proj_dir.join("addons").to_s if Dir.exists?(proj_dir.join("addons"))
+        emb_cpath_parts << proj_dir.join("lib").to_s if Dir.exists?(proj_dir.join("lib"))
+        emb_cpath_parts << root.join("lib").to_s if Dir.exists?(root.join("lib")) && root.join("lib") != proj_dir.join("lib")
+        emb_cpath_parts << root.join("addons").to_s if Dir.exists?(root.join("addons")) && root.join("addons") != proj_dir.join("addons")
+
+        cpath_parts = emb_cpath_parts.dup
         if std_wasm = tc.crystal_stdlib_path
           cpath_parts << std_wasm
         else
@@ -1505,6 +1547,7 @@ module Lapis
           cpath_parts << std_host unless std_host.empty?
         end
         full_crystal_path = cpath_parts.uniq.join(Core::Env.path_sep)
+        digest_crystal_path = use_embedded_web ? emb_cpath_parts.uniq.join(Core::Env.path_sep) : full_crystal_path
 
         work_dir = proj_dir.join(".godot/lapis_web")
         FileUtils.mkdir_p(work_dir) unless Dir.exists?(work_dir)
@@ -1597,9 +1640,14 @@ module Lapis
           end
         end
 
-        digest_key_args = cr_args + ["keep_names=#{keep_names}", "opt_size=#{optimize_size}"]
+        digest_key_args = cr_args + [
+          "keep_names=#{keep_names}",
+          "opt_size=#{optimize_size}",
+          "embedded=#{use_embedded_web}",
+          "inproc_ld=#{can_inproc_wasm_ld}",
+        ]
         effective_force = force || ENV["FORCE"]? == "1" || ENV["LAPIS_FORCE_BUILD"]? == "1"
-        digest = compute_source_digest(proj_dir.expand, main_cr.expand, lapis_src.expand, digest_key_args, full_crystal_path)
+        digest = compute_source_digest(proj_dir.expand, main_cr.expand, lapis_src.expand, digest_key_args, digest_crystal_path)
         if !effective_force && binary_up_to_date?(primary_out.expand, digest)
           ensure_web_gdextension(proj_dir, addon_subfolder, standalone_gdext)
           Sync.ensure_extension_list(proj_dir) if File.exists?(proj_dir.join("project.godot"))
@@ -1624,70 +1672,224 @@ module Lapis
         end
 
         t0 = Time.instant
-        Core::Logger.step("WebBuild", "Cross-compiling #{proj_dir.basename} -> wasm32-unknown-emscripten (#{threads ? "threads" : "nothreads"}#{release ? ", release" : ""})...")
-        File.delete(obj_file) if File.exists?(obj_file)
-        cr_status = if Core::Env.linux? && File.exists?("/bin/sh")
-                      Core::ProcessRunner.run(
-                        "/bin/sh",
-                        ["-c", "ulimit -s 65536 2>/dev/null || true; exec \"$@\"", "--", crystal_bin] + cr_args,
-                        env: child_env,
-                        chdir: proj_dir.to_s
-                      )
-                    else
-                      Core::ProcessRunner.run(crystal_bin, cr_args, env: child_env, chdir: proj_dir.to_s)
-                    end
-        unless cr_status.success? && File.exists?(obj_file)
-          Core::Logger.error("Crystal wasm32 cross-compilation failed (exit #{cr_status.exit_code? || -1}, reason: #{cr_status.exit_reason}).")
-          return cr_status.exit_code? || 1
+        wasm_mattr = "+mutable-globals,+bulk-memory,+sign-ext,+nontrapping-fptoint"
+        flavor_name = threads ? "threads" : "nothreads"
+
+        need_bridge_compile = !File.exists?(prebuilt_bridge)
+        if !need_bridge_compile && empp_bin && (bcpp = bridge_cpp) && Core::Env.is_libgodot_repo?(root)
+          pb_mtime = File.info(prebuilt_bridge).modification_time rescue Time.unix(0)
+          newest_bridge_src = Dir.glob(bcpp.parent.to_s.gsub('\\', '/') + "/*.{cpp,hpp,h}").compact_map do |f|
+            File.info(f).modification_time rescue nil
+          end.max?
+          if newest_bridge_src && newest_bridge_src > pb_mtime
+            need_bridge_compile = true
+          end
         end
 
-        Core::Logger.step("WebBuild", "Compiling static C++ GDExtension bridge (crystal_bridge.cpp)...")
-        empp_compile_args = [
-          "-c", bridge_cpp.to_s,
-          "-std=c++17",
-          release ? "-O3" : "-O2",
-          "-fPIC",
-          "-fvisibility=hidden",
-          "-fvisibility-inlines-hidden",
-          "-fwasm-exceptions",
-          "-DLAPIS_STATIC_BRIDGE=1",
-        ] + rsrc_dirs.map { |d| "-I#{d}" } + [
-          "-o", bridge_obj.to_s,
-        ]
-        empp_compile_args << "-pthread" if threads
-        bridge_status = Core::ProcessRunner.run(empp_bin, empp_compile_args, env: child_env, chdir: proj_dir.to_s)
-        unless bridge_status.success? && File.exists?(bridge_obj)
-          Core::Logger.error("Failed to compile static C++ bridge for WebAssembly.")
-          return bridge_status.exit_code? || 1
-        end
+        active_bridge_obj = if need_bridge_compile
+                              unless empp_bin && bridge_cpp
+                                Core::Logger.error("Precompiled crystal_bridge.o missing in #{deps_dir} and Emscripten em++ is not installed.")
+                                return 1
+                              end
+                              Core::Logger.step("WebBuild", "Compiling static C++ GDExtension bridge (crystal_bridge.cpp)...")
+                              empp_compile_args = [
+                                "-c", bridge_cpp.not_nil!.to_s,
+                                "-std=c++17",
+                                release ? "-O3" : "-O2",
+                                "-fPIC",
+                                "-fvisibility=hidden",
+                                "-fvisibility-inlines-hidden",
+                                "-fwasm-exceptions",
+                                "-DLAPIS_STATIC_BRIDGE=1",
+                              ] + rsrc_dirs.map { |d| "-I#{d}" } + [
+                                "-o", bridge_obj.to_s,
+                              ]
+                              empp_compile_args << "-pthread" if threads
+                              bridge_status = Core::ProcessRunner.run(empp_bin.not_nil!, empp_compile_args, env: child_env, chdir: proj_dir.to_s)
+                              unless bridge_status.success? && File.exists?(bridge_obj)
+                                Core::Logger.error("Failed to compile static C++ bridge for WebAssembly.")
+                                return bridge_status.exit_code? || 1
+                              end
+                              bridge_obj
+                            else
+                              prebuilt_bridge
+                            end
 
-        Core::Logger.step("WebBuild", "Linking Godot 4.8 SIDE_MODULE=2 WebAssembly module...")
-        link_args = [
-          "-sSIDE_MODULE=2",
-          "-fwasm-exceptions",
-          "-fvisibility=hidden",
-          "-Wl,--gc-sections",
-          "-Wl,-Bsymbolic",
-          "-sEXPORTED_FUNCTIONS=_crystal_library_init,_crystal_godot_init",
-        ]
-        link_args << "--profiling-funcs" if keep_names
-        link_args << "-pthread" if threads
-        link_args << bridge_obj.to_s
-        link_args << obj_file.to_s
-        if !threads
-          link_args << deps_dir.join("libgc.a").to_s
-        end
-        link_args << deps_dir.join("libpcre2-8.a").to_s
-        if File.exists?(deps_dir.join("libz.a"))
-          link_args << deps_dir.join("libz.a").to_s
-        end
-        link_args << "-o"
-        link_args << raw_wasm.to_s
+        File.delete(raw_wasm) if File.exists?(raw_wasm)
 
-        link_status = Core::ProcessRunner.run(empp_bin, link_args, env: child_env, chdir: proj_dir.to_s)
-        unless link_status.success? && File.exists?(raw_wasm)
-          Core::Logger.error("Emscripten SIDE_MODULE=2 link failed.")
-          return link_status.exit_code? || 1
+        if can_inproc_wasm_ld
+          Core::Logger.step("WebBuild", "Cross-compiling & linking #{proj_dir.basename} -> wasm32-unknown-emscripten (#{flavor_name}#{release ? ", release" : ""}, embedded compiler + wasm-ld)...")
+          d_flags = [] of String
+          cr_args.each do |arg|
+            d_flags << arg[2..] if arg.starts_with?("-D") && arg.size > 2
+          end
+          cache_sub = web_cache_dir(proj_dir, flavor_name)
+          FileUtils.mkdir_p(cache_sub) unless Dir.exists?(cache_sub)
+
+          # Deliberately omit --strip-debug at the wasm-ld step so Binaryen wasm-opt
+          # retains function names for --asyncify-onlylist / --asyncify-removelist matching.
+          emb_wasm_lld_args = [
+            "wasm-ld",
+            "-o", "@OUTPUT",
+            "-Bdynamic",
+          ]
+          if threads
+            emb_wasm_lld_args << "--import-memory"
+            emb_wasm_lld_args << "--shared-memory"
+          end
+          emb_wasm_lld_args += [
+            "--export=crystal_library_init",
+            "--export=crystal_godot_init",
+            "--export-if-defined=crystal_godot_frame",
+            "--export-if-defined=crystal_godot_main_loop_shutdown",
+            "--export=__wasm_call_ctors",
+          ]
+          emb_wasm_lld_args << "--export=_emscripten_tls_init" if threads
+          emb_wasm_lld_args += [
+            "--export-if-defined=__start_em_asm",
+            "--export-if-defined=__stop_em_asm",
+            "--export-if-defined=__start_em_lib_deps",
+            "--export-if-defined=__stop_em_lib_deps",
+            "--export-if-defined=__start_em_js",
+            "--export-if-defined=__stop_em_js",
+            "--export-if-defined=main",
+            "--export-if-defined=__main_argc_argv",
+            "--export-if-defined=fflush",
+            "--unresolved-symbols=import-dynamic",
+            "-shared",
+            "--no-export-dynamic",
+            "--stack-first",
+            "--gc-sections",
+            "-Bsymbolic",
+            active_bridge_obj.to_s,
+            "@OBJECTS",
+          ]
+          if threads
+            crt_mt = deps_dir.join("crtbegin-mt.o")
+            emb_wasm_lld_args << crt_mt.to_s if File.exists?(crt_mt)
+          else
+            emb_wasm_lld_args << deps_dir.join("libgc.a").to_s
+          end
+          emb_wasm_lld_args << deps_dir.join("libpcre2-8.a").to_s
+          if File.exists?(deps_dir.join("libz.a"))
+            emb_wasm_lld_args << deps_dir.join("libz.a").to_s
+          end
+          emb_wasm_lld_args += [
+            "-mllvm", "-combiner-global-alias-analysis=false",
+            "-mllvm", "-wasm-enable-sjlj",
+            "-mllvm", "-wasm-use-legacy-eh",
+            "-mllvm", "-disable-lsr",
+            "-mllvm", "-exception-model=wasm",
+          ]
+
+          emb_spec = Lapis::EmbeddedCompiler::BuildSpec.new(
+            entry: effective_entry.to_s,
+            output: raw_wasm.to_s,
+            cache_dir: cache_sub.to_s,
+            working_dir: proj_dir.to_s,
+            crystal_paths: emb_cpath_parts.uniq.reject(&.empty?),
+            target_triple: "wasm32-unknown-emscripten",
+            flags: d_flags,
+            link_args: emb_wasm_lld_args,
+            mattr: wasm_mattr,
+            release: release,
+            single_module: release,
+            emit_obj_only: false,
+            debug: !release
+          )
+          emb_res = Lapis::EmbeddedCompiler.build(
+            emb_spec,
+            search_hint: emb_hint,
+            on_diagnostic: ->(diag : Lapis::EmbeddedCompiler::Diagnostic) {
+              STDERR.puts(diag.formatted.empty? ? diag.message : diag.formatted) unless diag.severity == "warning"
+              nil
+            }
+          )
+          unless emb_res.success && File.exists?(raw_wasm)
+            Core::Logger.error("Embedded Crystal wasm32-unknown-emscripten compilation & wasm-ld link failed.")
+            return emb_res.exit_code == 0 ? 1 : emb_res.exit_code
+          end
+        else
+          Core::Logger.step("WebBuild", "Cross-compiling #{proj_dir.basename} -> wasm32-unknown-emscripten (#{flavor_name}#{release ? ", release" : ""}#{use_embedded_web ? ", embedded compiler" : ""})...")
+          File.delete(obj_file) if File.exists?(obj_file)
+          if use_embedded_web
+            d_flags = [] of String
+            cr_args.each do |arg|
+              d_flags << arg[2..] if arg.starts_with?("-D") && arg.size > 2
+            end
+            cache_sub = web_cache_dir(proj_dir, flavor_name)
+            FileUtils.mkdir_p(cache_sub) unless Dir.exists?(cache_sub)
+            emb_spec = Lapis::EmbeddedCompiler::BuildSpec.new(
+              entry: effective_entry.to_s,
+              output: obj_file.to_s,
+              cache_dir: cache_sub.to_s,
+              working_dir: proj_dir.to_s,
+              crystal_paths: emb_cpath_parts.uniq.reject(&.empty?),
+              target_triple: "wasm32-unknown-emscripten",
+              flags: d_flags,
+              mattr: wasm_mattr,
+              release: release,
+              single_module: true,
+              emit_obj_only: true,
+              debug: !release
+            )
+            emb_res = Lapis::EmbeddedCompiler.build(
+              emb_spec,
+              search_hint: emb_hint,
+              on_diagnostic: ->(diag : Lapis::EmbeddedCompiler::Diagnostic) {
+                STDERR.puts(diag.formatted.empty? ? diag.message : diag.formatted) unless diag.severity == "warning"
+                nil
+              }
+            )
+            unless emb_res.success && File.exists?(obj_file)
+              Core::Logger.error("Embedded Crystal wasm32 cross-compilation failed.")
+              return emb_res.exit_code == 0 ? 1 : emb_res.exit_code
+            end
+          else
+            cr_status = if Core::Env.linux? && File.exists?("/bin/sh")
+                          Core::ProcessRunner.run(
+                            "/bin/sh",
+                            ["-c", "ulimit -s 65536 2>/dev/null || true; exec \"$@\"", "--", crystal_bin.not_nil!] + cr_args,
+                            env: child_env,
+                            chdir: proj_dir.to_s
+                          )
+                        else
+                          Core::ProcessRunner.run(crystal_bin.not_nil!, cr_args, env: child_env, chdir: proj_dir.to_s)
+                        end
+            unless cr_status.success? && File.exists?(obj_file)
+              Core::Logger.error("Crystal wasm32 cross-compilation failed (exit #{cr_status.exit_code? || -1}, reason: #{cr_status.exit_reason}).")
+              return cr_status.exit_code? || 1
+            end
+          end
+
+          Core::Logger.step("WebBuild", "Linking Godot 4.8 SIDE_MODULE=2 WebAssembly module...")
+          link_args = [
+            "-sSIDE_MODULE=2",
+            "-fwasm-exceptions",
+            "-fvisibility=hidden",
+            "-Wl,--gc-sections",
+            "-Wl,-Bsymbolic",
+            "-sEXPORTED_FUNCTIONS=_crystal_library_init,_crystal_godot_init",
+          ]
+          link_args << "--profiling-funcs" if keep_names
+          link_args << "-pthread" if threads
+          link_args << active_bridge_obj.to_s
+          link_args << obj_file.to_s
+          if !threads
+            link_args << deps_dir.join("libgc.a").to_s
+          end
+          link_args << deps_dir.join("libpcre2-8.a").to_s
+          if File.exists?(deps_dir.join("libz.a"))
+            link_args << deps_dir.join("libz.a").to_s
+          end
+          link_args << "-o"
+          link_args << raw_wasm.to_s
+
+          link_status = Core::ProcessRunner.run(empp_bin.not_nil!, link_args, env: child_env, chdir: proj_dir.to_s)
+          unless link_status.success? && File.exists?(raw_wasm)
+            Core::Logger.error("Emscripten SIDE_MODULE=2 link failed.")
+            return link_status.exit_code? || 1
+          end
         end
 
         FileUtils.mkdir_p(primary_out.parent) unless Dir.exists?(primary_out.parent)
@@ -1944,7 +2146,8 @@ module Lapis
         end
 
         tc = AndroidToolchain.resolve(proj_dir)
-        use_embedded_android = ENV["LAPIS_DISABLE_EMBEDDED_COMPILER"]? != "1" && Lapis::EmbeddedCompiler.available?(root.to_s)
+        emb_hint = "#{proj_dir}#{Process::PATH_DELIMITER}#{root}"
+        use_embedded_android = ENV["LAPIS_DISABLE_EMBEDDED_COMPILER"]? != "1" && Lapis::EmbeddedCompiler.available?(emb_hint)
         crystal_bin = tc.crystal_bin
         if !use_embedded_android && crystal_bin.nil?
           Core::Logger.error("Android-capable Crystal compiler (AArch64/X86 LLVM) not found.")
@@ -2020,12 +2223,14 @@ module Lapis
         end
         bridge_cpp = bridge_cpp_candidates.find { |p| File.exists?(p) }
 
-        cpath_parts = [lapis_src.to_s]
-        cpath_parts << proj_dir.join("src").to_s if Dir.exists?(proj_dir.join("src"))
-        cpath_parts << proj_dir.join("addons").to_s if Dir.exists?(proj_dir.join("addons"))
-        cpath_parts << proj_dir.join("lib").to_s if Dir.exists?(proj_dir.join("lib"))
-        cpath_parts << root.join("lib").to_s if Dir.exists?(root.join("lib")) && root.join("lib") != proj_dir.join("lib")
-        cpath_parts << root.join("addons").to_s if Dir.exists?(root.join("addons")) && root.join("addons") != proj_dir.join("addons")
+        emb_cpath_parts = [lapis_src.to_s]
+        emb_cpath_parts << proj_dir.join("src").to_s if Dir.exists?(proj_dir.join("src"))
+        emb_cpath_parts << proj_dir.join("addons").to_s if Dir.exists?(proj_dir.join("addons"))
+        emb_cpath_parts << proj_dir.join("lib").to_s if Dir.exists?(proj_dir.join("lib"))
+        emb_cpath_parts << root.join("lib").to_s if Dir.exists?(root.join("lib")) && root.join("lib") != proj_dir.join("lib")
+        emb_cpath_parts << root.join("addons").to_s if Dir.exists?(root.join("addons")) && root.join("addons") != proj_dir.join("addons")
+
+        cpath_parts = emb_cpath_parts.dup
         if std_and = tc.crystal_stdlib_path
           cpath_parts << std_and
         else
@@ -2231,7 +2436,7 @@ module Lapis
               output: primary_out.to_s,
               cache_dir: cache_sub.to_s,
               working_dir: proj_dir.to_s,
-              crystal_paths: cpath_parts.uniq.reject(&.empty?),
+              crystal_paths: emb_cpath_parts.uniq.reject(&.empty?),
               target_triple: target_triple,
               flags: d_flags,
               link_args: emb_lld_args,
@@ -2242,7 +2447,7 @@ module Lapis
             )
             emb_res = Lapis::EmbeddedCompiler.build(
               emb_spec,
-              search_hint: root.to_s,
+              search_hint: emb_hint,
               on_diagnostic: ->(diag : Lapis::EmbeddedCompiler::Diagnostic) {
                 STDERR.puts(diag.formatted.empty? ? diag.message : diag.formatted) unless diag.severity == "warning"
                 nil
@@ -2263,7 +2468,7 @@ module Lapis
                 entry: effective_entry.to_s,
                 output: obj_file.to_s,
                 working_dir: proj_dir.to_s,
-                crystal_paths: cpath_parts.uniq.reject(&.empty?),
+                crystal_paths: emb_cpath_parts.uniq.reject(&.empty?),
                 target_triple: target_triple,
                 flags: d_flags,
                 release: release,
@@ -2273,7 +2478,7 @@ module Lapis
               )
               emb_res = Lapis::EmbeddedCompiler.build(
                 emb_spec,
-                search_hint: root.to_s,
+                search_hint: emb_hint,
                 on_diagnostic: ->(diag : Lapis::EmbeddedCompiler::Diagnostic) {
                   STDERR.puts(diag.formatted.empty? ? diag.message : diag.formatted) unless diag.severity == "warning"
                   nil

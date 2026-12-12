@@ -52,8 +52,14 @@ if (-not $VcVars) {
 if (-not $VcVars) { throw "Could not find Visual Studio vcvars64.bat" }
 
 # 1. Ensure stdlib_vfs_blob.c is generated and up to date
-if (-not (Test-Path "$RepoRoot\src\compiler\stdlib_vfs_blob.c")) {
-  & $CrystalExe run "$RepoRoot\scripts\pack_stdlib_vfs.cr" -- "$CrystalRepo\src" "$RepoRoot\rsrc\compiler\stdlib_vfs.zip" "$RepoRoot\src\compiler\stdlib_vfs_blob.c"
+if (Test-Path "C:\SolVinCache\tools\llvm-24-wasm\dlls") {
+  $env:PATH = "C:\SolVinCache\tools\llvm-24-wasm\dlls;$env:PATH"
+}
+$VfsBlob = "$RepoRoot\src\compiler\stdlib_vfs_blob.c"
+$VfsZip = "$RepoRoot\rsrc\compiler\stdlib_vfs.zip"
+$NeedVfs = $Force -or (-not (Test-Path $VfsBlob)) -or ((Test-Path $VfsZip) -and ((Get-Item $VfsZip).LastWriteTimeUtc -gt (Get-Item $VfsBlob).LastWriteTimeUtc))
+if ($NeedVfs) {
+  & $CrystalExe run "$RepoRoot\scripts\pack_stdlib_vfs.cr" -- "$CrystalRepo\src" $VfsZip $VfsBlob
   if ($LASTEXITCODE -ne 0) { throw "pack_stdlib_vfs.cr failed" }
 }
 
