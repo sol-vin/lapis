@@ -624,14 +624,19 @@ module Godot
     start_time = ::Time.instant
     target_sec = seconds.to_f64
     timed_out = false
-    while (elapsed = (::Time.instant - start_time).total_seconds) < target_sec
-      if timeout = timeout_sec
-        if elapsed >= timeout
-          timed_out = true
-          break
+    @@awaiting_fiber_count += 1
+    begin
+      while (elapsed = (::Time.instant - start_time).total_seconds) < target_sec
+        if timeout = timeout_sec
+          if elapsed >= timeout
+            timed_out = true
+            break
+          end
         end
+        Fiber.yield
       end
-      Fiber.yield
+    ensure
+      @@awaiting_fiber_count -= 1 if @@awaiting_fiber_count > 0
     end
     timed_out ? AwaitStatus(Nil).timed_out : AwaitStatus(Nil).completed
   end
@@ -740,14 +745,15 @@ module Godot
     await?(span.total_seconds, timeout_sec.to_f64)
   end
 
-  # Spawns a cooperative gameplay fiber with managed exception logging.
+  # Spawns a cooperative gameplay fiber with managed exception logging and automatic per-frame pumping.
   def self.spawn(&block : -> Void) : Fiber
+    @@awaiting_fiber_count += 1
     ::spawn do
-      begin
-        block.call
-      rescue ex
-        Godot.printerr("[LibGodot Fiber Error] #{ex.message}\n#{ex.backtrace.join("\n")}")
-      end
+      block.call
+    rescue ex
+      Godot.printerr("[LibGodot Fiber Error] #{ex.message}\n#{ex.backtrace.join("\n")}")
+    ensure
+      @@awaiting_fiber_count -= 1 if @@awaiting_fiber_count > 0
     end
   end
 
@@ -793,17 +799,22 @@ module Godot
   def self.next_frame(timeout_sec : Float64? = 5.0) : Void
     start_frame = process_frame_count
     start_time = ::Time.instant
-    if start_frame > 0
-      while process_frame_count == start_frame
-        if timeout = timeout_sec
-          if (::Time.instant - start_time).total_seconds >= timeout
-            break
+    @@awaiting_fiber_count += 1
+    begin
+      if start_frame > 0
+        while process_frame_count == start_frame
+          if timeout = timeout_sec
+            if (::Time.instant - start_time).total_seconds >= timeout
+              break
+            end
           end
+          Fiber.yield
         end
+      else
         Fiber.yield
       end
-    else
-      Fiber.yield
+    ensure
+      @@awaiting_fiber_count -= 1 if @@awaiting_fiber_count > 0
     end
   end
 
@@ -812,17 +823,22 @@ module Godot
   def self.physics_frame(timeout_sec : Float64? = 5.0) : Void
     start_frame = physics_frame_count
     start_time = ::Time.instant
-    if start_frame > 0
-      while physics_frame_count == start_frame
-        if timeout = timeout_sec
-          if (::Time.instant - start_time).total_seconds >= timeout
-            break
+    @@awaiting_fiber_count += 1
+    begin
+      if start_frame > 0
+        while physics_frame_count == start_frame
+          if timeout = timeout_sec
+            if (::Time.instant - start_time).total_seconds >= timeout
+              break
+            end
           end
+          Fiber.yield
         end
+      else
         Fiber.yield
       end
-    else
-      Fiber.yield
+    ensure
+      @@awaiting_fiber_count -= 1 if @@awaiting_fiber_count > 0
     end
   end
 

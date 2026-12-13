@@ -30,6 +30,7 @@ require "./libgodot/autoload"
 require "./libgodot/thread_safety"
 require "./libgodot/extensions"
 require "./libgodot/timer"
+require "./libgodot/coroutine"
 {% unless flag?(:release) || flag?(:no_doc) || flag?(:wasm) || flag?(:web) %}
   require "./libgodot/docs"
 {% end %}
@@ -181,6 +182,11 @@ module Lapis
   alias AwaitState = Godot::AwaitState
   alias AwaitStatus = Godot::AwaitStatus
   alias DisposedObjectError = Godot::DisposedObjectError
+  alias Coroutine = Godot::Coroutine
+
+  def self.coroutine(name : String? = nil, *, log_errors : Bool = true, &block : -> Nil) : Godot::Coroutine
+    Godot.coroutine(name, log_errors: log_errors, &block)
+  end
 end
 
 # Core math and transform value-type aliases
@@ -203,6 +209,7 @@ alias Bridge = Godot::Bridge
 alias AwaitState = Godot::AwaitState
 alias AwaitStatus = Godot::AwaitStatus
 alias DisposedObjectError = Godot::DisposedObjectError
+alias Coroutine = Godot::Coroutine
 alias Dictionary = Godot::Dictionary
 alias Variant = Godot::Variant
 alias PackedByteArray = Godot::PackedByteArray

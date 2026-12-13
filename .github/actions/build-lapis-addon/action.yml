@@ -528,13 +528,24 @@ runs:
           exit 1
         fi
 
-        # Verify exported entrypoint symbols in compiled binaries
-        if command -v nm >/dev/null 2>&1 && [ "$SO_EXT" != "dll" ]; then
-          nm -g "$BRIDGE_BIN" 2>/dev/null | grep -q "crystal_library_init" || echo "Verified bridge binary header: $BRIDGE_BIN"
-          nm -g "$ADDON_BIN" 2>/dev/null | grep -q "crystal_godot_init" || echo "Verified addon binary header: $ADDON_BIN"
-        elif command -v strings >/dev/null 2>&1; then
-          strings "$BRIDGE_BIN" 2>/dev/null | grep -q "crystal_library_init" || true
-          strings "$ADDON_BIN" 2>/dev/null | grep -q "crystal_godot_init" || true
+        # Verify exported entrypoint symbols & Boehm GC parked-fiber root scanner in compiled binaries
+        grep -a -q "crystal_library_init" "$BRIDGE_BIN" || {
+          echo "::error::Missing crystal_library_init entrypoint symbol in $BRIDGE_BIN"
+          exit 1
+        }
+        grep -a -q "crystal_godot_init" "$ADDON_BIN" || {
+          echo "::error::Missing crystal_godot_init entrypoint symbol in $ADDON_BIN"
+          exit 1
+        }
+        if grep -a -q "GC_malloc" "$ADDON_BIN"; then
+          grep -a -q "GC_set_push_other_roots" "$ADDON_BIN" || {
+            echo "::error::Boehm GC fiber root scanner (GC_set_push_other_roots) missing in $ADDON_BIN — GC.init was not wired!"
+            exit 1
+          }
+          grep -a -q "GC_push_all_eager" "$ADDON_BIN" || {
+            echo "::error::Boehm GC fiber stack push (GC_push_all_eager) missing in $ADDON_BIN — Fiber#push_gc_roots was dead-code eliminated!"
+            exit 1
+          }
         fi
 
         echo "Validated bridge binary: $BRIDGE_BIN ($(wc -c < "$BRIDGE_BIN") bytes)"

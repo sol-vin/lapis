@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [4.8-stable] - 2026-12-10
 
+### Fixed
+
+#### Parked-Fiber Boehm GC Root Scanning & Crystal `1.22.x` vs. `1.23+` Runtime Bootstrap Parity ([`#12`](https://github.com/sol-vin/lapis/issues/12))
+- **Idempotent Per-Module `GC.init` & Unified `Crystal.lapis_init_runtime` (`src/libgodot/gc_safety.cr`, `src/libgodot/bridge.cr`, `src/compiler/lapis_compiler_lib.cr`)**:
+  - Resolved a severe use-after-free regression introduced in `0.6.50` / `0.7.9` where GDExtension shared libraries (`game.so`/`.dll`/`.dylib`, `plugin.*`, and CI-built addons) compiled with official Crystal `<= 1.22.3` booted via `crystal_godot_init` without invoking `GC.init` (because upstream Crystal `1.23-dev` / `stdlib_vfs` moved `GC.init` inside `Crystal.init_runtime`, whereas Crystal `<= 1.22.3` only invoked `GC.init` inside `Crystal.main`).
+  - Without `GC.init`, `GC.before_collect` (`GC_set_push_other_roots` / `Fiber#push_gc_roots`) and `LibGC.set_start_callback { GC.lock_write }` were never registered (and were dead-code eliminated), causing Boehm GC collections triggered on the host fiber (`_process`, signals, timers) to skip parked `Fiber` `mmap` stacks and prematurely free live stack-local objects.
+  - Made `GC.init` strictly idempotent per shared-library module across all Boehm GC targets (native multi-threaded, `-Dwithout_mt`, Android, and WebAssembly) with self-callback chaining protection and post-init runtime verification (`GC.lapis_initialized?` and `GC.lapis_fiber_roots_active?`, installing a fallback fiber-root scanner if `GC_get_push_other_roots` is ever null).
+  - Added `Crystal.lapis_init_runtime` (invoked from `crystal_godot_init`) to uniformly initialize closed POSIX stdio descriptors (`init_stdio_closed` on Crystal `<= 1.22.x`), `Crystal::Tracing.init`, `GC.init`, and `Crystal.init_runtime` across both Crystal `1.22.x` and `1.23+`, and applied matching idempotent `GC.init` guards to `LapisEmbeddedCompiler` (`run_engine_loop` and `ensure_wasm_runtime!`).
+- **Automatic Native Main-Loop Pumping for Cooperative Fibers (`src/libgodot/bridge.cr`, `src/libgodot/signals/subscription.cr`)**:
+  - Updated `Godot::Bridge.on_main_loop_frame` on native targets to flush `Godot::ThreadSafety.flush_main_thread_queue!` and `Godot.pump_awaiting_fibers_once_per_frame!` (matching WebAssembly parity), and tracked active waiters across `Godot.spawn`, `Godot.await(seconds)` / `Godot.delay`, `Godot.next_frame`, and `Godot.physics_frame` so spawned cooperative fibers never starve when no node manually calls `Fiber.yield` in `_process`.
+
+### Added
+
+#### Frame-Stepped `Godot::Coroutine` (`Lapis::Coroutine`) & Boehm GC Fiber-Root Guardrails
+- **Pooled Frame-Stepped Coroutines (`src/libgodot/coroutine.cr`, `src/lapis.cr`, `docs_src/04_concurrency/01_fibers_and_cooperative_await.yml`)**:
+  - Added `Godot::Coroutine` (aliased as `Lapis::Coroutine` and constructors `Godot.coroutine` / `Lapis.coroutine`) for deterministic per-frame blocking game loops, nested pause/modal menus, cutscenes, and turn-based state machines (`#step(delta)`, `Coroutine.yield_frame`, `Coroutine.yield_frames`, `Coroutine.wait_seconds`, `#cancel!`).
+  - Uses `.bss`-rooted per-thread worker `Fiber` pools (avoiding Windows dynamic `LoadLibrary` TLS GC blind spots, Android Bionic ELF TLS alignment limits, and `ExecutionContext::Parallel` work-stealing of Godot's `main_fiber`) so normal coroutine completion, `#cancel!` stack unwinding (executing nested `ensure` blocks), and unhandled exceptions (routed to `Godot.print_error` and `#error`) return cleanly to `#step` without ever parking Godot's main thread.
+- **Static Binary Analyzer, `lapis doctor`, CI Addon Symbol Gates, & Dual-Compiler Parity Specs**:
+  - Extended `Lapis::Debugger::BinaryAnalyzer#audit_gc_safety` (`lapis analyze`) and `spec/r2_gc_safety_spec.cr` with `has_fiber_root_scanner` and `has_start_callback`, flagging any Boehm-GC Crystal GDExtension binary missing `GC_set_push_other_roots` or `GC_push_all_eager`.
+  - Added a `GDExtension GC & Fiber Roots` diagnostic check (with automatic `lapis doctor autofix` rebuild remediation) in `tools/lapis/src/commands/doctor.cr` to detect stale `0.6.50` / `0.7.9` binaries lacking `GC_set_push_other_roots`.
+  - Hardened `.github/actions/build-lapis-addon/action.yml` and `template-addon/.github/workflows/ci.yml` to fail CI builds if `crystal_library_init`, `crystal_godot_init`, `GC_set_push_other_roots`, or `GC_push_all_eager` are missing from compiled binaries, and wired `spec/coroutine_spec.cr` and cross-platform `spec/r2_gc_safety_spec.cr` into CI (`test.yml` and `release.yml`).
+  - Added `spec/coroutine_spec.cr`, `spec/suites/test_fiber_gc_parked_roots.cr`, and `tools/lapis/spec/gc_fiber_compiler_parity_spec.cr` verifying `Godot::Coroutine` lifecycle/pooling, parked-fiber stack-only heap root retention, and headless Godot execution under both external Crystal (`LAPIS_DISABLE_EMBEDDED_COMPILER=1`) and embedded `liblapis_compiler`.
+
 ### Changed
 
 #### Godot Engine 4.8-stable Official Production Release Upgrade (`v0.7.0`)

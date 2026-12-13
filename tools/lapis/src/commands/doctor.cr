@@ -19,6 +19,36 @@ module Lapis
     module Doctor
       record CheckItem, name : String, status : Symbol, detail : String, tip : String? = nil
 
+      # Fast zero-dependency binary symbol table scan verifying that a compiled Boehm-GC
+      # Crystal GDExtension shared library wires `GC.init` (`GC_set_push_other_roots` + `GC_push_all_eager`).
+      # Catches stale pre-fix binaries (e.g. Lapis 0.6.50 / 0.7.9 external-Crystal builds) with zero false positives.
+      def self.binary_missing_fiber_gc_roots?(bin_path : Path) : Bool
+        return false unless File.exists?(bin_path)
+        bytes = File.read(bin_path).to_slice
+        return false unless bytes_contains?(bytes, "crystal_godot_init")
+        return false unless bytes_contains?(bytes, "GC_malloc")
+        !bytes_contains?(bytes, "GC_set_push_other_roots") || !bytes_contains?(bytes, "GC_push_all_eager")
+      rescue
+        false
+      end
+
+      def self.bytes_contains?(haystack : Bytes, needle : String) : Bool
+        nb = needle.to_slice
+        nlen = nb.size
+        return true if nlen == 0
+        limit = haystack.size - nlen
+        return false if limit < 0
+        first = nb[0]
+        i = 0
+        while i <= limit
+          if haystack[i] == first && haystack[i, nlen] == nb
+            return true
+          end
+          i += 1
+        end
+        false
+      end
+
       def self.print_help
         puts <<-HELP
 \e[35m=== Lapis: Environment & Toolchain Diagnostics ===\e[0m
@@ -633,6 +663,35 @@ HELP
               "#{issues.size} configuration warning(s) in #{curr.basename}",
               fix ? "Manual intervention required for remaining issues" : "Run 'lapis doctor --fix' to automatically resolve configuration gaps."
             )
+          end
+
+          # Verify compiled GDExtension libraries have Boehm GC parked-fiber root scanning wired (Issue #12 guard)
+          gdext_candidates = [
+            curr.join("bin", Core::Env.game_file),
+            curr.join("addons/crystal_integration/bin", Core::Env.game_file),
+            curr.join("bin", Core::Env.plugin_file),
+            curr.join("addons/crystal_integration/bin", Core::Env.plugin_file),
+          ].uniq
+          existing_gdext = gdext_candidates.select { |bin_path| File.exists?(bin_path) }
+          stale_gc_bins = existing_gdext.select { |bin_path| binary_missing_fiber_gc_roots?(bin_path) }
+          if fix && !stale_gc_bins.empty? && File.exists?(curr.join("src/main.cr"))
+            if Commands::Build.run(["game", "-p", curr.to_s, "-F"]) == 0
+              Commands::Sync.run(["-p", curr.to_s]) rescue nil
+              remediations << "Rebuilt project GDExtension binary to restore Boehm GC fiber root scanning (GC_set_push_other_roots)"
+              stale_gc_bins = existing_gdext.select { |bin_path| binary_missing_fiber_gc_roots?(bin_path) }
+            end
+          end
+          if !stale_gc_bins.empty?
+            names = stale_gc_bins.map { |bin_path| bin_path.relative_to(curr).to_s rescue bin_path.basename }.join(", ")
+            items << CheckItem.new(
+              "GDExtension GC & Fiber Roots",
+              :fail,
+              "Missing Boehm GC fiber root scanner (GC_set_push_other_roots) in: #{names}",
+              "Run 'lapis build -F && lapis sync' (or 'lapis doctor autofix') to rebuild against patched gc_safety.cr."
+            )
+            has_critical_failure = true
+          elsif !existing_gdext.empty?
+            items << CheckItem.new("GDExtension GC & Fiber Roots", :pass, "Parked-fiber Boehm GC root scanning verified (#{existing_gdext.size} binary artifact(s))")
           end
         end
 

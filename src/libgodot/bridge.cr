@@ -1025,6 +1025,9 @@ module Godot
         Fiber.yield
       {% elsif flag?(:wasm) %}
         Godot::ThreadSafety.flush_main_thread_queue!
+      {% else %}
+        Godot::ThreadSafety.flush_main_thread_queue!
+        Godot.pump_awaiting_fibers_once_per_frame!
       {% end %}
       drain_deferred_unrefs!(force: true)
       @@frame_prune_counter &+= 1_u32
@@ -2504,7 +2507,7 @@ fun crystal_godot_init(api : Godot::LibBridge::BridgeAPI*) : Void
       api.value.register_gc_functions.call(pointerof(gc_funcs))
     end
   {% end %}
-  Crystal.init_runtime
+  Crystal.lapis_init_runtime
   {% if flag?(:wasm) && flag?(:wasm_side_module) %}
     LibWasmBridge.lapis_wasm_register_dso_roots
   {% end %}

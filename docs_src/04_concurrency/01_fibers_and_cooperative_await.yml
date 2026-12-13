@@ -120,3 +120,42 @@ sections:
       end
       ```
 
+  - id: "topic_04_frame_stepped_coroutines"
+    title: "Frame-Stepped Game Loops & Nested Menus (Godot::Coroutine)"
+    summary: "Deterministic synchronous per-frame stepping without raw Fiber.new termination hangs."
+    content: |
+      When structuring an entire game loop, turn-based battle, cutscene, or nested modal menu as linear blocking code driven once per frame from `_process`, prefer **`Godot::Coroutine`** (`Lapis::Coroutine` / `Godot.coroutine`) over raw `Fiber.new` + `Fiber#resume`.
+
+      #### Why `Godot::Coroutine` Instead of Raw `Fiber.new` + `resume`?
+      - **Safe termination**: When a raw `Fiber.new` resumed directly from `_process` finishes or raises, Crystal's `Fiber#run` invokes `Fiber.suspend` on an empty scheduler queue, permanently parking Godot's main thread. `Godot::Coroutine` pools worker fibers per thread, unwinds stack frames cleanly on exit or `#cancel!`, and returns control directly to `#step`.
+      - **Engine error reporting**: Unhandled exceptions are routed to `Godot.print_error` (visible in the Editor Output & Debugger panels) and stored on `co.error`.
+      - **Nested blocking loops**: Any helper method called inside the coroutine can run its own loop calling `Godot::Coroutine.yield_frame` (`dt = Coroutine.yield_frame`).
+
+      ```crystal
+      node BattleController < Godot::Node do
+        @flow : Godot::Coroutine? = nil
+
+        def _ready : Void
+          @flow = Godot.coroutine("battle-flow") do
+            while battle_active?
+              update_arena
+              dt = Godot::Coroutine.yield_frame
+              run_pause_menu if Input.action_just_pressed?("ui_cancel")
+            end
+          end
+        end
+
+        private def run_pause_menu : Void
+          until resume_selected?
+            render_pause_overlay
+            Godot::Coroutine.yield_frame
+          end
+        end
+
+        def _process(delta : Float64) : Void
+          @flow.try(&.step(delta))
+        end
+      end
+      ```
+
+

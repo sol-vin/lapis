@@ -23,6 +23,8 @@ module Lapis
         getter gc_imports : Array(String)
         getter gc_functions : Array(String)
         getter has_gc_malloc : Bool
+        getter has_fiber_root_scanner : Bool = true
+        getter has_start_callback : Bool = true
         getter static_data_size : UInt64
         getter warnings : Array(String)
 
@@ -33,7 +35,9 @@ module Lapis
           @gc_functions : Array(String),
           @has_gc_malloc : Bool,
           @static_data_size : UInt64,
-          @warnings : Array(String) = [] of String
+          @warnings : Array(String) = [] of String,
+          @has_fiber_root_scanner : Bool = true,
+          @has_start_callback : Bool = true
         )
         end
       end
@@ -183,8 +187,11 @@ module Lapis
 
             # [2] GC & Memory Architecture
             io.puts "[2] Memory & GC Architecture:"
-            io.puts "  âœ“ Boehm GC Symbols: #{@gc.has_gc_malloc ? "Verified (GC_malloc present)" : "None"}"
-            io.puts "  âœ“ Thread Registration: #{@gc.thread_registration_verified ? "Verified (#{@gc.thread_registration_count} xrefs/symbols)" : "Not detected"}"
+            io.puts "  ✓ Boehm GC Symbols: #{@gc.has_gc_malloc ? "Verified (GC_malloc present)" : "None"}"
+            if @gc.has_gc_malloc
+              io.puts "  #{(@gc.has_fiber_root_scanner ? "✓" : "✗")} Fiber Root Scanner: #{@gc.has_fiber_root_scanner ? "Verified (GC_set_push_other_roots + GC_push_all_eager)" : "MISSING (parked fibers unsafe!)"}"
+            end
+            io.puts "  ✓ Thread Registration: #{@gc.thread_registration_verified ? "Verified (#{@gc.thread_registration_count} xrefs/symbols)" : "Not detected"}"
             io.puts "  âœ“ Static Data Size (.data/.bss): %d KB" % (@gc.static_data_size // 1024)
             @gc.warnings.each { |w| io.puts "  âš  [GC Warning] #{w}" }
             io.puts
@@ -290,8 +297,9 @@ module Lapis
         )
       end
 
-      # Audits Boehm GC symbols, imports, and thread registration
+      # Audits Boehm GC symbols, imports, fiber root scanning hooks, and thread registration
       def audit_gc_safety : GCSafetyReport
+        exports = @client.exports
         symbols = @client.symbols
         imports = @client.imports
         functions = @client.functions
@@ -301,9 +309,20 @@ module Lapis
         gc_imps = imports.select { |i| i.name.includes?("GC_") }
         gc_funcs = functions.select { |f| f.name.includes?("GC_") }
 
-        has_malloc = gc_syms.any? { |s| s.name.includes?("GC_malloc") } ||
-                     gc_imps.any? { |i| i.name.includes?("GC_malloc") } ||
-                     gc_funcs.any? { |f| f.name.includes?("GC_malloc") }
+        all_gc_names = gc_syms.map(&.name) + gc_imps.map(&.name) + gc_funcs.map(&.name)
+
+        has_malloc = all_gc_names.any?(&.includes?("GC_malloc"))
+        has_push_other_roots = all_gc_names.any?(&.includes?("GC_set_push_other_roots"))
+        has_push_all_eager = all_gc_names.any?(&.includes?("GC_push_all_eager"))
+        has_fiber_scanner = !has_malloc || (has_push_other_roots && has_push_all_eager)
+        has_start_cb = !has_malloc || all_gc_names.any?(&.includes?("GC_set_start_callback"))
+
+        is_crystal_gdext = exports.any? { |e| e.name.lstrip('_').includes?("crystal_godot_init") } ||
+                           symbols.any? { |s| s.name.lstrip('_').includes?("crystal_godot_init") }
+
+        if has_malloc && is_crystal_gdext && !has_fiber_scanner
+          warnings << "Boehm GC fiber root scanner (GC_set_push_other_roots / GC_push_all_eager) missing from Crystal GDExtension binary — GC.init was not wired, risking parked-fiber use-after-free!"
+        end
 
         # Check for thread registration
         thread_reg_syms = symbols.select { |s| s.name.includes?("GC_register_my_thread") }
@@ -326,7 +345,9 @@ module Lapis
           gc_functions: gc_funcs.map(&.name),
           has_gc_malloc: has_malloc,
           static_data_size: static_size,
-          warnings: warnings
+          warnings: warnings,
+          has_fiber_root_scanner: has_fiber_scanner,
+          has_start_callback: has_start_cb
         )
       end
 

@@ -43,6 +43,11 @@ module Lapis
       #       <td><code>.topic_03_await_status_and_predicates</code></td>
       #       <td>Handling timeouts cleanly using AwaitStatus, exception-raising await!, and nilable/boolean await?.</td>
       #     </tr>
+      #     <tr>
+      #       <td><strong>Frame-Stepped Game Loops & Nested Menus (Godot::Coroutine)</strong></td>
+      #       <td><code>.topic_04_frame_stepped_coroutines</code></td>
+      #       <td>Deterministic synchronous per-frame stepping without raw Fiber.new termination hangs.</td>
+      #     </tr>
       #   </tbody>
       # </table>
       #
@@ -161,6 +166,16 @@ module Lapis
         # ```
         #
         def self.topic_03_await_status_and_predicates : Nil; end
+
+        # **Frame-Stepped Game Loops & Nested Menus (Godot::Coroutine)**: Deterministic synchronous per-frame stepping without raw Fiber.new termination hangs.
+        #
+        # When structuring an entire game loop, turn-based battle, cutscene, or nested modal menu as linear blocking code driven once per frame from `_process`, prefer **`Godot::Coroutine`** (`Lapis::Coroutine` / `Godot.coroutine`) over raw `Fiber.new` + `Fiber#resume`.
+        #
+        # - **Safe termination**: Pooled worker fibers unwind stack frames cleanly on exit or `#cancel!` and resume `#step` directly without parking Godot's main thread.
+        # - **Engine error reporting**: Unhandled exceptions route to `Godot.print_error` and `co.error`.
+        # - **Nested blocking loops**: Helper methods called inside the coroutine can run their own loops calling `Godot::Coroutine.yield_frame`.
+        #
+        def self.topic_04_frame_stepped_coroutines : Nil; end
       end
     end
   end

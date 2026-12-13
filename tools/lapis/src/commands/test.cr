@@ -461,6 +461,7 @@ HELP
               # Phase 1d: Debugger & Crash Handler Specifications
               debugger_specs = [
                 "spec/crash_handler_spec.cr",
+                "spec/r2_gc_safety_spec.cr",
                 "spec/radare_driver_spec.cr",
                 "spec/decompiler_spec.cr",
                 "spec/gdextension_inspector_spec.cr",

@@ -525,29 +525,42 @@ class Thread
   end
 end
 
-{% if !flag?(:win32) && !flag?(:wasm) && !flag?(:wasm32) && !flag?(:gc_none) && !flag?(:interpreted) %}
+{% if !flag?(:gc_none) && !flag?(:interpreted) %}
   module GC
-    @@lapis_compiler_prev_start_cb : Void* = Pointer(Void).null
+    @@lapis_compiler_gc_initialized : Bool = false
+    {% if !flag?(:win32) && !flag?(:wasm) && !flag?(:wasm32) %}
+      @@lapis_compiler_prev_start_cb : Void* = Pointer(Void).null
+      @@lapis_compiler_own_start_cb : Void* = Pointer(Void).null
+    {% end %}
 
-    # Preserve/chain host LibGC.set_start_callback when sharing libgc.so.1 / libgc.dylib
+    # Idempotent per-module Boehm GC bootstrap across Crystal <= 1.22.x and >= 1.23;
+    # preserves/chains host LibGC.set_start_callback when sharing libgc.so.1 / libgc.dylib.
     def self.init : Nil
-      prev_cb = LibGC.get_start_callback
-      previous_def
-      prev_ptr = prev_cb.is_a?(Proc) ? prev_cb.pointer : prev_cb
-      if !prev_ptr.null?
-        @@lapis_compiler_prev_start_cb = prev_ptr
-        LibGC.set_start_callback -> : Nil do
-          {% unless flag?(:without_mt) %}
-            GC.lock_write
-          {% end %}
-          cb_ptr = @@lapis_compiler_prev_start_cb
-          Proc(Nil).new(cb_ptr, Pointer(Void).null).call unless cb_ptr.null?
-          nil
+      return if @@lapis_compiler_gc_initialized
+      @@lapis_compiler_gc_initialized = true
+      {% if !flag?(:win32) && !flag?(:wasm) && !flag?(:wasm32) %}
+        prev_cb = LibGC.get_start_callback
+        previous_def
+        prev_ptr = prev_cb.is_a?(Proc) ? prev_cb.pointer : prev_cb
+        if !prev_ptr.null? && prev_ptr != @@lapis_compiler_own_start_cb
+          @@lapis_compiler_prev_start_cb = prev_ptr
+          LibGC.set_start_callback -> : Nil do
+            {% unless flag?(:without_mt) %}
+              GC.lock_write
+            {% end %}
+            cb_ptr = @@lapis_compiler_prev_start_cb
+            Proc(Nil).new(cb_ptr, Pointer(Void).null).call unless cb_ptr.null?
+            nil
+          end
+          cur_cb = LibGC.get_start_callback
+          @@lapis_compiler_own_start_cb = cur_cb.is_a?(Proc) ? cur_cb.pointer : cur_cb
         end
-      end
+      {% else %}
+        previous_def
+      {% end %}
     end
 
-    {% unless flag?(:without_mt) %}
+    {% if !flag?(:win32) && !flag?(:wasm) && !flag?(:wasm32) && !flag?(:without_mt) %}
       def self.set_stackbottom(thread_handle : Void*, stack_bottom : Void*)
         cur = Thread.current?
         if cur && cur.gc_thread_handler == thread_handle
@@ -1446,6 +1459,9 @@ module LapisEmbeddedCompiler
   end
 
   def self.run_engine_loop : Nil
+    {% unless flag?(:gc_none) || flag?(:interpreted) %}
+      GC.init
+    {% end %}
     Crystal.init_runtime
     dummy = "lapis_compiler".to_unsafe
     argv = pointerof(dummy)
@@ -1488,6 +1504,9 @@ end
 
     def self.ensure_wasm_runtime! : Nil
       return if @@wasm_runtime_initialized
+      {% unless flag?(:gc_none) || flag?(:interpreted) %}
+        GC.init
+      {% end %}
       Crystal.init_runtime
       dummy = "lapis_compiler".to_unsafe
       argv = pointerof(dummy)

@@ -362,6 +362,12 @@ jobs:
             mkdir -p "addons/${ADDON_NAME}/bin"
             crystal build src/main.cr -o "addons/${ADDON_NAME}/bin/game.${SO_EXT}" --link-flags "${LINK_FLAG}" -Dlibgodot_addon
           fi
+          if [ -f "addons/${ADDON_NAME}/bin/game.${SO_EXT}" ] && grep -a -q "GC_malloc" "addons/${ADDON_NAME}/bin/game.${SO_EXT}"; then
+            if ! grep -a -q "GC_set_push_other_roots" "addons/${ADDON_NAME}/bin/game.${SO_EXT}" || ! grep -a -q "GC_push_all_eager" "addons/${ADDON_NAME}/bin/game.${SO_EXT}"; then
+              echo "::error::Addon binary addons/${ADDON_NAME}/bin/game.${SO_EXT} imports Boehm GC without parked-fiber root scanner symbols (Issue #12)"
+              exit 1
+            fi
+          fi
 
       - name: Build Addon Project (Windows)
         if: runner.os == 'Windows'
@@ -381,6 +387,13 @@ jobs:
             New-Item -ItemType Directory -Path "addons/$addonName/bin" -Force | Out-Null
             crystal build src/main.cr -o "addons/$addonName/bin/game.dll" --link-flags "/DLL /ENTRY:_DllMainCRTStartup /EXPORT:crystal_godot_init" -Dlibgodot_addon
             if (Test-Path "bin/lapis.exe") { ./bin/lapis.exe deps -t "addons/$addonName/bin" }
+          }
+          if (Test-Path "addons/$addonName/bin/game.dll") {
+            $rawDll = [System.Text.Encoding]::GetEncoding(28591).GetString([System.IO.File]::ReadAllBytes((Resolve-Path "addons/$addonName/bin/game.dll").Path))
+            if ($rawDll.Contains("GC_malloc") -and (-not $rawDll.Contains("GC_set_push_other_roots") -or -not $rawDll.Contains("GC_push_all_eager"))) {
+              Write-Error "Addon binary addons/$addonName/bin/game.dll imports Boehm GC without parked-fiber root scanner symbols (Issue #12)"
+              exit 1
+            }
           }
 
       - name: Run Godot Headless Smoke Test (Linux & macOS)

@@ -23,7 +23,7 @@ describe "Lapis::Test::Registry Test Suites" do
       "Autoload", "SignalPiping", "Nodes2DMultiFrame", "Nodes3DMultiFrame", "ControlMultiFrame",
       "RayCastMultiFrame", "AnimationMultiFrame", "ParticlesAndAudioMultiFrame", "TileMapMultiFrame", "RigidBodyMultiFrame",
       "ColorSpaces", "ObjectCasting", "ResourcePreload", "Timers", "SubclassInheritance",
-      "AwaitStatus"
+      "AwaitStatus", "FiberGCParkedRoots"
     ]
 
     expected_categories.each do |cat|

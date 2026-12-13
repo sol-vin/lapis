@@ -34,29 +34,123 @@ class Thread
   end
 end
 
-{% if !flag?(:wasm) && !flag?(:wasm32) && !flag?(:without_mt) && !flag?(:gc_none) && !flag?(:interpreted) %}
+{% if flag?(:gc_none) || flag?(:interpreted) %}
   module GC
-    @@lapis_prev_start_cb : Void* = Pointer(Void).null
+    def self.lapis_initialized? : Bool
+      true
+    end
 
+    def self.lapis_fiber_roots_active? : Bool
+      true
+    end
+  end
+{% else %}
+  module GC
+    @@lapis_gc_initialized : Bool = false
+    @@lapis_fiber_roots_active : Bool = false
+    {% if !flag?(:wasm) && !flag?(:wasm32) && !flag?(:without_mt) %}
+      @@lapis_prev_start_cb : Void* = Pointer(Void).null
+      @@lapis_own_start_cb : Void* = Pointer(Void).null
+    {% end %}
+
+    def self.lapis_initialized? : Bool
+      @@lapis_gc_initialized
+    end
+
+    def self.lapis_fiber_roots_active? : Bool
+      @@lapis_fiber_roots_active
+    end
+
+    # Strictly idempotent per-module Boehm GC bootstrap across both Crystal <= 1.22.x
+    # (where `Crystal.init_runtime` omits `GC.init`) and Crystal >= 1.23 (`stdlib_vfs`,
+    # where `Crystal.init_runtime` calls `GC.init` internally).
+    #
     # Crystal 1.22+ sets `LibGC.set_start_callback { GC.lock_write }` without chaining
     # any previous callback. When multiple GDExtension shared libraries (.dll/.so/.dylib)
     # share one Boehm GC instance, unchained `set_start_callback` leaves earlier modules'
     # RWLocks unlocked when `GC.before_collect` calls `GC.unlock_write`.
     def self.init : Nil
-      prev_cb = LibGC.get_start_callback
-      previous_def
-      prev_ptr = prev_cb.is_a?(Proc) ? prev_cb.pointer : prev_cb
-      if !prev_ptr.null?
-        @@lapis_prev_start_cb = prev_ptr
-        LibGC.set_start_callback -> : Nil do
-          GC.lock_write
-          cb_ptr = @@lapis_prev_start_cb
-          Proc(Nil).new(cb_ptr, Pointer(Void).null).call unless cb_ptr.null?
-          nil
+      return if @@lapis_gc_initialized
+      @@lapis_gc_initialized = true
+
+      {% if !flag?(:wasm) && !flag?(:wasm32) && !flag?(:without_mt) %}
+        prev_cb = LibGC.get_start_callback
+        previous_def
+        prev_ptr = prev_cb.is_a?(Proc) ? prev_cb.pointer : prev_cb
+        if !prev_ptr.null? && prev_ptr != @@lapis_own_start_cb
+          @@lapis_prev_start_cb = prev_ptr
+          LibGC.set_start_callback -> : Nil do
+            GC.lock_write
+            cb_ptr = @@lapis_prev_start_cb
+            Proc(Nil).new(cb_ptr, Pointer(Void).null).call unless cb_ptr.null?
+            nil
+          end
+          cur_cb = LibGC.get_start_callback
+          @@lapis_own_start_cb = cur_cb.is_a?(Proc) ? cur_cb.pointer : cur_cb
         end
+      {% else %}
+        previous_def
+      {% end %}
+
+      # Verify parked-fiber root scanner (`GC_set_push_other_roots`) is registered;
+      # install fallback scanner if any future upstream stdlib refactors `GC.init`.
+      cur_roots = LibGC.get_push_other_roots
+      roots_ptr = cur_roots.is_a?(Proc) ? cur_roots.pointer : cur_roots
+      @@lapis_fiber_roots_active = !roots_ptr.null?
+      if !@@lapis_fiber_roots_active
+        GC.before_collect do
+          Fiber.unsafe_each do |fiber|
+            fiber.push_gc_roots unless fiber.running?
+          end
+          {% unless flag?(:without_mt) %}
+            Thread.unsafe_each do |thread|
+              if fiber = thread.current_fiber?
+                GC.set_stackbottom(thread.gc_thread_handler, fiber.@stack.bottom)
+              end
+            end
+          {% end %}
+          GC.unlock_write
+        end
+        cur_roots2 = LibGC.get_push_other_roots
+        roots_ptr2 = cur_roots2.is_a?(Proc) ? cur_roots2.pointer : cur_roots2
+        @@lapis_fiber_roots_active = !roots_ptr2.null?
       end
     end
+  end
+{% end %}
 
+module Crystal
+  @@lapis_runtime_initialized : Bool = false
+
+  def self.lapis_runtime_initialized? : Bool
+    @@lapis_runtime_initialized
+  end
+
+  # Unified shared-library runtime bootstrap compatible with both Crystal <= 1.22.x
+  # (where `Crystal.init_runtime` omits `init_stdio_closed`, `Tracing.init`, and `GC.init`)
+  # and Crystal >= 1.23 (`stdlib_vfs`, where `Crystal.init_runtime` invokes them internally).
+  def self.lapis_init_runtime : Nil
+    return if @@lapis_runtime_initialized
+    @@lapis_runtime_initialized = true
+    {% begin %}
+      {% unless flag?(:interpreted) %}
+        {% if !@type.has_method?(:init_stdio) && @type.has_method?(:init_stdio_closed) && !flag?(:win32) %}
+          init_stdio_closed
+        {% end %}
+        {% if !@type.has_method?(:init_stdio) && flag?(:tracing) %}
+          Crystal::Tracing.init
+        {% end %}
+        {% unless flag?(:gc_none) %}
+          GC.init
+        {% end %}
+      {% end %}
+    {% end %}
+    init_runtime
+  end
+end
+
+{% if !flag?(:wasm) && !flag?(:wasm32) && !flag?(:without_mt) && !flag?(:gc_none) && !flag?(:interpreted) %}
+  module GC
     # Prevent idle GDExtension addon modules (whose main-thread `current_fiber` stays on
     # `main_fiber`) from overwriting `stackbottom` when another module has switched that
     # OS thread onto a child Fiber stack.
