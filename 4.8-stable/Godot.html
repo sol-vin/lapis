@@ -427,6 +427,11 @@ node <span class="t">Player</span> <span class="o">&lt;</span> <span class="t">C
     <br/>
   
     
+      libgodot/coroutine.cr
+    
+    <br/>
+  
+    
       libgodot/debugger/agent.cr
     
     <br/>
@@ -926,7 +931,7 @@ cleanup_proc <span class="o">=</span> <span class="o">-&gt;</span> <span class="
       
     
       <dt class="entry-const" id="VERSION">
-        <strong>VERSION</strong> = <code><span class="s">&quot;0.7.9&quot;</span></code>
+        <strong>VERSION</strong> = <code><span class="s">&quot;0.7.10&quot;</span></code>
       </dt>
       
     
@@ -1234,6 +1239,13 @@ cleanup_proc <span class="o">=</span> <span class="o">-&gt;</span> <span class="
         <a href="#configure_channel%28name%3AString%2Cstatus%3AString%3D%22active%22%2Cmin_level%3ALogLevel%7CNil%3Dnil%2C%26block%3ALogChannel-%3E%29%3ALogChannel-class-method" class="signature"><strong>.configure_channel</strong>(name : String, status : String = <span class="s">&quot;active&quot;</span>, min_level : LogLevel | Nil = <span class="n">nil</span>, &block : LogChannel -> ) : LogChannel</a>
         
           <div class="summary"><p>Configure a user-defined log channel with status, level, and filters</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#coroutine%28name%3AString%7CNil%3Dnil%2C%2A%2Clog_errors%3ABool%3Dtrue%2C%26block%3A-%3ENil%29%3ACoroutine-class-method" class="signature"><strong>.coroutine</strong>(name : String | Nil = <span class="n">nil</span>, *, log_errors : Bool = <span class="n">true</span>, &block :  -> Nil) : Coroutine</a>
+        
+          <div class="summary"><p>Creates a frame-stepped <code><a href="Godot/Coroutine.html">Godot::Coroutine</a></code> ready to be driven via <code>#step(delta)</code>.</p></div>
         
       </li>
     
@@ -1836,7 +1848,7 @@ cleanup_proc <span class="o">=</span> <span class="o">-&gt;</span> <span class="
       <li class="entry-summary">
         <a href="#spawn%28%26block%3A-%3EVoid%29%3AFiber-class-method" class="signature"><strong>.spawn</strong>(&block :  -> Void) : Fiber</a>
         
-          <div class="summary"><p>Spawns a cooperative gameplay fiber with managed exception logging.</p></div>
+          <div class="summary"><p>Spawns a cooperative gameplay fiber with managed exception logging and automatic per-frame pumping.</p></div>
         
       </li>
     
@@ -2859,6 +2871,25 @@ Marks emitter subscriptions as freed and optionally yields on the Main Thread so
         <div class="doc">
           
           <p>Configure a user-defined log channel with status, level, and filters</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="coroutine(name:String|Nil=nil,*,log_errors:Bool=true,&amp;block:-&gt;Nil):Coroutine-class-method">
+      <div class="signature">
+        
+        def self.<strong>coroutine</strong>(name : <a href="String.html">String</a> | <a href="Nil.html">Nil</a> = <span class="n">nil</span>, *, log_errors : Bool = <span class="n">true</span>, &block :  -> <a href="Nil.html">Nil</a>) : <a href="Godot/Coroutine.html">Coroutine</a>
+
+        <a class="method-permalink" href="#coroutine%28name%3AString%7CNil%3Dnil%2C%2A%2Clog_errors%3ABool%3Dtrue%2C%26block%3A-%3ENil%29%3ACoroutine-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Creates a frame-stepped <code><a href="Godot/Coroutine.html">Godot::Coroutine</a></code> ready to be driven via <code>#step(delta)</code>.</p>
         </div>
       
       <br/>
@@ -4535,7 +4566,7 @@ Includes an optional timeout (default: 5.0s) to prevent deadlock if physics fram
       
         <div class="doc">
           
-          <p>Spawns a cooperative gameplay fiber with managed exception logging.</p>
+          <p>Spawns a cooperative gameplay fiber with managed exception logging and automatic per-frame pumping.</p>
         </div>
       
       <br/>

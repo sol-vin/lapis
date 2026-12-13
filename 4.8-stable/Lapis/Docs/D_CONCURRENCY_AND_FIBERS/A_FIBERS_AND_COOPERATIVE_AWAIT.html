@@ -120,6 +120,11 @@ cooperative yielding, and avoiding the top-level sleep deadlock trap.</p>
       <td><code>.topic_03_await_status_and_predicates</code></td>
       <td>Handling timeouts cleanly using AwaitStatus, exception-raising await!, and nilable/boolean await?.</td>
     </tr>
+    <tr>
+      <td><strong>Frame-Stepped Game Loops & Nested Menus (Godot::Coroutine)</strong></td>
+      <td><code>.topic_04_frame_stepped_coroutines</code></td>
+      <td>Deterministic synchronous per-frame stepping without raw Fiber.new termination hangs.</td>
+    </tr>
   </tbody>
 </table>
 <h3><a id="related-guides-source-references" class="anchor" href="#related-guides-source-references">
@@ -204,6 +209,13 @@ cooperative yielding, and avoiding the top-level sleep deadlock trap.</p>
         <a href="#topic_03_await_status_and_predicates%3ANil-class-method" class="signature"><strong>.topic_03_await_status_and_predicates</strong> : Nil</a>
         
           <div class="summary"><p><strong>AwaitStatus, Bang (!), and Predicate (?) Await Paradigms</strong>: Handling timeouts cleanly using AwaitStatus, exception-raising await!, and nilable/boolean await?.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#topic_04_frame_stepped_coroutines%3ANil-class-method" class="signature"><strong>.topic_04_frame_stepped_coroutines</strong> : Nil</a>
+        
+          <div class="summary"><p><strong>Frame-Stepped Game Loops &amp; Nested Menus (Godot::Coroutine)</strong>: Deterministic synchronous per-frame stepping without raw Fiber.new termination hangs.</p></div>
         
       </li>
     
@@ -398,6 +410,60 @@ score, bonus <span class="o">=</span> node.level_scored.await!(timeout_sec: <spa
   enemy.stagger!
 <span class="k">else</span>
   player.take_damage(<span class="n">50</span>)
+<span class="k">end</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="topic_04_frame_stepped_coroutines:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>topic_04_frame_stepped_coroutines</strong> : <a href="../../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#topic_04_frame_stepped_coroutines%3ANil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p><strong>Frame-Stepped Game Loops &amp; Nested Menus (Godot::Coroutine)</strong>: Deterministic synchronous per-frame stepping without raw Fiber.new termination hangs.</p>
+<p>When structuring an entire game loop, turn-based battle, cutscene, or nested modal menu as linear blocking code driven once per frame from <code>_process</code>, prefer <strong><code><a href="../../../Godot/Coroutine.html">Godot::Coroutine</a></code></strong> (<code><a href="../../../Lapis/Coroutine.html">Lapis::Coroutine</a></code> / <code><a href="../../../Godot.html#coroutine%28name%3AString%7CNil%3Dnil%2C%2A%2Clog_errors%3ABool%3Dtrue%2C%26block%3A-%3ENil%29%3ACoroutine-class-method">Godot.coroutine</a></code>) over raw <code>Fiber.new</code> + <code>Fiber#resume</code>.</p>
+<h4><a id="why-godotcoroutine-instead-of-raw-fiber.new-resume" class="anchor" href="#why-godotcoroutine-instead-of-raw-fiber.new-resume">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Why <code><a href="../../../Godot/Coroutine.html">Godot::Coroutine</a></code> Instead of Raw <code>Fiber.new</code> + <code>resume</code>?</h4>
+<ul>
+<li><strong>Safe termination</strong>: When a raw <code>Fiber.new</code> resumed directly from <code>_process</code> finishes or raises, Crystal's <code>Fiber#run</code> invokes <code>Fiber.suspend</code> on an empty scheduler queue, permanently parking Godot's main thread. <code><a href="../../../Godot/Coroutine.html">Godot::Coroutine</a></code> pools worker fibers per thread, unwinds stack frames cleanly on exit or <code>#cancel!</code>, and returns control directly to <code>#step</code>.</li>
+<li><strong>Engine error reporting</strong>: Unhandled exceptions are routed to <code><a href="../../../Godot.html#print_error%28msg%3AString%2Cfunc%3AString%3D%22%22%2Cfile%3AString%3D__FILE__%2Cline%3AInt32%3D__LINE__%29-class-method">Godot.print_error</a></code> (visible in the Editor Output &amp; Debugger panels) and stored on <code>co.error</code>.</li>
+<li><strong>Nested blocking loops</strong>: Any helper method called inside the coroutine can run its own loop calling <code><a href="../../../Godot/Coroutine.html#yield_frame%3AFloat64-class-method">Godot::Coroutine.yield_frame</a></code> (<code>dt = Coroutine.yield_frame</code>).</li>
+</ul>
+<pre><code class="language-crystal">node <span class="t">BattleController</span> <span class="o">&lt;</span> <span class="t">Godot</span><span class="t">::</span><span class="t">Node</span> <span class="k">do</span>
+  @flow : <span class="t">Godot</span><span class="t">::</span><span class="t">Coroutine</span>? <span class="o">=</span> <span class="n">nil</span>
+
+  <span class="k">def</span> <span class="m">_ready</span> : <span class="t">Void</span>
+    @flow <span class="o">=</span> <span class="t">Godot</span>.coroutine(<span class="s">&quot;battle-flow&quot;</span>) <span class="k">do</span>
+      <span class="k">while</span> battle_active?
+        update_arena
+        dt <span class="o">=</span> <span class="t">Godot</span><span class="t">::</span><span class="t">Coroutine</span>.yield_frame
+        run_pause_menu <span class="k">if</span> <span class="t">Input</span>.action_just_pressed?(<span class="s">&quot;ui_cancel&quot;</span>)
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+
+  <span class="k">private</span> <span class="k">def</span> <span class="m">run_pause_menu</span> : <span class="t">Void</span>
+    <span class="k">until</span> resume_selected?
+      render_pause_overlay
+      <span class="t">Godot</span><span class="t">::</span><span class="t">Coroutine</span>.yield_frame
+    <span class="k">end</span>
+  <span class="k">end</span>
+
+  <span class="k">def</span> <span class="m">_process</span>(delta : <span class="t">Float64</span>) : <span class="t">Void</span>
+    @flow.try(<span class="o">&amp;</span>.step(delta))
+  <span class="k">end</span>
 <span class="k">end</span></code></pre>
         </div>
       

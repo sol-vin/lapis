@@ -96,7 +96,12 @@
   </h2>
   
     
-      libgodot/gc_safety.cr
+      libgodot/gc_safety.cr:37
+    
+    <br/>
+  
+    
+      libgodot/gc_safety.cr:152
     
     <br/>
   
@@ -121,7 +126,17 @@
       <li class="entry-summary">
         <a href="#init%3ANil-class-method" class="signature"><strong>.init</strong> : Nil</a>
         
-          <div class="summary"><p>Crystal 1.22+ sets <code>LibGC.set_start_callback { GC.lock_write }</code> without chaining any previous callback.</p></div>
+          <div class="summary"><p>Strictly idempotent per-module Boehm GC bootstrap across both Crystal &lt;= 1.22.x (where <code>Crystal.init_runtime</code> omits <code><a href="GC.html#init%3ANil-class-method">GC.init</a></code>) and Crystal &gt;= 1.23 (<code>stdlib_vfs</code>, where <code>Crystal.init_runtime</code> calls <code><a href="GC.html#init%3ANil-class-method">GC.init</a></code> internally).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#lapis_fiber_roots_active%3F%3ABool-class-method" class="signature"><strong>.lapis_fiber_roots_active?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#lapis_initialized%3F%3ABool-class-method" class="signature"><strong>.lapis_initialized?</strong> : Bool</a>
         
       </li>
     
@@ -166,11 +181,42 @@
       
         <div class="doc">
           
-          <p>Crystal 1.22+ sets <code>LibGC.set_start_callback { GC.lock_write }</code> without chaining
+          <p>Strictly idempotent per-module Boehm GC bootstrap across both Crystal &lt;= 1.22.x
+(where <code>Crystal.init_runtime</code> omits <code><a href="GC.html#init%3ANil-class-method">GC.init</a></code>) and Crystal &gt;= 1.23 (<code>stdlib_vfs</code>,
+where <code>Crystal.init_runtime</code> calls <code><a href="GC.html#init%3ANil-class-method">GC.init</a></code> internally).</p>
+<p>Crystal 1.22+ sets <code>LibGC.set_start_callback { GC.lock_write }</code> without chaining
 any previous callback. When multiple GDExtension shared libraries (.dll/.so/.dylib)
 share one Boehm GC instance, unchained <code>set_start_callback</code> leaves earlier modules'
 RWLocks unlocked when <code>GC.before_collect</code> calls <code>GC.unlock_write</code>.</p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="lapis_fiber_roots_active?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>lapis_fiber_roots_active?</strong> : Bool
+
+        <a class="method-permalink" href="#lapis_fiber_roots_active%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="lapis_initialized?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>lapis_initialized?</strong> : Bool
+
+        <a class="method-permalink" href="#lapis_initialized%3F%3ABool-class-method">#</a>
+      </div>
       
       <br/>
       <div>
