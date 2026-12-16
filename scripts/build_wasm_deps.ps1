@@ -49,7 +49,7 @@ if (-not (Test-Path (Join-Path $bdwgcBuild "libgc.a"))) {
     -Denable_emscripten_asyncify=OFF `
     -Denable_mmap=OFF `
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON `
-    "-DCMAKE_C_FLAGS=-fPIC -fwasm-exceptions -DPLATFORM_GETMEM -DNO_CLOCK"
+    "-DCMAKE_C_FLAGS=-fPIC -fwasm-exceptions -DPLATFORM_GETMEM -DALWAYS_SMALL_CLEAR_STACK -DNO_CLOCK"
   if ($LASTEXITCODE -ne 0) { throw "bdwgc configure failed" }
   cmake --build $bdwgcBuild --config Release --target gc -j 8
   if ($LASTEXITCODE -ne 0) { throw "bdwgc build failed" }

@@ -31,7 +31,7 @@ emcmake cmake -S "${WORK_DIR}/src/bdwgc" -B "${WORK_DIR}/build/bdwgc-nothreads" 
   -Denable_emscripten_asyncify=OFF \
   -Denable_mmap=OFF \
   -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
-  -DCMAKE_C_FLAGS="-fPIC -fwasm-exceptions -DPLATFORM_GETMEM -DNO_CLOCK"
+  -DCMAKE_C_FLAGS="-fPIC -fwasm-exceptions -DPLATFORM_GETMEM -DALWAYS_SMALL_CLEAR_STACK -DNO_CLOCK"
 cmake --build "${WORK_DIR}/build/bdwgc-nothreads" --target gc -j "$(nproc 2>/dev/null || echo 4)"
 cp "${WORK_DIR}/build/bdwgc-nothreads/libgc.a" "${OUT_NOTHREADS}/libgc.a"
 
