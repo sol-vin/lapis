@@ -622,6 +622,9 @@ inline void bridge_notify_postinitialize(GDExtensionObjectPtr obj) {
     }
 }
 
+inline bool bridge_is_object_refcounted(GDExtensionObjectPtr obj);
+inline void refcounted_init_ref(void *obj);
+
 inline GDExtensionObjectPtr bridge_classdb_construct_object(const char *class_name) {
     if (!gd_classdb_construct_object || !class_name) return nullptr;
     if (!ensure_persistent_class_registered(class_name)) return nullptr;
@@ -629,6 +632,9 @@ inline GDExtensionObjectPtr bridge_classdb_construct_object(const char *class_na
     GDExtensionObjectPtr obj = gd_classdb_construct_object(sn);
     free_string_name(sn);
     if (obj) {
+        if (!gd_using_construct_object3 && bridge_is_object_refcounted(obj)) {
+            refcounted_init_ref(obj);
+        }
         bridge_notify_postinitialize(obj);
     }
     return obj;

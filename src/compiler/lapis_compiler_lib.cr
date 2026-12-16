@@ -1099,7 +1099,9 @@ module LapisEmbeddedCompiler
           "--export=__wasm_call_ctors",
         ])
         lld_argv << "--export=_emscripten_tls_init" if is_threads
-        lld_argv << "--strip-debug" if req.release && !req.debug
+        # Preserve WASM name section on single-threaded builds so Binaryen wasm-opt
+        # --asyncify-onlylist / --asyncify-removelist match symbols before stripping.
+        lld_argv << "--strip-debug" if is_threads && req.release && !req.debug
         lld_argv.concat([
           "--export-if-defined=__start_em_asm",
           "--export-if-defined=__stop_em_asm",
@@ -1416,6 +1418,12 @@ module LapisEmbeddedCompiler
                    end
 
       compiler.compile(source, target_out)
+      if req.emit_obj_only
+        expected_out = File.expand_path(req.output)
+        if !File.file?(expected_out) && File.file?(target_out)
+          File.rename(target_out, expected_out)
+        end
+      end
 
       compiler.warnings.infos.each do |warn_msg|
         emit_plain_error(warn_msg, req.entry, 1, "warning")

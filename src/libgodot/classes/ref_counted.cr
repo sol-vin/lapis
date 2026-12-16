@@ -99,6 +99,9 @@ module Godot
           _ensure_no_order_finalizer!
         elsif RefCountedTLS.constructed_ptr == @pointer
           RefCountedTLS.constructed_ptr = Pointer(Void).null
+          if _needs_eager_ref_init? && _raw_get_reference_count == 0
+            _raw_init_ref
+          end
           @_ref_initialized = true
           @_owned_refs = 1
           _ensure_no_order_finalizer!
@@ -232,6 +235,12 @@ module Godot
       mb = RefCountedTLS.mb_ref_init_ref
       return false if mb.null?
       godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
+    end
+
+    protected def _raw_get_reference_count : Int64
+      mb = RefCountedTLS.mb_ref_get_reference_count
+      return -1_i64 if mb.null?
+      godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
 
     # Returns true for RefCounted subclasses whose raw ClassDB construction should

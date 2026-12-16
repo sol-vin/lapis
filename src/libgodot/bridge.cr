@@ -1022,12 +1022,16 @@ module Godot
       {% if flag?(:wasm) && !flag?(:no_wasm_fibers) %}
         Crystal::EventLoop.current.run(blocking: false) rescue nil
         Godot::ThreadSafety.flush_main_thread_queue!
+        Godot.pump_awaiting_fibers_once_per_frame!
         Fiber.yield
       {% elsif flag?(:wasm) %}
         Godot::ThreadSafety.flush_main_thread_queue!
       {% else %}
         Godot::ThreadSafety.flush_main_thread_queue!
         Godot.pump_awaiting_fibers_once_per_frame!
+      {% end %}
+      {% if ::Godot.has_constant?(:InputEvent) %}
+        ::Godot::InputEvent.clear_virtual_arg_cache!
       {% end %}
       drain_deferred_unrefs!(force: true)
       @@frame_prune_counter &+= 1_u32
@@ -1063,6 +1067,9 @@ module Godot
     def self.run_pre_objectdb_teardown! : Void
       return if @@pre_objectdb_torn_down || reloading?
       @@pre_objectdb_torn_down = true
+      {% if ::Godot.has_constant?(:InputEvent) %}
+        ::Godot::InputEvent.clear_virtual_arg_cache!
+      {% end %}
 
       Godot.debug("[Bridge] Cleaning up registered shutdown callbacks...")
       @@shutdown_callbacks.reverse_each do |cb|

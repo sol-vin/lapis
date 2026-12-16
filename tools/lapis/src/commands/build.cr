@@ -1812,6 +1812,7 @@ module Lapis
         else
           Core::Logger.step("WebBuild", "Cross-compiling #{proj_dir.basename} -> wasm32-unknown-emscripten (#{flavor_name}#{release ? ", release" : ""}#{use_embedded_web ? ", embedded compiler" : ""})...")
           File.delete(obj_file) if File.exists?(obj_file)
+          File.delete(obj_base) if File.exists?(obj_base)
           if use_embedded_web
             d_flags = [] of String
             cr_args.each do |arg|
@@ -1841,6 +1842,9 @@ module Lapis
                 nil
               }
             )
+            if emb_res.success && !File.exists?(obj_file) && File.exists?(obj_base)
+              File.rename(obj_base.to_s, obj_file.to_s)
+            end
             unless emb_res.success && File.exists?(obj_file)
               Core::Logger.error("Embedded Crystal wasm32 cross-compilation failed.")
               return emb_res.exit_code == 0 ? 1 : emb_res.exit_code
@@ -1856,6 +1860,9 @@ module Lapis
                         else
                           Core::ProcessRunner.run(crystal_bin.not_nil!, cr_args, env: child_env, chdir: proj_dir.to_s)
                         end
+            if cr_status.success? && !File.exists?(obj_file) && File.exists?(obj_base)
+              File.rename(obj_base.to_s, obj_file.to_s)
+            end
             unless cr_status.success? && File.exists?(obj_file)
               Core::Logger.error("Crystal wasm32 cross-compilation failed (exit #{cr_status.exit_code? || -1}, reason: #{cr_status.exit_reason}).")
               return cr_status.exit_code? || 1
@@ -1869,9 +1876,14 @@ module Lapis
             "-fvisibility=hidden",
             "-Wl,--gc-sections",
             "-Wl,-Bsymbolic",
+            "-Wl,--export-if-defined=crystal_godot_frame",
+            "-Wl,--export-if-defined=crystal_godot_main_loop_shutdown",
             "-sEXPORTED_FUNCTIONS=_crystal_library_init,_crystal_godot_init",
           ]
-          link_args << "--profiling-funcs" if keep_names
+          # Retain WASM function names before Binaryen wasm-opt on single-threaded builds so
+          # --asyncify-onlylist / --asyncify-removelist match symbols; wasm-opt strips debug
+          # names afterward when release && !keep_names.
+          link_args << "--profiling-funcs" if !threads || keep_names
           link_args << "-pthread" if threads
           link_args << active_bridge_obj.to_s
           link_args << obj_file.to_s
@@ -1917,6 +1929,7 @@ module Lapis
               "*__crystal_wasm_fiber_trampoline*",
               "*__crystal_main*",
               "GC_*",
+              "*platform_get_mem*",
               "~*",
               "*CrShader*",
               "*Diorite*",
@@ -2459,6 +2472,7 @@ module Lapis
             end
           else
             File.delete(obj_file) if File.exists?(obj_file)
+            File.delete(obj_base) if File.exists?(obj_base)
             if use_embedded_android
               d_flags = [] of String
               cr_args.each do |arg|
@@ -2484,6 +2498,9 @@ module Lapis
                   nil
                 }
               )
+              if emb_res.success && !File.exists?(obj_file) && File.exists?(obj_base)
+                File.rename(obj_base.to_s, obj_file.to_s)
+              end
               unless emb_res.success && File.exists?(obj_file)
                 Core::Logger.error("Embedded Crystal #{target_triple} cross-compilation failed.")
                 return emb_res.exit_code
@@ -2499,6 +2516,9 @@ module Lapis
                           else
                             Core::ProcessRunner.run(crystal_bin.not_nil!, cr_args, env: child_env, chdir: proj_dir.to_s)
                           end
+              if cr_status.success? && !File.exists?(obj_file) && File.exists?(obj_base)
+                File.rename(obj_base.to_s, obj_file.to_s)
+              end
               unless cr_status.success? && File.exists?(obj_file)
                 Core::Logger.error("Crystal #{target_triple} cross-compilation failed (exit #{cr_status.exit_code? || -1}, reason: #{cr_status.exit_reason}).")
                 return cr_status.exit_code? || 1

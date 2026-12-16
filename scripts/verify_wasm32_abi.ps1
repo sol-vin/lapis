@@ -102,14 +102,24 @@ try {
   $demoObj = "$demoObjBase.o"
   & $WasmCrystal build "$repoRoot\examples\basic_demo\src\main.cr" --cross-compile --release --target wasm32-unknown-emscripten --mattr=+mutable-globals,+bulk-memory,+sign-ext,+nontrapping-fptoint -Dweb -Dwasm_side_module -Dno_editor -Dno_debugger -Dno_crash_handler -Dwithout_iconv -Dwithout_openssl -Dwithout_zlib -o $demoObjBase
   if ($LASTEXITCODE -ne 0) { throw "basic_demo cross-compile failed" }
+  if ((-not (Test-Path $demoObj)) -and (Test-Path $demoObjBase)) { Move-Item -Force $demoObjBase $demoObj }
 
   $bridgeObj = Join-Path $workDir "crystal_bridge.o"
   & $empp -c "$repoRoot\src\bridge\crystal_bridge.cpp" -std=c++17 -O2 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -fwasm-exceptions -DLAPIS_STATIC_BRIDGE=1 -I"$repoRoot\rsrc" -o $bridgeObj
   if ($LASTEXITCODE -ne 0) { throw "crystal_bridge.cpp compile failed" }
 
   $rawWasm = Join-Path $workDir "game.raw.wasm"
-  & $empp -sSIDE_MODULE=2 -fwasm-exceptions -fvisibility=hidden -sEXPORTED_FUNCTIONS=_crystal_library_init $bridgeObj $demoObj "$repoRoot\rsrc\web\nothreads\libgc.a" "$repoRoot\rsrc\web\nothreads\libpcre2-8.a" -o $rawWasm
+  & $empp -sSIDE_MODULE=2 -fwasm-exceptions -fvisibility=hidden --profiling-funcs "-Wl,--gc-sections" "-Wl,-Bsymbolic" "-Wl,--export-if-defined=crystal_godot_frame" "-Wl,--export-if-defined=crystal_godot_main_loop_shutdown" "-sEXPORTED_FUNCTIONS=_crystal_library_init,_crystal_godot_init" $bridgeObj $demoObj "$repoRoot\rsrc\web\nothreads\libgc.a" "$repoRoot\rsrc\web\nothreads\libpcre2-8.a" -o $rawWasm
   if ($LASTEXITCODE -ne 0) { throw "SIDE_MODULE=2 link failed" }
+
+  $wasmDis = "$EmsdkDir\upstream\bin\wasm-dis.exe"
+  if (Test-Path $wasmDis) {
+    $watFile = Join-Path $workDir "game.raw.wat"
+    & $wasmDis $rawWasm -o $watFile
+    if ($LASTEXITCODE -ne 0) { throw "wasm-dis failed on game.raw.wasm" }
+    & $pyExe -c "import pathlib, re, sys; wat = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8'); raw = pathlib.Path(sys.argv[2]).read_bytes(); idx = wat.find('func `$lapis_wasm_register_dso_roots'); body = wat[idx:idx+1200]; assert idx >= 0, 'lapis_wasm_register_dso_roots missing'; assert 'sbrk' not in body, 'sbrk must not be called in lapis_wasm_register_dso_roots'; m = re.findall(r'i32\.const (\d+)', body); assert m, 'no i32.const offset in lapis_wasm_register_dso_roots'; hi_off = max(int(x) for x in m); print(f'  [OK] lapis_wasm_register_dso_roots DSO high offset = {hi_off} bytes (zero sbrk calls)')" $watFile $rawWasm
+    if ($LASTEXITCODE -ne 0) { throw "DSO static root bounds verification failed" }
+  }
 
   $finalWasm = Join-Path $workDir "game.wasm"
   & $wasmOpt $rawWasm --enable-exception-handling --enable-bulk-memory --enable-sign-ext --enable-mutable-globals --enable-nontrapping-float-to-int --enable-reference-types --enable-multivalue --spill-pointers --asyncify --pass-arg=asyncify-ignore-imports "--pass-arg=asyncify-removelist@__crystal_wasm_fiber_trampoline" "--pass-arg=asyncify-removelist@GC_*" "--pass-arg=asyncify-removelist@platform_get_mem" -O2 -o $finalWasm

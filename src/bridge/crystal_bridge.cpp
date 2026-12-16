@@ -80,11 +80,84 @@ static void initialize_crystal_module(void *p_userdata,
   }
   g_current_init_level = p_level;
 
+  // --- Segment 1.5: SERVERS Level Initialization (Single-Threaded Web Guard) ---
+  // Godot 4.8 single-threaded (nothreads) Web builds wrap
+  // WorkerThreadPool::wait_for_group_task_completion() inside #ifdef THREADS_ENABLED
+  // while _add_group_task() still allocates from PagedAllocator<WorkerThreadPool::Group>.
+  // RendererSceneCull constructs right after SERVERS initialization and reads
+  // rendering/limits/spatial_indexer/threaded_cull_minimum_instances into thread_cull_threshold.
+  // Clamping it to INT32_MAX before RenderingServerDefault is constructed prevents per-frame
+  // Group leaks and ~PagedAllocator errors at exit without requiring game changes.
+  if (p_level == GDEXTENSION_INITIALIZATION_SERVERS) {
+#if defined(__EMSCRIPTEN__) && !defined(__EMSCRIPTEN_PTHREADS__)
+    if (gd_global_get_singleton && gd_classdb_get_method_bind &&
+        gd_object_method_bind_call && gd_get_variant_from_type_constructor) {
+      void *sn_ps = make_string_name("ProjectSettings");
+      GDExtensionObjectPtr ps = gd_global_get_singleton(sn_ps);
+      void *sn_set = make_string_name("set_setting");
+      GDExtensionMethodBindPtr mb_set =
+          gd_classdb_get_method_bind(sn_ps, sn_set, 402577236ULL);
+      free_string_name(sn_set);
+      free_string_name(sn_ps);
+      if (ps && mb_set) {
+        void *key_str = make_string(
+            "rendering/limits/spatial_indexer/threaded_cull_minimum_instances");
+        GDExtensionVariantFromTypeConstructorFunc from_str =
+            gd_get_variant_from_type_constructor(GDEXTENSION_VARIANT_TYPE_STRING);
+        GDExtensionVariantFromTypeConstructorFunc from_int =
+            gd_get_variant_from_type_constructor(GDEXTENSION_VARIANT_TYPE_INT);
+        if (key_str && from_str && from_int) {
+          alignas(void *) char var_key[GD_VARIANT_SIZE] = {0};
+          alignas(void *) char var_val[GD_VARIANT_SIZE] = {0};
+          alignas(void *) char var_ret[GD_VARIANT_SIZE] = {0};
+          int64_t threshold = 2147483647LL;
+          from_str(var_key, key_str);
+          from_int(var_val, &threshold);
+          const void *call_args[2] = {var_key, var_val};
+          GDExtensionCallError call_err = {};
+          gd_object_method_bind_call(
+              mb_set, ps, (const GDExtensionConstVariantPtr *)call_args, 2,
+              var_ret, &call_err);
+          if (gd_variant_destroy) {
+            gd_variant_destroy(var_ret);
+            gd_variant_destroy(var_val);
+            gd_variant_destroy(var_key);
+          }
+        }
+        free_string(key_str);
+
+        void *nav_key = make_string(
+            "navigation/avoidance/thread_model/avoidance_use_multiple_threads");
+        GDExtensionVariantFromTypeConstructorFunc from_bool =
+            gd_get_variant_from_type_constructor(GDEXTENSION_VARIANT_TYPE_BOOL);
+        if (nav_key && from_str && from_bool) {
+          alignas(void *) char var_nkey[GD_VARIANT_SIZE] = {0};
+          alignas(void *) char var_nval[GD_VARIANT_SIZE] = {0};
+          alignas(void *) char var_nret[GD_VARIANT_SIZE] = {0};
+          uint8_t b_false = 0;
+          from_str(var_nkey, nav_key);
+          from_bool(var_nval, &b_false);
+          const void *nav_args[2] = {var_nkey, var_nval};
+          GDExtensionCallError nav_err;
+          gd_object_method_bind_call(
+              mb_set, ps, (const GDExtensionConstVariantPtr *)nav_args, 2,
+              var_nret, &nav_err);
+          if (gd_variant_destroy) {
+            gd_variant_destroy(var_nret);
+            gd_variant_destroy(var_nval);
+            gd_variant_destroy(var_nkey);
+          }
+        }
+        free_string(nav_key);
+      }
+    }
+#endif
+  }
   // --- Segment 2: SCENE Level Initialization (Runtime Bootstrapping) ---
   // Godot scene tree and core server singletons are now available.
   // Configure worker environment, resolve common Node/Object method binds, and
   // load game.dll.
-  if (p_level == GDEXTENSION_INITIALIZATION_SCENE) {
+  else if (p_level == GDEXTENSION_INITIALIZATION_SCENE) {
 #ifndef _WIN32
     // Restrict Crystal worker threads to 1 by default in shared library mode to
     // avoid thread storms
@@ -254,6 +327,47 @@ deinitialize_crystal_module(void *p_userdata,
       unload_crystal_game_library();
       bridge_cleanup_string_name_cache();
     }
+  }
+  // --- Segment 5: SERVERS Level Teardown (Single-Threaded Web Group Cleanup) ---
+  // In Godot 4.8 single-threaded (nothreads) Web builds, WorkerThreadPool::_add_group_task()
+  // runs tasks synchronously inline on the main thread and allocates a trivially-destructible
+  // Group from group_allocator (GROUPS_PAGE_SIZE = 256), while wait_for_group_task_completion()
+  // has its body wrapped in #ifdef THREADS_ENABLED. Reconciling group_allocator after MainLoop,
+  // ScriptServer, and SCENE teardown have completed allows ~PagedAllocator<Group>() to execute
+  // _reset(false) and memfree its page pools cleanly instead of leaking them at exit.
+  else if (p_level == GDEXTENSION_INITIALIZATION_SERVERS) {
+#if defined(__EMSCRIPTEN__) && !defined(__EMSCRIPTEN_PTHREADS__)
+    if (!s_is_reloading && g_active_extension_count <= 0 &&
+        gd_global_get_singleton && gd_string_name_new_with_utf8_chars &&
+        sizeof(void *) == 4) {
+      alignas(void *) char sn_wtp[sizeof(void *)] = {0};
+      gd_string_name_new_with_utf8_chars(sn_wtp, "WorkerThreadPool");
+      GDExtensionObjectPtr wtp = gd_global_get_singleton(sn_wtp);
+      if (gd_string_name_destroy) {
+        gd_string_name_destroy(sn_wtp);
+      }
+      if (wtp) {
+        uint32_t *words = reinterpret_cast<uint32_t *>(wtp);
+        for (size_t base_w = 24; base_w <= 64; ++base_w) {
+          if (words[base_w + 4] == 10U && words[base_w + 5] == 1023U &&
+              words[base_w + 6] == 1024U && words[base_w + 12] == 8U &&
+              words[base_w + 13] == 255U && words[base_w + 14] == 256U) {
+            uint32_t page_pool_ptr = words[base_w + 8];
+            uint32_t avail_pool_ptr = words[base_w + 9];
+            uint32_t pages_allocated = words[base_w + 10];
+            uint32_t allocs_available = words[base_w + 11];
+            uint32_t capacity = pages_allocated * 256U;
+            if (pages_allocated > 0U && pages_allocated <= 4096U &&
+                page_pool_ptr != 0U && avail_pool_ptr != 0U &&
+                allocs_available < capacity) {
+              words[base_w + 11] = capacity;
+            }
+            break;
+          }
+        }
+      }
+    }
+#endif
   }
 }
 
@@ -671,12 +785,18 @@ crystal_library_init(GDExtensionInterfaceGetProcAddress p_get_proc_address,
   }
 
   // --- Segment 7: Return Initialization Structure ---
-  // Populate the output struct with our lifecycle entry points, setting minimum
-  // level to SCENE.
+  // Populate the output struct with our lifecycle entry points. On single-threaded
+  // WebAssembly builds, start at SERVERS so ProjectSettings thread-cull thresholds
+  // are clamped before RenderingServerDefault / RendererSceneCull constructs.
   r_initialization->initialize = initialize_crystal_module;
   r_initialization->deinitialize = deinitialize_crystal_module;
+#if defined(__EMSCRIPTEN__) && !defined(__EMSCRIPTEN_PTHREADS__)
+  r_initialization->minimum_initialization_level =
+      GDEXTENSION_INITIALIZATION_SERVERS;
+#else
   r_initialization->minimum_initialization_level =
       GDEXTENSION_INITIALIZATION_SCENE;
+#endif
   r_initialization->userdata = p_library;
 
   return 1;

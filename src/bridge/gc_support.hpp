@@ -13,27 +13,28 @@
 #endif
 
 #ifdef __EMSCRIPTEN__
-#include <unistd.h>
-
 extern "C" void GC_add_roots(void *low_address, void *high_address_plus_1);
 
-static uintptr_t g_lapis_wasm_dso_low = 0;
-static uintptr_t g_lapis_wasm_dso_high = 0;
-
-__attribute__((constructor(101)))
-static void lapis_capture_wasm_dso_bounds() {
 #ifdef LAPIS_STATIC_BRIDGE
-    uintptr_t base = 0;
-    __asm__(".globaltype __memory_base, i32\nglobal.get __memory_base\nlocal.set %0" : "=r"(base));
-    g_lapis_wasm_dso_low = base;
-    g_lapis_wasm_dso_high = (uintptr_t)sbrk(0);
+// Anchor .bss before our trailing .bss_lapis_end sentinel so wasm-ld's prefix-grouped
+// OutputSegment ordering (.data -> .bss*) places g_lapis_wasm_dso_end at the exact byte end
+// of this SIDE_MODULE's static memory allocation (__memory_base + dylink.0.memSize).
+// Note: wasm-ld -shared omits synthesized __data_end in PIC mode, and sbrk(0) sits tens of
+// megabytes above _calloc-allocated __memory_base when dlopen() runs post-initRuntime().
+__attribute__((visibility("hidden"), used, aligned(8)))
+static uintptr_t g_lapis_wasm_bss_anchor = 0;
+
+__attribute__((section(".bss_lapis_end"), visibility("hidden"), used, aligned(16)))
+static char g_lapis_wasm_dso_end[16];
 #endif
-}
 
 extern "C" void lapis_wasm_register_dso_roots() {
 #ifdef LAPIS_STATIC_BRIDGE
-    if (g_lapis_wasm_dso_high > g_lapis_wasm_dso_low && g_lapis_wasm_dso_low != 0) {
-        GC_add_roots((void*)g_lapis_wasm_dso_low, (void*)g_lapis_wasm_dso_high);
+    uintptr_t low = 0;
+    __asm__(".globaltype __memory_base, i32\nglobal.get __memory_base\nlocal.set %0" : "=r"(low));
+    uintptr_t high = (uintptr_t)&g_lapis_wasm_dso_end[sizeof(g_lapis_wasm_dso_end)];
+    if (g_lapis_wasm_bss_anchor == 0 && low != 0 && high > low) {
+        GC_add_roots((void*)low, (void*)high);
     }
 #endif
 }

@@ -2,14 +2,18 @@ require "./spec_helper"
 
 describe "Lapis Web Browser Shims & WebAudit" do
   describe "Package.inject_web_browser_shims" do
-    it "injects PointerLock, WebAudio unlock, and GodotFS IDBFS auto-sync shims idempotently" do
+    it "injects PointerLock, WebAudio background suspend/resume, single-threaded-scene, shortcut guards, and GodotFS IDBFS auto-sync shims idempotently" do
       raw_html = <<-HTML
       <!DOCTYPE html>
       <html>
       <body>
         <canvas id="canvas"></canvas>
         <script src="index.js"></script>
-        <script>const engine = new Engine({});</script>
+        <script>
+      const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"executable":"index"};
+      const GODOT_THREADS_ENABLED = false;
+      const engine = new Engine(GODOT_CONFIG);
+        </script>
       </body>
       </html>
       HTML
@@ -17,7 +21,14 @@ describe "Lapis Web Browser Shims & WebAudit" do
       patched = Lapis::Commands::Package.inject_web_browser_shims(raw_html)
       patched.should contain("__lapisBrowserShimsInstalled")
       patched.should contain("__lapisPointerLockGuarded")
+      patched.should contain("\"args\":[\"--single-threaded-scene\"]")
       patched.should contain("wrapAC('AudioContext')")
+      patched.should contain("suspendBackgroundAudio")
+      patched.should contain("resumeBackgroundAudio")
+      patched.should contain("ServiceWorkerContainer.prototype,'getRegistration'")
+      patched.should contain("navigator.keyboard.lock")
+      patched.should contain("beforeunload")
+      patched.should contain("typeof engine==='object'&&engine")
       patched.should contain("__lapisSyncUserFs")
       patched.should contain("__lapisGodotEngine")
       patched.should contain("visibilitychange")
@@ -25,6 +36,10 @@ describe "Lapis Web Browser Shims & WebAudit" do
 
       # Idempotence check: second pass must not duplicate shim tags
       Lapis::Commands::Package.inject_web_browser_shims(patched).should eq(patched)
+
+      # Threaded builds must NOT have --single-threaded-scene injected
+      threaded_html = raw_html.sub("const GODOT_THREADS_ENABLED = false;", "const GODOT_THREADS_ENABLED = true;")
+      Lapis::Commands::Package.inject_web_browser_shims(threaded_html).should_not contain("--single-threaded-scene")
     end
   end
 
@@ -134,7 +149,7 @@ describe "Lapis Web Browser Shims & WebAudit" do
         bytes[0, 4].should eq(Bytes[0x00, 0x61, 0x73, 0x6d]) # "\0asm" magic
 
         if node_bin = wtc.node_bin
-          js_check = "const fs=require('fs');const b=fs.readFileSync(process.argv[1]);if(!WebAssembly.validate(b))process.exit(2);const m=new WebAssembly.Module(b);const dylink=WebAssembly.Module.customSections(m,'dylink.0');if(dylink.length===0)process.exit(4);const ex=WebAssembly.Module.exports(m).map(e=>e.name);if(!ex.includes('crystal_library_init')&&!ex.includes('_crystal_library_init'))process.exit(3);"
+          js_check = "const fs=require('fs');const b=fs.readFileSync(process.argv[1]);if(!WebAssembly.validate(b))process.exit(2);const m=new WebAssembly.Module(b);const dylink=WebAssembly.Module.customSections(m,'dylink.0');if(dylink.length===0)process.exit(4);const im=WebAssembly.Module.imports(m).map(i=>i.name);if(im.includes('sbrk'))process.exit(6);const ex=WebAssembly.Module.exports(m).map(e=>e.name);if(!ex.includes('crystal_library_init')&&!ex.includes('_crystal_library_init'))process.exit(3);"
           v_res = Lapis::Core::ProcessRunner.capture(node_bin, ["-e", js_check, wasm_file.to_s])
           v_res[:status].success?.should be_true
         end
@@ -171,9 +186,13 @@ describe "Lapis Web Browser Shims & WebAudit" do
         wasm_file = proj.join("addons/crystal_integration/bin/web/game.wasm")
         File.exists?(wasm_file).should be_true
         if node_bin = wtc.node_bin
-          js_check = "const fs=require('fs');const b=fs.readFileSync(process.argv[1]);if(!WebAssembly.validate(b))process.exit(2);const m=new WebAssembly.Module(b);const ex=WebAssembly.Module.exports(m).map(e=>e.name);if(!ex.includes('crystal_library_init')||!ex.includes('crystal_godot_init'))process.exit(3);if(!ex.includes('asyncify_start_unwind'))process.exit(5);"
+          js_check = "const fs=require('fs');const b=fs.readFileSync(process.argv[1]);if(!WebAssembly.validate(b))process.exit(2);const m=new WebAssembly.Module(b);const im=WebAssembly.Module.imports(m).map(i=>i.name);if(im.includes('sbrk'))process.exit(6);const ex=WebAssembly.Module.exports(m).map(e=>e.name);if(!ex.includes('crystal_library_init')||!ex.includes('crystal_godot_init'))process.exit(3);if(!ex.includes('asyncify_start_unwind'))process.exit(5);"
           v_res = Lapis::Core::ProcessRunner.capture(node_bin, ["-e", js_check, wasm_file.to_s])
           v_res[:status].success?.should be_true
+        end
+        rm_txt = proj.join(".godot/lapis_web/nothreads/asyncify_remove.txt")
+        if File.exists?(rm_txt)
+          File.read(rm_txt).should contain("*platform_get_mem*")
         end
       end
     end

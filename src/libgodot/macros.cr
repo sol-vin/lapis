@@ -2331,31 +2331,31 @@ macro node(decl, &block)
         {% if has_input %}
         when "_input", "input"
           if !args.null? && !args[0].null?
-            _input(::Godot::InputEvent.wrap(args[0]))
+            _input(::Godot::InputEvent.wrap_virtual_arg(args[0]))
           end
         {% end %}
         {% if has_unhandled_input %}
         when "_unhandled_input", "unhandled_input"
           if !args.null? && !args[0].null?
-            _unhandled_input(::Godot::InputEvent.wrap(args[0]))
+            _unhandled_input(::Godot::InputEvent.wrap_virtual_arg(args[0]))
           end
         {% end %}
         {% if has_unhandled_key_input %}
         when "_unhandled_key_input", "unhandled_key_input"
           if !args.null? && !args[0].null?
-            _unhandled_key_input(::Godot::InputEvent.wrap(args[0]))
+            _unhandled_key_input(::Godot::InputEvent.wrap_virtual_arg(args[0]))
           end
         {% end %}
         {% if has_shortcut_input %}
         when "_shortcut_input", "shortcut_input"
           if !args.null? && !args[0].null?
-            _shortcut_input(::Godot::InputEvent.wrap(args[0]))
+            _shortcut_input(::Godot::InputEvent.wrap_virtual_arg(args[0]))
           end
         {% end %}
         {% if has_gui_input %}
         when "_gui_input", "gui_input"
           if !args.null? && !args[0].null?
-            _gui_input(::Godot::InputEvent.wrap(args[0]))
+            _gui_input(::Godot::InputEvent.wrap_virtual_arg(args[0]))
           end
         {% end %}
         else
