@@ -216,7 +216,19 @@ InputEvent Action Query Extensions</h1>
   <ul class="list-summary">
     
       <li class="entry-summary">
+        <a href="#clear_virtual_arg_cache%21%3AVoid-class-method" class="signature"><strong>.clear_virtual_arg_cache!</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#wrap%28ptr%3APointer%28Void%29%29%3AGodot%3A%3AInputEvent-class-method" class="signature"><strong>.wrap</strong>(ptr : Pointer(Void)) : Godot::InputEvent</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#wrap_virtual_arg%28ptr%3APointer%28Void%29%29%3AGodot%3A%3AInputEvent-class-method" class="signature"><strong>.wrap_virtual_arg</strong>(ptr : Pointer(Void)) : Godot::InputEvent</a>
+        
+          <div class="summary"><p>Reuses a single RefCounted-backed InputEvent wrapper across multiple nodes receiving the same engine InputEvent during an input propagation pass (_input / _gui_input / _shortcut_input / _unhandled_key_input / _unhandled_input), cutting per-event wrapper allocations and Boehm GC finalizer registrations by 3x-5x while remaining 100% safe if user code retains the InputEvent reference beyond the virtual callback.</p></div>
         
       </li>
     
@@ -2001,6 +2013,20 @@ InputEvent Action Query Extensions</h1>
     Class Method Detail
   </h2>
   
+    <div class="entry-detail" id="clear_virtual_arg_cache!:Void-class-method">
+      <div class="signature">
+        
+        def self.<strong>clear_virtual_arg_cache!</strong> : Void
+
+        <a class="method-permalink" href="#clear_virtual_arg_cache%21%3AVoid-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="wrap(ptr:Pointer(Void)):Godot::InputEvent-class-method">
       <div class="signature">
         
@@ -2008,6 +2034,29 @@ InputEvent Action Query Extensions</h1>
 
         <a class="method-permalink" href="#wrap%28ptr%3APointer%28Void%29%29%3AGodot%3A%3AInputEvent-class-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="wrap_virtual_arg(ptr:Pointer(Void)):Godot::InputEvent-class-method">
+      <div class="signature">
+        
+        def self.<strong>wrap_virtual_arg</strong>(ptr : Pointer(Void)) : <a href="../Godot/InputEvent.html">Godot::InputEvent</a>
+
+        <a class="method-permalink" href="#wrap_virtual_arg%28ptr%3APointer%28Void%29%29%3AGodot%3A%3AInputEvent-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Reuses a single RefCounted-backed InputEvent wrapper across multiple nodes receiving
+the same engine InputEvent during an input propagation pass (_input / _gui_input /
+_shortcut_input / _unhandled_key_input / _unhandled_input), cutting per-event wrapper
+allocations and Boehm GC finalizer registrations by 3x-5x while remaining 100% safe
+if user code retains the InputEvent reference beyond the virtual callback.</p>
+        </div>
       
       <br/>
       <div>
