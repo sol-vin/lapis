@@ -102,7 +102,7 @@ if [ "$SKIP_PLUGIN_WASM" != "1" ]; then
     -o "$WORK_DIR/plugin"
 
   NO_THREADS_DIR="$REPO_ROOT/rsrc/web/nothreads"
-  em++ -sSIDE_MODULE=2 -fwasm-exceptions -fvisibility=hidden -Wl,--gc-sections -Wl,-Bsymbolic \
+  em++ -sSIDE_MODULE=2 --profiling-funcs -fwasm-exceptions -fvisibility=hidden -Wl,--gc-sections -Wl,-Bsymbolic \
     -sEXPORTED_FUNCTIONS=_crystal_library_init,_crystal_godot_init,_lapis_web_load_game_dylib \
     "$NO_THREADS_DIR/crystal_bridge.o" \
     "$WORK_DIR/plugin.o" \

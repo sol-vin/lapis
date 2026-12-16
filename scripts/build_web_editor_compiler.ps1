@@ -158,6 +158,7 @@ if (-not $SkipPluginWasm) {
     Invoke-NativeChecked {
       & $Empp `
         -sSIDE_MODULE=2 `
+        --profiling-funcs `
         -fwasm-exceptions `
         -fvisibility=hidden `
         "-Wl,--gc-sections" `

@@ -323,24 +323,21 @@ class Crystal::CodeGenVisitor
         emit_def_debug_metadata target_def unless @debug.none?
         set_current_debug_location target_def if @debug.line_numbers?
 
-        {% if LibLLVM::IS_LT_150 %}
-          context.fun.add_attribute LLVM::Attribute::UWTable
-        {% else %}
-          context.fun.add_attribute LLVM::Attribute::UWTable, value: @program.codegen_target.aarch64? ? LLVM::UWTableKind::Sync : LLVM::UWTableKind::Async
-        {% end %}
+        uw_table_kind = @program.codegen_target.aarch64? ? LLVM::UWTableKind::Sync : LLVM::UWTableKind::Async
+        context.fun.add_attribute_at(LLVM::AttributeIndex::FunctionIndex, enum_attribute(:uw_table, uw_table_kind.to_u64))
 
         if @frame_pointers.always?
-          context.fun.add_attribute "frame-pointer", value: "all"
+          context.fun.add_attribute_at(LLVM::AttributeIndex::FunctionIndex, string_attribute("frame-pointer", "all"))
         elsif @program.codegen_target.macos? || @program.codegen_target.solaris?
-          context.fun.add_target_dependent_attribute "frame-pointer", "all"
+          context.fun.add_attribute_at(LLVM::AttributeIndex::FunctionIndex, string_attribute("frame-pointer", "all"))
         elsif @frame_pointers.non_leaf?
-          context.fun.add_attribute "frame-pointer", value: "non-leaf"
+          context.fun.add_attribute_at(LLVM::AttributeIndex::FunctionIndex, string_attribute("frame-pointer", "non-leaf"))
         end
 
         if location = target_def.location.try(&.expanded_location)
-          context.fun.add_attribute "crystal-def", value: "#{location} #{target_def.name}"
+          context.fun.add_attribute_at(LLVM::AttributeIndex::FunctionIndex, string_attribute("crystal-def", "#{location} #{target_def.name}"))
         else
-          context.fun.add_attribute "crystal-def", value: mangled_name
+          context.fun.add_attribute_at(LLVM::AttributeIndex::FunctionIndex, string_attribute("crystal-def", mangled_name))
         end
 
         new_entry_block
