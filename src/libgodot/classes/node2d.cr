@@ -15,7 +15,7 @@ module Godot
     @visible : Bool = true
 
     def position : Vector2
-      if !@pointer.null?
+      if !live_pointer.null?
         get_position
       else
         @position
@@ -26,16 +26,16 @@ module Godot
 
     def position=(v : Vector2)
       @position = v
-      if @pointer.null? && !@has_explicit_global_pos
+      if live_pointer.null? && !@has_explicit_global_pos
         @global_position = v
       end
-      if !@pointer.null?
+      if !live_pointer.null?
         set_position(v)
       end
     end
 
     def global_position : Vector2
-      if !@pointer.null?
+      if !live_pointer.null?
         get_global_position
       else
         @global_position
@@ -45,13 +45,13 @@ module Godot
     def global_position=(v : Vector2)
       @global_position = v
       @has_explicit_global_pos = true
-      if !@pointer.null?
+      if !live_pointer.null?
         set_global_position(v)
       end
     end
 
     def rotation : Float32
-      if !@pointer.null?
+      if !live_pointer.null?
         get_rotation.to_f32
       else
         @rotation
@@ -60,13 +60,13 @@ module Godot
 
     def rotation=(v : Float32)
       @rotation = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_rotation(v.to_f64)
       end
     end
 
     def rotation_degrees : Float32
-      if !@pointer.null?
+      if !live_pointer.null?
         get_rotation_degrees.to_f32
       else
         @rotation_degrees
@@ -75,13 +75,13 @@ module Godot
 
     def rotation_degrees=(v : Float32)
       @rotation_degrees = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_rotation_degrees(v.to_f64)
       end
     end
 
     def global_rotation : Float32
-      if !@pointer.null?
+      if !live_pointer.null?
         get_global_rotation.to_f32
       else
         @global_rotation
@@ -90,13 +90,13 @@ module Godot
 
     def global_rotation=(v : Float32)
       @global_rotation = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_global_rotation(v.to_f64)
       end
     end
 
     def global_rotation_degrees : Float32
-      if !@pointer.null?
+      if !live_pointer.null?
         get_global_rotation_degrees.to_f32
       else
         @global_rotation_degrees
@@ -105,13 +105,13 @@ module Godot
 
     def global_rotation_degrees=(v : Float32)
       @global_rotation_degrees = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_global_rotation_degrees(v.to_f64)
       end
     end
 
     def scale : Vector2
-      if !@pointer.null?
+      if !live_pointer.null?
         get_scale
       else
         @scale
@@ -120,13 +120,13 @@ module Godot
 
     def scale=(v : Vector2)
       @scale = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_scale(v)
       end
     end
 
     def global_scale : Vector2
-      if !@pointer.null?
+      if !live_pointer.null?
         get_global_scale
       else
         @global_scale
@@ -135,13 +135,13 @@ module Godot
 
     def global_scale=(v : Vector2)
       @global_scale = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_global_scale(v)
       end
     end
 
     def skew : Float32
-      if !@pointer.null?
+      if !live_pointer.null?
         get_skew.to_f32
       else
         @skew
@@ -150,13 +150,13 @@ module Godot
 
     def skew=(v : Float32)
       @skew = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_skew(v.to_f64)
       end
     end
 
     def global_skew : Float32
-      if !@pointer.null?
+      if !live_pointer.null?
         get_global_skew.to_f32
       else
         @global_skew
@@ -165,13 +165,13 @@ module Godot
 
     def global_skew=(v : Float32)
       @global_skew = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_global_skew(v.to_f64)
       end
     end
 
     def transform : Transform2D
-      if !@pointer.null?
+      if !live_pointer.null?
         get_transform
       else
         @transform
@@ -180,13 +180,13 @@ module Godot
 
     def transform=(v : Transform2D)
       @transform = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_transform(v)
       end
     end
 
     def global_transform : Transform2D
-      if !@pointer.null?
+      if !live_pointer.null?
         get_global_transform
       else
         @global_transform
@@ -195,13 +195,13 @@ module Godot
 
     def global_transform=(v : Transform2D)
       @global_transform = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_global_transform(v)
       end
     end
 
     def visible : Bool
-      if !@pointer.null?
+      if !live_pointer.null?
         is_visible
       else
         @visible
@@ -210,7 +210,7 @@ module Godot
 
     def visible=(v : Bool)
       @visible = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_visible(v)
       end
     end

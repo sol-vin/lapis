@@ -14,6 +14,43 @@ module Godot
   # Re-entrancy guard when TypedSignal#emit dispatches through C++ Bridge.emit_signal.
   class_property? in_typed_emit : Bool = false
 
+  # Infers the subscribing `Godot::Object` receiver from a bound method proc's `closure_data`
+  # so subscriptions like `sig += ->listener.on_event` or `sig.bind(->listener.on_event)`
+  # automatically disconnect and prune when `listener` is destroyed.
+  @[AlwaysInline]
+  def self.infer_signal_receiver(
+    _emitter : Godot::Object,
+    closure_data : Void*? = nil,
+    allow_single_capture_env : Bool = false,
+  ) : Godot::Object?
+    if cd = closure_data
+      if !cd.null?
+        if inst = ::Godot::Bridge.find_alive_instance_by_object_id(cd.address.to_u64)
+          return inst
+        end
+        {% unless flag?(:gc_none) %}
+          if allow_single_capture_env
+            base = LibGC.base(cd)
+            if base == cd
+              alloc_sz = LibGC.size(base).to_i32
+              ptr_sz = sizeof(Void*)
+              if alloc_sz >= ptr_sz && alloc_sz <= ptr_sz * 2
+                slots = cd.as(Pointer(Void*))
+                has_second_capture = (alloc_sz == ptr_sz * 2) && !slots[1].null?
+                if !has_second_capture && !slots[0].null?
+                  if inst = ::Godot::Bridge.find_alive_instance_by_object_id(slots[0].address.to_u64)
+                    return inst
+                  end
+                end
+              end
+            end
+          end
+        {% end %}
+      end
+    end
+    nil
+  end
+
   # Represents an active signal subscription or awaiter
   class SignalSubscription
     getter target_id : UInt64

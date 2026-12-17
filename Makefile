@@ -494,14 +494,14 @@ check_skills_toc check-skills-toc:
 
 # Run Crystal unit specifications (spec and tools/lapis/spec)
 spec: check_skills_toc
-	@echo [Spec] Running Phase 1a: Engine & EditorDriver specifications (spec)...
+	@echo "[Spec] Running Phase 1a: Engine & EditorDriver specifications (spec)..."
 	$(CRYSTAL) spec spec
-	@echo [Spec] Running Phase 1b: Lapis CLI specifications (tools/lapis/spec)...
+	@echo "[Spec] Running Phase 1b: Lapis CLI specifications (tools/lapis/spec)..."
 	$(CRYSTAL) spec tools/lapis/spec
 
 # Run only Lapis CLI toolchain unit specifications
 spec_cli spec-cli test_cli test-cli:
-	@echo [Spec] Running Phase 1b: Lapis CLI specifications (tools/lapis/spec)...
+	@echo "[Spec] Running Phase 1b: Lapis CLI specifications (tools/lapis/spec)..."
 	$(CRYSTAL) spec tools/lapis/spec
 
 # Run complete test suites and verification (Crystal specs, in-editor @tool tests, standalone runner, runtime project tests, smoke tests)

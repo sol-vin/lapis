@@ -349,6 +349,8 @@ module Lapis
         cmd_args << "-Dtrace_signals" if (ENV["TRACE_SIGNALS"]? == "1" || ENV["SIGNAL_SPY"]? == "1") && !cmd_args.includes?("-Dtrace_signals")
         cmd_args << "-Dprofile_dispatches" if ENV["PROFILE_DISPATCHES"]? == "1" && !cmd_args.includes?("-Dprofile_dispatches")
         cmd_args << "-Dtrace_dead_pointers" if ENV["TRACE_DEAD_POINTERS"]? == "1" && !cmd_args.includes?("-Dtrace_dead_pointers")
+        cmd_args << "-Dstrict_dead_pointers" if ENV["STRICT_DEAD_POINTERS"]? == "1" && !cmd_args.includes?("-Dstrict_dead_pointers")
+        cmd_args << "-Dwarn_dead_pointers" if ENV["WARN_DEAD_POINTERS"]? == "1" && !cmd_args.includes?("-Dwarn_dead_pointers")
         cmd_args << "-Dno_crash_handler" if ENV["NO_CRASH_HANDLER"]? == "1" && !cmd_args.includes?("-Dno_crash_handler")
 
         # Determine whether to use --single-module:
@@ -1026,6 +1028,8 @@ module Lapis
           opts.on("--trace-signals", "--signal-spy", "Trace signal emissions and listener counts (-Dtrace_signals)") { flags = "#{flags} -Dtrace_signals" }
           opts.on("--profile-dispatches", "Profile execution time of Crystal method dispatches (-Dprofile_dispatches)") { flags = "#{flags} -Dprofile_dispatches" }
           opts.on("--trace-dead-pointers", "Track tombstone history for freed objects (-Dtrace_dead_pointers)") { flags = "#{flags} -Dtrace_dead_pointers" }
+          opts.on("--strict-dead-pointers", "Raise DisposedObjectError on dead pointer access (-Dstrict_dead_pointers)") { flags = "#{flags} -Dstrict_dead_pointers" }
+          opts.on("--warn-dead-pointers", "Log deduplicated warnings on dead pointer access (-Dwarn_dead_pointers)") { flags = "#{flags} -Dwarn_dead_pointers" }
           opts.on("--no-crash-handler", "Disable custom Vectored Exception Handler (-Dno_crash_handler)") { flags = "#{flags} -Dno_crash_handler" }
           opts.on("-h", "--help", "Show help") do
             puts opts
@@ -2770,6 +2774,8 @@ Options for game library build ('lapis build' or 'lapis build game'):
       --trace-signals   Trace signal emissions and listener counts (-Dtrace_signals)
       --profile-dispatches Profile execution time of Crystal method dispatches (-Dprofile_dispatches)
       --trace-dead-pointers Track tombstone history for freed objects (-Dtrace_dead_pointers)
+      --strict-dead-pointers Raise DisposedObjectError on dead pointer access (-Dstrict_dead_pointers)
+      --warn-dead-pointers Log deduplicated warnings on dead pointer access (-Dwarn_dead_pointers)
       --no-crash-handler Disable custom Vectored Exception Handler (-Dno_crash_handler)
 
 Options for single binary build:
@@ -2882,6 +2888,8 @@ HELP
           opts.on("--trace-signals", "--signal-spy", "Trace signal emissions and listener counts (-Dtrace_signals)") { flags = "#{flags} -Dtrace_signals" }
           opts.on("--profile-dispatches", "Profile execution time of Crystal method dispatches (-Dprofile_dispatches)") { flags = "#{flags} -Dprofile_dispatches" }
           opts.on("--trace-dead-pointers", "Track tombstone history for freed objects (-Dtrace_dead_pointers)") { flags = "#{flags} -Dtrace_dead_pointers" }
+          opts.on("--strict-dead-pointers", "Raise DisposedObjectError on dead pointer access (-Dstrict_dead_pointers)") { flags = "#{flags} -Dstrict_dead_pointers" }
+          opts.on("--warn-dead-pointers", "Log deduplicated warnings on dead pointer access (-Dwarn_dead_pointers)") { flags = "#{flags} -Dwarn_dead_pointers" }
           opts.on("--no-crash-handler", "Disable custom Vectored Exception Handler (-Dno_crash_handler)") { flags = "#{flags} -Dno_crash_handler" }
           opts.on("-v", "--verbose", "Enable verbose diagnostic output") { Core::Logger.verbose = true }
           opts.on("-h", "--help", "Show help") { print_help; exit 0 }

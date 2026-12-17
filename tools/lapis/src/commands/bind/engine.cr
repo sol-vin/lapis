@@ -393,6 +393,10 @@ module Lapis
           if name == "Object"
             io.puts "  class Object"
             io.puts "    def initialize(@pointer : Void* = Pointer(Void).null)"
+            io.puts "      if ::Godot::ObjectNullReturnTLS.creating_null_return?"
+            io.puts "        @_null_engine_return = true"
+            io.puts "        return"
+            io.puts "      end"
             io.puts "      if !@pointer.null?"
             io.puts "        @instance_id = Bridge.object_get_instance_id(@pointer)"
             io.puts "        ::Godot::LeakTracker.register(@instance_id, self.class.name, __FILE__, __LINE__)"
@@ -496,6 +500,7 @@ module Lapis
 
               clean_var_name = m_name.gsub(/[^a-zA-Z0-9_]/, "_")
               uses_ptrcall_mb = ret_type_crystal != "String" && ret_type_crystal != "NodePath"
+              is_ret_obj = class_names.includes?(ret_type_godot) && !is_ret_enum
               if m_doc = m["description"]?.try(&.as_s.strip)
                 io.print format_doc_comment(m_doc, indent: "    ")
               end
@@ -515,7 +520,7 @@ module Lapis
                                 io.puts "      val_#{idx} = #{a_name}.is_a?(Int) ? #{a_name}.to_i64 : #{a_name}.value.to_i64"
                                 io.puts "      arg_#{idx} = pointerof(val_#{idx}).as(Void*)"
                               elsif class_names.includes?(godot_type) || godot_type.starts_with?("Godot::") || ["Node", "Resource", "SceneTree", "Object", "Mesh"].includes?(godot_type)
-                                io.puts "      arg_ptr_#{idx} = #{a_name} ? #{a_name}.pointer : Pointer(Void).null"
+                                io.puts "      arg_ptr_#{idx} = #{a_name} ? #{a_name}.live_pointer : Pointer(Void).null"
                                 io.puts "      arg_#{idx} = pointerof(arg_ptr_#{idx}).as(Void*)"
                               elsif godot_type == "String"
                                 io.puts "      str_#{idx} = Bridge.make_string(#{a_name})"
@@ -656,6 +661,17 @@ module Lapis
                 io.puts "      begin_val(#{arg_names.join(", ")})"
                 io.puts "    end\n"
               end
+
+              class_manuals = manual_methods[name]?
+              if is_ret_obj && !sanitized_m_name.ends_with?('?')
+                primary_q = "#{sanitized_m_name}?"
+                if !(class_manuals && class_manuals.includes?(primary_q))
+                  io.puts "    #{method_prefix}#{primary_q}(#{arg_defs.join(", ")}) : #{ret_type_crystal}?"
+                  call_recv = is_static ? "self." : ""
+                  io.puts "      #{call_recv}#{sanitized_m_name}(#{arg_names.join(", ")}).if_alive"
+                  io.puts "    end\n"
+                end
+              end
             end
           end
 
@@ -713,6 +729,11 @@ module Lapis
                   if p_type == "bool" || raw_getter.starts_with?("is_") || raw_getter.starts_with?("has_")
                     io.puts "    def #{clean_p_name}?"
                     io.puts "      #{clean_p_name}"
+                    io.puts "    end\n"
+                  elsif class_names.includes?(p_type) && !(class_manuals && class_manuals.includes?("#{clean_p_name}?"))
+                    prop_ret_type = resolve_return_type(p_type, name, type_map)[:crystal_type]
+                    io.puts "    def #{clean_p_name}? : #{prop_ret_type}?"
+                    io.puts "      #{clean_p_name}.if_alive"
                     io.puts "    end\n"
                   end
                 end

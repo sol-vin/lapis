@@ -277,14 +277,17 @@ end
     assert_false retained_ref.alive?, "Retained reference must report not alive after destruction"
     assert_true retained_ref.destroyed?, "Retained reference must report destroyed"
 
-    # Method call on destroyed object must cleanly raise DisposedObjectError rather than crashing with ACCESS_VIOLATION
+    # Method call on destroyed object absorbs safely by default and raises DisposedObjectError in strict mode rather than crashing with ACCESS_VIOLATION
+    assert_eq retained_ref.call_str("get", "speaker_name"), ""
     disposed_caught = false
-    begin
-      retained_ref.call_str("get", "speaker_name")
-    rescue Godot::DisposedObjectError
-      disposed_caught = true
+    Godot::DeadPointerArmor.with_policy(:raise) do
+      begin
+        retained_ref.call_str("get", "speaker_name")
+      rescue Godot::DisposedObjectError
+        disposed_caught = true
+      end
     end
-    assert_true disposed_caught, "Accessing dead cross-addon node must raise Godot::DisposedObjectError without segfaulting"
+    assert_true disposed_caught, "Accessing dead cross-addon node in strict mode must raise Godot::DisposedObjectError without segfaulting"
   end
 
   test "ClassDB duplicate registration resilience" do

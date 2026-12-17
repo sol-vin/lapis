@@ -525,6 +525,10 @@ manual_files.each do |manual_file|
     if line =~ /^\s*class\s+([A-Za-z0-9_]+)/
       curr_class = $1
       manual_methods[curr_class] ||= Set(String).new
+    elsif line =~ /^\s*godot_collider_query\s+([A-Za-z0-9_]+)/
+      q_cls = $1
+      manual_methods[q_cls] ||= Set(String).new
+      manual_methods[q_cls].add("get_collider?")
     elsif curr_class
       if line =~ /^\s*(?:def|property|getter|setter)\??\s+(?:self\.)?([A-Za-z0-9_]+[=?]?)/
         m_ident = $1
@@ -535,7 +539,69 @@ manual_files.each do |manual_file|
   end
 end
 
-def generate_class_code(io : IO, c : JSON::Any, keywords : Hash(String, String), type_map : Hash(String, String), class_names : Set(String), all_method_names : Set(String), manual_methods : Hash(String, Set(String)), predicate_aliases : Hash(String, Array(String)), singleton_classes : Set(String))
+# Precompute boolean predicate names (`foo?`) per class so Object-returning `get_foo` never overrides a Bool predicate `foo?` across inheritance.
+class_own_bool_preds = Hash(String, Set(String)).new
+classes.each do |cls_entry|
+  c_name = cls_entry["name"].as_s
+  preds = Set(String).new
+  if ms = cls_entry["methods"]?.try(&.as_a)
+    ms.each do |m_entry|
+      next if m_entry["is_virtual"]?.try(&.as_bool) || m_entry["is_vararg"]?.try(&.as_bool)
+      r_type = m_entry["return_value"]?.try { |rv| rv["type"].as_s } || "void"
+      next unless r_type == "bool"
+      raw_m = m_entry["name"].as_s
+      san_m = sanitize_name(raw_m, keywords)
+      preds.add("#{san_m}?") unless san_m.ends_with?('?')
+      if san_m.starts_with?("is_")
+        st = san_m.sub(/^is_/, "")
+        preds.add("#{st}?") if !st.empty? && !st.starts_with?(/[0-9]/)
+      elsif san_m.starts_with?("are_")
+        st = san_m.sub(/^are_/, "")
+        preds.add("#{st}?") if !st.empty? && !st.starts_with?(/[0-9]/)
+      end
+      if extra_al = predicate_aliases[raw_m]?
+        extra_al.each { |al| preds.add(al.ends_with?('?') ? al : "#{al}?") }
+      end
+    end
+  end
+  if ps = cls_entry["properties"]?.try(&.as_a)
+    ps.each do |p_entry|
+      raw_p = p_entry["name"].as_s
+      next if raw_p.empty? || raw_p.includes?("/")
+      p_t = p_entry["type"].as_s
+      raw_g = p_entry["getter"]?.try(&.as_s) || ""
+      if p_t == "bool" || raw_g.starts_with?("is_") || raw_g.starts_with?("has_")
+        preds.add("#{sanitize_name(raw_p, keywords)}?")
+      end
+    end
+  end
+  class_own_bool_preds[c_name] = preds
+end
+
+hierarchy_bool_preds = Hash(String, Set(String)).new
+classes.each do |cls_entry|
+  c_name = cls_entry["name"].as_s
+  merged = Set(String).new
+  curr : String? = c_name
+  while curr
+    if own = class_own_bool_preds[curr]?
+      own.each { |pr| merged.add(pr) }
+    end
+    if mans = manual_methods[curr]?
+      mans.each { |mn| merged.add(mn) if mn.ends_with?('?') }
+    end
+    curr = inherits_map[curr]? || nil
+  end
+  hierarchy_bool_preds[c_name] = merged
+end
+
+RESERVED_STRIPPED_GETTERS = Set{
+  "nil", "is_a", "responds_to", "as", "same", "null", "not_null",
+  "alive", "active", "valid", "is_valid", "destroyed", "explicitly_freed",
+  "detached", "headless", "engine_backed", "class", "object_id",
+}
+
+def generate_class_code(io : IO, c : JSON::Any, keywords : Hash(String, String), type_map : Hash(String, String), class_names : Set(String), all_method_names : Set(String), manual_methods : Hash(String, Set(String)), predicate_aliases : Hash(String, Array(String)), singleton_classes : Set(String), hierarchy_bool_preds : Hash(String, Set(String)))
   name = c["name"].as_s
   parent = c["inherits"]?.try(&.as_s) || "Godot::Object"
   parent_type = parent == "Godot::Object" ? parent : (parent.starts_with?("Godot::") ? parent : "Godot::#{parent}")
@@ -596,6 +662,10 @@ def generate_class_code(io : IO, c : JSON::Any, keywords : Hash(String, String),
   if name == "Object"
     io.puts "  class Object"
     io.puts "    def initialize(@pointer : Void* = Pointer(Void).null)"
+    io.puts "      if ::Godot::ObjectNullReturnTLS.creating_null_return?"
+    io.puts "        @_null_engine_return = true"
+    io.puts "        return"
+    io.puts "      end"
     io.puts "      if !@pointer.null?"
     io.puts "        @instance_id = Bridge.object_get_instance_id(@pointer)"
     io.puts "        ::Godot::LeakTracker.register(@instance_id, self.class.name, __FILE__, __LINE__)"
@@ -723,10 +793,56 @@ def generate_class_code(io : IO, c : JSON::Any, keywords : Hash(String, String),
       # Lazy method bind lookup via non-inherited MethodBinds module
       clean_var_name = m_name.gsub(/[^a-zA-Z0-9_]/, "_")
       uses_ptrcall_mb = ret_type_crystal != "String" && ret_type_crystal != "NodePath"
+      is_ret_obj = class_names.includes?(ret_type_godot) && !is_ret_enum
+      has_ffi_alloc = !is_static && uses_ptrcall_mb && args.any? do |a|
+        gt = a["type"].as_s
+        ["String", "StringName", "NodePath", "Array", "Dictionary"].includes?(gt) || gt.starts_with?("typedarray::") || PACKED_ARRAY_TYPES.has_key?(gt)
+      end
+
       if m_doc = m["description"]?.try(&.as_s.strip)
         io.print format_doc_comment(m_doc, indent: "    ")
       end
       io.puts "    #{method_prefix}#{sanitized_m_name}(#{arg_defs.join(", ")}) : #{ret_type_crystal}"
+
+      if has_ffi_alloc
+        early_ret = if is_ret_enum
+                      " #{ret_type_crystal}.new(0_i64)"
+                    elsif ret_type_crystal == "Void"
+                      ""
+                    elsif ret_type_crystal == "Bool"
+                      " false"
+                    elsif ret_type_crystal == "Int64"
+                      " 0_i64"
+                    elsif ret_type_crystal == "Int32"
+                      " 0_i32"
+                    elsif ret_type_crystal == "Float64"
+                      " 0.0_f64"
+                    elsif ret_type_crystal == "Float32"
+                      " 0.0_f32"
+                    elsif ["Vector2", "Vector2i", "Vector3", "Vector3i", "Vector4", "Vector4i", "Color", "Rect2", "Rect2i", "Transform2D", "Transform3D", "Basis", "Quaternion", "Plane", "AABB", "Projection"].includes?(ret_type_crystal)
+                      " #{ret_type_crystal}.new"
+                    elsif ret_type_godot == "Array"
+                      " Godot::GodotArray(Godot::Variant).new"
+                    elsif ret_type_godot.starts_with?("typedarray::")
+                      " Godot::GodotArray(#{resolve_typed_array_info(ret_type_godot)[:elem_crystal]}).new"
+                    elsif ret_type_godot == "Dictionary"
+                      " Godot::Dictionary.new"
+                    elsif p_ret_early = PACKED_ARRAY_TYPES[ret_type_godot]?
+                      " #{p_ret_early[:ret_type]}.new"
+                    elsif ret_type_crystal == "Void*" || ret_type_crystal == "Pointer(Void)"
+                      " Pointer(Void).null"
+                    else
+                      " #{ret_type_crystal}._null_return"
+                    end
+        io.puts "      if @destroyed"
+        io.puts "        _on_dead_engine_access!"
+        io.puts "        return#{early_ret}"
+        io.puts "      elsif @pointer.null?"
+        io.puts "        return#{early_ret}"
+        io.puts "      end"
+        io.puts "      begin"
+      end
+
       if uses_ptrcall_mb
         io.puts "      mb = ::Godot::MethodBinds::#{name}.mb_#{clean_var_name}"
       end
@@ -743,7 +859,7 @@ def generate_class_code(io : IO, c : JSON::Any, keywords : Hash(String, String),
                         io.puts "      val_#{idx} = #{a_name}.is_a?(Int) ? #{a_name}.to_i64 : #{a_name}.value.to_i64"
                         io.puts "      arg_#{idx} = pointerof(val_#{idx}).as(Void*)"
                       elsif class_names.includes?(godot_type) || godot_type.starts_with?("Godot::") || ["Node", "Resource", "SceneTree", "Object", "Mesh"].includes?(godot_type)
-                        io.puts "      arg_ptr_#{idx} = #{a_name} ? #{a_name}.pointer : Pointer(Void).null"
+                        io.puts "      arg_ptr_#{idx} = #{a_name} ? #{a_name}.live_pointer : Pointer(Void).null"
                         io.puts "      arg_#{idx} = pointerof(arg_ptr_#{idx}).as(Void*)"
                       elsif godot_type == "String"
                         io.puts "      str_#{idx} = Bridge.make_string(#{a_name})"
@@ -854,10 +970,20 @@ def generate_class_code(io : IO, c : JSON::Any, keywords : Hash(String, String),
       end
 
       if !cleanups.empty?
-        io.puts "    ensure"
-        cleanups.each do |c|
-          io.puts "      #{c}"
+        if has_ffi_alloc
+          io.puts "      ensure"
+          cleanups.each do |c|
+            io.puts "        #{c}"
+          end
+          io.puts "      end"
+        else
+          io.puts "    ensure"
+          cleanups.each do |c|
+            io.puts "      #{c}"
+          end
         end
+      elsif has_ffi_alloc
+        io.puts "      end"
       end
 
       io.puts "    end\n"
@@ -942,6 +1068,66 @@ def generate_class_code(io : IO, c : JSON::Any, keywords : Hash(String, String),
             end
           end
         end
+      elsif is_ret_obj && !sanitized_m_name.ends_with?('?')
+        # Nil-returning `?` accessor(s) for Object-returning engine methods
+        primary_q = "#{sanitized_m_name}?"
+        primary_q_sig = "#{method_prefix}#{primary_q}"
+        if !defined_class_methods.includes?(primary_q_sig) && !(class_manuals && class_manuals.includes?(primary_q))
+          defined_class_methods.add(primary_q_sig)
+          io.puts "    # Nil-safe live accessor for `#{sanitized_m_name}` (returns `nil` when null or freed)"
+          io.puts "    #{primary_q_sig}(#{arg_defs.join(", ")}) : #{ret_type_crystal}?"
+          call_recv = is_static ? "self." : ""
+          io.puts "      #{call_recv}#{sanitized_m_name}(#{arg_names.join(", ")}).if_alive"
+          io.puts "    end\n"
+
+          if is_singleton_class && !is_static
+            cls_q_sig = "def self.#{primary_q}"
+            if !defined_class_methods.includes?(cls_q_sig)
+              defined_class_methods.add(cls_q_sig)
+              io.puts "    def self.#{primary_q}(#{arg_defs.join(", ")}) : #{ret_type_crystal}?"
+              io.puts "      instance.#{primary_q}(#{arg_names.join(", ")})"
+              io.puts "    end\n"
+            end
+          elsif is_static
+            inst_q_sig = "def #{primary_q}"
+            if !defined_class_methods.includes?(inst_q_sig) && !(class_manuals && class_manuals.includes?(primary_q))
+              defined_class_methods.add(inst_q_sig)
+              io.puts "    def #{primary_q}(#{arg_defs.join(", ")}) : #{ret_type_crystal}?"
+              io.puts "      self.class.#{primary_q}(#{arg_names.join(", ")})"
+              io.puts "    end\n"
+            end
+          end
+        end
+
+        # Shorthand `<prop>?` alias for zero-arg `get_<prop>` Object getters (e.g. `parent?`, `tree?`, `material?`, `texture?`)
+        if args.empty? && !is_static && sanitized_m_name.starts_with?("get_")
+          raw_stripped = sanitized_m_name.sub(/^get_/, "")
+          if !raw_stripped.empty? && !raw_stripped.starts_with?(/[0-9]/) && !RESERVED_STRIPPED_GETTERS.includes?(raw_stripped)
+            clean_stripped = sanitize_name(raw_stripped, keywords)
+            short_q = "#{clean_stripped}?"
+            short_q_sig = "def #{short_q}"
+            bool_preds_for_cls = hierarchy_bool_preds[name]?
+            if !defined_class_methods.includes?(short_q_sig) &&
+               !(class_manuals && class_manuals.includes?(short_q)) &&
+               !(bool_preds_for_cls && bool_preds_for_cls.includes?(short_q))
+              defined_class_methods.add(short_q_sig)
+              io.puts "    # Nil-safe shorthand accessor for `#{primary_q}`"
+              io.puts "    def #{short_q} : #{ret_type_crystal}?"
+              io.puts "      #{primary_q}"
+              io.puts "    end\n"
+
+              if is_singleton_class
+                cls_short_q_sig = "def self.#{short_q}"
+                if !defined_class_methods.includes?(cls_short_q_sig)
+                  defined_class_methods.add(cls_short_q_sig)
+                  io.puts "    def self.#{short_q} : #{ret_type_crystal}?"
+                  io.puts "      instance.#{short_q}"
+                  io.puts "    end\n"
+                end
+              end
+            end
+          end
+        end
       end
     end
   end
@@ -1003,7 +1189,7 @@ def generate_class_code(io : IO, c : JSON::Any, keywords : Hash(String, String),
           end
           defined_class_methods.add("def #{clean_p_name}")
 
-          # Boolean predicate alias
+          # Boolean predicate alias or nil-safe Object property `?` accessor
           if p_type == "bool" || raw_getter.starts_with?("is_") || raw_getter.starts_with?("has_")
             pred_name = "#{clean_p_name}?"
             pred_sig = "def #{pred_name}"
@@ -1011,6 +1197,20 @@ def generate_class_code(io : IO, c : JSON::Any, keywords : Hash(String, String),
               defined_class_methods.add(pred_sig)
               io.puts "    def #{pred_name}"
               io.puts "      #{clean_p_name}"
+              io.puts "    end\n"
+            end
+          elsif class_names.includes?(p_type)
+            prop_q_name = "#{clean_p_name}?"
+            prop_q_sig = "def #{prop_q_name}"
+            prop_ret_type = resolve_return_type(p_type, name, type_map)[:crystal_type]
+            bool_preds_for_cls = hierarchy_bool_preds[name]?
+            if !defined_class_methods.includes?(prop_q_sig) &&
+               !(class_manuals && class_manuals.includes?(prop_q_name)) &&
+               !(bool_preds_for_cls && bool_preds_for_cls.includes?(prop_q_name))
+              defined_class_methods.add(prop_q_sig)
+              io.puts "    # Nil-safe property `#{raw_p_name}` accessor (returns `nil` when null or freed)"
+              io.puts "    def #{prop_q_name} : #{prop_ret_type}?"
+              io.puts "      #{clean_p_name}.if_alive"
               io.puts "    end\n"
             end
           end
@@ -1023,9 +1223,9 @@ def generate_class_code(io : IO, c : JSON::Any, keywords : Hash(String, String),
               io.puts "      instance.#{clean_p_name}"
               io.puts "    end\n"
             end
-            if p_type == "bool" || raw_getter.starts_with?("is_") || raw_getter.starts_with?("has_")
+            if p_type == "bool" || raw_getter.starts_with?("is_") || raw_getter.starts_with?("has_") || class_names.includes?(p_type)
               pred_get_sig = "def self.#{clean_p_name}?"
-              if !defined_class_methods.includes?(pred_get_sig)
+              if !defined_class_methods.includes?(pred_get_sig) && defined_class_methods.includes?("def #{clean_p_name}?")
                 defined_class_methods.add(pred_get_sig)
                 io.puts "    def self.#{clean_p_name}?"
                 io.puts "      instance.#{clean_p_name}?"
@@ -1132,7 +1332,7 @@ num_parts.times do |part_idx|
     f.puts "# Generated classes part #{part_num} (in topological order)"
     f.puts "module Godot"
     part_classes.each do |c|
-      generate_class_code(f, c, keywords, type_map, class_names, all_method_names, manual_methods, predicate_aliases, singleton_classes)
+      generate_class_code(f, c, keywords, type_map, class_names, all_method_names, manual_methods, predicate_aliases, singleton_classes, hierarchy_bool_preds)
     end
     f.puts "end"
   end

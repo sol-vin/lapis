@@ -26,7 +26,8 @@ module Godot
     # while maintaining a synchronized `SignalSubscription` for lifecycle and dynamic fallback.
     def connect(flags : ConnectFlags = ConnectFlags::None, receiver : Godot::Object? = nil, &block : *T -> Void) : SignalSubscription
       cb = block
-      sub = @target.connect(@name, flags, receiver: receiver) do |args|
+      resolved_receiver = receiver || ::Godot.infer_signal_receiver(@target, cb.closure_data)
+      sub = @target.connect(@name, flags, receiver: resolved_receiver) do |args|
         {% begin %}
           {% if T.size == 0 %}
             cb.call
@@ -71,7 +72,8 @@ module Godot
       receiver : Godot::Object? = nil
     ) : SignalSubscription forall R
       actual_flags = once ? (flags | ConnectFlags::OneShot) : flags
-      sub = @target.connect(@name, actual_flags, receiver: receiver) do |args|
+      resolved_receiver = receiver || ::Godot.infer_signal_receiver(@target, proc.closure_data, allow_single_capture_env: true)
+      sub = @target.connect(@name, actual_flags, receiver: resolved_receiver) do |args|
         {% begin %}
           {% if T.size == 0 %}
             proc.call
@@ -157,20 +159,20 @@ module Godot
     end
 
     # Backwards-compatibility helper redirecting to ConnectFlags::OneShot
-    def connect_one_shot(&block : *T -> Void) : SignalSubscription
-      connect(flags: ConnectFlags::OneShot, &block)
+    def connect_one_shot(receiver : Godot::Object? = nil, &block : *T -> Void) : SignalSubscription
+      connect(flags: ConnectFlags::OneShot, receiver: receiver, &block)
     end
 
     # Idiomatic shorthand alias for `connect_one_shot`
-    def once(&block : *T -> Void) : SignalSubscription
-      connect(flags: ConnectFlags::OneShot, &block)
+    def once(receiver : Godot::Object? = nil, &block : *T -> Void) : SignalSubscription
+      connect(flags: ConnectFlags::OneShot, receiver: receiver, &block)
     end
 
     # Emits this typed signal with strictly ZERO GC heap allocations on the typed hot path.
     @[ZeroAllocation]
     @[HotPath]
     def emit(*args : *T) : self
-      @target.check_alive!
+      return self unless @target.ensure_operation_allowed!("emit")
       ::Godot::SignalSpy.record(@target.class.name, @name, {{ T.size }})
       tid = target_id
       ::Lapis::Core::StaticSignalTable.global.emit_by_hash(tid, @signal_hash, *args)

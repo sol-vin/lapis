@@ -41,9 +41,12 @@ test_suite "DestructionAndThreadsMultiFrame" do
     assert_false probe.alive?
     assert_true probe.destroyed?
 
-    # Calling methods on dead node raises DisposedObjectError safely
-    assert_raises(Godot::DisposedObjectError) do
-      probe.call("get_name")
+    # Calling methods on dead node absorbs safely by default and raises DisposedObjectError in strict mode
+    assert_eq probe.call_str("get_name"), ""
+    Godot::DeadPointerArmor.with_policy(:raise) do
+      assert_raises(Godot::DisposedObjectError) do
+        probe.call("get_name")
+      end
     end
   end
 

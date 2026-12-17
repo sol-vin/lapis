@@ -1,4 +1,9 @@
 module Godot
+  module ObjectNullReturnTLS
+    @[ThreadLocal]
+    class_property? creating_null_return : Bool = false
+  end
+
   module ObjectHandcraftedBinds
     @@mb_get_meta : UInt64 = 0_u64
 
@@ -18,11 +23,16 @@ module Godot
     property pointer : Void* = Pointer(Void).null
     getter instance_id : UInt64 = 0_u64
     getter? destroyed : Bool = false
+    getter? _null_engine_return : Bool = false
     @_bound_signal_cache : ::Hash(String, ::Godot::BoundSignal)? = nil
     @_static_signals_bound_tid : UInt64 = 0_u64
     @_script_linked : Bool = false
 
     def initialize(@pointer : Void* = Pointer(Void).null)
+      if ::Godot::ObjectNullReturnTLS.creating_null_return?
+        @_null_engine_return = true
+        return
+      end
       if !@pointer.null?
         @instance_id = Bridge.object_get_instance_id(@pointer)
         ::Godot::LeakTracker.register(@instance_id, self.class.name, __FILE__, __LINE__)
@@ -35,12 +45,38 @@ module Godot
       RefCounted._clear_constructed_ptr_if_matches(@pointer) unless @pointer.null?
     end
 
+    # Internal tagger marking this wrapper as a C++ `nullptr` engine return value.
+    def _mark_null_engine_return! : self
+      @_null_engine_return = true
+      self
+    end
+
+    # Constructs a lightweight Null-Object sentinel representing a C++ `nullptr` return.
+    # Distinct from a pure-Crystal detached unit-spec instance (`MyNode.new`):
+    # `active?` and `alive?` are false, `null?` is true, and `as_a?` / `godot_as?` return `nil`.
+    def self._null_return : self
+      {% if @type.abstract? %}
+        raise "Cannot instantiate abstract Godot class #{self}"
+      {% else %}
+        prev = ::Godot::ObjectNullReturnTLS.creating_null_return?
+        ::Godot::ObjectNullReturnTLS.creating_null_return = true
+        begin
+          inst = {{ @type }}.new(Pointer(Void).null)
+          inst._mark_null_engine_return!
+          inst
+        ensure
+          ::Godot::ObjectNullReturnTLS.creating_null_return = prev
+        end
+      {% end %}
+    end
+
     def pointer=(val : Void*)
       if @pointer == val
         return val if val.null? || @instance_id != 0_u64 || Bridge.api.null?
       end
       @pointer = val
       if !@pointer.null?
+        @_null_engine_return = false
         @instance_id = Bridge.object_get_instance_id(@pointer)
         ::Godot::LeakTracker.register(@instance_id, self.class.name, __FILE__, __LINE__)
         _godot_bind_static_signals
@@ -49,11 +85,58 @@ module Godot
       end
     end
 
+    # Idempotently scrubs a dangling `@pointer` on an externally freed wrapper.
+    def _scrub_dead_pointer!(unregister_bridge : Bool = true) : Void
+      old_ptr = @pointer
+      was_destroyed = @destroyed
+      @pointer = Pointer(Void).null
+      @destroyed = true
+      if unregister_bridge && !old_ptr.null?
+        Bridge.unregister_alive_instance_by_ptr(old_ptr, self)
+      end
+      if !was_destroyed && @instance_id != 0_u64
+        ::Godot::TombstoneTracker.record_freed(@instance_id, self.class.name)
+        ::Godot::LeakTracker.unregister(@instance_id)
+      end
+    end
+
+    # Scrubs this wrapper upon detecting a freed native object and applies `DeadPointerArmor` policy.
+    def _on_dead_engine_access!(operation : String = "") : Void
+      _scrub_dead_pointer!
+      ::Godot::DeadPointerArmor.handle_dead_access!(@instance_id, self.class.name, operation)
+    end
+
+    # Fast-path live native pointer accessor for FFI / `ptrcall` argument marshalling.
+    # Validates `@instance_id` against ObjectDB with zero syscalls; if the underlying
+    # engine object was freed, scrubs `@pointer` to null, triggers `DeadPointerArmor`, and returns null.
+    @[AlwaysInline]
+    def live_pointer(operation : String = "") : Void*
+      return Pointer(Void).null if @pointer.null?
+      if @destroyed || (@instance_id > 0_u64 && !Bridge.is_instance_valid(@instance_id)) || (@instance_id == 0_u64 && Bridge.ready? && !Bridge.is_object_valid(@pointer))
+        _on_dead_engine_access!(operation)
+        return Pointer(Void).null
+      end
+      @pointer
+    end
+
+    # Validates whether an operation (reflection, metadata, signal emission) may proceed on `self`.
+    # Returns `true` for live engine objects and pure-Crystal detached unit-spec instances;
+    # returns `false` for `_null_return` wrappers and freed engine objects (applying `DeadPointerArmor`).
+    @[AlwaysInline]
+    def ensure_operation_allowed!(operation : String = "") : Bool
+      return false if @_null_engine_return
+      if @destroyed || (@instance_id > 0_u64 && !Bridge.is_instance_valid(@instance_id)) || (!@pointer.null? && @instance_id == 0_u64 && Bridge.ready? && !Bridge.is_object_valid(@pointer))
+        _on_dead_engine_access!(operation)
+        return false
+      end
+      true
+    end
+
     # Wraps a raw pointer returned by `godot_ptrcall`, reusing any live extension instance.
     # Overridden on `Godot::RefCounted` to adopt the +1 reference returned by `PtrToArg<Ref<T>>::encode`.
     def self._wrap_ptrcall_return(ptr : Void*) : self
       if ptr.null?
-        return new(ptr)
+        return _null_return
       end
       {% if @type == ::Godot::Object %}
         if Bridge.object_is_class(ptr, "RefCounted")
@@ -61,20 +144,34 @@ module Godot
         end
       {% end %}
       if alive = Bridge.find_alive_instance(ptr)
+        if !alive.active?
+          alive._scrub_dead_pointer!
+          return _null_return
+        end
         alive.as?(self) || new(ptr)
       else
-        new(ptr)
+        inst = new(ptr)
+        if Bridge.ready? && inst.instance_id == 0_u64
+          return _null_return
+        end
+        inst
       end
     end
 
     def self._wrap_ptrcall_return_or_nil(ptr : Void*) : self?
       return nil if ptr.null?
-      _wrap_ptrcall_return(ptr)
+      res = _wrap_ptrcall_return(ptr)
+      res._null_engine_return? ? nil : res
     end
 
-    # Returns true if the underlying engine pointer is null or invalid
+    # Returns true if the underlying engine pointer is null, a null engine return, or freed in ObjectDB.
     def null? : Bool
-      @pointer.null?
+      return true if @pointer.null? || @destroyed || @_null_engine_return
+      if (@instance_id > 0_u64 && !Bridge.is_instance_valid(@instance_id)) || (@instance_id == 0_u64 && Bridge.ready? && !Bridge.is_object_valid(@pointer))
+        _scrub_dead_pointer!
+        return true
+      end
+      false
     end
 
     # Returns true if the underlying engine pointer is non-null and currently valid
@@ -82,10 +179,16 @@ module Godot
       !@pointer.null? && alive?
     end
 
+    # Returns `self` when active (live engine object or detached unit-spec instance), or `nil` if null/freed.
+    @[AlwaysInline]
+    def presence : self?
+      active? ? self : nil
+    end
+
     # Returns true when this object wraps a non-null native Godot pointer and the C++ bridge is live.
     @[AlwaysInline]
     def engine_backed? : Bool
-      !@pointer.null? && !@destroyed && ::Godot::Bridge.ready?
+      !@pointer.null? && !@destroyed && !@_null_engine_return && ::Godot::Bridge.ready?
     end
 
     # Returns true when this object is running as a pure-Crystal detached instance without a live engine pointer.
@@ -100,46 +203,12 @@ module Godot
       !engine_backed?
     end
 
-    # Polymorphically downcasts this Godot object wrapper to target type `T`, or returns nil if type mismatch or pointer is null.
-    def as_a?(type : T.class) : T? forall T
-      return self.as?(T) if self.is_a?(T)
-      return nil if @pointer.null?
-      if inst = Bridge.find_alive_instance(@pointer)
-        if casted = inst.as?(T)
-          return casted
-        end
-      end
-      {% if T < Godot::Object %}
-        t_name = {{ T.name.stringify.split("::").last }}
-        if Bridge.object_is_class(@pointer, t_name)
-          T.new(@pointer)
-        else
-          nil
-        end
-      {% else %}
-        self.as?(T)
-      {% end %}
-    end
-
-    # Polymorphically downcasts this Godot object wrapper to target type `T`, raising `TypeCastError` if invalid.
-    def as_a(type : T.class) : T forall T
-      as_a?(type) || raise TypeCastError.new("Cannot cast #{self.class.name} to #{T.name}")
-    end
-
     # Ergonomic aliases for polymorphic downcasting
     def as_g?(type : T.class) : T? forall T
       as_a?(type)
     end
 
     def as_g(type : T.class) : T forall T
-      as_a(type)
-    end
-
-    def godot_as?(type : T.class) : T? forall T
-      as_a?(type)
-    end
-
-    def godot_as(type : T.class) : T forall T
       as_a(type)
     end
 
@@ -328,7 +397,7 @@ module Godot
                       \{% if ivar.type.nilable? %}
                         self.\{{ ivar.name.id }} = nil
                       \{% else %}
-                        self.\{{ ivar.name.id }} = \{{ non_nil_t }}.new(Pointer(Void).null)
+                        self.\{{ ivar.name.id }} = \{{ non_nil_t }}._null_return
                       \{% end %}
                     else
                       self.\{{ ivar.name.id }} = ::Godot::Bridge.find_alive_instance(obj_ptr).as?(\{{ non_nil_t }}) || \{{ non_nil_t }}.new(obj_ptr)
@@ -367,7 +436,7 @@ module Godot
                     ret_ptr.as(Int64*).value = self.\{{ ivar.name.id }}.try(&.to_i64) || 0_i64
                   \{% elsif non_nil_t <= ::Godot::Object %}
                     obj_val = self.\{{ ivar.name.id }}
-                    ret_ptr.as(Void**).value = (obj_val && obj_val.alive?) ? obj_val.pointer : Pointer(Void).null
+                    ret_ptr.as(Void**).value = obj_val ? obj_val.live_pointer : Pointer(Void).null
                   \{% end %}
                   return
                 end
@@ -513,7 +582,7 @@ module Godot
     end
 
     def ==(other : Nil) : Bool
-      @pointer.null?
+      null?
     end
 
     # Hashing based on engine instance ID for use in Sets and Hash keys
@@ -527,16 +596,34 @@ module Godot
 
     # Returns true if this object instance has a valid engine pointer and is alive in Godot's ObjectDB
     def alive? : Bool
-      return false if @destroyed || @pointer.null? || @instance_id == 0_u64
-      Bridge.is_instance_valid(@instance_id)
+      return false if @destroyed || @_null_engine_return || @pointer.null? || @instance_id == 0_u64
+      if Bridge.is_instance_valid(@instance_id)
+        true
+      else
+        _scrub_dead_pointer!
+        false
+      end
     end
 
-    # Returns true if the object is active and not destroyed (works in both engine and standalone unit specs)
+    # Returns true if the object is active and usable (true for live engine objects and detached pure-Crystal unit-spec instances; false for freed engine objects and `_null_return` wrappers).
     def active? : Bool
-      if !@pointer.null? && @instance_id > 0
-        alive?
+      return false if @destroyed || @_null_engine_return
+      if @instance_id > 0_u64
+        if Bridge.is_instance_valid(@instance_id)
+          true
+        else
+          _scrub_dead_pointer!
+          false
+        end
+      elsif !@pointer.null? && Bridge.ready?
+        if Bridge.is_object_valid(@pointer)
+          true
+        else
+          _scrub_dead_pointer!
+          false
+        end
       else
-        !@destroyed
+        true
       end
     end
 
@@ -561,29 +648,28 @@ module Godot
       yield self
     end
 
-    # Re-wraps or downcasts this Godot object pointer to the requested Godot wrapper class T,
-    # verifying that the underlying native object inherits from T. Returns nil if invalid or incompatible.
+    # Re-wraps or downcasts this Godot object pointer to the requested Godot wrapper class or mixin T,
+    # verifying that the object is active and inherits from T. Returns nil if null engine return, dead, or incompatible.
     def as_a?(type : T.class) : T? forall T
-      {% if T <= Godot::Object %}
-        return nil unless active?
-        if self.is_a?(T)
-          return self
-        end
-        if !@pointer.null?
-          if alive = Bridge.find_alive_instance(@pointer)
-            if typed = alive.as?(T)
-              return typed
-            end
+      return nil unless active?
+      if self.is_a?(T)
+        return self.as?(T)
+      end
+      ptr = live_pointer
+      if !ptr.null?
+        if alive = Bridge.find_alive_instance(ptr)
+          if typed = alive.as?(T)
+            return typed
           end
+        end
+        {% if T <= Godot::Object %}
           class_name = {{ T.name.stringify.split("::").last }}
-          if Bridge.object_is_class(@pointer, class_name)
-            return T.new(@pointer)
+          if Bridge.object_is_class(ptr, class_name)
+            return T.new(ptr)
           end
-        end
-        nil
-      {% else %}
-        nil
-      {% end %}
+        {% end %}
+      end
+      nil
     end
 
     # Re-wraps or downcasts this Godot object pointer to the requested Godot wrapper class T,
@@ -628,8 +714,9 @@ module Godot
 
     # Resolves the live Crystal subclass instance registered for this native pointer, or returns self.
     def live_instance : Godot::Object
-      if !@pointer.null?
-        if alive = Bridge.find_alive_instance(@pointer)
+      ptr = live_pointer
+      if !ptr.null?
+        if alive = Bridge.find_alive_instance(ptr)
           return alive
         end
       end
@@ -704,17 +791,17 @@ module Godot
       Godot.editor_hint?
     end
 
-    # Validates that the underlying engine object is still alive before executing bridge calls.
-    # Raises `DisposedObjectError` if the object was destroyed by GDScript, engine, or Crystal.
+    # Validates that the underlying engine object is still alive before executing explicit strict checks.
+    # Always raises `DisposedObjectError` if the object was destroyed by GDScript, engine, or Crystal.
     def check_alive! : Void
-      if @destroyed || (@instance_id > 0 && !Bridge.is_instance_valid(@instance_id))
-        @pointer = Pointer(Void).null
-        {% if flag?(:trace_dead_pointers) %}
+      if @destroyed || (@instance_id > 0 && !Bridge.is_instance_valid(@instance_id)) || (!@pointer.null? && @instance_id == 0_u64 && Bridge.ready? && !Bridge.is_object_valid(@pointer))
+        _scrub_dead_pointer!
+        if ::Godot::TombstoneTracker.enabled?
           msg = ::Godot::TombstoneTracker.format_disposed_message(@instance_id)
           raise DisposedObjectError.new(@instance_id, msg)
-        {% else %}
+        else
           raise DisposedObjectError.new(@instance_id)
-        {% end %}
+        end
       end
     end
 
@@ -729,11 +816,14 @@ module Godot
         target_ptr = @pointer
         inst_id = @instance_id
         @pointer = Pointer(Void).null
-        Bridge.unregister_alive_instance_by_ptr(target_ptr)
-        if !self.is_a?(RefCounted) && (inst_id == 0 || Bridge.is_instance_valid(inst_id))
+        still_valid = (inst_id == 0_u64 || Bridge.is_instance_valid(inst_id))
+        if still_valid && !self.is_a?(RefCounted)
+          Bridge.unregister_alive_instance_by_ptr(target_ptr)
           # RefCounted instances are managed by Godot's atomic reference counter;
           # calling memdelete directly corrupts engine memory and causes heap corruption.
           Bridge.object_destroy(target_ptr)
+        else
+          Bridge.unregister_alive_instance_by_ptr(target_ptr, self)
         end
       end
       Godot.clear_signal_subscriptions(tid, yield_awaiters: true)
@@ -1098,7 +1188,7 @@ module Godot
     @[ZeroAllocation]
     @[HotPath]
     def emit_signal(name : String) : Void
-      check_alive!
+      return unless ensure_operation_allowed!("emit_signal")
       ::Godot::SignalSpy.record(self.class.name, name, 0)
       tid = signal_target_id
       ::Lapis::Core::StaticSignalTable.global.emit_standalone_zero_arg(tid, name)
@@ -1111,7 +1201,7 @@ module Godot
 
     # Emits a signal with variable arguments on this Godot object.
     def emit_signal(name : String, *args) : Void
-      check_alive!
+      return unless ensure_operation_allowed!("emit_signal")
       ::Godot::SignalSpy.record(self.class.name, name, args.size)
       if !@pointer.null? && Bridge.available?
         Bridge.emit_signal(@pointer, name, *args)
@@ -1165,7 +1255,8 @@ module Godot
 
     # Calls the named method on the object during idle time.
     def call_deferred(method : String, *args) : Void*
-      check_alive!
+      return Pointer(Void).null unless ensure_operation_allowed!("call_deferred")
+      return Pointer(Void).null if @pointer.null?
       Bridge.object_call_deferred(@pointer, method, *args)
       Pointer(Void).null
     end
@@ -1173,7 +1264,7 @@ module Godot
     # Calls the named method on the object with variable arguments, returning the result as a `Godot::Variant`.
     # If this wrapper points to a live Crystal subclass instance, dispatches polymorphically through it.
     def call(method : String, *args) : Variant
-      check_alive!
+      return Variant.new(nil) unless ensure_operation_allowed!("call")
       target = (!@pointer.null? && (alive = Bridge.find_alive_instance(@pointer))) ? alive : self
       if args.size == 0
         return Variant.new(nil) if target._godot_dispatch_crystal_0(method)
@@ -1186,12 +1277,13 @@ module Godot
           return Variant.new(nil)
         end
       end
+      return Variant.new(nil) if @pointer.null?
       Bridge.object_call_ret_variant(@pointer, method, *args)
     end
 
     # Calls the named method on the object with an array of Variants, returning the result as a `Godot::Variant`.
     def call(method : String, args : ::Array(Variant)) : Variant
-      check_alive!
+      return Variant.new(nil) unless ensure_operation_allowed!("call")
       case args.size
       when 0
         call(method)
@@ -1210,7 +1302,7 @@ module Godot
 
     # Dynamically sets a property value on this object.
     def set(property : String | Symbol, value : T) : Void forall T
-      check_alive!
+      return unless ensure_operation_allowed!("set")
       if !@pointer.null?
         call("set", property.to_s, value)
       end
@@ -1218,9 +1310,9 @@ module Godot
 
     # Attaches or detaches a Godot Script (e.g. `Godot::GDScript` or `Godot::Script`) on this object.
     def set_script(script : Godot::Object?) : Void
-      check_alive!
+      return unless ensure_operation_allowed!("set_script")
       return unless engine_backed?
-      if script && !script.pointer.null?
+      if script && !script.live_pointer.null?
         Bridge.object_call(@pointer, "set_script", script)
       else
         call("set_script", nil)
@@ -1237,21 +1329,21 @@ module Godot
     # node.set_meta("spawner_id", "wave_01")
     # ```
     def set_meta(key : String | Symbol, value : String | Int32 | Int64 | Float32 | Float64 | Bool | Symbol | Vector2 | Vector2i | Vector3 | Vector3i | Color | Transform3D | Basis | AABB | Quaternion | Plane | Rect2) : Void
-      check_alive!
+      return unless ensure_operation_allowed!("set_meta")
       if engine_backed?
         call("set_meta", key.to_s, value)
       end
     end
 
     def set_meta(key : String | Symbol, value : Godot::Object) : Void
-      check_alive!
+      return unless ensure_operation_allowed!("set_meta")
       if engine_backed?
         Bridge.object_call(@pointer, "set_meta", key.to_s, value)
       end
     end
 
     def set_meta(name : String, value : Pointer(Void)) : Void
-      check_alive!
+      return unless ensure_operation_allowed!("set_meta")
       if engine_backed?
         call("set_meta", name, value.address.to_i64)
       end
@@ -1262,7 +1354,7 @@ module Godot
     end
 
     def set_meta(key : String | Symbol, value : Variant) : Void
-      check_alive!
+      return unless ensure_operation_allowed!("set_meta")
       if engine_backed?
         call("set_meta", [Variant.new(key.to_s), value])
       end
@@ -1270,8 +1362,8 @@ module Godot
 
     def get_meta(name : String, default : Pointer(Void)? = nil) : Pointer(Void)
       fallback = default || Pointer(Void).null
+      return fallback unless ensure_operation_allowed!("get_meta")
       return fallback unless engine_backed?
-      check_alive!
       return fallback unless has_meta(name)
       addr = call_i64("get_meta", name)
       return Pointer(Void).new(addr.to_u64) if addr != 0_i64
@@ -1287,8 +1379,8 @@ module Godot
     end
 
     def get_meta_vector2(key : String | Symbol, default : Vector2 = Vector2.zero) : Vector2
+      return default unless ensure_operation_allowed!("get_meta_vector2")
       return default unless engine_backed?
-      check_alive!
       return default unless has_meta(key)
       mb = ObjectHandcraftedBinds.mb_get_meta
       sn_0 = Bridge.make_string_name(key.to_s)
@@ -1306,8 +1398,8 @@ module Godot
     end
 
     def get_meta_vector3(key : String | Symbol, default : Vector3 = Vector3.zero) : Vector3
+      return default unless ensure_operation_allowed!("get_meta_vector3")
       return default unless engine_backed?
-      check_alive!
       return default unless has_meta(key)
       mb = ObjectHandcraftedBinds.mb_get_meta
       sn_0 = Bridge.make_string_name(key.to_s)
@@ -1325,8 +1417,8 @@ module Godot
     end
 
     def get_meta_transform3d(key : String | Symbol, default : Transform3D = Transform3D.identity) : Transform3D
+      return default unless ensure_operation_allowed!("get_meta_transform3d")
       return default unless engine_backed?
-      check_alive!
       return default unless has_meta(key)
       mb = ObjectHandcraftedBinds.mb_get_meta
       sn_0 = Bridge.make_string_name(key.to_s)
@@ -1344,8 +1436,8 @@ module Godot
     end
 
     def get_meta_color(key : String | Symbol, default : Color = Color::WHITE) : Color
+      return default unless ensure_operation_allowed!("get_meta_color")
       return default unless engine_backed?
-      check_alive!
       return default unless has_meta(key)
       mb = ObjectHandcraftedBinds.mb_get_meta
       sn_0 = Bridge.make_string_name(key.to_s)
@@ -1364,8 +1456,8 @@ module Godot
 
     # Retrieves boolean metadata stored on this object, or `default` if not set.
     def get_meta_bool(key : String | Symbol, default : Bool = false) : Bool
+      return default unless ensure_operation_allowed!("get_meta_bool")
       return default unless engine_backed?
-      check_alive!
       return default unless has_meta(key)
       call_bool("get_meta", key.to_s)
     end
@@ -1377,8 +1469,8 @@ module Godot
     # id = node.get_meta_str(:spawner_id)
     # ```
     def get_meta_str(key : String | Symbol, default : String = "") : String
+      return default unless ensure_operation_allowed!("get_meta_str")
       return default unless engine_backed?
-      check_alive!
       return default unless has_meta(key)
       call_str("get_meta", key.to_s)
     end
@@ -1390,8 +1482,8 @@ module Godot
     # tier = node.get_meta_i64(:enemy_tier)
     # ```
     def get_meta_i64(key : String | Symbol, default : Int64 = 0_i64) : Int64
+      return default unless ensure_operation_allowed!("get_meta_i64")
       return default unless engine_backed?
-      check_alive!
       return default unless has_meta(key)
       call_i64("get_meta", key.to_s)
     end
@@ -1408,8 +1500,8 @@ module Godot
     # multiplier = node.get_meta_f64(:difficulty_multiplier)
     # ```
     def get_meta_f64(key : String | Symbol, default : Float64 = 0.0) : Float64
+      return default unless ensure_operation_allowed!("get_meta_f64")
       return default unless engine_backed?
-      check_alive!
       return default unless has_meta(key)
       call_f64("get_meta", key.to_s)
     end
@@ -1422,7 +1514,7 @@ module Godot
     # Safely stores a reference to a `Godot::Object` in metadata using its monotonic 64-bit ObjectDB `instance_id`.
     # Passing `nil` or a disposed object removes the metadata entry.
     def set_meta_object(key : String | Symbol, obj : Godot::Object?) : Void
-      check_alive!
+      return unless ensure_operation_allowed!("set_meta_object")
       return unless engine_backed?
       if obj.nil? || !obj.alive?
         remove_meta(key.to_s) if has_meta(key.to_s)
@@ -1435,8 +1527,8 @@ module Godot
     # Safely retrieves a `Godot::Object` from metadata by validating its 64-bit ObjectDB `instance_id`
     # (or direct object Variant) and resolving any live Crystal subclass instance.
     def get_meta_object(key : String | Symbol, type : T.class = Godot::Object) : T? forall T
+      return nil unless ensure_operation_allowed!("get_meta_object")
       return nil unless engine_backed?
-      check_alive!
       return nil unless has_meta(key.to_s)
       raw_id = call_i64("get_meta", key.to_s)
       if raw_id != 0_i64
@@ -1485,8 +1577,8 @@ module Godot
     # end
     # ```
     def has_meta(key : String | Symbol) : Bool
+      return false unless ensure_operation_allowed!("has_meta")
       return false unless engine_backed?
-      check_alive!
       call_bool("has_meta", key.to_s)
     end
 
@@ -1497,7 +1589,7 @@ module Godot
     # node.remove_meta(:temporary_status)
     # ```
     def remove_meta(key : String | Symbol) : Void
-      check_alive!
+      return unless ensure_operation_allowed!("remove_meta")
       if !@pointer.null?
         call("remove_meta", key.to_s)
       end
@@ -1505,11 +1597,13 @@ module Godot
 
     # Calls the named method and returns an Object/Node (or nil if null)
     def call_obj(method : String, *args) : Node?
-      check_alive!
+      return nil unless ensure_operation_allowed!("call_obj")
+      return nil if @pointer.null?
       ptr = Bridge.object_call_ret_object(@pointer, method, *args)
       return nil if ptr.null?
       if Bridge.object_is_class(ptr, "RefCounted")
         rc = RefCounted._wrap_returned_ref(RefCounted, ptr)
+        return nil if rc._null_engine_return?
         node = Node.new(ptr)
         node._held_ref = rc
         return node
@@ -1524,7 +1618,8 @@ module Godot
 
     # Calls the named method and returns the result cast to T (or nil if null)
     def call_obj_as(type : T.class, method : String, *args) : T? forall T
-      check_alive!
+      return nil unless ensure_operation_allowed!("call_obj_as")
+      return nil if @pointer.null?
       ptr = Bridge.object_call_ret_object(@pointer, method, *args)
       return nil if ptr.null?
       {% if T <= ::Godot::RefCounted %}
@@ -1552,25 +1647,29 @@ module Godot
 
     # Calls the named method and returns the result as Int64
     def call_i64(method : String, *args) : Int64
-      check_alive!
+      return 0_i64 unless ensure_operation_allowed!("call_i64")
+      return 0_i64 if @pointer.null?
       Bridge.object_call_ret_int(@pointer, method, *args)
     end
 
     # Calls the named method and returns the result as Float64
     def call_f64(method : String, *args) : Float64
-      check_alive!
+      return 0.0 unless ensure_operation_allowed!("call_f64")
+      return 0.0 if @pointer.null?
       Bridge.object_call_ret_float(@pointer, method, *args)
     end
 
     # Calls the named method and returns the result as Bool
     def call_bool(method : String, *args) : Bool
-      check_alive!
+      return false unless ensure_operation_allowed!("call_bool")
+      return false if @pointer.null?
       Bridge.object_call_ret_bool(@pointer, method, *args)
     end
 
     # Calls the named method and returns the result as String
     def call_str(method : String, *args) : String
-      check_alive!
+      return "" unless ensure_operation_allowed!("call_str")
+      return "" if @pointer.null?
       Bridge.object_call_ret_string(@pointer, method, *args)
     end
 
@@ -1588,8 +1687,13 @@ module Godot
 
     # Connects a callback proc to the named signal.
     def connect(signal_name : String, flags : ::Godot::ConnectFlags = ::Godot::ConnectFlags::None, callback : Proc(::Array(Variant), Void)? = nil, receiver : Godot::Object? = nil) : SignalSubscription
-      check_alive!
-      sub = Godot.subscribe_signal(signal_target_id, signal_name, flags, callback, receiver)
+      unless ensure_operation_allowed!("connect")
+        sub = SignalSubscription.new(signal_target_id, signal_name, flags, callback, receiver)
+        sub.mark_unsubscribed!
+        return sub
+      end
+      resolved_receiver = receiver || ::Godot.infer_signal_receiver(self, callback.try(&.closure_data))
+      sub = Godot.subscribe_signal(signal_target_id, signal_name, flags, callback, resolved_receiver)
       if !@pointer.null? && @instance_id > 0
         Bridge.object_connect_signal(@pointer, signal_name, flags.value)
       end
@@ -1598,8 +1702,13 @@ module Godot
 
     # Connects a callback block accepting Array(Variant) to the named signal.
     def connect(signal_name : String, flags : ::Godot::ConnectFlags = ::Godot::ConnectFlags::None, receiver : Godot::Object? = nil, &block : ::Array(Variant) -> Void) : SignalSubscription
-      check_alive!
-      sub = Godot.subscribe_signal(signal_target_id, signal_name, flags, block, receiver)
+      unless ensure_operation_allowed!("connect")
+        sub = SignalSubscription.new(signal_target_id, signal_name, flags, block, receiver)
+        sub.mark_unsubscribed!
+        return sub
+      end
+      resolved_receiver = receiver || ::Godot.infer_signal_receiver(self, block.closure_data)
+      sub = Godot.subscribe_signal(signal_target_id, signal_name, flags, block, resolved_receiver)
       if !@pointer.null? && @instance_id > 0
         Bridge.object_connect_signal(@pointer, signal_name, flags.value)
       end
@@ -1685,7 +1794,7 @@ module Godot
 
     # Returns true if this object or its registered class defines the given signal.
     def has_signal?(signal_name : String) : Bool
-      check_alive!
+      return false unless ensure_operation_allowed!("has_signal?")
       if !@pointer.null? && @instance_id > 0
         return true if has_signal(signal_name)
       end

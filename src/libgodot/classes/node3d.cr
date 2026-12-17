@@ -15,7 +15,7 @@ module Godot
     @top_level : Bool = false
 
     def position : Vector3
-      if !@pointer.null?
+      if !live_pointer.null?
         get_position
       else
         @position
@@ -24,16 +24,16 @@ module Godot
 
     def position=(v : Vector3)
       @position = v
-      if @pointer.null? && !@has_explicit_global_pos
+      if live_pointer.null? && !@has_explicit_global_pos
         @global_position = v
       end
-      if !@pointer.null?
+      if !live_pointer.null?
         set_position(v)
       end
     end
 
     def global_position : Vector3
-      if !@pointer.null?
+      if !live_pointer.null?
         is_inside_tree ? get_global_position : global_transform.origin
       else
         @global_position
@@ -43,10 +43,10 @@ module Godot
     def global_position=(v : Vector3)
       @global_position = v
       @has_explicit_global_pos = true
-      if !@pointer.null?
+      if !live_pointer.null?
         if is_inside_tree
           set_global_position(v)
-        elsif !is_set_as_top_level && (p = get_parent.try(&.godot_as?(Node3D)))
+        elsif !is_set_as_top_level && (p = parent?.try(&.godot_as?(Node3D)))
           set_position(p.global_transform.affine_inverse * v)
         else
           set_position(v)
@@ -55,7 +55,7 @@ module Godot
     end
 
     def rotation : Vector3
-      if !@pointer.null?
+      if !live_pointer.null?
         get_rotation
       else
         @rotation
@@ -64,13 +64,13 @@ module Godot
 
     def rotation=(v : Vector3)
       @rotation = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_rotation(v)
       end
     end
 
     def rotation_degrees : Vector3
-      if !@pointer.null?
+      if !live_pointer.null?
         get_rotation_degrees
       else
         @rotation_degrees
@@ -79,13 +79,13 @@ module Godot
 
     def rotation_degrees=(v : Vector3)
       @rotation_degrees = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_rotation_degrees(v)
       end
     end
 
     def global_rotation : Vector3
-      if !@pointer.null?
+      if !live_pointer.null?
         is_inside_tree ? get_global_rotation : global_transform.basis.get_euler
       else
         @global_rotation
@@ -94,10 +94,10 @@ module Godot
 
     def global_rotation=(v : Vector3)
       @global_rotation = v
-      if !@pointer.null?
+      if !live_pointer.null?
         if is_inside_tree
           set_global_rotation(v)
-        elsif !is_set_as_top_level && (p = get_parent.try(&.godot_as?(Node3D)))
+        elsif !is_set_as_top_level && (p = parent?.try(&.godot_as?(Node3D)))
           local_basis = p.global_basis.inverse * Basis.from_euler(v).scaled(get_scale)
           set_basis(local_basis)
         else
@@ -107,7 +107,7 @@ module Godot
     end
 
     def global_rotation_degrees : Vector3
-      if !@pointer.null?
+      if !live_pointer.null?
         if is_inside_tree
           get_global_rotation_degrees
         else
@@ -122,7 +122,7 @@ module Godot
 
     def global_rotation_degrees=(v : Vector3)
       @global_rotation_degrees = v
-      if !@pointer.null?
+      if !live_pointer.null?
         if is_inside_tree
           set_global_rotation_degrees(v)
         else
@@ -133,7 +133,7 @@ module Godot
     end
 
     def scale : Vector3
-      if !@pointer.null?
+      if !live_pointer.null?
         get_scale
       else
         @scale
@@ -142,13 +142,13 @@ module Godot
 
     def scale=(v : Vector3)
       @scale = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_scale(v)
       end
     end
 
     def transform : Transform3D
-      if !@pointer.null?
+      if !live_pointer.null?
         get_transform
       else
         @transform
@@ -157,16 +157,16 @@ module Godot
 
     def transform=(v : Transform3D)
       @transform = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_transform(v)
       end
     end
 
     def global_transform : Transform3D
-      if !@pointer.null?
+      if !live_pointer.null?
         if is_inside_tree
           get_global_transform
-        elsif !is_set_as_top_level && (p = get_parent.try(&.godot_as?(Node3D)))
+        elsif !is_set_as_top_level && (p = parent?.try(&.godot_as?(Node3D)))
           p.global_transform * get_transform
         else
           get_transform
@@ -178,10 +178,10 @@ module Godot
 
     def global_transform=(v : Transform3D)
       @global_transform = v
-      if !@pointer.null?
+      if !live_pointer.null?
         if is_inside_tree
           set_global_transform(v)
-        elsif !is_set_as_top_level && (p = get_parent.try(&.godot_as?(Node3D)))
+        elsif !is_set_as_top_level && (p = parent?.try(&.godot_as?(Node3D)))
           set_transform(p.global_transform.affine_inverse * v)
         else
           set_transform(v)
@@ -190,7 +190,7 @@ module Godot
     end
 
     def basis : Basis
-      if !@pointer.null?
+      if !live_pointer.null?
         get_basis
       else
         @basis
@@ -199,13 +199,13 @@ module Godot
 
     def basis=(v : Basis)
       @basis = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_basis(v)
       end
     end
 
     def global_basis : Basis
-      if !@pointer.null?
+      if !live_pointer.null?
         is_inside_tree ? get_global_basis : global_transform.basis
       else
         @global_basis
@@ -214,10 +214,10 @@ module Godot
 
     def global_basis=(v : Basis)
       @global_basis = v
-      if !@pointer.null?
+      if !live_pointer.null?
         if is_inside_tree
           set_global_basis(v)
-        elsif !is_set_as_top_level && (p = get_parent.try(&.godot_as?(Node3D)))
+        elsif !is_set_as_top_level && (p = parent?.try(&.godot_as?(Node3D)))
           set_basis(p.global_basis.inverse * v)
         else
           set_basis(v)
@@ -226,7 +226,7 @@ module Godot
     end
 
     def visible : Bool
-      if !@pointer.null?
+      if !live_pointer.null?
         is_visible
       else
         @visible
@@ -235,7 +235,7 @@ module Godot
 
     def visible=(v : Bool)
       @visible = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_visible(v)
       end
     end
@@ -245,7 +245,7 @@ module Godot
     end
 
     def top_level : Bool
-      if !@pointer.null?
+      if !live_pointer.null?
         is_set_as_top_level
       else
         @top_level
@@ -254,7 +254,7 @@ module Godot
 
     def top_level=(v : Bool)
       @top_level = v
-      if !@pointer.null?
+      if !live_pointer.null?
         set_as_top_level(v)
       end
     end

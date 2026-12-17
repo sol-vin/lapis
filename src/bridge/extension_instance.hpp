@@ -1699,6 +1699,12 @@ inline GDExtensionBool generic_class_get(GDExtensionClassInstancePtr p_instance,
                 } else {
                     alignas(void*) char raw_buf[128] = {};
                     inst->desc->get_property(inst->crystal_instance, curr->properties[i].name, raw_buf);
+                    if (vtype == GDEXTENSION_VARIANT_TYPE_OBJECT) {
+                        GDExtensionObjectPtr obj_ptr = *(GDExtensionObjectPtr*)raw_buf;
+                        if (obj_ptr && !bridge_is_object_valid(obj_ptr)) {
+                            *(GDExtensionObjectPtr*)raw_buf = nullptr;
+                        }
+                    }
                     bridge_variant_from_type(vtype, r_ret, raw_buf);
                 }
                 if (is_bridge_verbose()) {

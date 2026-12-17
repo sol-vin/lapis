@@ -8,7 +8,8 @@ module Godot
   class BoundSignal
     # Operator `+` for 1-argument typed Proc (supports `sig += ->(player : Player) { ... }`)
     def +(proc : Proc(T, R)) : self forall T, R
-      sub = @target.connect(@name) do |args|
+      recv = ::Godot.infer_signal_receiver(@target, proc.closure_data, allow_single_capture_env: true)
+      sub = @target.connect(@name, receiver: recv) do |args|
         if args.size >= 1
           raw = args[0].raw
           if raw_node = raw.as?(Godot::Node)
@@ -31,7 +32,8 @@ module Godot
 
     # Operator `+` for 2-argument typed Proc (supports `sig += ->(player : Player, sword : Sword) { ... }`)
     def +(proc : Proc(T0, T1, R)) : self forall T0, T1, R
-      sub = @target.connect(@name) do |args|
+      recv = ::Godot.infer_signal_receiver(@target, proc.closure_data, allow_single_capture_env: true)
+      sub = @target.connect(@name, receiver: recv) do |args|
         if args.size >= 2
           c0 : T0? = nil
           raw0 = args[0].raw
@@ -69,7 +71,8 @@ module Godot
 
     # Operator `+` syntactic sugar for `connect` with a Proc (supports `sig += ->handler`)
     def +(proc : Proc(::Array(Variant), R)) : self forall R
-      sub = @target.connect(@name) do |args|
+      recv = ::Godot.infer_signal_receiver(@target, proc.closure_data, allow_single_capture_env: true)
+      sub = @target.connect(@name, receiver: recv) do |args|
         proc.call(args)
       end
       sub.proc_pointer = proc.pointer
@@ -79,7 +82,8 @@ module Godot
 
     # Operator `+` syntactic sugar for `connect` with a 0-argument Proc (supports `sig += ->handler`)
     def +(proc : Proc(R)) : self forall R
-      sub = @target.connect(@name) do
+      recv = ::Godot.infer_signal_receiver(@target, proc.closure_data, allow_single_capture_env: true)
+      sub = @target.connect(@name, receiver: recv) do
         proc.call
       end
       sub.proc_pointer = proc.pointer
@@ -117,7 +121,8 @@ module Godot
   class TypedSignal(*T) < BoundSignal
     # Operator `+` syntactic sugar for `connect` with a Proc accepting raw Variant array
     def +(proc : Proc(::Array(Variant), R)) : self forall R
-      sub = @target.connect(@name) do |args|
+      recv = ::Godot.infer_signal_receiver(@target, proc.closure_data, allow_single_capture_env: true)
+      sub = @target.connect(@name, receiver: recv) do |args|
         proc.call(args)
       end
       sub.proc_pointer = proc.pointer
@@ -127,9 +132,10 @@ module Godot
 
     # Operator `+` for 1-argument typed Proc (supports exact types and downcasting via StaticSignalTable)
     def +(proc : Proc(U0, R)) : self forall U0, R
+      recv = ::Godot.infer_signal_receiver(@target, proc.closure_data, allow_single_capture_env: true)
       sub = {% begin %}
         {% if T.size >= 1 %}
-          connect do |{% for i in 0...T.size %}arg{{i}},{% end %}|
+          connect(receiver: recv) do |{% for i in 0...T.size %}arg{{i}},{% end %}|
             raw = arg0
             if raw.is_a?(Godot::Object)
               if casted = raw.as_a?(U0)
@@ -144,7 +150,7 @@ module Godot
             end
           end
         {% else %}
-          @target.connect(@name) do |args|
+          @target.connect(@name, receiver: recv) do |args|
             if args.size >= 1
               raw = args[0].raw
               if raw.is_a?(Godot::Object)
@@ -169,9 +175,10 @@ module Godot
 
     # Operator `+` for 2-argument typed Proc (supports exact types and downcasting via StaticSignalTable)
     def +(proc : Proc(U0, U1, R)) : self forall U0, U1, R
+      recv = ::Godot.infer_signal_receiver(@target, proc.closure_data, allow_single_capture_env: true)
       sub = {% begin %}
         {% if T.size >= 2 %}
-          connect do |{% for i in 0...T.size %}arg{{i}},{% end %}|
+          connect(receiver: recv) do |{% for i in 0...T.size %}arg{{i}},{% end %}|
             c0 : U0? = nil
             raw0 = arg0
             if raw0.is_a?(Godot::Object)
@@ -201,7 +208,7 @@ module Godot
             end
           end
         {% else %}
-          @target.connect(@name) do |args|
+          @target.connect(@name, receiver: recv) do |args|
             if args.size >= 2
               c0 : U0? = nil
               raw0 = args[0].raw
@@ -241,13 +248,14 @@ module Godot
 
     # Operator `+` syntactic sugar for 0-argument Proc (supports `sig += ->handler`)
     def +(proc : Proc(R)) : self forall R
+      recv = ::Godot.infer_signal_receiver(@target, proc.closure_data, allow_single_capture_env: true)
       sub = {% begin %}
         {% if T.size == 0 %}
-          connect do
+          connect(receiver: recv) do
             proc.call
           end
         {% else %}
-          connect do |{% for i in 0...T.size %}_arg{{i}},{% end %}|
+          connect(receiver: recv) do |{% for i in 0...T.size %}_arg{{i}},{% end %}|
             proc.call
           end
         {% end %}

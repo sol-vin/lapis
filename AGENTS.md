@@ -169,12 +169,12 @@ LibGodot bridges two distinct memory models:
 If an object is destroyed in Godot or GDScript (e.g. via `queue_free()` or `free()`), standard C-API bindings retain a raw C++ pointer to deallocated memory. Dereferencing this dead pointer causes an immediate, unrecoverable **segmentation fault (`ACCESS_VIOLATION / 0xC0000005`)** that crashes the game without a stack trace.
 
 ### Safety Invariants Every Agent Must Maintain:
-1. **Monotonic 64-bit Instance ID Tracking**:
-   Every `Godot::Object` wrapper tracks its engine-assigned `@instance_id`. Godot's `ObjectDB` generates monotonic 64-bit IDs that never collide with recycled heap addresses.
-2. **Always Enforce `#check_alive!`**:
-   Before performing method dispatches, reflection calls, or scene operations on Godot objects, LibGodot calls `#check_alive!`. If the object was freed by Godot or GDScript, it sets `@pointer = null` and raises `Godot::DisposedObjectError`.
-3. **Defensive Inspection with `#alive?` and `#destroyed?`**:
-   When maintaining references to transient scene entities (enemies, bullets, UI elements), check `#alive?` before accessing them.
+1. **Monotonic 64-bit Instance ID Tracking & Checked `ptrcall`**:
+   Every `Godot::Object` wrapper tracks its engine-assigned `@instance_id` and dispatches instance `ptrcall`s through `Bridge.ptrcall_checked` (`gd_object_get_instance_from_id(id) == ptr`) while marshalling object arguments through `#live_pointer`.
+2. **`DeadPointerArmor` Default Absorption & Opt-In Strictness**:
+   By default (`DeadPointerArmor::Policy::Absorb`), calling methods, properties, metadata helpers, or signals on a freed `Godot::Object` scrubs `@pointer = Pointer(Void).null`, sets `@destroyed = true`, and returns a safe zero/default value (or `T._null_return`) without segfaulting or raising. Explicit `#check_alive!`, `await!`, and `AwaitStatus#value!` always raise `Godot::DisposedObjectError`, and global strict raising is enabled via `-Dstrict_dead_pointers` (`--strict-dead-pointers`) or `DeadPointerArmor.with_policy(:raise)`.
+3. **Idiomatic `?` Object Getters, Auto-Nullifying Properties & `LiveRegistry`**:
+   Never clutter gameplay code with manual `!obj.pointer.null? && obj.alive?` checks. Use nil-returning `?` engine getters (`parent?`, `tree?`, `material?`, `texture?`), nilable `property target : Node3D? = nil` declarations inside `node`/`resource` (which auto-evict freed objects to `nil`), and `Godot::LiveRegistry(T)` / `Godot::LiveCache(K, V)` for active instance tracking.
 4. **Node Ownership Rules**:
    - Nodes added to the scene tree are owned by the tree; call `node.queue_free` to let Godot deallocate them cleanly at frame end.
    - Unparented standalone nodes created via `Godot.create(Godot::Node2D)` are **not** owned by Godot; you **MUST** call `node.destroy` when done with them to prevent native C++ memory leaks.

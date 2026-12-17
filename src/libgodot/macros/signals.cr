@@ -104,7 +104,7 @@ macro signal(name_or_decl, *extra_types)
       if existing = @_typed_sig_{{sig_name.id}}
         existing.emit(*args)
       else
-        check_alive!
+        return unless ensure_operation_allowed!("emit_{{sig_name.id}}")
         ::Godot::SignalSpy.record(self.class.name, "{{sig_name.id}}", {{ param_types.size }})
         tid = signal_target_id
         ::Lapis::Core::StaticSignalTable.global.emit_by_hash(tid, {{sig_name.id}}_signal_hash, *args)
@@ -176,7 +176,7 @@ macro signal(name_or_decl, *extra_types)
       if existing = @_typed_sig_{{sig_name.id}}
         existing.emit
       else
-        check_alive!
+        return unless ensure_operation_allowed!("emit_{{sig_name.id}}")
         ::Godot::SignalSpy.record(self.class.name, "{{sig_name.id}}", 0)
         tid = signal_target_id
         ::Lapis::Core::StaticSignalTable.global.emit_by_hash(tid, {{sig_name.id}}_signal_hash)
@@ -228,19 +228,30 @@ end
 # 5. One-shot execution: `on boss.died, Player, once: true { |p| ... }`
 # 6. Target and signal string: `on enemy, "died" { |bounty| add_score(bounty) }`
 macro on(sig_or_target, *args, once = false, &block)
+  {% _has_self_recv = (@def != nil && !@def.receiver && (@type < ::Godot::Object)) %}
   {% if once %}
     {% if args.size > 0 && (args[0].is_a?(StringLiteral) || args[0].is_a?(SymbolLiteral)) %}
-      ::Godot::BoundSignal.new({{sig_or_target}}, ({{args[0]}}).to_s).once({% if args.size > 1 %}{{args[1..-1].splat}}{% end %}) {{block}}
+      {% _rest = args[1..-1] %}
+      {% _pass_recv = _has_self_recv && (_rest.size == 0 || _rest.all? { |a| a.is_a?(Path) || a.is_a?(Generic) }) %}
+      ::Godot::BoundSignal.new({{sig_or_target}}, ({{args[0]}}).to_s).once({% if _rest.size > 0 %}{{_rest.splat}}{% if _pass_recv %}, receiver: self{% end %}{% elsif _pass_recv %}receiver: self{% end %}) {{block}}
     {% elsif args.size > 0 %}
-      {{sig_or_target}}.once({{args.splat}}) {{block}}
+      {% _pass_recv = _has_self_recv && args.all? { |a| a.is_a?(Path) || a.is_a?(Generic) } %}
+      {{sig_or_target}}.once({{args.splat}}{% if _pass_recv %}, receiver: self{% end %}) {{block}}
+    {% elsif _has_self_recv %}
+      {{sig_or_target}}.once(receiver: self) {{block}}
     {% else %}
       {{sig_or_target}}.once {{block}}
     {% end %}
   {% else %}
     {% if args.size > 0 && (args[0].is_a?(StringLiteral) || args[0].is_a?(SymbolLiteral)) %}
-      ::Godot::BoundSignal.new({{sig_or_target}}, ({{args[0]}}).to_s).connect({% if args.size > 1 %}{{args[1..-1].splat}}{% end %}) {{block}}
+      {% _rest = args[1..-1] %}
+      {% _pass_recv = _has_self_recv && (_rest.size == 0 || _rest.all? { |a| a.is_a?(Path) || a.is_a?(Generic) }) %}
+      ::Godot::BoundSignal.new({{sig_or_target}}, ({{args[0]}}).to_s).connect({% if _rest.size > 0 %}{{_rest.splat}}{% if _pass_recv %}, receiver: self{% end %}{% elsif _pass_recv %}receiver: self{% end %}) {{block}}
     {% elsif args.size > 0 %}
-      {{sig_or_target}}.connect({{args.splat}}) {{block}}
+      {% _pass_recv = _has_self_recv && args.all? { |a| a.is_a?(Path) || a.is_a?(Generic) } %}
+      {{sig_or_target}}.connect({{args.splat}}{% if _pass_recv %}, receiver: self{% end %}) {{block}}
+    {% elsif _has_self_recv %}
+      {{sig_or_target}}.connect(receiver: self) {{block}}
     {% else %}
       {{sig_or_target}}.connect {{block}}
     {% end %}
@@ -294,6 +305,8 @@ macro on_signal(sig_or_target, *args, once = false, &block)
       {% end %}
     {% elsif args.size > 0 %}
       on({{sig_or_target}}, {{args.splat}}, once: {{once}}) {{block}}
+    {% elsif @def != nil && !@def.receiver && (@type < ::Godot::Object) %}
+      ({{sig_or_target}}).bind(once: {{once}}, receiver: self) {{block}}
     {% else %}
       ({{sig_or_target}}).bind(once: {{once}}) {{block}}
     {% end %}
@@ -306,6 +319,8 @@ macro on_signal(sig_or_target, *args, once = false, &block)
     {% end %}
     {% if sig_or_target.is_a?(SymbolLiteral) || sig_or_target.is_a?(StringLiteral) %}
       ::Lapis::Core::StaticSignalTable.global.bind(self.signal_target_id, ({{sig_or_target}}).to_s, {{resolved_proc}}, once: {{once}})
+    {% elsif @def != nil && !@def.receiver && (@type < ::Godot::Object) %}
+      ({{sig_or_target}}).bind({{resolved_proc}}, once: {{once}}, receiver: self)
     {% else %}
       ({{sig_or_target}}).bind({{resolved_proc}}, once: {{once}})
     {% end %}

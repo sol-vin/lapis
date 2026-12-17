@@ -314,6 +314,10 @@ module Godot
       mb = ::Godot::MethodBinds::RayCast2D.mb_get_collider
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Godot::Object)
     end
+    # Nil-safe shorthand accessor for `get_collider?`
+    def collider? : Godot::Object?
+      get_collider?
+    end
     def get_collider_rid() : Int64
       mb = ::Godot::MethodBinds::RayCast2D.mb_get_collider_rid
       godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
@@ -339,7 +343,7 @@ module Godot
     end
     def add_exception(node : CollisionObject2D?) : Void
       mb = ::Godot::MethodBinds::RayCast2D.mb_add_exception
-      arg_ptr_0 = node ? node.pointer : Pointer(Void).null
+      arg_ptr_0 = node ? node.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -353,7 +357,7 @@ module Godot
     end
     def remove_exception(node : CollisionObject2D?) : Void
       mb = ::Godot::MethodBinds::RayCast2D.mb_remove_exception
-      arg_ptr_0 = node ? node.pointer : Pointer(Void).null
+      arg_ptr_0 = node ? node.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -903,6 +907,10 @@ module Godot
       mb = ::Godot::MethodBinds::RayCast3D.mb_get_collider
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Godot::Object)
     end
+    # Nil-safe shorthand accessor for `get_collider?`
+    def collider? : Godot::Object?
+      get_collider?
+    end
     def get_collider_rid() : Int64
       mb = ::Godot::MethodBinds::RayCast3D.mb_get_collider_rid
       godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
@@ -932,7 +940,7 @@ module Godot
     end
     def add_exception(node : CollisionObject3D?) : Void
       mb = ::Godot::MethodBinds::RayCast3D.mb_add_exception
-      arg_ptr_0 = node ? node.pointer : Pointer(Void).null
+      arg_ptr_0 = node ? node.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -946,7 +954,7 @@ module Godot
     end
     def remove_exception(node : CollisionObject3D?) : Void
       mb = ::Godot::MethodBinds::RayCast3D.mb_remove_exception
-      arg_ptr_0 = node ? node.pointer : Pointer(Void).null
+      arg_ptr_0 = node ? node.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -2071,11 +2079,25 @@ module Godot
     def create_from_string(pattern : String, show_error : Bool = true) : RegEx
       self.class.create_from_string(pattern, show_error)
     end
+    # Nil-safe live accessor for `create_from_string` (returns `nil` when null or freed)
+    def self.create_from_string?(pattern : String, show_error : Bool = true) : RegEx?
+      self.create_from_string(pattern, show_error).if_alive
+    end
+    def create_from_string?(pattern : String, show_error : Bool = true) : RegEx?
+      self.class.create_from_string?(pattern, show_error)
+    end
     def clear() : Void
       mb = ::Godot::MethodBinds::RegEx.mb_clear
       godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def compile(pattern : String, show_error : Bool = true) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::RegEx.mb_compile
       str_0 = Bridge.make_string(pattern)
       arg_0 = str_0
@@ -2083,10 +2105,18 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def search(subject : String, offset : Int64 = 0_i64, end_val : Int64 = -1_i64) : RegExMatch
+      if @destroyed
+        _on_dead_engine_access!
+        return RegExMatch._null_return
+      elsif @pointer.null?
+        return RegExMatch._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::RegEx.mb_search
       str_0 = Bridge.make_string(subject)
       arg_0 = str_0
@@ -2096,10 +2126,22 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), RegExMatch)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
+    end
+    # Nil-safe live accessor for `search` (returns `nil` when null or freed)
+    def search?(subject : String, offset : Int64 = 0_i64, end_val : Int64 = -1_i64) : RegExMatch?
+      search(subject, offset, end_val).if_alive
     end
     def search_all(subject : String, offset : Int64 = 0_i64, end_val : Int64 = -1_i64) : Godot::GodotArray(Godot::RegExMatch)
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::GodotArray(Godot::RegExMatch).new
+      elsif @pointer.null?
+        return Godot::GodotArray(Godot::RegExMatch).new
+      end
+      begin
       mb = ::Godot::MethodBinds::RegEx.mb_search_all
       str_0 = Bridge.make_string(subject)
       arg_0 = str_0
@@ -2111,8 +2153,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::RegExMatch, destroy: true)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def sub(subject : String, replacement : String, all : Bool = false, offset : Int64 = 0_i64, end_val : Int64 = -1_i64) : String
       str_0 = Bridge.make_string(subject)
@@ -2388,13 +2431,21 @@ module Godot
       super(pointer)
     end
     def set_remote_node(path : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RemoteTransform2D.mb_set_remote_node
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_remote_node() : NodePath
       NodePath.new(godot_call_str("get_remote_node"))
@@ -2624,13 +2675,21 @@ module Godot
       super(pointer)
     end
     def set_remote_node(path : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RemoteTransform3D.mb_set_remote_node
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_remote_node() : NodePath
       NodePath.new(godot_call_str("get_remote_node"))
@@ -2800,9 +2859,25 @@ module Godot
       mb = ::Godot::MethodBinds::RenderData.mb_get_render_scene_buffers
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, RenderSceneBuffers)
     end
+    # Nil-safe live accessor for `get_render_scene_buffers` (returns `nil` when null or freed)
+    def get_render_scene_buffers?() : RenderSceneBuffers?
+      get_render_scene_buffers().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_render_scene_buffers?`
+    def render_scene_buffers? : RenderSceneBuffers?
+      get_render_scene_buffers?
+    end
     def get_render_scene_data() : RenderSceneData
       mb = ::Godot::MethodBinds::RenderData.mb_get_render_scene_data
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, RenderSceneData)
+    end
+    # Nil-safe live accessor for `get_render_scene_data` (returns `nil` when null or freed)
+    def get_render_scene_data?() : RenderSceneData?
+      get_render_scene_data().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_render_scene_data?`
+    def render_scene_data? : RenderSceneData?
+      get_render_scene_data?
     end
     def get_environment() : Int64
       mb = ::Godot::MethodBinds::RenderData.mb_get_environment
@@ -2842,7 +2917,7 @@ module Godot
     end
     def configure(config : RenderSceneBuffersConfiguration?) : Void
       mb = ::Godot::MethodBinds::RenderSceneBuffers.mb_configure
-      arg_ptr_0 = config ? config.pointer : Pointer(Void).null
+      arg_ptr_0 = config ? config.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -3490,6 +3565,13 @@ module Godot
       super(pointer)
     end
     def has_texture(context : String, name : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderSceneBuffersRD.mb_has_texture
       sn_0 = Bridge.make_string_name(context)
       arg_0 = sn_0
@@ -3497,15 +3579,23 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Predicate alias for `has_texture`
     def has_texture?(context : String, name : String) : Bool
       has_texture(context, name)
     end
     def create_texture(context : String, name : String, data_format : Godot::RenderingDevice::DataFormat | Int, usage_bits : Int64, texture_samples : Godot::RenderingDevice::TextureSamples | Int, size : Vector2i, layers : Int64, mipmaps : Int64, unique : Bool, discardable : Bool) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderSceneBuffersRD.mb_create_texture
       sn_0 = Bridge.make_string_name(context)
       arg_0 = sn_0
@@ -3529,29 +3619,45 @@ module Godot
       arg_9 = pointerof(val_9).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, arg_6, arg_7, arg_8, arg_9]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def create_texture_from_format(context : String, name : String, format : RDTextureFormat?, view : RDTextureView?, unique : Bool) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderSceneBuffersRD.mb_create_texture_from_format
       sn_0 = Bridge.make_string_name(context)
       arg_0 = sn_0
       sn_1 = Bridge.make_string_name(name)
       arg_1 = sn_1
-      arg_ptr_2 = format ? format.pointer : Pointer(Void).null
+      arg_ptr_2 = format ? format.live_pointer : Pointer(Void).null
       arg_2 = pointerof(arg_ptr_2).as(Void*)
-      arg_ptr_3 = view ? view.pointer : Pointer(Void).null
+      arg_ptr_3 = view ? view.live_pointer : Pointer(Void).null
       arg_3 = pointerof(arg_ptr_3).as(Void*)
       val_4 = unique
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def create_texture_view(context : String, name : String, view_name : String, view : RDTextureView?) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderSceneBuffersRD.mb_create_texture_view
       sn_0 = Bridge.make_string_name(context)
       arg_0 = sn_0
@@ -3559,16 +3665,24 @@ module Godot
       arg_1 = sn_1
       sn_2 = Bridge.make_string_name(view_name)
       arg_2 = sn_2
-      arg_ptr_3 = view ? view.pointer : Pointer(Void).null
+      arg_ptr_3 = view ? view.live_pointer : Pointer(Void).null
       arg_3 = pointerof(arg_ptr_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
-      Bridge.free_string_name(sn_2)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+        Bridge.free_string_name(sn_2)
+      end
     end
     def get_texture(context : String, name : String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderSceneBuffersRD.mb_get_texture
       sn_0 = Bridge.make_string_name(context)
       arg_0 = sn_0
@@ -3576,11 +3690,19 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_texture_format(context : String, name : String) : RDTextureFormat
+      if @destroyed
+        _on_dead_engine_access!
+        return RDTextureFormat._null_return
+      elsif @pointer.null?
+        return RDTextureFormat._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderSceneBuffersRD.mb_get_texture_format
       sn_0 = Bridge.make_string_name(context)
       arg_0 = sn_0
@@ -3588,11 +3710,23 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), RDTextureFormat)
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
+    end
+    # Nil-safe live accessor for `get_texture_format` (returns `nil` when null or freed)
+    def get_texture_format?(context : String, name : String) : RDTextureFormat?
+      get_texture_format(context, name).if_alive
     end
     def get_texture_slice(context : String, name : String, layer : Int64, mipmap : Int64, layers : Int64, mipmaps : Int64) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderSceneBuffersRD.mb_get_texture_slice
       sn_0 = Bridge.make_string_name(context)
       arg_0 = sn_0
@@ -3608,11 +3742,19 @@ module Godot
       arg_5 = pointerof(val_5).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_texture_slice_view(context : String, name : String, layer : Int64, mipmap : Int64, layers : Int64, mipmaps : Int64, view : RDTextureView?) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderSceneBuffersRD.mb_get_texture_slice_view
       sn_0 = Bridge.make_string_name(context)
       arg_0 = sn_0
@@ -3626,15 +3768,23 @@ module Godot
       arg_4 = pointerof(val_4).as(Void*)
       val_5 = mipmaps.to_i64
       arg_5 = pointerof(val_5).as(Void*)
-      arg_ptr_6 = view ? view.pointer : Pointer(Void).null
+      arg_ptr_6 = view ? view.live_pointer : Pointer(Void).null
       arg_6 = pointerof(arg_ptr_6).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, arg_6]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_texture_slice_size(context : String, name : String, mipmap : Int64) : Vector2i
+      if @destroyed
+        _on_dead_engine_access!
+        return Vector2i.new
+      elsif @pointer.null?
+        return Vector2i.new
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderSceneBuffersRD.mb_get_texture_slice_size
       sn_0 = Bridge.make_string_name(context)
       arg_0 = sn_0
@@ -3644,18 +3794,27 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Vector2i)
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def clear_context(context : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderSceneBuffersRD.mb_clear_context
       sn_0 = Bridge.make_string_name(context)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_color_texture(msaa : Bool = false) : Int64
       mb = ::Godot::MethodBinds::RenderSceneBuffersRD.mb_get_color_texture
@@ -5749,21 +5908,29 @@ module Godot
     INVALID_FORMAT_ID = -1_i64
 
     def texture_create(format : RDTextureFormat?, view : RDTextureView?, data : Enumerable(Godot::PackedByteArray) = Godot::GodotArray(Godot::PackedByteArray).new) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_texture_create
-      arg_ptr_0 = format ? format.pointer : Pointer(Void).null
+      arg_ptr_0 = format ? format.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
-      arg_ptr_1 = view ? view.pointer : Pointer(Void).null
+      arg_ptr_1 = view ? view.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       arr_2 = Bridge.make_godot_array(data, 29, "")
       arg_2 = arr_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_2)
+      ensure
+        Bridge.free_godot_container(28, arr_2)
+      end
     end
     def texture_create_shared(view : RDTextureView?, with_texture : Int64) : Int64
       mb = ::Godot::MethodBinds::RenderingDevice.mb_texture_create_shared
-      arg_ptr_0 = view ? view.pointer : Pointer(Void).null
+      arg_ptr_0 = view ? view.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = with_texture
       arg_1 = pointerof(val_1).as(Void*)
@@ -5772,7 +5939,7 @@ module Godot
     end
     def texture_create_shared_from_slice(view : RDTextureView?, with_texture : Int64, layer : Int64, mipmap : Int64, mipmaps : Int64 = 1_i64, slice_type : TextureSliceType | Int = 0, layers : Int64 = 0_i64) : Int64
       mb = ::Godot::MethodBinds::RenderingDevice.mb_texture_create_shared_from_slice
-      arg_ptr_0 = view ? view.pointer : Pointer(Void).null
+      arg_ptr_0 = view ? view.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = with_texture
       arg_1 = pointerof(val_1).as(Void*)
@@ -5815,6 +5982,13 @@ module Godot
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def texture_update(texture : Int64, layer : Int64, data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_texture_update
       val_0 = texture
       arg_0 = pointerof(val_0).as(Void*)
@@ -5824,8 +5998,9 @@ module Godot
       arg_2 = pba_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_godot_container(29, pba_2)
+      ensure
+        Bridge.free_godot_container(29, pba_2)
+      end
     end
     def texture_get_data(texture : Int64, layer : Int64) : Godot::PackedByteArray
       mb = ::Godot::MethodBinds::RenderingDevice.mb_texture_get_data
@@ -5960,9 +6135,13 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), RDTextureFormat)
     end
+    # Nil-safe live accessor for `texture_get_format` (returns `nil` when null or freed)
+    def texture_get_format?(texture : Int64) : RDTextureFormat?
+      texture_get_format(texture).if_alive
+    end
     def texture_get_nearest_supported_samples(format : RDTextureFormat?) : TextureSamples
       mb = ::Godot::MethodBinds::RenderingDevice.mb_texture_get_nearest_supported_samples
-      arg_ptr_0 = format ? format.pointer : Pointer(Void).null
+      arg_ptr_0 = format ? format.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), TextureSamples)
@@ -5975,6 +6154,13 @@ module Godot
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def framebuffer_format_create(attachments : Enumerable(Godot::RDAttachmentFormat), view_count : Int64 = 1_i64) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_framebuffer_format_create
       arr_0 = Bridge.make_godot_array(attachments, 24, "RDAttachmentFormat")
       arg_0 = arr_0
@@ -5982,10 +6168,18 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def framebuffer_format_create_multipass(attachments : Enumerable(Godot::RDAttachmentFormat), passes : Enumerable(Godot::RDFramebufferPass), view_count : Int64 = 1_i64) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_framebuffer_format_create_multipass
       arr_0 = Bridge.make_godot_array(attachments, 24, "RDAttachmentFormat")
       arg_0 = arr_0
@@ -5995,9 +6189,10 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
-      Bridge.free_godot_container(28, arr_1)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+        Bridge.free_godot_container(28, arr_1)
+      end
     end
     def framebuffer_format_create_empty(samples : TextureSamples | Int = 0) : Int64
       mb = ::Godot::MethodBinds::RenderingDevice.mb_framebuffer_format_create_empty
@@ -6016,6 +6211,13 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), TextureSamples)
     end
     def framebuffer_create(textures : Enumerable(Godot::RID) | Enumerable(Int64), validate_with_format : Int64 = -1_i64, view_count : Int64 = 1_i64) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_framebuffer_create
       arr_0 = Bridge.make_godot_array(textures, 23, "")
       arg_0 = arr_0
@@ -6025,10 +6227,18 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def framebuffer_create_multipass(textures : Enumerable(Godot::RID) | Enumerable(Int64), passes : Enumerable(Godot::RDFramebufferPass), validate_with_format : Int64 = -1_i64, view_count : Int64 = 1_i64) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_framebuffer_create_multipass
       arr_0 = Bridge.make_godot_array(textures, 23, "")
       arg_0 = arr_0
@@ -6040,9 +6250,10 @@ module Godot
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
-      Bridge.free_godot_container(28, arr_1)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+        Bridge.free_godot_container(28, arr_1)
+      end
     end
     def framebuffer_create_empty(size : Vector2i, samples : TextureSamples | Int = 0, validate_with_format : Int64 = -1_i64) : Int64
       mb = ::Godot::MethodBinds::RenderingDevice.mb_framebuffer_create_empty
@@ -6075,7 +6286,7 @@ module Godot
     end
     def sampler_create(state : RDSamplerState?) : Int64
       mb = ::Godot::MethodBinds::RenderingDevice.mb_sampler_create
-      arg_ptr_0 = state ? state.pointer : Pointer(Void).null
+      arg_ptr_0 = state ? state.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
@@ -6094,6 +6305,13 @@ module Godot
       sampler_is_format_supported_for_filter(format, sampler_filter)
     end
     def vertex_buffer_create(size_bytes : Int64, data : Godot::PackedByteArray | Bytes | ::Array(UInt8) = Godot::PackedByteArray.new, creation_bits : BufferCreationBits | Int = 0) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_vertex_buffer_create
       val_0 = size_bytes.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -6103,19 +6321,35 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_1)
+      ensure
+        Bridge.free_godot_container(29, pba_1)
+      end
     end
     def vertex_format_create(vertex_descriptions : Enumerable(Godot::RDVertexAttribute)) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_vertex_format_create
       arr_0 = Bridge.make_godot_array(vertex_descriptions, 24, "RDVertexAttribute")
       arg_0 = arr_0
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def vertex_array_create(vertex_count : Int64, vertex_format : Int64, src_buffers : Enumerable(Godot::RID) | Enumerable(Int64), offsets : Godot::PackedInt64Array | ::Array(Int64) = Godot::PackedInt64Array.new) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_vertex_array_create
       val_0 = vertex_count.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -6127,11 +6361,19 @@ module Godot
       arg_3 = pba_3
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_2)
-      Bridge.free_godot_container(31, pba_3)
+      ensure
+        Bridge.free_godot_container(28, arr_2)
+        Bridge.free_godot_container(31, pba_3)
+      end
     end
     def index_buffer_create(size_indices : Int64, format : IndexBufferFormat | Int, data : Godot::PackedByteArray | Bytes | ::Array(UInt8) = Godot::PackedByteArray.new, use_restart_indices : Bool = false, creation_bits : BufferCreationBits | Int = 0) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_index_buffer_create
       val_0 = size_indices.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -6145,8 +6387,9 @@ module Godot
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_2)
+      ensure
+        Bridge.free_godot_container(29, pba_2)
+      end
     end
     def index_array_create(index_buffer : Int64, index_offset : Int64, index_count : Int64) : Int64
       mb = ::Godot::MethodBinds::RenderingDevice.mb_index_array_create
@@ -6161,16 +6404,27 @@ module Godot
     end
     def shader_compile_spirv_from_source(shader_source : RDShaderSource?, allow_cache : Bool = true) : RDShaderSPIRV
       mb = ::Godot::MethodBinds::RenderingDevice.mb_shader_compile_spirv_from_source
-      arg_ptr_0 = shader_source ? shader_source.pointer : Pointer(Void).null
+      arg_ptr_0 = shader_source ? shader_source.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = allow_cache
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), RDShaderSPIRV)
     end
+    # Nil-safe live accessor for `shader_compile_spirv_from_source` (returns `nil` when null or freed)
+    def shader_compile_spirv_from_source?(shader_source : RDShaderSource?, allow_cache : Bool = true) : RDShaderSPIRV?
+      shader_compile_spirv_from_source(shader_source, allow_cache).if_alive
+    end
     def shader_compile_binary_from_spirv(spirv_data : RDShaderSPIRV?, name : String = "") : Godot::PackedByteArray
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedByteArray.new
+      elsif @pointer.null?
+        return Godot::PackedByteArray.new
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_shader_compile_binary_from_spirv
-      arg_ptr_0 = spirv_data ? spirv_data.pointer : Pointer(Void).null
+      arg_ptr_0 = spirv_data ? spirv_data.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       str_1 = Bridge.make_string(name)
       arg_1 = str_1
@@ -6178,21 +6432,37 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(29, ret_buf.to_unsafe.as(Void*), Godot::PackedByteArray, destroy: true)
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def shader_create_from_spirv(spirv_data : RDShaderSPIRV?, name : String = "") : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_shader_create_from_spirv
-      arg_ptr_0 = spirv_data ? spirv_data.pointer : Pointer(Void).null
+      arg_ptr_0 = spirv_data ? spirv_data.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       str_1 = Bridge.make_string(name)
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def shader_create_from_bytecode(binary_data : Godot::PackedByteArray | Bytes | ::Array(UInt8), placeholder_rid : Int64) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_shader_create_from_bytecode
       pba_0 = Bridge.make_packed_array(29, binary_data)
       arg_0 = pba_0
@@ -6200,8 +6470,9 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_0)
+      ensure
+        Bridge.free_godot_container(29, pba_0)
+      end
     end
     def shader_create_placeholder() : Int64
       mb = ::Godot::MethodBinds::RenderingDevice.mb_shader_create_placeholder
@@ -6215,6 +6486,13 @@ module Godot
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def uniform_buffer_create(size_bytes : Int64, data : Godot::PackedByteArray | Bytes | ::Array(UInt8) = Godot::PackedByteArray.new, creation_bits : BufferCreationBits | Int = 0) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_uniform_buffer_create
       val_0 = size_bytes.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -6224,10 +6502,18 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_1)
+      ensure
+        Bridge.free_godot_container(29, pba_1)
+      end
     end
     def storage_buffer_create(size_bytes : Int64, data : Godot::PackedByteArray | Bytes | ::Array(UInt8) = Godot::PackedByteArray.new, usage : StorageBufferUsage | Int = 0, creation_bits : BufferCreationBits | Int = 0) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_storage_buffer_create
       val_0 = size_bytes.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -6239,10 +6525,18 @@ module Godot
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_1)
+      ensure
+        Bridge.free_godot_container(29, pba_1)
+      end
     end
     def texture_buffer_create(size_bytes : Int64, format : DataFormat | Int, data : Godot::PackedByteArray | Bytes | ::Array(UInt8) = Godot::PackedByteArray.new) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_texture_buffer_create
       val_0 = size_bytes.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -6252,10 +6546,18 @@ module Godot
       arg_2 = pba_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_2)
+      ensure
+        Bridge.free_godot_container(29, pba_2)
+      end
     end
     def uniform_set_create(uniforms : Enumerable(Godot::RDUniform), shader : Int64, shader_set : Int64) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_uniform_set_create
       arr_0 = Bridge.make_godot_array(uniforms, 24, "RDUniform")
       arg_0 = arr_0
@@ -6265,8 +6567,9 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def uniform_set_is_valid(uniform_set : Int64) : Bool
       mb = ::Godot::MethodBinds::RenderingDevice.mb_uniform_set_is_valid
@@ -6295,6 +6598,13 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     end
     def buffer_update(buffer : Int64, offset : Int64, size_bytes : Int64, data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_buffer_update
       val_0 = buffer
       arg_0 = pointerof(val_0).as(Void*)
@@ -6306,8 +6616,9 @@ module Godot
       arg_3 = pba_3
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_godot_container(29, pba_3)
+      ensure
+        Bridge.free_godot_container(29, pba_3)
+      end
     end
     def buffer_clear(buffer : Int64, offset : Int64, size_bytes : Int64) : Godot::Error
       mb = ::Godot::MethodBinds::RenderingDevice.mb_buffer_clear
@@ -6354,6 +6665,13 @@ module Godot
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def render_pipeline_create(shader : Int64, framebuffer_format : Int64, vertex_format : Int64, primitive : RenderPrimitive | Int, rasterization_state : RDPipelineRasterizationState?, multisample_state : RDPipelineMultisampleState?, stencil_state : RDPipelineDepthStencilState?, color_blend_state : RDPipelineColorBlendState?, dynamic_state_flags : PipelineDynamicStateFlags | Int = 0, for_render_pass : Int64 = 0_i64, specialization_constants : Enumerable(Godot::RDPipelineSpecializationConstant) = Godot::GodotArray(Godot::RDPipelineSpecializationConstant).new) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_render_pipeline_create
       val_0 = shader
       arg_0 = pointerof(val_0).as(Void*)
@@ -6363,13 +6681,13 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       val_3 = primitive.is_a?(Int) ? primitive.to_i64 : primitive.value.to_i64
       arg_3 = pointerof(val_3).as(Void*)
-      arg_ptr_4 = rasterization_state ? rasterization_state.pointer : Pointer(Void).null
+      arg_ptr_4 = rasterization_state ? rasterization_state.live_pointer : Pointer(Void).null
       arg_4 = pointerof(arg_ptr_4).as(Void*)
-      arg_ptr_5 = multisample_state ? multisample_state.pointer : Pointer(Void).null
+      arg_ptr_5 = multisample_state ? multisample_state.live_pointer : Pointer(Void).null
       arg_5 = pointerof(arg_ptr_5).as(Void*)
-      arg_ptr_6 = stencil_state ? stencil_state.pointer : Pointer(Void).null
+      arg_ptr_6 = stencil_state ? stencil_state.live_pointer : Pointer(Void).null
       arg_6 = pointerof(arg_ptr_6).as(Void*)
-      arg_ptr_7 = color_blend_state ? color_blend_state.pointer : Pointer(Void).null
+      arg_ptr_7 = color_blend_state ? color_blend_state.live_pointer : Pointer(Void).null
       arg_7 = pointerof(arg_ptr_7).as(Void*)
       val_8 = dynamic_state_flags.is_a?(Int) ? dynamic_state_flags.to_i64 : dynamic_state_flags.value.to_i64
       arg_8 = pointerof(val_8).as(Void*)
@@ -6379,8 +6697,9 @@ module Godot
       arg_10 = arr_10
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, arg_6, arg_7, arg_8, arg_9, arg_10]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_10)
+      ensure
+        Bridge.free_godot_container(28, arr_10)
+      end
     end
     def render_pipeline_is_valid(render_pipeline : Int64) : Bool
       mb = ::Godot::MethodBinds::RenderingDevice.mb_render_pipeline_is_valid
@@ -6394,6 +6713,13 @@ module Godot
       render_pipeline_is_valid(render_pipeline)
     end
     def compute_pipeline_create(shader : Int64, specialization_constants : Enumerable(Godot::RDPipelineSpecializationConstant) = Godot::GodotArray(Godot::RDPipelineSpecializationConstant).new) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_compute_pipeline_create
       val_0 = shader
       arg_0 = pointerof(val_0).as(Void*)
@@ -6401,8 +6727,9 @@ module Godot
       arg_1 = arr_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_1)
+      ensure
+        Bridge.free_godot_container(28, arr_1)
+      end
     end
     def compute_pipeline_is_valid(compute_pipeline : Int64) : Bool
       mb = ::Godot::MethodBinds::RenderingDevice.mb_compute_pipeline_is_valid
@@ -6416,6 +6743,13 @@ module Godot
       compute_pipeline_is_valid(compute_pipeline)
     end
     def raytracing_pipeline_create(raygen_shaders : Enumerable(Godot::RDPipelineShader), miss_shaders : Enumerable(Godot::RDPipelineShader), hit_groups : Enumerable(Godot::RDHitGroup), max_trace_recursion_depth : Int64) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_raytracing_pipeline_create
       arr_0 = Bridge.make_godot_array(raygen_shaders, 24, "RDPipelineShader")
       arg_0 = arr_0
@@ -6427,10 +6761,11 @@ module Godot
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
-      Bridge.free_godot_container(28, arr_1)
-      Bridge.free_godot_container(28, arr_2)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+        Bridge.free_godot_container(28, arr_1)
+        Bridge.free_godot_container(28, arr_2)
+      end
     end
     def raytracing_pipeline_is_valid(raytracing_pipeline : Int64) : Bool
       mb = ::Godot::MethodBinds::RenderingDevice.mb_raytracing_pipeline_is_valid
@@ -6444,6 +6779,13 @@ module Godot
       raytracing_pipeline_is_valid(raytracing_pipeline)
     end
     def blas_create(geometries : Enumerable(Godot::RDAccelerationStructureGeometry), flags : AccelerationStructureFlagBits | Int) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_blas_create
       arr_0 = Bridge.make_godot_array(geometries, 24, "RDAccelerationStructureGeometry")
       arg_0 = arr_0
@@ -6451,8 +6793,9 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def tlas_create(max_instance_count : Int64, flags : AccelerationStructureFlagBits | Int) : Int64
       mb = ::Godot::MethodBinds::RenderingDevice.mb_tlas_create
@@ -6471,6 +6814,13 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     end
     def tlas_build(tlas : Int64, instances : Enumerable(Godot::RDAccelerationStructureInstance)) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_tlas_build
       val_0 = tlas
       arg_0 = pointerof(val_0).as(Void*)
@@ -6478,8 +6828,9 @@ module Godot
       arg_1 = arr_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_godot_container(28, arr_1)
+      ensure
+        Bridge.free_godot_container(28, arr_1)
+      end
     end
     def hit_sbt_create(raytracing_pipeline : Int64, initial_hit_group_capacity : Int64) : Int64
       mb = ::Godot::MethodBinds::RenderingDevice.mb_hit_sbt_create
@@ -6518,6 +6869,13 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     end
     def hit_sbt_range_update(hit_sbt : Int64, range : Int64, offset : Int64, hit_group_indices : Godot::PackedInt32Array | ::Array(Int32)) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_hit_sbt_range_update
       val_0 = hit_sbt
       arg_0 = pointerof(val_0).as(Void*)
@@ -6529,8 +6887,9 @@ module Godot
       arg_3 = pba_3
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_godot_container(30, pba_3)
+      ensure
+        Bridge.free_godot_container(30, pba_3)
+      end
     end
     def screen_get_width(screen : Int64 = 0_i64) : Int64
       mb = ::Godot::MethodBinds::RenderingDevice.mb_screen_get_width
@@ -6563,6 +6922,13 @@ module Godot
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def draw_list_begin(framebuffer : Int64, draw_flags : DrawFlags | Int = 0, clear_color_values : Godot::PackedColorArray | ::Array(Godot::Color) = Godot::PackedColorArray.new, clear_depth_value : Float64 = 1.0_f64, clear_stencil_value : Int64 = 0_i64, region : Rect2 = Rect2.new(0.to_f32, 0.to_f32, 0.to_f32, 0.to_f32), breadcrumb : Int64 = 0_i64) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_draw_list_begin
       val_0 = framebuffer
       arg_0 = pointerof(val_0).as(Void*)
@@ -6580,10 +6946,18 @@ module Godot
       arg_6 = pointerof(val_6).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, arg_6]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(37, pba_2)
+      ensure
+        Bridge.free_godot_container(37, pba_2)
+      end
     end
     def draw_list_begin_split(framebuffer : Int64, splits : Int64, initial_color_action : InitialAction | Int, final_color_action : FinalAction | Int, initial_depth_action : InitialAction | Int, final_depth_action : FinalAction | Int, clear_color_values : Godot::PackedColorArray | ::Array(Godot::Color) = Godot::PackedColorArray.new, clear_depth : Float64 = 1.0_f64, clear_stencil : Int64 = 0_i64, region : Rect2 = Rect2.new(0.to_f32, 0.to_f32, 0.to_f32, 0.to_f32), storage_textures : Enumerable(Godot::RID) | Enumerable(Int64) = Godot::GodotArray(Godot::RID).new) : Godot::PackedInt64Array
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedInt64Array.new
+      elsif @pointer.null?
+        return Godot::PackedInt64Array.new
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_draw_list_begin_split
       val_0 = framebuffer
       arg_0 = pointerof(val_0).as(Void*)
@@ -6611,9 +6985,10 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(31, ret_buf.to_unsafe.as(Void*), Godot::PackedInt64Array, destroy: true)
-    ensure
-      Bridge.free_godot_container(37, pba_6)
-      Bridge.free_godot_container(28, arr_10)
+      ensure
+        Bridge.free_godot_container(37, pba_6)
+        Bridge.free_godot_container(28, arr_10)
+      end
     end
     def draw_list_set_blend_constants(draw_list : Int64, color : Color) : Void
       mb = ::Godot::MethodBinds::RenderingDevice.mb_draw_list_set_blend_constants
@@ -6654,6 +7029,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def draw_list_bind_vertex_buffers_format(draw_list : Int64, vertex_format : Int64, vertex_count : Int64, vertex_buffers : Enumerable(Godot::RID) | Enumerable(Int64), offsets : Godot::PackedInt64Array | ::Array(Int64) = Godot::PackedInt64Array.new) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_draw_list_bind_vertex_buffers_format
       val_0 = draw_list.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -6667,9 +7049,10 @@ module Godot
       arg_4 = pba_4
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_3)
-      Bridge.free_godot_container(31, pba_4)
+      ensure
+        Bridge.free_godot_container(28, arr_3)
+        Bridge.free_godot_container(31, pba_4)
+      end
     end
     def draw_list_bind_index_array(draw_list : Int64, index_array : Int64) : Void
       mb = ::Godot::MethodBinds::RenderingDevice.mb_draw_list_bind_index_array
@@ -6681,6 +7064,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def draw_list_set_push_constant(draw_list : Int64, buffer : Godot::PackedByteArray | Bytes | ::Array(UInt8), size_bytes : Int64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_draw_list_set_push_constant
       val_0 = draw_list.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -6690,8 +7080,9 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_1)
+      ensure
+        Bridge.free_godot_container(29, pba_1)
+      end
     end
     def draw_list_draw(draw_list : Int64, use_indices : Bool, instances : Int64, procedural_vertex_count : Int64 = 0_i64) : Void
       mb = ::Godot::MethodBinds::RenderingDevice.mb_draw_list_draw
@@ -6770,6 +7161,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def compute_list_set_push_constant(compute_list : Int64, buffer : Godot::PackedByteArray | Bytes | ::Array(UInt8), size_bytes : Int64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_compute_list_set_push_constant
       val_0 = compute_list.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -6779,8 +7177,9 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_1)
+      ensure
+        Bridge.free_godot_container(29, pba_1)
+      end
     end
     def compute_list_bind_uniform_set(compute_list : Int64, uniform_set : Int64, set_index : Int64) : Void
       mb = ::Godot::MethodBinds::RenderingDevice.mb_compute_list_bind_uniform_set
@@ -6842,6 +7241,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def raytracing_list_set_push_constant(raytracing_list : Int64, buffer : Godot::PackedByteArray | Bytes | ::Array(UInt8), size_bytes : Int64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_raytracing_list_set_push_constant
       val_0 = raytracing_list.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -6851,8 +7257,9 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_1)
+      ensure
+        Bridge.free_godot_container(29, pba_1)
+      end
     end
     def raytracing_list_bind_uniform_set(raytracing_list : Int64, uniform_set : Int64, set_index : Int64) : Void
       mb = ::Godot::MethodBinds::RenderingDevice.mb_raytracing_list_bind_uniform_set
@@ -6894,13 +7301,21 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def capture_timestamp(name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_capture_timestamp
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_captured_timestamps_count() : Int64
       mb = ::Godot::MethodBinds::RenderingDevice.mb_get_captured_timestamps_count
@@ -6977,7 +7392,18 @@ module Godot
       mb = ::Godot::MethodBinds::RenderingDevice.mb_create_local_device
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, RenderingDevice)
     end
+    # Nil-safe live accessor for `create_local_device` (returns `nil` when null or freed)
+    def create_local_device?() : RenderingDevice?
+      create_local_device().if_alive
+    end
     def set_resource_name(id : Int64, name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_set_resource_name
       val_0 = id
       arg_0 = pointerof(val_0).as(Void*)
@@ -6985,10 +7411,18 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def draw_command_begin_label(name : String, color : Color) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_draw_command_begin_label
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
@@ -6996,10 +7430,18 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def draw_command_insert_label(name : String, color : Color) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingDevice.mb_draw_command_insert_label
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
@@ -7007,8 +7449,9 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def draw_command_end_label() : Void
       mb = ::Godot::MethodBinds::RenderingDevice.mb_draw_command_end_label
@@ -12680,7 +13123,7 @@ module Godot
 
     def texture_2d_create(image : Image?) : Int64
       mb = ::Godot::MethodBinds::RenderingServer.mb_texture_2d_create
-      arg_ptr_0 = image ? image.pointer : Pointer(Void).null
+      arg_ptr_0 = image ? image.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
@@ -12690,6 +13133,13 @@ module Godot
       instance.texture_2d_create(image)
     end
     def texture_2d_layered_create(layers : Enumerable(Godot::Image), layered_type : TextureLayeredType | Int) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_texture_2d_layered_create
       arr_0 = Bridge.make_godot_array(layers, 24, "Image")
       arg_0 = arr_0
@@ -12697,14 +13147,22 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     # Class-level singleton delegator for `texture_2d_layered_create`
     def self.texture_2d_layered_create(layers : Enumerable(Godot::Image), layered_type : TextureLayeredType | Int) : Int64
       instance.texture_2d_layered_create(layers, layered_type)
     end
     def texture_3d_create(format : Godot::Image::Format | Int, width : Int64, height : Int64, depth : Int64, mipmaps : Bool, data : Enumerable(Godot::Image)) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_texture_3d_create
       val_0 = format.is_a?(Int) ? format.to_i64 : format.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -12720,8 +13178,9 @@ module Godot
       arg_5 = arr_5
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_5)
+      ensure
+        Bridge.free_godot_container(28, arr_5)
+      end
     end
     # Class-level singleton delegator for `texture_3d_create`
     def self.texture_3d_create(format : Godot::Image::Format | Int, width : Int64, height : Int64, depth : Int64, mipmaps : Bool, data : Enumerable(Godot::Image)) : Int64
@@ -12786,7 +13245,7 @@ module Godot
       mb = ::Godot::MethodBinds::RenderingServer.mb_texture_2d_update
       val_0 = texture
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = image ? image.pointer : Pointer(Void).null
+      arg_ptr_1 = image ? image.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       val_2 = layer.to_i64
       arg_2 = pointerof(val_2).as(Void*)
@@ -12798,6 +13257,13 @@ module Godot
       instance.texture_2d_update(texture, image, layer)
     end
     def texture_3d_update(texture : Int64, data : Enumerable(Godot::Image)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_texture_3d_update
       val_0 = texture
       arg_0 = pointerof(val_0).as(Void*)
@@ -12805,8 +13271,9 @@ module Godot
       arg_1 = arr_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_1)
+      ensure
+        Bridge.free_godot_container(28, arr_1)
+      end
     end
     # Class-level singleton delegator for `texture_3d_update`
     def self.texture_3d_update(texture : Int64, data : Enumerable(Godot::Image)) : Void
@@ -12826,6 +13293,13 @@ module Godot
       instance.texture_proxy_update(texture, proxy_to)
     end
     def texture_drawable_blit_rect(textures : Enumerable(Godot::RID) | Enumerable(Int64), rect : Rect2i, material : Int64, modulate : Color, source_textures : Enumerable(Godot::RID) | Enumerable(Int64), to_mipmap : Int64 = 0_i64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_texture_drawable_blit_rect
       arr_0 = Bridge.make_godot_array(textures, 23, "")
       arg_0 = arr_0
@@ -12841,9 +13315,10 @@ module Godot
       arg_5 = pointerof(val_5).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
-      Bridge.free_godot_container(28, arr_4)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+        Bridge.free_godot_container(28, arr_4)
+      end
     end
     # Class-level singleton delegator for `texture_drawable_blit_rect`
     def self.texture_drawable_blit_rect(textures : Enumerable(Godot::RID) | Enumerable(Int64), rect : Rect2i, material : Int64, modulate : Color, source_textures : Enumerable(Godot::RID) | Enumerable(Int64), to_mipmap : Int64 = 0_i64) : Void
@@ -12887,6 +13362,13 @@ module Godot
     def self.texture_2d_get(texture : Int64) : Image
       instance.texture_2d_get(texture)
     end
+    # Nil-safe live accessor for `texture_2d_get` (returns `nil` when null or freed)
+    def texture_2d_get?(texture : Int64) : Image?
+      texture_2d_get(texture).if_alive
+    end
+    def self.texture_2d_get?(texture : Int64) : Image?
+      instance.texture_2d_get?(texture)
+    end
     def texture_2d_layer_get(texture : Int64, layer : Int64) : Image
       mb = ::Godot::MethodBinds::RenderingServer.mb_texture_2d_layer_get
       val_0 = texture
@@ -12899,6 +13381,13 @@ module Godot
     # Class-level singleton delegator for `texture_2d_layer_get`
     def self.texture_2d_layer_get(texture : Int64, layer : Int64) : Image
       instance.texture_2d_layer_get(texture, layer)
+    end
+    # Nil-safe live accessor for `texture_2d_layer_get` (returns `nil` when null or freed)
+    def texture_2d_layer_get?(texture : Int64, layer : Int64) : Image?
+      texture_2d_layer_get(texture, layer).if_alive
+    end
+    def self.texture_2d_layer_get?(texture : Int64, layer : Int64) : Image?
+      instance.texture_2d_layer_get?(texture, layer)
     end
     def texture_3d_get(texture : Int64) : Godot::GodotArray(Godot::Image)
       mb = ::Godot::MethodBinds::RenderingServer.mb_texture_3d_get
@@ -12974,6 +13463,13 @@ module Godot
       instance.texture_set_size_override(texture, width, height)
     end
     def texture_set_path(texture : Int64, path : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_texture_set_path
       val_0 = texture
       arg_0 = pointerof(val_0).as(Void*)
@@ -12981,8 +13477,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     # Class-level singleton delegator for `texture_set_path`
     def self.texture_set_path(texture : Int64, path : String) : Void
@@ -13070,6 +13567,13 @@ module Godot
       instance.shader_create()
     end
     def shader_set_code(shader : Int64, code : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_shader_set_code
       val_0 = shader
       arg_0 = pointerof(val_0).as(Void*)
@@ -13077,14 +13581,22 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     # Class-level singleton delegator for `shader_set_code`
     def self.shader_set_code(shader : Int64, code : String) : Void
       instance.shader_set_code(shader, code)
     end
     def shader_set_path_hint(shader : Int64, path : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_shader_set_path_hint
       val_0 = shader
       arg_0 = pointerof(val_0).as(Void*)
@@ -13092,8 +13604,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     # Class-level singleton delegator for `shader_set_path_hint`
     def self.shader_set_path_hint(shader : Int64, path : String) : Void
@@ -13123,6 +13636,13 @@ module Godot
       instance.get_shader_parameter_list(shader)
     end
     def shader_get_parameter_default(shader : Int64, name : String) : Pointer(Void)
+      if @destroyed
+        _on_dead_engine_access!
+        return Pointer(Void).null
+      elsif @pointer.null?
+        return Pointer(Void).null
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_shader_get_parameter_default
       val_0 = shader
       arg_0 = pointerof(val_0).as(Void*)
@@ -13132,14 +13652,22 @@ module Godot
       ret_var = StaticArray(UInt8, 24).new(0_u8)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Class-level singleton delegator for `shader_get_parameter_default`
     def self.shader_get_parameter_default(shader : Int64, name : String) : Pointer(Void)
       instance.shader_get_parameter_default(shader, name)
     end
     def shader_set_default_texture_parameter(shader : Int64, name : String, texture : Int64, index : Int64 = 0_i64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_shader_set_default_texture_parameter
       val_0 = shader
       arg_0 = pointerof(val_0).as(Void*)
@@ -13151,14 +13679,22 @@ module Godot
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Class-level singleton delegator for `shader_set_default_texture_parameter`
     def self.shader_set_default_texture_parameter(shader : Int64, name : String, texture : Int64, index : Int64 = 0_i64) : Void
       instance.shader_set_default_texture_parameter(shader, name, texture, index)
     end
     def shader_get_default_texture_parameter(shader : Int64, name : String, index : Int64 = 0_i64) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_shader_get_default_texture_parameter
       val_0 = shader
       arg_0 = pointerof(val_0).as(Void*)
@@ -13168,8 +13704,9 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Class-level singleton delegator for `shader_get_default_texture_parameter`
     def self.shader_get_default_texture_parameter(shader : Int64, name : String, index : Int64 = 0_i64) : Int64
@@ -13197,6 +13734,13 @@ module Godot
       instance.material_set_shader(shader_material, shader)
     end
     def material_set_param(material : Int64, parameter : String, value : Pointer(Void)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_material_set_param
       val_0 = material
       arg_0 = pointerof(val_0).as(Void*)
@@ -13206,14 +13750,22 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Class-level singleton delegator for `material_set_param`
     def self.material_set_param(material : Int64, parameter : String, value : Pointer(Void)) : Void
       instance.material_set_param(material, parameter, value)
     end
     def material_get_param(material : Int64, parameter : String) : Pointer(Void)
+      if @destroyed
+        _on_dead_engine_access!
+        return Pointer(Void).null
+      elsif @pointer.null?
+        return Pointer(Void).null
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_material_get_param
       val_0 = material
       arg_0 = pointerof(val_0).as(Void*)
@@ -13223,8 +13775,9 @@ module Godot
       ret_var = StaticArray(UInt8, 24).new(0_u8)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Class-level singleton delegator for `material_get_param`
     def self.material_get_param(material : Int64, parameter : String) : Pointer(Void)
@@ -13268,6 +13821,13 @@ module Godot
       instance.material_set_use_debanding(enable)
     end
     def mesh_create_from_surfaces(surfaces : Enumerable(Godot::Dictionary), blend_shape_count : Int64 = 0_i64) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_mesh_create_from_surfaces
       arr_0 = Bridge.make_godot_array(surfaces, 27, "")
       arg_0 = arr_0
@@ -13275,8 +13835,9 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     # Class-level singleton delegator for `mesh_create_from_surfaces`
     def self.mesh_create_from_surfaces(surfaces : Enumerable(Godot::Dictionary), blend_shape_count : Int64 = 0_i64) : Int64
@@ -13371,6 +13932,13 @@ module Godot
       instance.mesh_surface_get_format_index_stride(format, vertex_count)
     end
     def mesh_add_surface(mesh : Int64, surface : Godot::Dictionary | ::Hash) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_mesh_add_surface
       val_0 = mesh
       arg_0 = pointerof(val_0).as(Void*)
@@ -13378,14 +13946,22 @@ module Godot
       arg_1 = dict_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(27, dict_1)
+      ensure
+        Bridge.free_godot_container(27, dict_1)
+      end
     end
     # Class-level singleton delegator for `mesh_add_surface`
     def self.mesh_add_surface(mesh : Int64, surface : Godot::Dictionary | ::Hash) : Void
       instance.mesh_add_surface(mesh, surface)
     end
     def mesh_add_surface_from_arrays(mesh : Int64, primitive : PrimitiveType | Int, arrays : Godot::GodotArray | ::Array, blend_shapes : Godot::GodotArray | ::Array = Godot::GodotArray(Godot::Variant).new, lods : Godot::Dictionary | ::Hash = Godot::Dictionary.new, compress_format : ArrayFormat | Int = 0) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_mesh_add_surface_from_arrays
       val_0 = mesh
       arg_0 = pointerof(val_0).as(Void*)
@@ -13401,10 +13977,11 @@ module Godot
       arg_5 = pointerof(val_5).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_2)
-      Bridge.free_godot_container(28, arr_3)
-      Bridge.free_godot_container(27, dict_4)
+      ensure
+        Bridge.free_godot_container(28, arr_2)
+        Bridge.free_godot_container(28, arr_3)
+        Bridge.free_godot_container(27, dict_4)
+      end
     end
     # Class-level singleton delegator for `mesh_add_surface_from_arrays`
     def self.mesh_add_surface_from_arrays(mesh : Int64, primitive : PrimitiveType | Int, arrays : Godot::GodotArray | ::Array, blend_shapes : Godot::GodotArray | ::Array = Godot::GodotArray(Godot::Variant).new, lods : Godot::Dictionary | ::Hash = Godot::Dictionary.new, compress_format : ArrayFormat | Int = 0) : Void
@@ -13578,6 +14155,13 @@ module Godot
       instance.mesh_clear(mesh)
     end
     def mesh_surface_update_vertex_region(mesh : Int64, surface : Int64, offset : Int64, data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_mesh_surface_update_vertex_region
       val_0 = mesh
       arg_0 = pointerof(val_0).as(Void*)
@@ -13589,14 +14173,22 @@ module Godot
       arg_3 = pba_3
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_3)
+      ensure
+        Bridge.free_godot_container(29, pba_3)
+      end
     end
     # Class-level singleton delegator for `mesh_surface_update_vertex_region`
     def self.mesh_surface_update_vertex_region(mesh : Int64, surface : Int64, offset : Int64, data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Void
       instance.mesh_surface_update_vertex_region(mesh, surface, offset, data)
     end
     def mesh_surface_update_attribute_region(mesh : Int64, surface : Int64, offset : Int64, data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_mesh_surface_update_attribute_region
       val_0 = mesh
       arg_0 = pointerof(val_0).as(Void*)
@@ -13608,14 +14200,22 @@ module Godot
       arg_3 = pba_3
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_3)
+      ensure
+        Bridge.free_godot_container(29, pba_3)
+      end
     end
     # Class-level singleton delegator for `mesh_surface_update_attribute_region`
     def self.mesh_surface_update_attribute_region(mesh : Int64, surface : Int64, offset : Int64, data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Void
       instance.mesh_surface_update_attribute_region(mesh, surface, offset, data)
     end
     def mesh_surface_update_skin_region(mesh : Int64, surface : Int64, offset : Int64, data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_mesh_surface_update_skin_region
       val_0 = mesh
       arg_0 = pointerof(val_0).as(Void*)
@@ -13627,14 +14227,22 @@ module Godot
       arg_3 = pba_3
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_3)
+      ensure
+        Bridge.free_godot_container(29, pba_3)
+      end
     end
     # Class-level singleton delegator for `mesh_surface_update_skin_region`
     def self.mesh_surface_update_skin_region(mesh : Int64, surface : Int64, offset : Int64, data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Void
       instance.mesh_surface_update_skin_region(mesh, surface, offset, data)
     end
     def mesh_surface_update_index_region(mesh : Int64, surface : Int64, offset : Int64, data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_mesh_surface_update_index_region
       val_0 = mesh
       arg_0 = pointerof(val_0).as(Void*)
@@ -13646,8 +14254,9 @@ module Godot
       arg_3 = pba_3
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_3)
+      ensure
+        Bridge.free_godot_container(29, pba_3)
+      end
     end
     # Class-level singleton delegator for `mesh_surface_update_index_region`
     def self.mesh_surface_update_index_region(mesh : Int64, surface : Int64, offset : Int64, data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Void
@@ -13954,6 +14563,13 @@ module Godot
       instance.multimesh_get_visible_instances(multimesh)
     end
     def multimesh_set_buffer(multimesh : Int64, buffer : Godot::PackedFloat32Array | ::Array(Float32)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_multimesh_set_buffer
       val_0 = multimesh
       arg_0 = pointerof(val_0).as(Void*)
@@ -13961,8 +14577,9 @@ module Godot
       arg_1 = pba_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(32, pba_1)
+      ensure
+        Bridge.free_godot_container(32, pba_1)
+      end
     end
     # Class-level singleton delegator for `multimesh_set_buffer`
     def self.multimesh_set_buffer(multimesh : Int64, buffer : Godot::PackedFloat32Array | ::Array(Float32)) : Void
@@ -14004,6 +14621,13 @@ module Godot
       instance.multimesh_get_buffer(multimesh)
     end
     def multimesh_set_buffer_interpolated(multimesh : Int64, buffer : Godot::PackedFloat32Array | ::Array(Float32), buffer_previous : Godot::PackedFloat32Array | ::Array(Float32)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_multimesh_set_buffer_interpolated
       val_0 = multimesh
       arg_0 = pointerof(val_0).as(Void*)
@@ -14013,9 +14637,10 @@ module Godot
       arg_2 = pba_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(32, pba_1)
-      Bridge.free_godot_container(32, pba_2)
+      ensure
+        Bridge.free_godot_container(32, pba_1)
+        Bridge.free_godot_container(32, pba_2)
+      end
     end
     # Class-level singleton delegator for `multimesh_set_buffer_interpolated`
     def self.multimesh_set_buffer_interpolated(multimesh : Int64, buffer : Godot::PackedFloat32Array | ::Array(Float32), buffer_previous : Godot::PackedFloat32Array | ::Array(Float32)) : Void
@@ -14885,6 +15510,13 @@ module Godot
       instance.voxel_gi_create()
     end
     def voxel_gi_allocate_data(voxel_gi : Int64, to_cell_xform : Transform3D, aabb : AABB, octree_size : Vector3i, octree_cells : Godot::PackedByteArray | Bytes | ::Array(UInt8), data_cells : Godot::PackedByteArray | Bytes | ::Array(UInt8), distance_field : Godot::PackedByteArray | Bytes | ::Array(UInt8), level_counts : Godot::PackedInt32Array | ::Array(Int32)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_voxel_gi_allocate_data
       val_0 = voxel_gi
       arg_0 = pointerof(val_0).as(Void*)
@@ -14904,11 +15536,12 @@ module Godot
       arg_7 = pba_7
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, arg_6, arg_7]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_4)
-      Bridge.free_godot_container(29, pba_5)
-      Bridge.free_godot_container(29, pba_6)
-      Bridge.free_godot_container(30, pba_7)
+      ensure
+        Bridge.free_godot_container(29, pba_4)
+        Bridge.free_godot_container(29, pba_5)
+        Bridge.free_godot_container(29, pba_6)
+        Bridge.free_godot_container(30, pba_7)
+      end
     end
     # Class-level singleton delegator for `voxel_gi_allocate_data`
     def self.voxel_gi_allocate_data(voxel_gi : Int64, to_cell_xform : Transform3D, aabb : AABB, octree_size : Vector3i, octree_cells : Godot::PackedByteArray | Bytes | ::Array(UInt8), data_cells : Godot::PackedByteArray | Bytes | ::Array(UInt8), distance_field : Godot::PackedByteArray | Bytes | ::Array(UInt8), level_counts : Godot::PackedInt32Array | ::Array(Int32)) : Void
@@ -15153,6 +15786,13 @@ module Godot
       instance.lightmap_set_probe_interior(lightmap, interior)
     end
     def lightmap_set_probe_capture_data(lightmap : Int64, points : Godot::PackedVector3Array | ::Array(Godot::Vector3), point_sh : Godot::PackedColorArray | ::Array(Godot::Color), tetrahedra : Godot::PackedInt32Array | ::Array(Int32), bsp_tree : Godot::PackedInt32Array | ::Array(Int32)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_lightmap_set_probe_capture_data
       val_0 = lightmap
       arg_0 = pointerof(val_0).as(Void*)
@@ -15166,11 +15806,12 @@ module Godot
       arg_4 = pba_4
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(36, pba_1)
-      Bridge.free_godot_container(37, pba_2)
-      Bridge.free_godot_container(30, pba_3)
-      Bridge.free_godot_container(30, pba_4)
+      ensure
+        Bridge.free_godot_container(36, pba_1)
+        Bridge.free_godot_container(37, pba_2)
+        Bridge.free_godot_container(30, pba_3)
+        Bridge.free_godot_container(30, pba_4)
+      end
     end
     # Class-level singleton delegator for `lightmap_set_probe_capture_data`
     def self.lightmap_set_probe_capture_data(lightmap : Int64, points : Godot::PackedVector3Array | ::Array(Godot::Vector3), point_sh : Godot::PackedColorArray | ::Array(Godot::Color), tetrahedra : Godot::PackedInt32Array | ::Array(Int32), bsp_tree : Godot::PackedInt32Array | ::Array(Int32)) : Void
@@ -15596,6 +16237,13 @@ module Godot
       instance.particles_set_trails(particles, enable, length_sec)
     end
     def particles_set_trail_bind_poses(particles : Int64, bind_poses : Enumerable(Godot::Transform3D)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_particles_set_trail_bind_poses
       val_0 = particles
       arg_0 = pointerof(val_0).as(Void*)
@@ -15603,8 +16251,9 @@ module Godot
       arg_1 = arr_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_1)
+      ensure
+        Bridge.free_godot_container(28, arr_1)
+      end
     end
     # Class-level singleton delegator for `particles_set_trail_bind_poses`
     def self.particles_set_trail_bind_poses(particles : Int64, bind_poses : Enumerable(Godot::Transform3D)) : Void
@@ -15991,6 +16640,13 @@ module Godot
       instance.occluder_create()
     end
     def occluder_set_mesh(occluder : Int64, vertices : Godot::PackedVector3Array | ::Array(Godot::Vector3), indices : Godot::PackedInt32Array | ::Array(Int32)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_occluder_set_mesh
       val_0 = occluder
       arg_0 = pointerof(val_0).as(Void*)
@@ -16000,9 +16656,10 @@ module Godot
       arg_2 = pba_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(36, pba_1)
-      Bridge.free_godot_container(30, pba_2)
+      ensure
+        Bridge.free_godot_container(36, pba_1)
+        Bridge.free_godot_container(30, pba_2)
+      end
     end
     # Class-level singleton delegator for `occluder_set_mesh`
     def self.occluder_set_mesh(occluder : Int64, vertices : Godot::PackedVector3Array | ::Array(Godot::Vector3), indices : Godot::PackedInt32Array | ::Array(Int32)) : Void
@@ -16070,6 +16727,13 @@ module Godot
       instance.camera_set_frustum(camera, size, offset, z_near, z_far)
     end
     def camera_set_xr_projections(camera : Int64, projections : Enumerable(Godot::Projection), offsets : Enumerable(Godot::Transform3D) = Godot::GodotArray(Godot::Transform3D).new) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_camera_set_xr_projections
       val_0 = camera
       arg_0 = pointerof(val_0).as(Void*)
@@ -16079,9 +16743,10 @@ module Godot
       arg_2 = arr_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_1)
-      Bridge.free_godot_container(28, arr_2)
+      ensure
+        Bridge.free_godot_container(28, arr_1)
+        Bridge.free_godot_container(28, arr_2)
+      end
     end
     # Class-level singleton delegator for `camera_set_xr_projections`
     def self.camera_set_xr_projections(camera : Int64, projections : Enumerable(Godot::Projection), offsets : Enumerable(Godot::Transform3D) = Godot::GodotArray(Godot::Transform3D).new) : Void
@@ -16919,6 +17584,13 @@ module Godot
     def self.sky_bake_panorama(sky : Int64, energy : Float64, bake_irradiance : Bool, size : Vector2i) : Image
       instance.sky_bake_panorama(sky, energy, bake_irradiance, size)
     end
+    # Nil-safe live accessor for `sky_bake_panorama` (returns `nil` when null or freed)
+    def sky_bake_panorama?(sky : Int64, energy : Float64, bake_irradiance : Bool, size : Vector2i) : Image?
+      sky_bake_panorama(sky, energy, bake_irradiance, size).if_alive
+    end
+    def self.sky_bake_panorama?(sky : Int64, energy : Float64, bake_irradiance : Bool, size : Vector2i) : Image?
+      instance.sky_bake_panorama?(sky, energy, bake_irradiance, size)
+    end
     def compositor_effect_create() : Int64
       mb = ::Godot::MethodBinds::RenderingServer.mb_compositor_effect_create
       godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
@@ -16979,6 +17651,13 @@ module Godot
       instance.compositor_create()
     end
     def compositor_set_compositor_effects(compositor : Int64, effects : Enumerable(Godot::RID) | Enumerable(Int64)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_compositor_set_compositor_effects
       val_0 = compositor
       arg_0 = pointerof(val_0).as(Void*)
@@ -16986,8 +17665,9 @@ module Godot
       arg_1 = arr_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_1)
+      ensure
+        Bridge.free_godot_container(28, arr_1)
+      end
     end
     # Class-level singleton delegator for `compositor_set_compositor_effects`
     def self.compositor_set_compositor_effects(compositor : Int64, effects : Enumerable(Godot::RID) | Enumerable(Int64)) : Void
@@ -17129,6 +17809,13 @@ module Godot
       instance.environment_set_ambient_light(env, color, ambient, energy, sky_contribution, reflection_source)
     end
     def environment_set_glow(env : Int64, enable : Bool, levels : Godot::PackedFloat32Array | ::Array(Float32), intensity : Float64, strength : Float64, mix : Float64, bloom_threshold : Float64, blend_mode : EnvironmentGlowBlendMode | Int, hdr_bleed_threshold : Float64, hdr_bleed_scale : Float64, hdr_luminance_cap : Float64, glow_map_strength : Float64, glow_map : Int64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_environment_set_glow
       val_0 = env
       arg_0 = pointerof(val_0).as(Void*)
@@ -17158,8 +17845,9 @@ module Godot
       arg_12 = pointerof(val_12).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, arg_6, arg_7, arg_8, arg_9, arg_10, arg_11, arg_12]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(32, pba_2)
+      ensure
+        Bridge.free_godot_container(32, pba_2)
+      end
     end
     # Class-level singleton delegator for `environment_set_glow`
     def self.environment_set_glow(env : Int64, enable : Bool, levels : Godot::PackedFloat32Array | ::Array(Float32), intensity : Float64, strength : Float64, mix : Float64, bloom_threshold : Float64, blend_mode : EnvironmentGlowBlendMode | Int, hdr_bleed_threshold : Float64, hdr_bleed_scale : Float64, hdr_luminance_cap : Float64, glow_map_strength : Float64, glow_map : Int64) : Void
@@ -17530,6 +18218,13 @@ module Godot
     # Class-level singleton delegator for `environment_bake_panorama`
     def self.environment_bake_panorama(environment : Int64, bake_irradiance : Bool, size : Vector2i) : Image
       instance.environment_bake_panorama(environment, bake_irradiance, size)
+    end
+    # Nil-safe live accessor for `environment_bake_panorama` (returns `nil` when null or freed)
+    def environment_bake_panorama?(environment : Int64, bake_irradiance : Bool, size : Vector2i) : Image?
+      environment_bake_panorama(environment, bake_irradiance, size).if_alive
+    end
+    def self.environment_bake_panorama?(environment : Int64, bake_irradiance : Bool, size : Vector2i) : Image?
+      instance.environment_bake_panorama?(environment, bake_irradiance, size)
     end
     def screen_space_roughness_limiter_set_active(enable : Bool, amount : Float64, limit : Float64) : Void
       mb = ::Godot::MethodBinds::RenderingServer.mb_screen_space_roughness_limiter_set_active
@@ -18062,6 +18757,13 @@ module Godot
       instance.instance_geometry_set_lod_bias(instance, lod_bias)
     end
     def instance_geometry_set_shader_parameter(instance : Int64, parameter : String, value : Pointer(Void)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_instance_geometry_set_shader_parameter
       val_0 = instance
       arg_0 = pointerof(val_0).as(Void*)
@@ -18071,14 +18773,22 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Class-level singleton delegator for `instance_geometry_set_shader_parameter`
     def self.instance_geometry_set_shader_parameter(instance : Int64, parameter : String, value : Pointer(Void)) : Void
       instance.instance_geometry_set_shader_parameter(instance, parameter, value)
     end
     def instance_geometry_get_shader_parameter(instance : Int64, parameter : String) : Pointer(Void)
+      if @destroyed
+        _on_dead_engine_access!
+        return Pointer(Void).null
+      elsif @pointer.null?
+        return Pointer(Void).null
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_instance_geometry_get_shader_parameter
       val_0 = instance
       arg_0 = pointerof(val_0).as(Void*)
@@ -18088,14 +18798,22 @@ module Godot
       ret_var = StaticArray(UInt8, 24).new(0_u8)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Class-level singleton delegator for `instance_geometry_get_shader_parameter`
     def self.instance_geometry_get_shader_parameter(instance : Int64, parameter : String) : Pointer(Void)
       instance.instance_geometry_get_shader_parameter(instance, parameter)
     end
     def instance_geometry_get_shader_parameter_default_value(instance : Int64, parameter : String) : Pointer(Void)
+      if @destroyed
+        _on_dead_engine_access!
+        return Pointer(Void).null
+      elsif @pointer.null?
+        return Pointer(Void).null
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_instance_geometry_get_shader_parameter_default_value
       val_0 = instance
       arg_0 = pointerof(val_0).as(Void*)
@@ -18105,8 +18823,9 @@ module Godot
       ret_var = StaticArray(UInt8, 24).new(0_u8)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Class-level singleton delegator for `instance_geometry_get_shader_parameter_default_value`
     def self.instance_geometry_get_shader_parameter_default_value(instance : Int64, parameter : String) : Pointer(Void)
@@ -18158,6 +18877,13 @@ module Godot
       instance.instances_cull_ray(from, to, scenario)
     end
     def instances_cull_convex(convex : Enumerable(Godot::Plane), scenario : Int64) : Godot::PackedInt64Array
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedInt64Array.new
+      elsif @pointer.null?
+        return Godot::PackedInt64Array.new
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_instances_cull_convex
       arr_0 = Bridge.make_godot_array(convex, 14, "")
       arg_0 = arr_0
@@ -18167,14 +18893,22 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(31, ret_buf.to_unsafe.as(Void*), Godot::PackedInt64Array, destroy: true)
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     # Class-level singleton delegator for `instances_cull_convex`
     def self.instances_cull_convex(convex : Enumerable(Godot::Plane), scenario : Int64) : Godot::PackedInt64Array
       instance.instances_cull_convex(convex, scenario)
     end
     def bake_render_uv2(base : Int64, material_overrides : Enumerable(Godot::RID) | Enumerable(Int64), image_size : Vector2i) : Godot::GodotArray(Godot::Image)
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::GodotArray(Godot::Image).new
+      elsif @pointer.null?
+        return Godot::GodotArray(Godot::Image).new
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_bake_render_uv2
       val_0 = base
       arg_0 = pointerof(val_0).as(Void*)
@@ -18186,8 +18920,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Image, destroy: true)
-    ensure
-      Bridge.free_godot_container(28, arr_1)
+      ensure
+        Bridge.free_godot_container(28, arr_1)
+      end
     end
     # Class-level singleton delegator for `bake_render_uv2`
     def self.bake_render_uv2(base : Int64, material_overrides : Enumerable(Godot::RID) | Enumerable(Int64), image_size : Vector2i) : Godot::GodotArray(Godot::Image)
@@ -18557,6 +19292,13 @@ module Godot
       instance.canvas_item_add_line(item, from, to, color, width, antialiased)
     end
     def canvas_item_add_polyline(item : Int64, points : Godot::PackedVector2Array | ::Array(Godot::Vector2), colors : Godot::PackedColorArray | ::Array(Godot::Color), width : Float64 = -1.0_f64, antialiased : Bool = false) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_canvas_item_add_polyline
       val_0 = item
       arg_0 = pointerof(val_0).as(Void*)
@@ -18570,15 +19312,23 @@ module Godot
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(35, pba_1)
-      Bridge.free_godot_container(37, pba_2)
+      ensure
+        Bridge.free_godot_container(35, pba_1)
+        Bridge.free_godot_container(37, pba_2)
+      end
     end
     # Class-level singleton delegator for `canvas_item_add_polyline`
     def self.canvas_item_add_polyline(item : Int64, points : Godot::PackedVector2Array | ::Array(Godot::Vector2), colors : Godot::PackedColorArray | ::Array(Godot::Color), width : Float64 = -1.0_f64, antialiased : Bool = false) : Void
       instance.canvas_item_add_polyline(item, points, colors, width, antialiased)
     end
     def canvas_item_add_multiline(item : Int64, points : Godot::PackedVector2Array | ::Array(Godot::Vector2), colors : Godot::PackedColorArray | ::Array(Godot::Color), width : Float64 = -1.0_f64, antialiased : Bool = false) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_canvas_item_add_multiline
       val_0 = item
       arg_0 = pointerof(val_0).as(Void*)
@@ -18592,9 +19342,10 @@ module Godot
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(35, pba_1)
-      Bridge.free_godot_container(37, pba_2)
+      ensure
+        Bridge.free_godot_container(35, pba_1)
+        Bridge.free_godot_container(37, pba_2)
+      end
     end
     # Class-level singleton delegator for `canvas_item_add_multiline`
     def self.canvas_item_add_multiline(item : Int64, points : Godot::PackedVector2Array | ::Array(Godot::Vector2), colors : Godot::PackedColorArray | ::Array(Godot::Color), width : Float64 = -1.0_f64, antialiased : Bool = false) : Void
@@ -18775,6 +19526,13 @@ module Godot
       instance.canvas_item_add_nine_patch(item, rect, source, texture, topleft, bottomright, x_axis_mode, y_axis_mode, draw_center, modulate)
     end
     def canvas_item_add_primitive(item : Int64, points : Godot::PackedVector2Array | ::Array(Godot::Vector2), colors : Godot::PackedColorArray | ::Array(Godot::Color), uvs : Godot::PackedVector2Array | ::Array(Godot::Vector2), texture : Int64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_canvas_item_add_primitive
       val_0 = item
       arg_0 = pointerof(val_0).as(Void*)
@@ -18788,16 +19546,24 @@ module Godot
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(35, pba_1)
-      Bridge.free_godot_container(37, pba_2)
-      Bridge.free_godot_container(35, pba_3)
+      ensure
+        Bridge.free_godot_container(35, pba_1)
+        Bridge.free_godot_container(37, pba_2)
+        Bridge.free_godot_container(35, pba_3)
+      end
     end
     # Class-level singleton delegator for `canvas_item_add_primitive`
     def self.canvas_item_add_primitive(item : Int64, points : Godot::PackedVector2Array | ::Array(Godot::Vector2), colors : Godot::PackedColorArray | ::Array(Godot::Color), uvs : Godot::PackedVector2Array | ::Array(Godot::Vector2), texture : Int64) : Void
       instance.canvas_item_add_primitive(item, points, colors, uvs, texture)
     end
     def canvas_item_add_polygon(item : Int64, points : Godot::PackedVector2Array | ::Array(Godot::Vector2), colors : Godot::PackedColorArray | ::Array(Godot::Color), uvs : Godot::PackedVector2Array | ::Array(Godot::Vector2), texture : Int64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_canvas_item_add_polygon
       val_0 = item
       arg_0 = pointerof(val_0).as(Void*)
@@ -18811,16 +19577,24 @@ module Godot
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(35, pba_1)
-      Bridge.free_godot_container(37, pba_2)
-      Bridge.free_godot_container(35, pba_3)
+      ensure
+        Bridge.free_godot_container(35, pba_1)
+        Bridge.free_godot_container(37, pba_2)
+        Bridge.free_godot_container(35, pba_3)
+      end
     end
     # Class-level singleton delegator for `canvas_item_add_polygon`
     def self.canvas_item_add_polygon(item : Int64, points : Godot::PackedVector2Array | ::Array(Godot::Vector2), colors : Godot::PackedColorArray | ::Array(Godot::Color), uvs : Godot::PackedVector2Array | ::Array(Godot::Vector2), texture : Int64) : Void
       instance.canvas_item_add_polygon(item, points, colors, uvs, texture)
     end
     def canvas_item_add_triangle_array(item : Int64, indices : Godot::PackedInt32Array | ::Array(Int32), points : Godot::PackedVector2Array | ::Array(Godot::Vector2), colors : Godot::PackedColorArray | ::Array(Godot::Color), uvs : Godot::PackedVector2Array | ::Array(Godot::Vector2), bones : Godot::PackedInt32Array | ::Array(Int32), weights : Godot::PackedFloat32Array | ::Array(Float32), texture : Int64, count : Int64 = -1_i64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_canvas_item_add_triangle_array
       val_0 = item
       arg_0 = pointerof(val_0).as(Void*)
@@ -18842,13 +19616,14 @@ module Godot
       arg_8 = pointerof(val_8).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, arg_6, arg_7, arg_8]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(30, pba_1)
-      Bridge.free_godot_container(35, pba_2)
-      Bridge.free_godot_container(37, pba_3)
-      Bridge.free_godot_container(35, pba_4)
-      Bridge.free_godot_container(30, pba_5)
-      Bridge.free_godot_container(32, pba_6)
+      ensure
+        Bridge.free_godot_container(30, pba_1)
+        Bridge.free_godot_container(35, pba_2)
+        Bridge.free_godot_container(37, pba_3)
+        Bridge.free_godot_container(35, pba_4)
+        Bridge.free_godot_container(30, pba_5)
+        Bridge.free_godot_container(32, pba_6)
+      end
     end
     # Class-level singleton delegator for `canvas_item_add_triangle_array`
     def self.canvas_item_add_triangle_array(item : Int64, indices : Godot::PackedInt32Array | ::Array(Int32), points : Godot::PackedVector2Array | ::Array(Godot::Vector2), colors : Godot::PackedColorArray | ::Array(Godot::Color), uvs : Godot::PackedVector2Array | ::Array(Godot::Vector2), bones : Godot::PackedInt32Array | ::Array(Int32), weights : Godot::PackedFloat32Array | ::Array(Float32), texture : Int64, count : Int64 = -1_i64) : Void
@@ -19066,6 +19841,13 @@ module Godot
       instance.canvas_item_set_use_parent_material(item, enabled)
     end
     def canvas_item_set_instance_shader_parameter(instance : Int64, parameter : String, value : Pointer(Void)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_canvas_item_set_instance_shader_parameter
       val_0 = instance
       arg_0 = pointerof(val_0).as(Void*)
@@ -19075,14 +19857,22 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Class-level singleton delegator for `canvas_item_set_instance_shader_parameter`
     def self.canvas_item_set_instance_shader_parameter(instance : Int64, parameter : String, value : Pointer(Void)) : Void
       instance.canvas_item_set_instance_shader_parameter(instance, parameter, value)
     end
     def canvas_item_get_instance_shader_parameter(instance : Int64, parameter : String) : Pointer(Void)
+      if @destroyed
+        _on_dead_engine_access!
+        return Pointer(Void).null
+      elsif @pointer.null?
+        return Pointer(Void).null
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_canvas_item_get_instance_shader_parameter
       val_0 = instance
       arg_0 = pointerof(val_0).as(Void*)
@@ -19092,14 +19882,22 @@ module Godot
       ret_var = StaticArray(UInt8, 24).new(0_u8)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Class-level singleton delegator for `canvas_item_get_instance_shader_parameter`
     def self.canvas_item_get_instance_shader_parameter(instance : Int64, parameter : String) : Pointer(Void)
       instance.canvas_item_get_instance_shader_parameter(instance, parameter)
     end
     def canvas_item_get_instance_shader_parameter_default_value(instance : Int64, parameter : String) : Pointer(Void)
+      if @destroyed
+        _on_dead_engine_access!
+        return Pointer(Void).null
+      elsif @pointer.null?
+        return Pointer(Void).null
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_canvas_item_get_instance_shader_parameter_default_value
       val_0 = instance
       arg_0 = pointerof(val_0).as(Void*)
@@ -19109,8 +19907,9 @@ module Godot
       ret_var = StaticArray(UInt8, 24).new(0_u8)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Class-level singleton delegator for `canvas_item_get_instance_shader_parameter_default_value`
     def self.canvas_item_get_instance_shader_parameter_default_value(instance : Int64, parameter : String) : Pointer(Void)
@@ -19608,6 +20407,13 @@ module Godot
       instance.canvas_occluder_polygon_create()
     end
     def canvas_occluder_polygon_set_shape(occluder_polygon : Int64, shape : Godot::PackedVector2Array | ::Array(Godot::Vector2), closed : Bool) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_canvas_occluder_polygon_set_shape
       val_0 = occluder_polygon
       arg_0 = pointerof(val_0).as(Void*)
@@ -19617,8 +20423,9 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(35, pba_1)
+      ensure
+        Bridge.free_godot_container(35, pba_1)
+      end
     end
     # Class-level singleton delegator for `canvas_occluder_polygon_set_shape`
     def self.canvas_occluder_polygon_set_shape(occluder_polygon : Int64, shape : Godot::PackedVector2Array | ::Array(Godot::Vector2), closed : Bool) : Void
@@ -19649,6 +20456,13 @@ module Godot
       instance.canvas_set_shadow_texture_size(size)
     end
     def global_shader_parameter_add(name : String, get_type : GlobalShaderParameterType | Int, default_value : Pointer(Void)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_global_shader_parameter_add
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -19658,21 +20472,30 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     # Class-level singleton delegator for `global_shader_parameter_add`
     def self.global_shader_parameter_add(name : String, get_type : GlobalShaderParameterType | Int, default_value : Pointer(Void)) : Void
       instance.global_shader_parameter_add(name, get_type, default_value)
     end
     def global_shader_parameter_remove(name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_global_shader_parameter_remove
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     # Class-level singleton delegator for `global_shader_parameter_remove`
     def self.global_shader_parameter_remove(name : String) : Void
@@ -19689,6 +20512,13 @@ module Godot
       instance.global_shader_parameter_get_list()
     end
     def global_shader_parameter_set(name : String, value : Pointer(Void)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_global_shader_parameter_set
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -19696,14 +20526,22 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     # Class-level singleton delegator for `global_shader_parameter_set`
     def self.global_shader_parameter_set(name : String, value : Pointer(Void)) : Void
       instance.global_shader_parameter_set(name, value)
     end
     def global_shader_parameter_set_override(name : String, value : Pointer(Void)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_global_shader_parameter_set_override
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -19711,14 +20549,22 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     # Class-level singleton delegator for `global_shader_parameter_set_override`
     def self.global_shader_parameter_set_override(name : String, value : Pointer(Void)) : Void
       instance.global_shader_parameter_set_override(name, value)
     end
     def global_shader_parameter_get(name : String) : Pointer(Void)
+      if @destroyed
+        _on_dead_engine_access!
+        return Pointer(Void).null
+      elsif @pointer.null?
+        return Pointer(Void).null
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_global_shader_parameter_get
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -19726,21 +20572,30 @@ module Godot
       ret_var = StaticArray(UInt8, 24).new(0_u8)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     # Class-level singleton delegator for `global_shader_parameter_get`
     def self.global_shader_parameter_get(name : String) : Pointer(Void)
       instance.global_shader_parameter_get(name)
     end
     def global_shader_parameter_get_type(name : String) : GlobalShaderParameterType
+      if @destroyed
+        _on_dead_engine_access!
+        return GlobalShaderParameterType.new(0_i64)
+      elsif @pointer.null?
+        return GlobalShaderParameterType.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_global_shader_parameter_get_type
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), GlobalShaderParameterType)
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     # Class-level singleton delegator for `global_shader_parameter_get_type`
     def self.global_shader_parameter_get_type(name : String) : GlobalShaderParameterType
@@ -19879,7 +20734,7 @@ module Godot
     end
     def set_boot_image_with_stretch(image : Image?, color : Color, stretch_mode : SplashStretchMode | Int, use_filter : Bool = true) : Void
       mb = ::Godot::MethodBinds::RenderingServer.mb_set_boot_image_with_stretch
-      arg_ptr_0 = image ? image.pointer : Pointer(Void).null
+      arg_ptr_0 = image ? image.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = color
       arg_1 = pointerof(val_1).as(Void*)
@@ -19896,7 +20751,7 @@ module Godot
     end
     def set_boot_image(image : Image?, color : Color, scale : Bool, use_filter : Bool = true) : Void
       mb = ::Godot::MethodBinds::RenderingServer.mb_set_boot_image
-      arg_ptr_0 = image ? image.pointer : Pointer(Void).null
+      arg_ptr_0 = image ? image.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = color
       arg_1 = pointerof(val_1).as(Void*)
@@ -19931,13 +20786,21 @@ module Godot
       instance.set_default_clear_color(color)
     end
     def has_os_feature(feature : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::RenderingServer.mb_has_os_feature
       str_0 = Bridge.make_string(feature)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `has_os_feature`
     def self.has_os_feature(feature : String) : Bool
@@ -20034,6 +20897,20 @@ module Godot
     def self.get_rendering_device() : RenderingDevice
       instance.get_rendering_device()
     end
+    # Nil-safe live accessor for `get_rendering_device` (returns `nil` when null or freed)
+    def get_rendering_device?() : RenderingDevice?
+      get_rendering_device().if_alive
+    end
+    def self.get_rendering_device?() : RenderingDevice?
+      instance.get_rendering_device?()
+    end
+    # Nil-safe shorthand accessor for `get_rendering_device?`
+    def rendering_device? : RenderingDevice?
+      get_rendering_device?
+    end
+    def self.rendering_device? : RenderingDevice?
+      instance.rendering_device?
+    end
     def create_local_rendering_device() : RenderingDevice
       mb = ::Godot::MethodBinds::RenderingServer.mb_create_local_rendering_device
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, RenderingDevice)
@@ -20041,6 +20918,13 @@ module Godot
     # Class-level singleton delegator for `create_local_rendering_device`
     def self.create_local_rendering_device() : RenderingDevice
       instance.create_local_rendering_device()
+    end
+    # Nil-safe live accessor for `create_local_rendering_device` (returns `nil` when null or freed)
+    def create_local_rendering_device?() : RenderingDevice?
+      create_local_rendering_device().if_alive
+    end
+    def self.create_local_rendering_device?() : RenderingDevice?
+      instance.create_local_rendering_device?()
     end
     def is_on_render_thread() : Bool
       mb = ::Godot::MethodBinds::RenderingServer.mb_is_on_render_thread
@@ -20214,6 +21098,13 @@ module Godot
     def load_from_buffer(stream_data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : AudioStreamOggVorbis
       self.class.load_from_buffer(stream_data)
     end
+    # Nil-safe live accessor for `load_from_buffer` (returns `nil` when null or freed)
+    def self.load_from_buffer?(stream_data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : AudioStreamOggVorbis?
+      self.load_from_buffer(stream_data).if_alive
+    end
+    def load_from_buffer?(stream_data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : AudioStreamOggVorbis?
+      self.class.load_from_buffer?(stream_data)
+    end
     def self.load_from_file(path : String) : AudioStreamOggVorbis
       mb = ::Godot::MethodBinds::ResourceImporterOggVorbis.mb_load_from_file
       str_0 = Bridge.make_string(path)
@@ -20226,6 +21117,13 @@ module Godot
     # Instance convenience delegator for static method `load_from_file`
     def load_from_file(path : String) : AudioStreamOggVorbis
       self.class.load_from_file(path)
+    end
+    # Nil-safe live accessor for `load_from_file` (returns `nil` when null or freed)
+    def self.load_from_file?(path : String) : AudioStreamOggVorbis?
+      self.load_from_file(path).if_alive
+    end
+    def load_from_file?(path : String) : AudioStreamOggVorbis?
+      self.class.load_from_file?(path)
     end
   end
   class ResourceImporterSVG < Godot::ResourceImporter
@@ -20420,6 +21318,13 @@ module Godot
       CacheModeReplaceDeep = 4_i64
     end
     def load_threaded_request(path : String, type_hint : String = "", use_sub_threads : Bool = false, cache_mode : CacheMode | Int = 1) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceLoader.mb_load_threaded_request
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
@@ -20431,15 +21336,23 @@ module Godot
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_string(str_0)
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_0)
+        Bridge.free_string(str_1)
+      end
     end
     # Class-level singleton delegator for `load_threaded_request`
     def self.load_threaded_request(path : String, type_hint : String = "", use_sub_threads : Bool = false, cache_mode : CacheMode | Int = 1) : Godot::Error
       instance.load_threaded_request(path, type_hint, use_sub_threads, cache_mode)
     end
     def load_threaded_get_status(path : String, progress : Godot::GodotArray | ::Array = Godot::GodotArray(Godot::Variant).new) : ThreadLoadStatus
+      if @destroyed
+        _on_dead_engine_access!
+        return ThreadLoadStatus.new(0_i64)
+      elsif @pointer.null?
+        return ThreadLoadStatus.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceLoader.mb_load_threaded_get_status
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
@@ -20447,28 +21360,51 @@ module Godot
       arg_1 = arr_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), ThreadLoadStatus)
-    ensure
-      Bridge.free_string(str_0)
-      Bridge.free_godot_container(28, arr_1)
+      ensure
+        Bridge.free_string(str_0)
+        Bridge.free_godot_container(28, arr_1)
+      end
     end
     # Class-level singleton delegator for `load_threaded_get_status`
     def self.load_threaded_get_status(path : String, progress : Godot::GodotArray | ::Array = Godot::GodotArray(Godot::Variant).new) : ThreadLoadStatus
       instance.load_threaded_get_status(path, progress)
     end
     def load_threaded_get(path : String) : Resource
+      if @destroyed
+        _on_dead_engine_access!
+        return Resource._null_return
+      elsif @pointer.null?
+        return Resource._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceLoader.mb_load_threaded_get
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Resource)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `load_threaded_get`
     def self.load_threaded_get(path : String) : Resource
       instance.load_threaded_get(path)
     end
+    # Nil-safe live accessor for `load_threaded_get` (returns `nil` when null or freed)
+    def load_threaded_get?(path : String) : Resource?
+      load_threaded_get(path).if_alive
+    end
+    def self.load_threaded_get?(path : String) : Resource?
+      instance.load_threaded_get?(path)
+    end
     def load(path : String, type_hint : String = "", cache_mode : CacheMode | Int = 1) : Resource
+      if @destroyed
+        _on_dead_engine_access!
+        return Resource._null_return
+      elsif @pointer.null?
+        return Resource._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceLoader.mb_load
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
@@ -20478,15 +21414,30 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Resource)
-    ensure
-      Bridge.free_string(str_0)
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_0)
+        Bridge.free_string(str_1)
+      end
     end
     # Class-level singleton delegator for `load`
     def self.load(path : String, type_hint : String = "", cache_mode : CacheMode | Int = 1) : Resource
       instance.load(path, type_hint, cache_mode)
     end
+    # Nil-safe live accessor for `load` (returns `nil` when null or freed)
+    def load?(path : String, type_hint : String = "", cache_mode : CacheMode | Int = 1) : Resource?
+      load(path, type_hint, cache_mode).if_alive
+    end
+    def self.load?(path : String, type_hint : String = "", cache_mode : CacheMode | Int = 1) : Resource?
+      instance.load?(path, type_hint, cache_mode)
+    end
     def get_recognized_extensions_for_type(get_type : String) : Godot::PackedStringArray
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedStringArray.new
+      elsif @pointer.null?
+        return Godot::PackedStringArray.new
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceLoader.mb_get_recognized_extensions_for_type
       str_0 = Bridge.make_string(get_type)
       arg_0 = str_0
@@ -20494,8 +21445,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `get_recognized_extensions_for_type`
     def self.get_recognized_extensions_for_type(get_type : String) : Godot::PackedStringArray
@@ -20503,7 +21455,7 @@ module Godot
     end
     def add_resource_format_loader(format_loader : ResourceFormatLoader?, at_front : Bool = false) : Void
       mb = ::Godot::MethodBinds::ResourceLoader.mb_add_resource_format_loader
-      arg_ptr_0 = format_loader ? format_loader.pointer : Pointer(Void).null
+      arg_ptr_0 = format_loader ? format_loader.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = at_front
       arg_1 = pointerof(val_1).as(Void*)
@@ -20516,7 +21468,7 @@ module Godot
     end
     def remove_resource_format_loader(format_loader : ResourceFormatLoader?) : Void
       mb = ::Godot::MethodBinds::ResourceLoader.mb_remove_resource_format_loader
-      arg_ptr_0 = format_loader ? format_loader.pointer : Pointer(Void).null
+      arg_ptr_0 = format_loader ? format_loader.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -20537,6 +21489,13 @@ module Godot
       instance.set_abort_on_missing_resources(abort)
     end
     def get_dependencies(path : String) : Godot::PackedStringArray
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedStringArray.new
+      elsif @pointer.null?
+        return Godot::PackedStringArray.new
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceLoader.mb_get_dependencies
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
@@ -20544,21 +21503,30 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `get_dependencies`
     def self.get_dependencies(path : String) : Godot::PackedStringArray
       instance.get_dependencies(path)
     end
     def has_cached(path : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceLoader.mb_has_cached
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `has_cached`
     def self.has_cached(path : String) : Bool
@@ -20573,19 +21541,41 @@ module Godot
       instance.has_cached?(path)
     end
     def get_cached_ref(path : String) : Resource
+      if @destroyed
+        _on_dead_engine_access!
+        return Resource._null_return
+      elsif @pointer.null?
+        return Resource._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceLoader.mb_get_cached_ref
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Resource)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `get_cached_ref`
     def self.get_cached_ref(path : String) : Resource
       instance.get_cached_ref(path)
     end
+    # Nil-safe live accessor for `get_cached_ref` (returns `nil` when null or freed)
+    def get_cached_ref?(path : String) : Resource?
+      get_cached_ref(path).if_alive
+    end
+    def self.get_cached_ref?(path : String) : Resource?
+      instance.get_cached_ref?(path)
+    end
     def exists(path : String, type_hint : String = "") : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceLoader.mb_exists
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
@@ -20593,9 +21583,10 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_0)
+        Bridge.free_string(str_1)
+      end
     end
     # Class-level singleton delegator for `exists`
     def self.exists(path : String, type_hint : String = "") : Bool
@@ -20610,13 +21601,21 @@ module Godot
       instance.exists?(path, type_hint)
     end
     def get_resource_uid(path : String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceLoader.mb_get_resource_uid
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `get_resource_uid`
     def self.get_resource_uid(path : String) : Int64
@@ -20635,6 +21634,13 @@ module Godot
       instance.get_resource_type(path)
     end
     def list_directory(directory_path : String) : Godot::PackedStringArray
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedStringArray.new
+      elsif @pointer.null?
+        return Godot::PackedStringArray.new
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceLoader.mb_list_directory
       str_0 = Bridge.make_string(directory_path)
       arg_0 = str_0
@@ -20642,8 +21648,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `list_directory`
     def self.list_directory(directory_path : String) : Godot::PackedStringArray
@@ -20713,26 +21720,49 @@ module Godot
       super(pointer)
     end
     def add_resource(name : String, resource : Resource?) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourcePreloader.mb_add_resource
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
-      arg_ptr_1 = resource ? resource.pointer : Pointer(Void).null
+      arg_ptr_1 = resource ? resource.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def remove_resource(name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourcePreloader.mb_remove_resource
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def rename_resource(name : String, newname : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourcePreloader.mb_rename_resource
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -20740,31 +21770,52 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def has_resource(name : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourcePreloader.mb_has_resource
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     # Predicate alias for `has_resource`
     def has_resource?(name : String) : Bool
       has_resource(name)
     end
     def get_resource(name : String) : Resource
+      if @destroyed
+        _on_dead_engine_access!
+        return Resource._null_return
+      elsif @pointer.null?
+        return Resource._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourcePreloader.mb_get_resource
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Resource)
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
+    end
+    # Nil-safe live accessor for `get_resource` (returns `nil` when null or freed)
+    def get_resource?(name : String) : Resource?
+      get_resource(name).if_alive
     end
     def get_resource_list() : Godot::PackedStringArray
       mb = ::Godot::MethodBinds::ResourcePreloader.mb_get_resource_list
@@ -20846,8 +21897,15 @@ module Godot
       FlagReplaceSubresourcePaths = 64_i64
     end
     def save(resource : Resource?, path : String = "", flags : SaverFlags | Int = 0) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceSaver.mb_save
-      arg_ptr_0 = resource ? resource.pointer : Pointer(Void).null
+      arg_ptr_0 = resource ? resource.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       str_1 = Bridge.make_string(path)
       arg_1 = str_1
@@ -20855,14 +21913,22 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     # Class-level singleton delegator for `save`
     def self.save(resource : Resource?, path : String = "", flags : SaverFlags | Int = 0) : Godot::Error
       instance.save(resource, path, flags)
     end
     def set_uid(resource : String, uid : Int64) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceSaver.mb_set_uid
       str_0 = Bridge.make_string(resource)
       arg_0 = str_0
@@ -20870,8 +21936,9 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `set_uid`
     def self.set_uid(resource : String, uid : Int64) : Godot::Error
@@ -20879,7 +21946,7 @@ module Godot
     end
     def get_recognized_extensions(get_type : Resource?) : Godot::PackedStringArray
       mb = ::Godot::MethodBinds::ResourceSaver.mb_get_recognized_extensions
-      arg_ptr_0 = get_type ? get_type.pointer : Pointer(Void).null
+      arg_ptr_0 = get_type ? get_type.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
@@ -20892,7 +21959,7 @@ module Godot
     end
     def add_resource_format_saver(format_saver : ResourceFormatSaver?, at_front : Bool = false) : Void
       mb = ::Godot::MethodBinds::ResourceSaver.mb_add_resource_format_saver
-      arg_ptr_0 = format_saver ? format_saver.pointer : Pointer(Void).null
+      arg_ptr_0 = format_saver ? format_saver.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = at_front
       arg_1 = pointerof(val_1).as(Void*)
@@ -20905,7 +21972,7 @@ module Godot
     end
     def remove_resource_format_saver(format_saver : ResourceFormatSaver?) : Void
       mb = ::Godot::MethodBinds::ResourceSaver.mb_remove_resource_format_saver
-      arg_ptr_0 = format_saver ? format_saver.pointer : Pointer(Void).null
+      arg_ptr_0 = format_saver ? format_saver.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -20915,6 +21982,13 @@ module Godot
       instance.remove_resource_format_saver(format_saver)
     end
     def get_resource_id_for_path(path : String, generate : Bool = false) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceSaver.mb_get_resource_id_for_path
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
@@ -20922,8 +21996,9 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `get_resource_id_for_path`
     def self.get_resource_id_for_path(path : String, generate : Bool = false) : Int64
@@ -21059,13 +22134,21 @@ module Godot
       instance.id_to_text(id)
     end
     def text_to_id(text_id : String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceUID.mb_text_to_id
       str_0 = Bridge.make_string(text_id)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `text_to_id`
     def self.text_to_id(text_id : String) : Int64
@@ -21080,13 +22163,21 @@ module Godot
       instance.create_id()
     end
     def create_id_for_path(path : String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceUID.mb_create_id_for_path
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `create_id_for_path`
     def self.create_id_for_path(path : String) : Int64
@@ -21112,6 +22203,13 @@ module Godot
       instance.has_id?(id)
     end
     def add_id(id : Int64, path : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceUID.mb_add_id
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -21119,14 +22217,22 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     # Class-level singleton delegator for `add_id`
     def self.add_id(id : Int64, path : String) : Void
       instance.add_id(id, path)
     end
     def set_id(id : Int64, path : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::ResourceUID.mb_set_id
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -21134,8 +22240,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     # Class-level singleton delegator for `set_id`
     def self.set_id(id : Int64, path : String) : Void
@@ -21341,7 +22448,7 @@ module Godot
     end
     def set_profile(profile : SkeletonProfile?) : Void
       mb = ::Godot::MethodBinds::RetargetModifier3D.mb_set_profile
-      arg_ptr_0 = profile ? profile.pointer : Pointer(Void).null
+      arg_ptr_0 = profile ? profile.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -21349,6 +22456,14 @@ module Godot
     def get_profile() : SkeletonProfile
       mb = ::Godot::MethodBinds::RetargetModifier3D.mb_get_profile
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, SkeletonProfile)
+    end
+    # Nil-safe live accessor for `get_profile` (returns `nil` when null or freed)
+    def get_profile?() : SkeletonProfile?
+      get_profile().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_profile?`
+    def profile? : SkeletonProfile?
+      get_profile?
     end
     def set_copy_bone_skin_scale(enabled : Bool) : Void
       mb = ::Godot::MethodBinds::RetargetModifier3D.mb_set_copy_bone_skin_scale
@@ -21661,7 +22776,7 @@ module Godot
     end
     def set_curve(curve : Curve?) : Void
       mb = ::Godot::MethodBinds::RibbonTrailMesh.mb_set_curve
-      arg_ptr_0 = curve ? curve.pointer : Pointer(Void).null
+      arg_ptr_0 = curve ? curve.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -21669,6 +22784,14 @@ module Godot
     def get_curve() : Curve
       mb = ::Godot::MethodBinds::RibbonTrailMesh.mb_get_curve
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Curve)
+    end
+    # Nil-safe live accessor for `get_curve` (returns `nil` when null or freed)
+    def get_curve?() : Curve?
+      get_curve().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_curve?`
+    def curve? : Curve?
+      get_curve?
     end
     def set_shape(shape : Shape | Int) : Void
       mb = ::Godot::MethodBinds::RibbonTrailMesh.mb_set_shape
@@ -23108,22 +24231,38 @@ module Godot
       godot_call_str("get_parsed_text")
     end
     def add_text(text : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_add_text
       str_0 = Bridge.make_string(text)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def set_text(text : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_set_text
       str_0 = Bridge.make_string(text)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def add_hr(width : Int64 = 90_i64, height : Int64 = 2_i64, color : Color = Color.new(1.to_f32, 1.to_f32, 1.to_f32, 1.to_f32), alignment : Godot::HorizontalAlignment | Int = 1, width_in_percent : Bool = true, height_in_percent : Bool = false) : Void
       mb = ::Godot::MethodBinds::RichTextLabel.mb_add_hr
@@ -23143,8 +24282,15 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def add_image(image : Texture2D?, width : Float64 = 0.0_f64, height : Float64 = 0.0_f64, color : Color = Color.new(1.to_f32, 1.to_f32, 1.to_f32, 1.to_f32), inline_align : Godot::InlineAlignment | Int = 5, region : Rect2 = Rect2.new(0.to_f32, 0.to_f32, 0.to_f32, 0.to_f32), key : Pointer(Void)? = nil, pad : Bool = false, tooltip : String = "", width_unit : ImageUnit | Int = 0, height_unit : ImageUnit | Int = 0, alt_text : String = "") : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_add_image
-      arg_ptr_0 = image ? image.pointer : Pointer(Void).null
+      arg_ptr_0 = image ? image.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = width.to_f64
       arg_1 = pointerof(val_1).as(Void*)
@@ -23170,17 +24316,25 @@ module Godot
       arg_11 = str_11
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, arg_6, arg_7, arg_8, arg_9, arg_10, arg_11]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_8)
-      Bridge.free_string(str_11)
+      ensure
+        Bridge.free_string(str_8)
+        Bridge.free_string(str_11)
+      end
     end
     def update_image(key : Pointer(Void), mask : ImageUpdateMask | Int, image : Texture2D?, width : Float64 = 0.0_f64, height : Float64 = 0.0_f64, color : Color = Color.new(1.to_f32, 1.to_f32, 1.to_f32, 1.to_f32), inline_align : Godot::InlineAlignment | Int = 5, region : Rect2 = Rect2.new(0.to_f32, 0.to_f32, 0.to_f32, 0.to_f32), pad : Bool = false, tooltip : String = "", width_unit : ImageUnit | Int = 0, height_unit : ImageUnit | Int = 0) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_update_image
       val_0 = key
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = mask.is_a?(Int) ? mask.to_i64 : mask.value.to_i64
       arg_1 = pointerof(val_1).as(Void*)
-      arg_ptr_2 = image ? image.pointer : Pointer(Void).null
+      arg_ptr_2 = image ? image.live_pointer : Pointer(Void).null
       arg_2 = pointerof(arg_ptr_2).as(Void*)
       val_3 = width.to_f64
       arg_3 = pointerof(val_3).as(Void*)
@@ -23202,8 +24356,9 @@ module Godot
       arg_11 = pointerof(val_11).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, arg_6, arg_7, arg_8, arg_9, arg_10, arg_11]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_9)
+      ensure
+        Bridge.free_string(str_9)
+      end
     end
     def newline() : Void
       mb = ::Godot::MethodBinds::RichTextLabel.mb_newline
@@ -23235,7 +24390,7 @@ module Godot
     end
     def push_font(font : Font?, font_size : Int64 = 0_i64) : Void
       mb = ::Godot::MethodBinds::RichTextLabel.mb_push_font
-      arg_ptr_0 = font ? font.pointer : Pointer(Void).null
+      arg_ptr_0 = font ? font.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = font_size.to_i64
       arg_1 = pointerof(val_1).as(Void*)
@@ -23291,6 +24446,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def push_paragraph(alignment : Godot::HorizontalAlignment | Int, base_direction : Godot::Control::TextDirection | Int = 0, language : String = "", st_parser : Godot::TextServer::StructuredTextParser | Int = 0, justification_flags : Godot::TextServer::JustificationFlag | Int = 163, tab_stops : Godot::PackedFloat32Array | ::Array(Float32) = Godot::PackedFloat32Array.new) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_push_paragraph
       val_0 = alignment.is_a?(Int) ? alignment.to_i64 : alignment.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -23306,9 +24468,10 @@ module Godot
       arg_5 = pba_5
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_2)
-      Bridge.free_godot_container(32, pba_5)
+      ensure
+        Bridge.free_string(str_2)
+        Bridge.free_godot_container(32, pba_5)
+      end
     end
     def push_indent(level : Int64) : Void
       mb = ::Godot::MethodBinds::RichTextLabel.mb_push_indent
@@ -23318,6 +24481,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def push_list(level : Int64, get_type : ListType | Int, capitalize : Bool, bullet : String = "•") : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_push_list
       val_0 = level.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -23329,10 +24499,18 @@ module Godot
       arg_3 = str_3
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_3)
+      ensure
+        Bridge.free_string(str_3)
+      end
     end
     def push_meta(data : Pointer(Void), underline_mode : MetaUnderline | Int = 1, tooltip : String = "") : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_push_meta
       val_0 = data
       arg_0 = pointerof(val_0).as(Void*)
@@ -23342,26 +24520,43 @@ module Godot
       arg_2 = str_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_2)
+      ensure
+        Bridge.free_string(str_2)
+      end
     end
     def push_hint(description : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_push_hint
       str_0 = Bridge.make_string(description)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def push_language(language : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_push_language
       str_0 = Bridge.make_string(language)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def push_underline(color : Color = Color.new(0.to_f32, 0.to_f32, 0.to_f32, 0.to_f32)) : Void
       mb = ::Godot::MethodBinds::RichTextLabel.mb_push_underline
@@ -23378,6 +24573,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def push_table(columns : Int64, inline_align : Godot::InlineAlignment | Int = 0, align_to_row : Int64 = -1_i64, name : String = "") : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_push_table
       val_0 = columns.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -23389,14 +24591,22 @@ module Godot
       arg_3 = str_3
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_3)
+      ensure
+        Bridge.free_string(str_3)
+      end
     end
     def push_dropcap(string : String, font : Font?, size : Int64, dropcap_margins : Rect2 = Rect2.new(0.to_f32, 0.to_f32, 0.to_f32, 0.to_f32), color : Color = Color.new(1.to_f32, 1.to_f32, 1.to_f32, 1.to_f32), outline_size : Int64 = 0_i64, outline_color : Color = Color.new(0.to_f32, 0.to_f32, 0.to_f32, 0.to_f32)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_push_dropcap
       str_0 = Bridge.make_string(string)
       arg_0 = str_0
-      arg_ptr_1 = font ? font.pointer : Pointer(Void).null
+      arg_ptr_1 = font ? font.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       val_2 = size.to_i64
       arg_2 = pointerof(val_2).as(Void*)
@@ -23410,8 +24620,9 @@ module Godot
       arg_6 = pointerof(val_6).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, arg_6]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def set_table_column_expand(column : Int64, expand : Bool, ratio : Int64 = 1_i64, shrink : Bool = true) : Void
       mb = ::Godot::MethodBinds::RichTextLabel.mb_set_table_column_expand
@@ -23427,6 +24638,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_table_column_name(column : Int64, name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_set_table_column_name
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -23434,8 +24652,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def set_cell_row_background_color(odd_row_bg : Color, even_row_bg : Color) : Void
       mb = ::Godot::MethodBinds::RichTextLabel.mb_set_cell_row_background_color
@@ -23488,15 +24707,23 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def push_customfx(effect : RichTextEffect?, env : Godot::Dictionary | ::Hash) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_push_customfx
-      arg_ptr_0 = effect ? effect.pointer : Pointer(Void).null
+      arg_ptr_0 = effect ? effect.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       dict_1 = Bridge.make_godot_dictionary(env)
       arg_1 = dict_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(27, dict_1)
+      ensure
+        Bridge.free_godot_container(27, dict_1)
+      end
     end
     def push_context() : Void
       mb = ::Godot::MethodBinds::RichTextLabel.mb_push_context
@@ -23530,13 +24757,21 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::TextServer::StructuredTextParser)
     end
     def set_structured_text_bidi_override_options(args : Godot::GodotArray | ::Array) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_set_structured_text_bidi_override_options
       arr_0 = Bridge.make_godot_array(args)
       arg_0 = arr_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def get_structured_text_bidi_override_options() : Godot::GodotArray(Godot::Variant)
       mb = ::Godot::MethodBinds::RichTextLabel.mb_get_structured_text_bidi_override_options
@@ -23556,13 +24791,21 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::Control::TextDirection)
     end
     def set_language(language : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_set_language
       str_0 = Bridge.make_string(language)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_language() : String
       godot_call_str("get_language")
@@ -23601,13 +24844,21 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::TextServer::JustificationFlag)
     end
     def set_tab_stops(tab_stops : Godot::PackedFloat32Array | ::Array(Float32)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_set_tab_stops
       pba_0 = Bridge.make_packed_array(32, tab_stops)
       arg_0 = pba_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(32, pba_0)
+      ensure
+        Bridge.free_godot_container(32, pba_0)
+      end
     end
     def get_tab_stops() : Godot::PackedFloat32Array
       mb = ::Godot::MethodBinds::RichTextLabel.mb_get_tab_stops
@@ -23735,6 +24986,14 @@ module Godot
     def get_v_scroll_bar() : VScrollBar
       mb = ::Godot::MethodBinds::RichTextLabel.mb_get_v_scroll_bar
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, VScrollBar)
+    end
+    # Nil-safe live accessor for `get_v_scroll_bar` (returns `nil` when null or freed)
+    def get_v_scroll_bar?() : VScrollBar?
+      get_v_scroll_bar().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_v_scroll_bar?`
+    def v_scroll_bar? : VScrollBar?
+      get_v_scroll_bar?
     end
     def scroll_to_line(line : Int64) : Void
       mb = ::Godot::MethodBinds::RichTextLabel.mb_scroll_to_line
@@ -23948,22 +25207,38 @@ module Godot
       godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def parse_bbcode(bbcode : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_parse_bbcode
       str_0 = Bridge.make_string(bbcode)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def append_text(bbcode : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_append_text
       str_0 = Bridge.make_string(bbcode)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_text() : String
       godot_call_str("get_text")
@@ -24156,6 +25431,13 @@ module Godot
       godot_ptrcall_float(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def parse_expressions_for_values(expressions : Godot::PackedStringArray | ::Array(String)) : Godot::Dictionary
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Dictionary.new
+      elsif @pointer.null?
+        return Godot::Dictionary.new
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_parse_expressions_for_values
       pba_0 = Bridge.make_packed_array(34, expressions)
       arg_0 = pba_0
@@ -24163,17 +25445,26 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_godot_dictionary(ret_buf.to_unsafe.as(Void*), destroy: true)
-    ensure
-      Bridge.free_godot_container(34, pba_0)
+      ensure
+        Bridge.free_godot_container(34, pba_0)
+      end
     end
     def set_effects(effects : Godot::GodotArray | ::Array) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RichTextLabel.mb_set_effects
       arr_0 = Bridge.make_godot_array(effects)
       arg_0 = arr_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def get_effects() : Godot::GodotArray(Godot::Variant)
       mb = ::Godot::MethodBinds::RichTextLabel.mb_get_effects
@@ -24195,6 +25486,14 @@ module Godot
     def get_menu() : PopupMenu
       mb = ::Godot::MethodBinds::RichTextLabel.mb_get_menu
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, PopupMenu)
+    end
+    # Nil-safe live accessor for `get_menu` (returns `nil` when null or freed)
+    def get_menu?() : PopupMenu?
+      get_menu().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_menu?`
+    def menu? : PopupMenu?
+      get_menu?
     end
     def is_menu_visible() : Bool
       mb = ::Godot::MethodBinds::RichTextLabel.mb_is_menu_visible
@@ -25127,7 +26426,7 @@ module Godot
     end
     def set_physics_material_override(physics_material_override : PhysicsMaterial?) : Void
       mb = ::Godot::MethodBinds::RigidBody3D.mb_set_physics_material_override
-      arg_ptr_0 = physics_material_override ? physics_material_override.pointer : Pointer(Void).null
+      arg_ptr_0 = physics_material_override ? physics_material_override.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -25135,6 +26434,14 @@ module Godot
     def get_physics_material_override() : PhysicsMaterial
       mb = ::Godot::MethodBinds::RigidBody3D.mb_get_physics_material_override
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, PhysicsMaterial)
+    end
+    # Nil-safe live accessor for `get_physics_material_override` (returns `nil` when null or freed)
+    def get_physics_material_override?() : PhysicsMaterial?
+      get_physics_material_override().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_physics_material_override?`
+    def physics_material_override? : PhysicsMaterial?
+      get_physics_material_override?
     end
     def set_linear_velocity(linear_velocity : Vector3) : Void
       mb = ::Godot::MethodBinds::RigidBody3D.mb_set_linear_velocity
@@ -25801,13 +27108,21 @@ module Godot
       super(pointer)
     end
     def set_animation_path(path : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::RootMotionView.mb_set_animation_path
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_animation_path() : NodePath
       NodePath.new(godot_call_str("get_animation_path"))
@@ -26111,13 +27426,21 @@ module Godot
       super(pointer)
     end
     def set_root_path(path : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneMultiplayer.mb_set_root_path
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_root_path() : NodePath
       NodePath.new(godot_call_str("get_root_path"))
@@ -26140,6 +27463,13 @@ module Godot
       Bridge.unpack_packed_array(30, ret_buf.to_unsafe.as(Void*), Godot::PackedInt32Array, destroy: true)
     end
     def send_auth(id : Int64, data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneMultiplayer.mb_send_auth
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -26147,8 +27477,9 @@ module Godot
       arg_1 = pba_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_godot_container(29, pba_1)
+      ensure
+        Bridge.free_godot_container(29, pba_1)
+      end
     end
     def complete_auth(id : Int64) : Godot::Error
       mb = ::Godot::MethodBinds::SceneMultiplayer.mb_complete_auth
@@ -26240,6 +27571,13 @@ module Godot
       is_server_relay_enabled()
     end
     def send_bytes(bytes : Godot::PackedByteArray | Bytes | ::Array(UInt8), id : Int64 = 0_i64, mode : Godot::MultiplayerPeer::TransferMode | Int = 2, channel : Int64 = 0_i64) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneMultiplayer.mb_send_bytes
       pba_0 = Bridge.make_packed_array(29, bytes)
       arg_0 = pba_0
@@ -26251,8 +27589,9 @@ module Godot
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_godot_container(29, pba_0)
+      ensure
+        Bridge.free_godot_container(29, pba_0)
+      end
     end
     def get_max_sync_packet_size() : Int64
       mb = ::Godot::MethodBinds::SceneMultiplayer.mb_get_max_sync_packet_size
@@ -26399,7 +27738,7 @@ module Godot
     end
     def register_scene_provider(control : Control?, callback : Pointer(Void)) : Void
       mb = ::Godot::MethodBinds::ScenePaint2DEditor.mb_register_scene_provider
-      arg_ptr_0 = control ? control.pointer : Pointer(Void).null
+      arg_ptr_0 = control ? control.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = callback
       arg_1 = pointerof(val_1).as(Void*)
@@ -26408,14 +27747,14 @@ module Godot
     end
     def unregister_scene_provider(control : Control?) : Void
       mb = ::Godot::MethodBinds::ScenePaint2DEditor.mb_unregister_scene_provider
-      arg_ptr_0 = control ? control.pointer : Pointer(Void).null
+      arg_ptr_0 = control ? control.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_painted_scene(scene : Node2D?) : Void
       mb = ::Godot::MethodBinds::ScenePaint2DEditor.mb_set_painted_scene
-      arg_ptr_0 = scene ? scene.pointer : Pointer(Void).null
+      arg_ptr_0 = scene ? scene.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -26423,6 +27762,14 @@ module Godot
     def get_painted_scene() : Node2D
       mb = ::Godot::MethodBinds::ScenePaint2DEditor.mb_get_painted_scene
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Node2D)
+    end
+    # Nil-safe live accessor for `get_painted_scene` (returns `nil` when null or freed)
+    def get_painted_scene?() : Node2D?
+      get_painted_scene().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_painted_scene?`
+    def painted_scene? : Node2D?
+      get_painted_scene?
     end
     godot_signal scene_painted, Node2D
   end
@@ -26563,6 +27910,13 @@ module Godot
       Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::NodePath, destroy: true)
     end
     def add_property(path : NodePath | String, index : Int64 = -1_i64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneReplicationConfig.mb_add_property
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
@@ -26570,54 +27924,94 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def has_property(path : NodePath | String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneReplicationConfig.mb_has_property
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     # Predicate alias for `has_property`
     def has_property?(path : NodePath | String) : Bool
       has_property(path)
     end
     def remove_property(path : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneReplicationConfig.mb_remove_property
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def property_get_index(path : NodePath | String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneReplicationConfig.mb_property_get_index
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def property_get_spawn(path : NodePath | String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneReplicationConfig.mb_property_get_spawn
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     # Predicate alias for `property_get_spawn`
     def property_get_spawn?(path : NodePath | String) : Bool
       property_get_spawn(path)
     end
     def property_set_spawn(path : NodePath | String, enabled : Bool) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneReplicationConfig.mb_property_set_spawn
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
@@ -26625,19 +28019,35 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def property_get_replication_mode(path : NodePath | String) : ReplicationMode
+      if @destroyed
+        _on_dead_engine_access!
+        return ReplicationMode.new(0_i64)
+      elsif @pointer.null?
+        return ReplicationMode.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneReplicationConfig.mb_property_get_replication_mode
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), ReplicationMode)
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def property_set_replication_mode(path : NodePath | String, mode : ReplicationMode | Int) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneReplicationConfig.mb_property_set_replication_mode
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
@@ -26645,23 +28055,39 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def property_get_sync(path : NodePath | String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneReplicationConfig.mb_property_get_sync
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     # Predicate alias for `property_get_sync`
     def property_get_sync?(path : NodePath | String) : Bool
       property_get_sync(path)
     end
     def property_set_sync(path : NodePath | String, enabled : Bool) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneReplicationConfig.mb_property_set_sync
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
@@ -26669,23 +28095,39 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def property_get_watch(path : NodePath | String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneReplicationConfig.mb_property_get_watch
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     # Predicate alias for `property_get_watch`
     def property_get_watch?(path : NodePath | String) : Bool
       property_get_watch(path)
     end
     def property_set_watch(path : NodePath | String, enabled : Bool) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneReplicationConfig.mb_property_set_watch
       np_0 = Bridge.make_nodepath(path.to_s)
       arg_0 = np_0
@@ -26693,8 +28135,9 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
   end
   module MethodBinds
@@ -26925,6 +28368,14 @@ module Godot
       mb = ::Godot::MethodBinds::SceneState.mb_get_base_scene_state
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, SceneState)
     end
+    # Nil-safe live accessor for `get_base_scene_state` (returns `nil` when null or freed)
+    def get_base_scene_state?() : SceneState?
+      get_base_scene_state().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_base_scene_state?`
+    def base_scene_state? : SceneState?
+      get_base_scene_state?
+    end
     def get_node_count() : Int64
       mb = ::Godot::MethodBinds::SceneState.mb_get_node_count
       godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
@@ -26982,6 +28433,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), PackedScene)
+    end
+    # Nil-safe live accessor for `get_node_instance` (returns `nil` when null or freed)
+    def get_node_instance?(idx : Int64) : PackedScene?
+      get_node_instance(idx).if_alive
     end
     def get_node_groups(idx : Int64) : Godot::PackedStringArray
       mb = ::Godot::MethodBinds::SceneState.mb_get_node_groups
@@ -27500,14 +28955,26 @@ module Godot
       mb = ::Godot::MethodBinds::SceneTree.mb_get_root
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Window)
     end
+    # Nil-safe shorthand accessor for `get_root?`
+    def root? : Window?
+      get_root?
+    end
     def has_group(name : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneTree.mb_has_group
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     # Predicate alias for `has_group`
     def has_group?(name : String) : Bool
@@ -27634,7 +29101,7 @@ module Godot
     end
     def set_edited_scene_root(scene : Node?) : Void
       mb = ::Godot::MethodBinds::SceneTree.mb_set_edited_scene_root
-      arg_ptr_0 = scene ? scene.pointer : Pointer(Void).null
+      arg_ptr_0 = scene ? scene.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -27642,6 +29109,14 @@ module Godot
     def get_edited_scene_root() : Node
       mb = ::Godot::MethodBinds::SceneTree.mb_get_edited_scene_root
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Node)
+    end
+    # Nil-safe live accessor for `get_edited_scene_root` (returns `nil` when null or freed)
+    def get_edited_scene_root?() : Node?
+      get_edited_scene_root().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_edited_scene_root?`
+    def edited_scene_root? : Node?
+      get_edited_scene_root?
     end
     def set_pause(enable : Bool) : Void
       mb = ::Godot::MethodBinds::SceneTree.mb_set_pause
@@ -27675,9 +29150,17 @@ module Godot
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), SceneTreeTimer)
     end
+    # Nil-safe live accessor for `create_timer` (returns `nil` when null or freed)
+    def create_timer?(time_sec : Float64, process_always : Bool = true, process_in_physics : Bool = false, ignore_time_scale : Bool = false) : SceneTreeTimer?
+      create_timer(time_sec, process_always, process_in_physics, ignore_time_scale).if_alive
+    end
     def create_tween() : Tween
       mb = ::Godot::MethodBinds::SceneTree.mb_create_tween
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Tween)
+    end
+    # Nil-safe live accessor for `create_tween` (returns `nil` when null or freed)
+    def create_tween?() : Tween?
+      create_tween().if_alive
     end
     def get_processed_tweens() : Godot::GodotArray(Godot::Tween)
       mb = ::Godot::MethodBinds::SceneTree.mb_get_processed_tweens
@@ -27721,12 +29204,19 @@ module Godot
     end
     def queue_delete(obj : Godot::Object?) : Void
       mb = ::Godot::MethodBinds::SceneTree.mb_queue_delete
-      arg_ptr_0 = obj ? obj.pointer : Pointer(Void).null
+      arg_ptr_0 = obj ? obj.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def notify_group_flags(call_flags : Int64, group : String, notification : Int64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneTree.mb_notify_group_flags
       val_0 = call_flags.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -27736,10 +29226,18 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     def set_group_flags(call_flags : Int64, group : String, property : String, value : Pointer(Void)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneTree.mb_set_group_flags
       val_0 = call_flags.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -27751,11 +29249,19 @@ module Godot
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
-      Bridge.free_string(str_2)
+      ensure
+        Bridge.free_string_name(sn_1)
+        Bridge.free_string(str_2)
+      end
     end
     def notify_group(group : String, notification : Int64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneTree.mb_notify_group
       sn_0 = Bridge.make_string_name(group)
       arg_0 = sn_0
@@ -27763,10 +29269,18 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def set_group(group : String, property : String, value : Pointer(Void)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneTree.mb_set_group
       sn_0 = Bridge.make_string_name(group)
       arg_0 = sn_0
@@ -27776,11 +29290,19 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string(str_1)
+      end
     end
     def get_nodes_in_group(group : String) : Godot::GodotArray(Godot::Node)
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::GodotArray(Godot::Node).new
+      elsif @pointer.null?
+        return Godot::GodotArray(Godot::Node).new
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneTree.mb_get_nodes_in_group
       sn_0 = Bridge.make_string_name(group)
       arg_0 = sn_0
@@ -27788,30 +29310,47 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Node, destroy: true)
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_first_node_in_group(group : String) : Node
+      if @destroyed
+        _on_dead_engine_access!
+        return Node._null_return
+      elsif @pointer.null?
+        return Node._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneTree.mb_get_first_node_in_group
       sn_0 = Bridge.make_string_name(group)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Node)
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_node_count_in_group(group : String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneTree.mb_get_node_count_in_group
       sn_0 = Bridge.make_string_name(group)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def set_current_scene(child_node : Node?) : Void
       mb = ::Godot::MethodBinds::SceneTree.mb_set_current_scene
-      arg_ptr_0 = child_node ? child_node.pointer : Pointer(Void).null
+      arg_ptr_0 = child_node ? child_node.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -27820,25 +29359,41 @@ module Godot
       mb = ::Godot::MethodBinds::SceneTree.mb_get_current_scene
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Node)
     end
+    # Nil-safe live accessor for `get_current_scene` (returns `nil` when null or freed)
+    def get_current_scene?() : Node?
+      get_current_scene().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_current_scene?`
+    def current_scene? : Node?
+      get_current_scene?
+    end
     def change_scene_to_file(path : String) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneTree.mb_change_scene_to_file
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def change_scene_to_packed(packed_scene : PackedScene?) : Godot::Error
       mb = ::Godot::MethodBinds::SceneTree.mb_change_scene_to_packed
-      arg_ptr_0 = packed_scene ? packed_scene.pointer : Pointer(Void).null
+      arg_ptr_0 = packed_scene ? packed_scene.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     end
     def change_scene_to_node(node : Node?) : Godot::Error
       mb = ::Godot::MethodBinds::SceneTree.mb_change_scene_to_node
-      arg_ptr_0 = node ? node.pointer : Pointer(Void).null
+      arg_ptr_0 = node ? node.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
@@ -27852,24 +29407,44 @@ module Godot
       godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def set_multiplayer(multiplayer : MultiplayerAPI?, root_path : NodePath | String = "") : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneTree.mb_set_multiplayer
-      arg_ptr_0 = multiplayer ? multiplayer.pointer : Pointer(Void).null
+      arg_ptr_0 = multiplayer ? multiplayer.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       np_1 = Bridge.make_nodepath(root_path.to_s)
       arg_1 = np_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_1)
+      ensure
+        Bridge.free_nodepath(np_1)
+      end
     end
     def get_multiplayer(for_path : NodePath | String = "") : MultiplayerAPI
+      if @destroyed
+        _on_dead_engine_access!
+        return MultiplayerAPI._null_return
+      elsif @pointer.null?
+        return MultiplayerAPI._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::SceneTree.mb_get_multiplayer
       np_0 = Bridge.make_nodepath(for_path.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), MultiplayerAPI)
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
+    end
+    # Nil-safe live accessor for `get_multiplayer` (returns `nil` when null or freed)
+    def get_multiplayer?(for_path : NodePath | String = "") : MultiplayerAPI?
+      get_multiplayer(for_path).if_alive
     end
     def set_multiplayer_poll_enabled(enabled : Bool) : Void
       mb = ::Godot::MethodBinds::SceneTree.mb_set_multiplayer_poll_enabled
@@ -28322,6 +29897,13 @@ module Godot
       super(pointer)
     end
     def config(inherits : String, path : String, built_in_enabled : Bool = true, load_enabled : Bool = true) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::ScriptCreateDialog.mb_config
       str_0 = Bridge.make_string(inherits)
       arg_0 = str_0
@@ -28333,9 +29915,10 @@ module Godot
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_0)
+        Bridge.free_string(str_1)
+      end
     end
     godot_signal script_created, Script
   end
@@ -28495,6 +30078,14 @@ module Godot
       mb = ::Godot::MethodBinds::ScriptEditor.mb_get_current_editor
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, ScriptEditorBase)
     end
+    # Nil-safe live accessor for `get_current_editor` (returns `nil` when null or freed)
+    def get_current_editor?() : ScriptEditorBase?
+      get_current_editor().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_current_editor?`
+    def current_editor? : ScriptEditorBase?
+      get_current_editor?
+    end
     def get_open_script_editors() : Godot::GodotArray(Godot::ScriptEditorBase)
       mb = ::Godot::MethodBinds::ScriptEditor.mb_get_open_script_editors
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
@@ -28509,14 +30100,14 @@ module Godot
     end
     def register_syntax_highlighter(syntax_highlighter : EditorSyntaxHighlighter?) : Void
       mb = ::Godot::MethodBinds::ScriptEditor.mb_register_syntax_highlighter
-      arg_ptr_0 = syntax_highlighter ? syntax_highlighter.pointer : Pointer(Void).null
+      arg_ptr_0 = syntax_highlighter ? syntax_highlighter.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def unregister_syntax_highlighter(syntax_highlighter : EditorSyntaxHighlighter?) : Void
       mb = ::Godot::MethodBinds::ScriptEditor.mb_unregister_syntax_highlighter
-      arg_ptr_0 = syntax_highlighter ? syntax_highlighter.pointer : Pointer(Void).null
+      arg_ptr_0 = syntax_highlighter ? syntax_highlighter.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -28532,6 +30123,14 @@ module Godot
       mb = ::Godot::MethodBinds::ScriptEditor.mb_get_current_script
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Script)
     end
+    # Nil-safe live accessor for `get_current_script` (returns `nil` when null or freed)
+    def get_current_script?() : Script?
+      get_current_script().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_current_script?`
+    def current_script? : Script?
+      get_current_script?
+    end
     def get_open_scripts() : Godot::GodotArray(Godot::Script)
       mb = ::Godot::MethodBinds::ScriptEditor.mb_get_open_scripts
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
@@ -28539,6 +30138,13 @@ module Godot
       Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Script, destroy: true)
     end
     def open_script_create_dialog(base_name : String, base_path : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::ScriptEditor.mb_open_script_create_dialog
       str_0 = Bridge.make_string(base_name)
       arg_0 = str_0
@@ -28546,33 +30152,42 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_0)
+        Bridge.free_string(str_1)
+      end
     end
     def reload_open_files() : Void
       mb = ::Godot::MethodBinds::ScriptEditor.mb_reload_open_files
       godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def goto_help(topic : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::ScriptEditor.mb_goto_help
       str_0 = Bridge.make_string(topic)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def update_docs_from_script(script : Script?) : Void
       mb = ::Godot::MethodBinds::ScriptEditor.mb_update_docs_from_script
-      arg_ptr_0 = script ? script.pointer : Pointer(Void).null
+      arg_ptr_0 = script ? script.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def clear_docs_from_script(script : Script?) : Void
       mb = ::Godot::MethodBinds::ScriptEditor.mb_clear_docs_from_script
-      arg_ptr_0 = script ? script.pointer : Pointer(Void).null
+      arg_ptr_0 = script ? script.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -28588,13 +30203,21 @@ module Godot
       godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def close_file(path : String) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::ScriptEditor.mb_close_file
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     godot_signal editor_script_changed, Script
     godot_signal script_close, Script
@@ -28627,7 +30250,7 @@ module Godot
     end
     def add_syntax_highlighter(highlighter : EditorSyntaxHighlighter?) : Void
       mb = ::Godot::MethodBinds::ScriptEditorBase.mb_add_syntax_highlighter
-      arg_ptr_0 = highlighter ? highlighter.pointer : Pointer(Void).null
+      arg_ptr_0 = highlighter ? highlighter.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -28635,6 +30258,14 @@ module Godot
     def get_base_editor() : Control
       mb = ::Godot::MethodBinds::ScriptEditorBase.mb_get_base_editor
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Control)
+    end
+    # Nil-safe live accessor for `get_base_editor` (returns `nil` when null or freed)
+    def get_base_editor?() : Control?
+      get_base_editor().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_base_editor?`
+    def base_editor? : Control?
+      get_base_editor?
     end
     godot_signal name_changed
     godot_signal request_help, String
@@ -29114,31 +30745,54 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Mode)
     end
     def set_code(code : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Shader.mb_set_code
       str_0 = Bridge.make_string(code)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_code() : String
       godot_call_str("get_code")
     end
     def set_default_texture_parameter(name : String, texture : Texture?, index : Int64 = 0_i64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Shader.mb_set_default_texture_parameter
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
-      arg_ptr_1 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_1 = texture ? texture.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       val_2 = index.to_i64
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_default_texture_parameter(name : String, index : Int64 = 0_i64) : Texture
+      if @destroyed
+        _on_dead_engine_access!
+        return Texture._null_return
+      elsif @pointer.null?
+        return Texture._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::Shader.mb_get_default_texture_parameter
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -29146,8 +30800,13 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Texture)
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
+    end
+    # Nil-safe live accessor for `get_default_texture_parameter` (returns `nil` when null or freed)
+    def get_default_texture_parameter?(name : String, index : Int64 = 0_i64) : Texture?
+      get_default_texture_parameter(name, index).if_alive
     end
     def get_shader_uniform_list(get_groups : Bool = false) : Godot::GodotArray(Godot::Variant)
       mb = ::Godot::MethodBinds::Shader.mb_get_shader_uniform_list
@@ -29159,13 +30818,21 @@ module Godot
       Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Variant, destroy: true)
     end
     def set_include_path(path : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Shader.mb_set_include_path
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def inspect_native_shader_code() : Void
       mb = ::Godot::MethodBinds::Shader.mb_inspect_native_shader_code
@@ -29212,13 +30879,21 @@ module Godot
       super(pointer)
     end
     def set_code(code : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::ShaderInclude.mb_set_code
       str_0 = Bridge.make_string(code)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_code() : String
       godot_call_str("get_code")
@@ -29357,7 +31032,7 @@ module Godot
     end
     def set_shader(shader : Shader?) : Void
       mb = ::Godot::MethodBinds::ShaderMaterial.mb_set_shader
-      arg_ptr_0 = shader ? shader.pointer : Pointer(Void).null
+      arg_ptr_0 = shader ? shader.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -29366,7 +31041,22 @@ module Godot
       mb = ::Godot::MethodBinds::ShaderMaterial.mb_get_shader
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Shader)
     end
+    # Nil-safe live accessor for `get_shader` (returns `nil` when null or freed)
+    def get_shader?() : Shader?
+      get_shader().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_shader?`
+    def shader? : Shader?
+      get_shader?
+    end
     def set_shader_parameter(param : String, value : Pointer(Void)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::ShaderMaterial.mb_set_shader_parameter
       sn_0 = Bridge.make_string_name(param)
       arg_0 = sn_0
@@ -29374,10 +31064,18 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_shader_parameter(param : String) : Pointer(Void)
+      if @destroyed
+        _on_dead_engine_access!
+        return Pointer(Void).null
+      elsif @pointer.null?
+        return Pointer(Void).null
+      end
+      begin
       mb = ::Godot::MethodBinds::ShaderMaterial.mb_get_shader_parameter
       sn_0 = Bridge.make_string_name(param)
       arg_0 = sn_0
@@ -29385,8 +31083,9 @@ module Godot
       ret_var = StaticArray(UInt8, 24).new(0_u8)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     # Property `shader` getter
     def shader
@@ -29750,7 +31449,7 @@ module Godot
     end
     def set_shape(shape : Shape2D?) : Void
       mb = ::Godot::MethodBinds::ShapeCast2D.mb_set_shape
-      arg_ptr_0 = shape ? shape.pointer : Pointer(Void).null
+      arg_ptr_0 = shape ? shape.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -29758,6 +31457,14 @@ module Godot
     def get_shape() : Shape2D
       mb = ::Godot::MethodBinds::ShapeCast2D.mb_get_shape
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Shape2D)
+    end
+    # Nil-safe live accessor for `get_shape` (returns `nil` when null or freed)
+    def get_shape?() : Shape2D?
+      get_shape().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_shape?`
+    def shape? : Shape2D?
+      get_shape?
     end
     def set_target_position(local_point : Vector2) : Void
       mb = ::Godot::MethodBinds::ShapeCast2D.mb_set_target_position
@@ -29868,7 +31575,7 @@ module Godot
     end
     def add_exception(node : CollisionObject2D?) : Void
       mb = ::Godot::MethodBinds::ShapeCast2D.mb_add_exception
-      arg_ptr_0 = node ? node.pointer : Pointer(Void).null
+      arg_ptr_0 = node ? node.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -29882,7 +31589,7 @@ module Godot
     end
     def remove_exception(node : CollisionObject2D?) : Void
       mb = ::Godot::MethodBinds::ShapeCast2D.mb_remove_exception
-      arg_ptr_0 = node ? node.pointer : Pointer(Void).null
+      arg_ptr_0 = node ? node.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -30428,7 +32135,7 @@ module Godot
     end
     def resource_changed(resource : Resource?) : Void
       mb = ::Godot::MethodBinds::ShapeCast3D.mb_resource_changed
-      arg_ptr_0 = resource ? resource.pointer : Pointer(Void).null
+      arg_ptr_0 = resource ? resource.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -30454,7 +32161,7 @@ module Godot
     end
     def set_shape(shape : Shape3D?) : Void
       mb = ::Godot::MethodBinds::ShapeCast3D.mb_set_shape
-      arg_ptr_0 = shape ? shape.pointer : Pointer(Void).null
+      arg_ptr_0 = shape ? shape.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -30462,6 +32169,14 @@ module Godot
     def get_shape() : Shape3D
       mb = ::Godot::MethodBinds::ShapeCast3D.mb_get_shape
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Shape3D)
+    end
+    # Nil-safe live accessor for `get_shape` (returns `nil` when null or freed)
+    def get_shape?() : Shape3D?
+      get_shape().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_shape?`
+    def shape? : Shape3D?
+      get_shape?
     end
     def set_target_position(local_point : Vector3) : Void
       mb = ::Godot::MethodBinds::ShapeCast3D.mb_set_target_position
@@ -30572,7 +32287,7 @@ module Godot
     end
     def add_exception(node : CollisionObject3D?) : Void
       mb = ::Godot::MethodBinds::ShapeCast3D.mb_add_exception
-      arg_ptr_0 = node ? node.pointer : Pointer(Void).null
+      arg_ptr_0 = node ? node.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -30586,7 +32301,7 @@ module Godot
     end
     def remove_exception(node : CollisionObject3D?) : Void
       mb = ::Godot::MethodBinds::ShapeCast3D.mb_remove_exception
-      arg_ptr_0 = node ? node.pointer : Pointer(Void).null
+      arg_ptr_0 = node ? node.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -30844,13 +32559,21 @@ module Godot
       super(pointer)
     end
     def set_events(events : Godot::GodotArray | ::Array) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Shortcut.mb_set_events
       arr_0 = Bridge.make_godot_array(events)
       arg_0 = arr_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def get_events() : Godot::GodotArray(Godot::Variant)
       mb = ::Godot::MethodBinds::Shortcut.mb_get_events
@@ -30868,7 +32591,7 @@ module Godot
     end
     def matches_event(event : InputEvent?) : Bool
       mb = ::Godot::MethodBinds::Shortcut.mb_matches_event
-      arg_ptr_0 = event ? event.pointer : Pointer(Void).null
+      arg_ptr_0 = event ? event.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
@@ -30980,13 +32703,17 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Bone2D)
     end
+    # Nil-safe live accessor for `get_bone` (returns `nil` when null or freed)
+    def get_bone?(idx : Int64) : Bone2D?
+      get_bone(idx).if_alive
+    end
     def get_skeleton() : Int64
       mb = ::Godot::MethodBinds::Skeleton2D.mb_get_skeleton
       godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def set_modification_stack(modification_stack : SkeletonModificationStack2D?) : Void
       mb = ::Godot::MethodBinds::Skeleton2D.mb_set_modification_stack
-      arg_ptr_0 = modification_stack ? modification_stack.pointer : Pointer(Void).null
+      arg_ptr_0 = modification_stack ? modification_stack.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -30994,6 +32721,14 @@ module Godot
     def get_modification_stack() : SkeletonModificationStack2D
       mb = ::Godot::MethodBinds::Skeleton2D.mb_get_modification_stack
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, SkeletonModificationStack2D)
+    end
+    # Nil-safe live accessor for `get_modification_stack` (returns `nil` when null or freed)
+    def get_modification_stack?() : SkeletonModificationStack2D?
+      get_modification_stack().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_modification_stack?`
+    def modification_stack? : SkeletonModificationStack2D?
+      get_modification_stack?
     end
     def execute_modifications(delta : Float64, execution_mode : Int64) : Void
       mb = ::Godot::MethodBinds::Skeleton2D.mb_execute_modifications
@@ -31564,22 +33299,38 @@ module Godot
     NOTIFICATION_UPDATE_SKELETON = 50_i64
 
     def add_bone(name : String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::Skeleton3D.mb_add_bone
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def find_bone(name : String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::Skeleton3D.mb_find_bone
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_bone_name(bone_idx : Int64) : String
       val_0 = bone_idx.to_i64
@@ -31588,6 +33339,13 @@ module Godot
       godot_call_str("get_bone_name", bone_idx)
     end
     def set_bone_name(bone_idx : Int64, name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Skeleton3D.mb_set_bone_name
       val_0 = bone_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -31595,10 +33353,18 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_bone_meta(bone_idx : Int64, key : String) : Pointer(Void)
+      if @destroyed
+        _on_dead_engine_access!
+        return Pointer(Void).null
+      elsif @pointer.null?
+        return Pointer(Void).null
+      end
+      begin
       mb = ::Godot::MethodBinds::Skeleton3D.mb_get_bone_meta
       val_0 = bone_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -31608,8 +33374,9 @@ module Godot
       ret_var = StaticArray(UInt8, 24).new(0_u8)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_bone_meta_list(bone_idx : Int64) : Godot::GodotArray(String)
       mb = ::Godot::MethodBinds::Skeleton3D.mb_get_bone_meta_list
@@ -31621,6 +33388,13 @@ module Godot
       Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), String, destroy: true)
     end
     def has_bone_meta(bone_idx : Int64, key : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::Skeleton3D.mb_has_bone_meta
       val_0 = bone_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -31628,14 +33402,22 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Predicate alias for `has_bone_meta`
     def has_bone_meta?(bone_idx : Int64, key : String) : Bool
       has_bone_meta(bone_idx, key)
     end
     def set_bone_meta(bone_idx : Int64, key : String, value : Pointer(Void)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Skeleton3D.mb_set_bone_meta
       val_0 = bone_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -31645,8 +33427,9 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_concatenated_bone_names() : String
       godot_call_str("get_concatenated_bone_names")
@@ -31724,12 +33507,20 @@ module Godot
       mb = ::Godot::MethodBinds::Skeleton3D.mb_create_skin_from_rest_transforms
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Skin)
     end
+    # Nil-safe live accessor for `create_skin_from_rest_transforms` (returns `nil` when null or freed)
+    def create_skin_from_rest_transforms?() : Skin?
+      create_skin_from_rest_transforms().if_alive
+    end
     def register_skin(skin : Skin?) : SkinReference
       mb = ::Godot::MethodBinds::Skeleton3D.mb_register_skin
-      arg_ptr_0 = skin ? skin.pointer : Pointer(Void).null
+      arg_ptr_0 = skin ? skin.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), SkinReference)
+    end
+    # Nil-safe live accessor for `register_skin` (returns `nil` when null or freed)
+    def register_skin?(skin : Skin?) : SkinReference?
+      register_skin(skin).if_alive
     end
     def localize_rests() : Void
       mb = ::Godot::MethodBinds::Skeleton3D.mb_localize_rests
@@ -31985,13 +33776,21 @@ module Godot
       godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def physical_bones_start_simulation(bones : Enumerable(String) = Godot::GodotArray(String).new) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Skeleton3D.mb_physical_bones_start_simulation
       arr_0 = Bridge.make_godot_array(bones, 21, "")
       arg_0 = arr_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def physical_bones_add_collision_exception(exception : Int64) : Void
       mb = ::Godot::MethodBinds::Skeleton3D.mb_physical_bones_add_collision_exception
@@ -32274,25 +34073,41 @@ module Godot
       super(pointer)
     end
     def set_root_bone(root_bone : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonIK3D.mb_set_root_bone
       sn_0 = Bridge.make_string_name(root_bone)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_root_bone() : String
       godot_call_str("get_root_bone")
     end
     def set_tip_bone(tip_bone : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonIK3D.mb_set_tip_bone
       sn_0 = Bridge.make_string_name(tip_bone)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_tip_bone() : String
       godot_call_str("get_tip_bone")
@@ -32309,13 +34124,21 @@ module Godot
       godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Transform3D)
     end
     def set_target_node(node : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonIK3D.mb_set_target_node
       np_0 = Bridge.make_nodepath(node.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_target_node() : NodePath
       NodePath.new(godot_call_str("get_target_node"))
@@ -32372,6 +34195,14 @@ module Godot
     def get_parent_skeleton() : Skeleton3D
       mb = ::Godot::MethodBinds::SkeletonIK3D.mb_get_parent_skeleton
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Skeleton3D)
+    end
+    # Nil-safe live accessor for `get_parent_skeleton` (returns `nil` when null or freed)
+    def get_parent_skeleton?() : Skeleton3D?
+      get_parent_skeleton().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_parent_skeleton?`
+    def parent_skeleton? : Skeleton3D?
+      get_parent_skeleton?
     end
     def is_running() : Bool
       mb = ::Godot::MethodBinds::SkeletonIK3D.mb_is_running
@@ -32629,6 +34460,14 @@ module Godot
     def get_modification_stack() : SkeletonModificationStack2D
       mb = ::Godot::MethodBinds::SkeletonModification2D.mb_get_modification_stack
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, SkeletonModificationStack2D)
+    end
+    # Nil-safe live accessor for `get_modification_stack` (returns `nil` when null or freed)
+    def get_modification_stack?() : SkeletonModificationStack2D?
+      get_modification_stack().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_modification_stack?`
+    def modification_stack? : SkeletonModificationStack2D?
+      get_modification_stack?
     end
     def set_is_setup(is_setup : Bool) : Void
       mb = ::Godot::MethodBinds::SkeletonModification2D.mb_set_is_setup
@@ -32893,25 +34732,41 @@ module Godot
       super(pointer)
     end
     def set_target_node(target_nodepath : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonModification2DCCDIK.mb_set_target_node
       np_0 = Bridge.make_nodepath(target_nodepath.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_target_node() : NodePath
       NodePath.new(godot_call_str("get_target_node"))
     end
     def set_tip_node(tip_nodepath : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonModification2DCCDIK.mb_set_tip_node
       np_0 = Bridge.make_nodepath(tip_nodepath.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_tip_node() : NodePath
       NodePath.new(godot_call_str("get_tip_node"))
@@ -32928,6 +34783,13 @@ module Godot
       godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def set_ccdik_joint_bone2d_node(joint_idx : Int64, bone2d_nodepath : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonModification2DCCDIK.mb_set_ccdik_joint_bone2d_node
       val_0 = joint_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -32935,8 +34797,9 @@ module Godot
       arg_1 = np_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_1)
+      ensure
+        Bridge.free_nodepath(np_1)
+      end
     end
     def get_ccdik_joint_bone2d_node(joint_idx : Int64) : NodePath
       val_0 = joint_idx.to_i64
@@ -33194,13 +35057,21 @@ module Godot
       super(pointer)
     end
     def set_target_node(target_nodepath : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonModification2DFABRIK.mb_set_target_node
       np_0 = Bridge.make_nodepath(target_nodepath.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_target_node() : NodePath
       NodePath.new(godot_call_str("get_target_node"))
@@ -33217,6 +35088,13 @@ module Godot
       godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def set_fabrik_joint_bone2d_node(joint_idx : Int64, bone2d_nodepath : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonModification2DFABRIK.mb_set_fabrik_joint_bone2d_node
       val_0 = joint_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -33224,8 +35102,9 @@ module Godot
       arg_1 = np_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_1)
+      ensure
+        Bridge.free_nodepath(np_1)
+      end
     end
     def get_fabrik_joint_bone2d_node(joint_idx : Int64) : NodePath
       val_0 = joint_idx.to_i64
@@ -33626,13 +35505,21 @@ module Godot
       super(pointer)
     end
     def set_target_node(target_nodepath : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonModification2DJiggle.mb_set_target_node
       np_0 = Bridge.make_nodepath(target_nodepath.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_target_node() : NodePath
       NodePath.new(godot_call_str("get_target_node"))
@@ -33738,6 +35625,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def set_jiggle_joint_bone2d_node(joint_idx : Int64, bone2d_node : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonModification2DJiggle.mb_set_jiggle_joint_bone2d_node
       val_0 = joint_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -33745,8 +35639,9 @@ module Godot
       arg_1 = np_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_1)
+      ensure
+        Bridge.free_nodepath(np_1)
+      end
     end
     def get_jiggle_joint_bone2d_node(joint_idx : Int64) : NodePath
       val_0 = joint_idx.to_i64
@@ -34087,13 +35982,21 @@ module Godot
       super(pointer)
     end
     def set_bone2d_node(bone2d_nodepath : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonModification2DLookAt.mb_set_bone2d_node
       np_0 = Bridge.make_nodepath(bone2d_nodepath.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_bone2d_node() : NodePath
       NodePath.new(godot_call_str("get_bone2d_node"))
@@ -34110,13 +36013,21 @@ module Godot
       godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def set_target_node(target_nodepath : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonModification2DLookAt.mb_set_target_node
       np_0 = Bridge.make_nodepath(target_nodepath.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_target_node() : NodePath
       NodePath.new(godot_call_str("get_target_node"))
@@ -34292,6 +36203,13 @@ module Godot
       godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def set_physical_bone_node(joint_idx : Int64, physicalbone2d_node : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonModification2DPhysicalBones.mb_set_physical_bone_node
       val_0 = joint_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -34299,8 +36217,9 @@ module Godot
       arg_1 = np_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_1)
+      ensure
+        Bridge.free_nodepath(np_1)
+      end
     end
     def get_physical_bone_node(joint_idx : Int64) : NodePath
       val_0 = joint_idx.to_i64
@@ -34313,22 +36232,38 @@ module Godot
       godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def start_simulation(bones : Enumerable(String) = Godot::GodotArray(String).new) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonModification2DPhysicalBones.mb_start_simulation
       arr_0 = Bridge.make_godot_array(bones, 21, "")
       arg_0 = arr_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def stop_simulation(bones : Enumerable(String) = Godot::GodotArray(String).new) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonModification2DPhysicalBones.mb_stop_simulation
       arr_0 = Bridge.make_godot_array(bones, 21, "")
       arg_0 = arr_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     # Property `physical_bone_chain_length` getter
     def physical_bone_chain_length
@@ -34367,7 +36302,7 @@ module Godot
     end
     def set_held_modification_stack(held_modification_stack : SkeletonModificationStack2D?) : Void
       mb = ::Godot::MethodBinds::SkeletonModification2DStackHolder.mb_set_held_modification_stack
-      arg_ptr_0 = held_modification_stack ? held_modification_stack.pointer : Pointer(Void).null
+      arg_ptr_0 = held_modification_stack ? held_modification_stack.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -34375,6 +36310,14 @@ module Godot
     def get_held_modification_stack() : SkeletonModificationStack2D
       mb = ::Godot::MethodBinds::SkeletonModification2DStackHolder.mb_get_held_modification_stack
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, SkeletonModificationStack2D)
+    end
+    # Nil-safe live accessor for `get_held_modification_stack` (returns `nil` when null or freed)
+    def get_held_modification_stack?() : SkeletonModificationStack2D?
+      get_held_modification_stack().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_held_modification_stack?`
+    def held_modification_stack? : SkeletonModificationStack2D?
+      get_held_modification_stack?
     end
   end
   module MethodBinds
@@ -34530,13 +36473,21 @@ module Godot
       super(pointer)
     end
     def set_target_node(target_nodepath : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonModification2DTwoBoneIK.mb_set_target_node
       np_0 = Bridge.make_nodepath(target_nodepath.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_target_node() : NodePath
       NodePath.new(godot_call_str("get_target_node"))
@@ -34579,13 +36530,21 @@ module Godot
       get_flip_bend_direction()
     end
     def set_joint_one_bone2d_node(bone2d_node : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonModification2DTwoBoneIK.mb_set_joint_one_bone2d_node
       np_0 = Bridge.make_nodepath(bone2d_node.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_joint_one_bone2d_node() : NodePath
       NodePath.new(godot_call_str("get_joint_one_bone2d_node"))
@@ -34602,13 +36561,21 @@ module Godot
       godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def set_joint_two_bone2d_node(bone2d_node : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonModification2DTwoBoneIK.mb_set_joint_two_bone2d_node
       np_0 = Bridge.make_nodepath(bone2d_node.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_joint_two_bone2d_node() : NodePath
       NodePath.new(godot_call_str("get_joint_two_bone2d_node"))
@@ -34830,9 +36797,13 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), SkeletonModification2D)
     end
+    # Nil-safe live accessor for `get_modification` (returns `nil` when null or freed)
+    def get_modification?(mod_idx : Int64) : SkeletonModification2D?
+      get_modification(mod_idx).if_alive
+    end
     def add_modification(modification : SkeletonModification2D?) : Void
       mb = ::Godot::MethodBinds::SkeletonModificationStack2D.mb_add_modification
-      arg_ptr_0 = modification ? modification.pointer : Pointer(Void).null
+      arg_ptr_0 = modification ? modification.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -34848,7 +36819,7 @@ module Godot
       mb = ::Godot::MethodBinds::SkeletonModificationStack2D.mb_set_modification
       val_0 = mod_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = modification ? modification.pointer : Pointer(Void).null
+      arg_ptr_1 = modification ? modification.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -34901,6 +36872,14 @@ module Godot
     def get_skeleton() : Skeleton2D
       mb = ::Godot::MethodBinds::SkeletonModificationStack2D.mb_get_skeleton
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Skeleton2D)
+    end
+    # Nil-safe live accessor for `get_skeleton` (returns `nil` when null or freed)
+    def get_skeleton?() : Skeleton2D?
+      get_skeleton().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_skeleton?`
+    def skeleton? : Skeleton2D?
+      get_skeleton?
     end
     # Property `enabled` getter
     def enabled
@@ -35205,25 +37184,41 @@ module Godot
       TailDirectionEnd = 2_i64
     end
     def set_root_bone(bone_name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonProfile.mb_set_root_bone
       sn_0 = Bridge.make_string_name(bone_name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_root_bone() : String
       godot_call_str("get_root_bone")
     end
     def set_scale_base_bone(bone_name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonProfile.mb_set_scale_base_bone
       sn_0 = Bridge.make_string_name(bone_name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_scale_base_bone() : String
       godot_call_str("get_scale_base_bone")
@@ -35246,6 +37241,13 @@ module Godot
       godot_call_str("get_group_name", group_idx)
     end
     def set_group_name(group_idx : Int64, group_name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonProfile.mb_set_group_name
       val_0 = group_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -35253,8 +37255,9 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_texture(group_idx : Int64) : Texture2D
       mb = ::Godot::MethodBinds::SkeletonProfile.mb_get_texture
@@ -35263,11 +37266,15 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Texture2D)
     end
+    # Nil-safe live accessor for `get_texture` (returns `nil` when null or freed)
+    def get_texture?(group_idx : Int64) : Texture2D?
+      get_texture(group_idx).if_alive
+    end
     def set_texture(group_idx : Int64, texture : Texture2D?) : Void
       mb = ::Godot::MethodBinds::SkeletonProfile.mb_set_texture
       val_0 = group_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_1 = texture ? texture.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -35284,13 +37291,21 @@ module Godot
       godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def find_bone(bone_name : String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonProfile.mb_find_bone
       sn_0 = Bridge.make_string_name(bone_name)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_bone_name(bone_idx : Int64) : String
       val_0 = bone_idx.to_i64
@@ -35299,6 +37314,13 @@ module Godot
       godot_call_str("get_bone_name", bone_idx)
     end
     def set_bone_name(bone_idx : Int64, bone_name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonProfile.mb_set_bone_name
       val_0 = bone_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -35306,8 +37328,9 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_bone_parent(bone_idx : Int64) : String
       val_0 = bone_idx.to_i64
@@ -35316,6 +37339,13 @@ module Godot
       godot_call_str("get_bone_parent", bone_idx)
     end
     def set_bone_parent(bone_idx : Int64, bone_parent : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonProfile.mb_set_bone_parent
       val_0 = bone_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -35323,8 +37353,9 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_tail_direction(bone_idx : Int64) : TailDirection
       mb = ::Godot::MethodBinds::SkeletonProfile.mb_get_tail_direction
@@ -35349,6 +37380,13 @@ module Godot
       godot_call_str("get_bone_tail", bone_idx)
     end
     def set_bone_tail(bone_idx : Int64, bone_tail : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonProfile.mb_set_bone_tail
       val_0 = bone_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -35356,8 +37394,9 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_reference_pose(bone_idx : Int64) : Transform3D
       mb = ::Godot::MethodBinds::SkeletonProfile.mb_get_reference_pose
@@ -35398,6 +37437,13 @@ module Godot
       godot_call_str("get_group", bone_idx)
     end
     def set_group(bone_idx : Int64, group : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SkeletonProfile.mb_set_group
       val_0 = bone_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -35405,8 +37451,9 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     def is_required(bone_idx : Int64) : Bool
       mb = ::Godot::MethodBinds::SkeletonProfile.mb_is_required
@@ -35599,6 +37646,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def add_named_bind(name : String, pose : Transform3D) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Skin.mb_add_named_bind
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
@@ -35606,8 +37660,9 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def set_bind_pose(bind_index : Int64, pose : Transform3D) : Void
       mb = ::Godot::MethodBinds::Skin.mb_set_bind_pose
@@ -35626,6 +37681,13 @@ module Godot
       godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Transform3D)
     end
     def set_bind_name(bind_index : Int64, name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Skin.mb_set_bind_name
       val_0 = bind_index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -35633,8 +37695,9 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_bind_name(bind_index : Int64) : String
       val_0 = bind_index.to_i64
@@ -35696,6 +37759,14 @@ module Godot
     def get_skin() : Skin
       mb = ::Godot::MethodBinds::SkinReference.mb_get_skin
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Skin)
+    end
+    # Nil-safe live accessor for `get_skin` (returns `nil` when null or freed)
+    def get_skin?() : Skin?
+      get_skin().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_skin?`
+    def skin? : Skin?
+      get_skin?
     end
   end
   module MethodBinds
@@ -35800,7 +37871,7 @@ module Godot
     end
     def set_material(material : Material?) : Void
       mb = ::Godot::MethodBinds::Sky.mb_set_material
-      arg_ptr_0 = material ? material.pointer : Pointer(Void).null
+      arg_ptr_0 = material ? material.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -35808,6 +37879,14 @@ module Godot
     def get_material() : Material
       mb = ::Godot::MethodBinds::Sky.mb_get_material
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Material)
+    end
+    # Nil-safe live accessor for `get_material` (returns `nil` when null or freed)
+    def get_material?() : Material?
+      get_material().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_material?`
+    def material? : Material?
+      get_material?
     end
     # Property `sky_material` getter
     def sky_material
@@ -35977,6 +38056,10 @@ module Godot
     def take_socket_connection() : StreamPeerSocket
       mb = ::Godot::MethodBinds::SocketServer.mb_take_socket_connection
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, StreamPeerSocket)
+    end
+    # Nil-safe live accessor for `take_socket_connection` (returns `nil` when null or freed)
+    def take_socket_connection?() : StreamPeerSocket?
+      take_socket_connection().if_alive
     end
   end
   module MethodBinds
@@ -36418,13 +38501,21 @@ module Godot
       get_collision_layer_value(layer_number)
     end
     def set_parent_collision_ignore(parent_collision_ignore : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SoftBody3D.mb_set_parent_collision_ignore
       np_0 = Bridge.make_nodepath(parent_collision_ignore.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_parent_collision_ignore() : NodePath
       NodePath.new(godot_call_str("get_parent_collision_ignore"))
@@ -36448,14 +38539,14 @@ module Godot
     end
     def add_collision_exception_with(body : Node?) : Void
       mb = ::Godot::MethodBinds::SoftBody3D.mb_add_collision_exception_with
-      arg_ptr_0 = body ? body.pointer : Pointer(Void).null
+      arg_ptr_0 = body ? body.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def remove_collision_exception_with(body : Node?) : Void
       mb = ::Godot::MethodBinds::SoftBody3D.mb_remove_collision_exception_with
-      arg_ptr_0 = body ? body.pointer : Pointer(Void).null
+      arg_ptr_0 = body ? body.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -36577,6 +38668,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_point_pinned(point_index : Int64, pinned : Bool, attachment_path : NodePath | String = "", insert_at : Int64 = -1_i64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SoftBody3D.mb_set_point_pinned
       val_0 = point_index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -36588,8 +38686,9 @@ module Godot
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_2)
+      ensure
+        Bridge.free_nodepath(np_2)
+      end
     end
     def is_point_pinned(point_index : Int64) : Bool
       mb = ::Godot::MethodBinds::SoftBody3D.mb_is_point_pinned
@@ -37259,25 +39358,41 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::HorizontalAlignment)
     end
     def set_format(format : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpinBox.mb_set_format
       str_0 = Bridge.make_string(format)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_format() : String
       godot_call_str("get_format")
     end
     def set_plural_format(format : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpinBox.mb_set_plural_format
       str_0 = Bridge.make_string(format)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_plural_format() : String
       godot_call_str("get_plural_format")
@@ -37294,25 +39409,41 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::Node::AutoTranslateMode)
     end
     def set_suffix(suffix : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpinBox.mb_set_suffix
       str_0 = Bridge.make_string(suffix)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_suffix() : String
       godot_call_str("get_suffix")
     end
     def set_prefix(prefix : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpinBox.mb_set_prefix
       str_0 = Bridge.make_string(prefix)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_prefix() : String
       godot_call_str("get_prefix")
@@ -37407,6 +39538,14 @@ module Godot
     def get_line_edit() : LineEdit
       mb = ::Godot::MethodBinds::SpinBox.mb_get_line_edit
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, LineEdit)
+    end
+    # Nil-safe live accessor for `get_line_edit` (returns `nil` when null or freed)
+    def get_line_edit?() : LineEdit?
+      get_line_edit().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_line_edit?`
+    def line_edit? : LineEdit?
+      get_line_edit?
     end
     # Property `alignment` getter
     def alignment
@@ -37584,6 +39723,13 @@ module Godot
       super(pointer)
     end
     def set_path_3d(index : Int64, path_3d : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SplineIK3D.mb_set_path_3d
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -37591,8 +39737,9 @@ module Godot
       arg_1 = np_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_1)
+      ensure
+        Bridge.free_nodepath(np_1)
+      end
     end
     def get_path_3d(index : Int64) : NodePath
       val_0 = index.to_i64
@@ -37835,7 +39982,7 @@ module Godot
     end
     def set_shape(shape : Shape3D?) : Void
       mb = ::Godot::MethodBinds::SpringArm3D.mb_set_shape
-      arg_ptr_0 = shape ? shape.pointer : Pointer(Void).null
+      arg_ptr_0 = shape ? shape.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -37843,6 +39990,14 @@ module Godot
     def get_shape() : Shape3D
       mb = ::Godot::MethodBinds::SpringArm3D.mb_get_shape
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Shape3D)
+    end
+    # Nil-safe live accessor for `get_shape` (returns `nil` when null or freed)
+    def get_shape?() : Shape3D?
+      get_shape().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_shape?`
+    def shape? : Shape3D?
+      get_shape?
     end
     def add_excluded_object(rid : Int64) : Void
       mb = ::Godot::MethodBinds::SpringArm3D.mb_add_excluded_object
@@ -38014,14 +40169,30 @@ module Godot
       mb = ::Godot::MethodBinds::SpringBoneCollision3D.mb_get_skeleton
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Skeleton3D)
     end
+    # Nil-safe live accessor for `get_skeleton` (returns `nil` when null or freed)
+    def get_skeleton?() : Skeleton3D?
+      get_skeleton().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_skeleton?`
+    def skeleton? : Skeleton3D?
+      get_skeleton?
+    end
     def set_bone_name(bone_name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpringBoneCollision3D.mb_set_bone_name
       str_0 = Bridge.make_string(bone_name)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_bone_name() : String
       godot_call_str("get_bone_name")
@@ -39114,6 +41285,13 @@ module Godot
       CenterFromBone = 2_i64
     end
     def set_root_bone_name(index : Int64, bone_name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpringBoneSimulator3D.mb_set_root_bone_name
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -39121,8 +41299,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_root_bone_name(index : Int64) : String
       val_0 = index.to_i64
@@ -39147,6 +41326,13 @@ module Godot
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_end_bone_name(index : Int64, bone_name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpringBoneSimulator3D.mb_set_end_bone_name
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -39154,8 +41340,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_end_bone_name(index : Int64) : String
       val_0 = index.to_i64
@@ -39252,6 +41439,13 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), CenterFrom)
     end
     def set_center_node(index : Int64, node_path : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpringBoneSimulator3D.mb_set_center_node
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -39259,8 +41453,9 @@ module Godot
       arg_1 = np_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_1)
+      ensure
+        Bridge.free_nodepath(np_1)
+      end
     end
     def get_center_node(index : Int64) : NodePath
       val_0 = index.to_i64
@@ -39269,6 +41464,13 @@ module Godot
       NodePath.new(godot_call_str("get_center_node", index))
     end
     def set_center_bone_name(index : Int64, bone_name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpringBoneSimulator3D.mb_set_center_bone_name
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -39276,8 +41478,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_center_bone_name(index : Int64) : String
       val_0 = index.to_i64
@@ -39353,7 +41556,7 @@ module Godot
       mb = ::Godot::MethodBinds::SpringBoneSimulator3D.mb_set_radius_damping_curve
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = curve ? curve.pointer : Pointer(Void).null
+      arg_ptr_1 = curve ? curve.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -39364,6 +41567,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Curve)
+    end
+    # Nil-safe live accessor for `get_radius_damping_curve` (returns `nil` when null or freed)
+    def get_radius_damping_curve?(index : Int64) : Curve?
+      get_radius_damping_curve(index).if_alive
     end
     def set_stiffness(index : Int64, stiffness : Float64) : Void
       mb = ::Godot::MethodBinds::SpringBoneSimulator3D.mb_set_stiffness
@@ -39385,7 +41592,7 @@ module Godot
       mb = ::Godot::MethodBinds::SpringBoneSimulator3D.mb_set_stiffness_damping_curve
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = curve ? curve.pointer : Pointer(Void).null
+      arg_ptr_1 = curve ? curve.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -39396,6 +41603,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Curve)
+    end
+    # Nil-safe live accessor for `get_stiffness_damping_curve` (returns `nil` when null or freed)
+    def get_stiffness_damping_curve?(index : Int64) : Curve?
+      get_stiffness_damping_curve(index).if_alive
     end
     def set_drag(index : Int64, drag : Float64) : Void
       mb = ::Godot::MethodBinds::SpringBoneSimulator3D.mb_set_drag
@@ -39417,7 +41628,7 @@ module Godot
       mb = ::Godot::MethodBinds::SpringBoneSimulator3D.mb_set_drag_damping_curve
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = curve ? curve.pointer : Pointer(Void).null
+      arg_ptr_1 = curve ? curve.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -39428,6 +41639,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Curve)
+    end
+    # Nil-safe live accessor for `get_drag_damping_curve` (returns `nil` when null or freed)
+    def get_drag_damping_curve?(index : Int64) : Curve?
+      get_drag_damping_curve(index).if_alive
     end
     def set_gravity(index : Int64, gravity : Float64) : Void
       mb = ::Godot::MethodBinds::SpringBoneSimulator3D.mb_set_gravity
@@ -39449,7 +41664,7 @@ module Godot
       mb = ::Godot::MethodBinds::SpringBoneSimulator3D.mb_set_gravity_damping_curve
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = curve ? curve.pointer : Pointer(Void).null
+      arg_ptr_1 = curve ? curve.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -39460,6 +41675,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Curve)
+    end
+    # Nil-safe live accessor for `get_gravity_damping_curve` (returns `nil` when null or freed)
+    def get_gravity_damping_curve?(index : Int64) : Curve?
+      get_gravity_damping_curve(index).if_alive
     end
     def set_gravity_direction(index : Int64, gravity_direction : Vector3) : Void
       mb = ::Godot::MethodBinds::SpringBoneSimulator3D.mb_set_gravity_direction
@@ -39705,6 +41924,13 @@ module Godot
       are_all_child_collisions_enabled(index)
     end
     def set_exclude_collision_path(index : Int64, collision : Int64, node_path : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpringBoneSimulator3D.mb_set_exclude_collision_path
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -39714,8 +41940,9 @@ module Godot
       arg_2 = np_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_2)
+      ensure
+        Bridge.free_nodepath(np_2)
+      end
     end
     def get_exclude_collision_path(index : Int64, collision : Int64) : NodePath
       val_0 = index.to_i64
@@ -39749,6 +41976,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_collision_path(index : Int64, collision : Int64, node_path : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpringBoneSimulator3D.mb_set_collision_path
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -39758,8 +41992,9 @@ module Godot
       arg_2 = np_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_2)
+      ensure
+        Bridge.free_nodepath(np_2)
+      end
     end
     def get_collision_path(index : Int64, collision : Int64) : NodePath
       val_0 = index.to_i64
@@ -40098,7 +42333,7 @@ module Godot
     end
     def set_texture(texture : Texture2D?) : Void
       mb = ::Godot::MethodBinds::Sprite2D.mb_set_texture
-      arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_0 = texture ? texture.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -40106,6 +42341,14 @@ module Godot
     def get_texture() : Texture2D
       mb = ::Godot::MethodBinds::Sprite2D.mb_get_texture
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
+    end
+    # Nil-safe live accessor for `get_texture` (returns `nil` when null or freed)
+    def get_texture?() : Texture2D?
+      get_texture().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_texture?`
+    def texture? : Texture2D?
+      get_texture?
     end
     def set_centered(centered : Bool) : Void
       mb = ::Godot::MethodBinds::Sprite2D.mb_set_centered
@@ -40528,7 +42771,7 @@ module Godot
     end
     def set_texture(texture : Texture2D?) : Void
       mb = ::Godot::MethodBinds::Sprite3D.mb_set_texture
-      arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_0 = texture ? texture.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -40536,6 +42779,14 @@ module Godot
     def get_texture() : Texture2D
       mb = ::Godot::MethodBinds::Sprite3D.mb_get_texture
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
+    end
+    # Nil-safe live accessor for `get_texture` (returns `nil` when null or freed)
+    def get_texture?() : Texture2D?
+      get_texture().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_texture?`
+    def texture? : Texture2D?
+      get_texture?
     end
     def set_region_enabled(enabled : Bool) : Void
       mb = ::Godot::MethodBinds::Sprite3D.mb_set_region_enabled
@@ -40864,28 +43115,51 @@ module Godot
       LoopPingpong = 2_i64
     end
     def add_animation(anim : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_add_animation
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def has_animation(anim : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_has_animation
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     # Predicate alias for `has_animation`
     def has_animation?(anim : String) : Bool
       has_animation(anim)
     end
     def duplicate_animation(anim_from : String, anim_to : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_duplicate_animation
       sn_0 = Bridge.make_string_name(anim_from)
       arg_0 = sn_0
@@ -40893,20 +43167,36 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def remove_animation(anim : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_remove_animation
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def rename_animation(anim : String, newname : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_rename_animation
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
@@ -40914,9 +43204,10 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_animation_names() : Godot::PackedStringArray
       mb = ::Godot::MethodBinds::SpriteFrames.mb_get_animation_names
@@ -40925,6 +43216,13 @@ module Godot
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
     def set_animation_speed(anim : String, fps : Float64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_set_animation_speed
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
@@ -40932,19 +43230,35 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_animation_speed(anim : String) : Float64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0.0_f64
+      elsif @pointer.null?
+        return 0.0_f64
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_get_animation_speed
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_float(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def set_animation_loop(anim : String, loop : Bool) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_set_animation_loop
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
@@ -40952,23 +43266,39 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_animation_loop(anim : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_get_animation_loop
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     # Predicate alias for `get_animation_loop`
     def get_animation_loop?(anim : String) : Bool
       get_animation_loop(anim)
     end
     def set_animation_loop_mode(anim : String, loop_mode : LoopMode | Int) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_set_animation_loop_mode
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
@@ -40976,23 +43306,39 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_animation_loop_mode(anim : String) : LoopMode
+      if @destroyed
+        _on_dead_engine_access!
+        return LoopMode.new(0_i64)
+      elsif @pointer.null?
+        return LoopMode.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_get_animation_loop_mode
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), LoopMode)
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def add_frame(anim : String, texture : Texture2D?, duration : Float64 = 1.0_f64, at_position : Int64 = -1_i64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_add_frame
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
-      arg_ptr_1 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_1 = texture ? texture.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       val_2 = duration.to_f64
       arg_2 = pointerof(val_2).as(Void*)
@@ -41000,25 +43346,41 @@ module Godot
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def set_frame(anim : String, idx : Int64, texture : Texture2D?, duration : Float64 = 1.0_f64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_set_frame
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
       val_1 = idx.to_i64
       arg_1 = pointerof(val_1).as(Void*)
-      arg_ptr_2 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_2 = texture ? texture.live_pointer : Pointer(Void).null
       arg_2 = pointerof(arg_ptr_2).as(Void*)
       val_3 = duration.to_f64
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def remove_frame(anim : String, idx : Int64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_remove_frame
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
@@ -41026,19 +43388,35 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_frame_count(anim : String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_get_frame_count
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_frame_texture(anim : String, idx : Int64) : Texture2D
+      if @destroyed
+        _on_dead_engine_access!
+        return Texture2D._null_return
+      elsif @pointer.null?
+        return Texture2D._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_get_frame_texture
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
@@ -41046,10 +43424,22 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Texture2D)
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
+    end
+    # Nil-safe live accessor for `get_frame_texture` (returns `nil` when null or freed)
+    def get_frame_texture?(anim : String, idx : Int64) : Texture2D?
+      get_frame_texture(anim, idx).if_alive
     end
     def get_frame_duration(anim : String, idx : Int64) : Float64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0.0_f64
+      elsif @pointer.null?
+        return 0.0_f64
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_get_frame_duration
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
@@ -41057,17 +43447,26 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_float(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def clear(anim : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SpriteFrames.mb_clear
       sn_0 = Bridge.make_string_name(anim)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def clear_all() : Void
       mb = ::Godot::MethodBinds::SpriteFrames.mb_clear_all
@@ -41177,20 +43576,28 @@ module Godot
       super(pointer)
     end
     def set_tooltip(tooltip : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::StatusIndicator.mb_set_tooltip
       str_0 = Bridge.make_string(tooltip)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_tooltip() : String
       godot_call_str("get_tooltip")
     end
     def set_icon(texture : Texture2D?) : Void
       mb = ::Godot::MethodBinds::StatusIndicator.mb_set_icon
-      arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_0 = texture ? texture.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -41198,6 +43605,14 @@ module Godot
     def get_icon() : Texture2D
       mb = ::Godot::MethodBinds::StatusIndicator.mb_get_icon
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
+    end
+    # Nil-safe live accessor for `get_icon` (returns `nil` when null or freed)
+    def get_icon?() : Texture2D?
+      get_icon().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_icon?`
+    def icon? : Texture2D?
+      get_icon?
     end
     def set_visible(visible : Bool) : Void
       mb = ::Godot::MethodBinds::StatusIndicator.mb_set_visible
@@ -41219,13 +43634,21 @@ module Godot
       is_visible()
     end
     def set_menu(menu : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::StatusIndicator.mb_set_menu
       np_0 = Bridge.make_nodepath(menu.to_s)
       arg_0 = np_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_0)
+      ensure
+        Bridge.free_nodepath(np_0)
+      end
     end
     def get_menu() : NodePath
       NodePath.new(godot_call_str("get_menu"))
@@ -41592,15 +44015,30 @@ module Godot
       super(pointer)
     end
     def put_data(data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::StreamPeer.mb_put_data
       pba_0 = Bridge.make_packed_array(29, data)
       arg_0 = pba_0
       args = StaticArray[arg_0]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_godot_container(29, pba_0)
+      ensure
+        Bridge.free_godot_container(29, pba_0)
+      end
     end
     def put_partial_data(data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Godot::GodotArray(Godot::Variant)
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::GodotArray(Godot::Variant).new
+      elsif @pointer.null?
+        return Godot::GodotArray(Godot::Variant).new
+      end
+      begin
       mb = ::Godot::MethodBinds::StreamPeer.mb_put_partial_data
       pba_0 = Bridge.make_packed_array(29, data)
       arg_0 = pba_0
@@ -41608,8 +44046,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Variant, destroy: true)
-    ensure
-      Bridge.free_godot_container(29, pba_0)
+      ensure
+        Bridge.free_godot_container(29, pba_0)
+      end
     end
     def get_data(bytes : Int64) : Godot::GodotArray(Godot::Variant)
       mb = ::Godot::MethodBinds::StreamPeer.mb_get_data
@@ -41730,22 +44169,38 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def put_string(value : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::StreamPeer.mb_put_string
       str_0 = Bridge.make_string(value)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def put_utf8_string(value : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::StreamPeer.mb_put_utf8_string
       str_0 = Bridge.make_string(value)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def put_var(value : Pointer(Void), full_objects : Bool = false) : Void
       mb = ::Godot::MethodBinds::StreamPeer.mb_put_var
@@ -41936,13 +44391,21 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_data_array(data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::StreamPeerBuffer.mb_set_data_array
       pba_0 = Bridge.make_packed_array(29, data)
       arg_0 = pba_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_0)
+      ensure
+        Bridge.free_godot_container(29, pba_0)
+      end
     end
     def get_data_array() : Godot::PackedByteArray
       mb = ::Godot::MethodBinds::StreamPeerBuffer.mb_get_data_array
@@ -41957,6 +44420,10 @@ module Godot
     def duplicate() : StreamPeerBuffer
       mb = ::Godot::MethodBinds::StreamPeerBuffer.mb_duplicate
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, StreamPeerBuffer)
+    end
+    # Nil-safe live accessor for `duplicate` (returns `nil` when null or freed)
+    def duplicate?() : StreamPeerBuffer?
+      duplicate().if_alive
     end
     # Property `data_array` getter
     def data_array
@@ -42160,6 +44627,13 @@ module Godot
       super(pointer)
     end
     def bind(port : Int64, host : String = "*") : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::StreamPeerTCP.mb_bind
       val_0 = port.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -42167,10 +44641,18 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def connect_to_host(host : String, port : Int64) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::StreamPeerTCP.mb_connect_to_host
       str_0 = Bridge.make_string(host)
       arg_0 = str_0
@@ -42178,8 +44660,9 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_connected_host() : String
       godot_call_str("get_connected_host")
@@ -42275,25 +44758,33 @@ module Godot
     end
     def accept_stream(stream : StreamPeer?, server_options : TLSOptions?) : Godot::Error
       mb = ::Godot::MethodBinds::StreamPeerTLS.mb_accept_stream
-      arg_ptr_0 = stream ? stream.pointer : Pointer(Void).null
+      arg_ptr_0 = stream ? stream.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
-      arg_ptr_1 = server_options ? server_options.pointer : Pointer(Void).null
+      arg_ptr_1 = server_options ? server_options.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
     end
     def connect_to_stream(stream : StreamPeer?, common_name : String, client_options : TLSOptions? = nil) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::StreamPeerTLS.mb_connect_to_stream
-      arg_ptr_0 = stream ? stream.pointer : Pointer(Void).null
+      arg_ptr_0 = stream ? stream.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       str_1 = Bridge.make_string(common_name)
       arg_1 = str_1
-      arg_ptr_2 = client_options ? client_options.pointer : Pointer(Void).null
+      arg_ptr_2 = client_options ? client_options.live_pointer : Pointer(Void).null
       arg_2 = pointerof(arg_ptr_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_status() : Status
       mb = ::Godot::MethodBinds::StreamPeerTLS.mb_get_status
@@ -42302,6 +44793,14 @@ module Godot
     def get_stream() : StreamPeer
       mb = ::Godot::MethodBinds::StreamPeerTLS.mb_get_stream
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, StreamPeer)
+    end
+    # Nil-safe live accessor for `get_stream` (returns `nil` when null or freed)
+    def get_stream?() : StreamPeer?
+      get_stream().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_stream?`
+    def stream? : StreamPeer?
+      get_stream?
     end
     def disconnect_from_stream() : Void
       mb = ::Godot::MethodBinds::StreamPeerTLS.mb_disconnect_from_stream
@@ -42344,22 +44843,38 @@ module Godot
       super(pointer)
     end
     def bind(path : String) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::StreamPeerUDS.mb_bind
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def connect_to_host(path : String) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::StreamPeerUDS.mb_connect_to_host
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_connected_path() : String
       godot_call_str("get_connected_path")
@@ -42428,13 +44943,21 @@ module Godot
       super(pointer)
     end
     def load(path : String) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::StreamedTexture2D.mb_load
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_load_path() : String
       godot_call_str("get_load_path")
@@ -42625,6 +45148,14 @@ module Godot
     def get_current_item_drawn() : CanvasItem
       mb = ::Godot::MethodBinds::StyleBox.mb_get_current_item_drawn
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, CanvasItem)
+    end
+    # Nil-safe live accessor for `get_current_item_drawn` (returns `nil` when null or freed)
+    def get_current_item_drawn?() : CanvasItem?
+      get_current_item_drawn().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_current_item_drawn?`
+    def current_item_drawn? : CanvasItem?
+      get_current_item_drawn?
     end
     def test_mask(point : Vector2, rect : Rect2) : Bool
       mb = ::Godot::MethodBinds::StyleBox.mb_test_mask
@@ -43760,7 +46291,7 @@ module Godot
     end
     def set_texture(texture : Texture2D?) : Void
       mb = ::Godot::MethodBinds::StyleBoxTexture.mb_set_texture
-      arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_0 = texture ? texture.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -43768,6 +46299,14 @@ module Godot
     def get_texture() : Texture2D
       mb = ::Godot::MethodBinds::StyleBoxTexture.mb_get_texture
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
+    end
+    # Nil-safe live accessor for `get_texture` (returns `nil` when null or freed)
+    def get_texture?() : Texture2D?
+      get_texture().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_texture?`
+    def texture? : Texture2D?
+      get_texture?
     end
     def set_texture_margin(margin : Godot::Side | Int, size : Float64) : Void
       mb = ::Godot::MethodBinds::StyleBoxTexture.mb_set_texture_margin
@@ -44159,6 +46698,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), SubtweenTweener)
+    end
+    # Nil-safe live accessor for `set_delay` (returns `nil` when null or freed)
+    def set_delay?(delay : Float64) : SubtweenTweener?
+      set_delay(delay).if_alive
     end
   end
   module MethodBinds
@@ -44561,22 +47104,38 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_bones(bones : Godot::PackedInt32Array | ::Array(Int32)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SurfaceTool.mb_set_bones
       pba_0 = Bridge.make_packed_array(30, bones)
       arg_0 = pba_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(30, pba_0)
+      ensure
+        Bridge.free_godot_container(30, pba_0)
+      end
     end
     def set_weights(weights : Godot::PackedFloat32Array | ::Array(Float32)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SurfaceTool.mb_set_weights
       pba_0 = Bridge.make_packed_array(32, weights)
       arg_0 = pba_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(32, pba_0)
+      ensure
+        Bridge.free_godot_container(32, pba_0)
+      end
     end
     def set_custom(channel_index : Int64, custom_color : Color) : Void
       mb = ::Godot::MethodBinds::SurfaceTool.mb_set_custom
@@ -44595,6 +47154,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def add_triangle_fan(vertices : Godot::PackedVector3Array | ::Array(Godot::Vector3), uvs : Godot::PackedVector2Array | ::Array(Godot::Vector2) = Godot::PackedVector2Array.new, colors : Godot::PackedColorArray | ::Array(Godot::Color) = Godot::PackedColorArray.new, uv2s : Godot::PackedVector2Array | ::Array(Godot::Vector2) = Godot::PackedVector2Array.new, normals : Godot::PackedVector3Array | ::Array(Godot::Vector3) = Godot::PackedVector3Array.new, tangents : Enumerable(Godot::Plane) = Godot::GodotArray(Godot::Plane).new) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SurfaceTool.mb_add_triangle_fan
       pba_0 = Bridge.make_packed_array(36, vertices)
       arg_0 = pba_0
@@ -44610,13 +47176,14 @@ module Godot
       arg_5 = arr_5
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(36, pba_0)
-      Bridge.free_godot_container(35, pba_1)
-      Bridge.free_godot_container(37, pba_2)
-      Bridge.free_godot_container(35, pba_3)
-      Bridge.free_godot_container(36, pba_4)
-      Bridge.free_godot_container(28, arr_5)
+      ensure
+        Bridge.free_godot_container(36, pba_0)
+        Bridge.free_godot_container(35, pba_1)
+        Bridge.free_godot_container(37, pba_2)
+        Bridge.free_godot_container(35, pba_3)
+        Bridge.free_godot_container(36, pba_4)
+        Bridge.free_godot_container(28, arr_5)
+      end
     end
     def add_index(index : Int64) : Void
       mb = ::Godot::MethodBinds::SurfaceTool.mb_add_index
@@ -44665,7 +47232,7 @@ module Godot
     end
     def set_material(material : Material?) : Void
       mb = ::Godot::MethodBinds::SurfaceTool.mb_set_material
-      arg_ptr_0 = material ? material.pointer : Pointer(Void).null
+      arg_ptr_0 = material ? material.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -44680,7 +47247,7 @@ module Godot
     end
     def create_from(existing : Mesh?, surface : Int64) : Void
       mb = ::Godot::MethodBinds::SurfaceTool.mb_create_from
-      arg_ptr_0 = existing ? existing.pointer : Pointer(Void).null
+      arg_ptr_0 = existing ? existing.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = surface.to_i64
       arg_1 = pointerof(val_1).as(Void*)
@@ -44688,6 +47255,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def create_from_arrays(arrays : Godot::GodotArray | ::Array, primitive_type : Godot::Mesh::PrimitiveType | Int = 3) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SurfaceTool.mb_create_from_arrays
       arr_0 = Bridge.make_godot_array(arrays)
       arg_0 = arr_0
@@ -44695,12 +47269,20 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def create_from_blend_shape(existing : Mesh?, surface : Int64, blend_shape : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SurfaceTool.mb_create_from_blend_shape
-      arg_ptr_0 = existing ? existing.pointer : Pointer(Void).null
+      arg_ptr_0 = existing ? existing.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = surface.to_i64
       arg_1 = pointerof(val_1).as(Void*)
@@ -44708,12 +47290,13 @@ module Godot
       arg_2 = str_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_2)
+      ensure
+        Bridge.free_string(str_2)
+      end
     end
     def append_from(existing : Mesh?, surface : Int64, transform : Transform3D) : Void
       mb = ::Godot::MethodBinds::SurfaceTool.mb_append_from
-      arg_ptr_0 = existing ? existing.pointer : Pointer(Void).null
+      arg_ptr_0 = existing ? existing.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = surface.to_i64
       arg_1 = pointerof(val_1).as(Void*)
@@ -44724,12 +47307,16 @@ module Godot
     end
     def commit(existing : ArrayMesh? = nil, flags : Int64 = 0_i64) : ArrayMesh
       mb = ::Godot::MethodBinds::SurfaceTool.mb_commit
-      arg_ptr_0 = existing ? existing.pointer : Pointer(Void).null
+      arg_ptr_0 = existing ? existing.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = flags.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), ArrayMesh)
+    end
+    # Nil-safe live accessor for `commit` (returns `nil` when null or freed)
+    def commit?(existing : ArrayMesh? = nil, flags : Int64 = 0_i64) : ArrayMesh?
+      commit(existing, flags).if_alive
     end
     def commit_to_arrays() : Godot::GodotArray(Godot::Variant)
       mb = ::Godot::MethodBinds::SurfaceTool.mb_commit_to_arrays
@@ -45228,13 +47815,21 @@ module Godot
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
     def set_font_names(names : Godot::PackedStringArray | ::Array(String)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::SystemFont.mb_set_font_names
       pba_0 = Bridge.make_packed_array(34, names)
       arg_0 = pba_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(34, pba_0)
+      ensure
+        Bridge.free_godot_container(34, pba_0)
+      end
     end
     def get_font_italic() : Bool
       mb = ::Godot::MethodBinds::SystemFont.mb_get_font_italic
@@ -45450,6 +48045,13 @@ module Godot
       super(pointer)
     end
     def listen(port : Int64, bind_address : String = "*") : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::TCPServer.mb_listen
       val_0 = port.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -45457,8 +48059,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_local_port() : Int64
       mb = ::Godot::MethodBinds::TCPServer.mb_get_local_port
@@ -45467,6 +48070,10 @@ module Godot
     def take_connection() : StreamPeerTCP
       mb = ::Godot::MethodBinds::TCPServer.mb_take_connection
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, StreamPeerTCP)
+    end
+    # Nil-safe live accessor for `take_connection` (returns `nil` when null or freed)
+    def take_connection?() : StreamPeerTCP?
+      take_connection().if_alive
     end
   end
   module MethodBinds
@@ -45560,7 +48167,7 @@ module Godot
     end
     def self.client(trusted_chain : X509Certificate? = nil, common_name_override : String = "") : TLSOptions
       mb = ::Godot::MethodBinds::TLSOptions.mb_client
-      arg_ptr_0 = trusted_chain ? trusted_chain.pointer : Pointer(Void).null
+      arg_ptr_0 = trusted_chain ? trusted_chain.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       str_1 = Bridge.make_string(common_name_override)
       arg_1 = str_1
@@ -45573,9 +48180,16 @@ module Godot
     def client(trusted_chain : X509Certificate? = nil, common_name_override : String = "") : TLSOptions
       self.class.client(trusted_chain, common_name_override)
     end
+    # Nil-safe live accessor for `client` (returns `nil` when null or freed)
+    def self.client?(trusted_chain : X509Certificate? = nil, common_name_override : String = "") : TLSOptions?
+      self.client(trusted_chain, common_name_override).if_alive
+    end
+    def client?(trusted_chain : X509Certificate? = nil, common_name_override : String = "") : TLSOptions?
+      self.class.client?(trusted_chain, common_name_override)
+    end
     def self.client_unsafe(trusted_chain : X509Certificate? = nil) : TLSOptions
       mb = ::Godot::MethodBinds::TLSOptions.mb_client_unsafe
-      arg_ptr_0 = trusted_chain ? trusted_chain.pointer : Pointer(Void).null
+      arg_ptr_0 = trusted_chain ? trusted_chain.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, Pointer(Void).null, args.to_unsafe.as(Void**), TLSOptions)
@@ -45584,11 +48198,18 @@ module Godot
     def client_unsafe(trusted_chain : X509Certificate? = nil) : TLSOptions
       self.class.client_unsafe(trusted_chain)
     end
+    # Nil-safe live accessor for `client_unsafe` (returns `nil` when null or freed)
+    def self.client_unsafe?(trusted_chain : X509Certificate? = nil) : TLSOptions?
+      self.client_unsafe(trusted_chain).if_alive
+    end
+    def client_unsafe?(trusted_chain : X509Certificate? = nil) : TLSOptions?
+      self.class.client_unsafe?(trusted_chain)
+    end
     def self.server(key : CryptoKey?, certificate : X509Certificate?) : TLSOptions
       mb = ::Godot::MethodBinds::TLSOptions.mb_server
-      arg_ptr_0 = key ? key.pointer : Pointer(Void).null
+      arg_ptr_0 = key ? key.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
-      arg_ptr_1 = certificate ? certificate.pointer : Pointer(Void).null
+      arg_ptr_1 = certificate ? certificate.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_obj(mb, Pointer(Void).null, args.to_unsafe.as(Void**), TLSOptions)
@@ -45597,16 +48218,19 @@ module Godot
     def server(key : CryptoKey?, certificate : X509Certificate?) : TLSOptions
       self.class.server(key, certificate)
     end
+    # Nil-safe live accessor for `server` (returns `nil` when null or freed)
+    def self.server?(key : CryptoKey?, certificate : X509Certificate?) : TLSOptions?
+      self.server(key, certificate).if_alive
+    end
+    def server?(key : CryptoKey?, certificate : X509Certificate?) : TLSOptions?
+      self.class.server?(key, certificate)
+    end
     def is_server() : Bool
       mb = ::Godot::MethodBinds::TLSOptions.mb_is_server
       godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     # Predicate alias for `is_server`
     def is_server?() : Bool
-      is_server()
-    end
-    # Predicate alias for `is_server`
-    def server?() : Bool
       is_server()
     end
     def is_unsafe_client() : Bool
@@ -45628,13 +48252,37 @@ module Godot
       mb = ::Godot::MethodBinds::TLSOptions.mb_get_trusted_ca_chain
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, X509Certificate)
     end
+    # Nil-safe live accessor for `get_trusted_ca_chain` (returns `nil` when null or freed)
+    def get_trusted_ca_chain?() : X509Certificate?
+      get_trusted_ca_chain().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_trusted_ca_chain?`
+    def trusted_ca_chain? : X509Certificate?
+      get_trusted_ca_chain?
+    end
     def get_private_key() : CryptoKey
       mb = ::Godot::MethodBinds::TLSOptions.mb_get_private_key
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, CryptoKey)
     end
+    # Nil-safe live accessor for `get_private_key` (returns `nil` when null or freed)
+    def get_private_key?() : CryptoKey?
+      get_private_key().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_private_key?`
+    def private_key? : CryptoKey?
+      get_private_key?
+    end
     def get_own_certificate() : X509Certificate
       mb = ::Godot::MethodBinds::TLSOptions.mb_get_own_certificate
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, X509Certificate)
+    end
+    # Nil-safe live accessor for `get_own_certificate` (returns `nil` when null or freed)
+    def get_own_certificate?() : X509Certificate?
+      get_own_certificate().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_own_certificate?`
+    def own_certificate? : X509Certificate?
+      get_own_certificate?
     end
   end
   module MethodBinds
@@ -46265,6 +48913,13 @@ module Godot
       select_next_available()
     end
     def set_tab_title(tab_idx : Int64, title : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TabBar.mb_set_tab_title
       val_0 = tab_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -46272,8 +48927,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_tab_title(tab_idx : Int64) : String
       val_0 = tab_idx.to_i64
@@ -46282,6 +48938,13 @@ module Godot
       godot_call_str("get_tab_title", tab_idx)
     end
     def set_tab_tooltip(tab_idx : Int64, tooltip : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TabBar.mb_set_tab_tooltip
       val_0 = tab_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -46289,8 +48952,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_tab_tooltip(tab_idx : Int64) : String
       val_0 = tab_idx.to_i64
@@ -46315,6 +48979,13 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Control::TextDirection)
     end
     def set_tab_language(tab_idx : Int64, language : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TabBar.mb_set_tab_language
       val_0 = tab_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -46322,8 +48993,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_tab_language(tab_idx : Int64) : String
       val_0 = tab_idx.to_i64
@@ -46335,7 +49007,7 @@ module Godot
       mb = ::Godot::MethodBinds::TabBar.mb_set_tab_icon
       val_0 = tab_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = icon ? icon.pointer : Pointer(Void).null
+      arg_ptr_1 = icon ? icon.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -46346,6 +49018,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Texture2D)
+    end
+    # Nil-safe live accessor for `get_tab_icon` (returns `nil` when null or freed)
+    def get_tab_icon?(tab_idx : Int64) : Texture2D?
+      get_tab_icon(tab_idx).if_alive
     end
     def set_tab_icon_max_width(tab_idx : Int64, width : Int64) : Void
       mb = ::Godot::MethodBinds::TabBar.mb_set_tab_icon_max_width
@@ -46367,7 +49043,7 @@ module Godot
       mb = ::Godot::MethodBinds::TabBar.mb_set_tab_button_icon
       val_0 = tab_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = icon ? icon.pointer : Pointer(Void).null
+      arg_ptr_1 = icon ? icon.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -46378,6 +49054,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Texture2D)
+    end
+    # Nil-safe live accessor for `get_tab_button_icon` (returns `nil` when null or freed)
+    def get_tab_button_icon?(tab_idx : Int64) : Texture2D?
+      get_tab_button_icon(tab_idx).if_alive
     end
     def set_tab_disabled(tab_idx : Int64, disabled : Bool) : Void
       mb = ::Godot::MethodBinds::TabBar.mb_set_tab_disabled
@@ -46453,15 +49133,23 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def add_tab(title : String = "", icon : Texture2D? = nil) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TabBar.mb_add_tab
       str_0 = Bridge.make_string(title)
       arg_0 = str_0
-      arg_ptr_1 = icon ? icon.pointer : Pointer(Void).null
+      arg_ptr_1 = icon ? icon.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_tab_idx_at_point(point : Vector2) : Int64
       mb = ::Godot::MethodBinds::TabBar.mb_get_tab_idx_at_point
@@ -47366,9 +50054,25 @@ module Godot
       mb = ::Godot::MethodBinds::TabContainer.mb_get_current_tab_control
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Control)
     end
+    # Nil-safe live accessor for `get_current_tab_control` (returns `nil` when null or freed)
+    def get_current_tab_control?() : Control?
+      get_current_tab_control().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_current_tab_control?`
+    def current_tab_control? : Control?
+      get_current_tab_control?
+    end
     def get_tab_bar() : TabBar
       mb = ::Godot::MethodBinds::TabContainer.mb_get_tab_bar
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, TabBar)
+    end
+    # Nil-safe live accessor for `get_tab_bar` (returns `nil` when null or freed)
+    def get_tab_bar?() : TabBar?
+      get_tab_bar().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_tab_bar?`
+    def tab_bar? : TabBar?
+      get_tab_bar?
     end
     def get_tab_control(tab_idx : Int64) : Control
       mb = ::Godot::MethodBinds::TabContainer.mb_get_tab_control
@@ -47376,6 +50080,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Control)
+    end
+    # Nil-safe live accessor for `get_tab_control` (returns `nil` when null or freed)
+    def get_tab_control?(tab_idx : Int64) : Control?
+      get_tab_control(tab_idx).if_alive
     end
     def set_tab_alignment(alignment : Godot::TabBar::AlignmentMode | Int) : Void
       mb = ::Godot::MethodBinds::TabContainer.mb_set_tab_alignment
@@ -47464,6 +50172,13 @@ module Godot
       is_all_tabs_in_front()
     end
     def set_tab_title(tab_idx : Int64, title : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TabContainer.mb_set_tab_title
       val_0 = tab_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -47471,8 +50186,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_tab_title(tab_idx : Int64) : String
       val_0 = tab_idx.to_i64
@@ -47481,6 +50197,13 @@ module Godot
       godot_call_str("get_tab_title", tab_idx)
     end
     def set_tab_tooltip(tab_idx : Int64, tooltip : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TabContainer.mb_set_tab_tooltip
       val_0 = tab_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -47488,8 +50211,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_tab_tooltip(tab_idx : Int64) : String
       val_0 = tab_idx.to_i64
@@ -47501,7 +50225,7 @@ module Godot
       mb = ::Godot::MethodBinds::TabContainer.mb_set_tab_icon
       val_0 = tab_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = icon ? icon.pointer : Pointer(Void).null
+      arg_ptr_1 = icon ? icon.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -47512,6 +50236,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Texture2D)
+    end
+    # Nil-safe live accessor for `get_tab_icon` (returns `nil` when null or freed)
+    def get_tab_icon?(tab_idx : Int64) : Texture2D?
+      get_tab_icon(tab_idx).if_alive
     end
     def set_tab_icon_max_width(tab_idx : Int64, width : Int64) : Void
       mb = ::Godot::MethodBinds::TabContainer.mb_set_tab_icon_max_width
@@ -47599,7 +50327,7 @@ module Godot
       mb = ::Godot::MethodBinds::TabContainer.mb_set_tab_button_icon
       val_0 = tab_idx.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = icon ? icon.pointer : Pointer(Void).null
+      arg_ptr_1 = icon ? icon.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -47611,6 +50339,10 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Texture2D)
     end
+    # Nil-safe live accessor for `get_tab_button_icon` (returns `nil` when null or freed)
+    def get_tab_button_icon?(tab_idx : Int64) : Texture2D?
+      get_tab_button_icon(tab_idx).if_alive
+    end
     def get_tab_idx_at_point(point : Vector2) : Int64
       mb = ::Godot::MethodBinds::TabContainer.mb_get_tab_idx_at_point
       val_0 = point
@@ -47620,14 +50352,14 @@ module Godot
     end
     def get_tab_idx_from_control(control : Control?) : Int64
       mb = ::Godot::MethodBinds::TabContainer.mb_get_tab_idx_from_control
-      arg_ptr_0 = control ? control.pointer : Pointer(Void).null
+      arg_ptr_0 = control ? control.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_popup(popup : Node?) : Void
       mb = ::Godot::MethodBinds::TabContainer.mb_set_popup
-      arg_ptr_0 = popup ? popup.pointer : Pointer(Void).null
+      arg_ptr_0 = popup ? popup.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -47635,6 +50367,14 @@ module Godot
     def get_popup() : Popup
       mb = ::Godot::MethodBinds::TabContainer.mb_get_popup
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Popup)
+    end
+    # Nil-safe live accessor for `get_popup` (returns `nil` when null or freed)
+    def get_popup?() : Popup?
+      get_popup().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_popup?`
+    def popup? : Popup?
+      get_popup?
     end
     def set_switch_on_drag_hover(enabled : Bool) : Void
       mb = ::Godot::MethodBinds::TabContainer.mb_set_switch_on_drag_hover
@@ -48212,6 +50952,10 @@ module Godot
       mb = ::Godot::MethodBinds::TextLine.mb_duplicate
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, TextLine)
     end
+    # Nil-safe live accessor for `duplicate` (returns `nil` when null or freed)
+    def duplicate?() : TextLine?
+      duplicate().if_alive
+    end
     def set_direction(direction : Godot::TextServer::Direction | Int) : Void
       mb = ::Godot::MethodBinds::TextLine.mb_set_direction
       val_0 = direction.is_a?(Int) ? direction.to_i64 : direction.value.to_i64
@@ -48269,19 +51013,34 @@ module Godot
       get_preserve_control()
     end
     def set_bidi_override(override : Godot::GodotArray | ::Array) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextLine.mb_set_bidi_override
       arr_0 = Bridge.make_godot_array(override)
       arg_0 = arr_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def add_string(text : String, font : Font?, font_size : Int64, language : String = "", meta : Pointer(Void)? = nil) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TextLine.mb_add_string
       str_0 = Bridge.make_string(text)
       arg_0 = str_0
-      arg_ptr_1 = font ? font.pointer : Pointer(Void).null
+      arg_ptr_1 = font ? font.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       val_2 = font_size.to_i64
       arg_2 = pointerof(val_2).as(Void*)
@@ -48291,9 +51050,10 @@ module Godot
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
-      Bridge.free_string(str_3)
+      ensure
+        Bridge.free_string(str_0)
+        Bridge.free_string(str_3)
+      end
     end
     # Predicate alias for `add_string`
     def add_string?(text : String, font : Font?, font_size : Int64, language : String = "", meta : Pointer(Void)? = nil) : Bool
@@ -48369,13 +51129,21 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::HorizontalAlignment)
     end
     def tab_align(tab_stops : Godot::PackedFloat32Array | ::Array(Float32)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextLine.mb_tab_align
       pba_0 = Bridge.make_packed_array(32, tab_stops)
       arg_0 = pba_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(32, pba_0)
+      ensure
+        Bridge.free_godot_container(32, pba_0)
+      end
     end
     def set_flags(flags : Godot::TextServer::JustificationFlag | Int) : Void
       mb = ::Godot::MethodBinds::TextLine.mb_set_flags
@@ -48400,13 +51168,21 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::TextServer::OverrunBehavior)
     end
     def set_ellipsis_char(char : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextLine.mb_set_ellipsis_char
       str_0 = Bridge.make_string(char)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_ellipsis_char() : String
       godot_call_str("get_ellipsis_char")
@@ -48921,20 +51697,28 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::VerticalAlignment)
     end
     def set_text(text : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextMesh.mb_set_text
       str_0 = Bridge.make_string(text)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_text() : String
       godot_call_str("get_text")
     end
     def set_font(font : Font?) : Void
       mb = ::Godot::MethodBinds::TextMesh.mb_set_font
-      arg_ptr_0 = font ? font.pointer : Pointer(Void).null
+      arg_ptr_0 = font ? font.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -48942,6 +51726,14 @@ module Godot
     def get_font() : Font
       mb = ::Godot::MethodBinds::TextMesh.mb_get_font
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Font)
+    end
+    # Nil-safe live accessor for `get_font` (returns `nil` when null or freed)
+    def get_font?() : Font?
+      get_font().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_font?`
+    def font? : Font?
+      get_font?
     end
     def set_font_size(font_size : Int64) : Void
       mb = ::Godot::MethodBinds::TextMesh.mb_set_font_size
@@ -49054,13 +51846,21 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::TextServer::Direction)
     end
     def set_language(language : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextMesh.mb_set_language
       str_0 = Bridge.make_string(language)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_language() : String
       godot_call_str("get_language")
@@ -49077,13 +51877,21 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::TextServer::StructuredTextParser)
     end
     def set_structured_text_bidi_override_options(args : Godot::GodotArray | ::Array) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextMesh.mb_set_structured_text_bidi_override_options
       arr_0 = Bridge.make_godot_array(args)
       arg_0 = arr_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def get_structured_text_bidi_override_options() : Godot::GodotArray(Godot::Variant)
       mb = ::Godot::MethodBinds::TextMesh.mb_get_structured_text_bidi_override_options
@@ -49829,6 +52637,10 @@ module Godot
       mb = ::Godot::MethodBinds::TextParagraph.mb_duplicate
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, TextParagraph)
     end
+    # Nil-safe live accessor for `duplicate` (returns `nil` when null or freed)
+    def duplicate?() : TextParagraph?
+      duplicate().if_alive
+    end
     def set_direction(direction : Godot::TextServer::Direction | Int) : Void
       mb = ::Godot::MethodBinds::TextParagraph.mb_set_direction
       val_0 = direction.is_a?(Int) ? direction.to_i64 : direction.value.to_i64
@@ -49845,13 +52657,21 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::TextServer::Direction)
     end
     def set_custom_punctuation(custom_punctuation : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextParagraph.mb_set_custom_punctuation
       str_0 = Bridge.make_string(custom_punctuation)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_custom_punctuation() : String
       godot_call_str("get_custom_punctuation")
@@ -49898,19 +52718,34 @@ module Godot
       get_preserve_control()
     end
     def set_bidi_override(override : Godot::GodotArray | ::Array) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextParagraph.mb_set_bidi_override
       arr_0 = Bridge.make_godot_array(override)
       arg_0 = arr_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def set_dropcap(text : String, font : Font?, font_size : Int64, dropcap_margins : Rect2 = Rect2.new(0.to_f32, 0.to_f32, 0.to_f32, 0.to_f32), language : String = "") : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TextParagraph.mb_set_dropcap
       str_0 = Bridge.make_string(text)
       arg_0 = str_0
-      arg_ptr_1 = font ? font.pointer : Pointer(Void).null
+      arg_ptr_1 = font ? font.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       val_2 = font_size.to_i64
       arg_2 = pointerof(val_2).as(Void*)
@@ -49920,9 +52755,10 @@ module Godot
       arg_4 = str_4
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
-      Bridge.free_string(str_4)
+      ensure
+        Bridge.free_string(str_0)
+        Bridge.free_string(str_4)
+      end
     end
     # Predicate alias for `set_dropcap`
     def set_dropcap?(text : String, font : Font?, font_size : Int64, dropcap_margins : Rect2 = Rect2.new(0.to_f32, 0.to_f32, 0.to_f32, 0.to_f32), language : String = "") : Bool
@@ -49933,10 +52769,17 @@ module Godot
       godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def add_string(text : String, font : Font?, font_size : Int64, language : String = "", meta : Pointer(Void)? = nil) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TextParagraph.mb_add_string
       str_0 = Bridge.make_string(text)
       arg_0 = str_0
-      arg_ptr_1 = font ? font.pointer : Pointer(Void).null
+      arg_ptr_1 = font ? font.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       val_2 = font_size.to_i64
       arg_2 = pointerof(val_2).as(Void*)
@@ -49946,9 +52789,10 @@ module Godot
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
-      Bridge.free_string(str_3)
+      ensure
+        Bridge.free_string(str_0)
+        Bridge.free_string(str_3)
+      end
     end
     # Predicate alias for `add_string`
     def add_string?(text : String, font : Font?, font_size : Int64, language : String = "", meta : Pointer(Void)? = nil) : Bool
@@ -50013,13 +52857,21 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::HorizontalAlignment)
     end
     def tab_align(tab_stops : Godot::PackedFloat32Array | ::Array(Float32)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextParagraph.mb_tab_align
       pba_0 = Bridge.make_packed_array(32, tab_stops)
       arg_0 = pba_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(32, pba_0)
+      ensure
+        Bridge.free_godot_container(32, pba_0)
+      end
     end
     def set_break_flags(flags : Godot::TextServer::LineBreakFlag | Int) : Void
       mb = ::Godot::MethodBinds::TextParagraph.mb_set_break_flags
@@ -50055,13 +52907,21 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, Pointer(Pointer(Void)).null, Godot::TextServer::OverrunBehavior)
     end
     def set_ellipsis_char(char : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextParagraph.mb_set_ellipsis_char
       str_0 = Bridge.make_string(char)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_ellipsis_char() : String
       godot_call_str("get_ellipsis_char")
@@ -52803,13 +55663,21 @@ module Godot
       godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def load_support_data(filename : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_load_support_data
       str_0 = Bridge.make_string(filename)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Predicate alias for `load_support_data`
     def load_support_data?(filename : String) : Bool
@@ -52822,13 +55690,21 @@ module Godot
       godot_call_str("get_support_data_info")
     end
     def save_support_data(filename : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_save_support_data
       str_0 = Bridge.make_string(filename)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Predicate alias for `save_support_data`
     def save_support_data?(filename : String) : Bool
@@ -52841,13 +55717,21 @@ module Godot
       Bridge.unpack_packed_array(29, ret_buf.to_unsafe.as(Void*), Godot::PackedByteArray, destroy: true)
     end
     def is_locale_using_support_data(locale : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_is_locale_using_support_data
       str_0 = Bridge.make_string(locale)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Predicate alias for `is_locale_using_support_data`
     def is_locale_using_support_data?(locale : String) : Bool
@@ -52858,13 +55742,21 @@ module Godot
       is_locale_using_support_data(locale)
     end
     def is_locale_right_to_left(locale : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_is_locale_right_to_left
       str_0 = Bridge.make_string(locale)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Predicate alias for `is_locale_right_to_left`
     def is_locale_right_to_left?(locale : String) : Bool
@@ -52875,13 +55767,21 @@ module Godot
       is_locale_right_to_left(locale)
     end
     def name_to_tag(name : String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_name_to_tag
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def tag_to_name(tag : Int64) : String
       val_0 = tag.to_i64
@@ -52919,6 +55819,13 @@ module Godot
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def font_set_data(font_rid : Int64, data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_font_set_data
       val_0 = font_rid
       arg_0 = pointerof(val_0).as(Void*)
@@ -52926,8 +55833,9 @@ module Godot
       arg_1 = pba_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_1)
+      ensure
+        Bridge.free_godot_container(29, pba_1)
+      end
     end
     def font_set_face_index(font_rid : Int64, face_index : Int64) : Void
       mb = ::Godot::MethodBinds::TextServer.mb_font_set_face_index
@@ -52969,6 +55877,13 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), FontStyle)
     end
     def font_set_name(font_rid : Int64, name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_font_set_name
       val_0 = font_rid
       arg_0 = pointerof(val_0).as(Void*)
@@ -52976,8 +55891,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def font_get_name(font_rid : Int64) : String
       val_0 = font_rid
@@ -52995,6 +55911,13 @@ module Godot
       Bridge.unpack_godot_dictionary(ret_buf.to_unsafe.as(Void*), destroy: true)
     end
     def font_set_style_name(font_rid : Int64, name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_font_set_style_name
       val_0 = font_rid
       arg_0 = pointerof(val_0).as(Void*)
@@ -53002,8 +55925,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def font_get_style_name(font_rid : Int64) : String
       val_0 = font_rid
@@ -53274,6 +56198,13 @@ module Godot
       Bridge.unpack_packed_array(37, ret_buf.to_unsafe.as(Void*), Godot::PackedColorArray, destroy: true)
     end
     def font_set_palette_custom_colors(font_rid : Int64, colors : Godot::PackedColorArray | ::Array(Godot::Color)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_font_set_palette_custom_colors
       val_0 = font_rid
       arg_0 = pointerof(val_0).as(Void*)
@@ -53281,8 +56212,9 @@ module Godot
       arg_1 = pba_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(37, pba_1)
+      ensure
+        Bridge.free_godot_container(37, pba_1)
+      end
     end
     def font_get_palette_custom_colors(font_rid : Int64) : Godot::PackedColorArray
       mb = ::Godot::MethodBinds::TextServer.mb_font_get_palette_custom_colors
@@ -53430,6 +56362,13 @@ module Godot
       godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Transform2D)
     end
     def font_set_variation_coordinates(font_rid : Int64, variation_coordinates : Godot::Dictionary | ::Hash) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_font_set_variation_coordinates
       val_0 = font_rid
       arg_0 = pointerof(val_0).as(Void*)
@@ -53437,8 +56376,9 @@ module Godot
       arg_1 = dict_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(27, dict_1)
+      ensure
+        Bridge.free_godot_container(27, dict_1)
+      end
     end
     def font_get_variation_coordinates(font_rid : Int64) : Godot::Dictionary
       mb = ::Godot::MethodBinds::TextServer.mb_font_get_variation_coordinates
@@ -53636,7 +56576,7 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       val_2 = texture_index.to_i64
       arg_2 = pointerof(val_2).as(Void*)
-      arg_ptr_3 = image ? image.pointer : Pointer(Void).null
+      arg_ptr_3 = image ? image.live_pointer : Pointer(Void).null
       arg_3 = pointerof(arg_ptr_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -53652,7 +56592,18 @@ module Godot
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Image)
     end
+    # Nil-safe live accessor for `font_get_texture_image` (returns `nil` when null or freed)
+    def font_get_texture_image?(font_rid : Int64, size : Vector2i, texture_index : Int64) : Image?
+      font_get_texture_image(font_rid, size, texture_index).if_alive
+    end
     def font_set_texture_offsets(font_rid : Int64, size : Vector2i, texture_index : Int64, offset : Godot::PackedInt32Array | ::Array(Int32)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_font_set_texture_offsets
       val_0 = font_rid
       arg_0 = pointerof(val_0).as(Void*)
@@ -53664,8 +56615,9 @@ module Godot
       arg_3 = pba_3
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(30, pba_3)
+      ensure
+        Bridge.free_godot_container(30, pba_3)
+      end
     end
     def font_get_texture_offsets(font_rid : Int64, size : Vector2i, texture_index : Int64) : Godot::PackedInt32Array
       mb = ::Godot::MethodBinds::TextServer.mb_font_get_texture_offsets
@@ -54038,6 +56990,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def font_is_language_supported(font_rid : Int64, language : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_font_is_language_supported
       val_0 = font_rid
       arg_0 = pointerof(val_0).as(Void*)
@@ -54045,14 +57004,22 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     # Predicate alias for `font_is_language_supported`
     def font_is_language_supported?(font_rid : Int64, language : String) : Bool
       font_is_language_supported(font_rid, language)
     end
     def font_set_language_support_override(font_rid : Int64, language : String, supported : Bool) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_font_set_language_support_override
       val_0 = font_rid
       arg_0 = pointerof(val_0).as(Void*)
@@ -54062,10 +57029,18 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def font_get_language_support_override(font_rid : Int64, language : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_font_get_language_support_override
       val_0 = font_rid
       arg_0 = pointerof(val_0).as(Void*)
@@ -54073,14 +57048,22 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     # Predicate alias for `font_get_language_support_override`
     def font_get_language_support_override?(font_rid : Int64, language : String) : Bool
       font_get_language_support_override(font_rid, language)
     end
     def font_remove_language_support_override(font_rid : Int64, language : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_font_remove_language_support_override
       val_0 = font_rid
       arg_0 = pointerof(val_0).as(Void*)
@@ -54088,8 +57071,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def font_get_language_support_overrides(font_rid : Int64) : Godot::PackedStringArray
       mb = ::Godot::MethodBinds::TextServer.mb_font_get_language_support_overrides
@@ -54101,6 +57085,13 @@ module Godot
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
     def font_is_script_supported(font_rid : Int64, script : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_font_is_script_supported
       val_0 = font_rid
       arg_0 = pointerof(val_0).as(Void*)
@@ -54108,14 +57099,22 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     # Predicate alias for `font_is_script_supported`
     def font_is_script_supported?(font_rid : Int64, script : String) : Bool
       font_is_script_supported(font_rid, script)
     end
     def font_set_script_support_override(font_rid : Int64, script : String, supported : Bool) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_font_set_script_support_override
       val_0 = font_rid
       arg_0 = pointerof(val_0).as(Void*)
@@ -54125,10 +57124,18 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def font_get_script_support_override(font_rid : Int64, script : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_font_get_script_support_override
       val_0 = font_rid
       arg_0 = pointerof(val_0).as(Void*)
@@ -54136,14 +57143,22 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     # Predicate alias for `font_get_script_support_override`
     def font_get_script_support_override?(font_rid : Int64, script : String) : Bool
       font_get_script_support_override(font_rid, script)
     end
     def font_remove_script_support_override(font_rid : Int64, script : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_font_remove_script_support_override
       val_0 = font_rid
       arg_0 = pointerof(val_0).as(Void*)
@@ -54151,8 +57166,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def font_get_script_support_overrides(font_rid : Int64) : Godot::PackedStringArray
       mb = ::Godot::MethodBinds::TextServer.mb_font_get_script_support_overrides
@@ -54164,6 +57180,13 @@ module Godot
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
     def font_set_opentype_feature_overrides(font_rid : Int64, overrides : Godot::Dictionary | ::Hash) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_font_set_opentype_feature_overrides
       val_0 = font_rid
       arg_0 = pointerof(val_0).as(Void*)
@@ -54171,8 +57194,9 @@ module Godot
       arg_1 = dict_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(27, dict_1)
+      ensure
+        Bridge.free_godot_container(27, dict_1)
+      end
     end
     def font_get_opentype_feature_overrides(font_rid : Int64) : Godot::Dictionary
       mb = ::Godot::MethodBinds::TextServer.mb_font_get_opentype_feature_overrides
@@ -54283,6 +57307,13 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Direction)
     end
     def shaped_text_set_bidi_override(shaped : Int64, override : Godot::GodotArray | ::Array) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_shaped_text_set_bidi_override
       val_0 = shaped
       arg_0 = pointerof(val_0).as(Void*)
@@ -54290,10 +57321,18 @@ module Godot
       arg_1 = arr_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_1)
+      ensure
+        Bridge.free_godot_container(28, arr_1)
+      end
     end
     def shaped_text_set_custom_punctuation(shaped : Int64, punct : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_shaped_text_set_custom_punctuation
       val_0 = shaped
       arg_0 = pointerof(val_0).as(Void*)
@@ -54301,8 +57340,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def shaped_text_get_custom_punctuation(shaped : Int64) : String
       val_0 = shaped
@@ -54403,6 +57443,13 @@ module Godot
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def shaped_text_add_string(shaped : Int64, text : String, fonts : Enumerable(Godot::RID) | Enumerable(Int64), size : Int64, opentype_features : Godot::Dictionary | ::Hash = Godot::Dictionary.new, language : String = "", meta : Pointer(Void)? = nil) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_shaped_text_add_string
       val_0 = shaped
       arg_0 = pointerof(val_0).as(Void*)
@@ -54420,11 +57467,12 @@ module Godot
       arg_6 = pointerof(val_6).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, arg_6]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
-      Bridge.free_godot_container(28, arr_2)
-      Bridge.free_godot_container(27, dict_4)
-      Bridge.free_string(str_5)
+      ensure
+        Bridge.free_string(str_1)
+        Bridge.free_godot_container(28, arr_2)
+        Bridge.free_godot_container(27, dict_4)
+        Bridge.free_string(str_5)
+      end
     end
     # Predicate alias for `shaped_text_add_string`
     def shaped_text_add_string?(shaped : Int64, text : String, fonts : Enumerable(Godot::RID) | Enumerable(Int64), size : Int64, opentype_features : Godot::Dictionary | ::Hash = Godot::Dictionary.new, language : String = "", meta : Pointer(Void)? = nil) : Bool
@@ -54538,6 +57586,13 @@ module Godot
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
     end
     def shaped_set_span_update_font(shaped : Int64, index : Int64, fonts : Enumerable(Godot::RID) | Enumerable(Int64), size : Int64, opentype_features : Godot::Dictionary | ::Hash = Godot::Dictionary.new) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_shaped_set_span_update_font
       val_0 = shaped
       arg_0 = pointerof(val_0).as(Void*)
@@ -54551,9 +57606,10 @@ module Godot
       arg_4 = dict_4
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_2)
-      Bridge.free_godot_container(27, dict_4)
+      ensure
+        Bridge.free_godot_container(28, arr_2)
+        Bridge.free_godot_container(27, dict_4)
+      end
     end
     def shaped_get_run_count(shaped : Int64) : Int64
       mb = ::Godot::MethodBinds::TextServer.mb_shaped_get_run_count
@@ -54664,6 +57720,13 @@ module Godot
       godot_ptrcall_float(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def shaped_text_tab_align(shaped : Int64, tab_stops : Godot::PackedFloat32Array | ::Array(Float32)) : Float64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0.0_f64
+      elsif @pointer.null?
+        return 0.0_f64
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_shaped_text_tab_align
       val_0 = shaped
       arg_0 = pointerof(val_0).as(Void*)
@@ -54671,8 +57734,9 @@ module Godot
       arg_1 = pba_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_float(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(32, pba_1)
+      ensure
+        Bridge.free_godot_container(32, pba_1)
+      end
     end
     def shaped_text_shape(shaped : Int64) : Bool
       mb = ::Godot::MethodBinds::TextServer.mb_shaped_text_shape
@@ -54740,6 +57804,13 @@ module Godot
       godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Vector2i)
     end
     def shaped_text_get_line_breaks_adv(shaped : Int64, width : Godot::PackedFloat32Array | ::Array(Float32), start : Int64 = 0_i64, once : Bool = true, break_flags : LineBreakFlag | Int = 3) : Godot::PackedInt32Array
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedInt32Array.new
+      elsif @pointer.null?
+        return Godot::PackedInt32Array.new
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_shaped_text_get_line_breaks_adv
       val_0 = shaped
       arg_0 = pointerof(val_0).as(Void*)
@@ -54755,8 +57826,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(30, ret_buf.to_unsafe.as(Void*), Godot::PackedInt32Array, destroy: true)
-    ensure
-      Bridge.free_godot_container(32, pba_1)
+      ensure
+        Bridge.free_godot_container(32, pba_1)
+      end
     end
     def shaped_text_get_line_breaks(shaped : Int64, width : Float64, start : Int64 = 0_i64, break_flags : LineBreakFlag | Int = 3) : Godot::PackedInt32Array
       mb = ::Godot::MethodBinds::TextServer.mb_shaped_text_get_line_breaks
@@ -55092,6 +58164,13 @@ module Godot
       Bridge.free_string(str_0)
     end
     def string_get_word_breaks(string : String, language : String = "", chars_per_line : Int64 = 0_i64) : Godot::PackedInt32Array
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedInt32Array.new
+      elsif @pointer.null?
+        return Godot::PackedInt32Array.new
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_string_get_word_breaks
       str_0 = Bridge.make_string(string)
       arg_0 = str_0
@@ -55103,11 +58182,19 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(30, ret_buf.to_unsafe.as(Void*), Godot::PackedInt32Array, destroy: true)
-    ensure
-      Bridge.free_string(str_0)
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_0)
+        Bridge.free_string(str_1)
+      end
     end
     def string_get_character_breaks(string : String, language : String = "") : Godot::PackedInt32Array
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedInt32Array.new
+      elsif @pointer.null?
+        return Godot::PackedInt32Array.new
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_string_get_character_breaks
       str_0 = Bridge.make_string(string)
       arg_0 = str_0
@@ -55117,11 +58204,19 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(30, ret_buf.to_unsafe.as(Void*), Godot::PackedInt32Array, destroy: true)
-    ensure
-      Bridge.free_string(str_0)
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_0)
+        Bridge.free_string(str_1)
+      end
     end
     def is_confusable(string : String, dict : Godot::PackedStringArray | ::Array(String)) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_is_confusable
       str_0 = Bridge.make_string(string)
       arg_0 = str_0
@@ -55129,18 +58224,27 @@ module Godot
       arg_1 = pba_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
-      Bridge.free_godot_container(34, pba_1)
+      ensure
+        Bridge.free_string(str_0)
+        Bridge.free_godot_container(34, pba_1)
+      end
     end
     def spoof_check(string : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_spoof_check
       str_0 = Bridge.make_string(string)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Predicate alias for `spoof_check`
     def spoof_check?(string : String) : Bool
@@ -55155,13 +58259,21 @@ module Godot
       Bridge.free_string(str_0)
     end
     def is_valid_identifier(string : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_is_valid_identifier
       str_0 = Bridge.make_string(string)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Predicate alias for `is_valid_identifier`
     def is_valid_identifier?(string : String) : Bool
@@ -55220,6 +58332,13 @@ module Godot
       Bridge.free_string(str_1)
     end
     def parse_structured_text(parser_type : StructuredTextParser | Int, args : Godot::GodotArray | ::Array, text : String) : Godot::GodotArray(Godot::Vector3i)
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::GodotArray(Godot::Vector3i).new
+      elsif @pointer.null?
+        return Godot::GodotArray(Godot::Vector3i).new
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServer.mb_parse_structured_text
       val_0 = parser_type.is_a?(Int) ? parser_type.to_i64 : parser_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -55231,9 +58350,10 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Vector3i, destroy: true)
-    ensure
-      Bridge.free_godot_container(28, arr_1)
-      Bridge.free_string(str_2)
+      ensure
+        Bridge.free_godot_container(28, arr_1)
+        Bridge.free_string(str_2)
+      end
     end
   end
   class TextServerExtension < Godot::TextServer
@@ -55333,7 +58453,7 @@ module Godot
     end
     def add_interface(interface : TextServer?) : Void
       mb = ::Godot::MethodBinds::TextServerManager.mb_add_interface
-      arg_ptr_0 = interface ? interface.pointer : Pointer(Void).null
+      arg_ptr_0 = interface ? interface.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -55352,7 +58472,7 @@ module Godot
     end
     def remove_interface(interface : TextServer?) : Void
       mb = ::Godot::MethodBinds::TextServerManager.mb_remove_interface
-      arg_ptr_0 = interface ? interface.pointer : Pointer(Void).null
+      arg_ptr_0 = interface ? interface.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -55372,6 +58492,13 @@ module Godot
     def self.get_interface(idx : Int64) : TextServer
       instance.get_interface(idx)
     end
+    # Nil-safe live accessor for `get_interface` (returns `nil` when null or freed)
+    def get_interface?(idx : Int64) : TextServer?
+      get_interface(idx).if_alive
+    end
+    def self.get_interface?(idx : Int64) : TextServer?
+      instance.get_interface?(idx)
+    end
     def get_interfaces() : Godot::GodotArray(Godot::Dictionary)
       mb = ::Godot::MethodBinds::TextServerManager.mb_get_interfaces
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
@@ -55383,21 +58510,36 @@ module Godot
       instance.get_interfaces()
     end
     def find_interface(name : String) : TextServer
+      if @destroyed
+        _on_dead_engine_access!
+        return TextServer._null_return
+      elsif @pointer.null?
+        return TextServer._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::TextServerManager.mb_find_interface
       str_0 = Bridge.make_string(name)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TextServer)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `find_interface`
     def self.find_interface(name : String) : TextServer
       instance.find_interface(name)
     end
+    # Nil-safe live accessor for `find_interface` (returns `nil` when null or freed)
+    def find_interface?(name : String) : TextServer?
+      find_interface(name).if_alive
+    end
+    def self.find_interface?(name : String) : TextServer?
+      instance.find_interface?(name)
+    end
     def set_primary_interface(index : TextServer?) : Void
       mb = ::Godot::MethodBinds::TextServerManager.mb_set_primary_interface
-      arg_ptr_0 = index ? index.pointer : Pointer(Void).null
+      arg_ptr_0 = index ? index.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -55413,6 +58555,20 @@ module Godot
     # Class-level singleton delegator for `get_primary_interface`
     def self.get_primary_interface() : TextServer
       instance.get_primary_interface()
+    end
+    # Nil-safe live accessor for `get_primary_interface` (returns `nil` when null or freed)
+    def get_primary_interface?() : TextServer?
+      get_primary_interface().if_alive
+    end
+    def self.get_primary_interface?() : TextServer?
+      instance.get_primary_interface?()
+    end
+    # Nil-safe shorthand accessor for `get_primary_interface?`
+    def primary_interface? : TextServer?
+      get_primary_interface?
+    end
+    def self.primary_interface? : TextServer?
+      instance.primary_interface?
     end
     godot_signal interface_added, String
     godot_signal interface_removed, String
@@ -55437,6 +58593,10 @@ module Godot
     def create_placeholder() : Resource
       mb = ::Godot::MethodBinds::Texture2DArray.mb_create_placeholder
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Resource)
+    end
+    # Nil-safe live accessor for `create_placeholder` (returns `nil` when null or freed)
+    def create_placeholder?() : Resource?
+      create_placeholder().if_alive
     end
   end
   module MethodBinds
@@ -55781,42 +58941,42 @@ module Godot
     end
     def set_texture_normal(texture : Texture2D?) : Void
       mb = ::Godot::MethodBinds::TextureButton.mb_set_texture_normal
-      arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_0 = texture ? texture.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_texture_pressed(texture : Texture2D?) : Void
       mb = ::Godot::MethodBinds::TextureButton.mb_set_texture_pressed
-      arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_0 = texture ? texture.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_texture_hover(texture : Texture2D?) : Void
       mb = ::Godot::MethodBinds::TextureButton.mb_set_texture_hover
-      arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_0 = texture ? texture.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_texture_disabled(texture : Texture2D?) : Void
       mb = ::Godot::MethodBinds::TextureButton.mb_set_texture_disabled
-      arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_0 = texture ? texture.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_texture_focused(texture : Texture2D?) : Void
       mb = ::Godot::MethodBinds::TextureButton.mb_set_texture_focused
-      arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_0 = texture ? texture.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_click_mask(mask : BitMap?) : Void
       mb = ::Godot::MethodBinds::TextureButton.mb_set_click_mask
-      arg_ptr_0 = mask ? mask.pointer : Pointer(Void).null
+      arg_ptr_0 = mask ? mask.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -55877,25 +59037,73 @@ module Godot
       mb = ::Godot::MethodBinds::TextureButton.mb_get_texture_normal
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
     end
+    # Nil-safe live accessor for `get_texture_normal` (returns `nil` when null or freed)
+    def get_texture_normal?() : Texture2D?
+      get_texture_normal().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_texture_normal?`
+    def texture_normal? : Texture2D?
+      get_texture_normal?
+    end
     def get_texture_pressed() : Texture2D
       mb = ::Godot::MethodBinds::TextureButton.mb_get_texture_pressed
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
+    end
+    # Nil-safe live accessor for `get_texture_pressed` (returns `nil` when null or freed)
+    def get_texture_pressed?() : Texture2D?
+      get_texture_pressed().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_texture_pressed?`
+    def texture_pressed? : Texture2D?
+      get_texture_pressed?
     end
     def get_texture_hover() : Texture2D
       mb = ::Godot::MethodBinds::TextureButton.mb_get_texture_hover
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
     end
+    # Nil-safe live accessor for `get_texture_hover` (returns `nil` when null or freed)
+    def get_texture_hover?() : Texture2D?
+      get_texture_hover().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_texture_hover?`
+    def texture_hover? : Texture2D?
+      get_texture_hover?
+    end
     def get_texture_disabled() : Texture2D
       mb = ::Godot::MethodBinds::TextureButton.mb_get_texture_disabled
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
+    end
+    # Nil-safe live accessor for `get_texture_disabled` (returns `nil` when null or freed)
+    def get_texture_disabled?() : Texture2D?
+      get_texture_disabled().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_texture_disabled?`
+    def texture_disabled? : Texture2D?
+      get_texture_disabled?
     end
     def get_texture_focused() : Texture2D
       mb = ::Godot::MethodBinds::TextureButton.mb_get_texture_focused
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
     end
+    # Nil-safe live accessor for `get_texture_focused` (returns `nil` when null or freed)
+    def get_texture_focused?() : Texture2D?
+      get_texture_focused().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_texture_focused?`
+    def texture_focused? : Texture2D?
+      get_texture_focused?
+    end
     def get_click_mask() : BitMap
       mb = ::Godot::MethodBinds::TextureButton.mb_get_click_mask
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, BitMap)
+    end
+    # Nil-safe live accessor for `get_click_mask` (returns `nil` when null or freed)
+    def get_click_mask?() : BitMap?
+      get_click_mask().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_click_mask?`
+    def click_mask? : BitMap?
+      get_click_mask?
     end
     def get_ignore_texture_size() : Bool
       mb = ::Godot::MethodBinds::TextureButton.mb_get_ignore_texture_size
@@ -55952,6 +59160,10 @@ module Godot
     # Property `texture_click_mask` getter
     def texture_click_mask
       get_click_mask
+    end
+    # Nil-safe property `texture_click_mask` accessor (returns `nil` when null or freed)
+    def texture_click_mask? : BitMap?
+      texture_click_mask.if_alive
     end
     # Property `texture_click_mask` setter
     def texture_click_mask=(val)
@@ -56264,7 +59476,7 @@ module Godot
     end
     def set_under_texture(tex : Texture2D?) : Void
       mb = ::Godot::MethodBinds::TextureProgressBar.mb_set_under_texture
-      arg_ptr_0 = tex ? tex.pointer : Pointer(Void).null
+      arg_ptr_0 = tex ? tex.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -56273,9 +59485,17 @@ module Godot
       mb = ::Godot::MethodBinds::TextureProgressBar.mb_get_under_texture
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
     end
+    # Nil-safe live accessor for `get_under_texture` (returns `nil` when null or freed)
+    def get_under_texture?() : Texture2D?
+      get_under_texture().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_under_texture?`
+    def under_texture? : Texture2D?
+      get_under_texture?
+    end
     def set_progress_texture(tex : Texture2D?) : Void
       mb = ::Godot::MethodBinds::TextureProgressBar.mb_set_progress_texture
-      arg_ptr_0 = tex ? tex.pointer : Pointer(Void).null
+      arg_ptr_0 = tex ? tex.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -56284,9 +59504,17 @@ module Godot
       mb = ::Godot::MethodBinds::TextureProgressBar.mb_get_progress_texture
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
     end
+    # Nil-safe live accessor for `get_progress_texture` (returns `nil` when null or freed)
+    def get_progress_texture?() : Texture2D?
+      get_progress_texture().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_progress_texture?`
+    def progress_texture? : Texture2D?
+      get_progress_texture?
+    end
     def set_over_texture(tex : Texture2D?) : Void
       mb = ::Godot::MethodBinds::TextureProgressBar.mb_set_over_texture
-      arg_ptr_0 = tex ? tex.pointer : Pointer(Void).null
+      arg_ptr_0 = tex ? tex.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -56294,6 +59522,14 @@ module Godot
     def get_over_texture() : Texture2D
       mb = ::Godot::MethodBinds::TextureProgressBar.mb_get_over_texture
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
+    end
+    # Nil-safe live accessor for `get_over_texture` (returns `nil` when null or freed)
+    def get_over_texture?() : Texture2D?
+      get_over_texture().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_over_texture?`
+    def over_texture? : Texture2D?
+      get_over_texture?
     end
     def set_fill_mode(mode : Int64) : Void
       mb = ::Godot::MethodBinds::TextureProgressBar.mb_set_fill_mode
@@ -56493,6 +59729,10 @@ module Godot
     def texture_under
       get_under_texture
     end
+    # Nil-safe property `texture_under` accessor (returns `nil` when null or freed)
+    def texture_under? : Texture2D?
+      texture_under.if_alive
+    end
     # Property `texture_under` setter
     def texture_under=(val)
       set_under_texture(val)
@@ -56501,6 +59741,10 @@ module Godot
     def texture_over
       get_over_texture
     end
+    # Nil-safe property `texture_over` accessor (returns `nil` when null or freed)
+    def texture_over? : Texture2D?
+      texture_over.if_alive
+    end
     # Property `texture_over` setter
     def texture_over=(val)
       set_over_texture(val)
@@ -56508,6 +59752,10 @@ module Godot
     # Property `texture_progress` getter
     def texture_progress
       get_progress_texture
+    end
+    # Nil-safe property `texture_progress` accessor (returns `nil` when null or freed)
+    def texture_progress? : Texture2D?
+      texture_progress.if_alive
     end
     # Property `texture_progress` setter
     def texture_progress=(val)
@@ -56663,7 +59911,7 @@ module Godot
     end
     def set_texture(texture : Texture2D?) : Void
       mb = ::Godot::MethodBinds::TextureRect.mb_set_texture
-      arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_0 = texture ? texture.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -56671,6 +59919,14 @@ module Godot
     def get_texture() : Texture2D
       mb = ::Godot::MethodBinds::TextureRect.mb_get_texture
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
+    end
+    # Nil-safe live accessor for `get_texture` (returns `nil` when null or freed)
+    def get_texture?() : Texture2D?
+      get_texture().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_texture?`
+    def texture? : Texture2D?
+      get_texture?
     end
     def set_expand_mode(expand_mode : ExpandMode | Int) : Void
       mb = ::Godot::MethodBinds::TextureRect.mb_set_expand_mode
@@ -57679,20 +60935,35 @@ module Godot
       DataTypeMax = 7_i64
     end
     def set_icon(name : String, theme_type : String, texture : Texture2D?) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_set_icon
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
       sn_1 = Bridge.make_string_name(theme_type)
       arg_1 = sn_1
-      arg_ptr_2 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_2 = texture ? texture.live_pointer : Pointer(Void).null
       arg_2 = pointerof(arg_ptr_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_icon(name : String, theme_type : String) : Texture2D
+      if @destroyed
+        _on_dead_engine_access!
+        return Texture2D._null_return
+      elsif @pointer.null?
+        return Texture2D._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_icon
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -57700,11 +60971,23 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Texture2D)
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
+    end
+    # Nil-safe live accessor for `get_icon` (returns `nil` when null or freed)
+    def get_icon?(name : String, theme_type : String) : Texture2D?
+      get_icon(name, theme_type).if_alive
     end
     def has_icon(name : String, theme_type : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_has_icon
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -57712,15 +60995,23 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Predicate alias for `has_icon`
     def has_icon?(name : String, theme_type : String) : Bool
       has_icon(name, theme_type)
     end
     def rename_icon(old_name : String, name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_rename_icon
       sn_0 = Bridge.make_string_name(old_name)
       arg_0 = sn_0
@@ -57730,12 +61021,20 @@ module Godot
       arg_2 = sn_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
-      Bridge.free_string_name(sn_2)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+        Bridge.free_string_name(sn_2)
+      end
     end
     def clear_icon(name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_clear_icon
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -57743,11 +61042,19 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_icon_list(theme_type : String) : Godot::PackedStringArray
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedStringArray.new
+      elsif @pointer.null?
+        return Godot::PackedStringArray.new
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_icon_list
       str_0 = Bridge.make_string(theme_type)
       arg_0 = str_0
@@ -57755,8 +61062,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_icon_type_list() : Godot::PackedStringArray
       mb = ::Godot::MethodBinds::Theme.mb_get_icon_type_list
@@ -57765,20 +61073,35 @@ module Godot
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
     def set_stylebox(name : String, theme_type : String, texture : StyleBox?) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_set_stylebox
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
       sn_1 = Bridge.make_string_name(theme_type)
       arg_1 = sn_1
-      arg_ptr_2 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_2 = texture ? texture.live_pointer : Pointer(Void).null
       arg_2 = pointerof(arg_ptr_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_stylebox(name : String, theme_type : String) : StyleBox
+      if @destroyed
+        _on_dead_engine_access!
+        return StyleBox._null_return
+      elsif @pointer.null?
+        return StyleBox._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_stylebox
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -57786,11 +61109,23 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), StyleBox)
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
+    end
+    # Nil-safe live accessor for `get_stylebox` (returns `nil` when null or freed)
+    def get_stylebox?(name : String, theme_type : String) : StyleBox?
+      get_stylebox(name, theme_type).if_alive
     end
     def has_stylebox(name : String, theme_type : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_has_stylebox
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -57798,15 +61133,23 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Predicate alias for `has_stylebox`
     def has_stylebox?(name : String, theme_type : String) : Bool
       has_stylebox(name, theme_type)
     end
     def rename_stylebox(old_name : String, name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_rename_stylebox
       sn_0 = Bridge.make_string_name(old_name)
       arg_0 = sn_0
@@ -57816,12 +61159,20 @@ module Godot
       arg_2 = sn_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
-      Bridge.free_string_name(sn_2)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+        Bridge.free_string_name(sn_2)
+      end
     end
     def clear_stylebox(name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_clear_stylebox
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -57829,11 +61180,19 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_stylebox_list(theme_type : String) : Godot::PackedStringArray
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedStringArray.new
+      elsif @pointer.null?
+        return Godot::PackedStringArray.new
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_stylebox_list
       str_0 = Bridge.make_string(theme_type)
       arg_0 = str_0
@@ -57841,8 +61200,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_stylebox_type_list() : Godot::PackedStringArray
       mb = ::Godot::MethodBinds::Theme.mb_get_stylebox_type_list
@@ -57851,20 +61211,35 @@ module Godot
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
     def set_font(name : String, theme_type : String, font : Font?) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_set_font
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
       sn_1 = Bridge.make_string_name(theme_type)
       arg_1 = sn_1
-      arg_ptr_2 = font ? font.pointer : Pointer(Void).null
+      arg_ptr_2 = font ? font.live_pointer : Pointer(Void).null
       arg_2 = pointerof(arg_ptr_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_font(name : String, theme_type : String) : Font
+      if @destroyed
+        _on_dead_engine_access!
+        return Font._null_return
+      elsif @pointer.null?
+        return Font._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_font
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -57872,11 +61247,23 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Font)
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
+    end
+    # Nil-safe live accessor for `get_font` (returns `nil` when null or freed)
+    def get_font?(name : String, theme_type : String) : Font?
+      get_font(name, theme_type).if_alive
     end
     def has_font(name : String, theme_type : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_has_font
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -57884,15 +61271,23 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Predicate alias for `has_font`
     def has_font?(name : String, theme_type : String) : Bool
       has_font(name, theme_type)
     end
     def rename_font(old_name : String, name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_rename_font
       sn_0 = Bridge.make_string_name(old_name)
       arg_0 = sn_0
@@ -57902,12 +61297,20 @@ module Godot
       arg_2 = sn_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
-      Bridge.free_string_name(sn_2)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+        Bridge.free_string_name(sn_2)
+      end
     end
     def clear_font(name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_clear_font
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -57915,11 +61318,19 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_font_list(theme_type : String) : Godot::PackedStringArray
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedStringArray.new
+      elsif @pointer.null?
+        return Godot::PackedStringArray.new
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_font_list
       str_0 = Bridge.make_string(theme_type)
       arg_0 = str_0
@@ -57927,8 +61338,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_font_type_list() : Godot::PackedStringArray
       mb = ::Godot::MethodBinds::Theme.mb_get_font_type_list
@@ -57937,6 +61349,13 @@ module Godot
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
     def set_font_size(name : String, theme_type : String, font_size : Int64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_set_font_size
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -57946,11 +61365,19 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_font_size(name : String, theme_type : String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_font_size
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -57958,11 +61385,19 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def has_font_size(name : String, theme_type : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_has_font_size
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -57970,15 +61405,23 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Predicate alias for `has_font_size`
     def has_font_size?(name : String, theme_type : String) : Bool
       has_font_size(name, theme_type)
     end
     def rename_font_size(old_name : String, name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_rename_font_size
       sn_0 = Bridge.make_string_name(old_name)
       arg_0 = sn_0
@@ -57988,12 +61431,20 @@ module Godot
       arg_2 = sn_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
-      Bridge.free_string_name(sn_2)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+        Bridge.free_string_name(sn_2)
+      end
     end
     def clear_font_size(name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_clear_font_size
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -58001,11 +61452,19 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_font_size_list(theme_type : String) : Godot::PackedStringArray
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedStringArray.new
+      elsif @pointer.null?
+        return Godot::PackedStringArray.new
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_font_size_list
       str_0 = Bridge.make_string(theme_type)
       arg_0 = str_0
@@ -58013,8 +61472,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_font_size_type_list() : Godot::PackedStringArray
       mb = ::Godot::MethodBinds::Theme.mb_get_font_size_type_list
@@ -58023,6 +61483,13 @@ module Godot
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
     def set_color(name : String, theme_type : String, color : Color) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_set_color
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -58032,11 +61499,19 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_color(name : String, theme_type : String) : Color
+      if @destroyed
+        _on_dead_engine_access!
+        return Color.new
+      elsif @pointer.null?
+        return Color.new
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_color
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -58044,11 +61519,19 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Color)
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def has_color(name : String, theme_type : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_has_color
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -58056,15 +61539,23 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Predicate alias for `has_color`
     def has_color?(name : String, theme_type : String) : Bool
       has_color(name, theme_type)
     end
     def rename_color(old_name : String, name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_rename_color
       sn_0 = Bridge.make_string_name(old_name)
       arg_0 = sn_0
@@ -58074,12 +61565,20 @@ module Godot
       arg_2 = sn_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
-      Bridge.free_string_name(sn_2)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+        Bridge.free_string_name(sn_2)
+      end
     end
     def clear_color(name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_clear_color
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -58087,11 +61586,19 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_color_list(theme_type : String) : Godot::PackedStringArray
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedStringArray.new
+      elsif @pointer.null?
+        return Godot::PackedStringArray.new
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_color_list
       str_0 = Bridge.make_string(theme_type)
       arg_0 = str_0
@@ -58099,8 +61606,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_color_type_list() : Godot::PackedStringArray
       mb = ::Godot::MethodBinds::Theme.mb_get_color_type_list
@@ -58109,6 +61617,13 @@ module Godot
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
     def set_constant(name : String, theme_type : String, constant : Int64) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_set_constant
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -58118,11 +61633,19 @@ module Godot
       arg_2 = pointerof(val_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_constant(name : String, theme_type : String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_constant
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -58130,11 +61653,19 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def has_constant(name : String, theme_type : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_has_constant
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -58142,15 +61673,23 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Predicate alias for `has_constant`
     def has_constant?(name : String, theme_type : String) : Bool
       has_constant(name, theme_type)
     end
     def rename_constant(old_name : String, name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_rename_constant
       sn_0 = Bridge.make_string_name(old_name)
       arg_0 = sn_0
@@ -58160,12 +61699,20 @@ module Godot
       arg_2 = sn_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
-      Bridge.free_string_name(sn_2)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+        Bridge.free_string_name(sn_2)
+      end
     end
     def clear_constant(name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_clear_constant
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -58173,11 +61720,19 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_constant_list(theme_type : String) : Godot::PackedStringArray
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedStringArray.new
+      elsif @pointer.null?
+        return Godot::PackedStringArray.new
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_constant_list
       str_0 = Bridge.make_string(theme_type)
       arg_0 = str_0
@@ -58185,8 +61740,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_constant_type_list() : Godot::PackedStringArray
       mb = ::Godot::MethodBinds::Theme.mb_get_constant_type_list
@@ -58195,20 +61751,35 @@ module Godot
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
     def set_sound(name : String, theme_type : String, sound : AudioStream?) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_set_sound
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
       sn_1 = Bridge.make_string_name(theme_type)
       arg_1 = sn_1
-      arg_ptr_2 = sound ? sound.pointer : Pointer(Void).null
+      arg_ptr_2 = sound ? sound.live_pointer : Pointer(Void).null
       arg_2 = pointerof(arg_ptr_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_sound(name : String, theme_type : String) : AudioStream
+      if @destroyed
+        _on_dead_engine_access!
+        return AudioStream._null_return
+      elsif @pointer.null?
+        return AudioStream._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_sound
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -58216,11 +61787,23 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), AudioStream)
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
+    end
+    # Nil-safe live accessor for `get_sound` (returns `nil` when null or freed)
+    def get_sound?(name : String, theme_type : String) : AudioStream?
+      get_sound(name, theme_type).if_alive
     end
     def has_sound(name : String, theme_type : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_has_sound
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -58228,15 +61811,23 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Predicate alias for `has_sound`
     def has_sound?(name : String, theme_type : String) : Bool
       has_sound(name, theme_type)
     end
     def rename_sound(old_name : String, name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_rename_sound
       sn_0 = Bridge.make_string_name(old_name)
       arg_0 = sn_0
@@ -58246,12 +61837,20 @@ module Godot
       arg_2 = sn_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
-      Bridge.free_string_name(sn_2)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+        Bridge.free_string_name(sn_2)
+      end
     end
     def clear_sound(name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_clear_sound
       sn_0 = Bridge.make_string_name(name)
       arg_0 = sn_0
@@ -58259,11 +61858,19 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_sound_list(theme_type : String) : Godot::PackedStringArray
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedStringArray.new
+      elsif @pointer.null?
+        return Godot::PackedStringArray.new
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_sound_list
       str_0 = Bridge.make_string(theme_type)
       arg_0 = str_0
@@ -58271,8 +61878,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_sound_type_list() : Godot::PackedStringArray
       mb = ::Godot::MethodBinds::Theme.mb_get_sound_type_list
@@ -58301,7 +61909,7 @@ module Godot
     end
     def set_default_font(font : Font?) : Void
       mb = ::Godot::MethodBinds::Theme.mb_set_default_font
-      arg_ptr_0 = font ? font.pointer : Pointer(Void).null
+      arg_ptr_0 = font ? font.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -58309,6 +61917,14 @@ module Godot
     def get_default_font() : Font
       mb = ::Godot::MethodBinds::Theme.mb_get_default_font
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Font)
+    end
+    # Nil-safe live accessor for `get_default_font` (returns `nil` when null or freed)
+    def get_default_font?() : Font?
+      get_default_font().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_default_font?`
+    def default_font? : Font?
+      get_default_font?
     end
     def has_default_font() : Bool
       mb = ::Godot::MethodBinds::Theme.mb_has_default_font
@@ -58338,6 +61954,13 @@ module Godot
       has_default_font_size()
     end
     def set_theme_item(data_type : DataType | Int, name : String, theme_type : String, value : Pointer(Void)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_set_theme_item
       val_0 = data_type.is_a?(Int) ? data_type.to_i64 : data_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -58349,11 +61972,19 @@ module Godot
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
-      Bridge.free_string_name(sn_2)
+      ensure
+        Bridge.free_string_name(sn_1)
+        Bridge.free_string_name(sn_2)
+      end
     end
     def get_theme_item(data_type : DataType | Int, name : String, theme_type : String) : Pointer(Void)
+      if @destroyed
+        _on_dead_engine_access!
+        return Pointer(Void).null
+      elsif @pointer.null?
+        return Pointer(Void).null
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_theme_item
       val_0 = data_type.is_a?(Int) ? data_type.to_i64 : data_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -58365,11 +61996,19 @@ module Godot
       ret_var = StaticArray(UInt8, 24).new(0_u8)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
-    ensure
-      Bridge.free_string_name(sn_1)
-      Bridge.free_string_name(sn_2)
+      ensure
+        Bridge.free_string_name(sn_1)
+        Bridge.free_string_name(sn_2)
+      end
     end
     def has_theme_item(data_type : DataType | Int, name : String, theme_type : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_has_theme_item
       val_0 = data_type.is_a?(Int) ? data_type.to_i64 : data_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -58379,15 +62018,23 @@ module Godot
       arg_2 = sn_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
-      Bridge.free_string_name(sn_2)
+      ensure
+        Bridge.free_string_name(sn_1)
+        Bridge.free_string_name(sn_2)
+      end
     end
     # Predicate alias for `has_theme_item`
     def has_theme_item?(data_type : DataType | Int, name : String, theme_type : String) : Bool
       has_theme_item(data_type, name, theme_type)
     end
     def rename_theme_item(data_type : DataType | Int, old_name : String, name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_rename_theme_item
       val_0 = data_type.is_a?(Int) ? data_type.to_i64 : data_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -58399,12 +62046,20 @@ module Godot
       arg_3 = sn_3
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
-      Bridge.free_string_name(sn_2)
-      Bridge.free_string_name(sn_3)
+      ensure
+        Bridge.free_string_name(sn_1)
+        Bridge.free_string_name(sn_2)
+        Bridge.free_string_name(sn_3)
+      end
     end
     def clear_theme_item(data_type : DataType | Int, name : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_clear_theme_item
       val_0 = data_type.is_a?(Int) ? data_type.to_i64 : data_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -58414,11 +62069,19 @@ module Godot
       arg_2 = sn_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_1)
-      Bridge.free_string_name(sn_2)
+      ensure
+        Bridge.free_string_name(sn_1)
+        Bridge.free_string_name(sn_2)
+      end
     end
     def get_theme_item_list(data_type : DataType | Int, theme_type : String) : Godot::PackedStringArray
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedStringArray.new
+      elsif @pointer.null?
+        return Godot::PackedStringArray.new
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_theme_item_list
       val_0 = data_type.is_a?(Int) ? data_type.to_i64 : data_type.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -58428,8 +62091,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_theme_item_type_list(data_type : DataType | Int) : Godot::PackedStringArray
       mb = ::Godot::MethodBinds::Theme.mb_get_theme_item_type_list
@@ -58441,6 +62105,13 @@ module Godot
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
     end
     def set_type_variation(theme_type : String, base_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_set_type_variation
       sn_0 = Bridge.make_string_name(theme_type)
       arg_0 = sn_0
@@ -58448,11 +62119,19 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def is_type_variation(theme_type : String, base_type : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_is_type_variation
       sn_0 = Bridge.make_string_name(theme_type)
       arg_0 = sn_0
@@ -58460,9 +62139,10 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     # Predicate alias for `is_type_variation`
     def is_type_variation?(theme_type : String, base_type : String) : Bool
@@ -58473,13 +62153,21 @@ module Godot
       is_type_variation(theme_type, base_type)
     end
     def clear_type_variation(theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_clear_type_variation
       sn_0 = Bridge.make_string_name(theme_type)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def get_type_variation_base(theme_type : String) : String
       sn_0 = Bridge.make_string_name(theme_type)
@@ -58490,6 +62178,13 @@ module Godot
       Bridge.free_string_name(sn_0)
     end
     def get_type_variation_list(base_type : String) : Godot::PackedStringArray
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::PackedStringArray.new
+      elsif @pointer.null?
+        return Godot::PackedStringArray.new
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_get_type_variation_list
       sn_0 = Bridge.make_string_name(base_type)
       arg_0 = sn_0
@@ -58497,28 +62192,52 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_packed_array(34, ret_buf.to_unsafe.as(Void*), Godot::PackedStringArray, destroy: true)
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def add_type(theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_add_type
       sn_0 = Bridge.make_string_name(theme_type)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def remove_type(theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_remove_type
       sn_0 = Bridge.make_string_name(theme_type)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     def rename_type(old_theme_type : String, theme_type : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Theme.mb_rename_type
       sn_0 = Bridge.make_string_name(old_theme_type)
       arg_0 = sn_0
@@ -58526,9 +62245,10 @@ module Godot
       arg_1 = sn_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
-      Bridge.free_string_name(sn_1)
+      ensure
+        Bridge.free_string_name(sn_0)
+        Bridge.free_string_name(sn_1)
+      end
     end
     def get_type_list() : Godot::PackedStringArray
       mb = ::Godot::MethodBinds::Theme.mb_get_type_list
@@ -58538,7 +62258,7 @@ module Godot
     end
     def merge_with(other : Theme?) : Void
       mb = ::Godot::MethodBinds::Theme.mb_merge_with
-      arg_ptr_0 = other ? other.pointer : Pointer(Void).null
+      arg_ptr_0 = other ? other.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -58714,6 +62434,20 @@ module Godot
     def self.get_default_theme() : Theme
       instance.get_default_theme()
     end
+    # Nil-safe live accessor for `get_default_theme` (returns `nil` when null or freed)
+    def get_default_theme?() : Theme?
+      get_default_theme().if_alive
+    end
+    def self.get_default_theme?() : Theme?
+      instance.get_default_theme?()
+    end
+    # Nil-safe shorthand accessor for `get_default_theme?`
+    def default_theme? : Theme?
+      get_default_theme?
+    end
+    def self.default_theme? : Theme?
+      instance.default_theme?
+    end
     def get_project_theme() : Theme
       mb = ::Godot::MethodBinds::ThemeDB.mb_get_project_theme
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Theme)
@@ -58721,6 +62455,20 @@ module Godot
     # Class-level singleton delegator for `get_project_theme`
     def self.get_project_theme() : Theme
       instance.get_project_theme()
+    end
+    # Nil-safe live accessor for `get_project_theme` (returns `nil` when null or freed)
+    def get_project_theme?() : Theme?
+      get_project_theme().if_alive
+    end
+    def self.get_project_theme?() : Theme?
+      instance.get_project_theme?()
+    end
+    # Nil-safe shorthand accessor for `get_project_theme?`
+    def project_theme? : Theme?
+      get_project_theme?
+    end
+    def self.project_theme? : Theme?
+      instance.project_theme?
     end
     def set_fallback_base_scale(base_scale : Float64) : Void
       mb = ::Godot::MethodBinds::ThemeDB.mb_set_fallback_base_scale
@@ -58743,7 +62491,7 @@ module Godot
     end
     def set_fallback_font(font : Font?) : Void
       mb = ::Godot::MethodBinds::ThemeDB.mb_set_fallback_font
-      arg_ptr_0 = font ? font.pointer : Pointer(Void).null
+      arg_ptr_0 = font ? font.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -58759,6 +62507,20 @@ module Godot
     # Class-level singleton delegator for `get_fallback_font`
     def self.get_fallback_font() : Font
       instance.get_fallback_font()
+    end
+    # Nil-safe live accessor for `get_fallback_font` (returns `nil` when null or freed)
+    def get_fallback_font?() : Font?
+      get_fallback_font().if_alive
+    end
+    def self.get_fallback_font?() : Font?
+      instance.get_fallback_font?()
+    end
+    # Nil-safe shorthand accessor for `get_fallback_font?`
+    def fallback_font? : Font?
+      get_fallback_font?
+    end
+    def self.fallback_font? : Font?
+      instance.fallback_font?
     end
     def set_fallback_font_size(font_size : Int64) : Void
       mb = ::Godot::MethodBinds::ThemeDB.mb_set_fallback_font_size
@@ -58781,7 +62543,7 @@ module Godot
     end
     def set_fallback_icon(icon : Texture2D?) : Void
       mb = ::Godot::MethodBinds::ThemeDB.mb_set_fallback_icon
-      arg_ptr_0 = icon ? icon.pointer : Pointer(Void).null
+      arg_ptr_0 = icon ? icon.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -58798,9 +62560,23 @@ module Godot
     def self.get_fallback_icon() : Texture2D
       instance.get_fallback_icon()
     end
+    # Nil-safe live accessor for `get_fallback_icon` (returns `nil` when null or freed)
+    def get_fallback_icon?() : Texture2D?
+      get_fallback_icon().if_alive
+    end
+    def self.get_fallback_icon?() : Texture2D?
+      instance.get_fallback_icon?()
+    end
+    # Nil-safe shorthand accessor for `get_fallback_icon?`
+    def fallback_icon? : Texture2D?
+      get_fallback_icon?
+    end
+    def self.fallback_icon? : Texture2D?
+      instance.fallback_icon?
+    end
     def set_fallback_stylebox(stylebox : StyleBox?) : Void
       mb = ::Godot::MethodBinds::ThemeDB.mb_set_fallback_stylebox
-      arg_ptr_0 = stylebox ? stylebox.pointer : Pointer(Void).null
+      arg_ptr_0 = stylebox ? stylebox.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -58817,9 +62593,23 @@ module Godot
     def self.get_fallback_stylebox() : StyleBox
       instance.get_fallback_stylebox()
     end
+    # Nil-safe live accessor for `get_fallback_stylebox` (returns `nil` when null or freed)
+    def get_fallback_stylebox?() : StyleBox?
+      get_fallback_stylebox().if_alive
+    end
+    def self.get_fallback_stylebox?() : StyleBox?
+      instance.get_fallback_stylebox?()
+    end
+    # Nil-safe shorthand accessor for `get_fallback_stylebox?`
+    def fallback_stylebox? : StyleBox?
+      get_fallback_stylebox?
+    end
+    def self.fallback_stylebox? : StyleBox?
+      instance.fallback_stylebox?
+    end
     def set_fallback_sound(audio : AudioStream?) : Void
       mb = ::Godot::MethodBinds::ThemeDB.mb_set_fallback_sound
-      arg_ptr_0 = audio ? audio.pointer : Pointer(Void).null
+      arg_ptr_0 = audio ? audio.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -58835,6 +62625,20 @@ module Godot
     # Class-level singleton delegator for `get_fallback_sound`
     def self.get_fallback_sound() : AudioStream
       instance.get_fallback_sound()
+    end
+    # Nil-safe live accessor for `get_fallback_sound` (returns `nil` when null or freed)
+    def get_fallback_sound?() : AudioStream?
+      get_fallback_sound().if_alive
+    end
+    def self.get_fallback_sound?() : AudioStream?
+      instance.get_fallback_sound?()
+    end
+    # Nil-safe shorthand accessor for `get_fallback_sound?`
+    def fallback_sound? : AudioStream?
+      get_fallback_sound?
+    end
+    def self.fallback_sound? : AudioStream?
+      instance.fallback_sound?
     end
     # Property `fallback_base_scale` getter
     def fallback_base_scale
@@ -59617,7 +63421,7 @@ module Godot
     end
     def set_material(material : Material?) : Void
       mb = ::Godot::MethodBinds::TileData.mb_set_material
-      arg_ptr_0 = material ? material.pointer : Pointer(Void).null
+      arg_ptr_0 = material ? material.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -59625,6 +63429,14 @@ module Godot
     def get_material() : Material
       mb = ::Godot::MethodBinds::TileData.mb_get_material
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Material)
+    end
+    # Nil-safe live accessor for `get_material` (returns `nil` when null or freed)
+    def get_material?() : Material?
+      get_material().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_material?`
+    def material? : Material?
+      get_material?
     end
     def set_texture_origin(texture_origin : Vector2i) : Void
       mb = ::Godot::MethodBinds::TileData.mb_set_texture_origin
@@ -59708,7 +63520,7 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = polygon_index.to_i64
       arg_1 = pointerof(val_1).as(Void*)
-      arg_ptr_2 = polygon ? polygon.pointer : Pointer(Void).null
+      arg_ptr_2 = polygon ? polygon.live_pointer : Pointer(Void).null
       arg_2 = pointerof(arg_ptr_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -59728,11 +63540,15 @@ module Godot
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), OccluderPolygon2D)
     end
+    # Nil-safe live accessor for `get_occluder_polygon` (returns `nil` when null or freed)
+    def get_occluder_polygon?(layer_id : Int64, polygon_index : Int64, flip_h : Bool = false, flip_v : Bool = false, transpose : Bool = false) : OccluderPolygon2D?
+      get_occluder_polygon(layer_id, polygon_index, flip_h, flip_v, transpose).if_alive
+    end
     def set_occluder(layer_id : Int64, occluder_polygon : OccluderPolygon2D?) : Void
       mb = ::Godot::MethodBinds::TileData.mb_set_occluder
       val_0 = layer_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = occluder_polygon ? occluder_polygon.pointer : Pointer(Void).null
+      arg_ptr_1 = occluder_polygon ? occluder_polygon.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -59749,6 +63565,10 @@ module Godot
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), OccluderPolygon2D)
+    end
+    # Nil-safe live accessor for `get_occluder` (returns `nil` when null or freed)
+    def get_occluder?(layer_id : Int64, flip_h : Bool = false, flip_v : Bool = false, transpose : Bool = false) : OccluderPolygon2D?
+      get_occluder(layer_id, flip_h, flip_v, transpose).if_alive
     end
     def set_constant_linear_velocity(layer_id : Int64, velocity : Vector2) : Void
       mb = ::Godot::MethodBinds::TileData.mb_set_constant_linear_velocity
@@ -59815,6 +63635,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_collision_polygon_points(layer_id : Int64, polygon_index : Int64, polygon : Godot::PackedVector2Array | ::Array(Godot::Vector2)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TileData.mb_set_collision_polygon_points
       val_0 = layer_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -59824,8 +63651,9 @@ module Godot
       arg_2 = pba_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(35, pba_2)
+      ensure
+        Bridge.free_godot_container(35, pba_2)
+      end
     end
     def get_collision_polygon_points(layer_id : Int64, polygon_index : Int64) : Godot::PackedVector2Array
       mb = ::Godot::MethodBinds::TileData.mb_get_collision_polygon_points
@@ -59943,7 +63771,7 @@ module Godot
       mb = ::Godot::MethodBinds::TileData.mb_set_navigation_polygon
       val_0 = layer_id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = navigation_polygon ? navigation_polygon.pointer : Pointer(Void).null
+      arg_ptr_1 = navigation_polygon ? navigation_polygon.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -59961,6 +63789,10 @@ module Godot
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), NavigationPolygon)
     end
+    # Nil-safe live accessor for `get_navigation_polygon` (returns `nil` when null or freed)
+    def get_navigation_polygon?(layer_id : Int64, flip_h : Bool = false, flip_v : Bool = false, transpose : Bool = false) : NavigationPolygon?
+      get_navigation_polygon(layer_id, flip_h, flip_v, transpose).if_alive
+    end
     def set_probability(probability : Float64) : Void
       mb = ::Godot::MethodBinds::TileData.mb_set_probability
       val_0 = probability.to_f64
@@ -59973,6 +63805,13 @@ module Godot
       godot_ptrcall_float(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def set_custom_data(layer_name : String, value : Pointer(Void)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TileData.mb_set_custom_data
       str_0 = Bridge.make_string(layer_name)
       arg_0 = str_0
@@ -59980,10 +63819,18 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_custom_data(layer_name : String) : Pointer(Void)
+      if @destroyed
+        _on_dead_engine_access!
+        return Pointer(Void).null
+      elsif @pointer.null?
+        return Pointer(Void).null
+      end
+      begin
       mb = ::Godot::MethodBinds::TileData.mb_get_custom_data
       str_0 = Bridge.make_string(layer_name)
       arg_0 = str_0
@@ -59991,17 +63838,26 @@ module Godot
       ret_var = StaticArray(UInt8, 24).new(0_u8)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_var.to_unsafe.as(Void*))
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def has_custom_data(layer_name : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TileData.mb_has_custom_data
       str_0 = Bridge.make_string(layer_name)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Predicate alias for `has_custom_data`
     def has_custom_data?(layer_name : String) : Bool
@@ -60711,7 +64567,7 @@ module Godot
     end
     def set_tileset(tileset : TileSet?) : Void
       mb = ::Godot::MethodBinds::TileMap.mb_set_tileset
-      arg_ptr_0 = tileset ? tileset.pointer : Pointer(Void).null
+      arg_ptr_0 = tileset ? tileset.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -60719,6 +64575,14 @@ module Godot
     def get_tileset() : TileSet
       mb = ::Godot::MethodBinds::TileMap.mb_get_tileset
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, TileSet)
+    end
+    # Nil-safe live accessor for `get_tileset` (returns `nil` when null or freed)
+    def get_tileset?() : TileSet?
+      get_tileset().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_tileset?`
+    def tileset? : TileSet?
+      get_tileset?
     end
     def set_rendering_quadrant_size(size : Int64) : Void
       mb = ::Godot::MethodBinds::TileMap.mb_set_rendering_quadrant_size
@@ -60759,6 +64623,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_layer_name(layer : Int64, name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TileMap.mb_set_layer_name
       val_0 = layer.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -60766,8 +64637,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_layer_name(layer : Int64) : String
       val_0 = layer.to_i64
@@ -61020,6 +64892,10 @@ module Godot
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TileData)
     end
+    # Nil-safe live accessor for `get_cell_tile_data` (returns `nil` when null or freed)
+    def get_cell_tile_data?(layer : Int64, coords : Vector2i, use_proxies : Bool = false) : TileData?
+      get_cell_tile_data(layer, coords, use_proxies).if_alive
+    end
     def is_cell_flipped_h(layer : Int64, coords : Vector2i, use_proxies : Bool = false) : Bool
       mb = ::Godot::MethodBinds::TileMap.mb_is_cell_flipped_h
       val_0 = layer.to_i64
@@ -61092,6 +64968,13 @@ module Godot
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def get_pattern(layer : Int64, coords_array : Enumerable(Godot::Vector2i)) : TileMapPattern
+      if @destroyed
+        _on_dead_engine_access!
+        return TileMapPattern._null_return
+      elsif @pointer.null?
+        return TileMapPattern._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::TileMap.mb_get_pattern
       val_0 = layer.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -61099,8 +64982,13 @@ module Godot
       arg_1 = arr_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TileMapPattern)
-    ensure
-      Bridge.free_godot_container(28, arr_1)
+      ensure
+        Bridge.free_godot_container(28, arr_1)
+      end
+    end
+    # Nil-safe live accessor for `get_pattern` (returns `nil` when null or freed)
+    def get_pattern?(layer : Int64, coords_array : Enumerable(Godot::Vector2i)) : TileMapPattern?
+      get_pattern(layer, coords_array).if_alive
     end
     def map_pattern(position_in_tilemap : Vector2i, coords_in_pattern : Vector2i, pattern : TileMapPattern?) : Vector2i
       mb = ::Godot::MethodBinds::TileMap.mb_map_pattern
@@ -61108,7 +64996,7 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = coords_in_pattern
       arg_1 = pointerof(val_1).as(Void*)
-      arg_ptr_2 = pattern ? pattern.pointer : Pointer(Void).null
+      arg_ptr_2 = pattern ? pattern.live_pointer : Pointer(Void).null
       arg_2 = pointerof(arg_ptr_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Vector2i)
@@ -61119,12 +65007,19 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = position
       arg_1 = pointerof(val_1).as(Void*)
-      arg_ptr_2 = pattern ? pattern.pointer : Pointer(Void).null
+      arg_ptr_2 = pattern ? pattern.live_pointer : Pointer(Void).null
       arg_2 = pointerof(arg_ptr_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_cells_terrain_connect(layer : Int64, cells : Enumerable(Godot::Vector2i), terrain_set : Int64, terrain : Int64, ignore_empty_terrains : Bool = true) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TileMap.mb_set_cells_terrain_connect
       val_0 = layer.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -61138,10 +65033,18 @@ module Godot
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_1)
+      ensure
+        Bridge.free_godot_container(28, arr_1)
+      end
     end
     def set_cells_terrain_path(layer : Int64, path : Enumerable(Godot::Vector2i), terrain_set : Int64, terrain : Int64, ignore_empty_terrains : Bool = true) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TileMap.mb_set_cells_terrain_path
       val_0 = layer.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -61155,8 +65058,9 @@ module Godot
       arg_4 = pointerof(val_4).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_1)
+      ensure
+        Bridge.free_godot_container(28, arr_1)
+      end
     end
     def fix_invalid_tiles() : Void
       mb = ::Godot::MethodBinds::TileMap.mb_fix_invalid_tiles
@@ -61247,6 +65151,10 @@ module Godot
     # Property `tile_set` getter
     def tile_set
       get_tileset
+    end
+    # Nil-safe property `tile_set` accessor (returns `nil` when null or freed)
+    def tile_set? : TileSet?
+      tile_set.if_alive
     end
     # Property `tile_set` setter
     def tile_set=(val)
@@ -61850,6 +65758,10 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TileData)
     end
+    # Nil-safe live accessor for `get_cell_tile_data` (returns `nil` when null or freed)
+    def get_cell_tile_data?(coords : Vector2i) : TileData?
+      get_cell_tile_data(coords).if_alive
+    end
     def is_cell_flipped_h(coords : Vector2i) : Bool
       mb = ::Godot::MethodBinds::TileMapLayer.mb_is_cell_flipped_h
       val_0 = coords
@@ -61919,24 +65831,43 @@ module Godot
       godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Rect2i)
     end
     def get_pattern(coords_array : Enumerable(Godot::Vector2i)) : TileMapPattern
+      if @destroyed
+        _on_dead_engine_access!
+        return TileMapPattern._null_return
+      elsif @pointer.null?
+        return TileMapPattern._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::TileMapLayer.mb_get_pattern
       arr_0 = Bridge.make_godot_array(coords_array, 6, "")
       arg_0 = arr_0
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TileMapPattern)
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
+    end
+    # Nil-safe live accessor for `get_pattern` (returns `nil` when null or freed)
+    def get_pattern?(coords_array : Enumerable(Godot::Vector2i)) : TileMapPattern?
+      get_pattern(coords_array).if_alive
     end
     def set_pattern(position : Vector2i, pattern : TileMapPattern?) : Void
       mb = ::Godot::MethodBinds::TileMapLayer.mb_set_pattern
       val_0 = position
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = pattern ? pattern.pointer : Pointer(Void).null
+      arg_ptr_1 = pattern ? pattern.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_cells_terrain_connect(cells : Enumerable(Godot::Vector2i), terrain_set : Int64, terrain : Int64, ignore_empty_terrains : Bool = true) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TileMapLayer.mb_set_cells_terrain_connect
       arr_0 = Bridge.make_godot_array(cells, 6, "")
       arg_0 = arr_0
@@ -61948,10 +65879,18 @@ module Godot
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def set_cells_terrain_path(path : Enumerable(Godot::Vector2i), terrain_set : Int64, terrain : Int64, ignore_empty_terrains : Bool = true) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TileMapLayer.mb_set_cells_terrain_path
       arr_0 = Bridge.make_godot_array(path, 6, "")
       arg_0 = arr_0
@@ -61963,8 +65902,9 @@ module Godot
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_0)
+      ensure
+        Bridge.free_godot_container(28, arr_0)
+      end
     end
     def has_body_rid(body : Int64) : Bool
       mb = ::Godot::MethodBinds::TileMapLayer.mb_has_body_rid
@@ -61998,7 +65938,7 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = coords_in_pattern
       arg_1 = pointerof(val_1).as(Void*)
-      arg_ptr_2 = pattern ? pattern.pointer : Pointer(Void).null
+      arg_ptr_2 = pattern ? pattern.live_pointer : Pointer(Void).null
       arg_2 = pointerof(arg_ptr_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Vector2i)
@@ -62036,13 +65976,21 @@ module Godot
       godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Vector2i)
     end
     def set_tile_map_data_from_array(tile_map_layer_data : Godot::PackedByteArray | Bytes | ::Array(UInt8)) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TileMapLayer.mb_set_tile_map_data_from_array
       pba_0 = Bridge.make_packed_array(29, tile_map_layer_data)
       arg_0 = pba_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(29, pba_0)
+      ensure
+        Bridge.free_godot_container(29, pba_0)
+      end
     end
     def get_tile_map_data_as_array() : Godot::PackedByteArray
       mb = ::Godot::MethodBinds::TileMapLayer.mb_get_tile_map_data_as_array
@@ -62071,7 +66019,7 @@ module Godot
     end
     def set_tile_set(tile_set : TileSet?) : Void
       mb = ::Godot::MethodBinds::TileMapLayer.mb_set_tile_set
-      arg_ptr_0 = tile_set ? tile_set.pointer : Pointer(Void).null
+      arg_ptr_0 = tile_set ? tile_set.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -62079,6 +66027,14 @@ module Godot
     def get_tile_set() : TileSet
       mb = ::Godot::MethodBinds::TileMapLayer.mb_get_tile_set
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, TileSet)
+    end
+    # Nil-safe live accessor for `get_tile_set` (returns `nil` when null or freed)
+    def get_tile_set?() : TileSet?
+      get_tile_set().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_tile_set?`
+    def tile_set? : TileSet?
+      get_tile_set?
     end
     def set_y_sort_origin(y_sort_origin : Int64) : Void
       mb = ::Godot::MethodBinds::TileMapLayer.mb_set_y_sort_origin
@@ -63397,7 +67353,7 @@ module Godot
     end
     def add_source(source : TileSetSource?, atlas_source_id_override : Int64 = -1_i64) : Int64
       mb = ::Godot::MethodBinds::TileSet.mb_add_source
-      arg_ptr_0 = source ? source.pointer : Pointer(Void).null
+      arg_ptr_0 = source ? source.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = atlas_source_id_override.to_i64
       arg_1 = pointerof(val_1).as(Void*)
@@ -63448,6 +67404,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TileSetSource)
+    end
+    # Nil-safe live accessor for `get_source` (returns `nil` when null or freed)
+    def get_source?(source_id : Int64) : TileSetSource?
+      get_source(source_id).if_alive
     end
     def set_tile_shape(shape : TileShape | Int) : Void
       mb = ::Godot::MethodBinds::TileSet.mb_set_tile_shape
@@ -63654,7 +67614,7 @@ module Godot
       mb = ::Godot::MethodBinds::TileSet.mb_set_physics_layer_physics_material
       val_0 = layer_index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = physics_material ? physics_material.pointer : Pointer(Void).null
+      arg_ptr_1 = physics_material ? physics_material.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -63665,6 +67625,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), PhysicsMaterial)
+    end
+    # Nil-safe live accessor for `get_physics_layer_physics_material` (returns `nil` when null or freed)
+    def get_physics_layer_physics_material?(layer_index : Int64) : PhysicsMaterial?
+      get_physics_layer_physics_material(layer_index).if_alive
     end
     def get_terrain_sets_count() : Int64
       mb = ::Godot::MethodBinds::TileSet.mb_get_terrain_sets_count
@@ -63753,6 +67717,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_terrain_name(terrain_set : Int64, terrain_index : Int64, name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TileSet.mb_set_terrain_name
       val_0 = terrain_set.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -63762,8 +67733,9 @@ module Godot
       arg_2 = str_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_2)
+      ensure
+        Bridge.free_string(str_2)
+      end
     end
     def get_terrain_name(terrain_set : Int64, terrain_index : Int64) : String
       val_0 = terrain_set.to_i64
@@ -63888,15 +67860,30 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def get_custom_data_layer_by_name(layer_name : String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::TileSet.mb_get_custom_data_layer_by_name
       str_0 = Bridge.make_string(layer_name)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def set_custom_data_layer_name(layer_index : Int64, layer_name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TileSet.mb_set_custom_data_layer_name
       val_0 = layer_index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -63904,17 +67891,26 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def has_custom_data_layer_by_name(layer_name : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TileSet.mb_has_custom_data_layer_by_name
       str_0 = Bridge.make_string(layer_name)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Predicate alias for `has_custom_data_layer_by_name`
     def has_custom_data_layer_by_name?(layer_name : String) : Bool
@@ -64101,7 +68097,7 @@ module Godot
     end
     def add_pattern(pattern : TileMapPattern?, index : Int64 = -1_i64) : Int64
       mb = ::Godot::MethodBinds::TileSet.mb_add_pattern
-      arg_ptr_0 = pattern ? pattern.pointer : Pointer(Void).null
+      arg_ptr_0 = pattern ? pattern.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = index.to_i64
       arg_1 = pointerof(val_1).as(Void*)
@@ -64114,6 +68110,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TileMapPattern)
+    end
+    # Nil-safe live accessor for `get_pattern` (returns `nil` when null or freed)
+    def get_pattern?(index : Int64 = -1_i64) : TileMapPattern?
+      get_pattern(index).if_alive
     end
     def remove_pattern(index : Int64) : Void
       mb = ::Godot::MethodBinds::TileSet.mb_remove_pattern
@@ -64669,7 +68669,7 @@ module Godot
 
     def set_texture(texture : Texture2D?) : Void
       mb = ::Godot::MethodBinds::TileSetAtlasSource.mb_set_texture
-      arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_0 = texture ? texture.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -64677,6 +68677,14 @@ module Godot
     def get_texture() : Texture2D
       mb = ::Godot::MethodBinds::TileSetAtlasSource.mb_get_texture
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
+    end
+    # Nil-safe live accessor for `get_texture` (returns `nil` when null or freed)
+    def get_texture?() : Texture2D?
+      get_texture().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_texture?`
+    def texture? : Texture2D?
+      get_texture?
     end
     def set_margins(margins : Vector2i) : Void
       mb = ::Godot::MethodBinds::TileSetAtlasSource.mb_set_margins
@@ -64783,7 +68791,7 @@ module Godot
     end
     def get_tiles_to_be_removed_on_change(texture : Texture2D?, margins : Vector2i, separation : Vector2i, texture_region_size : Vector2i) : Godot::PackedVector2Array
       mb = ::Godot::MethodBinds::TileSetAtlasSource.mb_get_tiles_to_be_removed_on_change
-      arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_0 = texture ? texture.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = margins
       arg_1 = pointerof(val_1).as(Void*)
@@ -64967,6 +68975,10 @@ module Godot
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TileData)
     end
+    # Nil-safe live accessor for `get_tile_data` (returns `nil` when null or freed)
+    def get_tile_data?(atlas_coords : Vector2i, alternative_tile : Int64) : TileData?
+      get_tile_data(atlas_coords, alternative_tile).if_alive
+    end
     def get_atlas_grid_size() : Vector2i
       mb = ::Godot::MethodBinds::TileSetAtlasSource.mb_get_atlas_grid_size
       godot_ptrcall_val(mb, @pointer, Pointer(Pointer(Void)).null, Vector2i)
@@ -64983,6 +68995,14 @@ module Godot
     def get_runtime_texture() : Texture2D
       mb = ::Godot::MethodBinds::TileSetAtlasSource.mb_get_runtime_texture
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
+    end
+    # Nil-safe live accessor for `get_runtime_texture` (returns `nil` when null or freed)
+    def get_runtime_texture?() : Texture2D?
+      get_runtime_texture().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_runtime_texture?`
+    def runtime_texture? : Texture2D?
+      get_runtime_texture?
     end
     def get_runtime_tile_texture_region(atlas_coords : Vector2i, frame : Int64) : Rect2i
       mb = ::Godot::MethodBinds::TileSetAtlasSource.mb_get_runtime_tile_texture_region
@@ -65168,7 +69188,7 @@ module Godot
     end
     def create_scene_tile(packed_scene : PackedScene?, id_override : Int64 = -1_i64) : Int64
       mb = ::Godot::MethodBinds::TileSetScenesCollectionSource.mb_create_scene_tile
-      arg_ptr_0 = packed_scene ? packed_scene.pointer : Pointer(Void).null
+      arg_ptr_0 = packed_scene ? packed_scene.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = id_override.to_i64
       arg_1 = pointerof(val_1).as(Void*)
@@ -65188,7 +69208,7 @@ module Godot
       mb = ::Godot::MethodBinds::TileSetScenesCollectionSource.mb_set_scene_tile_scene
       val_0 = id.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = packed_scene ? packed_scene.pointer : Pointer(Void).null
+      arg_ptr_1 = packed_scene ? packed_scene.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -65199,6 +69219,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), PackedScene)
+    end
+    # Nil-safe live accessor for `get_scene_tile_scene` (returns `nil` when null or freed)
+    def get_scene_tile_scene?(id : Int64) : PackedScene?
+      get_scene_tile_scene(id).if_alive
     end
     def set_scene_tile_display_placeholder(id : Int64, display_placeholder : Bool) : Void
       mb = ::Godot::MethodBinds::TileSetScenesCollectionSource.mb_set_scene_tile_display_placeholder
@@ -65524,6 +69548,13 @@ module Godot
       instance.get_time_string_from_unix_time(unix_time_val)
     end
     def get_datetime_dict_from_datetime_string(datetime : String, weekday : Bool) : Godot::Dictionary
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Dictionary.new
+      elsif @pointer.null?
+        return Godot::Dictionary.new
+      end
+      begin
       mb = ::Godot::MethodBinds::Time.mb_get_datetime_dict_from_datetime_string
       str_0 = Bridge.make_string(datetime)
       arg_0 = str_0
@@ -65533,8 +69564,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_godot_dictionary(ret_buf.to_unsafe.as(Void*), destroy: true)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `get_datetime_dict_from_datetime_string`
     def self.get_datetime_dict_from_datetime_string(datetime : String, weekday : Bool) : Godot::Dictionary
@@ -65555,26 +69587,42 @@ module Godot
       instance.get_datetime_string_from_datetime_dict(datetime, use_space)
     end
     def get_unix_time_from_datetime_dict(datetime : Godot::Dictionary | ::Hash) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::Time.mb_get_unix_time_from_datetime_dict
       dict_0 = Bridge.make_godot_dictionary(datetime)
       arg_0 = dict_0
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(27, dict_0)
+      ensure
+        Bridge.free_godot_container(27, dict_0)
+      end
     end
     # Class-level singleton delegator for `get_unix_time_from_datetime_dict`
     def self.get_unix_time_from_datetime_dict(datetime : Godot::Dictionary | ::Hash) : Int64
       instance.get_unix_time_from_datetime_dict(datetime)
     end
     def get_unix_time_from_datetime_string(datetime : String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::Time.mb_get_unix_time_from_datetime_string
       str_0 = Bridge.make_string(datetime)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `get_unix_time_from_datetime_string`
     def self.get_unix_time_from_datetime_string(datetime : String) : Int64
@@ -66375,7 +70423,7 @@ module Godot
     end
     def set_texture_normal(texture : Texture2D?) : Void
       mb = ::Godot::MethodBinds::TouchScreenButton.mb_set_texture_normal
-      arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_0 = texture ? texture.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -66384,9 +70432,17 @@ module Godot
       mb = ::Godot::MethodBinds::TouchScreenButton.mb_get_texture_normal
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
     end
+    # Nil-safe live accessor for `get_texture_normal` (returns `nil` when null or freed)
+    def get_texture_normal?() : Texture2D?
+      get_texture_normal().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_texture_normal?`
+    def texture_normal? : Texture2D?
+      get_texture_normal?
+    end
     def set_texture_pressed(texture : Texture2D?) : Void
       mb = ::Godot::MethodBinds::TouchScreenButton.mb_set_texture_pressed
-      arg_ptr_0 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_0 = texture ? texture.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -66395,9 +70451,17 @@ module Godot
       mb = ::Godot::MethodBinds::TouchScreenButton.mb_get_texture_pressed
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Texture2D)
     end
+    # Nil-safe live accessor for `get_texture_pressed` (returns `nil` when null or freed)
+    def get_texture_pressed?() : Texture2D?
+      get_texture_pressed().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_texture_pressed?`
+    def texture_pressed? : Texture2D?
+      get_texture_pressed?
+    end
     def set_bitmask(bitmask : BitMap?) : Void
       mb = ::Godot::MethodBinds::TouchScreenButton.mb_set_bitmask
-      arg_ptr_0 = bitmask ? bitmask.pointer : Pointer(Void).null
+      arg_ptr_0 = bitmask ? bitmask.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -66406,9 +70470,17 @@ module Godot
       mb = ::Godot::MethodBinds::TouchScreenButton.mb_get_bitmask
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, BitMap)
     end
+    # Nil-safe live accessor for `get_bitmask` (returns `nil` when null or freed)
+    def get_bitmask?() : BitMap?
+      get_bitmask().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_bitmask?`
+    def bitmask? : BitMap?
+      get_bitmask?
+    end
     def set_shape(shape : Shape2D?) : Void
       mb = ::Godot::MethodBinds::TouchScreenButton.mb_set_shape
-      arg_ptr_0 = shape ? shape.pointer : Pointer(Void).null
+      arg_ptr_0 = shape ? shape.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -66416,6 +70488,14 @@ module Godot
     def get_shape() : Shape2D
       mb = ::Godot::MethodBinds::TouchScreenButton.mb_get_shape
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Shape2D)
+    end
+    # Nil-safe live accessor for `get_shape` (returns `nil` when null or freed)
+    def get_shape?() : Shape2D?
+      get_shape().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_shape?`
+    def shape? : Shape2D?
+      get_shape?
     end
     def set_shape_centered(bool : Bool) : Void
       mb = ::Godot::MethodBinds::TouchScreenButton.mb_set_shape_centered
@@ -66456,13 +70536,21 @@ module Godot
       is_shape_visible()
     end
     def set_action(action : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TouchScreenButton.mb_set_action
       str_0 = Bridge.make_string(action)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_action() : String
       godot_call_str("get_action")
@@ -66901,7 +70989,7 @@ module Godot
     end
     def set_width_curve(curve : Curve?) : Void
       mb = ::Godot::MethodBinds::Trail3D.mb_set_width_curve
-      arg_ptr_0 = curve ? curve.pointer : Pointer(Void).null
+      arg_ptr_0 = curve ? curve.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -66909,6 +70997,14 @@ module Godot
     def get_width_curve() : Curve
       mb = ::Godot::MethodBinds::Trail3D.mb_get_width_curve
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Curve)
+    end
+    # Nil-safe live accessor for `get_width_curve` (returns `nil` when null or freed)
+    def get_width_curve?() : Curve?
+      get_width_curve().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_width_curve?`
+    def width_curve? : Curve?
+      get_width_curve?
     end
     def set_emitting(emitting : Bool) : Void
       mb = ::Godot::MethodBinds::Trail3D.mb_set_emitting
@@ -66942,7 +71038,7 @@ module Godot
     end
     def set_color_gradient(gradient : Gradient?) : Void
       mb = ::Godot::MethodBinds::Trail3D.mb_set_color_gradient
-      arg_ptr_0 = gradient ? gradient.pointer : Pointer(Void).null
+      arg_ptr_0 = gradient ? gradient.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -66950,6 +71046,14 @@ module Godot
     def get_color_gradient() : Gradient
       mb = ::Godot::MethodBinds::Trail3D.mb_get_color_gradient
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Gradient)
+    end
+    # Nil-safe live accessor for `get_color_gradient` (returns `nil` when null or freed)
+    def get_color_gradient?() : Gradient?
+      get_color_gradient().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_color_gradient?`
+    def color_gradient? : Gradient?
+      get_color_gradient?
     end
     def set_material_mode(material_mode : Godot::LineBase3D::MaterialMode | Int) : Void
       mb = ::Godot::MethodBinds::Trail3D.mb_set_material_mode
@@ -66964,7 +71068,7 @@ module Godot
     end
     def set_material(material : ShaderMaterial?) : Void
       mb = ::Godot::MethodBinds::Trail3D.mb_set_material
-      arg_ptr_0 = material ? material.pointer : Pointer(Void).null
+      arg_ptr_0 = material ? material.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -66972,6 +71076,14 @@ module Godot
     def get_material() : ShaderMaterial
       mb = ::Godot::MethodBinds::Trail3D.mb_get_material
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, ShaderMaterial)
+    end
+    # Nil-safe live accessor for `get_material` (returns `nil` when null or freed)
+    def get_material?() : ShaderMaterial?
+      get_material().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_material?`
+    def material? : ShaderMaterial?
+      get_material?
     end
     def set_mesh_alignment(alignment : Godot::LineBase3D::MeshAlignment | Int) : Void
       mb = ::Godot::MethodBinds::Trail3D.mb_set_mesh_alignment
@@ -67503,24 +71615,36 @@ module Godot
       super(pointer)
     end
     def get_translation_object(locale : String) : Translation
+      if @destroyed
+        _on_dead_engine_access!
+        return Translation._null_return
+      elsif @pointer.null?
+        return Translation._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::TranslationDomain.mb_get_translation_object
       str_0 = Bridge.make_string(locale)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Translation)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
+    end
+    # Nil-safe live accessor for `get_translation_object` (returns `nil` when null or freed)
+    def get_translation_object?(locale : String) : Translation?
+      get_translation_object(locale).if_alive
     end
     def add_translation(translation : Translation?) : Void
       mb = ::Godot::MethodBinds::TranslationDomain.mb_add_translation
-      arg_ptr_0 = translation ? translation.pointer : Pointer(Void).null
+      arg_ptr_0 = translation ? translation.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def remove_translation(translation : Translation?) : Void
       mb = ::Godot::MethodBinds::TranslationDomain.mb_remove_translation
-      arg_ptr_0 = translation ? translation.pointer : Pointer(Void).null
+      arg_ptr_0 = translation ? translation.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -67536,6 +71660,13 @@ module Godot
       Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Translation, destroy: true)
     end
     def has_translation_for_locale(locale : String, exact : Bool) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TranslationDomain.mb_has_translation_for_locale
       str_0 = Bridge.make_string(locale)
       arg_0 = str_0
@@ -67543,8 +71674,9 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Predicate alias for `has_translation_for_locale`
     def has_translation_for_locale?(locale : String, exact : Bool) : Bool
@@ -67552,7 +71684,7 @@ module Godot
     end
     def has_translation(translation : Translation?) : Bool
       mb = ::Godot::MethodBinds::TranslationDomain.mb_has_translation
-      arg_ptr_0 = translation ? translation.pointer : Pointer(Void).null
+      arg_ptr_0 = translation ? translation.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
@@ -67562,6 +71694,13 @@ module Godot
       has_translation(translation)
     end
     def find_translations(locale : String, exact : Bool) : Godot::GodotArray(Godot::Translation)
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::GodotArray(Godot::Translation).new
+      elsif @pointer.null?
+        return Godot::GodotArray(Godot::Translation).new
+      end
+      begin
       mb = ::Godot::MethodBinds::TranslationDomain.mb_find_translations
       str_0 = Bridge.make_string(locale)
       arg_0 = str_0
@@ -67571,8 +71710,9 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Translation, destroy: true)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def translate(message : String, context : String = "") : String
       sn_0 = Bridge.make_string_name(message)
@@ -67605,13 +71745,21 @@ module Godot
       godot_call_str("get_locale_override")
     end
     def set_locale_override(locale : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TranslationDomain.mb_set_locale_override
       str_0 = Bridge.make_string(locale)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def is_enabled() : Bool
       mb = ::Godot::MethodBinds::TranslationDomain.mb_is_enabled
@@ -67761,25 +71909,41 @@ module Godot
       godot_call_str("get_pseudolocalization_prefix")
     end
     def set_pseudolocalization_prefix(prefix : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TranslationDomain.mb_set_pseudolocalization_prefix
       str_0 = Bridge.make_string(prefix)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def get_pseudolocalization_suffix() : String
       godot_call_str("get_pseudolocalization_suffix")
     end
     def set_pseudolocalization_suffix(suffix : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TranslationDomain.mb_set_pseudolocalization_suffix
       str_0 = Bridge.make_string(suffix)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def pseudolocalize(message : String) : String
       sn_0 = Bridge.make_string_name(message)
@@ -68185,13 +72349,21 @@ module Godot
       super(pointer)
     end
     def set_locale(locale : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TranslationServer.mb_set_locale
       str_0 = Bridge.make_string(locale)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `set_locale`
     def self.set_locale(locale : String) : Void
@@ -68212,6 +72384,13 @@ module Godot
       instance.get_tool_locale()
     end
     def compare_locales(locale_a : String, locale_b : String) : Int64
+      if @destroyed
+        _on_dead_engine_access!
+        return 0_i64
+      elsif @pointer.null?
+        return 0_i64
+      end
+      begin
       mb = ::Godot::MethodBinds::TranslationServer.mb_compare_locales
       str_0 = Bridge.make_string(locale_a)
       arg_0 = str_0
@@ -68219,9 +72398,10 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_0)
+        Bridge.free_string(str_1)
+      end
     end
     # Class-level singleton delegator for `compare_locales`
     def self.compare_locales(locale_a : String, locale_b : String) : Int64
@@ -68368,7 +72548,7 @@ module Godot
     end
     def add_translation(translation : Translation?) : Void
       mb = ::Godot::MethodBinds::TranslationServer.mb_add_translation
-      arg_ptr_0 = translation ? translation.pointer : Pointer(Void).null
+      arg_ptr_0 = translation ? translation.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -68379,7 +72559,7 @@ module Godot
     end
     def remove_translation(translation : Translation?) : Void
       mb = ::Godot::MethodBinds::TranslationServer.mb_remove_translation
-      arg_ptr_0 = translation ? translation.pointer : Pointer(Void).null
+      arg_ptr_0 = translation ? translation.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -68389,17 +72569,32 @@ module Godot
       instance.remove_translation(translation)
     end
     def get_translation_object(locale : String) : Translation
+      if @destroyed
+        _on_dead_engine_access!
+        return Translation._null_return
+      elsif @pointer.null?
+        return Translation._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::TranslationServer.mb_get_translation_object
       str_0 = Bridge.make_string(locale)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Translation)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `get_translation_object`
     def self.get_translation_object(locale : String) : Translation
       instance.get_translation_object(locale)
+    end
+    # Nil-safe live accessor for `get_translation_object` (returns `nil` when null or freed)
+    def get_translation_object?(locale : String) : Translation?
+      get_translation_object(locale).if_alive
+    end
+    def self.get_translation_object?(locale : String) : Translation?
+      instance.get_translation_object?(locale)
     end
     def get_translations() : Godot::GodotArray(Godot::Translation)
       mb = ::Godot::MethodBinds::TranslationServer.mb_get_translations
@@ -68412,6 +72607,13 @@ module Godot
       instance.get_translations()
     end
     def find_translations(locale : String, exact : Bool) : Godot::GodotArray(Godot::Translation)
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::GodotArray(Godot::Translation).new
+      elsif @pointer.null?
+        return Godot::GodotArray(Godot::Translation).new
+      end
+      begin
       mb = ::Godot::MethodBinds::TranslationServer.mb_find_translations
       str_0 = Bridge.make_string(locale)
       arg_0 = str_0
@@ -68421,14 +72623,22 @@ module Godot
       ret_buf = StaticArray(Pointer(Void), 2).new(Pointer(Void).null)
       godot_ptrcall(mb, @pointer, args.to_unsafe.as(Void**), ret_buf.to_unsafe.as(Void*))
       Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Translation, destroy: true)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `find_translations`
     def self.find_translations(locale : String, exact : Bool) : Godot::GodotArray(Godot::Translation)
       instance.find_translations(locale, exact)
     end
     def has_translation_for_locale(locale : String, exact : Bool) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TranslationServer.mb_has_translation_for_locale
       str_0 = Bridge.make_string(locale)
       arg_0 = str_0
@@ -68436,8 +72646,9 @@ module Godot
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     # Class-level singleton delegator for `has_translation_for_locale`
     def self.has_translation_for_locale(locale : String, exact : Bool) : Bool
@@ -68453,7 +72664,7 @@ module Godot
     end
     def has_translation(translation : Translation?) : Bool
       mb = ::Godot::MethodBinds::TranslationServer.mb_has_translation
-      arg_ptr_0 = translation ? translation.pointer : Pointer(Void).null
+      arg_ptr_0 = translation ? translation.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
@@ -68471,13 +72682,21 @@ module Godot
       instance.has_translation?(translation)
     end
     def has_domain(domain : String) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TranslationServer.mb_has_domain
       sn_0 = Bridge.make_string_name(domain)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     # Class-level singleton delegator for `has_domain`
     def self.has_domain(domain : String) : Bool
@@ -68492,26 +72711,49 @@ module Godot
       instance.has_domain?(domain)
     end
     def get_or_add_domain(domain : String) : TranslationDomain
+      if @destroyed
+        _on_dead_engine_access!
+        return TranslationDomain._null_return
+      elsif @pointer.null?
+        return TranslationDomain._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::TranslationServer.mb_get_or_add_domain
       sn_0 = Bridge.make_string_name(domain)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TranslationDomain)
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     # Class-level singleton delegator for `get_or_add_domain`
     def self.get_or_add_domain(domain : String) : TranslationDomain
       instance.get_or_add_domain(domain)
     end
+    # Nil-safe live accessor for `get_or_add_domain` (returns `nil` when null or freed)
+    def get_or_add_domain?(domain : String) : TranslationDomain?
+      get_or_add_domain(domain).if_alive
+    end
+    def self.get_or_add_domain?(domain : String) : TranslationDomain?
+      instance.get_or_add_domain?(domain)
+    end
     def remove_domain(domain : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TranslationServer.mb_remove_domain
       sn_0 = Bridge.make_string_name(domain)
       arg_0 = sn_0
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_0)
+      ensure
+        Bridge.free_string_name(sn_0)
+      end
     end
     # Class-level singleton delegator for `remove_domain`
     def self.remove_domain(domain : String) : Void
@@ -69325,16 +73567,28 @@ module Godot
     end
     def create_item(parent : TreeItem? = nil, index : Int64 = -1_i64) : TreeItem
       mb = ::Godot::MethodBinds::Tree.mb_create_item
-      arg_ptr_0 = parent ? parent.pointer : Pointer(Void).null
+      arg_ptr_0 = parent ? parent.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = index.to_i64
       arg_1 = pointerof(val_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TreeItem)
     end
+    # Nil-safe live accessor for `create_item` (returns `nil` when null or freed)
+    def create_item?(parent : TreeItem? = nil, index : Int64 = -1_i64) : TreeItem?
+      create_item(parent, index).if_alive
+    end
     def get_root() : TreeItem
       mb = ::Godot::MethodBinds::Tree.mb_get_root
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, TreeItem)
+    end
+    # Nil-safe live accessor for `get_root` (returns `nil` when null or freed)
+    def get_root?() : TreeItem?
+      get_root().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_root?`
+    def root? : TreeItem?
+      get_root?
     end
     def set_column_custom_minimum_width(column : Int64, min_width : Int64) : Void
       mb = ::Godot::MethodBinds::Tree.mb_set_column_custom_minimum_width
@@ -69441,18 +73695,30 @@ module Godot
     end
     def get_next_selected(from : TreeItem?) : TreeItem
       mb = ::Godot::MethodBinds::Tree.mb_get_next_selected
-      arg_ptr_0 = from ? from.pointer : Pointer(Void).null
+      arg_ptr_0 = from ? from.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TreeItem)
+    end
+    # Nil-safe live accessor for `get_next_selected` (returns `nil` when null or freed)
+    def get_next_selected?(from : TreeItem?) : TreeItem?
+      get_next_selected(from).if_alive
     end
     def get_selected() : TreeItem
       mb = ::Godot::MethodBinds::Tree.mb_get_selected
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, TreeItem)
     end
+    # Nil-safe live accessor for `get_selected` (returns `nil` when null or freed)
+    def get_selected?() : TreeItem?
+      get_selected().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_selected?`
+    def selected? : TreeItem?
+      get_selected?
+    end
     def set_selected(item : TreeItem?, column : Int64) : Void
       mb = ::Godot::MethodBinds::Tree.mb_set_selected
-      arg_ptr_0 = item ? item.pointer : Pointer(Void).null
+      arg_ptr_0 = item ? item.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = column.to_i64
       arg_1 = pointerof(val_1).as(Void*)
@@ -69497,6 +73763,14 @@ module Godot
       mb = ::Godot::MethodBinds::Tree.mb_get_edited
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, TreeItem)
     end
+    # Nil-safe live accessor for `get_edited` (returns `nil` when null or freed)
+    def get_edited?() : TreeItem?
+      get_edited().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_edited?`
+    def edited? : TreeItem?
+      get_edited?
+    end
     def get_edited_column() : Int64
       mb = ::Godot::MethodBinds::Tree.mb_get_edited_column
       godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
@@ -69518,7 +73792,7 @@ module Godot
     end
     def get_item_area_rect(item : TreeItem?, column : Int64 = -1_i64, button_index : Int64 = -1_i64) : Rect2
       mb = ::Godot::MethodBinds::Tree.mb_get_item_area_rect
-      arg_ptr_0 = item ? item.pointer : Pointer(Void).null
+      arg_ptr_0 = item ? item.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = column.to_i64
       arg_1 = pointerof(val_1).as(Void*)
@@ -69533,6 +73807,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TreeItem)
+    end
+    # Nil-safe live accessor for `get_item_at_position` (returns `nil` when null or freed)
+    def get_item_at_position?(position : Vector2) : TreeItem?
+      get_item_at_position(position).if_alive
     end
     def get_column_at_position(position : Vector2) : Int64
       mb = ::Godot::MethodBinds::Tree.mb_get_column_at_position
@@ -69579,6 +73857,13 @@ module Godot
       are_column_titles_visible()
     end
     def set_column_title(column : Int64, title : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Tree.mb_set_column_title
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -69586,8 +73871,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_column_title(column : Int64) : String
       val_0 = column.to_i64
@@ -69596,6 +73882,13 @@ module Godot
       godot_call_str("get_column_title", column)
     end
     def set_column_title_tooltip_text(column : Int64, tooltip_text : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Tree.mb_set_column_title_tooltip_text
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -69603,8 +73896,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_column_title_tooltip_text(column : Int64) : String
       val_0 = column.to_i64
@@ -69645,6 +73939,13 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Control::TextDirection)
     end
     def set_column_title_language(column : Int64, language : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::Tree.mb_set_column_title_language
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -69652,8 +73953,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_column_title_language(column : Int64) : String
       val_0 = column.to_i64
@@ -69667,7 +73969,7 @@ module Godot
     end
     def scroll_to_item(item : TreeItem?, center_on_item : Bool = false) : Void
       mb = ::Godot::MethodBinds::Tree.mb_scroll_to_item
-      arg_ptr_0 = item ? item.pointer : Pointer(Void).null
+      arg_ptr_0 = item ? item.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       val_1 = center_on_item
       arg_1 = pointerof(val_1).as(Void*)
@@ -71296,6 +75598,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_text(column : Int64, text : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TreeItem.mb_set_text
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -71303,8 +75612,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_text(column : Int64) : String
       val_0 = column.to_i64
@@ -71313,6 +75623,13 @@ module Godot
       godot_call_str("get_text", column)
     end
     def set_description(column : Int64, description : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TreeItem.mb_set_description
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -71320,8 +75637,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_description(column : Int64) : String
       val_0 = column.to_i64
@@ -71410,6 +75728,13 @@ module Godot
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::TextServer::StructuredTextParser)
     end
     def set_structured_text_bidi_override_options(column : Int64, args : Godot::GodotArray | ::Array) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TreeItem.mb_set_structured_text_bidi_override_options
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -71417,8 +75742,9 @@ module Godot
       arg_1 = arr_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(28, arr_1)
+      ensure
+        Bridge.free_godot_container(28, arr_1)
+      end
     end
     def get_structured_text_bidi_override_options(column : Int64) : Godot::GodotArray(Godot::Variant)
       mb = ::Godot::MethodBinds::TreeItem.mb_get_structured_text_bidi_override_options
@@ -71430,6 +75756,13 @@ module Godot
       Bridge.unpack_godot_array(ret_buf.to_unsafe.as(Void*), Godot::Variant, destroy: true)
     end
     def set_language(column : Int64, language : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TreeItem.mb_set_language
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -71437,8 +75770,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_language(column : Int64) : String
       val_0 = column.to_i64
@@ -71447,6 +75781,13 @@ module Godot
       godot_call_str("get_language", column)
     end
     def set_suffix(column : Int64, text : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TreeItem.mb_set_suffix
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -71454,8 +75795,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_suffix(column : Int64) : String
       val_0 = column.to_i64
@@ -71467,7 +75809,7 @@ module Godot
       mb = ::Godot::MethodBinds::TreeItem.mb_set_icon
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_1 = texture ? texture.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -71479,11 +75821,15 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Texture2D)
     end
+    # Nil-safe live accessor for `get_icon` (returns `nil` when null or freed)
+    def get_icon?(column : Int64) : Texture2D?
+      get_icon(column).if_alive
+    end
     def set_icon_overlay(column : Int64, texture : Texture2D?) : Void
       mb = ::Godot::MethodBinds::TreeItem.mb_set_icon_overlay
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = texture ? texture.pointer : Pointer(Void).null
+      arg_ptr_1 = texture ? texture.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -71494,6 +75840,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Texture2D)
+    end
+    # Nil-safe live accessor for `get_icon_overlay` (returns `nil` when null or freed)
+    def get_icon_overlay?(column : Int64) : Texture2D?
+      get_icon_overlay(column).if_alive
     end
     def set_icon_region(column : Int64, region : Rect2) : Void
       mb = ::Godot::MethodBinds::TreeItem.mb_set_icon_region
@@ -71602,17 +75952,25 @@ module Godot
       Bridge.unpack_variant_return_ptr(ret_var.to_unsafe.as(Void*))
     end
     def set_custom_draw(column : Int64, object : Godot::Object?, callback : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TreeItem.mb_set_custom_draw
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = object ? object.pointer : Pointer(Void).null
+      arg_ptr_1 = object ? object.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       sn_2 = Bridge.make_string_name(callback)
       arg_2 = sn_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string_name(sn_2)
+      ensure
+        Bridge.free_string_name(sn_2)
+      end
     end
     def set_custom_draw_callback(column : Int64, callback : Pointer(Void)) : Void
       mb = ::Godot::MethodBinds::TreeItem.mb_set_custom_draw_callback
@@ -71637,7 +75995,7 @@ module Godot
       mb = ::Godot::MethodBinds::TreeItem.mb_set_custom_stylebox
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = stylebox ? stylebox.pointer : Pointer(Void).null
+      arg_ptr_1 = stylebox ? stylebox.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -71648,6 +76006,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), StyleBox)
+    end
+    # Nil-safe live accessor for `get_custom_stylebox` (returns `nil` when null or freed)
+    def get_custom_stylebox?(column : Int64) : StyleBox?
+      get_custom_stylebox(column).if_alive
     end
     def set_collapsed(enable : Bool) : Void
       mb = ::Godot::MethodBinds::TreeItem.mb_set_collapsed
@@ -71842,7 +76204,7 @@ module Godot
       mb = ::Godot::MethodBinds::TreeItem.mb_set_custom_font
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = font ? font.pointer : Pointer(Void).null
+      arg_ptr_1 = font ? font.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -71853,6 +76215,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Font)
+    end
+    # Nil-safe live accessor for `get_custom_font` (returns `nil` when null or freed)
+    def get_custom_font?(column : Int64) : Font?
+      get_custom_font(column).if_alive
     end
     def set_custom_font_size(column : Int64, font_size : Int64) : Void
       mb = ::Godot::MethodBinds::TreeItem.mb_set_custom_font_size
@@ -71924,10 +76290,17 @@ module Godot
       godot_ptrcall_void(mb, @pointer, Pointer(Pointer(Void)).null)
     end
     def add_button(column : Int64, button : Texture2D?, id : Int64 = -1_i64, disabled : Bool = false, tooltip_text : String = "", description : String = "") : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TreeItem.mb_add_button
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
-      arg_ptr_1 = button ? button.pointer : Pointer(Void).null
+      arg_ptr_1 = button ? button.live_pointer : Pointer(Void).null
       arg_1 = pointerof(arg_ptr_1).as(Void*)
       val_2 = id.to_i64
       arg_2 = pointerof(val_2).as(Void*)
@@ -71939,9 +76312,10 @@ module Godot
       arg_5 = str_5
       args = StaticArray[arg_0, arg_1, arg_2, arg_3, arg_4, arg_5]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_4)
-      Bridge.free_string(str_5)
+      ensure
+        Bridge.free_string(str_4)
+        Bridge.free_string(str_5)
+      end
     end
     def get_button_count(column : Int64) : Int64
       mb = ::Godot::MethodBinds::TreeItem.mb_get_button_count
@@ -71994,7 +76368,18 @@ module Godot
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Texture2D)
     end
+    # Nil-safe live accessor for `get_button` (returns `nil` when null or freed)
+    def get_button?(column : Int64, button_index : Int64) : Texture2D?
+      get_button(column, button_index).if_alive
+    end
     def set_button_tooltip_text(column : Int64, button_index : Int64, tooltip : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TreeItem.mb_set_button_tooltip_text
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -72004,8 +76389,9 @@ module Godot
       arg_2 = str_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_2)
+      ensure
+        Bridge.free_string(str_2)
+      end
     end
     def set_button(column : Int64, button_index : Int64, button : Texture2D?) : Void
       mb = ::Godot::MethodBinds::TreeItem.mb_set_button
@@ -72013,7 +76399,7 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       val_1 = button_index.to_i64
       arg_1 = pointerof(val_1).as(Void*)
-      arg_ptr_2 = button ? button.pointer : Pointer(Void).null
+      arg_ptr_2 = button ? button.live_pointer : Pointer(Void).null
       arg_2 = pointerof(arg_ptr_2).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -72028,6 +76414,13 @@ module Godot
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_button_description(column : Int64, button_index : Int64, description : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TreeItem.mb_set_button_description
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -72037,8 +76430,9 @@ module Godot
       arg_2 = str_2
       args = StaticArray[arg_0, arg_1, arg_2]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_2)
+      ensure
+        Bridge.free_string(str_2)
+      end
     end
     def set_button_disabled(column : Int64, button_index : Int64, disabled : Bool) : Void
       mb = ::Godot::MethodBinds::TreeItem.mb_set_button_disabled
@@ -72080,6 +76474,13 @@ module Godot
       is_button_disabled(column, button_index)
     end
     def set_tooltip_text(column : Int64, tooltip : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TreeItem.mb_set_tooltip_text
       val_0 = column.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -72087,8 +76488,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_tooltip_text(column : Int64) : String
       val_0 = column.to_i64
@@ -72177,16 +76579,20 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TreeItem)
     end
+    # Nil-safe live accessor for `create_child` (returns `nil` when null or freed)
+    def create_child?(index : Int64 = -1_i64) : TreeItem?
+      create_child(index).if_alive
+    end
     def add_child(child : TreeItem?) : Void
       mb = ::Godot::MethodBinds::TreeItem.mb_add_child
-      arg_ptr_0 = child ? child.pointer : Pointer(Void).null
+      arg_ptr_0 = child ? child.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def remove_child(child : TreeItem?) : Void
       mb = ::Godot::MethodBinds::TreeItem.mb_remove_child
-      arg_ptr_0 = child ? child.pointer : Pointer(Void).null
+      arg_ptr_0 = child ? child.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -72195,21 +76601,61 @@ module Godot
       mb = ::Godot::MethodBinds::TreeItem.mb_get_tree
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Tree)
     end
+    # Nil-safe live accessor for `get_tree` (returns `nil` when null or freed)
+    def get_tree?() : Tree?
+      get_tree().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_tree?`
+    def tree? : Tree?
+      get_tree?
+    end
     def get_next() : TreeItem
       mb = ::Godot::MethodBinds::TreeItem.mb_get_next
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, TreeItem)
+    end
+    # Nil-safe live accessor for `get_next` (returns `nil` when null or freed)
+    def get_next?() : TreeItem?
+      get_next().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_next?`
+    def next_val? : TreeItem?
+      get_next?
     end
     def get_prev() : TreeItem
       mb = ::Godot::MethodBinds::TreeItem.mb_get_prev
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, TreeItem)
     end
+    # Nil-safe live accessor for `get_prev` (returns `nil` when null or freed)
+    def get_prev?() : TreeItem?
+      get_prev().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_prev?`
+    def prev? : TreeItem?
+      get_prev?
+    end
     def get_parent() : TreeItem
       mb = ::Godot::MethodBinds::TreeItem.mb_get_parent
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, TreeItem)
     end
+    # Nil-safe live accessor for `get_parent` (returns `nil` when null or freed)
+    def get_parent?() : TreeItem?
+      get_parent().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_parent?`
+    def parent? : TreeItem?
+      get_parent?
+    end
     def get_first_child() : TreeItem
       mb = ::Godot::MethodBinds::TreeItem.mb_get_first_child
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, TreeItem)
+    end
+    # Nil-safe live accessor for `get_first_child` (returns `nil` when null or freed)
+    def get_first_child?() : TreeItem?
+      get_first_child().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_first_child?`
+    def first_child? : TreeItem?
+      get_first_child?
     end
     def get_next_in_tree(wrap : Bool = false) : TreeItem
       mb = ::Godot::MethodBinds::TreeItem.mb_get_next_in_tree
@@ -72218,12 +76664,20 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TreeItem)
     end
+    # Nil-safe live accessor for `get_next_in_tree` (returns `nil` when null or freed)
+    def get_next_in_tree?(wrap : Bool = false) : TreeItem?
+      get_next_in_tree(wrap).if_alive
+    end
     def get_prev_in_tree(wrap : Bool = false) : TreeItem
       mb = ::Godot::MethodBinds::TreeItem.mb_get_prev_in_tree
       val_0 = wrap
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TreeItem)
+    end
+    # Nil-safe live accessor for `get_prev_in_tree` (returns `nil` when null or freed)
+    def get_prev_in_tree?(wrap : Bool = false) : TreeItem?
+      get_prev_in_tree(wrap).if_alive
     end
     def get_next_visible(wrap : Bool = false) : TreeItem
       mb = ::Godot::MethodBinds::TreeItem.mb_get_next_visible
@@ -72232,6 +76686,10 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TreeItem)
     end
+    # Nil-safe live accessor for `get_next_visible` (returns `nil` when null or freed)
+    def get_next_visible?(wrap : Bool = false) : TreeItem?
+      get_next_visible(wrap).if_alive
+    end
     def get_prev_visible(wrap : Bool = false) : TreeItem
       mb = ::Godot::MethodBinds::TreeItem.mb_get_prev_visible
       val_0 = wrap
@@ -72239,12 +76697,20 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TreeItem)
     end
+    # Nil-safe live accessor for `get_prev_visible` (returns `nil` when null or freed)
+    def get_prev_visible?(wrap : Bool = false) : TreeItem?
+      get_prev_visible(wrap).if_alive
+    end
     def get_child(index : Int64) : TreeItem
       mb = ::Godot::MethodBinds::TreeItem.mb_get_child
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), TreeItem)
+    end
+    # Nil-safe live accessor for `get_child` (returns `nil` when null or freed)
+    def get_child?(index : Int64) : TreeItem?
+      get_child(index).if_alive
     end
     def get_child_count() : Int64
       mb = ::Godot::MethodBinds::TreeItem.mb_get_child_count
@@ -72262,14 +76728,14 @@ module Godot
     end
     def move_before(item : TreeItem?) : Void
       mb = ::Godot::MethodBinds::TreeItem.mb_move_before
-      arg_ptr_0 = item ? item.pointer : Pointer(Void).null
+      arg_ptr_0 = item ? item.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def move_after(item : TreeItem?) : Void
       mb = ::Godot::MethodBinds::TreeItem.mb_move_after
-      arg_ptr_0 = item ? item.pointer : Pointer(Void).null
+      arg_ptr_0 = item ? item.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -72355,13 +76821,21 @@ module Godot
       super(pointer)
     end
     def create_from_faces(faces : Godot::PackedVector3Array | ::Array(Godot::Vector3)) : Bool
+      if @destroyed
+        _on_dead_engine_access!
+        return false
+      elsif @pointer.null?
+        return false
+      end
+      begin
       mb = ::Godot::MethodBinds::TriangleMesh.mb_create_from_faces
       pba_0 = Bridge.make_packed_array(36, faces)
       arg_0 = pba_0
       args = StaticArray[arg_0]
       godot_ptrcall_bool(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_godot_container(36, pba_0)
+      ensure
+        Bridge.free_godot_container(36, pba_0)
+      end
     end
     # Predicate alias for `create_from_faces`
     def create_from_faces?(faces : Godot::PackedVector3Array | ::Array(Godot::Vector3)) : Bool
@@ -72643,7 +77117,7 @@ module Godot
     end
     def set_curve(curve : Curve?) : Void
       mb = ::Godot::MethodBinds::TubeTrailMesh.mb_set_curve
-      arg_ptr_0 = curve ? curve.pointer : Pointer(Void).null
+      arg_ptr_0 = curve ? curve.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
@@ -72651,6 +77125,14 @@ module Godot
     def get_curve() : Curve
       mb = ::Godot::MethodBinds::TubeTrailMesh.mb_get_curve
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Curve)
+    end
+    # Nil-safe live accessor for `get_curve` (returns `nil` when null or freed)
+    def get_curve?() : Curve?
+      get_curve().if_alive
+    end
+    # Nil-safe shorthand accessor for `get_curve?`
+    def curve? : Curve?
+      get_curve?
     end
     # Property `radius` getter
     def radius
@@ -73007,8 +77489,15 @@ module Godot
       EaseOutIn = 3_i64
     end
     def tween_property(object : Godot::Object?, property : NodePath | String, final_val : Pointer(Void), duration : Float64) : PropertyTweener
+      if @destroyed
+        _on_dead_engine_access!
+        return PropertyTweener._null_return
+      elsif @pointer.null?
+        return PropertyTweener._null_return
+      end
+      begin
       mb = ::Godot::MethodBinds::Tween.mb_tween_property
-      arg_ptr_0 = object ? object.pointer : Pointer(Void).null
+      arg_ptr_0 = object ? object.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       np_1 = Bridge.make_nodepath(property.to_s)
       arg_1 = np_1
@@ -73018,8 +77507,13 @@ module Godot
       arg_3 = pointerof(val_3).as(Void*)
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), PropertyTweener)
-    ensure
-      Bridge.free_nodepath(np_1)
+      ensure
+        Bridge.free_nodepath(np_1)
+      end
+    end
+    # Nil-safe live accessor for `tween_property` (returns `nil` when null or freed)
+    def tween_property?(object : Godot::Object?, property : NodePath | String, final_val : Pointer(Void), duration : Float64) : PropertyTweener?
+      tween_property(object, property, final_val, duration).if_alive
     end
     def tween_interval(time : Float64) : IntervalTweener
       mb = ::Godot::MethodBinds::Tween.mb_tween_interval
@@ -73028,12 +77522,20 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), IntervalTweener)
     end
+    # Nil-safe live accessor for `tween_interval` (returns `nil` when null or freed)
+    def tween_interval?(time : Float64) : IntervalTweener?
+      tween_interval(time).if_alive
+    end
     def tween_callback(callback : Pointer(Void)) : CallbackTweener
       mb = ::Godot::MethodBinds::Tween.mb_tween_callback
       val_0 = callback
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), CallbackTweener)
+    end
+    # Nil-safe live accessor for `tween_callback` (returns `nil` when null or freed)
+    def tween_callback?(callback : Pointer(Void)) : CallbackTweener?
+      tween_callback(callback).if_alive
     end
     def tween_method(method : Pointer(Void), from : Pointer(Void), to : Pointer(Void), duration : Float64) : MethodTweener
       mb = ::Godot::MethodBinds::Tween.mb_tween_method
@@ -73048,12 +77550,20 @@ module Godot
       args = StaticArray[arg_0, arg_1, arg_2, arg_3]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), MethodTweener)
     end
+    # Nil-safe live accessor for `tween_method` (returns `nil` when null or freed)
+    def tween_method?(method : Pointer(Void), from : Pointer(Void), to : Pointer(Void), duration : Float64) : MethodTweener?
+      tween_method(method, from, to, duration).if_alive
+    end
     def tween_subtween(subtween : Tween?) : SubtweenTweener
       mb = ::Godot::MethodBinds::Tween.mb_tween_subtween
-      arg_ptr_0 = subtween ? subtween.pointer : Pointer(Void).null
+      arg_ptr_0 = subtween ? subtween.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), SubtweenTweener)
+    end
+    # Nil-safe live accessor for `tween_subtween` (returns `nil` when null or freed)
+    def tween_subtween?(subtween : Tween?) : SubtweenTweener?
+      tween_subtween(subtween).if_alive
     end
     def tween_await(signal : Pointer(Void)) : AwaitTweener
       mb = ::Godot::MethodBinds::Tween.mb_tween_await
@@ -73061,6 +77571,10 @@ module Godot
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), AwaitTweener)
+    end
+    # Nil-safe live accessor for `tween_await` (returns `nil` when null or freed)
+    def tween_await?(signal : Pointer(Void)) : AwaitTweener?
+      tween_await(signal).if_alive
     end
     def custom_step(delta : Float64) : Bool
       mb = ::Godot::MethodBinds::Tween.mb_custom_step
@@ -73127,10 +77641,14 @@ module Godot
     end
     def bind_node(node : Node?) : Tween
       mb = ::Godot::MethodBinds::Tween.mb_bind_node
-      arg_ptr_0 = node ? node.pointer : Pointer(Void).null
+      arg_ptr_0 = node ? node.live_pointer : Pointer(Void).null
       arg_0 = pointerof(arg_ptr_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Tween)
+    end
+    # Nil-safe live accessor for `bind_node` (returns `nil` when null or freed)
+    def bind_node?(node : Node?) : Tween?
+      bind_node(node).if_alive
     end
     def set_process_mode(mode : TweenProcessMode | Int) : Tween
       mb = ::Godot::MethodBinds::Tween.mb_set_process_mode
@@ -73139,12 +77657,20 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Tween)
     end
+    # Nil-safe live accessor for `set_process_mode` (returns `nil` when null or freed)
+    def set_process_mode?(mode : TweenProcessMode | Int) : Tween?
+      set_process_mode(mode).if_alive
+    end
     def set_pause_mode(mode : TweenPauseMode | Int) : Tween
       mb = ::Godot::MethodBinds::Tween.mb_set_pause_mode
       val_0 = mode.is_a?(Int) ? mode.to_i64 : mode.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Tween)
+    end
+    # Nil-safe live accessor for `set_pause_mode` (returns `nil` when null or freed)
+    def set_pause_mode?(mode : TweenPauseMode | Int) : Tween?
+      set_pause_mode(mode).if_alive
     end
     def set_ignore_time_scale(ignore : Bool = true) : Tween
       mb = ::Godot::MethodBinds::Tween.mb_set_ignore_time_scale
@@ -73153,6 +77679,10 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Tween)
     end
+    # Nil-safe live accessor for `set_ignore_time_scale` (returns `nil` when null or freed)
+    def set_ignore_time_scale?(ignore : Bool = true) : Tween?
+      set_ignore_time_scale(ignore).if_alive
+    end
     def set_parallel(parallel : Bool = true) : Tween
       mb = ::Godot::MethodBinds::Tween.mb_set_parallel
       val_0 = parallel
@@ -73160,12 +77690,20 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Tween)
     end
+    # Nil-safe live accessor for `set_parallel` (returns `nil` when null or freed)
+    def set_parallel?(parallel : Bool = true) : Tween?
+      set_parallel(parallel).if_alive
+    end
     def set_loops(loops : Int64 = 0_i64) : Tween
       mb = ::Godot::MethodBinds::Tween.mb_set_loops
       val_0 = loops.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Tween)
+    end
+    # Nil-safe live accessor for `set_loops` (returns `nil` when null or freed)
+    def set_loops?(loops : Int64 = 0_i64) : Tween?
+      set_loops(loops).if_alive
     end
     def get_loops_left() : Int64
       mb = ::Godot::MethodBinds::Tween.mb_get_loops_left
@@ -73178,12 +77716,20 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Tween)
     end
+    # Nil-safe live accessor for `set_speed_scale` (returns `nil` when null or freed)
+    def set_speed_scale?(speed : Float64) : Tween?
+      set_speed_scale(speed).if_alive
+    end
     def set_trans(trans : TransitionType | Int) : Tween
       mb = ::Godot::MethodBinds::Tween.mb_set_trans
       val_0 = trans.is_a?(Int) ? trans.to_i64 : trans.value.to_i64
       arg_0 = pointerof(val_0).as(Void*)
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Tween)
+    end
+    # Nil-safe live accessor for `set_trans` (returns `nil` when null or freed)
+    def set_trans?(trans : TransitionType | Int) : Tween?
+      set_trans(trans).if_alive
     end
     def set_ease(ease : EaseType | Int) : Tween
       mb = ::Godot::MethodBinds::Tween.mb_set_ease
@@ -73192,13 +77738,25 @@ module Godot
       args = StaticArray[arg_0]
       godot_ptrcall_obj(mb, @pointer, args.to_unsafe.as(Void**), Tween)
     end
+    # Nil-safe live accessor for `set_ease` (returns `nil` when null or freed)
+    def set_ease?(ease : EaseType | Int) : Tween?
+      set_ease(ease).if_alive
+    end
     def parallel() : Tween
       mb = ::Godot::MethodBinds::Tween.mb_parallel
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Tween)
     end
+    # Nil-safe live accessor for `parallel` (returns `nil` when null or freed)
+    def parallel?() : Tween?
+      parallel().if_alive
+    end
     def chain() : Tween
       mb = ::Godot::MethodBinds::Tween.mb_chain
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, Tween)
+    end
+    # Nil-safe live accessor for `chain` (returns `nil` when null or freed)
+    def chain?() : Tween?
+      chain().if_alive
     end
     def self.interpolate_value(initial_value : Pointer(Void), delta_value : Pointer(Void), elapsed_time : Float64, duration : Float64, trans_type : TransitionType | Int, ease_type : EaseType | Int) : Pointer(Void)
       mb = ::Godot::MethodBinds::Tween.mb_interpolate_value
@@ -73488,6 +78046,13 @@ module Godot
       super(pointer)
     end
     def set_target_node(index : Int64, target_node : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TwoBoneIK3D.mb_set_target_node
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -73495,8 +78060,9 @@ module Godot
       arg_1 = np_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_1)
+      ensure
+        Bridge.free_nodepath(np_1)
+      end
     end
     def get_target_node(index : Int64) : NodePath
       val_0 = index.to_i64
@@ -73505,6 +78071,13 @@ module Godot
       NodePath.new(godot_call_str("get_target_node", index))
     end
     def set_pole_node(index : Int64, pole_node : NodePath | String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TwoBoneIK3D.mb_set_pole_node
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -73512,8 +78085,9 @@ module Godot
       arg_1 = np_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_nodepath(np_1)
+      ensure
+        Bridge.free_nodepath(np_1)
+      end
     end
     def get_pole_node(index : Int64) : NodePath
       val_0 = index.to_i64
@@ -73522,6 +78096,13 @@ module Godot
       NodePath.new(godot_call_str("get_pole_node", index))
     end
     def set_root_bone_name(index : Int64, bone_name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TwoBoneIK3D.mb_set_root_bone_name
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -73529,8 +78110,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_root_bone_name(index : Int64) : String
       val_0 = index.to_i64
@@ -73555,6 +78137,13 @@ module Godot
       godot_ptrcall_int(mb, @pointer, args.to_unsafe.as(Void**))
     end
     def set_middle_bone_name(index : Int64, bone_name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TwoBoneIK3D.mb_set_middle_bone_name
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -73562,8 +78151,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_middle_bone_name(index : Int64) : String
       val_0 = index.to_i64
@@ -73620,6 +78210,13 @@ module Godot
       godot_ptrcall_val(mb, @pointer, args.to_unsafe.as(Void**), Vector3)
     end
     def set_end_bone_name(index : Int64, bone_name : String) : Void
+      if @destroyed
+        _on_dead_engine_access!
+        return
+      elsif @pointer.null?
+        return
+      end
+      begin
       mb = ::Godot::MethodBinds::TwoBoneIK3D.mb_set_end_bone_name
       val_0 = index.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -73627,8 +78224,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_void(mb, @pointer, args.to_unsafe.as(Void**))
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def get_end_bone_name(index : Int64) : String
       val_0 = index.to_i64
@@ -73831,6 +78429,13 @@ module Godot
       super(pointer)
     end
     def listen(port : Int64, bind_address : String = "*") : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::UDPServer.mb_listen
       val_0 = port.to_i64
       arg_0 = pointerof(val_0).as(Void*)
@@ -73838,8 +78443,9 @@ module Godot
       arg_1 = str_1
       args = StaticArray[arg_0, arg_1]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_string(str_1)
+      ensure
+        Bridge.free_string(str_1)
+      end
     end
     def poll() : Godot::Error
       mb = ::Godot::MethodBinds::UDPServer.mb_poll
@@ -73876,6 +78482,10 @@ module Godot
     def take_connection() : PacketPeerUDP
       mb = ::Godot::MethodBinds::UDPServer.mb_take_connection
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, PacketPeerUDP)
+    end
+    # Nil-safe live accessor for `take_connection` (returns `nil` when null or freed)
+    def take_connection?() : PacketPeerUDP?
+      take_connection().if_alive
     end
     def stop() : Void
       mb = ::Godot::MethodBinds::UDPServer.mb_stop
@@ -73928,17 +78538,29 @@ module Godot
       super(pointer)
     end
     def listen(path : String) : Godot::Error
+      if @destroyed
+        _on_dead_engine_access!
+        return Godot::Error.new(0_i64)
+      elsif @pointer.null?
+        return Godot::Error.new(0_i64)
+      end
+      begin
       mb = ::Godot::MethodBinds::UDSServer.mb_listen
       str_0 = Bridge.make_string(path)
       arg_0 = str_0
       args = StaticArray[arg_0]
       godot_ptrcall_enum(mb, @pointer, args.to_unsafe.as(Void**), Godot::Error)
-    ensure
-      Bridge.free_string(str_0)
+      ensure
+        Bridge.free_string(str_0)
+      end
     end
     def take_connection() : StreamPeerUDS
       mb = ::Godot::MethodBinds::UDSServer.mb_take_connection
       godot_ptrcall_obj(mb, @pointer, Pointer(Pointer(Void)).null, StreamPeerUDS)
+    end
+    # Nil-safe live accessor for `take_connection` (returns `nil` when null or freed)
+    def take_connection?() : StreamPeerUDS?
+      take_connection().if_alive
     end
   end
 end

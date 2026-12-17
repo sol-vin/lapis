@@ -10,6 +10,7 @@ module Godot
 
     # Idiomatic child count getter
     def child_count : Int32
+      return 0 unless ensure_operation_allowed!("child_count")
       return children.size.to_i32 if @pointer.null?
       get_child_count.to_i32
     end
@@ -17,11 +18,13 @@ module Godot
     @local_name : String?
 
     def name : String
+      return @local_name || "" unless ensure_operation_allowed!("name")
       return @local_name || "" if @pointer.null?
       get_name
     end
 
     def name=(val : String)
+      return unless ensure_operation_allowed!("name=")
       if @pointer.null?
         @local_name = val
         return
@@ -29,11 +32,16 @@ module Godot
       set_name(val)
     end
 
-    # Returns the SceneTree containing this node, or nil if not inside the tree
+    # Returns the SceneTree containing this node, or nil if orphan, detached, or freed
+    # (checks `is_inside_tree` first to avoid Godot C++ `ERR_FAIL_NULL_V(data.tree)` error spam).
     def get_tree? : SceneTree?
-      return nil if @pointer.null?
-      tree = get_tree
-      (tree.nil? || tree.pointer.null?) ? nil : tree
+      return nil unless alive? && is_inside_tree
+      get_tree.if_alive
+    end
+
+    # Shorthand alias for `get_tree?`
+    def tree? : SceneTree?
+      get_tree?
     end
 
     # Overload: Instantiates a Node of class T, configures it in block, adds it as child, and returns it.
@@ -69,12 +77,15 @@ module Godot
     # Enforces thread-safety: off-thread calls raise ThreadAffinityError when attached to SceneTree.
     # Returns concrete instance type T for seamless chaining and assignment.
     def add_child(node : T, force_readable_name : Bool = false, internal : InternalMode | Int = 0) : T forall T
+      return node unless ensure_operation_allowed!("add_child")
+      return node unless node.as(Node).ensure_operation_allowed!("add_child")
       Godot::ThreadSafety.assert_main_thread!("add_child", "Node", self, node)
       if @pointer.null?
         children << node.as(Node)
         STANDALONE_PARENTS[node.object_id] = self
         return node
       end
+      return node if node.as(Node).live_pointer.null?
       if busy_setting_up_children?
         defer_add_child(node.as(Node), force_readable_name, internal)
       else
@@ -159,12 +170,14 @@ module Godot
     # Enforces thread-safety: off-thread calls raise ThreadAffinityError when attached to SceneTree.
     def remove_child(node : Node?) : Void
       return unless node
+      return unless ensure_operation_allowed!("remove_child")
       Godot::ThreadSafety.assert_main_thread!("remove_child", "Node", self, node)
       if @pointer.null?
         children.delete(node)
         STANDALONE_PARENTS.delete(node.object_id)
         return
       end
+      return unless node.alive?
       previous_def(node)
     end
 
@@ -182,6 +195,8 @@ module Godot
     # Enforces thread-safety: off-thread calls raise ThreadAffinityError when attached to SceneTree.
     def reparent(new_parent : Node?, keep_global_transform : Bool = true) : Void
       return unless new_parent
+      return unless ensure_operation_allowed!("reparent")
+      return unless new_parent.ensure_operation_allowed!("reparent")
       Godot::ThreadSafety.assert_main_thread!("reparent", "Node", self, new_parent)
       if @pointer.null?
         if lp = STANDALONE_PARENTS[object_id]?
@@ -190,6 +205,7 @@ module Godot
         new_parent.add_child(self)
         return
       end
+      return if new_parent.live_pointer.null?
       previous_def(new_parent, keep_global_transform)
     end
 
@@ -215,8 +231,10 @@ module Godot
     # Enforces thread-safety: off-thread calls raise ThreadAffinityError when attached to SceneTree.
     def replace_by(node : Node?, keep_groups : Bool = false) : Void
       return unless node
+      return unless ensure_operation_allowed!("replace_by")
+      return unless node.ensure_operation_allowed!("replace_by")
       Godot::ThreadSafety.assert_main_thread!("replace_by", "Node", self, node)
-      return if @pointer.null?
+      return if @pointer.null? || node.live_pointer.null?
       previous_def(node, keep_groups)
     end
 
@@ -236,6 +254,8 @@ module Godot
     end
 
     def add_sibling(sibling : T, force_readable_name : Bool = false) : T forall T
+      return sibling unless ensure_operation_allowed!("add_sibling")
+      return sibling unless sibling.as(Node).ensure_operation_allowed!("add_sibling")
       Godot::ThreadSafety.assert_main_thread!("add_sibling", "Node", self, sibling)
       if @pointer.null?
         if p = get_parent?
@@ -243,6 +263,7 @@ module Godot
         end
         return sibling
       end
+      return sibling if sibling.as(Node).live_pointer.null?
       if (p = get_parent?) && p.busy_setting_up_children?
         call_deferred("add_sibling", sibling.as(Node), force_readable_name)
       else
@@ -321,8 +342,9 @@ module Godot
     # Enforces thread-safety: off-thread calls raise ThreadAffinityError when attached to SceneTree.
     def move_child(child_node : Node?, to_index : Int64) : Void
       return unless child_node
+      return unless ensure_operation_allowed!("move_child")
       Godot::ThreadSafety.assert_main_thread!("move_child", "Node", self, child_node)
-      return if @pointer.null?
+      return if @pointer.null? || !child_node.alive?
       previous_def(child_node, to_index)
     end
 
@@ -383,20 +405,29 @@ module Godot
       previous_def
     end
 
-    # Returns the parent Node, or nil if orphan
+    # Returns the parent Node, or nil if orphan, detached, or freed
     def get_parent? : Node?
-      return STANDALONE_PARENTS[object_id]? if @pointer.null?
+      if @pointer.null? && !@destroyed && !@_null_engine_return
+        return STANDALONE_PARENTS[object_id]?.try(&.presence)
+      end
       return nil unless alive?
-      p = get_parent
-      p.pointer.null? ? nil : p
+      get_parent.if_alive
     end
 
-    # Returns the viewport this node is attached to, or nil if detached/orphan
+    # Shorthand alias for `get_parent?`
+    def parent? : Node?
+      get_parent?
+    end
+
+    # Returns the viewport this node is attached to, or nil if detached, orphan, or freed
     def get_viewport? : Viewport?
-      return nil unless alive?
-      return nil if @pointer.null?
-      vp = get_viewport
-      vp.pointer.null? ? nil : vp
+      return nil unless alive? && is_inside_tree
+      get_viewport.if_alive
+    end
+
+    # Shorthand alias for `get_viewport?`
+    def viewport? : Viewport?
+      get_viewport?
     end
 
     # Checks if this node, or any ancestor above it in the scene tree, belongs to `group`.
@@ -461,12 +492,19 @@ module Godot
       ancestor?(type) || raise NilAssertionError.new("No #{T.name} ancestor found for node '#{name}'")
     end
 
-    # Retrieves child at specified index, or nil if not found
+    # Retrieves child at specified index, or nil if not found or freed
     def get_child?(idx : Int, include_internal : Bool = false) : Node?
+      if @pointer.null? && !@destroyed && !@_null_engine_return
+        if kids = @local_children
+          if idx >= 0 && idx < kids.size
+            return kids[idx].presence
+          end
+        end
+        return nil
+      end
       return nil unless alive?
-      return nil if @pointer.null?
-      c = get_child(idx.to_i64, include_internal)
-      c.pointer.null? ? nil : c
+      return nil if idx < 0 || idx.to_i64 >= get_child_count(include_internal)
+      get_child(idx.to_i64, include_internal).if_alive
     end
 
     # Retrieves child at specified index cast to type T, or nil if not found or not matching type
@@ -558,20 +596,23 @@ module Godot
       previous_def(include_internal)
     end
 
-    # Returns an Array containing all child nodes belonging to this node.
+    # Returns an Array containing all active child nodes belonging to this node.
     def get_children(include_internal : Bool = false) : ::Array(Node)
-      check_alive!
+      return ::Array(Node).new unless ensure_operation_allowed!("get_children")
       if @pointer.null?
-        return @local_children ||= ::Array(Node).new
+        loc = (@local_children ||= ::Array(Node).new)
+        loc.reject! { |c| !c.active? }
+        return loc
       end
       count = get_child_count(include_internal)
       return ::Array(Node).new if count <= 0
       children = ::Array(Node).new(count.to_i32)
       0.upto(count - 1) do |i|
         child = get_child(i.to_i64, include_internal)
+        next unless child.active?
         if !child.pointer.null? && (alive = Bridge.find_alive_instance(child.pointer))
           if alive_node = alive.as?(Node)
-            children << alive_node
+            children << alive_node if alive_node.active?
             next
           end
         end
@@ -583,26 +624,30 @@ module Godot
     # Alias for `get_children` (falls back to local children array when running standalone)
     def children(include_internal : Bool = false) : ::Array(Node)
       if @pointer.null?
-        return @local_children ||= ::Array(Node).new
+        return ::Array(Node).new unless ensure_operation_allowed!("children")
+        loc = (@local_children ||= ::Array(Node).new)
+        loc.reject! { |c| !c.active? }
+        return loc
       end
       get_children(include_internal)
     end
 
-    # Yields each child node without allocating an intermediate array.
+    # Yields each active child node without allocating an intermediate array.
     def each_child(include_internal : Bool = false, &block : Node -> Void) : Void
-      check_alive!
+      return unless ensure_operation_allowed!("each_child")
       if @pointer.null?
         if loc = @local_children
-          loc.each { |c| yield c }
+          loc.each { |c| yield c if c.active? }
         end
         return
       end
       count = get_child_count(include_internal)
       0.upto(count - 1) do |i|
         child = get_child(i.to_i64, include_internal)
+        next unless child.active?
         if !child.pointer.null? && (alive = Bridge.find_alive_instance(child.pointer))
           if alive_node = alive.as?(Node)
-            yield alive_node
+            yield alive_node if alive_node.active?
             next
           end
         end
@@ -610,22 +655,13 @@ module Godot
       end
     end
 
-    # Returns all children of this node matching or cast to type T.
+    # Returns all active children of this node matching or cast to type T.
     def get_children_as(type : T.class, include_internal : Bool = false) : ::Array(T) forall T
-      check_alive!
+      return ::Array(T).new unless ensure_operation_allowed!("get_children_as")
       res = ::Array(T).new
-      class_name = T.name.split("::").last
       get_children(include_internal).each do |child|
-        if !child.pointer.null? && (alive = Bridge.find_alive_instance(child.pointer))
-          if typed = alive.as?(T)
-            res << typed
-            next
-          end
-        end
-        if child.is_a?(T)
-          res << child
-        elsif !child.pointer.null? && Bridge.object_is_class(child.pointer, class_name)
-          res << T.new(child.pointer)
+        if typed = child.as_a?(T)
+          res << typed
         end
       end
       res

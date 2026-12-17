@@ -230,8 +230,8 @@ module Lapis
   #     </tr>
   #     <tr>
   #       <td><code>B_DEAD_POINTER_PROTECTION</code></td>
-  #       <td><strong>Dead-Pointer Protection & Access Violation Defense</strong></td>
-  #       <td>Defensive inspection (#alive?, #destroyed?, #check_alive!) and DisposedObjectError.</td>
+  #       <td><strong>Automatic Dead-Pointer Armor & Null-Wrapper Safety</strong></td>
+  #       <td>Zero-syscall 64-bit ObjectID dead-pointer armor, DeadPointerArmor policies, ? engine getters, auto-nullifying properties, and LiveRegistry.</td>
   #     </tr>
   #     <tr>
   #       <td><code>C_BOEHM_GC_VS_REFCOUNTING</code></td>
@@ -457,7 +457,7 @@ module Lapis
     #
     # ##### 5. Memory safety and engine internals (`E_MEMORY_SAFETY_AND_ENGINE_INTERNALS`)
     # - `E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::A_OBJECTDB_AND_MONOTONIC_IDS`: **Godot ObjectDB & Monotonic Instance IDs** &mdash; Mapping native C++ heap pointers to 64-bit monotonic instance IDs to prevent pointer reuse.
-    # - `E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::B_DEAD_POINTER_PROTECTION`: **Dead-Pointer Protection & Access Violation Defense** &mdash; Defensive inspection (#alive?, #destroyed?, #check_alive!) and DisposedObjectError.
+    # - `E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::B_DEAD_POINTER_PROTECTION`: **Automatic Dead-Pointer Armor & Null-Wrapper Safety** &mdash; Zero-syscall 64-bit ObjectID dead-pointer armor, DeadPointerArmor policies, ? engine getters, auto-nullifying properties, and LiveRegistry.
     # - `E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::C_BOEHM_GC_VS_REFCOUNTING`: **Boehm GC vs Godot Reference Counting** &mdash; Bridging Crystal's garbage collector and Godot's atomic reference counter.
     #
     # ##### 6. Scripting and interoperability (`F_SCRIPTING_AND_INTEROPERABILITY`)
@@ -534,7 +534,7 @@ module Lapis
     #
     # ##### `E_MEMORY_SAFETY_AND_ENGINE_INTERNALS`
     # - `E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::A_OBJECTDB_AND_MONOTONIC_IDS`: **Godot ObjectDB & Monotonic Instance IDs** &mdash; Mapping native C++ heap pointers to 64-bit monotonic instance IDs to prevent pointer reuse.
-    # - `E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::B_DEAD_POINTER_PROTECTION`: **Dead-Pointer Protection & Access Violation Defense** &mdash; Defensive inspection (#alive?, #destroyed?, #check_alive!) and DisposedObjectError.
+    # - `E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::B_DEAD_POINTER_PROTECTION`: **Automatic Dead-Pointer Armor & Null-Wrapper Safety** &mdash; Zero-syscall 64-bit ObjectID dead-pointer armor, DeadPointerArmor policies, ? engine getters, auto-nullifying properties, and LiveRegistry.
     # - `E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::C_BOEHM_GC_VS_REFCOUNTING`: **Boehm GC vs Godot Reference Counting** &mdash; Bridging Crystal's garbage collector and Godot's atomic reference counter.
     #
     # ##### `F_SCRIPTING_AND_INTEROPERABILITY`

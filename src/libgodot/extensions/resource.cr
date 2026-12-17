@@ -351,6 +351,11 @@ module Godot
       surface_get_material(surf_idx.to_i64)
     end
 
+    # Returns the `Material` assigned to `surf_idx`, or `nil` if unset or freed.
+    def surface_get_material?(surf_idx : Int) : Material?
+      surface_get_material(surf_idx.to_i64).if_alive
+    end
+
     # Returns the material for the given surface index, downcast to target type T.
     def surface_get_material(surf_idx : Int, *, as type : T.class) : T forall T
       surface_get_material(surf_idx.to_i64).as_a(T)
@@ -378,6 +383,11 @@ module Godot
 
     def material=(val : Godot::Material?) : Void
       set_material(val)
+    end
+
+    # Returns the material assigned to this primitive mesh, or `nil` if unset or freed.
+    def material? : Godot::Material?
+      get_material.if_alive
     end
 
     # Returns the material of this primitive mesh, downcast to target type T.

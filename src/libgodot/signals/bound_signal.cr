@@ -77,25 +77,26 @@ module Godot
     end
 
     # Backwards-compatibility helper redirecting to ConnectFlags::OneShot
-    def connect_one_shot(&block : ::Array(Variant) -> Void) : SignalSubscription
-      connect(flags: ConnectFlags::OneShot, &block)
+    def connect_one_shot(receiver : Godot::Object? = nil, &block : ::Array(Variant) -> Void) : SignalSubscription
+      connect(flags: ConnectFlags::OneShot, receiver: receiver, &block)
     end
 
     # Idiomatic shorthand alias for `connect_one_shot`
-    def once(&block : ::Array(Variant) -> Void) : SignalSubscription
-      connect(flags: ConnectFlags::OneShot, &block)
+    def once(receiver : Godot::Object? = nil, &block : ::Array(Variant) -> Void) : SignalSubscription
+      connect(flags: ConnectFlags::OneShot, receiver: receiver, &block)
     end
 
     # Connects with 1 positional type filter
-    def connect(type0 : T0.class, flags : ConnectFlags = ConnectFlags::None, &block : T0 -> Void) : SignalSubscription forall T0
-      @target.connect(@name, flags) do |args|
+    def connect(type0 : T0.class, flags : ConnectFlags = ConnectFlags::None, receiver : Godot::Object? = nil, &block : T0 -> Void) : SignalSubscription forall T0
+      resolved_receiver = receiver || ::Godot.infer_signal_receiver(@target, block.closure_data)
+      @target.connect(@name, flags, receiver: resolved_receiver) do |args|
         if args.size >= 1
           raw = args[0].raw
           {% if T0 == Godot::Any %}
             block.call(raw)
           {% else %}
-            if raw_node = raw.as?(Godot::Node)
-              if casted = Godot::Node.cast_to?(raw_node, T0)
+            if raw_obj = raw.as?(Godot::Object)
+              if casted = raw_obj.as_a?(T0)
                 block.call(casted)
               end
             elsif raw.is_a?(T0)
@@ -107,16 +108,17 @@ module Godot
     end
 
     # Connects with 2 positional type filters
-    def connect(type0 : T0.class, type1 : T1.class, flags : ConnectFlags = ConnectFlags::None, &block : (T0, T1) -> Void) : SignalSubscription forall T0, T1
-      @target.connect(@name, flags) do |args|
+    def connect(type0 : T0.class, type1 : T1.class, flags : ConnectFlags = ConnectFlags::None, receiver : Godot::Object? = nil, &block : (T0, T1) -> Void) : SignalSubscription forall T0, T1
+      resolved_receiver = receiver || ::Godot.infer_signal_receiver(@target, block.closure_data)
+      @target.connect(@name, flags, receiver: resolved_receiver) do |args|
         if args.size >= 2
           c0 : T0? = nil
           raw0 = args[0].raw
           {% if T0 == Godot::Any %}
             c0 = raw0
           {% else %}
-            if raw0.is_a?(Godot::Node)
-              c0 = Godot::Node.cast_to?(raw0, T0)
+            if raw0.is_a?(Godot::Object)
+              c0 = raw0.as_a?(T0)
             elsif raw0.is_a?(T0)
               c0 = raw0
             end
@@ -127,8 +129,8 @@ module Godot
           {% if T1 == Godot::Any %}
             c1 = raw1
           {% else %}
-            if raw1.is_a?(Godot::Node)
-              c1 = Godot::Node.cast_to?(raw1, T1)
+            if raw1.is_a?(Godot::Object)
+              c1 = raw1.as_a?(T1)
             elsif raw1.is_a?(T1)
               c1 = raw1
             end
@@ -142,13 +144,13 @@ module Godot
     end
 
     # One-shot listener with 1 positional type filter
-    def once(type0 : T0.class, &block : T0 -> Void) : SignalSubscription forall T0
-      connect(type0, flags: ConnectFlags::OneShot, &block)
+    def once(type0 : T0.class, receiver : Godot::Object? = nil, &block : T0 -> Void) : SignalSubscription forall T0
+      connect(type0, flags: ConnectFlags::OneShot, receiver: receiver, &block)
     end
 
     # One-shot listener with 2 positional type filters
-    def once(type0 : T0.class, type1 : T1.class, &block : (T0, T1) -> Void) : SignalSubscription forall T0, T1
-      connect(type0, type1, flags: ConnectFlags::OneShot, &block)
+    def once(type0 : T0.class, type1 : T1.class, receiver : Godot::Object? = nil, &block : (T0, T1) -> Void) : SignalSubscription forall T0, T1
+      connect(type0, type1, flags: ConnectFlags::OneShot, receiver: receiver, &block)
     end
 
     # Connects this signal to a method call on a target object by symbol name

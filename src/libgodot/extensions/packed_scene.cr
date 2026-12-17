@@ -11,17 +11,11 @@ module Godot
     # Instantiates the scene and casts directly to wrapper type T
     def instantiate_as(type : T.class, edit_state : Int64 = 0_i64) : T forall T
       node = instantiate(edit_state)
-      if node.is_a?(T)
-        return node
-      elsif alive = Bridge.find_alive_instance(node.pointer)
-        if typed = alive.as?(T)
-          return typed
-        end
+      if casted = node.as_a?(T)
+        return casted
       end
-      if !node.pointer.null? && Bridge.object_is_class(node.pointer, T.name.split("::").last)
-        return T.new(node.pointer)
-      end
-      T.new(node.pointer)
+      ptr = node.live_pointer
+      ptr.null? ? T._null_return : T.new(ptr)
     end
 
     # Instantiates the scene and casts directly to wrapper type T (named argument alias)
@@ -31,31 +25,18 @@ module Godot
 
     # Instantiates the scene and attempts to cast directly to wrapper type T, returning nil on failure
     def instantiate_as?(type : T.class, edit_state : Int64 = 0_i64) : T? forall T
-      return nil if @pointer.null?
-      node = instantiate(edit_state)
-      return nil if node.pointer.null?
-      if node.is_a?(T)
-        return node
-      elsif alive = Bridge.find_alive_instance(node.pointer)
-        if typed = alive.as?(T)
-          return typed
-        end
-      end
-      if Bridge.object_is_class(node.pointer, T.name.split("::").last)
-        return T.new(node.pointer)
-      end
-      nil
+      return nil unless ensure_operation_allowed!("instantiate_as?")
+      return nil if live_pointer.null?
+      instantiate(edit_state).as_a?(T)
     end
 
     # Safe nil-returning instantiate
     def instantiate?(edit_state : Int64 = 0_i64) : Node?
-      return nil if @pointer.null?
-      ptr = Bridge.packed_scene_instantiate(@pointer, edit_state)
+      return nil unless ensure_operation_allowed!("instantiate?")
+      ptr = live_pointer
       return nil if ptr.null?
-      if inst = Bridge.find_alive_instance(ptr)
-        return inst.as?(Node)
-      end
-      Node.new(ptr)
+      node_ptr = Bridge.packed_scene_instantiate(ptr, edit_state)
+      Node._wrap_ptrcall_return_or_nil(node_ptr)
     end
 
     # Safe nil-returning instantiate with target type

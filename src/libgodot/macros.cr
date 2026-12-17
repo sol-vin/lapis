@@ -1983,23 +1983,27 @@ macro node(decl, &block)
       end
     end
 
-    {% if proc_tb_names.size > 0 %}
-      # Intercept property definitions inside the node to support proc-based ExportToolButtons
-      # (e.g. `property my_button = ->some_method`, `property my_button : Proc(Void) = ->some_method`,
-      # or `property my_button = ->{ ... }`)
-      macro property(*names, &block)
-        \{% for name in names %}
-          \{%
-            p_name = nil
-            p_val = nil
-            if name.is_a?(Assign)
-              p_name = name.target.stringify
-              p_val = name.value
-            elsif name.is_a?(TypeDeclaration)
-              p_name = name.var.stringify
-              p_val = name.value
+    # Intercept property and getter definitions inside `node` / `resource` / `gdclass` to support:
+    # 1. Proc-based ExportToolButtons (`property my_button = ->some_method`)
+    # 2. Automatic dead-pointer eviction on nilable `Godot::Object?` properties and getters
+    macro property(*names, &block)
+      \{% for name in names %}
+        \{%
+          p_name = nil
+          p_val = nil
+          is_nilable_td = false
+          if name.is_a?(Assign)
+            p_name = name.target.stringify
+            p_val = name.value
+          elsif name.is_a?(TypeDeclaration)
+            p_name = name.var.stringify
+            p_val = name.value
+            if name.type && name.type.is_a?(Union) && name.type.types.size == 2 && name.type.types.any? { |ut| ut.stringify == "Nil" || ut.stringify == "::Nil" }
+              is_nilable_td = true
             end
-          %}
+          end
+        %}
+        {% if proc_tb_names.size > 0 %}
           \{% if p_name && {{proc_tb_names}}.includes?(p_name) && p_val && p_val.is_a?(ProcPointer) %}
             \{% m_name = p_val.name %}
             @\{{p_name.id}} : Proc(Void)? = nil
@@ -2030,14 +2034,101 @@ macro node(decl, &block)
             def \{{p_name.id}}=(val : Proc(Void))
               @\{{p_name.id}} = val
             end
+          \{% elsif is_nilable_td && !block %}
+            \{% if p_val && !p_val.is_a?(Nop) %}
+              @\{{p_name.id}} : \{{name.type}} = \{{p_val}}
+            \{% else %}
+              @\{{p_name.id}} : \{{name.type}}
+            \{% end %}
+            def \{{p_name.id}} : \{{name.type}}
+              if __val = @\{{p_name.id}}
+                if __val.is_a?(::Godot::Object)
+                  __val.active? ? __val : (@\{{p_name.id}} = nil)
+                else
+                  __val
+                end
+              end
+            end
+            def \{{p_name.id}}=(__val : \{{name.type}})
+              if __val.is_a?(::Godot::Object) && !__val.active?
+                @\{{p_name.id}} = nil
+              else
+                @\{{p_name.id}} = __val
+              end
+            end
           \{% elsif block %}
             ::property \{{name}} \{{block}}
           \{% else %}
             ::property \{{name}}
           \{% end %}
+        {% else %}
+          \{% if is_nilable_td && !block %}
+            \{% if p_val && !p_val.is_a?(Nop) %}
+              @\{{p_name.id}} : \{{name.type}} = \{{p_val}}
+            \{% else %}
+              @\{{p_name.id}} : \{{name.type}}
+            \{% end %}
+            def \{{p_name.id}} : \{{name.type}}
+              if __val = @\{{p_name.id}}
+                if __val.is_a?(::Godot::Object)
+                  __val.active? ? __val : (@\{{p_name.id}} = nil)
+                else
+                  __val
+                end
+              end
+            end
+            def \{{p_name.id}}=(__val : \{{name.type}})
+              if __val.is_a?(::Godot::Object) && !__val.active?
+                @\{{p_name.id}} = nil
+              else
+                @\{{p_name.id}} = __val
+              end
+            end
+          \{% elsif block %}
+            ::property \{{name}} \{{block}}
+          \{% else %}
+            ::property \{{name}}
+          \{% end %}
+        {% end %}
+      \{% end %}
+    end
+
+    macro getter(*names, &block)
+      \{% for name in names %}
+        \{%
+          g_name = nil
+          g_val = nil
+          is_nilable_td = false
+          if name.is_a?(TypeDeclaration)
+            g_name = name.var.stringify
+            g_val = name.value
+            if name.type && name.type.is_a?(Union) && name.type.types.size == 2 && name.type.types.any? { |ut| ut.stringify == "Nil" || ut.stringify == "::Nil" }
+              is_nilable_td = true
+            end
+          end
+        %}
+        \{% if is_nilable_td && !block %}
+          \{% if g_val && !g_val.is_a?(Nop) %}
+            @\{{g_name.id}} : \{{name.type}} = \{{g_val}}
+          \{% else %}
+            @\{{g_name.id}} : \{{name.type}}
+          \{% end %}
+          def \{{g_name.id}} : \{{name.type}}
+            if __val = @\{{g_name.id}}
+              if __val.is_a?(::Godot::Object)
+                __val.active? ? __val : (@\{{g_name.id}} = nil)
+              else
+                __val
+              end
+            end
+          end
+        \{% elsif block %}
+          ::getter \{{name}} \{{block}}
+        \{% else %}
+          ::getter \{{name}}
         \{% end %}
-      end
-    {% end %}
+      \{% end %}
+    end
 
     # DSL directives for in-body autoload configuration
     macro autoload(*args, **kwargs)
@@ -2880,7 +2971,7 @@ macro node(decl, &block)
                 {% if is_nilable %}
                   self.{{var_name.id}} = nil
                 {% else %}
-                  self.{{var_name.id}} = {{resolved_obj_type}}.new(Pointer(Void).null)
+                  self.{{var_name.id}} = {{resolved_obj_type}}._null_return
                 {% end %}
               else
                 self.{{var_name.id}} = ::Godot::RefCounted._resolve_property_instance({{resolved_obj_type}}, obj_ptr)
@@ -3016,14 +3107,14 @@ macro node(decl, &block)
             {% elsif is_enum_prop %}
               ret_ptr.as(Int64*).value = self.{{var_name.id}}.try(&.to_i64) || 0_i64
             {% elsif is_obj_prop %}
-              ret_ptr.as(Void**).value = @{{var_name.id}}.try(&.pointer) || Pointer(Void).null
+              ret_ptr.as(Void**).value = self.{{var_name.id}}.try(&.live_pointer) || Pointer(Void).null
             {% end %}
         {% elsif item[0] == :custom_string_enum %}
           when "{{item[1].id}}"
             ret_ptr.as(Pointer(UInt8)*).value = self.{{item[1].id}}.to_unsafe
         {% elsif item[0] == :custom_material_prop %}
           when "{{item[1].id}}"
-            ret_ptr.as(Void**).value = @{{item[1].id}}.try(&.pointer) || Pointer(Void).null
+            ret_ptr.as(Void**).value = self.{{item[1].id}}.try(&.live_pointer) || Pointer(Void).null
         {% end %}
       {% end %}
       else
@@ -4269,12 +4360,14 @@ macro resource_card(decl, &block)
       # Creates an independent deep clone of this resource card
       def clone_card : self
         dup_res = self.duplicate(true)
-        if alive = ::Godot::Bridge.find_alive_instance(dup_res.pointer)
+        ptr = dup_res.live_pointer
+        return self.class._null_return if ptr.null?
+        if alive = ::Godot::Bridge.find_alive_instance(ptr)
           if typed = alive.as?(self)
             return typed
           end
         end
-        self.class.new(dup_res.pointer)
+        self.class.new(ptr)
       end
     end
   {% else %}
@@ -5331,6 +5424,8 @@ macro gmodule(decl, &block)
               if raw_obj_ptr.null?
                 {% if is_nilable_prop %}
                   self.{{var_name.id}} = nil
+                {% else %}
+                  self.{{var_name.id}} = {{resolved_obj_type.id}}._null_return
                 {% end %}
               else
                 self.{{var_name.id}} = ::Godot::RefCounted._resolve_property_instance({{resolved_obj_type.id}}, raw_obj_ptr)
@@ -5476,14 +5571,14 @@ macro gmodule(decl, &block)
                 ret_ptr.as(Int64*).value = self.{{var_name.id}}.to_i64
               {% end %}
             {% elsif is_obj_prop %}
-              ret_ptr.as(Void**).value = @{{var_name.id}}.try(&.pointer) || Pointer(Void).null
+              ret_ptr.as(Void**).value = self.{{var_name.id}}.try(&.live_pointer) || Pointer(Void).null
             {% end %}
         {% elsif item[0] == :custom_string_enum %}
           when "{{item[1].id}}"
             ret_ptr.as(Pointer(UInt8)*).value = self.{{item[1].id}}.to_unsafe
         {% elsif item[0] == :custom_material_prop %}
           when "{{item[1].id}}"
-            ret_ptr.as(Void**).value = @{{item[1].id}}.try(&.pointer) || Pointer(Void).null
+            ret_ptr.as(Void**).value = self.{{item[1].id}}.try(&.live_pointer) || Pointer(Void).null
         {% end %}
       {% end %}
       else
@@ -5506,6 +5601,87 @@ macro gmodule(decl, &block)
       else
         super
       end
+    end
+
+    macro property(*names, &block)
+      \{% for name in names %}
+        \{%
+          p_name = nil
+          p_val = nil
+          is_nilable_td = false
+          if name.is_a?(TypeDeclaration)
+            p_name = name.var.stringify
+            p_val = name.value
+            if name.type && name.type.is_a?(Union) && name.type.types.size == 2 && name.type.types.any? { |ut| ut.stringify == "Nil" || ut.stringify == "::Nil" }
+              is_nilable_td = true
+            end
+          end
+        %}
+        \{% if is_nilable_td && !block %}
+          \{% if p_val && !p_val.is_a?(Nop) %}
+            @\{{p_name.id}} : \{{name.type}} = \{{p_val}}
+          \{% else %}
+            @\{{p_name.id}} : \{{name.type}}
+          \{% end %}
+          def \{{p_name.id}} : \{{name.type}}
+            if __val = @\{{p_name.id}}
+              if __val.is_a?(::Godot::Object)
+                __val.active? ? __val : (@\{{p_name.id}} = nil)
+              else
+                __val
+              end
+            end
+          end
+          def \{{p_name.id}}=(__val : \{{name.type}})
+            if __val.is_a?(::Godot::Object) && !__val.active?
+              @\{{p_name.id}} = nil
+            else
+              @\{{p_name.id}} = __val
+            end
+          end
+        \{% elsif block %}
+          ::property \{{name}} \{{block}}
+        \{% else %}
+          ::property \{{name}}
+        \{% end %}
+      \{% end %}
+    end
+
+    macro getter(*names, &block)
+      \{% for name in names %}
+        \{%
+          g_name = nil
+          g_val = nil
+          is_nilable_td = false
+          if name.is_a?(TypeDeclaration)
+            g_name = name.var.stringify
+            g_val = name.value
+            if name.type && name.type.is_a?(Union) && name.type.types.size == 2 && name.type.types.any? { |ut| ut.stringify == "Nil" || ut.stringify == "::Nil" }
+              is_nilable_td = true
+            end
+          end
+        %}
+        \{% if is_nilable_td && !block %}
+          \{% if g_val && !g_val.is_a?(Nop) %}
+            @\{{g_name.id}} : \{{name.type}} = \{{g_val}}
+          \{% else %}
+            @\{{g_name.id}} : \{{name.type}}
+          \{% end %}
+          def \{{g_name.id}} : \{{name.type}}
+            if __val = @\{{g_name.id}}
+              if __val.is_a?(::Godot::Object)
+                __val.active? ? __val : (@\{{g_name.id}} = nil)
+              else
+                __val
+              end
+            end
+          end
+        \{% elsif block %}
+          ::getter \{{name}} \{{block}}
+        \{% else %}
+          ::getter \{{name}}
+        \{% end %}
+      \{% end %}
     end
 
     {% if raw_stmts.any? { |s| s.is_a?(VisibilityModifier) && s.exp.doc } %}

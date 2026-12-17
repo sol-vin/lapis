@@ -131,7 +131,8 @@ static BridgeAPI g_bridge_api = {
     bridge_make_godot_dictionary,
     bridge_free_godot_container,
     bridge_unpack_godot_container,
-    bridge_object_call_ret_variant
+    bridge_object_call_ret_variant,
+    bridge_method_bind_ptrcall_checked
 };
 
 // ==============================================================================

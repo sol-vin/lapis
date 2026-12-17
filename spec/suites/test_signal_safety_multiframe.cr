@@ -128,7 +128,7 @@ test_suite "SignalSafetyMultiFrame" do
     emitter.destroy
   end
 
-  test "Pillar 3: emitting signals on destroyed emitters raises DisposedObjectError safely" do
+  test "Pillar 3: emitting signals on destroyed emitters absorbs safely by default and raises DisposedObjectError in strict mode" do
     emitter = Godot.create(SignalSafetyEmitterNode)
     root.call("add_child", emitter)
     root.call("remove_child", emitter)
@@ -137,14 +137,52 @@ test_suite "SignalSafetyMultiFrame" do
     assert_false emitter.alive?
     assert_true emitter.destroyed?
 
-    # Attempting to emit a signal on a dead emitter must raise DisposedObjectError
-    assert_raises(Godot::DisposedObjectError) do
-      emitter.ping.emit(100)
-    end
+    # Default Policy::Absorb silently no-ops signal emission on dead emitters
+    emitter.ping.emit(100)
+    emitter.emit_signal("ping", 100)
 
-    assert_raises(Godot::DisposedObjectError) do
-      emitter.emit_signal("ping", 100)
+    # Strict Policy::Raise raises DisposedObjectError
+    Godot::DeadPointerArmor.with_policy(:raise) do
+      assert_raises(Godot::DisposedObjectError) do
+        emitter.ping.emit(100)
+      end
+
+      assert_raises(Godot::DisposedObjectError) do
+        emitter.emit_signal("ping", 100)
+      end
     end
+  end
+
+  test "Pillar 3b: automatic receiver inference on `on` and `+= ->receiver.method` without explicit receiver" do
+    emitter = Godot.create(SignalSafetyEmitterNode)
+    listener_on = Godot.create(DeadArmorAutoRecvListener)
+    listener_proc = Godot.create(DeadArmorAutoRecvListener)
+    root.call("add_child", emitter)
+    root.call("add_child", listener_on)
+    root.call("add_child", listener_proc)
+
+    listener_on.subscribe_via_on(emitter)
+    emitter.ping += ->listener_proc.on_ping_proc(Int32)
+
+    emitter.ping.emit(1)
+    Fiber.yield
+    assert_eq listener_on.hits, 1
+    assert_eq listener_proc.hits, 10
+
+    # Destroy both listeners without manually unsubscribing
+    root.call("remove_child", listener_on)
+    listener_on.destroy
+    root.call("remove_child", listener_proc)
+    listener_proc.destroy
+
+    # Subsequent emissions must automatically prune both dead listeners without invoking them!
+    emitter.ping.emit(2)
+    Fiber.yield
+    assert_eq listener_on.hits, 1
+    assert_eq listener_proc.hits, 10
+
+    root.call("remove_child", emitter)
+    emitter.destroy
   end
 
   test "Pillar 4: mixed living and dead subscribers across frame slices" do

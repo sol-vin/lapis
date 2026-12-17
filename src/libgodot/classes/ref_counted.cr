@@ -182,9 +182,13 @@ module Godot
 
     def self._resolve_property_instance(type : T.class, ptr : Void*) : T forall T
       if ptr.null?
-        return T.new(ptr)
+        return T._null_return
       end
       if alive = Bridge.find_alive_instance(ptr)
+        if !alive.active?
+          alive._scrub_dead_pointer!
+          return T._null_return
+        end
         if casted = alive.as?(T)
           if alive.is_a?(RefCounted)
             alive._ensure_extension_borrowed_ref!
@@ -192,16 +196,24 @@ module Godot
           return casted
         end
       end
-      T.new(ptr)
+      inst = T.new(ptr)
+      if Bridge.ready? && inst.instance_id == 0_u64
+        return T._null_return
+      end
+      inst
     end
 
     # Wraps a pointer returned by a C++ API that ALREADY transferred +1 strong reference
     # (`godot_ptrcall_obj`, `Bridge.resource_loader_load`, `Bridge.object_call_ret_object`).
     def self._wrap_returned_ref(type : T.class, ptr : Void*) : T forall T
       if ptr.null?
-        return T.new(ptr)
+        return T._null_return
       end
       if alive = Bridge.find_alive_instance(ptr)
+        if !alive.active?
+          alive._scrub_dead_pointer!
+          return T._null_return
+        end
         if casted = alive.as?(T)
           if alive.is_a?(RefCounted)
             alive._adopt_or_release_returned_extension_ref!
@@ -212,7 +224,12 @@ module Godot
       prev = RefCountedTLS.adopting_ptr
       RefCountedTLS.adopting_ptr = ptr
       begin
-        T.new(ptr)
+        inst = T.new(ptr)
+        if Bridge.ready? && inst.instance_id == 0_u64
+          T._null_return
+        else
+          inst
+        end
       ensure
         RefCountedTLS.adopting_ptr = prev
       end
@@ -220,7 +237,8 @@ module Godot
 
     def self._wrap_returned_ref_or_nil(type : T.class, ptr : Void*) : T? forall T
       return nil if ptr.null?
-      _wrap_returned_ref(type, ptr)
+      res = _wrap_returned_ref(type, ptr)
+      res._null_engine_return? ? nil : res
     end
 
     def self._wrap_ptrcall_return(ptr : Void*) : self
@@ -258,7 +276,7 @@ module Godot
     end
 
     def init_ref : Bool
-      check_alive!
+      return false unless ensure_operation_allowed!("init_ref")
       return true if @_ref_initialized
       @_ref_initialized = true
       res = _raw_init_ref
@@ -275,7 +293,7 @@ module Godot
     end
 
     def reference : Bool
-      check_alive!
+      return false unless ensure_operation_allowed!("reference")
       mb = RefCountedTLS.mb_ref_reference
       res = godot_ptrcall_bool(mb, @pointer, Pointer(Pointer(Void)).null)
       if res
@@ -319,7 +337,7 @@ module Godot
     end
 
     def get_reference_count : Int64
-      check_alive!
+      return 0_i64 unless ensure_operation_allowed!("get_reference_count")
       mb = RefCountedTLS.mb_ref_get_reference_count
       godot_ptrcall_int(mb, @pointer, Pointer(Pointer(Void)).null)
     end
@@ -364,7 +382,7 @@ module Godot
 
   struct ::Nil
     def ==(other : Godot::Object) : Bool
-      other.pointer.null?
+      other.null?
     end
   end
 

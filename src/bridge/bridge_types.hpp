@@ -433,6 +433,7 @@ struct BridgeAPI {
     void (*free_godot_container)(int vtype, void *container_ptr);
     void (*unpack_godot_container)(int vtype, void *container_ptr, int destroy_after, void (*cb)(const VariantArg*, void*), void *user_data);
     void (*object_call_ret_variant)(GDExtensionObjectPtr instance, const char *method_name, const BridgeSignalArg *args, int arg_count, void (*cb)(const VariantArg*, void*), void *user_data);
+    uint8_t (*method_bind_ptrcall_checked)(GDExtensionMethodBindPtr method_bind, GDExtensionObjectPtr instance, uint64_t instance_id, const void **args, void *ret);
 };
 
 struct BridgeGCFunctions {

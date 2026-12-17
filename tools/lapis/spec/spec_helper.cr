@@ -25,6 +25,8 @@ require "../src/commands/bind/project"
 require "../src/tui/tui"
 
 module LapisSpecHelper
+  ENV["LAPIS_SKIP_ADB_PROBE"] ||= "1"
+
   def self.repo_root : Path
     # Determine repo root from spec location
     Path.new(File.expand_path("../../..", __DIR__))
@@ -37,6 +39,18 @@ module LapisSpecHelper
       return cached
     end
 
+    # Ensure crystal_bridge dynamic library exists and is up-to-date with src/bridge/* before compiling CLI
+    bridge_name = Lapis::Core::Env.bridge_file
+    bridge_path = repo_root.join("bin", bridge_name)
+    bridge_stale = !File.exists?(bridge_path) || begin
+      b_time = File.info(bridge_path).modification_time
+      Dir.glob(repo_root.join("src/bridge/*.{cpp,hpp,h}").to_s.gsub('\\', '/')).any? { |f| File.info(f).modification_time > b_time }
+    end
+    if bridge_stale
+      make_cmd = Process.find_executable("make") || (Lapis::Core::Env.windows? ? "make.exe" : "make")
+      Process.run(make_cmd, ["bridge"], chdir: repo_root.to_s)
+    end
+
     exe_name = "lapis" + (Lapis::Core::Env.windows? ? ".exe" : "")
     bin_path = repo_root.join("bin", exe_name)
     src_entry = repo_root.join("tools/lapis/src/lapis.cr")
@@ -46,6 +60,7 @@ module LapisSpecHelper
       bin_time = File.info(bin_path).modification_time
       needs_recompile = Dir.glob(repo_root.join("tools/lapis/src/**/*.cr").to_s.gsub('\\', '/')).any? { |f| File.info(f).modification_time > bin_time } ||
                         Dir.glob(repo_root.join("tools/lapis/*.yml").to_s.gsub('\\', '/')).any? { |f| File.info(f).modification_time > bin_time } ||
+                        (File.exists?(bridge_path) && File.info(bridge_path).modification_time > bin_time) ||
                         File.info(repo_root.join("shard.yml")).modification_time > bin_time
     end
 
@@ -71,14 +86,6 @@ module LapisSpecHelper
           raise "Failed to compile #{bin_path} for testing!"
         end
       end
-    end
-
-    # Ensure crystal_bridge dynamic library exists for scaffolding tests
-    bridge_name = Lapis::Core::Env.bridge_file
-    bridge_path = repo_root.join("bin", bridge_name)
-    unless File.exists?(bridge_path)
-      make_cmd = Process.find_executable("make") || (Lapis::Core::Env.windows? ? "make.exe" : "make")
-      Process.run(make_cmd, ["bridge"], chdir: repo_root.to_s)
     end
 
     @@cached_lapis_bin = bin_path

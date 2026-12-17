@@ -6,10 +6,11 @@ module Godot
     property _held_ref : RefCounted? = nil
 
     def name : String
-      if @pointer.null?
+      ptr = live_pointer
+      if ptr.null?
         @name
       else
-        godot_name = Bridge.node_get_name(@pointer)
+        godot_name = Bridge.node_get_name(ptr)
         godot_name.empty? ? @name : godot_name
       end
     end
@@ -21,7 +22,7 @@ module Godot
 
     def name=(val : String)
       @name = val
-      if !@pointer.null?
+      if !live_pointer.null?
         self.call("set_name", val)
       end
     end
@@ -33,9 +34,8 @@ module Godot
 
     # Returns the scene owner node responsible for serialization packing.
     def owner : Node?
-      if !@pointer.null?
-        n = get_owner
-        n.pointer.null? ? nil : n
+      if !live_pointer.null?
+        get_owner.if_alive
       else
         nil
       end
@@ -43,8 +43,8 @@ module Godot
 
     # Sets the scene owner node for serialization packing.
     def owner=(o : Node?)
-      if !@pointer.null? && o
-        set_owner(o)
+      if !live_pointer.null?
+        set_owner(o && o.active? ? o : nil)
       end
     end
 
@@ -86,14 +86,14 @@ module Godot
 
     # Calls an RPC method on this node across the multiplayer network.
     def rpc(method : String | Symbol, *args) : Godot::Error
-      check_alive!
+      return Godot::Error::Failed unless ensure_operation_allowed!("rpc")
       err_code = call_i64("rpc", method.to_s, *args)
       Godot::Error.new(err_code)
     end
 
     # Calls an RPC method on a specific peer ID across the multiplayer network.
     def rpc_id(peer_id : Int32 | Int64, method : String | Symbol, *args) : Godot::Error
-      check_alive!
+      return Godot::Error::Failed unless ensure_operation_allowed!("rpc_id")
       err_code = call_i64("rpc_id", peer_id.to_i64, method.to_s, *args)
       Godot::Error.new(err_code)
     end
@@ -147,6 +147,7 @@ module Godot
     # Retrieves a child or sibling node by NodePath string, or returns nil if not found.
     # Transparently supports leading '$', scene-unique '%' prefixes, '%UniqueRoot/sub/path', and wildcard patterns.
     def get_node?(path : String) : Node?
+      return nil unless ensure_operation_allowed!("get_node?")
       if path.includes?('*') || path.includes?('?')
         if self.is_a?(Node)
           return self.as(Node).first_node?(path)

@@ -501,7 +501,8 @@ module Lapis
               io.puts "      super(pointer)"
               io.puts "    end\n"
               io.puts "    def self.from(node : Godot::Object) : self"
-              io.puts "      new(node.pointer)"
+              io.puts "      ptr = node.live_pointer"
+              io.puts "      ptr.null? ? _null_return : new(ptr)"
               io.puts "    end\n"
 
               method_names = Set(String).new

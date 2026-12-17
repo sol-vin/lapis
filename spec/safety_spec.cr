@@ -247,3 +247,123 @@ describe "LibGodot Safety, GC Retention & Dynamic Scaling" do
   end
 end
 
+node SpecAutoCleanHolderNode < Node do
+  property cached_child : SpecProcessPrecisionNode? = nil
+  getter cached_res : SpecFullTypesNode? = nil
+  property optional_count : Int32? = 7
+
+  def assign_res(r : SpecFullTypesNode?) : Void
+    @cached_res = r
+  end
+end
+
+describe "Automatic Dead-Pointer Armor, 4-State Object Lifecycle & LiveRegistry" do
+  it "separates null engine returns (_null_return) from pure-Crystal detached instances" do
+    detached = SpecProcessPrecisionNode.new
+    detached._null_engine_return?.should be_false
+    detached.active?.should be_true
+    detached.presence.should be(detached)
+    detached.godot_as?(Godot::Node).should_not be_nil
+
+    null_ret = Godot::Material._null_return
+    null_ret._null_engine_return?.should be_true
+    null_ret.null?.should be_true
+    null_ret.alive?.should be_false
+    null_ret.active?.should be_false
+    null_ret.presence.should be_nil
+    null_ret.godot_as?(Godot::ShaderMaterial).should be_nil
+    null_ret.godot_as?(Godot::Material).should be_nil
+
+    # Unset object getter on unattached Sprite2D returns _null_return whose godot_as? is nil and ? getter is nil
+    spr = Godot::Sprite2D.new
+    spr.get_material._null_engine_return?.should be_true
+    spr.get_material.godot_as?(Godot::ShaderMaterial).should be_nil
+    spr.material?.should be_nil
+    spr.texture?.should be_nil
+    spr.parent?.should be_nil
+    spr.tree?.should be_nil
+  end
+
+  it "auto-nullifies dead Godot::Object? properties and getters while preserving detached unit-spec instances" do
+    holder = SpecAutoCleanHolderNode.new
+    child = SpecProcessPrecisionNode.new
+    res = SpecFullTypesNode.new
+
+    holder.cached_child = child
+    holder.assign_res(res)
+    holder.cached_child.should be(child)
+    holder.cached_res.should be(res)
+    holder.optional_count.should eq(7)
+
+    # Destroying child/res causes subsequent property/getter reads to automatically evict to nil
+    child.destroy
+    res.destroy
+    holder.cached_child.should be_nil
+    holder.cached_res.should be_nil
+
+    # Assigning a null engine return or already-destroyed object stores nil immediately
+    dead2 = SpecProcessPrecisionNode.new
+    dead2.destroy
+    holder.cached_child = dead2
+    holder.cached_child.should be_nil
+
+    holder.cached_child = SpecProcessPrecisionNode._null_return
+    holder.cached_child.should be_nil
+  end
+
+  it "auto-prunes dead instances in Godot::LiveRegistry and Godot::LiveCache" do
+    reg = Godot::LiveRegistry(SpecProcessPrecisionNode).new
+    a = SpecProcessPrecisionNode.new
+    b = SpecProcessPrecisionNode.new
+    reg << a
+    reg << b
+    reg << a # duplicate ignored
+    reg.size.should eq(2)
+
+    a.destroy
+    reg.size.should eq(1)
+    reg.to_a.should eq([b])
+
+    cache = Godot::LiveCache(String, SpecProcessPrecisionNode).new
+    cache["b"] = b
+    cache["b"]?.should be(b)
+    b.destroy
+    cache["b"]?.should be_nil
+    cache.size.should eq(0)
+  end
+
+  it "absorbs dead operations by default and raises DisposedObjectError under with_policy(:raise)" do
+    Godot::DeadPointerArmor.reset_stats!
+    n = SpecProcessPrecisionNode.new
+    n.destroy
+
+    # Default Policy::Absorb: silent safe default return
+    n.call_str("get_name").should eq("")
+    n.emit_signal("tree_entered")
+    (Godot::DeadPointerArmor.absorbed_count >= 2_u64).should be_true
+
+    # Explicit check_alive! always raises DisposedObjectError
+    expect_raises(Godot::DisposedObjectError) do
+      n.check_alive!
+    end
+
+    # Scoped strict policy raises DisposedObjectError on regular dispatches
+    expect_raises(Godot::DisposedObjectError) do
+      Godot::DeadPointerArmor.with_policy(:raise) do
+        n.call_str("get_name")
+      end
+    end
+  end
+
+  it "prunes dead pointer instances from Bridge without mutex re-entrancy" do
+    fake_ptr = Pointer(Void).new(0xDEADBEEF00_u64)
+    n = SpecProcessPrecisionNode.new
+    Godot::Bridge.register_alive_instance_by_ptr(fake_ptr, n)
+    n._mark_destroyed_by_engine!
+
+    Godot::Bridge.prune_dead_ptr_instances!
+    Godot::Bridge.find_alive_instance(fake_ptr).should be_nil
+    Godot::Bridge.find_alive_instance_by_object_id(n.object_id).should be_nil
+  end
+end
+

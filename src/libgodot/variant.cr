@@ -688,7 +688,7 @@ module Godot
       {% elsif T.name.starts_with?("Godot::GodotArray(") %}
         T.new
       {% elsif T <= Godot::Object %}
-        T.new
+        T._null_return
       {% elsif T < Enum %}
         T.from_value?(0) || T.values.first
       {% elsif T == Pointer(Void) %}
@@ -761,17 +761,24 @@ module Godot
         new(RID.new(rid_id))
       when 24 # Object
         ptr = arg.ptr_val
-        if ptr.null?
+        if ptr.null? || (arg.instance_id != 0_u64 && Bridge.ready? && !Bridge.is_instance_valid(arg.instance_id))
           new(nil)
         elsif inst = Bridge.find_alive_instance(ptr)
-          if inst.is_a?(Godot::RefCounted)
-            inst._ensure_extension_borrowed_ref!
+          if !inst.active?
+            inst._scrub_dead_pointer!
+            new(nil)
+          else
+            if inst.is_a?(Godot::RefCounted)
+              inst._ensure_extension_borrowed_ref!
+            end
+            new(inst)
           end
-          new(inst)
         elsif arg.extra_flags != 0
-          new(Godot::RefCounted.new(ptr))
+          rc = Godot::RefCounted.new(ptr)
+          (Bridge.ready? && rc.instance_id == 0_u64) ? new(nil) : new(rc)
         else
-          new(Godot::Object.new(ptr))
+          obj = Godot::Object.new(ptr)
+          (Bridge.ready? && obj.instance_id == 0_u64) ? new(nil) : new(obj)
         end
       when 27 # Dictionary
         payload = LibBridge::BridgeBufferPayload.new(data: arg.ptr_val, count: arg.int_val)
@@ -924,7 +931,8 @@ module Godot
         arg.vec_val[3] = val.a
         arg
       when Godot::Object
-        LibBridge::VariantArg.new(type: 24, ptr_val: val.pointer, instance_id: val.instance_id)
+        ptr = val.live_pointer
+        LibBridge::VariantArg.new(type: 24, ptr_val: ptr, instance_id: ptr.null? ? 0_u64 : val.instance_id)
       when RID
         LibBridge::VariantArg.new(type: 23, int_val: val.to_i64, instance_id: val.id)
       when Godot::Dictionary

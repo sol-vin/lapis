@@ -58,9 +58,12 @@ test_suite "Reentrancy" do
   assert_false freer.alive?, "Wrapper alive? must be false"
   assert_true freer.destroyed?, "Wrapper destroyed? must be true"
 
-  # Calling methods on dead node raises DisposedObjectError safely
-  assert_raises(Godot::DisposedObjectError) do
-    freer.call("get_name")
+  # Calling methods on dead node absorbs safely by default and raises DisposedObjectError in strict mode
+  assert_eq freer.call_str("get_name"), ""
+  Godot::DeadPointerArmor.with_policy(:raise) do
+    assert_raises(Godot::DisposedObjectError) do
+      freer.call("get_name")
+    end
   end
 end
 

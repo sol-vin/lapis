@@ -224,6 +224,7 @@ module Godot
       free_godot_container : (Int32, Void* -> Void)
       unpack_godot_container : (Int32, Void*, Int32, Void*, Void* -> Void)
       object_call_ret_variant : (Void*, LibC::Char*, CrystalSignalArg*, Int32, Void*, Void* -> Void)
+      method_bind_ptrcall_checked : (Void*, Void*, UInt64, Void**, Void* -> UInt8)
     end
 
     struct BridgeGCFunctions
@@ -312,6 +313,7 @@ module Godot
     # Active instance table rooting living Crystal nodes to protect against premature Boehm GC deallocation
     @@alive_instances = Hash(Void*, Godot::Object).new
     @@alive_instances_by_ptr = Hash(Void*, Godot::Object).new
+    @@alive_instances_by_object_id = Hash(UInt64, Godot::Object).new
     @@alive_mutex = ::Thread::Mutex.new
     @@native_signal_cb : (UInt64, LibC::Char*, LibBridge::VariantArg*, Int32 -> Void)? = nil
     @@native_deinit_cb : (-> Void)? = nil
@@ -331,14 +333,23 @@ module Godot
     def self.register_alive_instance(boxed : Void*, inst : Godot::Object) : Void
       @@alive_mutex.synchronize do
         @@alive_instances[boxed] = inst
-        @@alive_instances_by_ptr[inst.pointer] = inst if !inst.pointer.null?
+        if !inst.pointer.null?
+          if (prev = @@alive_instances_by_ptr[inst.pointer]?) && !prev.same?(inst)
+            @@alive_instances_by_object_id.delete(prev.object_id)
+          end
+          @@alive_instances_by_ptr[inst.pointer] = inst
+        end
+        @@alive_instances_by_object_id[inst.object_id] = inst
       end
     end
 
     def self.unregister_alive_instance(boxed : Void*) : Void
       @@alive_mutex.synchronize do
         if inst = @@alive_instances.delete(boxed)
-          @@alive_instances_by_ptr.delete(inst.pointer)
+          if !inst.pointer.null? && (curr = @@alive_instances_by_ptr[inst.pointer]?) && curr.same?(inst)
+            @@alive_instances_by_ptr.delete(inst.pointer)
+          end
+          @@alive_instances_by_object_id.delete(inst.object_id)
         end
       end
     end
@@ -480,7 +491,11 @@ module Godot
               boxed = Box(Godot::Object).box(inst)
               @@alive_mutex.synchronize do
                 @@alive_instances[boxed] = inst
+                if (prev = @@alive_instances_by_ptr[godot_obj]?) && !prev.same?(inst)
+                  @@alive_instances_by_object_id.delete(prev.object_id)
+                end
                 @@alive_instances_by_ptr[godot_obj] = inst
+                @@alive_instances_by_object_id[inst.object_id] = inst
               end
               inst.pointer = godot_obj
               out_ptr = boxed
@@ -500,7 +515,10 @@ module Godot
             inst_to_clear : Godot::Object? = nil
             @@alive_mutex.synchronize do
               if inst = @@alive_instances.delete(crystal_inst)
-                @@alive_instances_by_ptr.delete(inst.pointer)
+                if !inst.pointer.null? && (curr = @@alive_instances_by_ptr[inst.pointer]?) && curr.same?(inst)
+                  @@alive_instances_by_ptr.delete(inst.pointer)
+                end
+                @@alive_instances_by_object_id.delete(inst.object_id)
                 inst_to_clear = inst
               end
             end
@@ -1007,13 +1025,23 @@ module Godot
     # Prunes entries from `@@alive_instances_by_ptr` whose underlying native engine object
     # has already been freed by Godot (e.g., via `queue_free` on an ancestor node).
     def self.prune_dead_ptr_instances! : Void
+      to_scrub : Array(Godot::Object)? = nil
       @@alive_mutex.synchronize do
         return if @@alive_instances_by_ptr.empty?
         @@alive_instances_by_ptr.reject! do |ptr, inst|
-          !inst.active? ||
-            (inst.instance_id > 0 && !is_instance_valid(inst.instance_id)) ||
-            (!@@api.null? && !is_object_valid(ptr))
+          is_dead = inst.explicitly_freed? ||
+                    inst._null_engine_return? ||
+                    (inst.instance_id > 0_u64 && !is_instance_valid(inst.instance_id)) ||
+                    (!@@api.null? && !is_object_valid(ptr))
+          if is_dead
+            @@alive_instances_by_object_id.delete(inst.object_id)
+            (to_scrub ||= Array(Godot::Object).new) << inst
+          end
+          is_dead
         end
+      end
+      if list = to_scrub
+        list.each(&._scrub_dead_pointer!(unregister_bridge: false))
       end
     end
 
@@ -1139,6 +1167,7 @@ module Godot
 
       @@alive_mutex.synchronize do
         @@alive_instances_by_ptr.clear
+        @@alive_instances_by_object_id.clear
       end
 
       scrub_c_stack_for_gc!
@@ -1283,6 +1312,22 @@ module Godot
     def self.ptrcall(method_bind : Void*, instance : Void*, args : Void**, ret : Void*) : Void
       return if @@api.null? || @@api.value.method_bind_ptrcall.pointer.null? || method_bind.null? || instance.null?
       @@api.value.method_bind_ptrcall.call(method_bind, instance, args, ret)
+    end
+
+    @[AlwaysInline]
+    def self.ptrcall_checked(method_bind : Void*, instance : Void*, instance_id : UInt64, args : Void**, ret : Void*) : Bool
+      return true if @@api.null? || method_bind.null? || instance.null?
+      fn = @@api.value.method_bind_ptrcall_checked
+      if !fn.pointer.null?
+        fn.call(method_bind, instance, instance_id, args, ret) != 0_u8
+      else
+        if instance_id != 0_u64 && !is_instance_valid(instance_id)
+          return false
+        end
+        return true if @@api.value.method_bind_ptrcall.pointer.null?
+        @@api.value.method_bind_ptrcall.call(method_bind, instance, args, ret)
+        true
+      end
     end
 
     def self.static_ptrcall(method_bind : Void*, args : Void**, ret : Void*) : Void
@@ -1505,7 +1550,7 @@ module Godot
           v3_storage[idx] = arg
           c_args[idx] = LibBridge::CrystalSignalArg.new(arg_type: 6, data: (v3_storage.to_unsafe + idx).as(Void*))
         elsif arg.is_a?(Godot::Object)
-          obj_storage[idx] = arg.pointer
+          obj_storage[idx] = arg.live_pointer
           c_args[idx] = LibBridge::CrystalSignalArg.new(arg_type: 7, data: (obj_storage.to_unsafe + idx).as(Void*))
         elsif arg.is_a?(Godot::Color)
           color_storage[idx] = arg
@@ -1571,7 +1616,7 @@ module Godot
           v3_storage[idx] = arg
           c_args[idx] = LibBridge::CrystalSignalArg.new(arg_type: 6, data: (v3_storage.to_unsafe + idx).as(Void*))
         elsif arg.is_a?(Godot::Object)
-          obj_storage[idx] = arg.pointer
+          obj_storage[idx] = arg.live_pointer
           c_args[idx] = LibBridge::CrystalSignalArg.new(arg_type: 7, data: (obj_storage.to_unsafe + idx).as(Void*))
         elsif arg.is_a?(Godot::Color)
           color_storage[idx] = arg
@@ -1627,7 +1672,7 @@ module Godot
           v3_storage[idx] = arg
           c_args[idx] = LibBridge::CrystalSignalArg.new(arg_type: 6, data: (v3_storage.to_unsafe + idx).as(Void*))
         elsif arg.is_a?(Godot::Object)
-          obj_storage[idx] = arg.pointer
+          obj_storage[idx] = arg.live_pointer
           c_args[idx] = LibBridge::CrystalSignalArg.new(arg_type: 7, data: (obj_storage.to_unsafe + idx).as(Void*))
         elsif arg.is_a?(Godot::Color)
           color_storage[idx] = arg
@@ -1733,7 +1778,7 @@ module Godot
           v3_storage[idx] = arg
           c_args[idx] = LibBridge::CrystalSignalArg.new(arg_type: 6, data: (v3_storage.to_unsafe + idx).as(Void*))
         elsif arg.is_a?(Godot::Object)
-          obj_storage[idx] = arg.pointer
+          obj_storage[idx] = arg.live_pointer
           c_args[idx] = LibBridge::CrystalSignalArg.new(arg_type: 7, data: (obj_storage.to_unsafe + idx).as(Void*))
         elsif arg.is_a?(Godot::Color)
           color_storage[idx] = arg
@@ -1795,15 +1840,19 @@ module Godot
             res << Variant.from_arg(arg)
           {% elsif non_nil_t <= Godot::Object %}
             ptr = arg.ptr_val
-            if ptr.null?
+            if ptr.null? || (arg.instance_id != 0_u64 && Bridge.ready? && !Bridge.is_instance_valid(arg.instance_id))
               {% if is_nilable %}
                 res << nil
               {% else %}
-                res << {{non_nil_t}}.new(Pointer(Void).null)
+                res << {{non_nil_t}}._null_return
               {% end %}
             else
               inst = Godot::RefCounted._resolve_property_instance({{non_nil_t}}, ptr)
-              res << inst
+              {% if is_nilable %}
+                res << (inst._null_engine_return? ? nil : inst)
+              {% else %}
+                res << inst
+              {% end %}
             end
           {% elsif non_nil_t == Int32 %}
             res << arg.int_val.to_i32
@@ -2049,37 +2098,59 @@ module Godot
     def self.register_alive_instance_by_ptr(godot_obj : Void*, inst : Godot::Object) : Void
       return if godot_obj.null?
       @@alive_mutex.synchronize do
+        if (prev = @@alive_instances_by_ptr[godot_obj]?) && !prev.same?(inst)
+          @@alive_instances_by_object_id.delete(prev.object_id)
+        end
         @@alive_instances_by_ptr[godot_obj] = inst
+        @@alive_instances_by_object_id[inst.object_id] = inst
       end
     end
 
-    def self.unregister_alive_instance_by_ptr(godot_obj : Void*) : Void
+    def self.unregister_alive_instance_by_ptr(godot_obj : Void*, expected : Godot::Object? = nil) : Void
       return if godot_obj.null?
       @@alive_mutex.synchronize do
-        @@alive_instances_by_ptr.delete(godot_obj)
+        if exp = expected
+          if (curr = @@alive_instances_by_ptr[godot_obj]?) && curr.same?(exp)
+            @@alive_instances_by_ptr.delete(godot_obj)
+            @@alive_instances_by_object_id.delete(curr.object_id)
+          end
+          @@alive_instances_by_object_id.delete(exp.object_id)
+        else
+          if inst = @@alive_instances_by_ptr.delete(godot_obj)
+            @@alive_instances_by_object_id.delete(inst.object_id)
+          end
+        end
       end
+    end
+
+    def self.find_alive_instance_by_object_id(obj_id : UInt64) : Godot::Object?
+      return nil if obj_id == 0_u64
+      inst = @@alive_mutex.synchronize { @@alive_instances_by_object_id[obj_id]? }
+      return nil unless inst
+      inst.active? ? inst : nil
     end
 
     def self.find_alive_instance(godot_obj : Void*) : Godot::Object?
       return nil if godot_obj.null?
-      @@alive_mutex.synchronize do
-        if inst = @@alive_instances_by_ptr[godot_obj]?
-          if !inst.active? || (inst.instance_id > 0 && !is_instance_valid(inst.instance_id)) || (!@@api.null? && !is_object_valid(godot_obj))
-            @@alive_instances_by_ptr.delete(godot_obj)
+      inst = @@alive_mutex.synchronize { @@alive_instances_by_ptr[godot_obj]? }
+      return nil unless inst
+      if inst.explicitly_freed? || inst._null_engine_return?
+        unregister_alive_instance_by_ptr(godot_obj, inst)
+        return nil
+      end
+      if inst.instance_id > 0_u64
+        if !@@api.null?
+          resolved = object_get_instance_from_id(inst.instance_id)
+          if resolved != godot_obj
+            inst._scrub_dead_pointer!
             return nil
           end
-          if inst.instance_id > 0
-            cur_id = object_get_instance_id(godot_obj)
-            if cur_id > 0 && cur_id != inst.instance_id
-              @@alive_instances_by_ptr.delete(godot_obj)
-              return nil
-            end
-          end
-          inst
-        else
-          nil
         end
+      elsif !@@api.null? && !is_object_valid(godot_obj)
+        inst._scrub_dead_pointer!
+        return nil
       end
+      inst
     end
 
     def self.ret_string(ret : Void*, str : String) : Void

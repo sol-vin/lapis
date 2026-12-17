@@ -43,9 +43,9 @@ macro godot_marshal_enum(name, idx)
   arg_{{idx}} = pointerof(val_{{idx}}).as(Void*)
 end
 
-# Marshals a Godot Object wrapper into an unmanaged pointer-to-pointer for ptrcall
+# Marshals a Godot Object wrapper into an unmanaged pointer-to-pointer for ptrcall (auto-scrubbing dead objects)
 macro godot_marshal_obj(name, idx)
-  arg_ptr_{{idx}} = {{name.id}} ? {{name.id}}.pointer : Pointer(Void).null
+  arg_ptr_{{idx}} = {{name.id}} ? {{name.id}}.live_pointer : Pointer(Void).null
   arg_{{idx}} = pointerof(arg_ptr_{{idx}}).as(Void*)
 end
 
@@ -77,7 +77,7 @@ end
 # Ptrcall & Dispatch Macros
 # ===========================================================================
 
-# Executes a low-overhead GDExtension ptrcall
+# Executes a low-overhead GDExtension ptrcall with automatic dead-pointer armor on instance receivers
 macro godot_ptrcall(mb, target_ptr, args_slice, ret_ptr)
   {% mb_str = mb.stringify %}
   {% if mb_str.starts_with?("@@") && !@type.class_vars.any? { |cv| cv.name.stringify == mb_str.gsub(/^@@/, "") } %}
@@ -87,6 +87,14 @@ macro godot_ptrcall(mb, target_ptr, args_slice, ret_ptr)
   {% end %}
   {% if target_ptr.stringify == "Pointer(Void).null" %}
     ::Godot::Bridge.static_ptrcall({{resolved_mb}}, {{args_slice}}, {{ret_ptr}})
+  {% elsif target_ptr.stringify == "@pointer" %}
+    if @destroyed
+      _on_dead_engine_access!
+    elsif !@pointer.null?
+      unless ::Godot::Bridge.ptrcall_checked({{resolved_mb}}, @pointer, @instance_id, {{args_slice}}, {{ret_ptr}})
+        _on_dead_engine_access!
+      end
+    end
   {% else %}
     ::Godot::Bridge.ptrcall({{resolved_mb}}, {{target_ptr}}, {{args_slice}}, {{ret_ptr}})
   {% end %}
@@ -381,7 +389,17 @@ macro godot_singleton(cls_name, godot_name, parent_type = Godot::Object)
     end
 
     def self.instance : {{cls_name.id}}
-      @@typed_instance ||= {{cls_name.id}}.new(singleton_ptr)
+      ptr = singleton_ptr
+      if inst = @@typed_instance
+        if inst.pointer.null? && !ptr.null?
+          inst.pointer = ptr
+        end
+        inst
+      else
+        inst = {{cls_name.id}}.new(ptr)
+        @@typed_instance = inst unless ptr.null?
+        inst
+      end
     end
 
     def self.singleton : {{cls_name.id}}

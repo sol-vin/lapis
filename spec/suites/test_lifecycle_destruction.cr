@@ -33,24 +33,27 @@ end
   assert_false Godot::Object.is_instance_id_valid(timer_id)
 end
 
-  test "Dead-pointer access raises DisposedObjectError safely instead of segfaulting" do
+  test "Dead-pointer access absorbs safely by default and raises DisposedObjectError in strict policy" do
   dummy = Godot.create(Godot::Node)
   dummy_id = dummy.instance_id
   dummy.destroy
 
   assert_false dummy.alive?
+  assert_eq dummy.call_str("get_name"), ""
 
   caught = false
-  begin
-    dummy.call("get_name")
-  rescue ex : Godot::DisposedObjectError
-    caught = true
-    assert_eq ex.instance_id, dummy_id
+  Godot::DeadPointerArmor.with_policy(:raise) do
+    begin
+      dummy.call("get_name")
+    rescue ex : Godot::DisposedObjectError
+      caught = true
+      assert_eq ex.instance_id, dummy_id
+    end
   end
-  assert_true caught, "Expected DisposedObjectError when accessing deleted node"
+  assert_true caught, "Expected DisposedObjectError when accessing deleted node under Policy::Raise"
 end
 
-  test "GDScript destroying node causes Crystal to detect dead pointer and raise DisposedObjectError" do
+  test "GDScript destroying node causes Crystal to detect dead pointer, scrub it, and honor DeadPointerArmor" do
   scene = Godot.load_as(Godot::PackedScene, "res://scenes/test_gdscript_interop.tscn")
   interop_root = scene.instantiate
 
@@ -67,19 +70,23 @@ end
   freed_by_gd = interop_root.call_bool("destroy_node_from_gdscript", victim)
   assert_true freed_by_gd
 
-  # Engine ObjectDB should reflect deletion immediately
+  # Engine ObjectDB should reflect deletion immediately; ptrcall on un-scrubbed victim scrubs @pointer safely
   assert_false Godot::Object.is_instance_id_valid(victim_id)
+  assert_eq victim.get_position, Godot::Vector2.zero
+  assert_true victim.pointer.null?
   assert_false victim.alive?
   assert_true victim.destroyed?
 
-  # Attempting to call methods on the GDScript-freed node safely raises DisposedObjectError
+  # Strict policy raises DisposedObjectError
   caught = false
-  begin
-    victim.call("get_position")
-  rescue ex : Godot::DisposedObjectError
-    caught = true
+  Godot::DeadPointerArmor.with_policy(:raise) do
+    begin
+      victim.call("get_position")
+    rescue ex : Godot::DisposedObjectError
+      caught = true
+    end
   end
-  assert_true caught, "Calling GDScript-freed node must raise DisposedObjectError, not segfault"
+  assert_true caught, "Calling GDScript-freed node must raise DisposedObjectError under Policy::Raise, not segfault"
 
   interop_root.destroy
   scene.destroy

@@ -334,6 +334,9 @@ inline int64_t refcounted_get_reference_count(void *obj) {
     return rc;
 }
 
+inline uint8_t bridge_is_instance_valid(uint64_t id);
+inline uint8_t bridge_is_object_valid(GDExtensionObjectPtr obj);
+
 inline void bridge_variant_from_type(int variant_type, void *variant, const void *src) {
     // --- Segment 1: Parameter Validation & Variant Destructor Fast-Paths ---
     if (!variant) return;
@@ -386,10 +389,10 @@ inline void bridge_variant_from_type(int variant_type, void *variant, const void
         }
     }
 
-    // --- Segment 2c: Object Null-Pointer Guard ---
+    // --- Segment 2c: Object Null-Pointer & Liveness Guard ---
     if (variant_type == GDEXTENSION_VARIANT_TYPE_OBJECT) {
         GDExtensionObjectPtr obj = *(const GDExtensionObjectPtr*)src;
-        if (!obj) {
+        if (!obj || (gd_object_get_instance_id && gd_object_get_instance_from_id && !bridge_is_object_valid(obj))) {
             if (gd_variant_new_nil) {
                 gd_variant_new_nil(variant);
             } else {
@@ -430,15 +433,45 @@ inline GDExtensionMethodBindPtr bridge_get_method_bind(const char *class_name, c
 }
 
 inline void bridge_method_bind_ptrcall(GDExtensionMethodBindPtr method_bind, GDExtensionObjectPtr instance, const void **args, void *ret) {
-    if (gd_object_method_bind_ptrcall && method_bind) {
-        gd_object_method_bind_ptrcall(method_bind, instance, args, ret);
+    if (!gd_object_method_bind_ptrcall || !method_bind) return;
+    if (instance && !bridge_is_object_valid(instance)) return;
+    gd_object_method_bind_ptrcall(method_bind, instance, args, ret);
+}
+
+inline uint8_t bridge_method_bind_ptrcall_checked(
+    GDExtensionMethodBindPtr method_bind,
+    GDExtensionObjectPtr instance,
+    uint64_t instance_id,
+    const void **args,
+    void *ret
+) {
+    if (!gd_object_method_bind_ptrcall || !method_bind) return 1;
+    if (!instance) {
+        if (instance_id == 0) {
+            gd_object_method_bind_ptrcall(method_bind, nullptr, args, ret);
+            return 1;
+        }
+        return 0;
     }
+    if (instance_id != 0) {
+        if (gd_object_get_instance_from_id) {
+            if (gd_object_get_instance_from_id((GDObjectInstanceID)instance_id) != instance) {
+                return 0;
+            }
+        } else if (!bridge_is_instance_valid(instance_id)) {
+            return 0;
+        }
+    } else if (!bridge_is_object_valid(instance)) {
+        return 0;
+    }
+    gd_object_method_bind_ptrcall(method_bind, instance, args, ret);
+    return 1;
 }
 
 inline void bridge_method_bind_call(GDExtensionMethodBindPtr method_bind, GDExtensionObjectPtr instance, const GDExtensionConstVariantPtr *args, GDExtensionInt arg_count, GDExtensionVariantPtr ret, GDExtensionCallError *error) {
-    if (gd_object_method_bind_call && method_bind) {
-        gd_object_method_bind_call(method_bind, instance, args, arg_count, ret, error);
-    }
+    if (!gd_object_method_bind_call || !method_bind) return;
+    if (instance && !bridge_is_object_valid(instance)) return;
+    gd_object_method_bind_call(method_bind, instance, args, arg_count, ret, error);
 }
 
 // ==============================================================================
@@ -502,6 +535,7 @@ inline void bridge_pack_signal_arg_to_variant(const BridgeSignalArg &sarg, void 
         if (conv) conv(out_var, (GDExtensionTypePtr)d);
     } else if (t == 7) { // Object*
         GDExtensionObjectPtr obj = *(const GDExtensionObjectPtr*)d;
+        if (obj && !bridge_is_object_valid(obj)) obj = nullptr;
         bridge_variant_from_type(GDEXTENSION_VARIANT_TYPE_OBJECT, out_var, &obj);
     } else if (t == 8) { // Color
         GDExtensionVariantFromTypeConstructorFunc conv = gd_get_variant_from_type_constructor(GDEXTENSION_VARIANT_TYPE_COLOR);
@@ -908,7 +942,7 @@ inline const char* bridge_object_call_ret_string(GDExtensionObjectPtr instance, 
 // ==============================================================================
 
 inline GDExtensionObjectPtr bridge_node_find_child(GDExtensionObjectPtr node, const char *pattern, bool recursive, bool owned) {
-    if (!node || !pattern || !gd_classdb_get_method_bind || !gd_object_method_bind_ptrcall) return nullptr;
+    if (!node || !bridge_is_object_valid(node) || !pattern || !gd_classdb_get_method_bind || !gd_object_method_bind_ptrcall) return nullptr;
     if (!mb_node_find_child) {
         mb_node_find_child = bridge_get_method_bind("Node", "find_child", 2008217037ULL);
     }
@@ -926,7 +960,7 @@ inline GDExtensionObjectPtr bridge_node_find_child(GDExtensionObjectPtr node, co
 }
 
 inline GDExtensionObjectPtr bridge_node_get_node(GDExtensionObjectPtr node, const char *path) {
-    if (!node || !path || !gd_classdb_get_method_bind) return nullptr;
+    if (!node || !bridge_is_object_valid(node) || !path || !gd_classdb_get_method_bind) return nullptr;
     if (!mb_node_get_node) {
         mb_node_get_node = bridge_get_method_bind("Node", "get_node_or_null", 2734337346ULL);
     }
@@ -965,7 +999,7 @@ inline GDExtensionObjectPtr bridge_node_get_node(GDExtensionObjectPtr node, cons
 }
 
 inline void bridge_range_set_value(GDExtensionObjectPtr range_obj, double value) {
-    if (!range_obj || !gd_classdb_get_method_bind || !gd_object_method_bind_ptrcall) return;
+    if (!range_obj || !bridge_is_object_valid(range_obj) || !gd_classdb_get_method_bind || !gd_object_method_bind_ptrcall) return;
     if (!mb_range_set_value) {
         mb_range_set_value = bridge_get_method_bind("Range", "set_value", 373806689ULL);
     }
@@ -978,7 +1012,7 @@ inline void bridge_range_set_value(GDExtensionObjectPtr range_obj, double value)
 inline void dict_set_variant(void *dict, const char *key_str, int var_type, const void *val_ptr);
 
 inline void bridge_node_rpc_config(GDExtensionObjectPtr node, const char *method, int rpc_mode, int transfer_mode, bool call_local, int channel) {
-    if (!node || !method || !gd_classdb_get_method_bind || !gd_object_method_bind_ptrcall) return;
+    if (!node || !bridge_is_object_valid(node) || !method || !gd_classdb_get_method_bind || !gd_object_method_bind_ptrcall) return;
     if (!mb_node_rpc_config) {
         mb_node_rpc_config = bridge_get_method_bind("Node", "rpc_config", 3776071444ULL);
     }
@@ -1084,7 +1118,7 @@ inline GDExtensionObjectPtr bridge_resource_loader_load(const char *path, const 
 }
 
 inline GDExtensionObjectPtr bridge_packed_scene_instantiate(GDExtensionObjectPtr scene, int64_t edit_state) {
-    if (!scene || !gd_classdb_get_method_bind) return nullptr;
+    if (!scene || !bridge_is_object_valid(scene) || !gd_classdb_get_method_bind) return nullptr;
     if (!mb_packed_scene_instantiate) {
         mb_packed_scene_instantiate = bridge_get_method_bind("PackedScene", "instantiate", 2628778455ULL);
     }
@@ -1125,7 +1159,7 @@ inline GDExtensionObjectPtr bridge_packed_scene_instantiate(GDExtensionObjectPtr
 }
 
 inline const char* bridge_node_get_name(GDExtensionObjectPtr node) {
-    if (!node || !gd_classdb_get_method_bind || !gd_object_method_bind_ptrcall) return "";
+    if (!node || !bridge_is_object_valid(node) || !gd_classdb_get_method_bind || !gd_object_method_bind_ptrcall) return "";
     if (!mb_node_get_name) {
         mb_node_get_name = bridge_get_method_bind("Node", "get_name", 2002593661ULL);
     }
@@ -1234,6 +1268,7 @@ inline void bridge_ret_array_empty(void *r_ret) {
 
 inline void bridge_ret_object(void *r_ret, void *obj) {
     if (!r_ret) return;
+    if (obj && !bridge_is_object_valid((GDExtensionObjectPtr)obj)) obj = nullptr;
     *(GDExtensionObjectPtr*)r_ret = (GDExtensionObjectPtr)obj;
 }
 
@@ -1274,7 +1309,7 @@ inline void refcounted_unreference(void *obj) {
 
 inline void bridge_ret_ref(void *r_ret, void *obj) {
     if (!r_ret) return;
-    if (!obj) {
+    if (!obj || !bridge_is_object_valid((GDExtensionObjectPtr)obj)) {
         *(void**)r_ret = nullptr;
         return;
     }
@@ -1291,6 +1326,7 @@ inline bool bridge_object_is_class(GDExtensionObjectPtr obj, const char *class_n
 
 inline void bridge_ret_variant_object(void *r_ret, void *obj) {
     if (!r_ret) return;
+    if (obj && !bridge_is_object_valid((GDExtensionObjectPtr)obj)) obj = nullptr;
     bridge_variant_from_type(GDEXTENSION_VARIANT_TYPE_OBJECT, r_ret, &obj);
 }
 
@@ -3425,7 +3461,15 @@ inline void bridge_pack_arg_to_variant(const VariantArg &arg, void *out_var) {
         }
         case GDEXTENSION_VARIANT_TYPE_OBJECT: {
             GDExtensionObjectPtr obj = (GDExtensionObjectPtr)arg.ptr_val;
-            if (arg.instance_id != 0 && !bridge_is_instance_valid(arg.instance_id)) {
+            if (arg.instance_id != 0) {
+                if (gd_object_get_instance_from_id) {
+                    if (gd_object_get_instance_from_id((GDObjectInstanceID)arg.instance_id) != obj) {
+                        obj = nullptr;
+                    }
+                } else if (!bridge_is_instance_valid(arg.instance_id)) {
+                    obj = nullptr;
+                }
+            } else if (obj && !bridge_is_object_valid(obj)) {
                 obj = nullptr;
             }
             bridge_variant_from_type(GDEXTENSION_VARIANT_TYPE_OBJECT, out_var, &obj);

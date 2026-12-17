@@ -150,8 +150,9 @@ module Godot
   end
 end
 
-# 1. Exceptions & Signal Infrastructure
+# 1. Exceptions, Dead-Pointer Armor & Signal Infrastructure
 require "./errors"
+require "./dead_pointer_armor"
 require "./signals"
 
 # 2. Handcrafted Godot Classes in Inheritance Order
