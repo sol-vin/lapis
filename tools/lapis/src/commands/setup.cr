@@ -839,7 +839,9 @@ CPP
       def self.ensure_web_editor_bundle(target_version : String, force : Bool = false) : Path?
         root = Core::Env::ROOT_DIR
         if !Core::Env.is_libgodot_repo?(root)
-          if exe_p = Process.executable_path
+          if (glob_root = Core::Env.global_libgodot_path) && Core::Env.is_libgodot_repo?(glob_root)
+            root = glob_root
+          elsif exe_p = Process.executable_path
             cand_root = Path.new(exe_p).expand.parent.parent
             root = cand_root if Core::Env.is_libgodot_repo?(cand_root) || File.exists?(cand_root.join("godot-version.yml"))
           end
@@ -865,12 +867,23 @@ CPP
                            cached_zip = local_dist_zip
                          else
                            url = "https://github.com/sol-vin/lapis/releases/download/#{target_version}/#{zip_name}"
-                           Core::Logger.step("SetupWebEditor", "Downloading #{zip_name} from Lapis releases (#{url})...")
-                           dl_ok = if curl_bin = Process.find_executable("curl")
-                                     Core::ProcessRunner.run(curl_bin, ["-L", "--fail", "--retry", "3", "-o", cached_zip.to_s, url]).success?
-                                   else
-                                     download_raw_url(url, cached_zip)
-                                   end
+                           fallback_url = "https://github.com/sol-vin/lapis/releases/latest/download/#{zip_name}"
+                           candidate_urls = [url, fallback_url].uniq
+                           dl_ok = candidate_urls.any? do |cand_url|
+                             Core::Logger.step("SetupWebEditor", "Downloading #{zip_name} from Lapis releases (#{cand_url})...")
+                             File.delete(cached_zip) if File.exists?(cached_zip)
+                             ok = if curl_bin = Process.find_executable("curl")
+                                    Core::ProcessRunner.run(curl_bin, ["-L", "--fail", "--retry", "3", "-o", cached_zip.to_s, cand_url]).success?
+                                  else
+                                    download_raw_url(cand_url, cached_zip)
+                                  end
+                             if ok && File.exists?(cached_zip) && File.size(cached_zip) > 1_000_000
+                               true
+                             else
+                               File.delete(cached_zip) if File.exists?(cached_zip)
+                               false
+                             end
+                           end
                            unless dl_ok && File.exists?(cached_zip) && File.size(cached_zip) > 1_000_000
                              if File.exists?(local_dist_zip) && File.size(local_dist_zip) > 1_000_000
                                Core::Logger.info("Using local monorepo build #{local_dist_zip}")
@@ -908,22 +921,52 @@ CPP
           File.write(stamp_file, expected_stamp)
         end
 
-        # When running inside the Lapis monorepo, overlay any fresher local Web Editor assets automatically
+        # When running inside (or linked via global config to) the Lapis monorepo, always overlay tracked Web Editor JS shims,
+        # and only overlay compiled WASM/SDK binaries when strictly newer than source_zip AND matching target_version.
         if Core::Env.is_libgodot_repo?(root)
-          overlays = {
-            root.join("rsrc/web/lapis_web_editor_bridge.js")                    => "lapis_web_editor_bridge.js",
-            root.join("rsrc/web/lapis_compiler.worker.js")                      => "lapis_compiler.worker.js",
+          js_overlays = {
+            root.join("rsrc/web/lapis_web_editor_bridge.js") => "lapis_web_editor_bridge.js",
+            root.join("rsrc/web/lapis_compiler.worker.js")   => "lapis_compiler.worker.js",
+          }
+          js_overlays.each do |src_p, dst_name|
+            next unless File.exists?(src_p)
+            dst_p = extract_dir.join(dst_name)
+            src_txt = File.read(src_p) rescue ""
+            dst_txt = File.exists?(dst_p) ? (File.read(dst_p) rescue "") : ""
+            File.write(dst_p, src_txt) if !src_txt.empty? && src_txt != dst_txt
+          end
+
+          zip_mtime = File.info(source_zip).modification_time
+          bin_overlays = {
             root.join("addons/crystal_integration/bin/web/libplugin.wasm")      => "libplugin.wasm",
             root.join("addons/crystal_integration/bin/web/lapis_compiler.js")   => "lapis_compiler.js",
             root.join("addons/crystal_integration/bin/web/lapis_compiler.wasm") => "lapis_compiler.wasm",
             root.join("addons/crystal_integration/rsrc/web/web_link_kit.zip")   => "web_link_kit.zip",
             root.join("addons/crystal_integration/rsrc/sdk/lapis_sdk.zip")      => "lapis_sdk.zip",
           }
-          overlays.each do |src_p, dst_name|
-            if File.exists?(src_p)
+          bin_overlays.each do |src_p, dst_name|
+            next unless File.exists?(src_p)
+            src_mtime = File.info(src_p).modification_time
+            next unless src_mtime > zip_mtime
+            if dst_name == "libplugin.wasm"
+              next unless Core::GodotFinder.binary_matches_godot_version?(src_p, target_version)
+            end
+            dst_p = extract_dir.join(dst_name)
+            if !File.exists?(dst_p) || src_mtime > File.info(dst_p).modification_time
+              FileUtils.cp(src_p.to_s, dst_p.to_s)
+            end
+          end
+        else
+          {
+            "rsrc/web/lapis_web_editor_bridge.js" => "lapis_web_editor_bridge.js",
+            "rsrc/web/lapis_compiler.worker.js"   => "lapis_compiler.worker.js",
+          }.each do |virt_path, dst_name|
+            if item = Core::BakedFileSystem.get?(virt_path)
               dst_p = extract_dir.join(dst_name)
-              if !File.exists?(dst_p) || File.info(src_p).modification_time > File.info(dst_p).modification_time
-                FileUtils.cp(src_p.to_s, dst_p.to_s)
+              baked_str = item.content
+              existing_str = File.exists?(dst_p) ? (File.read(dst_p) rescue "") : ""
+              if existing_str != baked_str
+                File.write(dst_p, baked_str)
               end
             end
           end

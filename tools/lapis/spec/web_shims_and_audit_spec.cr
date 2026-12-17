@@ -225,4 +225,132 @@ describe "Lapis Web Browser Shims & WebAudit" do
       end
     end
   end
+
+  describe "Lapis::Commands::Editor.resolve_positional_target" do
+    it "routes 'lapis editor web', 'lapis run web', 'lapis editor android', and disambiguates literal ./web/project.godot directories" do
+      LapisSpecHelper.with_temp_dir("editor_pos_target_spec") do |dir|
+        res_web_ed = Lapis::Commands::Editor.resolve_positional_target(["web"], nil, run_standalone: false, cwd: dir)
+        res_web_ed.web_editor_mode.should be_true
+        res_web_ed.web_mode.should be_false
+        res_web_ed.proj_path.should be_nil
+
+        res_web_ed_path = Lapis::Commands::Editor.resolve_positional_target(["web", "my_game"], nil, run_standalone: false, cwd: dir)
+        res_web_ed_path.web_editor_mode.should be_true
+        res_web_ed_path.proj_path.should eq("my_game")
+
+        res_run_web = Lapis::Commands::Editor.resolve_positional_target(["web"], nil, run_standalone: true, cwd: dir)
+        res_run_web.web_mode.should be_true
+        res_run_web.web_editor_mode.should be_false
+
+        res_android = Lapis::Commands::Editor.resolve_positional_target(["android", "my_apk_proj"], nil, run_standalone: false, cwd: dir)
+        res_android.android_mode.should be_true
+        res_android.proj_path.should eq("my_apk_proj")
+
+        # When `<cwd>/web/project.godot` actually exists, single-arg `lapis editor web` opens that folder on desktop,
+        # while `lapis editor web-editor` or `lapis editor web ./web` unambiguously opens the Web Editor.
+        FileUtils.mkdir_p(dir.join("web"))
+        File.write(dir.join("web/project.godot"), "config_version=5\n")
+
+        res_literal_dir = Lapis::Commands::Editor.resolve_positional_target(["web"], nil, run_standalone: false, cwd: dir)
+        res_literal_dir.web_editor_mode.should be_false
+        res_literal_dir.proj_path.should eq("web")
+
+        res_explicit_webed = Lapis::Commands::Editor.resolve_positional_target(["web-editor"], nil, run_standalone: false, cwd: dir)
+        res_explicit_webed.web_editor_mode.should be_true
+        res_explicit_webed.proj_path.should be_nil
+
+        res_two_args = Lapis::Commands::Editor.resolve_positional_target(["web", "./web"], nil, run_standalone: false, cwd: dir)
+        res_two_args.web_editor_mode.should be_true
+        res_two_args.proj_path.should eq("./web")
+      end
+    end
+  end
+
+  describe "Lapis::Commands::WebServer companion seeding & port fallback" do
+    it "includes essential .godot startup caches while pruning nested lib/lapis SDK copies, .gdignore scratch folders, and shard bloat" do
+      LapisSpecHelper.with_temp_dir("companion_seed_filter_spec") do |dir|
+        FileUtils.mkdir_p(dir.join(".godot/imported"))
+        FileUtils.mkdir_p(dir.join(".godot/lapis_web"))
+        FileUtils.mkdir_p(dir.join("src"))
+        FileUtils.mkdir_p(dir.join("scenes"))
+        FileUtils.mkdir_p(dir.join("addons/crystal_integration/bin/web"))
+        FileUtils.mkdir_p(dir.join("addons/crystal_integration/bin"))
+        FileUtils.mkdir_p(dir.join("addons/succ_cr/src"))
+        FileUtils.mkdir_p(dir.join("addons/succ_cr/lib/lapis/src"))
+        FileUtils.mkdir_p(dir.join("addons/succ_cr/bin"))
+        FileUtils.mkdir_p(dir.join("lib/diorite/src"))
+        FileUtils.mkdir_p(dir.join("lib/diorite/demos"))
+        FileUtils.mkdir_p(dir.join("lib/lapis/src"))
+        FileUtils.mkdir_p(dir.join("_dev"))
+        FileUtils.mkdir_p(dir.join("docs"))
+        FileUtils.mkdir_p(dir.join("raw_wip"))
+
+        File.write(dir.join("project.godot"), "config_version=5\n")
+        File.write(dir.join(".godot/extension_list.cfg"), "res://addons/crystal_integration/crystal.gdextension\n")
+        File.write(dir.join(".godot/global_script_class_cache.cfg"), "list=[]\n")
+        File.write(dir.join(".godot/uid_cache.bin"), "UIDS")
+        File.write(dir.join(".godot/imported/tex.ctex"), "DESKTOP_VRAM_TEX")
+        File.write(dir.join(".godot/lapis_web/game.raw.wasm"), "RAW")
+        File.write(dir.join("src/main.cr"), "require \"lapis\"\n")
+        File.write(dir.join("scenes/main.tscn"), "[gd_scene format=3]\n")
+        File.write(dir.join("addons/crystal_integration/crystal.gdextension"), "[configuration]\n")
+        File.write(dir.join("addons/crystal_integration/bin/web/game.wasm"), "\0asm")
+        File.write(dir.join("addons/crystal_integration/bin/web/libplugin.wasm"), "\0asm")
+        File.write(dir.join("addons/crystal_integration/bin/crystal_bridge.dll"), "MZ")
+        File.write(dir.join("addons/succ_cr/src/succ.cr"), "class SUCC; end\n")
+        File.write(dir.join("addons/succ_cr/lib/lapis/src/lapis.cr"), "DUPLICATE_SDK\n")
+        File.write(dir.join("addons/succ_cr/bin/crystal_bridge.dll"), "MZ")
+        File.write(dir.join("lib/diorite/src/diorite.cr"), "module Diorite; end\n")
+        File.write(dir.join("lib/diorite/demos/recording.cast"), "BIG_CAST")
+        File.write(dir.join("lib/lapis/src/lapis.cr"), "ROOT_DUPLICATE_SDK\n")
+        File.write(dir.join("_dev/huge_audio.aup3"), "AUDACITY")
+        File.write(dir.join("docs/search-index.js"), "DOCS")
+        File.write(dir.join("raw_wip/.gdignore"), "")
+        File.write(dir.join("raw_wip/unimported.psd"), "PSD")
+
+        entries = Lapis::Commands::WebServer.collect_companion_project_entries(dir)
+        paths = entries.map(&.path)
+
+        paths.should contain("project.godot")
+        paths.should contain(".godot/extension_list.cfg")
+        paths.should contain(".godot/global_script_class_cache.cfg")
+        paths.should contain(".godot/uid_cache.bin")
+        paths.should contain("src/main.cr")
+        paths.should contain("scenes/main.tscn")
+        paths.should contain("addons/crystal_integration/crystal.gdextension")
+        paths.should contain("addons/crystal_integration/bin/web/game.wasm")
+        paths.should contain("addons/succ_cr/src/succ.cr")
+        paths.should contain("lib/diorite/src/diorite.cr")
+
+        paths.should_not contain(".godot/imported/tex.ctex")
+        paths.should_not contain(".godot/lapis_web/game.raw.wasm")
+        paths.should_not contain("addons/crystal_integration/bin/web/libplugin.wasm")
+        paths.should_not contain("addons/crystal_integration/bin/crystal_bridge.dll")
+        paths.should_not contain("addons/succ_cr/lib/lapis/src/lapis.cr")
+        paths.should_not contain("addons/succ_cr/bin/crystal_bridge.dll")
+        paths.should_not contain("lib/diorite/demos/recording.cast")
+        paths.should_not contain("lib/lapis/src/lapis.cr")
+        paths.should_not contain("_dev/huge_audio.aup3")
+        paths.should_not contain("docs/search-index.js")
+        paths.should_not contain("raw_wip/unimported.psd")
+      end
+    end
+
+    it "falls back to the next available TCP port when allow_fallback is true" do
+      occupier = TCPServer.new("127.0.0.1", 0)
+      busy_port = occupier.local_address.port
+      server = HTTP::Server.new { |ctx| ctx.response.print("ok") }
+      begin
+        expect_raises(Socket::BindError) do
+          Lapis::Commands::WebServer.bind_with_fallback(server, "127.0.0.1", busy_port, allow_fallback: false)
+        end
+
+        bound = Lapis::Commands::WebServer.bind_with_fallback(server, "127.0.0.1", busy_port, allow_fallback: true)
+        bound.port.should be > busy_port
+      ensure
+        server.close rescue nil
+        occupier.close rescue nil
+      end
+    end
+  end
 end

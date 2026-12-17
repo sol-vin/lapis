@@ -147,3 +147,5 @@ volumes:
       - scripts/windows/install_deps.ps1
       - tools/installer/*.cr
       - rsrc/windows/installer_manifest.res
+      - rsrc/web/lapis_web_editor_bridge.js
+      - rsrc/web/lapis_compiler.worker.js

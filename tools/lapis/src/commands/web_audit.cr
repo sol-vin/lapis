@@ -394,6 +394,35 @@ module Lapis
         ".wav"   => "audio/wav",
       }
 
+      record CompanionFileEntry,
+        path : String,
+        size : Int64,
+        mtime : Int64
+
+      ROOT_SKIPPED_COMPANION_DIRS = Set{
+        ".git", ".github", ".githooks", ".crystal_cache",
+        "bin", "dist", "log", "_dev", "docs", "docs_src", "benchmarks", "spec",
+      }
+
+      ESSENTIAL_GODOT_METADATA_FILES = [
+        ".godot/extension_list.cfg",
+        ".godot/global_script_class_cache.cfg",
+        ".godot/uid_cache.bin",
+      ]
+
+      SKIPPED_SHARD_SUBDIRS = Set{
+        "spec", "benchmarks", "demos", "docs", "examples", "test",
+      }
+
+      ALLOWED_SHARD_FILE_EXTS = Set{
+        ".cr", ".c", ".h", ".yml", ".yaml",
+      }
+
+      SKIPPED_BINARY_EXTS = Set{
+        ".dll", ".so", ".dylib", ".pdb", ".exe", ".apk", ".aab",
+        ".o", ".a", ".bc", ".lib", ".exp", ".ilk",
+      }
+
       def self.detect_lan_ip : String?
         sock = UDPSocket.new(Socket::Family::INET)
         sock.connect("8.8.8.8", 80)
@@ -404,11 +433,65 @@ module Lapis
         nil
       end
 
+      def self.open_browser_url(url : String) : Bool
+        return false if url.empty?
+        {% if flag?(:windows) %}
+          Process.new("cmd.exe", ["/c", "start", "", url],
+            input: Process::Redirect::Close,
+            output: Process::Redirect::Close,
+            error: Process::Redirect::Close
+          )
+        {% elsif flag?(:darwin) %}
+          Process.new("open", [url],
+            input: Process::Redirect::Close,
+            output: Process::Redirect::Close,
+            error: Process::Redirect::Close
+          )
+        {% else %}
+          opener = Process.find_executable("xdg-open") || Process.find_executable("sensible-browser")
+          return false unless opener
+          Process.new(opener, [url],
+            input: Process::Redirect::Close,
+            output: Process::Redirect::Close,
+            error: Process::Redirect::Close
+          )
+        {% end %}
+        true
+      rescue ex
+        Core::Logger.debug("Notice: Could not auto-open browser for #{url}: #{ex.message}")
+        false
+      end
+
+      def self.bind_with_fallback(
+        server : HTTP::Server,
+        host : String,
+        port : Int32,
+        allow_fallback : Bool = true,
+      ) : Socket::IPAddress
+        max_attempts = (allow_fallback && port > 0) ? 10 : 1
+        attempt = 0
+        while true
+          cand_port = port + attempt
+          begin
+            addr = server.bind_tcp(host, cand_port)
+            if attempt > 0
+              Core::Logger.info("Port #{port} was busy; bound HTTP server to port #{addr.port} instead.")
+            end
+            return addr
+          rescue ex : Socket::BindError
+            attempt += 1
+            raise ex if attempt >= max_attempts
+          end
+        end
+      end
+
       def self.serve(
         web_dir : Path,
         host : String = "0.0.0.0",
         port : Int32 = 8090,
         coop_coep : Bool = false,
+        open_browser : Bool = false,
+        allow_port_fallback : Bool = true,
       ) : Int32
         unless Dir.exists?(web_dir) && File.exists?(web_dir.join("index.html"))
           Core::Logger.error("Web export bundle not found at #{web_dir}/index.html. Run 'lapis package web' first.")
@@ -459,32 +542,57 @@ module Lapis
           end
         end
 
-        address = server.bind_tcp(host, port)
+        address = bind_with_fallback(server, host, port, allow_fallback: allow_port_fallback)
+        local_url = "http://localhost:#{address.port}/"
         Core::Logger.step("WebServer", "Serving HTML5 / WebAssembly build from #{web_dir}")
-        puts "  Local URL : \e[1;36mhttp://localhost:#{address.port}/\e[0m"
+        puts "  Local URL : \e[1;36m#{local_url}\e[0m"
         if lan = detect_lan_ip
           puts "  LAN URL   : \e[1;32mhttp://#{lan}:#{address.port}/\e[0m"
         end
         puts "  Isolation : #{coop_coep ? "COOP/COEP enabled (SharedArrayBuffer ready)" : "Standard zero-header mode (nothreads)"}"
         puts "  Press Ctrl+C to stop.\n"
         STDOUT.flush
+        open_browser_url(local_url) if open_browser
         server.listen
         0
       end
 
-      def self.collect_companion_project_files(project_dir : Path) : Array(String)
-        files = [] of String
+      def self.collect_companion_project_entries(project_dir : Path) : Array(CompanionFileEntry)
+        entries = [] of CompanionFileEntry
         root_norm = project_dir.expand.to_s.gsub('\\', '/').rstrip('/')
-        walk = uninitialized Proc(String, String, Nil)
-        walk = ->(abs_dir : String, rel_prefix : String) : Nil do
+        return entries unless Dir.exists?(root_norm)
+
+        ESSENTIAL_GODOT_METADATA_FILES.each do |meta_rel|
+          meta_full = "#{root_norm}/#{meta_rel}"
+          if (info = File.info?(meta_full)) && info.file?
+            entries << CompanionFileEntry.new(
+              path: meta_rel,
+              size: info.size,
+              mtime: info.modification_time.to_unix
+            )
+          end
+        end
+
+        walk = uninitialized Proc(String, String, Bool, Nil)
+        walk = ->(abs_dir : String, rel_prefix : String, inside_lib : Bool) : Nil do
           return unless Dir.exists?(abs_dir)
           Dir.each_child(abs_dir) do |entry|
-            next if entry == "." || entry == ".." || entry == ".git" || entry == "dist" || entry == "log" || entry == ".crystal_cache"
-            if rel_prefix.empty? && entry == ".godot"
-              next
+            next if entry == "." || entry == ".."
+            if rel_prefix.empty?
+              next if entry == ".godot" || ROOT_SKIPPED_COMPANION_DIRS.includes?(entry)
+            else
+              next if entry == ".git" || entry == ".godot" || entry == ".crystal_cache"
             end
+
             full_p = "#{abs_dir}/#{entry}"
             rel_p = rel_prefix.empty? ? entry : "#{rel_prefix}/#{entry}"
+
+            # Skip duplicate Lapis/CLI SDK trees anywhere (already bundled in /lapis_sdk inside Worker)
+            if rel_p == "lib/lapis" || rel_p == "lib/cradare2" || rel_p == "lib/opal" ||
+               rel_p.ends_with?("/lib/lapis") || rel_p.ends_with?("/lib/cradare2") || rel_p.ends_with?("/lib/opal")
+              next
+            end
+
             # Skip desktop/android native binaries & bulky embedded archives when seeding Web Editor IDBFS
             if rel_p.starts_with?("addons/crystal_integration/bin/")
               if rel_p != "addons/crystal_integration/bin/web" && !rel_p.starts_with?("addons/crystal_integration/bin/web/")
@@ -493,23 +601,53 @@ module Lapis
               if entry == "libplugin.wasm" || entry.starts_with?("lapis_compiler.")
                 next
               end
-            end
-            if rel_p == "addons/crystal_integration/rsrc" || rel_p.starts_with?("bin/windows") || rel_p.starts_with?("bin/android") ||
-               rel_p == "lib/lapis" || rel_p == "lib/cradare2" || rel_p == "bin"
+            elsif rel_p == "addons/crystal_integration/rsrc"
               next
+            elsif rel_p.matches?(%r{^addons/[^/]+/bin(?:/|$)})
+              if !rel_p.matches?(%r{^addons/[^/]+/bin$}) && !rel_p.matches?(%r{^addons/[^/]+/bin/web(?:/|$)})
+                next
+              end
             end
-            if Dir.exists?(full_p)
-              walk.call(full_p, rel_p)
-            else
+
+            info = File.info?(full_p)
+            next unless info
+
+            if info.directory?
+              in_lib_tree = inside_lib || rel_p == "lib" || rel_p.starts_with?("lib/") || rel_p.matches?(%r{^addons/[^/]+/lib(?:/|$)})
+              if in_lib_tree && SKIPPED_SHARD_SUBDIRS.includes?(entry)
+                next
+              end
+              # Honor .gdignore on non-addon, non-shard directories (e.g. custom scratch/raw-asset folders)
+              if !in_lib_tree && rel_p != "addons" && !rel_p.starts_with?("addons/") && File.exists?("#{full_p}/.gdignore")
+                next
+              end
+              walk.call(full_p, rel_p, in_lib_tree)
+            elsif info.file?
               ext = Path.new(entry).extension.downcase
-              next if [".dll", ".so", ".dylib", ".pdb", ".exe", ".apk", ".aab", ".o", ".a", ".bc"].includes?(ext)
-              files << rel_p
+              next if SKIPPED_BINARY_EXTS.includes?(ext)
+              if inside_lib && !ALLOWED_SHARD_FILE_EXTS.includes?(ext)
+                next
+              end
+              # Skip non-wasm files directly inside addons/<slug>/bin/
+              if rel_p.matches?(%r{^addons/[^/]+/bin/[^/]+$}) && ext != ".wasm"
+                next
+              end
+              entries << CompanionFileEntry.new(
+                path: rel_p,
+                size: info.size,
+                mtime: info.modification_time.to_unix
+              )
             end
           end
         end
-        walk.call(root_norm, "")
-        files.sort!
-        files
+
+        walk.call(root_norm, "", false)
+        entries.sort_by!(&.path)
+        entries
+      end
+
+      def self.collect_companion_project_files(project_dir : Path) : Array(String)
+        collect_companion_project_entries(project_dir).map(&.path)
       end
 
       def self.serve_web_editor(
@@ -518,6 +656,8 @@ module Lapis
         host : String = "0.0.0.0",
         port : Int32 = 8090,
         quit_after : Int32? = nil,
+        open_browser : Bool = false,
+        allow_port_fallback : Bool = true,
       ) : Int32
         unless Dir.exists?(editor_dir) && File.exists?(editor_dir.join("godot.editor.html"))
           Core::Logger.error("Godot Crystal Web Editor bundle not found at #{editor_dir}/godot.editor.html.")
@@ -543,11 +683,12 @@ module Lapis
 
           if req_path == "/__lapis/project-manifest" && proj_expanded
             ctx.response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
-            manifest_files = collect_companion_project_files(Path.new(proj_expanded))
+            manifest_entries = collect_companion_project_entries(Path.new(proj_expanded))
             ctx.response.content_type = "application/json; charset=utf-8"
             ctx.response.print({
-              "slug"  => proj_slug,
-              "files" => manifest_files,
+              "slug"    => proj_slug,
+              "files"   => manifest_entries.map(&.path),
+              "entries" => manifest_entries.map { |e| {"path" => e.path, "size" => e.size, "mtime" => e.mtime} },
             }.to_json)
             next
           elsif req_path == "/__lapis/project-file" && proj_expanded
@@ -633,10 +774,11 @@ module Lapis
           end
         end
 
-        address = server.bind_tcp(host, port)
+        address = bind_with_fallback(server, host, port, allow_fallback: allow_port_fallback)
         query_suffix = proj_expanded ? "?project=#{URI.encode_www_form(proj_slug)}" : ""
+        local_url = "http://localhost:#{address.port}/#{query_suffix}"
         Core::Logger.step("WebEditor", "Serving Godot Crystal Web Editor from #{editor_dir}")
-        puts "  Editor URL : \e[1;36mhttp://localhost:#{address.port}/#{query_suffix}\e[0m"
+        puts "  Editor URL : \e[1;36m#{local_url}\e[0m"
         if lan = detect_lan_ip
           puts "  LAN URL    : \e[1;32mhttp://#{lan}:#{address.port}/#{query_suffix}\e[0m"
         end
@@ -646,6 +788,8 @@ module Lapis
         puts "  Isolation  : COOP/COEP enabled (SharedArrayBuffer + In-Browser Crystal Compiler Worker ready)"
         puts "  Press Ctrl+C to stop.\n"
         STDOUT.flush
+
+        open_browser_url(local_url) if open_browser
 
         if qa = quit_after
           spawn do

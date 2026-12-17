@@ -200,12 +200,18 @@ module Lapis
       cli.command :editor do |cmd|
         cmd.category "Testing & Development Commands"
         cmd.description COMMAND_DESCRIPTIONS["editor"]
+        cmd.example "lapis editor"
+        cmd.example "lapis editor web"
+        cmd.example "lapis editor android"
         cmd.run { |ctx| Commands::Editor.run(ctx.raw_args) }
       end
 
       cli.command :run do |cmd|
         cmd.category "Testing & Development Commands"
         cmd.description COMMAND_DESCRIPTIONS["run"]
+        cmd.example "lapis run"
+        cmd.example "lapis run web"
+        cmd.example "lapis run android"
         cmd.run { |ctx| Commands::Editor.run(["--run"] + ctx.raw_args) }
       end
 
@@ -528,7 +534,9 @@ Examples:
   lapis docs lookup gd "CharacterBody3D.move_and_slide"
   lapis addon install github:user/repo  # Install a Godot GDExtension addon
   lapis build game                      # Compile game library
-  lapis editor                          # Open project in Godot Editor
+  lapis editor                          # Open project in desktop Godot Editor
+  lapis editor web                      # Open project in Godot Crystal Web Editor
+  lapis run web                         # Package (if needed) & run Web build in browser
   lapis clean --shadows                 # Prune stale Windows shadow DLLs (*_loaded_*)
   lapis clean --dry-run                 # Preview files and disk space to be reclaimed
   lapis package game -r                 # Package playable release game

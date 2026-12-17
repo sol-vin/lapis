@@ -107,7 +107,7 @@ LIBGODOT_DLL     = $(LIBGODOT_LIB)
 # Embedded source and manifest dependencies for the Lapis CLI binary (excludes bin/, lib/, .godot/, dist/, log/, and directory mtimes)
 LAPIS_EMBEDDED_SOURCES = \
 	$(wildcard tools/lapis/src/*.cr tools/lapis/src/*/*.cr tools/lapis/src/*/*/*.cr tools/lapis/src/*/*/*/*.cr tools/lapis/*.yml) \
-	$(wildcard tools/installer/*.cr scripts/windows/install_deps.ps1 rsrc/windows/installer_manifest.res rsrc/gdextension_interface.h) \
+	$(wildcard tools/installer/*.cr scripts/windows/install_deps.ps1 rsrc/windows/installer_manifest.res rsrc/gdextension_interface.h rsrc/web/lapis_web_editor_bridge.js rsrc/web/lapis_compiler.worker.js) \
 	$(filter-out src/main.cr,$(wildcard src/*.cr)) \
 	$(wildcard src/lapis/*.cr src/lapis/*/*.cr src/libgodot/*.cr src/libgodot/*/*.cr src/libgodot/*/*/*.cr src/editor/*.cr src/editor/*/*.cr src/bridge/*.cpp src/bridge/*.hpp src/bridge/*.h) \
 	$(wildcard addons/crystal_integration/*.gd addons/crystal_integration/*.cfg addons/crystal_integration/*.gdextension addons/crystal_integration/*.sym addons/crystal_integration/*.svg) \

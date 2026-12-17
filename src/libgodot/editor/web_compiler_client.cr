@@ -70,7 +70,9 @@
             next if entry == "." || entry == ".." || entry == ".godot" || entry == ".git"
             full_p = File.join(abs_dir, entry)
             rel_p = rel_prefix.empty? ? entry : "#{rel_prefix}/#{entry}"
-            if rel_p == "addons/crystal_integration/bin" || rel_p == "addons/crystal_integration/rsrc"
+            if rel_p == "addons/crystal_integration/bin" || rel_p == "addons/crystal_integration/rsrc" ||
+               rel_p == "lib/lapis" || rel_p == "lib/cradare2" || rel_p == "lib/opal" ||
+               rel_p.ends_with?("/lib/lapis") || rel_p.ends_with?("/lib/cradare2") || rel_p.ends_with?("/lib/opal")
               next
             end
             if Dir.exists?(full_p)

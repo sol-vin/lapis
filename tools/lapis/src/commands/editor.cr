@@ -23,8 +23,13 @@ module Lapis
         puts <<-HELP
 \e[35m=== Lapis: Godot Editor & Runtime Launcher ===\e[0m
 
-Usage: lapis editor [options] [path]
-       lapis run [options] [path]
+Usage: lapis editor [web|android] [options] [path]
+       lapis run [web|android] [options] [path]
+
+Targets:
+  (default)                  Launch desktop Godot Editor (or run native game with `lapis run`)
+  web, web-editor            Provision & open the Godot Crystal Web Editor in browser (`lapis run web` serves game build)
+  android, android-editor    Launch on connected Android device/emulator via adb
 
 Options:
   -p, --path=PATH            Godot project path (default: current directory or workspace root)
@@ -37,8 +42,12 @@ Options:
   --web                      Package (if needed) and serve HTML5 / WebAssembly build via HTTP
   --web-editor               Launch the dlink-enabled Godot Web Editor in browser with live Crystal compiler
   --host=HOST                Bind address for --web / --web-editor HTTP server (default: 0.0.0.0)
-  --port=PORT                Bind port for --web / --web-editor HTTP server (default: 8090)
+  --port=PORT                Bind port for --web / --web-editor HTTP server (default: 8090, auto-fallbacks if busy)
+  --open                     Automatically open Web Editor / Web build URL in default browser (default when interactive)
+  --no-open                  Do not automatically launch a browser window
+  --reinstall-bundle         Force re-download and re-extract the Godot Crystal Web Editor archive
   --threads                  Serve --web with COOP/COEP headers for SharedArrayBuffer
+  -F, --force                Force Web/Android binary rebuild before launching
   --monitor                  Run with real-time TUI performance charts (FPS & RAM)
   -q, --quit-after=SEC       Auto-quit after N seconds
   -l, --log-file=FILE        Save editor log output to file
@@ -51,12 +60,14 @@ Options:
 
 Examples:
   lapis editor
-  lapis editor my_game
-  lapis editor -p template
+  lapis editor web
+  lapis editor web my_game
+  lapis editor android
   lapis editor -p template --quit-after 10
   lapis editor --debug
   lapis run
-  lapis run -p template
+  lapis run web
+  lapis run android
 HELP
       end
 
@@ -225,6 +236,72 @@ HELP
         combined
       end
 
+      record PositionalTargetResolution,
+        web_mode : Bool,
+        web_editor_mode : Bool,
+        android_mode : Bool,
+        run_standalone : Bool,
+        proj_path : String?
+
+      # Disambiguates positional target keywords (`lapis editor web [path]`, `lapis run web [path]`,
+      # `lapis editor android [path]`) from literal project directories (e.g. `./web/project.godot`).
+      def self.resolve_positional_target(
+        remaining : Array(String),
+        explicit_proj_path : String?,
+        run_standalone : Bool,
+        web_mode : Bool = false,
+        web_editor_mode : Bool = false,
+        android_mode : Bool = false,
+        cwd : Path = Path.new(Dir.current).expand,
+      ) : PositionalTargetResolution
+        proj_path = explicit_proj_path
+        rem = remaining.dup
+
+        if !rem.empty?
+          first_raw = rem.first
+          first = first_raw.downcase
+          # Only treat single-arg `web` / `android` as a literal directory when no `-p` was passed
+          # and `<cwd>/<first_raw>/project.godot` actually exists on disk.
+          is_local_godot_dir = explicit_proj_path.nil? &&
+                               rem.size == 1 &&
+                               File.exists?(cwd.join(first_raw, "project.godot"))
+
+          unless is_local_godot_dir
+            case first
+            when "web-editor", "webeditor"
+              web_editor_mode = true
+              run_standalone = false
+              rem.shift
+            when "web", "wasm", "html5"
+              if run_standalone
+                web_mode = true
+              else
+                web_editor_mode = true
+              end
+              rem.shift
+            when "android-editor"
+              android_mode = true
+              run_standalone = false
+              rem.shift
+            when "android"
+              android_mode = true
+              rem.shift
+            when "desktop", "native"
+              rem.shift
+            end
+          end
+        end
+
+        proj_path ||= rem.first if !rem.empty?
+        PositionalTargetResolution.new(
+          web_mode: web_mode,
+          web_editor_mode: web_editor_mode,
+          android_mode: android_mode,
+          run_standalone: run_standalone,
+          proj_path: proj_path
+        )
+      end
+
       def self.run(args : Array(String)) : Int32
         if args.includes?("-h") || args.includes?("--help")
           print_help
@@ -244,6 +321,9 @@ HELP
         web_editor_mode = false
         web_threads = false
         web_rebuild = false
+        reinstall_bundle = false
+        open_browser : Bool? = nil
+        explicit_port = false
         web_host = "0.0.0.0"
         web_port = 8090
         android_mode = false
@@ -251,9 +331,10 @@ HELP
         android_abi : String? = nil
         android_apk : String? = nil
         prefer_usb = true
+        positional_remaining = [] of String
 
         parser = OptionParser.new do |opts|
-          opts.banner = "Usage: lapis editor [options] [path]"
+          opts.banner = "Usage: lapis editor [web|android] [options] [path]"
           opts.on("-p PATH", "--path=PATH", "Godot project path (default: current project or test)") { |p| proj_path = p }
           opts.on("-r", "--run", "Run standalone project directly") { run_standalone = true }
           opts.on("--android", "Package APK (if needed), install via adb, launch, and stream logcat") { android_mode = true }
@@ -264,7 +345,13 @@ HELP
           opts.on("--web", "Serve HTML5 / WebAssembly build over local HTTP") { web_mode = true }
           opts.on("--web-editor", "Serve dlink-enabled Godot Web Editor with live Crystal compiler over local HTTP") { web_editor_mode = true }
           opts.on("--host=HOST", "Bind host for --web / --web-editor server (default: 0.0.0.0)") { |h| web_host = h }
-          opts.on("--port=PORT", "Bind port for --web / --web-editor server (default: 8090)") { |pt| web_port = pt.to_i? || 8090 }
+          opts.on("--port=PORT", "Bind port for --web / --web-editor server (default: 8090)") do |pt|
+            web_port = pt.to_i? || 8090
+            explicit_port = true
+          end
+          opts.on("--open", "Automatically open Web Editor / Web build URL in default browser") { open_browser = true }
+          opts.on("--no-open", "Do not automatically launch a browser window") { open_browser = false }
+          opts.on("--reinstall-bundle", "Force re-download and re-extract the Godot Crystal Web Editor bundle") { reinstall_bundle = true }
           opts.on("--threads", "Enable COOP/COEP headers & pthreads for --web") { web_threads = true }
           opts.on("-F", "--force", "Force Web/Android rebuild before running") { web_rebuild = true }
           opts.on("-m", "--monitor", "Run with real-time TUI performance charts (FPS & RAM)") { monitor_mode = true }
@@ -277,12 +364,31 @@ HELP
           opts.on("--skip-version-check", "Bypass Godot engine version check") { skip_version_check = true }
           opts.on("-h", "--help", "Show help") { print_help; exit 0 }
           opts.unknown_args do |before, after|
-            remaining = before + after
-            proj_path ||= remaining.first if !remaining.empty?
+            positional_remaining = before + after
           end
         end
 
         parser.parse(args)
+
+        resolved_pos = resolve_positional_target(
+          positional_remaining,
+          explicit_proj_path: proj_path,
+          run_standalone: run_standalone,
+          web_mode: web_mode,
+          web_editor_mode: web_editor_mode,
+          android_mode: android_mode
+        )
+        web_mode = resolved_pos.web_mode
+        web_editor_mode = resolved_pos.web_editor_mode
+        android_mode = resolved_pos.android_mode
+        run_standalone = resolved_pos.run_standalone
+        proj_path = resolved_pos.proj_path
+
+        should_open_browser = if !(ob = open_browser).nil?
+                                ob
+                              else
+                                !batch && quit_after.nil? && ENV["CI"]? != "true" && ENV["LAPIS_NO_BROWSER"]? != "1"
+                              end
 
         root = Core::Env::ROOT_DIR
         target_dir = resolve_target_dir(proj_path, root)
@@ -322,7 +428,7 @@ HELP
 
         if web_editor_mode
           expected_ver = Core::GodotFinder.expected_version(target_dir.to_s)
-          editor_bundle = Commands::Setup.ensure_web_editor_bundle(expected_ver, force: false)
+          editor_bundle = Commands::Setup.ensure_web_editor_bundle(expected_ver, force: reinstall_bundle)
           unless editor_bundle
             Core::Logger.error("Could not provision Godot Crystal Web Editor bundle for Godot #{expected_ver}.")
             return 1
@@ -339,7 +445,10 @@ HELP
               Core::Logger.step("WebEditor", "Pre-compiling initial game.wasm for #{target_dir.basename}...")
               b_args = ["-p", target_dir.to_s]
               b_args << "-F" if web_rebuild
-              Commands::Build.build_web(b_args)
+              build_rc = Commands::Build.build_web(b_args)
+              if build_rc != 0
+                Core::Logger.warn("Initial host game.wasm pre-compile exited with #{build_rc}; you can still compile live inside the Web Editor.")
+              end
             end
           end
 
@@ -348,7 +457,9 @@ HELP
             project_dir: proj_for_web_editor,
             host: web_host,
             port: web_port,
-            quit_after: quit_after
+            quit_after: quit_after,
+            open_browser: should_open_browser,
+            allow_port_fallback: !explicit_port
           )
         end
 
@@ -358,7 +469,14 @@ HELP
             pkg_res = Commands::Package.package_web(target_dir, release: true, force_compile: web_rebuild, threads: web_threads)
             return pkg_res if pkg_res != 0
           end
-          return Commands::WebServer.serve(web_bundle, host: web_host, port: web_port, coop_coep: web_threads)
+          return Commands::WebServer.serve(
+            web_bundle,
+            host: web_host,
+            port: web_port,
+            coop_coep: web_threads,
+            open_browser: should_open_browser,
+            allow_port_fallback: !explicit_port
+          )
         end
 
         unless File.exists?(target_dir.join("project.godot"))

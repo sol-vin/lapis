@@ -141,3 +141,9 @@ volumes:
       - "**/bin/**"
       - "**/rsrc/**"
       - "**/.godot/**"
+
+  platform:
+    mount: ""
+    files:
+      - rsrc/web/lapis_web_editor_bridge.js
+      - rsrc/web/lapis_compiler.worker.js
