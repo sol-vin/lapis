@@ -11,259 +11,256 @@
   <text x="170" y="111" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">AStar2D</text>
   <rect x="185" y="85" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="85" width="4" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="197" y="95" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.08 ms (Crystal)</text>
+  <text x="197" y="95" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.07 ms (Crystal)</text>
   <rect x="185" y="103" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="103" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="113" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">168.05 ms (GDScript)</text>
+  <text x="785" y="113" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">177.18 ms (GDScript)</text>
   <rect x="920" y="95" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="111" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">2100.6x faster</text>
+  <text x="967" y="111" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">2531.1x faster</text>
   <text x="170" y="169" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">Base64</text>
   <rect x="185" y="143" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="143" width="37" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="230" y="153" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">10.06 ms (Crystal)</text>
+  <rect x="185" y="143" width="43" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="236" y="153" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">10.68 ms (Crystal)</text>
   <rect x="185" y="161" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="161" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="171" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">166.96 ms (GDScript)</text>
+  <text x="785" y="171" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">150.3 ms (GDScript)</text>
   <rect x="920" y="153" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="169" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">16.6x faster</text>
+  <text x="967" y="169" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">14.1x faster</text>
   <text x="170" y="227" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">BinaryTrees</text>
   <rect x="185" y="201" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="201" width="21" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="214" y="211" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">42.23 ms (Crystal)</text>
+  <rect x="185" y="201" width="14" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="207" y="211" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">33.4 ms (Crystal)</text>
   <rect x="185" y="219" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="219" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="229" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">1231.92 ms (GDScript)</text>
+  <text x="785" y="229" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">1493.79 ms (GDScript)</text>
   <rect x="920" y="211" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="227" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">29.2x faster</text>
+  <text x="967" y="227" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">44.7x faster</text>
   <text x="170" y="285" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">Brainfuck</text>
   <rect x="185" y="259" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="259" width="6" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="199" y="269" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">178.29 ms (Crystal)</text>
+  <rect x="185" y="259" width="5" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="198" y="269" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">136.95 ms (Crystal)</text>
   <rect x="185" y="277" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="277" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="287" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">18800.65 ms (GDScript)</text>
+  <text x="785" y="287" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">17948.71 ms (GDScript)</text>
   <rect x="920" y="269" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="285" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">105.4x faster</text>
+  <text x="967" y="285" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">131.1x faster</text>
   <text x="170" y="343" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">CellularNoise</text>
   <rect x="185" y="317" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="317" width="4" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="197" y="327" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.42 ms (Crystal)</text>
+  <text x="197" y="327" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.36 ms (Crystal)</text>
   <rect x="185" y="335" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="335" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="345" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">59.49 ms (GDScript)</text>
+  <text x="785" y="345" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">60.49 ms (GDScript)</text>
   <rect x="920" y="327" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="343" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">141.6x faster</text>
+  <text x="967" y="343" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">168.0x faster</text>
   <text x="170" y="401" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">CompileTimes</text>
   <rect x="185" y="375" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="375" width="610" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="785" y="385" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">11213.84 ms (Crystal)</text>
+  <text x="785" y="385" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">11032.72 ms (Crystal)</text>
   <rect x="920" y="379" width="95" height="24" rx="12" fill="#00D2FF" fill-opacity="0.15" stroke="#00D2FF" stroke-width="1"/>
   <text x="967" y="395" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#00D2FF">Native</text>
   <text x="170" y="459" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">ConfigFileOps</text>
   <rect x="185" y="433" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="433" width="8" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="201" y="443" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.07 ms (Crystal)</text>
+  <rect x="185" y="433" width="6" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="199" y="443" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.06 ms (Crystal)</text>
   <rect x="185" y="451" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="451" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="461" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">5.47 ms (GDScript)</text>
+  <text x="785" y="461" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">5.98 ms (GDScript)</text>
   <rect x="920" y="443" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="459" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">78.1x faster</text>
+  <text x="967" y="459" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">99.7x faster</text>
   <text x="170" y="517" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">DictionaryOps</text>
   <rect x="185" y="491" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="491" width="270" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="445" y="501" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">28.13 ms (Crystal)</text>
+  <rect x="185" y="491" width="283" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="458" y="501" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">33.89 ms (Crystal)</text>
   <rect x="185" y="509" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="509" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="519" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">63.51 ms (GDScript)</text>
+  <text x="785" y="519" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">73.02 ms (GDScript)</text>
   <rect x="920" y="501" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="517" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">2.3x faster</text>
+  <text x="967" y="517" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">2.2x faster</text>
   <text x="170" y="575" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">ImageProcessing</text>
   <rect x="185" y="549" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="549" width="34" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="227" y="559" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">3.94 ms (Crystal)</text>
+  <rect x="185" y="549" width="41" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="234" y="559" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">3.94 ms (Crystal)</text>
   <rect x="185" y="567" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="567" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="577" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">71.73 ms (GDScript)</text>
+  <text x="785" y="577" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">58.54 ms (GDScript)</text>
   <rect x="920" y="559" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="575" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">18.2x faster</text>
+  <text x="967" y="575" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">14.9x faster</text>
   <text x="170" y="633" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">Interop_GdToCr_Dictionary</text>
   <rect x="185" y="607" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="607" width="4" height="14" rx="3" fill="url(#crGrad)"/>
   <text x="197" y="617" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.0 ms (Crystal)</text>
-  <rect x="185" y="625" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="625" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="635" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">0.01 ms (GDScript)</text>
-  <rect x="920" y="617" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="633" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">1.0x faster</text>
+  <rect x="920" y="611" width="95" height="24" rx="12" fill="#00D2FF" fill-opacity="0.15" stroke="#00D2FF" stroke-width="1"/>
+  <text x="967" y="627" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#00D2FF">Native</text>
   <text x="170" y="691" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">JSON</text>
   <rect x="185" y="665" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="665" width="329" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="504" y="675" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">11.53 ms (Crystal)</text>
+  <rect x="185" y="665" width="255" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="430" y="675" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">10.53 ms (Crystal)</text>
   <rect x="185" y="683" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="683" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="693" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">21.37 ms (GDScript)</text>
+  <text x="785" y="693" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">25.15 ms (GDScript)</text>
   <rect x="920" y="675" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="691" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">1.9x faster</text>
+  <text x="967" y="691" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">2.4x faster</text>
   <text x="170" y="749" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">Mandelbrot</text>
   <rect x="185" y="723" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="723" width="9" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="202" y="733" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">18.27 ms (Crystal)</text>
+  <rect x="185" y="723" width="12" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="205" y="733" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">17.37 ms (Crystal)</text>
   <rect x="185" y="741" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="741" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="751" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">1250.73 ms (GDScript)</text>
+  <text x="785" y="751" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">871.11 ms (GDScript)</text>
   <rect x="920" y="733" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="749" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">68.5x faster</text>
+  <text x="967" y="749" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">50.2x faster</text>
   <text x="170" y="807" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">MaterialResources</text>
   <rect x="185" y="781" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="781" width="4" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="197" y="791" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">1.75 ms (Crystal)</text>
+  <text x="197" y="791" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">1.9 ms (Crystal)</text>
   <rect x="185" y="799" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="799" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="809" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">755.2 ms (GDScript)</text>
+  <text x="785" y="809" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">752.05 ms (GDScript)</text>
   <rect x="920" y="791" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="807" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">431.5x faster</text>
+  <text x="967" y="807" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">395.8x faster</text>
   <text x="170" y="865" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">Matmul</text>
   <rect x="185" y="839" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="839" width="8" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="201" y="849" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">27.49 ms (Crystal)</text>
+  <rect x="185" y="839" width="9" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="202" y="849" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">18.22 ms (Crystal)</text>
   <rect x="185" y="857" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="857" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="867" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">1987.22 ms (GDScript)</text>
+  <text x="785" y="867" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">1304.08 ms (GDScript)</text>
   <rect x="920" y="849" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="865" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">72.3x faster</text>
+  <text x="967" y="865" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">71.6x faster</text>
   <text x="170" y="923" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">NBody</text>
   <rect x="185" y="897" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="897" width="4" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="197" y="907" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">3.88 ms (Crystal)</text>
+  <text x="197" y="907" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">3.13 ms (Crystal)</text>
   <rect x="185" y="915" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="915" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="925" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">542.29 ms (GDScript)</text>
+  <text x="785" y="925" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">436.7 ms (GDScript)</text>
   <rect x="920" y="907" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="923" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">139.8x faster</text>
+  <text x="967" y="923" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">139.5x faster</text>
   <text x="170" y="981" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">NodeGroups</text>
   <rect x="185" y="955" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="955" width="94" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="287" y="965" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">1.9 ms (Crystal)</text>
+  <rect x="185" y="955" width="89" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="282" y="965" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">2.08 ms (Crystal)</text>
   <rect x="185" y="973" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="973" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="983" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">12.38 ms (GDScript)</text>
+  <text x="785" y="983" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">14.23 ms (GDScript)</text>
   <rect x="920" y="965" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="981" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">6.5x faster</text>
+  <text x="967" y="981" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">6.8x faster</text>
   <text x="170" y="1039" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">NodeLifecycle</text>
   <rect x="185" y="1013" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="1013" width="99" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="292" y="1023" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">4.15 ms (Crystal)</text>
+  <rect x="185" y="1013" width="118" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="311" y="1023" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">4.34 ms (Crystal)</text>
   <rect x="185" y="1031" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1031" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="1041" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">25.6 ms (GDScript)</text>
+  <text x="785" y="1041" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">22.4 ms (GDScript)</text>
   <rect x="920" y="1023" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="1039" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">6.2x faster</text>
+  <text x="967" y="1039" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">5.2x faster</text>
   <text x="170" y="1097" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">PerlinNoise</text>
   <rect x="185" y="1071" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="1071" width="8" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="201" y="1081" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.42 ms (Crystal)</text>
+  <rect x="185" y="1071" width="6" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="199" y="1081" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.33 ms (Crystal)</text>
   <rect x="185" y="1089" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1089" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="1099" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">33.09 ms (GDScript)</text>
+  <text x="785" y="1099" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">31.21 ms (GDScript)</text>
   <rect x="920" y="1081" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="1097" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">78.8x faster</text>
+  <text x="967" y="1097" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">94.6x faster</text>
   <text x="170" y="1155" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">Primes</text>
   <rect x="185" y="1129" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="1129" width="22" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="215" y="1139" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">17.43 ms (Crystal)</text>
+  <rect x="185" y="1129" width="23" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="216" y="1139" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">18.14 ms (Crystal)</text>
   <rect x="185" y="1147" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1147" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="1157" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">493.61 ms (GDScript)</text>
+  <text x="785" y="1157" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">484.15 ms (GDScript)</text>
   <rect x="920" y="1139" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="1155" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">28.3x faster</text>
+  <text x="967" y="1155" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">26.7x faster</text>
   <text x="170" y="1213" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">ShaderCompilation</text>
   <rect x="185" y="1187" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1187" width="4" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="197" y="1197" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.55 ms (Crystal)</text>
+  <text x="197" y="1197" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.32 ms (Crystal)</text>
   <rect x="185" y="1205" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1205" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="1215" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">94.5 ms (GDScript)</text>
+  <text x="785" y="1215" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">73.56 ms (GDScript)</text>
   <rect x="920" y="1197" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="1213" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">171.8x faster</text>
+  <text x="967" y="1213" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">229.9x faster</text>
   <text x="170" y="1271" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">ShaderUniforms</text>
   <rect x="185" y="1245" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1245" width="7" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="200" y="1255" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.14 ms (Crystal)</text>
+  <text x="200" y="1255" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.16 ms (Crystal)</text>
   <rect x="185" y="1263" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1263" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="1273" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">13.13 ms (GDScript)</text>
+  <text x="785" y="1273" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">14.43 ms (GDScript)</text>
   <rect x="920" y="1255" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="1271" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">93.8x faster</text>
+  <text x="967" y="1271" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">90.2x faster</text>
   <text x="170" y="1329" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">Signals</text>
   <rect x="185" y="1303" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="1303" width="96" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="289" y="1313" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">1.77 ms (Crystal)</text>
+  <rect x="185" y="1303" width="80" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="273" y="1313" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">1.47 ms (Crystal)</text>
   <rect x="185" y="1321" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1321" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="1331" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">11.29 ms (GDScript)</text>
+  <text x="785" y="1331" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">11.27 ms (GDScript)</text>
   <rect x="920" y="1313" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="1329" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">6.4x faster</text>
+  <text x="967" y="1329" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">7.7x faster</text>
   <text x="170" y="1387" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">SimplexNoise</text>
   <rect x="185" y="1361" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1361" width="6" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="199" y="1371" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.19 ms (Crystal)</text>
+  <text x="199" y="1371" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.17 ms (Crystal)</text>
   <rect x="185" y="1379" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1379" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="1389" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">20.26 ms (GDScript)</text>
+  <text x="785" y="1389" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">18.61 ms (GDScript)</text>
   <rect x="920" y="1371" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="1387" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">106.6x faster</text>
+  <text x="967" y="1387" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">109.5x faster</text>
   <text x="170" y="1445" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">SurfaceTool</text>
   <rect x="185" y="1419" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="1419" width="4" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="197" y="1429" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.09 ms (Crystal)</text>
+  <rect x="185" y="1419" width="5" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="198" y="1429" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.1 ms (Crystal)</text>
   <rect x="185" y="1437" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1437" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="1447" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">12.39 ms (GDScript)</text>
+  <text x="785" y="1447" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">11.2 ms (GDScript)</text>
   <rect x="920" y="1429" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="1445" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">137.7x faster</text>
+  <text x="967" y="1445" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">112.0x faster</text>
   <text x="170" y="1503" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">TransformHierarchy</text>
   <rect x="185" y="1477" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1477" width="4" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="197" y="1487" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.17 ms (Crystal)</text>
+  <text x="197" y="1487" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.23 ms (Crystal)</text>
   <rect x="185" y="1495" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1495" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="1505" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">85.62 ms (GDScript)</text>
+  <text x="785" y="1505" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">70.64 ms (GDScript)</text>
   <rect x="920" y="1487" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="1503" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">503.6x faster</text>
+  <text x="967" y="1503" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">307.1x faster</text>
   <text x="170" y="1561" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">TransformMath</text>
   <rect x="185" y="1535" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="1535" width="30" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="223" y="1545" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">2.67 ms (Crystal)</text>
+  <rect x="185" y="1535" width="47" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="240" y="1545" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">2.93 ms (Crystal)</text>
   <rect x="185" y="1553" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1553" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="1563" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">54.42 ms (GDScript)</text>
+  <text x="785" y="1563" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">38.03 ms (GDScript)</text>
   <rect x="920" y="1545" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="1561" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">20.4x faster</text>
+  <text x="967" y="1561" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">13.0x faster</text>
   <text x="170" y="1619" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">TreeTraversal</text>
   <rect x="185" y="1593" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="1593" width="21" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="214" y="1603" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.31 ms (Crystal)</text>
+  <rect x="185" y="1593" width="44" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="237" y="1603" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.58 ms (Crystal)</text>
   <rect x="185" y="1611" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1611" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="1621" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">9.15 ms (GDScript)</text>
+  <text x="785" y="1621" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">8.05 ms (GDScript)</text>
   <rect x="920" y="1603" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="1619" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">29.5x faster</text>
+  <text x="967" y="1619" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">13.9x faster</text>
   <text x="170" y="1677" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">VectorMath2D</text>
   <rect x="185" y="1651" width="610" height="14" rx="3" fill="#21262D"/>
-  <rect x="185" y="1651" width="15" height="14" rx="3" fill="url(#crGrad)"/>
-  <text x="208" y="1661" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">3.13 ms (Crystal)</text>
+  <rect x="185" y="1651" width="18" height="14" rx="3" fill="url(#crGrad)"/>
+  <text x="211" y="1661" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">3.05 ms (Crystal)</text>
   <rect x="185" y="1669" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1669" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="1679" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">131.22 ms (GDScript)</text>
+  <text x="785" y="1679" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">101.21 ms (GDScript)</text>
   <rect x="920" y="1661" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="1677" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">41.9x faster</text>
+  <text x="967" y="1677" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">33.2x faster</text>
   <text x="170" y="1735" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F0F3F6">VisualShader</text>
   <rect x="185" y="1709" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1709" width="4" height="14" rx="3" fill="url(#crGrad)"/>
   <text x="197" y="1719" font-family="sans-serif" font-size="11" font-weight="600" fill="#00D2FF">0.03 ms (Crystal)</text>
   <rect x="185" y="1727" width="610" height="14" rx="3" fill="#21262D"/>
   <rect x="185" y="1727" width="610" height="14" rx="3" fill="url(#gdGrad)"/>
-  <text x="785" y="1737" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">5.26 ms (GDScript)</text>
+  <text x="785" y="1737" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">8.57 ms (GDScript)</text>
   <rect x="920" y="1719" width="95" height="24" rx="12" fill="#238636" fill-opacity="0.2" stroke="#238636" stroke-width="1"/>
-  <text x="967" y="1735" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">175.3x faster</text>
+  <text x="967" y="1735" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#3FB950">285.7x faster</text>
 </svg>
