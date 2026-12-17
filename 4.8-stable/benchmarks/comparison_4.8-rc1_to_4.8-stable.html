@@ -220,7 +220,7 @@
     <div class="kpi-row">
       <div class="kpi-card">
         <span class="kpi-title">Current GeoMean Speedup</span>
-        <span class="kpi-value cyan">37.6x</span>
+        <span class="kpi-value cyan">34.6x</span>
         <span class="kpi-sub">4.8-stable</span>
       </div>
       <div class="kpi-card">
@@ -230,7 +230,7 @@
       </div>
       <div class="kpi-card">
         <span class="kpi-title">Progression Delta</span>
-        <span class="kpi-value cyan">+23.4%</span>
+        <span class="kpi-value cyan">+13.4%</span>
         <span class="kpi-sub">Speedup Ratio Shift</span>
       </div>
       <div class="kpi-card">
@@ -258,82 +258,82 @@
                 <td><strong>AStar2D</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">AStar2D pathfinding on 100x100 grid (10k points, 500 queries)</td>
                 <td class="num" style="color: var(--text-muted);">0.08 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.07 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.09 ms</td>
                 <td class="num" style="color: var(--text-muted);">1757.1x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">2531.1x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(35,134,54,0.25); border-color:#3fb950; color:#3fb950;">12.5% faster</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">1865.0x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+12.5% slower</span></td>
               </tr>
 <tr>
                 <td><strong>Base64</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">Base64 strict encode &amp; decode loop (64 KiB, 100 iter)</td>
                 <td class="num" style="color: var(--text-muted);">9.52 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">10.68 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">10.58 ms</td>
                 <td class="num" style="color: var(--text-muted);">14.2x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">14.1x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+12.2% slower</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">15.8x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+11.1% slower</span></td>
               </tr>
 <tr>
                 <td><strong>BinaryTrees</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">GC pressure, bottom-up binary tree allocation &amp; depth traversal</td>
                 <td class="num" style="color: var(--text-muted);">27.83 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">33.4 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">32.15 ms</td>
                 <td class="num" style="color: var(--text-muted);">31.5x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">44.7x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+20.0% slower</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">37.2x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+15.5% slower</span></td>
               </tr>
 <tr>
                 <td><strong>Brainfuck</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">Brainfuck AST interpreter + dynamic tape (bench_quick.b)</td>
                 <td class="num" style="color: var(--text-muted);">153.96 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">136.95 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">171.62 ms</td>
                 <td class="num" style="color: var(--text-muted);">88.8x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">131.1x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(35,134,54,0.25); border-color:#3fb950; color:#3fb950;">11.0% faster</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">110.9x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+11.5% slower</span></td>
               </tr>
 <tr>
                 <td><strong>CellularNoise</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">FastNoiseLite 2D Cellular Voronoi noise across 500x500 grid (250k samples)</td>
                 <td class="num" style="color: var(--text-muted);">0.85 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.36 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.45 ms</td>
                 <td class="num" style="color: var(--text-muted);">53.5x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">168.0x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(35,134,54,0.25); border-color:#3fb950; color:#3fb950;">57.6% faster</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">131.9x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(35,134,54,0.25); border-color:#3fb950; color:#3fb950;">47.1% faster</span></td>
               </tr>
 <tr>
                 <td><strong>CompileTimes</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">Compilation latency and output binary size across Crystal, C++, C#, Rust (Debug vs Release)</td>
                 <td class="num" style="color: var(--text-muted);">7813.4 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">11032.72 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">12219.58 ms</td>
                 <td class="num" style="color: var(--text-muted);">1.0x</td>
                 <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">1.0x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+41.2% slower</span></td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+56.4% slower</span></td>
               </tr>
 <tr>
                 <td><strong>ConfigFileOps</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">ConfigFile parsing, querying and encoding 1,000 section INI config</td>
                 <td class="num" style="color: var(--text-muted);">0.06 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.06 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.07 ms</td>
                 <td class="num" style="color: var(--text-muted);">74.7x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">99.7x</td>
-                <td class="num"><span style="color: var(--text-muted); font-size: 0.85rem;">~ parity</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">88.7x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+16.7% slower</span></td>
               </tr>
 <tr>
                 <td><strong>DictionaryOps</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">Godot Dictionary 50,000 insertions and random access lookups</td>
                 <td class="num" style="color: var(--text-muted);">21.14 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">33.89 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">32.81 ms</td>
                 <td class="num" style="color: var(--text-muted);">2.3x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">2.2x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+60.3% slower</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">1.9x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+55.2% slower</span></td>
               </tr>
 <tr>
                 <td><strong>ImageProcessing</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">512x512 Image procedural pixel computation and gamma blending (262k px)</td>
                 <td class="num" style="color: var(--text-muted);">2.9 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">3.94 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">4.01 ms</td>
                 <td class="num" style="color: var(--text-muted);">18.8x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">14.9x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+35.9% slower</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">17.9x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+38.3% slower</span></td>
               </tr>
 <tr>
                 <td><strong>Interop_GdToCr_Dictionary</strong></td>
@@ -348,19 +348,19 @@
                 <td><strong>JSON</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">JSON parse &amp; 3D coordinate aggregation (10k items)</td>
                 <td class="num" style="color: var(--text-muted);">8.28 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">10.53 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">11.82 ms</td>
                 <td class="num" style="color: var(--text-muted);">2.5x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">2.4x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+27.2% slower</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">2.0x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+42.8% slower</span></td>
               </tr>
 <tr>
                 <td><strong>Mandelbrot</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">2D coordinate escape-time fractal rasterization (500x500)</td>
                 <td class="num" style="color: var(--text-muted);">15.25 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">17.37 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">18.08 ms</td>
                 <td class="num" style="color: var(--text-muted);">64.1x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">50.2x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+13.9% slower</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">68.3x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+18.6% slower</span></td>
               </tr>
 <tr>
                 <td><strong>MaterialResources</strong></td>
@@ -368,152 +368,152 @@
                 <td class="num" style="color: var(--text-muted);">1.69 ms</td>
                 <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">1.9 ms</td>
                 <td class="num" style="color: var(--text-muted);">335.4x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">395.8x</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">391.4x</td>
                 <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+12.4% slower</span></td>
               </tr>
 <tr>
                 <td><strong>Matmul</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">Dense 2D matrix multiplication (N=300, float64)</td>
                 <td class="num" style="color: var(--text-muted);">23.26 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">18.22 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">28.16 ms</td>
                 <td class="num" style="color: var(--text-muted);">62.9x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">71.6x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(35,134,54,0.25); border-color:#3fb950; color:#3fb950;">21.7% faster</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">70.2x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+21.1% slower</span></td>
               </tr>
 <tr>
                 <td><strong>NBody</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">3D orbital dynamics physics integration (Velocity-Verlet, 50k steps)</td>
                 <td class="num" style="color: var(--text-muted);">3.3 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">3.13 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">3.94 ms</td>
                 <td class="num" style="color: var(--text-muted);">122.6x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">139.5x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(35,134,54,0.25); border-color:#3fb950; color:#3fb950;">5.2% faster</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">137.6x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+19.4% slower</span></td>
               </tr>
 <tr>
                 <td><strong>NodeGroups</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">20,000 nodes partitioned into 10 groups, group assignment &amp; queries</td>
                 <td class="num" style="color: var(--text-muted);">1.78 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">2.08 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">2.18 ms</td>
                 <td class="num" style="color: var(--text-muted);">6.3x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">6.8x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+16.9% slower</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">6.4x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+22.5% slower</span></td>
               </tr>
 <tr>
                 <td><strong>NodeLifecycle</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">Node2D allocation, property mutation, add_child, remove_child, free (20k)</td>
                 <td class="num" style="color: var(--text-muted);">3.84 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">4.34 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">5.02 ms</td>
                 <td class="num" style="color: var(--text-muted);">4.9x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">5.2x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+13.0% slower</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">5.0x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+30.7% slower</span></td>
               </tr>
 <tr>
                 <td><strong>PerlinNoise</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">FastNoiseLite 2D Perlin noise across 500x500 grid (250k samples)</td>
                 <td class="num" style="color: var(--text-muted);">0.85 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.33 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.41 ms</td>
                 <td class="num" style="color: var(--text-muted);">29.8x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">94.6x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(35,134,54,0.25); border-color:#3fb950; color:#3fb950;">61.2% faster</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">79.8x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(35,134,54,0.25); border-color:#3fb950; color:#3fb950;">51.8% faster</span></td>
               </tr>
 <tr>
                 <td><strong>Primes</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">Sieve of Atkin + Prefix Trie search (Limit=500k)</td>
                 <td class="num" style="color: var(--text-muted);">15.86 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">18.14 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">17.81 ms</td>
                 <td class="num" style="color: var(--text-muted);">24.8x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">26.7x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+14.4% slower</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">28.3x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+12.3% slower</span></td>
               </tr>
 <tr>
                 <td><strong>ShaderCompilation</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">Shader compilation throughput across 1,000 permutations</td>
                 <td class="num" style="color: var(--text-muted);">0.32 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.32 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.38 ms</td>
                 <td class="num" style="color: var(--text-muted);">160.7x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">229.9x</td>
-                <td class="num"><span style="color: var(--text-muted); font-size: 0.85rem;">~ parity</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">243.6x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+18.8% slower</span></td>
               </tr>
 <tr>
                 <td><strong>ShaderUniforms</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">High-frequency uniform parameter dispatch (50k updates)</td>
                 <td class="num" style="color: var(--text-muted);">0.15 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.16 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.25 ms</td>
                 <td class="num" style="color: var(--text-muted);">69.0x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">90.2x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+6.7% slower</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">54.3x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+66.7% slower</span></td>
               </tr>
 <tr>
                 <td><strong>Signals</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">Signal connection, argument marshalling &amp; dynamic emission (50k calls)</td>
                 <td class="num" style="color: var(--text-muted);">1.89 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">1.47 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">1.58 ms</td>
                 <td class="num" style="color: var(--text-muted);">4.3x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">7.7x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(35,134,54,0.25); border-color:#3fb950; color:#3fb950;">22.2% faster</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">7.0x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(35,134,54,0.25); border-color:#3fb950; color:#3fb950;">16.4% faster</span></td>
               </tr>
 <tr>
                 <td><strong>SimplexNoise</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">FastNoiseLite 3D Simplex Smooth noise across 100k samples</td>
                 <td class="num" style="color: var(--text-muted);">0.37 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.17 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.3 ms</td>
                 <td class="num" style="color: var(--text-muted);">43.6x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">109.5x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(35,134,54,0.25); border-color:#3fb950; color:#3fb950;">54.1% faster</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">67.7x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(35,134,54,0.25); border-color:#3fb950; color:#3fb950;">18.9% faster</span></td>
               </tr>
 <tr>
                 <td><strong>SurfaceTool</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">SurfaceTool procedural mesh generation with normals/UVs (10k triangles)</td>
                 <td class="num" style="color: var(--text-muted);">0.26 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.1 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.4 ms</td>
                 <td class="num" style="color: var(--text-muted);">39.2x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">112.0x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(35,134,54,0.25); border-color:#3fb950; color:#3fb950;">61.5% faster</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">31.0x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+53.8% slower</span></td>
               </tr>
 <tr>
                 <td><strong>TransformHierarchy</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">15,000 Node3D hierarchy transformations &amp; global position resolution</td>
                 <td class="num" style="color: var(--text-muted);">0.13 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.23 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.25 ms</td>
                 <td class="num" style="color: var(--text-muted);">566.0x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">307.1x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+76.9% slower</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">329.4x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+92.3% slower</span></td>
               </tr>
 <tr>
                 <td><strong>TransformMath</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">Transform3D translations, rotations &amp; Vector3 projections (200k ops)</td>
                 <td class="num" style="color: var(--text-muted);">1.79 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">2.93 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">2.66 ms</td>
                 <td class="num" style="color: var(--text-muted);">22.3x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">13.0x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+63.7% slower</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">19.8x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+48.6% slower</span></td>
               </tr>
 <tr>
                 <td><strong>TreeTraversal</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">Scene tree recursive traversal &amp; property inspection (20k nodes)</td>
                 <td class="num" style="color: var(--text-muted);">0.46 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.58 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.31 ms</td>
                 <td class="num" style="color: var(--text-muted);">17.2x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">13.9x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+26.1% slower</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">29.2x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(35,134,54,0.25); border-color:#3fb950; color:#3fb950;">32.6% faster</span></td>
               </tr>
 <tr>
                 <td><strong>VectorMath2D</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">Vector2 lerp, dot, distance, and normalization across 500k ops</td>
                 <td class="num" style="color: var(--text-muted);">2.45 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">3.05 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">2.97 ms</td>
                 <td class="num" style="color: var(--text-muted);">43.4x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">33.2x</td>
-                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+24.5% slower</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">44.5x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+21.2% slower</span></td>
               </tr>
 <tr>
                 <td><strong>VisualShader</strong></td>
                 <td style="color: var(--text-muted); font-size: 0.9rem;">VisualShader node graph creation and connection (200 graphs)</td>
                 <td class="num" style="color: var(--text-muted);">0.03 ms</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.03 ms</td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">0.04 ms</td>
                 <td class="num" style="color: var(--text-muted);">128.7x</td>
-                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">285.7x</td>
-                <td class="num"><span style="color: var(--text-muted); font-size: 0.85rem;">~ parity</span></td>
+                <td class="num" style="color: var(--crystal-cyan); font-weight: 700;">133.5x</td>
+                <td class="num"><span class="speedup-badge" style="background: rgba(248,81,73,0.2); border-color:#f85149; color:#f85149;">+33.3% slower</span></td>
               </tr>
       </tbody>
     </table>

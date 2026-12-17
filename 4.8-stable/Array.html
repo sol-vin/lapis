@@ -183,9 +183,30 @@ set <span class="o">&lt;&lt;</span> <span class="n">3</span></code></pre>
   <ul class="list-summary">
     
       <li class="entry-summary">
+        <a href="#each_alive%28exclude_queued%3ABool%3Dfalse%2C%26%3AT-%3E%29%3AVoid-instance-method" class="signature"><strong>#each_alive</strong>(exclude_queued : Bool = <span class="n">false</span>, & : T -> ) : Void</a>
+        
+          <div class="summary"><p>Yields each active (non-freed, non-null) element in the array.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#filter_as%28type%3AU.class%29%3AArray%28U%29forallU-instance-method" class="signature"><strong>#filter_as</strong>(type : <span class="t">U</span>.<span class="k">class</span>) : Array(U) forall U</a>
         
           <div class="summary"><p>Filters the collection and downcasts all elements matching type U into an Array(U)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#prune_dead%21%28exclude_queued%3ABool%3Dfalse%29%3Aself-instance-method" class="signature"><strong>#prune_dead!</strong>(exclude_queued : Bool = <span class="n">false</span>) : <span class="k">self</span></a>
+        
+          <div class="summary"><p>In-place removes any <code><a href="Godot/Object.html">Godot::Object</a></code> elements that have been freed or are null engine returns.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#select_alive%28exclude_queued%3ABool%3Dfalse%29%3AArray%28T%29-instance-method" class="signature"><strong>#select_alive</strong>(exclude_queued : Bool = <span class="n">false</span>) : Array(T)</a>
+        
+          <div class="summary"><p>Returns a new Array containing only active (non-freed, non-null) elements.</p></div>
         
       </li>
     
@@ -323,6 +344,25 @@ set <span class="o">&lt;&lt;</span> <span class="n">3</span></code></pre>
     Instance Method Detail
   </h2>
   
+    <div class="entry-detail" id="each_alive(exclude_queued:Bool=false,&amp;:T-&gt;):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>each_alive</strong>(exclude_queued : Bool = <span class="n">false</span>, & : T -> ) : Void
+
+        <a class="method-permalink" href="#each_alive%28exclude_queued%3ABool%3Dfalse%2C%26%3AT-%3E%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Yields each active (non-freed, non-null) element in the array.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="filter_as(type:U.class):Array(U)forallU-instance-method">
       <div class="signature">
         
@@ -334,6 +374,45 @@ set <span class="o">&lt;&lt;</span> <span class="n">3</span></code></pre>
         <div class="doc">
           
           <p>Filters the collection and downcasts all elements matching type U into an Array(U)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="prune_dead!(exclude_queued:Bool=false):self-instance-method">
+      <div class="signature">
+        
+        def <strong>prune_dead!</strong>(exclude_queued : Bool = <span class="n">false</span>) : <span class="k">self</span>
+
+        <a class="method-permalink" href="#prune_dead%21%28exclude_queued%3ABool%3Dfalse%29%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>In-place removes any <code><a href="Godot/Object.html">Godot::Object</a></code> elements that have been freed or are null engine returns.
+When <code>exclude_queued</code> is true, also removes engine-backed nodes queued for deletion (<code>queue_free</code>).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="select_alive(exclude_queued:Bool=false):Array(T)-instance-method">
+      <div class="signature">
+        
+        def <strong>select_alive</strong>(exclude_queued : Bool = <span class="n">false</span>) : <a href="Array.html">Array</a>(T)
+
+        <a class="method-permalink" href="#select_alive%28exclude_queued%3ABool%3Dfalse%29%3AArray%28T%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns a new Array containing only active (non-freed, non-null) elements.</p>
         </div>
       
       <br/>

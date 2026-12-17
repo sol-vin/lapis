@@ -235,6 +235,11 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#find_alive_instance_by_object_id%28obj_id%3AUInt64%29%3AGodot%3A%3AObject%7CNil-class-method" class="signature"><strong>.find_alive_instance_by_object_id</strong>(obj_id : UInt64) : Godot::Object | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#free_godot_container%28vtype%3AInt32%2Cptr%3APointer%28Void%29%7CNil%29%3AVoid-class-method" class="signature"><strong>.free_godot_container</strong>(vtype : Int32, ptr : Pointer(Void) | Nil) : Void</a>
         
       </li>
@@ -581,6 +586,11 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#ptrcall_checked%28method_bind%3APointer%28Void%29%2Cinstance%3APointer%28Void%29%2Cinstance_id%3AUInt64%2Cargs%3APointer%28Pointer%28Void%29%29%2Cret%3APointer%28Void%29%29%3ABool-class-method" class="signature"><strong>.ptrcall_checked</strong>(method_bind : Pointer(Void), instance : Pointer(Void), instance_id : UInt64, args : Pointer(Pointer(Void)), ret : Pointer(Void)) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#range_set_value%28godot_obj%3APointer%28Void%29%2Cvalue%3AFloat64%29%3AVoid-class-method" class="signature"><strong>.range_set_value</strong>(godot_obj : Pointer(Void), value : Float64) : Void</a>
         
       </li>
@@ -846,7 +856,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#unregister_alive_instance_by_ptr%28godot_obj%3APointer%28Void%29%29%3AVoid-class-method" class="signature"><strong>.unregister_alive_instance_by_ptr</strong>(godot_obj : Pointer(Void)) : Void</a>
+        <a href="#unregister_alive_instance_by_ptr%28godot_obj%3APointer%28Void%29%2Cexpected%3AGodot%3A%3AObject%7CNil%3Dnil%29%3AVoid-class-method" class="signature"><strong>.unregister_alive_instance_by_ptr</strong>(godot_obj : Pointer(Void), expected : Godot::Object | Nil = <span class="n">nil</span>) : Void</a>
         
       </li>
     
@@ -1262,6 +1272,20 @@
         def self.<strong>find_alive_instance</strong>(godot_obj : Pointer(Void)) : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a>
 
         <a class="method-permalink" href="#find_alive_instance%28godot_obj%3APointer%28Void%29%29%3AGodot%3A%3AObject%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_alive_instance_by_object_id(obj_id:UInt64):Godot::Object|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>find_alive_instance_by_object_id</strong>(obj_id : UInt64) : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_alive_instance_by_object_id%28obj_id%3AUInt64%29%3AGodot%3A%3AObject%7CNil-class-method">#</a>
       </div>
       
       <br/>
@@ -2238,6 +2262,20 @@ has already been freed by Godot (e.g., via <code>queue_free</code> on an ancesto
       </div>
     </div>
   
+    <div class="entry-detail" id="ptrcall_checked(method_bind:Pointer(Void),instance:Pointer(Void),instance_id:UInt64,args:Pointer(Pointer(Void)),ret:Pointer(Void)):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>ptrcall_checked</strong>(method_bind : Pointer(Void), instance : Pointer(Void), instance_id : UInt64, args : Pointer(Pointer(Void)), ret : Pointer(Void)) : Bool
+
+        <a class="method-permalink" href="#ptrcall_checked%28method_bind%3APointer%28Void%29%2Cinstance%3APointer%28Void%29%2Cinstance_id%3AUInt64%2Cargs%3APointer%28Pointer%28Void%29%29%2Cret%3APointer%28Void%29%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="range_set_value(godot_obj:Pointer(Void),value:Float64):Void-class-method">
       <div class="signature">
         
@@ -2982,12 +3020,12 @@ if <code>unreference()</code> returns true (<code>should_free</code>).</p>
       </div>
     </div>
   
-    <div class="entry-detail" id="unregister_alive_instance_by_ptr(godot_obj:Pointer(Void)):Void-class-method">
+    <div class="entry-detail" id="unregister_alive_instance_by_ptr(godot_obj:Pointer(Void),expected:Godot::Object|Nil=nil):Void-class-method">
       <div class="signature">
         
-        def self.<strong>unregister_alive_instance_by_ptr</strong>(godot_obj : Pointer(Void)) : Void
+        def self.<strong>unregister_alive_instance_by_ptr</strong>(godot_obj : Pointer(Void), expected : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : Void
 
-        <a class="method-permalink" href="#unregister_alive_instance_by_ptr%28godot_obj%3APointer%28Void%29%29%3AVoid-class-method">#</a>
+        <a class="method-permalink" href="#unregister_alive_instance_by_ptr%28godot_obj%3APointer%28Void%29%2Cexpected%3AGodot%3A%3AObject%7CNil%3Dnil%29%3AVoid-class-method">#</a>
       </div>
       
       <br/>

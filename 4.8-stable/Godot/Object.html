@@ -358,6 +358,13 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
       </li>
     
       <li class="entry-summary">
+        <a href="#_null_return%3Aself-class-method" class="signature"><strong>._null_return</strong> : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Constructs a lightweight Null-Object sentinel representing a C++ <code>nullptr</code> return.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#_wrap_ptrcall_return%28ptr%3APointer%28Void%29%29%3Aself-class-method" class="signature"><strong>._wrap_ptrcall_return</strong>(ptr : Pointer(Void)) : <span class="k">self</span></a>
         
           <div class="summary"><p>Wraps a raw pointer returned by <code><a href="../toplevel.html#godot_ptrcall%28mb%2Ctarget_ptr%2Cargs_slice%2Cret_ptr%29-macro">godot_ptrcall</a></code>, reusing any live extension instance.</p></div>
@@ -622,6 +629,25 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
       </li>
     
       <li class="entry-summary">
+        <a href="#_mark_null_engine_return%21%3Aself-instance-method" class="signature"><strong>#_mark_null_engine_return!</strong> : <span class="k">self</span></a>
+        
+          <div class="summary"><p>Internal tagger marking this wrapper as a C++ <code>nullptr</code> engine return value.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#_null_engine_return%3F%3ABool-instance-method" class="signature"><strong>#_null_engine_return?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#_on_dead_engine_access%21%28operation%3AString%3D%22%22%29%3AVoid-instance-method" class="signature"><strong>#_on_dead_engine_access!</strong>(operation : String = <span class="s">&quot;&quot;</span>) : Void</a>
+        
+          <div class="summary"><p>Scrubs this wrapper upon detecting a freed native object and applies <code><a href="../Godot/DeadPointerArmor.html">DeadPointerArmor</a></code> policy.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#_physics_process%28delta%3AFloat64%29%3AVoid-instance-method" class="signature"><strong>#_physics_process</strong>(delta : Float64) : Void</a>
         
           <div class="summary"><p>Fixed-rate physics process callback receiving delta timestep in seconds (<code><a href="../Float64.html">Float64</a></code>).</p></div>
@@ -643,6 +669,13 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
       </li>
     
       <li class="entry-summary">
+        <a href="#_scrub_dead_pointer%21%28unregister_bridge%3ABool%3Dtrue%29%3AVoid-instance-method" class="signature"><strong>#_scrub_dead_pointer!</strong>(unregister_bridge : Bool = <span class="n">true</span>) : Void</a>
+        
+          <div class="summary"><p>Idempotently scrubs a dangling <code>@pointer</code> on an externally freed wrapper.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#~%3Aself-instance-method" class="signature"><strong>#~</strong> : <span class="k">self</span></a>
         
           <div class="summary"><p>Instance unary ~ returns self, allowing ~self or nested unary chaining</p></div>
@@ -652,7 +685,7 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
       <li class="entry-summary">
         <a href="#active%3F%3ABool-instance-method" class="signature"><strong>#active?</strong> : Bool</a>
         
-          <div class="summary"><p>Returns true if the object is active and not destroyed (works in both engine and standalone unit specs)</p></div>
+          <div class="summary"><p>Returns true if the object is active and usable (true for live engine objects and detached pure-Crystal unit-spec instances; false for freed engine objects and <code><a href="../Godot/Object.html#_null_return%3Aself-class-method">._null_return</a></code> wrappers).</p></div>
         
       </li>
     
@@ -685,7 +718,7 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
       <li class="entry-summary">
         <a href="#as_a%3F%28type%3AT.class%29%3AT%7CNilforallT-instance-method" class="signature"><strong>#as_a?</strong>(type : <span class="t">T</span>.<span class="k">class</span>) : T | Nil forall T</a>
         
-          <div class="summary"><p>Re-wraps or downcasts this Godot object pointer to the requested Godot wrapper class T, verifying that the underlying native object inherits from T.</p></div>
+          <div class="summary"><p>Re-wraps or downcasts this Godot object pointer to the requested Godot wrapper class or mixin T, verifying that the object is active and inherits from T.</p></div>
         
       </li>
     
@@ -901,7 +934,7 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
       <li class="entry-summary">
         <a href="#check_alive%21%3AVoid-instance-method" class="signature"><strong>#check_alive!</strong> : Void</a>
         
-          <div class="summary"><p>Validates that the underlying engine object is still alive before executing bridge calls.</p></div>
+          <div class="summary"><p>Validates that the underlying engine object is still alive before executing explicit strict checks.</p></div>
         
       </li>
     
@@ -1095,6 +1128,13 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
         <a href="#engine_backed%3F%3ABool-instance-method" class="signature"><strong>#engine_backed?</strong> : Bool</a>
         
           <div class="summary"><p>Returns true when this object wraps a non-null native Godot pointer and the C++ bridge is live.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ensure_operation_allowed%21%28operation%3AString%3D%22%22%29%3ABool-instance-method" class="signature"><strong>#ensure_operation_allowed!</strong>(operation : String = <span class="s">&quot;&quot;</span>) : Bool</a>
+        
+          <div class="summary"><p>Validates whether an operation (reflection, metadata, signal emission) may proceed on <code>self</code>.</p></div>
         
       </li>
     
@@ -1509,6 +1549,13 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
       </li>
     
       <li class="entry-summary">
+        <a href="#live_pointer%28operation%3AString%3D%22%22%29%3APointer%28Void%29-instance-method" class="signature"><strong>#live_pointer</strong>(operation : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</a>
+        
+          <div class="summary"><p>Fast-path live native pointer accessor for FFI / <code>ptrcall</code> argument marshalling.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#not_null%3F%3ABool-instance-method" class="signature"><strong>#not_null?</strong> : Bool</a>
         
           <div class="summary"><p>Returns true if the underlying engine pointer is non-null and currently valid</p></div>
@@ -1528,7 +1575,7 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
       <li class="entry-summary">
         <a href="#null%3F%3ABool-instance-method" class="signature"><strong>#null?</strong> : Bool</a>
         
-          <div class="summary"><p>Returns true if the underlying engine pointer is null or invalid</p></div>
+          <div class="summary"><p>Returns true if the underlying engine pointer is null, a null engine return, or freed in ObjectDB.</p></div>
         
       </li>
     
@@ -1539,6 +1586,13 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
     
       <li class="entry-summary">
         <a href="#pointer%3D%28val%3APointer%28Void%29%29-instance-method" class="signature"><strong>#pointer=</strong>(val : Pointer(Void))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#presence%3Aself%7CNil-instance-method" class="signature"><strong>#presence</strong> : <span class="k">self</span> | Nil</a>
+        
+          <div class="summary"><p>Returns <code>self</code> when active (live engine object or detached unit-spec instance), or <code>nil</code> if null/freed.</p></div>
         
       </li>
     
@@ -1956,6 +2010,27 @@ Provides identity, lifecycle dispatch hooks, and signal emission functionality.<
         <div class="doc">
           
           <p>Virtually dispatched pure-Crystal detached constructor (zero ObjectDB allocations even when Bridge is active).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="_null_return:self-class-method">
+      <div class="signature">
+        
+        def self.<strong>_null_return</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#_null_return%3Aself-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Constructs a lightweight Null-Object sentinel representing a C++ <code>nullptr</code> return.
+Distinct from a pure-Crystal detached unit-spec instance (<code>MyNode.new</code>):
+<code><a href="../Godot/Object.html#active%3F%3ABool-instance-method">#active?</a></code> and <code><a href="../Godot/Object.html#alive%3F%3ABool-instance-method">#alive?</a></code> are false, <code><a href="../Godot/Object.html#null%3F%3ABool-instance-method">#null?</a></code> is true, and <code><a href="../Godot/Object.html#as_a%3F%28type%3AT.class%29%3AT%7CNilforallT-instance-method">#as_a?</a></code> / <code><a href="../Godot/Object.html#godot_as%3F%28type%3AT.class%29%3AT%7CNilforallT-instance-method">#godot_as?</a></code> return <code>nil</code>.</p>
         </div>
       
       <br/>
@@ -2632,6 +2707,58 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
       </div>
     </div>
   
+    <div class="entry-detail" id="_mark_null_engine_return!:self-instance-method">
+      <div class="signature">
+        
+        def <strong>_mark_null_engine_return!</strong> : <span class="k">self</span>
+
+        <a class="method-permalink" href="#_mark_null_engine_return%21%3Aself-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Internal tagger marking this wrapper as a C++ <code>nullptr</code> engine return value.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="_null_engine_return?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>_null_engine_return?</strong> : Bool
+
+        <a class="method-permalink" href="#_null_engine_return%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="_on_dead_engine_access!(operation:String=&quot;&quot;):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>_on_dead_engine_access!</strong>(operation : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : Void
+
+        <a class="method-permalink" href="#_on_dead_engine_access%21%28operation%3AString%3D%22%22%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Scrubs this wrapper upon detecting a freed native object and applies <code><a href="../Godot/DeadPointerArmor.html">DeadPointerArmor</a></code> policy.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="_physics_process(delta:Float64):Void-instance-method">
       <div class="signature">
         
@@ -2689,6 +2816,25 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
       </div>
     </div>
   
+    <div class="entry-detail" id="_scrub_dead_pointer!(unregister_bridge:Bool=true):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>_scrub_dead_pointer!</strong>(unregister_bridge : Bool = <span class="n">true</span>) : Void
+
+        <a class="method-permalink" href="#_scrub_dead_pointer%21%28unregister_bridge%3ABool%3Dtrue%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Idempotently scrubs a dangling <code>@pointer</code> on an externally freed wrapper.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="~:self-instance-method">
       <div class="signature">
         
@@ -2718,7 +2864,7 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
       
         <div class="doc">
           
-          <p>Returns true if the object is active and not destroyed (works in both engine and standalone unit specs)</p>
+          <p>Returns true if the object is active and usable (true for live engine objects and detached pure-Crystal unit-spec instances; false for freed engine objects and <code><a href="../Godot/Object.html#_null_return%3Aself-class-method">._null_return</a></code> wrappers).</p>
         </div>
       
       <br/>
@@ -2809,8 +2955,8 @@ raising TypeCastError if incompatible.</p>
       
         <div class="doc">
           
-          <p>Re-wraps or downcasts this Godot object pointer to the requested Godot wrapper class T,
-verifying that the underlying native object inherits from T. Returns nil if invalid or incompatible.</p>
+          <p>Re-wraps or downcasts this Godot object pointer to the requested Godot wrapper class or mixin T,
+verifying that the object is active and inherits from T. Returns nil if null engine return, dead, or incompatible.</p>
         </div>
       
       <br/>
@@ -3403,8 +3549,8 @@ If this wrapper points to a live Crystal subclass instance, dispatches polymorph
       
         <div class="doc">
           
-          <p>Validates that the underlying engine object is still alive before executing bridge calls.
-Raises <code><a href="../Godot/DisposedObjectError.html">DisposedObjectError</a></code> if the object was destroyed by GDScript, engine, or Crystal.</p>
+          <p>Validates that the underlying engine object is still alive before executing explicit strict checks.
+Always raises <code><a href="../Godot/DisposedObjectError.html">DisposedObjectError</a></code> if the object was destroyed by GDScript, engine, or Crystal.</p>
         </div>
       
       <br/>
@@ -3932,6 +4078,27 @@ allocates a native Godot ClassDB object when <code>self<a href="../Godot/Object.
         <div class="doc">
           
           <p>Returns true when this object wraps a non-null native Godot pointer and the C++ bridge is live.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ensure_operation_allowed!(operation:String=&quot;&quot;):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>ensure_operation_allowed!</strong>(operation : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : Bool
+
+        <a class="method-permalink" href="#ensure_operation_allowed%21%28operation%3AString%3D%22%22%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Validates whether an operation (reflection, metadata, signal emission) may proceed on <code>self</code>.
+Returns <code>true</code> for live engine objects and pure-Crystal detached unit-spec instances;
+returns <code>false</code> for <code><a href="../Godot/Object.html#_null_return%3Aself-class-method">._null_return</a></code> wrappers and freed engine objects (applying <code><a href="../Godot/DeadPointerArmor.html">DeadPointerArmor</a></code>).</p>
         </div>
       
       <br/>
@@ -5108,6 +5275,27 @@ and the values of all instance variables.</p>
       </div>
     </div>
   
+    <div class="entry-detail" id="live_pointer(operation:String=&quot;&quot;):Pointer(Void)-instance-method">
+      <div class="signature">
+        
+        def <strong>live_pointer</strong>(operation : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : Pointer(Void)
+
+        <a class="method-permalink" href="#live_pointer%28operation%3AString%3D%22%22%29%3APointer%28Void%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Fast-path live native pointer accessor for FFI / <code>ptrcall</code> argument marshalling.
+Validates <code>@instance_id</code> against ObjectDB with zero syscalls; if the underlying
+engine object was freed, scrubs <code>@pointer</code> to null, triggers <code><a href="../Godot/DeadPointerArmor.html">DeadPointerArmor</a></code>, and returns null.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="not_null?:Bool-instance-method">
       <div class="signature">
         
@@ -5165,7 +5353,7 @@ and the values of all instance variables.</p>
       
         <div class="doc">
           
-          <p>Returns true if the underlying engine pointer is null or invalid</p>
+          <p>Returns true if the underlying engine pointer is null, a null engine return, or freed in ObjectDB.</p>
         </div>
       
       <br/>
@@ -5195,6 +5383,25 @@ and the values of all instance variables.</p>
 
         <a class="method-permalink" href="#pointer%3D%28val%3APointer%28Void%29%29-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="presence:self|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>presence</strong> : <span class="k">self</span> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#presence%3Aself%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>self</code> when active (live engine object or detached unit-spec instance), or <code>nil</code> if null/freed.</p>
+        </div>
       
       <br/>
       <div>

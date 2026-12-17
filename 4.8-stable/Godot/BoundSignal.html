@@ -387,14 +387,14 @@ enemy.health_changed.connect { <span class="o">|</span>cur, max<span class="o">|
       </li>
     
       <li class="entry-summary">
-        <a href="#connect%28type0%3AT0.class%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2C%26block%3AT0-%3EVoid%29%3ASignalSubscriptionforallT0-instance-method" class="signature"><strong>#connect</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, &block : T0 -> Void) : SignalSubscription forall T0</a>
+        <a href="#connect%28type0%3AT0.class%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AT0-%3EVoid%29%3ASignalSubscriptionforallT0-instance-method" class="signature"><strong>#connect</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : T0 -> Void) : SignalSubscription forall T0</a>
         
           <div class="summary"><p>Connects with 1 positional type filter</p></div>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#connect%28type0%3AT0.class%2Ctype1%3AT1.class%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2C%26block%3AT0%2CT1-%3EVoid%29%3ASignalSubscriptionforallT0%2CT1-instance-method" class="signature"><strong>#connect</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, &block : T0, T1 -> Void) : SignalSubscription forall T0, T1</a>
+        <a href="#connect%28type0%3AT0.class%2Ctype1%3AT1.class%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AT0%2CT1-%3EVoid%29%3ASignalSubscriptionforallT0%2CT1-instance-method" class="signature"><strong>#connect</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : T0, T1 -> Void) : SignalSubscription forall T0, T1</a>
         
           <div class="summary"><p>Connects with 2 positional type filters</p></div>
         
@@ -408,7 +408,7 @@ enemy.health_changed.connect { <span class="o">|</span>cur, max<span class="o">|
       </li>
     
       <li class="entry-summary">
-        <a href="#connect_one_shot%28%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method" class="signature"><strong>#connect_one_shot</strong>(&block : Array(Variant) -> Void) : SignalSubscription</a>
+        <a href="#connect_one_shot%28receiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method" class="signature"><strong>#connect_one_shot</strong>(receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : Array(Variant) -> Void) : SignalSubscription</a>
         
           <div class="summary"><p>Backwards-compatibility helper redirecting to ConnectFlags::OneShot</p></div>
         
@@ -462,23 +462,23 @@ enemy.health_changed.connect { <span class="o">|</span>cur, max<span class="o">|
       </li>
     
       <li class="entry-summary">
-        <a href="#once%28type0%3AT0.class%2Ctype1%3AT1.class%2C%26block%3AT0%2CT1-%3EVoid%29%3ASignalSubscriptionforallT0%2CT1-instance-method" class="signature"><strong>#once</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, &block : T0, T1 -> Void) : SignalSubscription forall T0, T1</a>
+        <a href="#once%28type0%3AT0.class%2Ctype1%3AT1.class%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AT0%2CT1-%3EVoid%29%3ASignalSubscriptionforallT0%2CT1-instance-method" class="signature"><strong>#once</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : T0, T1 -> Void) : SignalSubscription forall T0, T1</a>
         
           <div class="summary"><p>One-shot listener with 2 positional type filters</p></div>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#once%28type0%3AT0.class%2C%26block%3AT0-%3EVoid%29%3ASignalSubscriptionforallT0-instance-method" class="signature"><strong>#once</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, &block : T0 -> Void) : SignalSubscription forall T0</a>
+        <a href="#once%28receiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method" class="signature"><strong>#once</strong>(receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : Array(Variant) -> Void) : SignalSubscription</a>
         
-          <div class="summary"><p>One-shot listener with 1 positional type filter</p></div>
+          <div class="summary"><p>Idiomatic shorthand alias for <code><a href="../Godot/BoundSignal.html#connect_one_shot%28receiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method">#connect_one_shot</a></code></p></div>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#once%28%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method" class="signature"><strong>#once</strong>(&block : Array(Variant) -> Void) : SignalSubscription</a>
+        <a href="#once%28type0%3AT0.class%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AT0-%3EVoid%29%3ASignalSubscriptionforallT0-instance-method" class="signature"><strong>#once</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : T0 -> Void) : SignalSubscription forall T0</a>
         
-          <div class="summary"><p>Idiomatic shorthand alias for <code><a href="../Godot/BoundSignal.html#connect_one_shot%28%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method">#connect_one_shot</a></code></p></div>
+          <div class="summary"><p>One-shot listener with 1 positional type filter</p></div>
         
       </li>
     
@@ -1149,12 +1149,12 @@ or raising Godot::TimeoutError if timeout_sec expires.</p>
       </div>
     </div>
   
-    <div class="entry-detail" id="connect(type0:T0.class,flags:ConnectFlags=ConnectFlags::None,&amp;block:T0-&gt;Void):SignalSubscriptionforallT0-instance-method">
+    <div class="entry-detail" id="connect(type0:T0.class,flags:ConnectFlags=ConnectFlags::None,receiver:Godot::Object|Nil=nil,&amp;block:T0-&gt;Void):SignalSubscriptionforallT0-instance-method">
       <div class="signature">
         
-        def <strong>connect</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, flags : <a href="../Godot/ConnectFlags.html">ConnectFlags</a> = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, &block : T0 -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall T0
+        def <strong>connect</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, flags : <a href="../Godot/ConnectFlags.html">ConnectFlags</a> = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, receiver : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, &block : T0 -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall T0
 
-        <a class="method-permalink" href="#connect%28type0%3AT0.class%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2C%26block%3AT0-%3EVoid%29%3ASignalSubscriptionforallT0-instance-method">#</a>
+        <a class="method-permalink" href="#connect%28type0%3AT0.class%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AT0-%3EVoid%29%3ASignalSubscriptionforallT0-instance-method">#</a>
       </div>
       
         <div class="doc">
@@ -1168,12 +1168,12 @@ or raising Godot::TimeoutError if timeout_sec expires.</p>
       </div>
     </div>
   
-    <div class="entry-detail" id="connect(type0:T0.class,type1:T1.class,flags:ConnectFlags=ConnectFlags::None,&amp;block:T0,T1-&gt;Void):SignalSubscriptionforallT0,T1-instance-method">
+    <div class="entry-detail" id="connect(type0:T0.class,type1:T1.class,flags:ConnectFlags=ConnectFlags::None,receiver:Godot::Object|Nil=nil,&amp;block:T0,T1-&gt;Void):SignalSubscriptionforallT0,T1-instance-method">
       <div class="signature">
         
-        def <strong>connect</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, flags : <a href="../Godot/ConnectFlags.html">ConnectFlags</a> = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, &block : T0, T1 -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall T0, T1
+        def <strong>connect</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, flags : <a href="../Godot/ConnectFlags.html">ConnectFlags</a> = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, receiver : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, &block : T0, T1 -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall T0, T1
 
-        <a class="method-permalink" href="#connect%28type0%3AT0.class%2Ctype1%3AT1.class%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2C%26block%3AT0%2CT1-%3EVoid%29%3ASignalSubscriptionforallT0%2CT1-instance-method">#</a>
+        <a class="method-permalink" href="#connect%28type0%3AT0.class%2Ctype1%3AT1.class%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AT0%2CT1-%3EVoid%29%3ASignalSubscriptionforallT0%2CT1-instance-method">#</a>
       </div>
       
         <div class="doc">
@@ -1206,12 +1206,12 @@ or raising Godot::TimeoutError if timeout_sec expires.</p>
       </div>
     </div>
   
-    <div class="entry-detail" id="connect_one_shot(&amp;block:Array(Variant)-&gt;Void):SignalSubscription-instance-method">
+    <div class="entry-detail" id="connect_one_shot(receiver:Godot::Object|Nil=nil,&amp;block:Array(Variant)-&gt;Void):SignalSubscription-instance-method">
       <div class="signature">
         
-        def <strong>connect_one_shot</strong>(&block : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>) -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
+        def <strong>connect_one_shot</strong>(receiver : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, &block : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>) -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
 
-        <a class="method-permalink" href="#connect_one_shot%28%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method">#</a>
+        <a class="method-permalink" href="#connect_one_shot%28receiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method">#</a>
       </div>
       
         <div class="doc">
@@ -1353,12 +1353,12 @@ or raising Godot::TimeoutError if timeout_sec expires.</p>
       </div>
     </div>
   
-    <div class="entry-detail" id="once(type0:T0.class,type1:T1.class,&amp;block:T0,T1-&gt;Void):SignalSubscriptionforallT0,T1-instance-method">
+    <div class="entry-detail" id="once(type0:T0.class,type1:T1.class,receiver:Godot::Object|Nil=nil,&amp;block:T0,T1-&gt;Void):SignalSubscriptionforallT0,T1-instance-method">
       <div class="signature">
         
-        def <strong>once</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, &block : T0, T1 -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall T0, T1
+        def <strong>once</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, receiver : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, &block : T0, T1 -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall T0, T1
 
-        <a class="method-permalink" href="#once%28type0%3AT0.class%2Ctype1%3AT1.class%2C%26block%3AT0%2CT1-%3EVoid%29%3ASignalSubscriptionforallT0%2CT1-instance-method">#</a>
+        <a class="method-permalink" href="#once%28type0%3AT0.class%2Ctype1%3AT1.class%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AT0%2CT1-%3EVoid%29%3ASignalSubscriptionforallT0%2CT1-instance-method">#</a>
       </div>
       
         <div class="doc">
@@ -1372,17 +1372,17 @@ or raising Godot::TimeoutError if timeout_sec expires.</p>
       </div>
     </div>
   
-    <div class="entry-detail" id="once(type0:T0.class,&amp;block:T0-&gt;Void):SignalSubscriptionforallT0-instance-method">
+    <div class="entry-detail" id="once(receiver:Godot::Object|Nil=nil,&amp;block:Array(Variant)-&gt;Void):SignalSubscription-instance-method">
       <div class="signature">
         
-        def <strong>once</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, &block : T0 -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall T0
+        def <strong>once</strong>(receiver : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, &block : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>) -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
 
-        <a class="method-permalink" href="#once%28type0%3AT0.class%2C%26block%3AT0-%3EVoid%29%3ASignalSubscriptionforallT0-instance-method">#</a>
+        <a class="method-permalink" href="#once%28receiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method">#</a>
       </div>
       
         <div class="doc">
           
-          <p>One-shot listener with 1 positional type filter</p>
+          <p>Idiomatic shorthand alias for <code><a href="../Godot/BoundSignal.html#connect_one_shot%28receiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method">#connect_one_shot</a></code></p>
         </div>
       
       <br/>
@@ -1391,17 +1391,17 @@ or raising Godot::TimeoutError if timeout_sec expires.</p>
       </div>
     </div>
   
-    <div class="entry-detail" id="once(&amp;block:Array(Variant)-&gt;Void):SignalSubscription-instance-method">
+    <div class="entry-detail" id="once(type0:T0.class,receiver:Godot::Object|Nil=nil,&amp;block:T0-&gt;Void):SignalSubscriptionforallT0-instance-method">
       <div class="signature">
         
-        def <strong>once</strong>(&block : <a href="../Array.html">Array</a>(<a href="../Godot/Variant.html">Variant</a>) -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
+        def <strong>once</strong>(type0 : <span class="t">T0</span>.<span class="k">class</span>, receiver : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, &block : T0 -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a> forall T0
 
-        <a class="method-permalink" href="#once%28%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method">#</a>
+        <a class="method-permalink" href="#once%28type0%3AT0.class%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AT0-%3EVoid%29%3ASignalSubscriptionforallT0-instance-method">#</a>
       </div>
       
         <div class="doc">
           
-          <p>Idiomatic shorthand alias for <code><a href="../Godot/BoundSignal.html#connect_one_shot%28%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method">#connect_one_shot</a></code></p>
+          <p>One-shot listener with 1 positional type filter</p>
         </div>
       
       <br/>

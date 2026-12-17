@@ -281,6 +281,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#get_pattern%3F%28index%3AInt64%3D-1_i64%29%3ATileMapPattern%7CNil-instance-method" class="signature"><strong>#get_pattern?</strong>(index : Int64 = <span class="n">-1_i64</span>) : TileMapPattern | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/TileSet.html#get_pattern%28index%3AInt64%3D-1_i64%29%3ATileMapPattern-instance-method">#get_pattern</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#get_patterns_count%3AInt64-instance-method" class="signature"><strong>#get_patterns_count</strong> : Int64</a>
         
       </li>
@@ -306,12 +313,26 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#get_physics_layer_physics_material%3F%28layer_index%3AInt64%29%3APhysicsMaterial%7CNil-instance-method" class="signature"><strong>#get_physics_layer_physics_material?</strong>(layer_index : Int64) : PhysicsMaterial | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/TileSet.html#get_physics_layer_physics_material%28layer_index%3AInt64%29%3APhysicsMaterial-instance-method">#get_physics_layer_physics_material</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#get_physics_layers_count%3AInt64-instance-method" class="signature"><strong>#get_physics_layers_count</strong> : Int64</a>
         
       </li>
     
       <li class="entry-summary">
         <a href="#get_source%28source_id%3AInt64%29%3ATileSetSource-instance-method" class="signature"><strong>#get_source</strong>(source_id : Int64) : TileSetSource</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_source%3F%28source_id%3AInt64%29%3ATileSetSource%7CNil-instance-method" class="signature"><strong>#get_source?</strong>(source_id : Int64) : TileSetSource | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/TileSet.html#get_source%28source_id%3AInt64%29%3ATileSetSource-instance-method">#get_source</a></code> (returns <code>nil</code> when null or freed)</p></div>
         
       </li>
     
@@ -780,9 +801,19 @@
     duplicate</a>, 
     
   
+    <a href="../Godot/Resource.html#duplicate%3F%28deep%3ABool%3Dfalse%29%3AResource%7CNil-instance-method" class="tooltip">
+      <span>duplicate?(deep : Bool = <span class="n">false</span>) : Resource | Nil</span>
+    duplicate?</a>, 
+    
+  
     <a href="../Godot/Resource.html#duplicate_deep%28deep_subresources_mode%3ADeepDuplicateMode%7CInt%3D1%29%3AResource-instance-method" class="tooltip">
       <span>duplicate_deep(deep_subresources_mode : DeepDuplicateMode | Int = <span class="n">1</span>) : Resource</span>
     duplicate_deep</a>, 
+    
+  
+    <a href="../Godot/Resource.html#duplicate_deep%3F%28deep_subresources_mode%3ADeepDuplicateMode%7CInt%3D1%29%3AResource%7CNil-instance-method" class="tooltip">
+      <span>duplicate_deep?(deep_subresources_mode : DeepDuplicateMode | Int = <span class="n">1</span>) : Resource | Nil</span>
+    duplicate_deep?</a>, 
     
   
     <a href="../Godot/Resource.html#emit_changed%3AVoid-instance-method" class="tooltip">
@@ -808,6 +839,11 @@
     <a href="../Godot/Resource.html#get_local_scene%3ANode-instance-method" class="tooltip">
       <span>get_local_scene : Node</span>
     get_local_scene</a>, 
+    
+  
+    <a href="../Godot/Resource.html#get_local_scene%3F%3ANode%7CNil-instance-method" class="tooltip">
+      <span>get_local_scene? : Node | Nil</span>
+    get_local_scene?</a>, 
     
   
     <a href="../Godot/Resource.html#get_name%3AString-instance-method" class="tooltip">
@@ -848,6 +884,11 @@
     <a href="../Godot/Resource.html#is_local_to_scene%3F%3ABool-instance-method" class="tooltip">
       <span>is_local_to_scene? : Bool</span>
     is_local_to_scene?</a>, 
+    
+  
+    <a href="../Godot/Resource.html#local_scene%3F%3ANode%7CNil-instance-method" class="tooltip">
+      <span>local_scene? : Node | Nil</span>
+    local_scene?</a>, 
     
   
     <a href="../Godot/Resource.html#local_to_scene%3F%3ABool-instance-method" class="tooltip">
@@ -1255,6 +1296,21 @@
     _mark_destroyed_by_engine!</a>, 
     
   
+    <a href="../Godot/Object.html#_mark_null_engine_return%21%3Aself-instance-method" class="tooltip">
+      <span>_mark_null_engine_return! : <span class="k">self</span></span>
+    _mark_null_engine_return!</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_engine_return%3F%3ABool-instance-method" class="tooltip">
+      <span>_null_engine_return? : Bool</span>
+    _null_engine_return?</a>, 
+    
+  
+    <a href="../Godot/Object.html#_on_dead_engine_access%21%28operation%3AString%3D%22%22%29%3AVoid-instance-method" class="tooltip">
+      <span>_on_dead_engine_access!(operation : String = <span class="s">&quot;&quot;</span>) : Void</span>
+    _on_dead_engine_access!</a>, 
+    
+  
     <a href="../Godot/Object.html#_physics_process%28delta%3AFloat64%29%3AVoid-instance-method" class="tooltip">
       <span>_physics_process(delta : Float64) : Void</span>
     _physics_process</a>, 
@@ -1268,6 +1324,11 @@
     <a href="../Godot/Object.html#_ready%3AVoid-instance-method" class="tooltip">
       <span>_ready : Void</span>
     _ready</a>, 
+    
+  
+    <a href="../Godot/Object.html#_scrub_dead_pointer%21%28unregister_bridge%3ABool%3Dtrue%29%3AVoid-instance-method" class="tooltip">
+      <span>_scrub_dead_pointer!(unregister_bridge : Bool = <span class="n">true</span>) : Void</span>
+    _scrub_dead_pointer!</a>, 
     
   
     <a href="../Godot/Object.html#~%3Aself-instance-method" class="tooltip">
@@ -1528,6 +1589,11 @@
     <a href="../Godot/Object.html#engine_backed%3F%3ABool-instance-method" class="tooltip">
       <span>engine_backed? : Bool</span>
     engine_backed?</a>, 
+    
+  
+    <a href="../Godot/Object.html#ensure_operation_allowed%21%28operation%3AString%3D%22%22%29%3ABool-instance-method" class="tooltip">
+      <span>ensure_operation_allowed!(operation : String = <span class="s">&quot;&quot;</span>) : Bool</span>
+    ensure_operation_allowed!</a>, 
     
   
     <a href="../Godot/Object.html#explicitly_freed%3F%3ABool-instance-method" class="tooltip">
@@ -1835,6 +1901,11 @@
     live_instance</a>, 
     
   
+    <a href="../Godot/Object.html#live_pointer%28operation%3AString%3D%22%22%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>live_pointer(operation : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</span>
+    live_pointer</a>, 
+    
+  
     <a href="../Godot/Object.html#not_null%3F%3ABool-instance-method" class="tooltip">
       <span>not_null? : Bool</span>
     not_null?</a>, 
@@ -1863,6 +1934,11 @@
     <a href="../Godot/Object.html#pointer%3D%28val%3APointer%28Void%29%29-instance-method" class="tooltip">
       <span>pointer=(val : Pointer(Void))</span>
     pointer=</a>, 
+    
+  
+    <a href="../Godot/Object.html#presence%3Aself%7CNil-instance-method" class="tooltip">
+      <span>presence : <span class="k">self</span> | Nil</span>
+    presence</a>, 
     
   
     <a href="../Godot/Object.html#print%28%2Aargs%29-instance-method" class="tooltip">
@@ -2085,6 +2161,11 @@
     <a href="../Godot/Object.html#_godot_new_detached%3Aself-class-method" class="tooltip">
       <span>_godot_new_detached : <span class="k">self</span></span>
     _godot_new_detached</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_return%3Aself-class-method" class="tooltip">
+      <span>_null_return : <span class="k">self</span></span>
+    _null_return</a>, 
     
   
     <a href="../Godot/Object.html#_wrap_ptrcall_return%28ptr%3APointer%28Void%29%29%3Aself-class-method" class="tooltip">
@@ -2645,6 +2726,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="get_pattern?(index:Int64=-1_i64):TileMapPattern|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_pattern?</strong>(index : Int64 = <span class="n">-1_i64</span>) : <a href="../Godot/TileMapPattern.html">TileMapPattern</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_pattern%3F%28index%3AInt64%3D-1_i64%29%3ATileMapPattern%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/TileSet.html#get_pattern%28index%3AInt64%3D-1_i64%29%3ATileMapPattern-instance-method">#get_pattern</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="get_patterns_count:Int64-instance-method">
       <div class="signature">
         
@@ -2715,6 +2815,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="get_physics_layer_physics_material?(layer_index:Int64):PhysicsMaterial|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_physics_layer_physics_material?</strong>(layer_index : Int64) : <a href="../Godot/PhysicsMaterial.html">PhysicsMaterial</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_physics_layer_physics_material%3F%28layer_index%3AInt64%29%3APhysicsMaterial%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/TileSet.html#get_physics_layer_physics_material%28layer_index%3AInt64%29%3APhysicsMaterial-instance-method">#get_physics_layer_physics_material</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="get_physics_layers_count:Int64-instance-method">
       <div class="signature">
         
@@ -2736,6 +2855,25 @@
 
         <a class="method-permalink" href="#get_source%28source_id%3AInt64%29%3ATileSetSource-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_source?(source_id:Int64):TileSetSource|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_source?</strong>(source_id : Int64) : <a href="../Godot/TileSetSource.html">TileSetSource</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_source%3F%28source_id%3AInt64%29%3ATileSetSource%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/TileSet.html#get_source%28source_id%3AInt64%29%3ATileSetSource-instance-method">#get_source</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
       
       <br/>
       <div>

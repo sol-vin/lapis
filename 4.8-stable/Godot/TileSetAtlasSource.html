@@ -206,6 +206,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#get_runtime_texture%3F%3ATexture2D%7CNil-instance-method" class="signature"><strong>#get_runtime_texture?</strong> : Texture2D | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/TileSetAtlasSource.html#get_runtime_texture%3ATexture2D-instance-method">#get_runtime_texture</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#get_runtime_tile_texture_region%28atlas_coords%3AVector2i%2Cframe%3AInt64%29%3ARect2i-instance-method" class="signature"><strong>#get_runtime_tile_texture_region</strong>(atlas_coords : Vector2i, frame : Int64) : Rect2i</a>
         
       </li>
@@ -217,6 +224,13 @@
     
       <li class="entry-summary">
         <a href="#get_texture%3ATexture2D-instance-method" class="signature"><strong>#get_texture</strong> : Texture2D</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_texture%3F%3ATexture2D%7CNil-instance-method" class="signature"><strong>#get_texture?</strong> : Texture2D | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/TileSetAtlasSource.html#get_texture%3ATexture2D-instance-method">#get_texture</a></code> (returns <code>nil</code> when null or freed)</p></div>
         
       </li>
     
@@ -267,6 +281,13 @@
     
       <li class="entry-summary">
         <a href="#get_tile_data%28atlas_coords%3AVector2i%2Calternative_tile%3AInt64%29%3ATileData-instance-method" class="signature"><strong>#get_tile_data</strong>(atlas_coords : Vector2i, alternative_tile : Int64) : TileData</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_tile_data%3F%28atlas_coords%3AVector2i%2Calternative_tile%3AInt64%29%3ATileData%7CNil-instance-method" class="signature"><strong>#get_tile_data?</strong>(atlas_coords : Vector2i, alternative_tile : Int64) : TileData | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/TileSetAtlasSource.html#get_tile_data%28atlas_coords%3AVector2i%2Calternative_tile%3AInt64%29%3ATileData-instance-method">#get_tile_data</a></code> (returns <code>nil</code> when null or freed)</p></div>
         
       </li>
     
@@ -347,6 +368,13 @@
     
       <li class="entry-summary">
         <a href="#remove_tile%28atlas_coords%3AVector2i%29%3AVoid-instance-method" class="signature"><strong>#remove_tile</strong>(atlas_coords : Vector2i) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#runtime_texture%3F%3ATexture2D%7CNil-instance-method" class="signature"><strong>#runtime_texture?</strong> : Texture2D | Nil</a>
+        
+          <div class="summary"><p>Nil-safe shorthand accessor for <code><a href="../Godot/TileSetAtlasSource.html#get_runtime_texture%3F%3ATexture2D%7CNil-instance-method">#get_runtime_texture?</a></code></p></div>
         
       </li>
     
@@ -435,6 +463,13 @@
         <a href="#texture%3D%28val%29-instance-method" class="signature"><strong>#texture=</strong>(val)</a>
         
           <div class="summary"><p>Property <code><a href="../Godot/TileSetAtlasSource.html#texture-instance-method">#texture</a></code> setter</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#texture%3F%3ATexture2D%7CNil-instance-method" class="signature"><strong>#texture?</strong> : Texture2D | Nil</a>
+        
+          <div class="summary"><p>Nil-safe shorthand accessor for <code><a href="../Godot/TileSetAtlasSource.html#get_texture%3F%3ATexture2D%7CNil-instance-method">#get_texture?</a></code></p></div>
         
       </li>
     
@@ -593,9 +628,19 @@
     duplicate</a>, 
     
   
+    <a href="../Godot/Resource.html#duplicate%3F%28deep%3ABool%3Dfalse%29%3AResource%7CNil-instance-method" class="tooltip">
+      <span>duplicate?(deep : Bool = <span class="n">false</span>) : Resource | Nil</span>
+    duplicate?</a>, 
+    
+  
     <a href="../Godot/Resource.html#duplicate_deep%28deep_subresources_mode%3ADeepDuplicateMode%7CInt%3D1%29%3AResource-instance-method" class="tooltip">
       <span>duplicate_deep(deep_subresources_mode : DeepDuplicateMode | Int = <span class="n">1</span>) : Resource</span>
     duplicate_deep</a>, 
+    
+  
+    <a href="../Godot/Resource.html#duplicate_deep%3F%28deep_subresources_mode%3ADeepDuplicateMode%7CInt%3D1%29%3AResource%7CNil-instance-method" class="tooltip">
+      <span>duplicate_deep?(deep_subresources_mode : DeepDuplicateMode | Int = <span class="n">1</span>) : Resource | Nil</span>
+    duplicate_deep?</a>, 
     
   
     <a href="../Godot/Resource.html#emit_changed%3AVoid-instance-method" class="tooltip">
@@ -621,6 +666,11 @@
     <a href="../Godot/Resource.html#get_local_scene%3ANode-instance-method" class="tooltip">
       <span>get_local_scene : Node</span>
     get_local_scene</a>, 
+    
+  
+    <a href="../Godot/Resource.html#get_local_scene%3F%3ANode%7CNil-instance-method" class="tooltip">
+      <span>get_local_scene? : Node | Nil</span>
+    get_local_scene?</a>, 
     
   
     <a href="../Godot/Resource.html#get_name%3AString-instance-method" class="tooltip">
@@ -661,6 +711,11 @@
     <a href="../Godot/Resource.html#is_local_to_scene%3F%3ABool-instance-method" class="tooltip">
       <span>is_local_to_scene? : Bool</span>
     is_local_to_scene?</a>, 
+    
+  
+    <a href="../Godot/Resource.html#local_scene%3F%3ANode%7CNil-instance-method" class="tooltip">
+      <span>local_scene? : Node | Nil</span>
+    local_scene?</a>, 
     
   
     <a href="../Godot/Resource.html#local_to_scene%3F%3ABool-instance-method" class="tooltip">
@@ -1068,6 +1123,21 @@
     _mark_destroyed_by_engine!</a>, 
     
   
+    <a href="../Godot/Object.html#_mark_null_engine_return%21%3Aself-instance-method" class="tooltip">
+      <span>_mark_null_engine_return! : <span class="k">self</span></span>
+    _mark_null_engine_return!</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_engine_return%3F%3ABool-instance-method" class="tooltip">
+      <span>_null_engine_return? : Bool</span>
+    _null_engine_return?</a>, 
+    
+  
+    <a href="../Godot/Object.html#_on_dead_engine_access%21%28operation%3AString%3D%22%22%29%3AVoid-instance-method" class="tooltip">
+      <span>_on_dead_engine_access!(operation : String = <span class="s">&quot;&quot;</span>) : Void</span>
+    _on_dead_engine_access!</a>, 
+    
+  
     <a href="../Godot/Object.html#_physics_process%28delta%3AFloat64%29%3AVoid-instance-method" class="tooltip">
       <span>_physics_process(delta : Float64) : Void</span>
     _physics_process</a>, 
@@ -1081,6 +1151,11 @@
     <a href="../Godot/Object.html#_ready%3AVoid-instance-method" class="tooltip">
       <span>_ready : Void</span>
     _ready</a>, 
+    
+  
+    <a href="../Godot/Object.html#_scrub_dead_pointer%21%28unregister_bridge%3ABool%3Dtrue%29%3AVoid-instance-method" class="tooltip">
+      <span>_scrub_dead_pointer!(unregister_bridge : Bool = <span class="n">true</span>) : Void</span>
+    _scrub_dead_pointer!</a>, 
     
   
     <a href="../Godot/Object.html#~%3Aself-instance-method" class="tooltip">
@@ -1341,6 +1416,11 @@
     <a href="../Godot/Object.html#engine_backed%3F%3ABool-instance-method" class="tooltip">
       <span>engine_backed? : Bool</span>
     engine_backed?</a>, 
+    
+  
+    <a href="../Godot/Object.html#ensure_operation_allowed%21%28operation%3AString%3D%22%22%29%3ABool-instance-method" class="tooltip">
+      <span>ensure_operation_allowed!(operation : String = <span class="s">&quot;&quot;</span>) : Bool</span>
+    ensure_operation_allowed!</a>, 
     
   
     <a href="../Godot/Object.html#explicitly_freed%3F%3ABool-instance-method" class="tooltip">
@@ -1648,6 +1728,11 @@
     live_instance</a>, 
     
   
+    <a href="../Godot/Object.html#live_pointer%28operation%3AString%3D%22%22%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>live_pointer(operation : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</span>
+    live_pointer</a>, 
+    
+  
     <a href="../Godot/Object.html#not_null%3F%3ABool-instance-method" class="tooltip">
       <span>not_null? : Bool</span>
     not_null?</a>, 
@@ -1676,6 +1761,11 @@
     <a href="../Godot/Object.html#pointer%3D%28val%3APointer%28Void%29%29-instance-method" class="tooltip">
       <span>pointer=(val : Pointer(Void))</span>
     pointer=</a>, 
+    
+  
+    <a href="../Godot/Object.html#presence%3Aself%7CNil-instance-method" class="tooltip">
+      <span>presence : <span class="k">self</span> | Nil</span>
+    presence</a>, 
     
   
     <a href="../Godot/Object.html#print%28%2Aargs%29-instance-method" class="tooltip">
@@ -1898,6 +1988,11 @@
     <a href="../Godot/Object.html#_godot_new_detached%3Aself-class-method" class="tooltip">
       <span>_godot_new_detached : <span class="k">self</span></span>
     _godot_new_detached</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_return%3Aself-class-method" class="tooltip">
+      <span>_null_return : <span class="k">self</span></span>
+    _null_return</a>, 
     
   
     <a href="../Godot/Object.html#_wrap_ptrcall_return%28ptr%3APointer%28Void%29%29%3Aself-class-method" class="tooltip">
@@ -2168,6 +2263,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="get_runtime_texture?:Texture2D|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_runtime_texture?</strong> : <a href="../Godot/Texture2D.html">Texture2D</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_runtime_texture%3F%3ATexture2D%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/TileSetAtlasSource.html#get_runtime_texture%3ATexture2D-instance-method">#get_runtime_texture</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="get_runtime_tile_texture_region(atlas_coords:Vector2i,frame:Int64):Rect2i-instance-method">
       <div class="signature">
         
@@ -2203,6 +2317,25 @@
 
         <a class="method-permalink" href="#get_texture%3ATexture2D-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_texture?:Texture2D|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_texture?</strong> : <a href="../Godot/Texture2D.html">Texture2D</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_texture%3F%3ATexture2D%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/TileSetAtlasSource.html#get_texture%3ATexture2D-instance-method">#get_texture</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
       
       <br/>
       <div>
@@ -2343,6 +2476,25 @@
 
         <a class="method-permalink" href="#get_tile_data%28atlas_coords%3AVector2i%2Calternative_tile%3AInt64%29%3ATileData-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_tile_data?(atlas_coords:Vector2i,alternative_tile:Int64):TileData|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_tile_data?</strong>(atlas_coords : <a href="../Godot/Vector2i.html">Vector2i</a>, alternative_tile : Int64) : <a href="../Godot/TileData.html">TileData</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_tile_data%3F%28atlas_coords%3AVector2i%2Calternative_tile%3AInt64%29%3ATileData%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/TileSetAtlasSource.html#get_tile_data%28atlas_coords%3AVector2i%2Calternative_tile%3AInt64%29%3ATileData-instance-method">#get_tile_data</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
       
       <br/>
       <div>
@@ -2564,6 +2716,25 @@
 
         <a class="method-permalink" href="#remove_tile%28atlas_coords%3AVector2i%29%3AVoid-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="runtime_texture?:Texture2D|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>runtime_texture?</strong> : <a href="../Godot/Texture2D.html">Texture2D</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#runtime_texture%3F%3ATexture2D%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe shorthand accessor for <code><a href="../Godot/TileSetAtlasSource.html#get_runtime_texture%3F%3ATexture2D%7CNil-instance-method">#get_runtime_texture?</a></code></p>
+        </div>
       
       <br/>
       <div>
@@ -2807,6 +2978,25 @@
         <div class="doc">
           
           <p>Property <code><a href="../Godot/TileSetAtlasSource.html#texture-instance-method">#texture</a></code> setter</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="texture?:Texture2D|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>texture?</strong> : <a href="../Godot/Texture2D.html">Texture2D</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#texture%3F%3ATexture2D%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe shorthand accessor for <code><a href="../Godot/TileSetAtlasSource.html#get_texture%3F%3ATexture2D%7CNil-instance-method">#get_texture?</a></code></p>
         </div>
       
       <br/>

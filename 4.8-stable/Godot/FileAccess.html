@@ -163,6 +163,13 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
+        <a href="#create_temp%3F%28mode_flags%3AModeFlags%7CInt%2Cprefix%3AString%3D%22%22%2Cextension%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3AFileAccess%7CNil-class-method" class="signature"><strong>.create_temp?</strong>(mode_flags : ModeFlags | Int, prefix : String = <span class="s">&quot;&quot;</span>, extension : String = <span class="s">&quot;&quot;</span>, keep : Bool = <span class="n">false</span>) : FileAccess | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/FileAccess.html#create_temp%28mode_flags%3AModeFlags%7CInt%2Cprefix%3AString%3D%22%22%2Cextension%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3AFileAccess-instance-method">#create_temp</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#file_exists%28path%3AString%29%3ABool-class-method" class="signature"><strong>.file_exists</strong>(path : String) : Bool</a>
         
       </li>
@@ -259,6 +266,34 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#open%3F%28path%3AString%2Cflags%3AModeFlags%7CInt%29%3AFileAccess%7CNil-class-method" class="signature"><strong>.open?</strong>(path : String, flags : ModeFlags | Int) : FileAccess | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/FileAccess.html#open%28path%3AString%2Cflags%3AModeFlags%7CInt%29%3AFileAccess-instance-method">#open</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#open_compressed%3F%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Ccompression_mode%3ACompressionMode%7CInt%3D0%29%3AFileAccess%7CNil-class-method" class="signature"><strong>.open_compressed?</strong>(path : String, mode_flags : ModeFlags | Int, compression_mode : CompressionMode | Int = <span class="n">0</span>) : FileAccess | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/FileAccess.html#open_compressed%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Ccompression_mode%3ACompressionMode%7CInt%3D0%29%3AFileAccess-instance-method">#open_compressed</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#open_encrypted%3F%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Ckey%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Civ%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%29%3AFileAccess%7CNil-class-method" class="signature"><strong>.open_encrypted?</strong>(path : String, mode_flags : ModeFlags | Int, key : Godot::PackedByteArray | Bytes | Array(UInt8), iv : Godot::PackedByteArray | Bytes | Array(UInt8) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>.new) : FileAccess | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/FileAccess.html#open_encrypted%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Ckey%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Civ%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%29%3AFileAccess-instance-method">#open_encrypted</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#open_encrypted_with_pass%3F%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Cpass%3AString%29%3AFileAccess%7CNil-class-method" class="signature"><strong>.open_encrypted_with_pass?</strong>(path : String, mode_flags : ModeFlags | Int, pass : String) : FileAccess | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/FileAccess.html#open_encrypted_with_pass%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Cpass%3AString%29%3AFileAccess-instance-method">#open_encrypted_with_pass</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#remove_extended_attribute%28file%3AString%2Cattribute_name%3AString%29%3AGodot%3A%3AError-class-method" class="signature"><strong>.remove_extended_attribute</strong>(file : String, attribute_name : String) : Godot::Error</a>
         
       </li>
@@ -334,6 +369,11 @@
         <a href="#create_temp%28mode_flags%3AModeFlags%7CInt%2Cprefix%3AString%3D%22%22%2Cextension%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3AFileAccess-instance-method" class="signature"><strong>#create_temp</strong>(mode_flags : ModeFlags | Int, prefix : String = <span class="s">&quot;&quot;</span>, extension : String = <span class="s">&quot;&quot;</span>, keep : Bool = <span class="n">false</span>) : FileAccess</a>
         
           <div class="summary"><p>Instance convenience delegator for static method <code><a href="../Godot/FileAccess.html#create_temp%28mode_flags%3AModeFlags%7CInt%2Cprefix%3AString%3D%22%22%2Cextension%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3AFileAccess-instance-method">#create_temp</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#create_temp%3F%28mode_flags%3AModeFlags%7CInt%2Cprefix%3AString%3D%22%22%2Cextension%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3AFileAccess%7CNil-instance-method" class="signature"><strong>#create_temp?</strong>(mode_flags : ModeFlags | Int, prefix : String = <span class="s">&quot;&quot;</span>, extension : String = <span class="s">&quot;&quot;</span>, keep : Bool = <span class="n">false</span>) : FileAccess | Nil</a>
         
       </li>
     
@@ -607,9 +647,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#open%3F%3ABool-instance-method" class="signature"><strong>#open?</strong> : Bool</a>
-        
-          <div class="summary"><p>Predicate alias for <code><a href="../Godot/FileAccess.html#is_open%3ABool-instance-method">#is_open</a></code></p></div>
+        <a href="#open%3F%28path%3AString%2Cflags%3AModeFlags%7CInt%29%3AFileAccess%7CNil-instance-method" class="signature"><strong>#open?</strong>(path : String, flags : ModeFlags | Int) : FileAccess | Nil</a>
         
       </li>
     
@@ -621,6 +659,11 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#open_compressed%3F%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Ccompression_mode%3ACompressionMode%7CInt%3D0%29%3AFileAccess%7CNil-instance-method" class="signature"><strong>#open_compressed?</strong>(path : String, mode_flags : ModeFlags | Int, compression_mode : CompressionMode | Int = <span class="n">0</span>) : FileAccess | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#open_encrypted%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Ckey%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Civ%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%29%3AFileAccess-instance-method" class="signature"><strong>#open_encrypted</strong>(path : String, mode_flags : ModeFlags | Int, key : Godot::PackedByteArray | Bytes | Array(UInt8), iv : Godot::PackedByteArray | Bytes | Array(UInt8) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>.new) : FileAccess</a>
         
           <div class="summary"><p>Instance convenience delegator for static method <code><a href="../Godot/FileAccess.html#open_encrypted%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Ckey%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Civ%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%29%3AFileAccess-instance-method">#open_encrypted</a></code></p></div>
@@ -628,9 +671,19 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#open_encrypted%3F%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Ckey%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Civ%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%29%3AFileAccess%7CNil-instance-method" class="signature"><strong>#open_encrypted?</strong>(path : String, mode_flags : ModeFlags | Int, key : Godot::PackedByteArray | Bytes | Array(UInt8), iv : Godot::PackedByteArray | Bytes | Array(UInt8) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>.new) : FileAccess | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#open_encrypted_with_pass%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Cpass%3AString%29%3AFileAccess-instance-method" class="signature"><strong>#open_encrypted_with_pass</strong>(path : String, mode_flags : ModeFlags | Int, pass : String) : FileAccess</a>
         
           <div class="summary"><p>Instance convenience delegator for static method <code><a href="../Godot/FileAccess.html#open_encrypted_with_pass%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Cpass%3AString%29%3AFileAccess-instance-method">#open_encrypted_with_pass</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#open_encrypted_with_pass%3F%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Cpass%3AString%29%3AFileAccess%7CNil-instance-method" class="signature"><strong>#open_encrypted_with_pass?</strong>(path : String, mode_flags : ModeFlags | Int, pass : String) : FileAccess | Nil</a>
         
       </li>
     
@@ -1110,6 +1163,21 @@
     _mark_destroyed_by_engine!</a>, 
     
   
+    <a href="../Godot/Object.html#_mark_null_engine_return%21%3Aself-instance-method" class="tooltip">
+      <span>_mark_null_engine_return! : <span class="k">self</span></span>
+    _mark_null_engine_return!</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_engine_return%3F%3ABool-instance-method" class="tooltip">
+      <span>_null_engine_return? : Bool</span>
+    _null_engine_return?</a>, 
+    
+  
+    <a href="../Godot/Object.html#_on_dead_engine_access%21%28operation%3AString%3D%22%22%29%3AVoid-instance-method" class="tooltip">
+      <span>_on_dead_engine_access!(operation : String = <span class="s">&quot;&quot;</span>) : Void</span>
+    _on_dead_engine_access!</a>, 
+    
+  
     <a href="../Godot/Object.html#_physics_process%28delta%3AFloat64%29%3AVoid-instance-method" class="tooltip">
       <span>_physics_process(delta : Float64) : Void</span>
     _physics_process</a>, 
@@ -1123,6 +1191,11 @@
     <a href="../Godot/Object.html#_ready%3AVoid-instance-method" class="tooltip">
       <span>_ready : Void</span>
     _ready</a>, 
+    
+  
+    <a href="../Godot/Object.html#_scrub_dead_pointer%21%28unregister_bridge%3ABool%3Dtrue%29%3AVoid-instance-method" class="tooltip">
+      <span>_scrub_dead_pointer!(unregister_bridge : Bool = <span class="n">true</span>) : Void</span>
+    _scrub_dead_pointer!</a>, 
     
   
     <a href="../Godot/Object.html#~%3Aself-instance-method" class="tooltip">
@@ -1383,6 +1456,11 @@
     <a href="../Godot/Object.html#engine_backed%3F%3ABool-instance-method" class="tooltip">
       <span>engine_backed? : Bool</span>
     engine_backed?</a>, 
+    
+  
+    <a href="../Godot/Object.html#ensure_operation_allowed%21%28operation%3AString%3D%22%22%29%3ABool-instance-method" class="tooltip">
+      <span>ensure_operation_allowed!(operation : String = <span class="s">&quot;&quot;</span>) : Bool</span>
+    ensure_operation_allowed!</a>, 
     
   
     <a href="../Godot/Object.html#explicitly_freed%3F%3ABool-instance-method" class="tooltip">
@@ -1690,6 +1768,11 @@
     live_instance</a>, 
     
   
+    <a href="../Godot/Object.html#live_pointer%28operation%3AString%3D%22%22%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>live_pointer(operation : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</span>
+    live_pointer</a>, 
+    
+  
     <a href="../Godot/Object.html#not_null%3F%3ABool-instance-method" class="tooltip">
       <span>not_null? : Bool</span>
     not_null?</a>, 
@@ -1718,6 +1801,11 @@
     <a href="../Godot/Object.html#pointer%3D%28val%3APointer%28Void%29%29-instance-method" class="tooltip">
       <span>pointer=(val : Pointer(Void))</span>
     pointer=</a>, 
+    
+  
+    <a href="../Godot/Object.html#presence%3Aself%7CNil-instance-method" class="tooltip">
+      <span>presence : <span class="k">self</span> | Nil</span>
+    presence</a>, 
     
   
     <a href="../Godot/Object.html#print%28%2Aargs%29-instance-method" class="tooltip">
@@ -1940,6 +2028,11 @@
     <a href="../Godot/Object.html#_godot_new_detached%3Aself-class-method" class="tooltip">
       <span>_godot_new_detached : <span class="k">self</span></span>
     _godot_new_detached</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_return%3Aself-class-method" class="tooltip">
+      <span>_null_return : <span class="k">self</span></span>
+    _null_return</a>, 
     
   
     <a href="../Godot/Object.html#_wrap_ptrcall_return%28ptr%3APointer%28Void%29%29%3Aself-class-method" class="tooltip">
@@ -2177,6 +2270,25 @@
 </a>
     Class Method Detail
   </h2>
+  
+    <div class="entry-detail" id="create_temp?(mode_flags:ModeFlags|Int,prefix:String=&quot;&quot;,extension:String=&quot;&quot;,keep:Bool=false):FileAccess|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>create_temp?</strong>(mode_flags : <a href="../Godot/FileAccess/ModeFlags.html">ModeFlags</a> | <a href="../Int.html">Int</a>, prefix : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, extension : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, keep : Bool = <span class="n">false</span>) : <a href="../Godot/FileAccess.html">FileAccess</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#create_temp%3F%28mode_flags%3AModeFlags%7CInt%2Cprefix%3AString%3D%22%22%2Cextension%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3AFileAccess%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/FileAccess.html#create_temp%28mode_flags%3AModeFlags%7CInt%2Cprefix%3AString%3D%22%22%2Cextension%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3AFileAccess-instance-method">#create_temp</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
   
     <div class="entry-detail" id="file_exists(path:String):Bool-class-method">
       <div class="signature">
@@ -2445,6 +2557,82 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="open?(path:String,flags:ModeFlags|Int):FileAccess|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>open?</strong>(path : <a href="../String.html">String</a>, flags : <a href="../Godot/FileAccess/ModeFlags.html">ModeFlags</a> | <a href="../Int.html">Int</a>) : <a href="../Godot/FileAccess.html">FileAccess</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#open%3F%28path%3AString%2Cflags%3AModeFlags%7CInt%29%3AFileAccess%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/FileAccess.html#open%28path%3AString%2Cflags%3AModeFlags%7CInt%29%3AFileAccess-instance-method">#open</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="open_compressed?(path:String,mode_flags:ModeFlags|Int,compression_mode:CompressionMode|Int=0):FileAccess|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>open_compressed?</strong>(path : <a href="../String.html">String</a>, mode_flags : <a href="../Godot/FileAccess/ModeFlags.html">ModeFlags</a> | <a href="../Int.html">Int</a>, compression_mode : <a href="../Godot/FileAccess/CompressionMode.html">CompressionMode</a> | <a href="../Int.html">Int</a> = <span class="n">0</span>) : <a href="../Godot/FileAccess.html">FileAccess</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#open_compressed%3F%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Ccompression_mode%3ACompressionMode%7CInt%3D0%29%3AFileAccess%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/FileAccess.html#open_compressed%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Ccompression_mode%3ACompressionMode%7CInt%3D0%29%3AFileAccess-instance-method">#open_compressed</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="open_encrypted?(path:String,mode_flags:ModeFlags|Int,key:Godot::PackedByteArray|Bytes|Array(UInt8),iv:Godot::PackedByteArray|Bytes|Array(UInt8)=Godot::PackedByteArray.new):FileAccess|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>open_encrypted?</strong>(path : <a href="../String.html">String</a>, mode_flags : <a href="../Godot/FileAccess/ModeFlags.html">ModeFlags</a> | <a href="../Int.html">Int</a>, key : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8), iv : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>.new) : <a href="../Godot/FileAccess.html">FileAccess</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#open_encrypted%3F%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Ckey%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Civ%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%29%3AFileAccess%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/FileAccess.html#open_encrypted%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Ckey%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Civ%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%29%3AFileAccess-instance-method">#open_encrypted</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="open_encrypted_with_pass?(path:String,mode_flags:ModeFlags|Int,pass:String):FileAccess|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>open_encrypted_with_pass?</strong>(path : <a href="../String.html">String</a>, mode_flags : <a href="../Godot/FileAccess/ModeFlags.html">ModeFlags</a> | <a href="../Int.html">Int</a>, pass : <a href="../String.html">String</a>) : <a href="../Godot/FileAccess.html">FileAccess</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#open_encrypted_with_pass%3F%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Cpass%3AString%29%3AFileAccess%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/FileAccess.html#open_encrypted_with_pass%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Cpass%3AString%29%3AFileAccess-instance-method">#open_encrypted_with_pass</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="remove_extended_attribute(file:String,attribute_name:String):Godot::Error-class-method">
       <div class="signature">
         
@@ -2626,6 +2814,20 @@
           
           <p>Instance convenience delegator for static method <code><a href="../Godot/FileAccess.html#create_temp%28mode_flags%3AModeFlags%7CInt%2Cprefix%3AString%3D%22%22%2Cextension%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3AFileAccess-instance-method">#create_temp</a></code></p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="create_temp?(mode_flags:ModeFlags|Int,prefix:String=&quot;&quot;,extension:String=&quot;&quot;,keep:Bool=false):FileAccess|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>create_temp?</strong>(mode_flags : <a href="../Godot/FileAccess/ModeFlags.html">ModeFlags</a> | <a href="../Int.html">Int</a>, prefix : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, extension : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, keep : Bool = <span class="n">false</span>) : <a href="../Godot/FileAccess.html">FileAccess</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#create_temp%3F%28mode_flags%3AModeFlags%7CInt%2Cprefix%3AString%3D%22%22%2Cextension%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3AFileAccess%7CNil-instance-method">#</a>
+      </div>
       
       <br/>
       <div>
@@ -3373,18 +3575,13 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="open?:Bool-instance-method">
+    <div class="entry-detail" id="open?(path:String,flags:ModeFlags|Int):FileAccess|Nil-instance-method">
       <div class="signature">
         
-        def <strong>open?</strong> : Bool
+        def <strong>open?</strong>(path : <a href="../String.html">String</a>, flags : <a href="../Godot/FileAccess/ModeFlags.html">ModeFlags</a> | <a href="../Int.html">Int</a>) : <a href="../Godot/FileAccess.html">FileAccess</a> | <a href="../Nil.html">Nil</a>
 
-        <a class="method-permalink" href="#open%3F%3ABool-instance-method">#</a>
+        <a class="method-permalink" href="#open%3F%28path%3AString%2Cflags%3AModeFlags%7CInt%29%3AFileAccess%7CNil-instance-method">#</a>
       </div>
-      
-        <div class="doc">
-          
-          <p>Predicate alias for <code><a href="../Godot/FileAccess.html#is_open%3ABool-instance-method">#is_open</a></code></p>
-        </div>
       
       <br/>
       <div>
@@ -3411,6 +3608,20 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="open_compressed?(path:String,mode_flags:ModeFlags|Int,compression_mode:CompressionMode|Int=0):FileAccess|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>open_compressed?</strong>(path : <a href="../String.html">String</a>, mode_flags : <a href="../Godot/FileAccess/ModeFlags.html">ModeFlags</a> | <a href="../Int.html">Int</a>, compression_mode : <a href="../Godot/FileAccess/CompressionMode.html">CompressionMode</a> | <a href="../Int.html">Int</a> = <span class="n">0</span>) : <a href="../Godot/FileAccess.html">FileAccess</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#open_compressed%3F%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Ccompression_mode%3ACompressionMode%7CInt%3D0%29%3AFileAccess%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="open_encrypted(path:String,mode_flags:ModeFlags|Int,key:Godot::PackedByteArray|Bytes|Array(UInt8),iv:Godot::PackedByteArray|Bytes|Array(UInt8)=Godot::PackedByteArray.new):FileAccess-instance-method">
       <div class="signature">
         
@@ -3430,6 +3641,20 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="open_encrypted?(path:String,mode_flags:ModeFlags|Int,key:Godot::PackedByteArray|Bytes|Array(UInt8),iv:Godot::PackedByteArray|Bytes|Array(UInt8)=Godot::PackedByteArray.new):FileAccess|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>open_encrypted?</strong>(path : <a href="../String.html">String</a>, mode_flags : <a href="../Godot/FileAccess/ModeFlags.html">ModeFlags</a> | <a href="../Int.html">Int</a>, key : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8), iv : <a href="../Godot/PackedByteArray.html">Godot::PackedByteArray</a> | Bytes | <a href="../Array.html">Array</a>(UInt8) = <span class="t">Godot</span><span class="t">::</span><span class="t">PackedByteArray</span>.new) : <a href="../Godot/FileAccess.html">FileAccess</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#open_encrypted%3F%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Ckey%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Civ%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%3DGodot%3A%3APackedByteArray.new%29%3AFileAccess%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="open_encrypted_with_pass(path:String,mode_flags:ModeFlags|Int,pass:String):FileAccess-instance-method">
       <div class="signature">
         
@@ -3442,6 +3667,20 @@
           
           <p>Instance convenience delegator for static method <code><a href="../Godot/FileAccess.html#open_encrypted_with_pass%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Cpass%3AString%29%3AFileAccess-instance-method">#open_encrypted_with_pass</a></code></p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="open_encrypted_with_pass?(path:String,mode_flags:ModeFlags|Int,pass:String):FileAccess|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>open_encrypted_with_pass?</strong>(path : <a href="../String.html">String</a>, mode_flags : <a href="../Godot/FileAccess/ModeFlags.html">ModeFlags</a> | <a href="../Int.html">Int</a>, pass : <a href="../String.html">String</a>) : <a href="../Godot/FileAccess.html">FileAccess</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#open_encrypted_with_pass%3F%28path%3AString%2Cmode_flags%3AModeFlags%7CInt%2Cpass%3AString%29%3AFileAccess%7CNil-instance-method">#</a>
+      </div>
       
       <br/>
       <div>

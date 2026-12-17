@@ -162,7 +162,21 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#get_gltf_to_godot_expression%3F%3AExpression%7CNil-instance-method" class="signature"><strong>#get_gltf_to_godot_expression?</strong> : Expression | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/GLTFObjectModelProperty.html#get_gltf_to_godot_expression%3AExpression-instance-method">#get_gltf_to_godot_expression</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#get_godot_to_gltf_expression%3AExpression-instance-method" class="signature"><strong>#get_godot_to_gltf_expression</strong> : Expression</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_godot_to_gltf_expression%3F%3AExpression%7CNil-instance-method" class="signature"><strong>#get_godot_to_gltf_expression?</strong> : Expression | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/GLTFObjectModelProperty.html#get_godot_to_gltf_expression%3AExpression-instance-method">#get_godot_to_gltf_expression</a></code> (returns <code>nil</code> when null or freed)</p></div>
         
       </li>
     
@@ -201,6 +215,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#gltf_to_godot_expression%3F%3AExpression%7CNil-instance-method" class="signature"><strong>#gltf_to_godot_expression?</strong> : Expression | Nil</a>
+        
+          <div class="summary"><p>Nil-safe shorthand accessor for <code><a href="../Godot/GLTFObjectModelProperty.html#get_gltf_to_godot_expression%3F%3AExpression%7CNil-instance-method">#get_gltf_to_godot_expression?</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#godot_to_gltf_expression-instance-method" class="signature"><strong>#godot_to_gltf_expression</strong></a>
         
           <div class="summary"><p>Property <code><a href="../Godot/GLTFObjectModelProperty.html#godot_to_gltf_expression-instance-method">#godot_to_gltf_expression</a></code> getter</p></div>
@@ -211,6 +232,13 @@
         <a href="#godot_to_gltf_expression%3D%28val%29-instance-method" class="signature"><strong>#godot_to_gltf_expression=</strong>(val)</a>
         
           <div class="summary"><p>Property <code><a href="../Godot/GLTFObjectModelProperty.html#godot_to_gltf_expression-instance-method">#godot_to_gltf_expression</a></code> setter</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#godot_to_gltf_expression%3F%3AExpression%7CNil-instance-method" class="signature"><strong>#godot_to_gltf_expression?</strong> : Expression | Nil</a>
+        
+          <div class="summary"><p>Nil-safe shorthand accessor for <code><a href="../Godot/GLTFObjectModelProperty.html#get_godot_to_gltf_expression%3F%3AExpression%7CNil-instance-method">#get_godot_to_gltf_expression?</a></code></p></div>
         
       </li>
     
@@ -575,6 +603,21 @@
     _mark_destroyed_by_engine!</a>, 
     
   
+    <a href="../Godot/Object.html#_mark_null_engine_return%21%3Aself-instance-method" class="tooltip">
+      <span>_mark_null_engine_return! : <span class="k">self</span></span>
+    _mark_null_engine_return!</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_engine_return%3F%3ABool-instance-method" class="tooltip">
+      <span>_null_engine_return? : Bool</span>
+    _null_engine_return?</a>, 
+    
+  
+    <a href="../Godot/Object.html#_on_dead_engine_access%21%28operation%3AString%3D%22%22%29%3AVoid-instance-method" class="tooltip">
+      <span>_on_dead_engine_access!(operation : String = <span class="s">&quot;&quot;</span>) : Void</span>
+    _on_dead_engine_access!</a>, 
+    
+  
     <a href="../Godot/Object.html#_physics_process%28delta%3AFloat64%29%3AVoid-instance-method" class="tooltip">
       <span>_physics_process(delta : Float64) : Void</span>
     _physics_process</a>, 
@@ -588,6 +631,11 @@
     <a href="../Godot/Object.html#_ready%3AVoid-instance-method" class="tooltip">
       <span>_ready : Void</span>
     _ready</a>, 
+    
+  
+    <a href="../Godot/Object.html#_scrub_dead_pointer%21%28unregister_bridge%3ABool%3Dtrue%29%3AVoid-instance-method" class="tooltip">
+      <span>_scrub_dead_pointer!(unregister_bridge : Bool = <span class="n">true</span>) : Void</span>
+    _scrub_dead_pointer!</a>, 
     
   
     <a href="../Godot/Object.html#~%3Aself-instance-method" class="tooltip">
@@ -848,6 +896,11 @@
     <a href="../Godot/Object.html#engine_backed%3F%3ABool-instance-method" class="tooltip">
       <span>engine_backed? : Bool</span>
     engine_backed?</a>, 
+    
+  
+    <a href="../Godot/Object.html#ensure_operation_allowed%21%28operation%3AString%3D%22%22%29%3ABool-instance-method" class="tooltip">
+      <span>ensure_operation_allowed!(operation : String = <span class="s">&quot;&quot;</span>) : Bool</span>
+    ensure_operation_allowed!</a>, 
     
   
     <a href="../Godot/Object.html#explicitly_freed%3F%3ABool-instance-method" class="tooltip">
@@ -1155,6 +1208,11 @@
     live_instance</a>, 
     
   
+    <a href="../Godot/Object.html#live_pointer%28operation%3AString%3D%22%22%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>live_pointer(operation : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</span>
+    live_pointer</a>, 
+    
+  
     <a href="../Godot/Object.html#not_null%3F%3ABool-instance-method" class="tooltip">
       <span>not_null? : Bool</span>
     not_null?</a>, 
@@ -1183,6 +1241,11 @@
     <a href="../Godot/Object.html#pointer%3D%28val%3APointer%28Void%29%29-instance-method" class="tooltip">
       <span>pointer=(val : Pointer(Void))</span>
     pointer=</a>, 
+    
+  
+    <a href="../Godot/Object.html#presence%3Aself%7CNil-instance-method" class="tooltip">
+      <span>presence : <span class="k">self</span> | Nil</span>
+    presence</a>, 
     
   
     <a href="../Godot/Object.html#print%28%2Aargs%29-instance-method" class="tooltip">
@@ -1405,6 +1468,11 @@
     <a href="../Godot/Object.html#_godot_new_detached%3Aself-class-method" class="tooltip">
       <span>_godot_new_detached : <span class="k">self</span></span>
     _godot_new_detached</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_return%3Aself-class-method" class="tooltip">
+      <span>_null_return : <span class="k">self</span></span>
+    _null_return</a>, 
     
   
     <a href="../Godot/Object.html#_wrap_ptrcall_return%28ptr%3APointer%28Void%29%29%3Aself-class-method" class="tooltip">
@@ -1633,6 +1701,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="get_gltf_to_godot_expression?:Expression|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_gltf_to_godot_expression?</strong> : <a href="../Godot/Expression.html">Expression</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_gltf_to_godot_expression%3F%3AExpression%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/GLTFObjectModelProperty.html#get_gltf_to_godot_expression%3AExpression-instance-method">#get_gltf_to_godot_expression</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="get_godot_to_gltf_expression:Expression-instance-method">
       <div class="signature">
         
@@ -1640,6 +1727,25 @@
 
         <a class="method-permalink" href="#get_godot_to_gltf_expression%3AExpression-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_godot_to_gltf_expression?:Expression|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_godot_to_gltf_expression?</strong> : <a href="../Godot/Expression.html">Expression</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_godot_to_gltf_expression%3F%3AExpression%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/GLTFObjectModelProperty.html#get_godot_to_gltf_expression%3AExpression-instance-method">#get_godot_to_gltf_expression</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
       
       <br/>
       <div>
@@ -1741,6 +1847,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="gltf_to_godot_expression?:Expression|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>gltf_to_godot_expression?</strong> : <a href="../Godot/Expression.html">Expression</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#gltf_to_godot_expression%3F%3AExpression%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe shorthand accessor for <code><a href="../Godot/GLTFObjectModelProperty.html#get_gltf_to_godot_expression%3F%3AExpression%7CNil-instance-method">#get_gltf_to_godot_expression?</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="godot_to_gltf_expression-instance-method">
       <div class="signature">
         
@@ -1771,6 +1896,25 @@
         <div class="doc">
           
           <p>Property <code><a href="../Godot/GLTFObjectModelProperty.html#godot_to_gltf_expression-instance-method">#godot_to_gltf_expression</a></code> setter</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="godot_to_gltf_expression?:Expression|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>godot_to_gltf_expression?</strong> : <a href="../Godot/Expression.html">Expression</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#godot_to_gltf_expression%3F%3AExpression%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe shorthand accessor for <code><a href="../Godot/GLTFObjectModelProperty.html#get_godot_to_gltf_expression%3F%3AExpression%7CNil-instance-method">#get_godot_to_gltf_expression?</a></code></p>
         </div>
       
       <br/>

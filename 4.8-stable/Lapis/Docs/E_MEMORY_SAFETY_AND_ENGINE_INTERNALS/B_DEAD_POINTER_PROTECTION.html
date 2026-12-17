@@ -80,12 +80,13 @@
     Overview
   </h2>
 
-  <h1><a id="dead-pointer-protection-access-violation-defense" class="anchor" href="#dead-pointer-protection-access-violation-defense">  <svg class="octicon-link" aria-hidden="true">
+  <h1><a id="automatic-dead-pointer-armor-null-wrapper-safety" class="anchor" href="#automatic-dead-pointer-armor-null-wrapper-safety">  <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>
   </svg>
-</a>Dead-Pointer Protection &amp; Access Violation Defense</h1>
-<p>Comprehensive guide to Lapis's active dead-pointer protection mechanism, preventing
-segmentation faults (<code>ACCESS_VIOLATION / 0xC0000005</code>) when nodes are freed by GDScript or the engine.</p>
+</a>Automatic Dead-Pointer Armor &amp; Null-Wrapper Safety</h1>
+<p>Comprehensive guide to Lapis's automatic dead-pointer and null-wrapper armor system, which prevents
+segmentation faults (<code>ACCESS_VIOLATION / 0xC0000005</code>) invisibly across <code>ptrcall</code>, reflection, properties,
+collections, and signals without requiring manual <code>pointer.null?</code> or <code>alive?</code> boilerplate.</p>
 <h3><a id="executive-summary-key-topics" class="anchor" href="#executive-summary-key-topics">
   <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>
@@ -101,19 +102,19 @@ segmentation faults (<code>ACCESS_VIOLATION / 0xC0000005</code>) when nodes are 
   </thead>
   <tbody>
     <tr>
-      <td><strong>Dead-Pointer Defense Primitives</strong></td>
+      <td><strong>Automatic Armor & Lifecycle Primitives</strong></td>
       <td><code>.topic_00_defense_primitives</code></td>
-      <td>Methods available on every Godot::Object wrapper for defensive lifetime inspection.</td>
+      <td>Methods and policy controls available on Godot::Object and Godot::DeadPointerArmor.</td>
     </tr>
     <tr>
-      <td><strong>The Dead-Pointer Hazard</strong></td>
+      <td><strong>Zero-Syscall Automatic Dead-Pointer Armor</strong></td>
       <td><code>.topic_01_the_segfault_problem</code></td>
-      <td>How standard bindings crash without stack traces and how Lapis defends against it.</td>
+      <td>How Lapis validates monotonic 64-bit ObjectIDs across every ptrcall and scrubs dangling pointers invisibly.</td>
     </tr>
     <tr>
-      <td><strong>Defensive Coding Patterns</strong></td>
+      <td><strong>Idiomatic Boilerplate-Free Patterns</strong></td>
       <td><code>.topic_02_defensive_coding_patterns</code></td>
-      <td>Checking #alive? when holding references to transient entities.</td>
+      <td>Using auto-nullifying properties, nil-returning ? engine getters, and LiveRegistry.</td>
     </tr>
   </tbody>
 </table>
@@ -123,8 +124,10 @@ segmentation faults (<code>ACCESS_VIOLATION / 0xC0000005</code>) when nodes are 
   </svg>
 </a>Related Guides &amp; Source References</h3>
 <ul>
-<li><strong>Object Implementation</strong>: <code>src/libgodot/object.cr</code></li>
-<li><strong>Live Specs</strong>: <code>spec/suites/test_safety.cr</code></li>
+<li><strong>Armor Policy Engine</strong>: <code>src/libgodot/dead_pointer_armor.cr</code></li>
+<li><strong>Object Kernel</strong>: <code>src/libgodot/classes/object.cr</code></li>
+<li><strong>Live Registries &amp; Caches</strong>: <code>src/libgodot/extensions/node_collection.cr</code></li>
+<li><strong>Live Specs</strong>: <code>spec/suites/test_dead_pointer_safety.cr</code></li>
 </ul>
 
 
@@ -177,21 +180,21 @@ segmentation faults (<code>ACCESS_VIOLATION / 0xC0000005</code>) when nodes are 
       <li class="entry-summary">
         <a href="#topic_00_defense_primitives%3ANil-class-method" class="signature"><strong>.topic_00_defense_primitives</strong> : Nil</a>
         
-          <div class="summary"><p><strong>Dead-Pointer Defense Primitives</strong>: Methods available on every Godot::Object wrapper for defensive lifetime inspection.</p></div>
+          <div class="summary"><p><strong>Automatic Armor &amp; Lifecycle Primitives</strong>: Methods and policy controls available on Godot::Object and Godot::DeadPointerArmor.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#topic_01_the_segfault_problem%3ANil-class-method" class="signature"><strong>.topic_01_the_segfault_problem</strong> : Nil</a>
         
-          <div class="summary"><p><strong>The Dead-Pointer Hazard</strong>: How standard bindings crash without stack traces and how Lapis defends against it.</p></div>
+          <div class="summary"><p><strong>Zero-Syscall Automatic Dead-Pointer Armor</strong>: How Lapis validates monotonic 64-bit ObjectIDs across every ptrcall and scrubs dangling pointers invisibly.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#topic_02_defensive_coding_patterns%3ANil-class-method" class="signature"><strong>.topic_02_defensive_coding_patterns</strong> : Nil</a>
         
-          <div class="summary"><p><strong>Defensive Coding Patterns</strong>: Checking #alive? when holding references to transient entities.</p></div>
+          <div class="summary"><p><strong>Idiomatic Boilerplate-Free Patterns</strong>: Using auto-nullifying properties, nil-returning ? engine getters, and LiveRegistry.</p></div>
         
       </li>
     
@@ -229,16 +232,18 @@ segmentation faults (<code>ACCESS_VIOLATION / 0xC0000005</code>) when nodes are 
       
         <div class="doc">
           
-          <p><strong>Dead-Pointer Defense Primitives</strong>: Methods available on every Godot::Object wrapper for defensive lifetime inspection.</p>
+          <p><strong>Automatic Armor &amp; Lifecycle Primitives</strong>: Methods and policy controls available on Godot::Object and Godot::DeadPointerArmor.</p>
 <h4><a id="key-topics-information" class="anchor" href="#key-topics-information">
   <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>
   </svg>
 </a>Key Topics &amp; Information</h4>
 <ul>
-<li>object.alive? : Returns true if native C++ engine object is still valid</li>
-<li>object.destroyed? : Returns true if node was freed in GDScript or Godot</li>
-<li>object.check_alive! : Raises Godot::DisposedObjectError if freed</li>
+<li>DeadPointerArmor.policy : Policy::Absorb (default), Policy::Warn (-Dwarn_dead_pointers), or Policy::Raise (-Dstrict_dead_pointers)</li>
+<li>node.parent? / node.tree? / sprite.material? / sprite.texture? : Nil-returning ? engine object accessors</li>
+<li>property target : Enemy? = nil : Auto-nullifies freed engine objects to nil on read and write</li>
+<li>Godot::LiveRegistry(T) / Godot::LiveCache(K, V) : Self-pruning, shutdown-safe active instance registries</li>
+<li>object.check_alive! : Explicit strict assertion that always raises Godot::DisposedObjectError if freed</li>
 </ul>
         </div>
       
@@ -258,18 +263,39 @@ segmentation faults (<code>ACCESS_VIOLATION / 0xC0000005</code>) when nodes are 
       
         <div class="doc">
           
-          <p><strong>The Dead-Pointer Hazard</strong>: How standard bindings crash without stack traces and how Lapis defends against it.</p>
-<p>If an entity (e.g. an enemy) is deleted in GDScript via <code>queue_free()</code>, standard C bindings retain a dangling raw pointer. Dereferencing this pointer triggers an immediate unrecoverable crash:
-<code>ACCESS_VIOLATION (0xC0000005)</code></p>
-<p>In Lapis, every virtual dispatch and reflection call invokes <code>#check_alive!</code>:</p>
-<pre><code class="language-crystal"><span class="k">def</span> <span class="m">check_alive!</span> : <span class="t">Void</span>
-  <span class="k">return</span> <span class="k">if</span> @pointer.null?
-  <span class="k">unless</span> <span class="t">Bridge</span>.is_instance_id_valid(@instance_id)
-    @pointer <span class="o">=</span> <span class="t">Pointer</span>(<span class="t">Void</span>).null
-    raise <span class="t">Godot</span><span class="t">::</span><span class="t">DisposedObjectError</span>.new(<span class="s">&quot;Cannot access disposed Godot object&quot;</span>)
-  <span class="k">end</span>
-<span class="k">end</span></code></pre>
-<p>Instead of crashing the game, you get a clean, catchable Crystal exception with full stack trace!</p>
+          <p><strong>Zero-Syscall Automatic Dead-Pointer Armor</strong>: How Lapis validates monotonic 64-bit ObjectIDs across every ptrcall and scrubs dangling pointers invisibly.</p>
+<p>When a built-in C++ node or resource is freed externally by Godot or GDScript (<code>queue_free()</code>, scene unload, or <code>@[<a href="../../../Tool.html">Tool</a>]</code> rebuilds), raw C++ pointers become dangling. Lapis eliminates <code>ACCESS_VIOLATION (0xC0000005)</code> crashes automatically at the FFI boundary:</p>
+<ol>
+<li><strong>Single-Crossing Checked <code>ptrcall</code></strong>: Every generated instance <code>ptrcall</code> validates the wrapper's monotonic 64-bit <code>@instance_id</code> directly against Godot's <code>ObjectDB</code> (<code>gd_object_get_instance_from_id(id) == ptr</code>) in ~2ns with zero OS syscalls and zero pointer dereferences.</li>
+<li><strong>Automatic Pointer Scrubbing</strong>: On first access after an object is freed, Lapis scrubs <code>@pointer = Pointer(Void).null</code>, sets <code>@destroyed = true</code>, and short-circuits all subsequent calls in Crystal in <code>&lt; 1ns</code>.</li>
+<li><strong>Object Argument Scrubbing</strong>: Passing a freed <code><a href="../../../Godot/Object.html">Godot::Object</a></code> as an argument to any engine method, signal emission, <code><a href="../../../Godot/Variant.html">Variant</a></code>, or Inspector getter automatically marshals a safe <code>nullptr</code> via <code>#live_pointer</code>.</li>
+</ol>
+<table>
+  <thead>
+    <tr>
+      <th>Policy</th>
+      <th>Compile Flag / CLI</th>
+      <th>Behavior on Freed Object Access</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>Policy::Absorb</code> (Default)</td>
+      <td>Default build</td>
+      <td>Scrubs <code>@pointer</code> to null and safely returns the method's default/zero value (or Null-Object) without crashing or raising.</td>
+    </tr>
+    <tr>
+      <td><code>Policy::Warn</code></td>
+      <td><code>--warn-dead-pointers</code> (<code>-Dwarn_dead_pointers</code>)</td>
+      <td>Absorbs safely and logs a deduplicated warning per freed <code>instance_id</code> (with tombstone provenance when <code>--trace-dead-pointers</code> is active).</td>
+    </tr>
+    <tr>
+      <td><code>Policy::Raise</code></td>
+      <td><code>--strict-dead-pointers</code> (<code>-Dstrict_dead_pointers</code>)</td>
+      <td>Scrubs <code>@pointer</code> and immediately raises <code>Godot::DisposedObjectError</code>. Also available dynamically via <code>Godot::DeadPointerArmor.with_policy(:raise) { ... }</code>.</td>
+    </tr>
+  </tbody>
+</table>
         </div>
       
       <br/>
@@ -288,18 +314,31 @@ segmentation faults (<code>ACCESS_VIOLATION / 0xC0000005</code>) when nodes are 
       
         <div class="doc">
           
-          <p><strong>Defensive Coding Patterns</strong>: Checking #alive? when holding references to transient entities.</p>
-<pre><code class="language-crystal">node <span class="t">Tower</span> <span class="o">&lt;</span> <span class="t">Node2D</span> <span class="k">do</span>
-  @target : <span class="t">Enemy</span>? <span class="o">=</span> <span class="n">nil</span>
+          <p><strong>Idiomatic Boilerplate-Free Patterns</strong>: Using auto-nullifying properties, nil-returning ? engine getters, and LiveRegistry.</p>
+<p>You never need to write <code>!@pointer.null? &amp;&amp; alive?</code> around engine calls, signals, or cached child references:</p>
+<pre><code class="language-crystal">node <span class="t">Tower</span> <span class="o">&lt;</span> <span class="t">Node3D</span> <span class="k">do</span>
+  <span class="c"># Nilable Godot::Object? properties and getters automatically evict freed nodes to nil!</span>
+  property target : <span class="t">Enemy</span>? <span class="o">=</span> <span class="n">nil</span>
+
+  @@active_towers <span class="o">=</span> <span class="t">Godot</span><span class="t">::</span><span class="t">LiveRegistry</span>(<span class="t">Tower</span>).new
+
+  <span class="k">def</span> <span class="m">_enter_tree</span> : <span class="t">Void</span>
+    @@active_towers.register(<span class="k">self</span>)
+  <span class="k">end</span>
+
+  <span class="k">def</span> <span class="m">_exit_tree</span> : <span class="t">Void</span>
+    @@active_towers.unregister(<span class="k">self</span>)
+  <span class="k">end</span>
 
   <span class="k">def</span> <span class="m">_physics_process</span>(delta : <span class="t">Float64</span>) : <span class="t">Void</span>
-    <span class="c"># Check alive before firing:</span>
-    <span class="k">if</span> enemy <span class="o">=</span> @target
-      <span class="k">if</span> enemy.alive?
-        fire_at(enemy.global_position)
-      <span class="k">else</span>
-        @target <span class="o">=</span> <span class="n">nil</span> <span class="c"># Clear stale reference</span>
-      <span class="k">end</span>
+    <span class="c"># If `target` was freed mid-frame, `self.target` automatically clears `@target` and returns `nil`</span>
+    <span class="k">if</span> enemy <span class="o">=</span> target
+      look_at(enemy.global_position)
+    <span class="k">end</span>
+
+    <span class="c"># Nil-returning `?` getters replace manual `.pointer.null?` checks on engine returns</span>
+    <span class="k">if</span> mat <span class="o">=</span> mesh_view.material?.try(<span class="o">&amp;</span>.godot_as?(<span class="t">Godot</span><span class="t">::</span><span class="t">ShaderMaterial</span>))
+      mat.set_shader_parameter(<span class="s">&quot;charge&quot;</span>, <span class="n">1.0_f32</span>)
     <span class="k">end</span>
   <span class="k">end</span>
 <span class="k">end</span></code></pre>

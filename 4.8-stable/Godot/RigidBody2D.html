@@ -682,6 +682,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#get_physics_material_override%3F%3APhysicsMaterial%7CNil-instance-method" class="signature"><strong>#get_physics_material_override?</strong> : PhysicsMaterial | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/RigidBody2D.html#get_physics_material_override%3APhysicsMaterial-instance-method">#get_physics_material_override</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#get_velocity_at_local_position%28local_position%3AVector2%29%3AVector2-instance-method" class="signature"><strong>#get_velocity_at_local_position</strong>(local_position : Vector2) : Vector2</a>
         
       </li>
@@ -898,6 +905,13 @@
         <a href="#physics_material_override%3D%28val%29-instance-method" class="signature"><strong>#physics_material_override=</strong>(val)</a>
         
           <div class="summary"><p>Property <code><a href="../Godot/RigidBody2D.html#physics_material_override-instance-method">#physics_material_override</a></code> setter</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#physics_material_override%3F%3APhysicsMaterial%7CNil-instance-method" class="signature"><strong>#physics_material_override?</strong> : PhysicsMaterial | Nil</a>
+        
+          <div class="summary"><p>Nil-safe shorthand accessor for <code><a href="../Godot/RigidBody2D.html#get_physics_material_override%3F%3APhysicsMaterial%7CNil-instance-method">#get_physics_material_override?</a></code></p></div>
         
       </li>
     
@@ -1150,6 +1164,11 @@
     <a href="../Godot/PhysicsBody2D.html#move_and_collide%28motion%3AVector2%2Ctest_only%3ABool%3Dfalse%2Csafe_margin%3AFloat64%3D0.08%2Crecovery_as_collision%3ABool%3Dfalse%29%3AKinematicCollision2D-instance-method" class="tooltip">
       <span>move_and_collide(motion : Vector2, test_only : Bool = <span class="n">false</span>, safe_margin : Float64 = <span class="n">0.08</span>, recovery_as_collision : Bool = <span class="n">false</span>) : KinematicCollision2D</span>
     move_and_collide</a>, 
+    
+  
+    <a href="../Godot/PhysicsBody2D.html#move_and_collide%3F%28motion%3AVector2%2Ctest_only%3ABool%3Dfalse%2Csafe_margin%3AFloat64%3D0.08%2Crecovery_as_collision%3ABool%3Dfalse%29%3AKinematicCollision2D%7CNil-instance-method" class="tooltip">
+      <span>move_and_collide?(motion : Vector2, test_only : Bool = <span class="n">false</span>, safe_margin : Float64 = <span class="n">0.08</span>, recovery_as_collision : Bool = <span class="n">false</span>) : KinematicCollision2D | Nil</span>
+    move_and_collide?</a>, 
     
   
     <a href="../Godot/PhysicsBody2D.html#remove_collision_exception_with%28body%3ANode%7CNil%29%3AVoid-instance-method" class="tooltip">
@@ -1563,9 +1582,19 @@
     shape_owner_get_owner</a>, 
     
   
+    <a href="../Godot/CollisionObject2D.html#shape_owner_get_owner%3F%28owner_id%3AInt64%29%3AGodot%3A%3AObject%7CNil-instance-method" class="tooltip">
+      <span>shape_owner_get_owner?(owner_id : Int64) : Godot::Object | Nil</span>
+    shape_owner_get_owner?</a>, 
+    
+  
     <a href="../Godot/CollisionObject2D.html#shape_owner_get_shape%28owner_id%3AInt64%2Cshape_id%3AInt64%29%3AShape2D-instance-method" class="tooltip">
       <span>shape_owner_get_shape(owner_id : Int64, shape_id : Int64) : Shape2D</span>
     shape_owner_get_shape</a>, 
+    
+  
+    <a href="../Godot/CollisionObject2D.html#shape_owner_get_shape%3F%28owner_id%3AInt64%2Cshape_id%3AInt64%29%3AShape2D%7CNil-instance-method" class="tooltip">
+      <span>shape_owner_get_shape?(owner_id : Int64, shape_id : Int64) : Shape2D | Nil</span>
+    shape_owner_get_shape?</a>, 
     
   
     <a href="../Godot/CollisionObject2D.html#shape_owner_get_shape_count%28owner_id%3AInt64%29%3AInt64-instance-method" class="tooltip">
@@ -2095,6 +2124,11 @@
     bind_visibility_changed</a>, 
     
   
+    <a href="../Godot/CanvasItem.html#canvas_layer_node%3F%3ACanvasLayer%7CNil-instance-method" class="tooltip">
+      <span>canvas_layer_node? : CanvasLayer | Nil</span>
+    canvas_layer_node?</a>, 
+    
+  
     <a href="../Godot/CanvasItem.html#clip_children-instance-method" class="tooltip">
       <span>clip_children</span>
     clip_children</a>, 
@@ -2305,6 +2339,11 @@
     get_canvas_layer_node</a>, 
     
   
+    <a href="../Godot/CanvasItem.html#get_canvas_layer_node%3F%3ACanvasLayer%7CNil-instance-method" class="tooltip">
+      <span>get_canvas_layer_node? : CanvasLayer | Nil</span>
+    get_canvas_layer_node?</a>, 
+    
+  
     <a href="../Godot/CanvasItem.html#get_canvas_transform%3ATransform2D-instance-method" class="tooltip">
       <span>get_canvas_transform : Transform2D</span>
     get_canvas_transform</a>, 
@@ -2348,6 +2387,11 @@
     <a href="../Godot/CanvasItem.html#get_material%3AMaterial-instance-method" class="tooltip">
       <span>get_material : Material</span>
     get_material</a>, 
+    
+  
+    <a href="../Godot/CanvasItem.html#get_material%3F%3AMaterial%7CNil-instance-method" class="tooltip">
+      <span>get_material? : Material | Nil</span>
+    get_material?</a>, 
     
   
     <a href="../Godot/CanvasItem.html#get_modulate%3AColor-instance-method" class="tooltip">
@@ -2423,6 +2467,11 @@
     <a href="../Godot/CanvasItem.html#get_world_2d%3AWorld2D-instance-method" class="tooltip">
       <span>get_world_2d : World2D</span>
     get_world_2d</a>, 
+    
+  
+    <a href="../Godot/CanvasItem.html#get_world_2d%3F%3AWorld2D%7CNil-instance-method" class="tooltip">
+      <span>get_world_2d? : World2D | Nil</span>
+    get_world_2d?</a>, 
     
   
     <a href="../Godot/CanvasItem.html#get_z_index%3AInt64-instance-method" class="tooltip">
@@ -2580,6 +2629,11 @@
     make_input_local</a>, 
     
   
+    <a href="../Godot/CanvasItem.html#make_input_local%3F%28event%3AInputEvent%7CNil%29%3AInputEvent%7CNil-instance-method" class="tooltip">
+      <span>make_input_local?(event : InputEvent | Nil) : InputEvent | Nil</span>
+    make_input_local?</a>, 
+    
+  
     <a href="../Godot/CanvasItem.html#material-instance-method" class="tooltip">
       <span>material</span>
     material</a>, 
@@ -2588,6 +2642,11 @@
     <a href="../Godot/CanvasItem.html#material%3D%28val%29-instance-method" class="tooltip">
       <span>material=(val)</span>
     material=</a>, 
+    
+  
+    <a href="../Godot/CanvasItem.html#material%3F%3AMaterial%7CNil-instance-method" class="tooltip">
+      <span>material? : Material | Nil</span>
+    material?</a>, 
     
   
     <a href="../Godot/CanvasItem.html#modulate-instance-method" class="tooltip">
@@ -2873,6 +2932,11 @@
     <a href="../Godot/CanvasItem.html#visible_in_tree%3F%3ABool-instance-method" class="tooltip">
       <span>visible_in_tree? : Bool</span>
     visible_in_tree?</a>, 
+    
+  
+    <a href="../Godot/CanvasItem.html#world_2d%3F%3AWorld2D%7CNil-instance-method" class="tooltip">
+      <span>world_2d? : World2D | Nil</span>
+    world_2d?</a>, 
     
   
     <a href="../Godot/CanvasItem.html#y_sort_enabled-instance-method" class="tooltip">
@@ -3256,6 +3320,11 @@
     create_tween</a>, 
     
   
+    <a href="../Godot/Node.html#create_tween%3F%3ATween%7CNil-instance-method" class="tooltip">
+      <span>create_tween? : Tween | Nil</span>
+    create_tween?</a>, 
+    
+  
     <a href="../Godot/Node.html#current_scene_as%28type%3AT.class%29%3AT%7CNilforallT-instance-method" class="tooltip">
       <span>current_scene_as(type : <span class="t">T</span>.<span class="k">class</span>) : T | Nil forall T</span>
     current_scene_as</a>, 
@@ -3304,6 +3373,11 @@
     <a href="../Godot/Node.html#duplicate%28flags%3AInt64%3D15_i64%29%3ANode-instance-method" class="tooltip">
       <span>duplicate(flags : Int64 = <span class="n">15_i64</span>) : Node</span>
     duplicate</a>, 
+    
+  
+    <a href="../Godot/Node.html#duplicate%3F%28flags%3AInt64%3D15_i64%29%3ANode%7CNil-instance-method" class="tooltip">
+      <span>duplicate?(flags : Int64 = <span class="n">15_i64</span>) : Node | Nil</span>
+    duplicate?</a>, 
     
   
     <a href="../Godot/Node.html#each_child%28include_internal%3ABool%3Dfalse%2C%26block%3ANode-%3EVoid%29%3AVoid-instance-method" class="tooltip">
@@ -3501,6 +3575,11 @@
     find_parent</a>, 
     
   
+    <a href="../Godot/Node.html#find_parent%3F%28pattern%3AString%29%3ANode%7CNil-instance-method" class="tooltip">
+      <span>find_parent?(pattern : String) : Node | Nil</span>
+    find_parent?</a>, 
+    
+  
     <a href="../Godot/Node.html#first_child%3F%28type%3AT.class%29%3AT%7CNilforallT-instance-method" class="tooltip">
       <span>first_child?(type : <span class="t">T</span>.<span class="k">class</span>) : T | Nil forall T<br/>first_child? : Node | Nil</span>
     first_child?</a>, 
@@ -3586,9 +3665,19 @@
     get_last_exclusive_window</a>, 
     
   
+    <a href="../Godot/Node.html#get_last_exclusive_window%3F%3AWindow%7CNil-instance-method" class="tooltip">
+      <span>get_last_exclusive_window? : Window | Nil</span>
+    get_last_exclusive_window?</a>, 
+    
+  
     <a href="../Godot/Node.html#get_multiplayer%3AMultiplayerAPI-instance-method" class="tooltip">
       <span>get_multiplayer : MultiplayerAPI</span>
     get_multiplayer</a>, 
+    
+  
+    <a href="../Godot/Node.html#get_multiplayer%3F%3AMultiplayerAPI%7CNil-instance-method" class="tooltip">
+      <span>get_multiplayer? : MultiplayerAPI | Nil</span>
+    get_multiplayer?</a>, 
     
   
     <a href="../Godot/Node.html#get_multiplayer_authority%3AInt64-instance-method" class="tooltip">
@@ -3631,6 +3720,11 @@
     get_node_or_null</a>, 
     
   
+    <a href="../Godot/Node.html#get_node_or_null%3F%28path%3ANodePath%7CString%29%3ANode%7CNil-instance-method" class="tooltip">
+      <span>get_node_or_null?(path : NodePath | String) : Node | Nil</span>
+    get_node_or_null?</a>, 
+    
+  
     <a href="../Godot/Node.html#get_node_rpc_config%3APointer%28Void%29-instance-method" class="tooltip">
       <span>get_node_rpc_config : Pointer(Void)</span>
     get_node_rpc_config</a>, 
@@ -3649,6 +3743,11 @@
     <a href="../Godot/Node.html#get_owner%3ANode-instance-method" class="tooltip">
       <span>get_owner : Node</span>
     get_owner</a>, 
+    
+  
+    <a href="../Godot/Node.html#get_owner%3F%3ANode%7CNil-instance-method" class="tooltip">
+      <span>get_owner? : Node | Nil</span>
+    get_owner?</a>, 
     
   
     <a href="../Godot/Node.html#get_parent%3ANode-instance-method" class="tooltip">
@@ -3774,6 +3873,11 @@
     <a href="../Godot/Node.html#get_window%3AWindow-instance-method" class="tooltip">
       <span>get_window : Window</span>
     get_window</a>, 
+    
+  
+    <a href="../Godot/Node.html#get_window%3F%3AWindow%7CNil-instance-method" class="tooltip">
+      <span>get_window? : Window | Nil</span>
+    get_window?</a>, 
     
   
     <a href="../Godot/Node.html#greater_than%3F%28node%3ANode%7CNil%29%3ABool-instance-method" class="tooltip">
@@ -4026,6 +4130,11 @@
     last_child?</a>, 
     
   
+    <a href="../Godot/Node.html#last_exclusive_window%3F%3AWindow%7CNil-instance-method" class="tooltip">
+      <span>last_exclusive_window? : Window | Nil</span>
+    last_exclusive_window?</a>, 
+    
+  
     <a href="../Godot/Node.html#local_groups%3ASet%28String%29-instance-method" class="tooltip">
       <span>local_groups : Set(String)</span>
     local_groups</a>, 
@@ -4039,6 +4148,11 @@
     <a href="../Godot/Node.html#multiplayer-instance-method" class="tooltip">
       <span>multiplayer</span>
     multiplayer</a>, 
+    
+  
+    <a href="../Godot/Node.html#multiplayer%3F%3AMultiplayerAPI%7CNil-instance-method" class="tooltip">
+      <span>multiplayer? : MultiplayerAPI | Nil</span>
+    multiplayer?</a>, 
     
   
     <a href="../Godot/Node.html#multiplayer_authority%3F%3ABool-instance-method" class="tooltip">
@@ -4099,6 +4213,16 @@
     <a href="../Godot/Node.html#owner%3D%28o%3ANode%7CNil%29-instance-method" class="tooltip">
       <span>owner=(o : Node | Nil)</span>
     owner=</a>, 
+    
+  
+    <a href="../Godot/Node.html#owner%3F%3ANode%7CNil-instance-method" class="tooltip">
+      <span>owner? : Node | Nil</span>
+    owner?</a>, 
+    
+  
+    <a href="../Godot/Node.html#parent%3F%3ANode%7CNil-instance-method" class="tooltip">
+      <span>parent? : Node | Nil</span>
+    parent?</a>, 
     
   
     <a href="../Godot/Node.html#part_of_edited_scene%3F%3ABool-instance-method" class="tooltip">
@@ -4581,6 +4705,11 @@
     topmost_parent</a>, 
     
   
+    <a href="../Godot/Node.html#tree%3F%3ASceneTree%7CNil-instance-method" class="tooltip">
+      <span>tree? : SceneTree | Nil</span>
+    tree?</a>, 
+    
+  
     <a href="../Godot/Node.html#tree_entered%3AGodot%3A%3ATypedSignal%28%29-instance-method" class="tooltip">
       <span>tree_entered : Godot::TypedSignal()</span>
     tree_entered</a>, 
@@ -4731,6 +4860,16 @@
     update_configuration_warnings</a>, 
     
   
+    <a href="../Godot/Node.html#viewport%3F%3AViewport%7CNil-instance-method" class="tooltip">
+      <span>viewport? : Viewport | Nil</span>
+    viewport?</a>, 
+    
+  
+    <a href="../Godot/Node.html#window%3F%3AWindow%7CNil-instance-method" class="tooltip">
+      <span>window? : Window | Nil</span>
+    window?</a>, 
+    
+  
     <a href="../Godot/Node.html#with_context%28%26%29-instance-method" class="tooltip">
       <span>with_context(&)</span>
     with_context</a>
@@ -4876,6 +5015,21 @@
     _mark_destroyed_by_engine!</a>, 
     
   
+    <a href="../Godot/Object.html#_mark_null_engine_return%21%3Aself-instance-method" class="tooltip">
+      <span>_mark_null_engine_return! : <span class="k">self</span></span>
+    _mark_null_engine_return!</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_engine_return%3F%3ABool-instance-method" class="tooltip">
+      <span>_null_engine_return? : Bool</span>
+    _null_engine_return?</a>, 
+    
+  
+    <a href="../Godot/Object.html#_on_dead_engine_access%21%28operation%3AString%3D%22%22%29%3AVoid-instance-method" class="tooltip">
+      <span>_on_dead_engine_access!(operation : String = <span class="s">&quot;&quot;</span>) : Void</span>
+    _on_dead_engine_access!</a>, 
+    
+  
     <a href="../Godot/Object.html#_physics_process%28delta%3AFloat64%29%3AVoid-instance-method" class="tooltip">
       <span>_physics_process(delta : Float64) : Void</span>
     _physics_process</a>, 
@@ -4889,6 +5043,11 @@
     <a href="../Godot/Object.html#_ready%3AVoid-instance-method" class="tooltip">
       <span>_ready : Void</span>
     _ready</a>, 
+    
+  
+    <a href="../Godot/Object.html#_scrub_dead_pointer%21%28unregister_bridge%3ABool%3Dtrue%29%3AVoid-instance-method" class="tooltip">
+      <span>_scrub_dead_pointer!(unregister_bridge : Bool = <span class="n">true</span>) : Void</span>
+    _scrub_dead_pointer!</a>, 
     
   
     <a href="../Godot/Object.html#~%3Aself-instance-method" class="tooltip">
@@ -5149,6 +5308,11 @@
     <a href="../Godot/Object.html#engine_backed%3F%3ABool-instance-method" class="tooltip">
       <span>engine_backed? : Bool</span>
     engine_backed?</a>, 
+    
+  
+    <a href="../Godot/Object.html#ensure_operation_allowed%21%28operation%3AString%3D%22%22%29%3ABool-instance-method" class="tooltip">
+      <span>ensure_operation_allowed!(operation : String = <span class="s">&quot;&quot;</span>) : Bool</span>
+    ensure_operation_allowed!</a>, 
     
   
     <a href="../Godot/Object.html#explicitly_freed%3F%3ABool-instance-method" class="tooltip">
@@ -5456,6 +5620,11 @@
     live_instance</a>, 
     
   
+    <a href="../Godot/Object.html#live_pointer%28operation%3AString%3D%22%22%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>live_pointer(operation : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</span>
+    live_pointer</a>, 
+    
+  
     <a href="../Godot/Object.html#not_null%3F%3ABool-instance-method" class="tooltip">
       <span>not_null? : Bool</span>
     not_null?</a>, 
@@ -5484,6 +5653,11 @@
     <a href="../Godot/Object.html#pointer%3D%28val%3APointer%28Void%29%29-instance-method" class="tooltip">
       <span>pointer=(val : Pointer(Void))</span>
     pointer=</a>, 
+    
+  
+    <a href="../Godot/Object.html#presence%3Aself%7CNil-instance-method" class="tooltip">
+      <span>presence : <span class="k">self</span> | Nil</span>
+    presence</a>, 
     
   
     <a href="../Godot/Object.html#print%28%2Aargs%29-instance-method" class="tooltip">
@@ -5706,6 +5880,11 @@
     <a href="../Godot/Object.html#_godot_new_detached%3Aself-class-method" class="tooltip">
       <span>_godot_new_detached : <span class="k">self</span></span>
     _godot_new_detached</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_return%3Aself-class-method" class="tooltip">
+      <span>_null_return : <span class="k">self</span></span>
+    _null_return</a>, 
     
   
     <a href="../Godot/Object.html#_wrap_ptrcall_return%28ptr%3APointer%28Void%29%29%3Aself-class-method" class="tooltip">
@@ -7331,6 +7510,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="get_physics_material_override?:PhysicsMaterial|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_physics_material_override?</strong> : <a href="../Godot/PhysicsMaterial.html">PhysicsMaterial</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_physics_material_override%3F%3APhysicsMaterial%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/RigidBody2D.html#get_physics_material_override%3APhysicsMaterial-instance-method">#get_physics_material_override</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="get_velocity_at_local_position(local_position:Vector2):Vector2-instance-method">
       <div class="signature">
         
@@ -7924,6 +8122,25 @@
         <div class="doc">
           
           <p>Property <code><a href="../Godot/RigidBody2D.html#physics_material_override-instance-method">#physics_material_override</a></code> setter</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="physics_material_override?:PhysicsMaterial|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>physics_material_override?</strong> : <a href="../Godot/PhysicsMaterial.html">PhysicsMaterial</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#physics_material_override%3F%3APhysicsMaterial%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe shorthand accessor for <code><a href="../Godot/RigidBody2D.html#get_physics_material_override%3F%3APhysicsMaterial%7CNil-instance-method">#get_physics_material_override?</a></code></p>
         </div>
       
       <br/>

@@ -322,8 +322,8 @@
     </tr>
     <tr>
       <td><code>B_DEAD_POINTER_PROTECTION</code></td>
-      <td><strong>Dead-Pointer Protection & Access Violation Defense</strong></td>
-      <td>Defensive inspection (#alive?, #destroyed?, #check_alive!) and DisposedObjectError.</td>
+      <td><strong>Automatic Dead-Pointer Armor & Null-Wrapper Safety</strong></td>
+      <td>Zero-syscall 64-bit ObjectID dead-pointer armor, DeadPointerArmor policies, ? engine getters, auto-nullifying properties, and LiveRegistry.</td>
     </tr>
     <tr>
       <td><code>C_BOEHM_GC_VS_REFCOUNTING</code></td>
@@ -957,7 +957,7 @@ make docs        # Build offline HTML documentation site in docs/</code></pre>
 </a>5. Memory safety and engine internals (<code><a href="../Lapis/Docs/E_MEMORY_SAFETY_AND_ENGINE_INTERNALS.html">E_MEMORY_SAFETY_AND_ENGINE_INTERNALS</a></code>)</h5>
 <ul>
 <li><code><a href="../Lapis/Docs/E_MEMORY_SAFETY_AND_ENGINE_INTERNALS/A_OBJECTDB_AND_MONOTONIC_IDS.html">E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::A_OBJECTDB_AND_MONOTONIC_IDS</a></code>: **Godot ObjectDB &amp; Monotonic Instance IDs** &amp;mdash; Mapping native C++ heap pointers to 64-bit monotonic instance IDs to prevent pointer reuse.</li>
-<li><code><a href="../Lapis/Docs/E_MEMORY_SAFETY_AND_ENGINE_INTERNALS/B_DEAD_POINTER_PROTECTION.html">E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::B_DEAD_POINTER_PROTECTION</a></code>: **Dead-Pointer Protection &amp; Access Violation Defense** &amp;mdash; Defensive inspection (#alive?, #destroyed?, #check_alive!) and DisposedObjectError.</li>
+<li><code><a href="../Lapis/Docs/E_MEMORY_SAFETY_AND_ENGINE_INTERNALS/B_DEAD_POINTER_PROTECTION.html">E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::B_DEAD_POINTER_PROTECTION</a></code>: **Automatic Dead-Pointer Armor &amp; Null-Wrapper Safety** &amp;mdash; Zero-syscall 64-bit ObjectID dead-pointer armor, DeadPointerArmor policies, ? engine getters, auto-nullifying properties, and LiveRegistry.</li>
 <li><code><a href="../Lapis/Docs/E_MEMORY_SAFETY_AND_ENGINE_INTERNALS/C_BOEHM_GC_VS_REFCOUNTING.html">E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::C_BOEHM_GC_VS_REFCOUNTING</a></code>: <strong>Boehm GC vs Godot Reference Counting</strong> — Bridging Crystal's garbage collector and Godot's atomic reference counter.</li>
 </ul>
 <h5><a id="6.-scripting-and-interoperability-f-scripting-and-interoperability" class="anchor" href="#6.-scripting-and-interoperability-f-scripting-and-interoperability">
@@ -1107,7 +1107,7 @@ make docs        # Build offline HTML documentation site in docs/</code></pre>
 </a><code><a href="../Lapis/Docs/E_MEMORY_SAFETY_AND_ENGINE_INTERNALS.html">E_MEMORY_SAFETY_AND_ENGINE_INTERNALS</a></code></h5>
 <ul>
 <li><code><a href="../Lapis/Docs/E_MEMORY_SAFETY_AND_ENGINE_INTERNALS/A_OBJECTDB_AND_MONOTONIC_IDS.html">E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::A_OBJECTDB_AND_MONOTONIC_IDS</a></code>: **Godot ObjectDB &amp; Monotonic Instance IDs** &amp;mdash; Mapping native C++ heap pointers to 64-bit monotonic instance IDs to prevent pointer reuse.</li>
-<li><code><a href="../Lapis/Docs/E_MEMORY_SAFETY_AND_ENGINE_INTERNALS/B_DEAD_POINTER_PROTECTION.html">E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::B_DEAD_POINTER_PROTECTION</a></code>: **Dead-Pointer Protection &amp; Access Violation Defense** &amp;mdash; Defensive inspection (#alive?, #destroyed?, #check_alive!) and DisposedObjectError.</li>
+<li><code><a href="../Lapis/Docs/E_MEMORY_SAFETY_AND_ENGINE_INTERNALS/B_DEAD_POINTER_PROTECTION.html">E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::B_DEAD_POINTER_PROTECTION</a></code>: **Automatic Dead-Pointer Armor &amp; Null-Wrapper Safety** &amp;mdash; Zero-syscall 64-bit ObjectID dead-pointer armor, DeadPointerArmor policies, ? engine getters, auto-nullifying properties, and LiveRegistry.</li>
 <li><code><a href="../Lapis/Docs/E_MEMORY_SAFETY_AND_ENGINE_INTERNALS/C_BOEHM_GC_VS_REFCOUNTING.html">E_MEMORY_SAFETY_AND_ENGINE_INTERNALS::C_BOEHM_GC_VS_REFCOUNTING</a></code>: <strong>Boehm GC vs Godot Reference Counting</strong> — Bridging Crystal's garbage collector and Godot's atomic reference counter.</li>
 </ul>
 <h5><a id="f-scripting-and-interoperability" class="anchor" href="#f-scripting-and-interoperability">

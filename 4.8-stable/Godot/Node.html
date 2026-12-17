@@ -1335,6 +1335,13 @@ Node Idiomatic &amp; Generic Extensions</h1>
       </li>
     
       <li class="entry-summary">
+        <a href="#create_tween%3F%3ATween%7CNil-instance-method" class="signature"><strong>#create_tween?</strong> : Tween | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/Node.html#create_tween%3ATween-instance-method">#create_tween</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#current_scene_as%28type%3AT.class%29%3AT%7CNilforallT-instance-method" class="signature"><strong>#current_scene_as</strong>(type : <span class="t">T</span>.<span class="k">class</span>) : T | Nil forall T</a>
         
           <div class="summary"><p>Returns the current running scene cast to wrapper type T</p></div>
@@ -1410,9 +1417,16 @@ Node Idiomatic &amp; Generic Extensions</h1>
       </li>
     
       <li class="entry-summary">
+        <a href="#duplicate%3F%28flags%3AInt64%3D15_i64%29%3ANode%7CNil-instance-method" class="signature"><strong>#duplicate?</strong>(flags : Int64 = <span class="n">15_i64</span>) : Node | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/Node.html#duplicate%28flags%3AInt64%3D15_i64%29%3ANode-instance-method">#duplicate</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#each_child%28include_internal%3ABool%3Dfalse%2C%26block%3ANode-%3EVoid%29%3AVoid-instance-method" class="signature"><strong>#each_child</strong>(include_internal : Bool = <span class="n">false</span>, &block : Node -> Void) : Void</a>
         
-          <div class="summary"><p>Yields each child node without allocating an intermediate array.</p></div>
+          <div class="summary"><p>Yields each active child node without allocating an intermediate array.</p></div>
         
       </li>
     
@@ -1681,6 +1695,13 @@ Node Idiomatic &amp; Generic Extensions</h1>
       </li>
     
       <li class="entry-summary">
+        <a href="#find_parent%3F%28pattern%3AString%29%3ANode%7CNil-instance-method" class="signature"><strong>#find_parent?</strong>(pattern : String) : Node | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/Node.html#find_parent%28pattern%3AString%29%3ANode-instance-method">#find_parent</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#first_child%3F%28type%3AT.class%29%3AT%7CNilforallT-instance-method" class="signature"><strong>#first_child?</strong>(type : <span class="t">T</span>.<span class="k">class</span>) : T | Nil forall T</a>
         
           <div class="summary"><p>Returns the first child node cast to type T, or nil if none found.</p></div>
@@ -1775,7 +1796,7 @@ Node Idiomatic &amp; Generic Extensions</h1>
       <li class="entry-summary">
         <a href="#get_child%3F%28idx%3AInt%2Cinclude_internal%3ABool%3Dfalse%29%3ANode%7CNil-instance-method" class="signature"><strong>#get_child?</strong>(idx : Int, include_internal : Bool = <span class="n">false</span>) : Node | Nil</a>
         
-          <div class="summary"><p>Retrieves child at specified index, or nil if not found</p></div>
+          <div class="summary"><p>Retrieves child at specified index, or nil if not found or freed</p></div>
         
       </li>
     
@@ -1796,14 +1817,14 @@ Node Idiomatic &amp; Generic Extensions</h1>
       <li class="entry-summary">
         <a href="#get_children%28include_internal%3ABool%3Dfalse%29%3AArray%28Node%29-instance-method" class="signature"><strong>#get_children</strong>(include_internal : Bool = <span class="n">false</span>) : Array(Node)</a>
         
-          <div class="summary"><p>Returns an Array containing all child nodes belonging to this node.</p></div>
+          <div class="summary"><p>Returns an Array containing all active child nodes belonging to this node.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#get_children_as%28type%3AT.class%2Cinclude_internal%3ABool%3Dfalse%29%3AArray%28T%29forallT-instance-method" class="signature"><strong>#get_children_as</strong>(type : <span class="t">T</span>.<span class="k">class</span>, include_internal : Bool = <span class="n">false</span>) : Array(T) forall T</a>
         
-          <div class="summary"><p>Returns all children of this node matching or cast to type T.</p></div>
+          <div class="summary"><p>Returns all active children of this node matching or cast to type T.</p></div>
         
       </li>
     
@@ -1828,7 +1849,21 @@ Node Idiomatic &amp; Generic Extensions</h1>
       </li>
     
       <li class="entry-summary">
+        <a href="#get_last_exclusive_window%3F%3AWindow%7CNil-instance-method" class="signature"><strong>#get_last_exclusive_window?</strong> : Window | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/Node.html#get_last_exclusive_window%3AWindow-instance-method">#get_last_exclusive_window</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#get_multiplayer%3AMultiplayerAPI-instance-method" class="signature"><strong>#get_multiplayer</strong> : MultiplayerAPI</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_multiplayer%3F%3AMultiplayerAPI%7CNil-instance-method" class="signature"><strong>#get_multiplayer?</strong> : MultiplayerAPI | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/Node.html#get_multiplayer%3AMultiplayerAPI-instance-method">#get_multiplayer</a></code> (returns <code>nil</code> when null or freed)</p></div>
         
       </li>
     
@@ -1912,6 +1947,13 @@ Node Idiomatic &amp; Generic Extensions</h1>
       </li>
     
       <li class="entry-summary">
+        <a href="#get_node_or_null%3F%28path%3ANodePath%7CString%29%3ANode%7CNil-instance-method" class="signature"><strong>#get_node_or_null?</strong>(path : NodePath | String) : Node | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/Node.html#get_node_or_null%28path%3AString%29%3ANode%7CNil-instance-method">#get_node_or_null</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#get_node_rpc_config%3APointer%28Void%29-instance-method" class="signature"><strong>#get_node_rpc_config</strong> : Pointer(Void)</a>
         
       </li>
@@ -1943,6 +1985,13 @@ Node Idiomatic &amp; Generic Extensions</h1>
       </li>
     
       <li class="entry-summary">
+        <a href="#get_owner%3F%3ANode%7CNil-instance-method" class="signature"><strong>#get_owner?</strong> : Node | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/Node.html#get_owner%3ANode-instance-method">#get_owner</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#get_parent%3ANode-instance-method" class="signature"><strong>#get_parent</strong> : Node</a>
         
           <div class="summary"><p>Returns the parent Node.</p></div>
@@ -1952,7 +2001,7 @@ Node Idiomatic &amp; Generic Extensions</h1>
       <li class="entry-summary">
         <a href="#get_parent%3F%3ANode%7CNil-instance-method" class="signature"><strong>#get_parent?</strong> : Node | Nil</a>
         
-          <div class="summary"><p>Returns the parent Node, or nil if orphan</p></div>
+          <div class="summary"><p>Returns the parent Node, or nil if orphan, detached, or freed</p></div>
         
       </li>
     
@@ -2043,7 +2092,7 @@ Node Idiomatic &amp; Generic Extensions</h1>
       <li class="entry-summary">
         <a href="#get_tree%3F%3ASceneTree%7CNil-instance-method" class="signature"><strong>#get_tree?</strong> : SceneTree | Nil</a>
         
-          <div class="summary"><p>Returns the SceneTree containing this node, or nil if not inside the tree</p></div>
+          <div class="summary"><p>Returns the SceneTree containing this node, or nil if orphan, detached, or freed (checks <code><a href="../Godot/Node.html#is_inside_tree%3ABool-instance-method">#is_inside_tree</a></code> first to avoid Godot C++ <code>ERR_FAIL_NULL_V(data.tree)</code> error spam).</p></div>
         
       </li>
     
@@ -2072,12 +2121,19 @@ Node Idiomatic &amp; Generic Extensions</h1>
       <li class="entry-summary">
         <a href="#get_viewport%3F%3AViewport%7CNil-instance-method" class="signature"><strong>#get_viewport?</strong> : Viewport | Nil</a>
         
-          <div class="summary"><p>Returns the viewport this node is attached to, or nil if detached/orphan</p></div>
+          <div class="summary"><p>Returns the viewport this node is attached to, or nil if detached, orphan, or freed</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#get_window%3AWindow-instance-method" class="signature"><strong>#get_window</strong> : Window</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_window%3F%3AWindow%7CNil-instance-method" class="signature"><strong>#get_window?</strong> : Window | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/Node.html#get_window%3AWindow-instance-method">#get_window</a></code> (returns <code>nil</code> when null or freed)</p></div>
         
       </li>
     
@@ -2421,6 +2477,13 @@ Node Idiomatic &amp; Generic Extensions</h1>
       </li>
     
       <li class="entry-summary">
+        <a href="#last_exclusive_window%3F%3AWindow%7CNil-instance-method" class="signature"><strong>#last_exclusive_window?</strong> : Window | Nil</a>
+        
+          <div class="summary"><p>Nil-safe shorthand accessor for <code><a href="../Godot/Node.html#get_last_exclusive_window%3F%3AWindow%7CNil-instance-method">#get_last_exclusive_window?</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#local_groups%3ASet%28String%29-instance-method" class="signature"><strong>#local_groups</strong> : Set(String)</a>
         
       </li>
@@ -2441,6 +2504,13 @@ Node Idiomatic &amp; Generic Extensions</h1>
         <a href="#multiplayer-instance-method" class="signature"><strong>#multiplayer</strong></a>
         
           <div class="summary"><p>Property <code><a href="../Godot/Node.html#multiplayer-instance-method">#multiplayer</a></code> getter</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#multiplayer%3F%3AMultiplayerAPI%7CNil-instance-method" class="signature"><strong>#multiplayer?</strong> : MultiplayerAPI | Nil</a>
+        
+          <div class="summary"><p>Nil-safe shorthand accessor for <code><a href="../Godot/Node.html#get_multiplayer%3F%3AMultiplayerAPI%7CNil-instance-method">#get_multiplayer?</a></code></p></div>
         
       </li>
     
@@ -2531,6 +2601,20 @@ Node Idiomatic &amp; Generic Extensions</h1>
         <a href="#owner%3D%28o%3ANode%7CNil%29-instance-method" class="signature"><strong>#owner=</strong>(o : Node | Nil)</a>
         
           <div class="summary"><p>Sets the scene owner node for serialization packing.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#owner%3F%3ANode%7CNil-instance-method" class="signature"><strong>#owner?</strong> : Node | Nil</a>
+        
+          <div class="summary"><p>Nil-safe shorthand accessor for <code><a href="../Godot/Node.html#get_owner%3F%3ANode%7CNil-instance-method">#get_owner?</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#parent%3F%3ANode%7CNil-instance-method" class="signature"><strong>#parent?</strong> : Node | Nil</a>
+        
+          <div class="summary"><p>Shorthand alias for <code><a href="../Godot/Node.html#get_parent%3F%3ANode%7CNil-instance-method">#get_parent?</a></code></p></div>
         
       </li>
     
@@ -3159,6 +3243,13 @@ Node Idiomatic &amp; Generic Extensions</h1>
       </li>
     
       <li class="entry-summary">
+        <a href="#tree%3F%3ASceneTree%7CNil-instance-method" class="signature"><strong>#tree?</strong> : SceneTree | Nil</a>
+        
+          <div class="summary"><p>Shorthand alias for <code><a href="../Godot/Node.html#get_tree%3F%3ASceneTree%7CNil-instance-method">#get_tree?</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#tree_entered%3AGodot%3A%3ATypedSignal%28%29-instance-method" class="signature"><strong>#tree_entered</strong> : Godot::TypedSignal()</a>
         
       </li>
@@ -3382,6 +3473,20 @@ Node Idiomatic &amp; Generic Extensions</h1>
       </li>
     
       <li class="entry-summary">
+        <a href="#viewport%3F%3AViewport%7CNil-instance-method" class="signature"><strong>#viewport?</strong> : Viewport | Nil</a>
+        
+          <div class="summary"><p>Shorthand alias for <code><a href="../Godot/Node.html#get_viewport%3F%3AViewport%7CNil-instance-method">#get_viewport?</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#window%3F%3AWindow%7CNil-instance-method" class="signature"><strong>#window?</strong> : Window | Nil</a>
+        
+          <div class="summary"><p>Nil-safe shorthand accessor for <code><a href="../Godot/Node.html#get_window%3F%3AWindow%7CNil-instance-method">#get_window?</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#with_context%28%26%29-instance-method" class="signature"><strong>#with_context</strong>(&)</a>
         
           <div class="summary"><p>Executes block with this node as the active NodeContext</p></div>
@@ -3474,6 +3579,21 @@ Node Idiomatic &amp; Generic Extensions</h1>
     _mark_destroyed_by_engine!</a>, 
     
   
+    <a href="../Godot/Object.html#_mark_null_engine_return%21%3Aself-instance-method" class="tooltip">
+      <span>_mark_null_engine_return! : <span class="k">self</span></span>
+    _mark_null_engine_return!</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_engine_return%3F%3ABool-instance-method" class="tooltip">
+      <span>_null_engine_return? : Bool</span>
+    _null_engine_return?</a>, 
+    
+  
+    <a href="../Godot/Object.html#_on_dead_engine_access%21%28operation%3AString%3D%22%22%29%3AVoid-instance-method" class="tooltip">
+      <span>_on_dead_engine_access!(operation : String = <span class="s">&quot;&quot;</span>) : Void</span>
+    _on_dead_engine_access!</a>, 
+    
+  
     <a href="../Godot/Object.html#_physics_process%28delta%3AFloat64%29%3AVoid-instance-method" class="tooltip">
       <span>_physics_process(delta : Float64) : Void</span>
     _physics_process</a>, 
@@ -3487,6 +3607,11 @@ Node Idiomatic &amp; Generic Extensions</h1>
     <a href="../Godot/Object.html#_ready%3AVoid-instance-method" class="tooltip">
       <span>_ready : Void</span>
     _ready</a>, 
+    
+  
+    <a href="../Godot/Object.html#_scrub_dead_pointer%21%28unregister_bridge%3ABool%3Dtrue%29%3AVoid-instance-method" class="tooltip">
+      <span>_scrub_dead_pointer!(unregister_bridge : Bool = <span class="n">true</span>) : Void</span>
+    _scrub_dead_pointer!</a>, 
     
   
     <a href="../Godot/Object.html#~%3Aself-instance-method" class="tooltip">
@@ -3747,6 +3872,11 @@ Node Idiomatic &amp; Generic Extensions</h1>
     <a href="../Godot/Object.html#engine_backed%3F%3ABool-instance-method" class="tooltip">
       <span>engine_backed? : Bool</span>
     engine_backed?</a>, 
+    
+  
+    <a href="../Godot/Object.html#ensure_operation_allowed%21%28operation%3AString%3D%22%22%29%3ABool-instance-method" class="tooltip">
+      <span>ensure_operation_allowed!(operation : String = <span class="s">&quot;&quot;</span>) : Bool</span>
+    ensure_operation_allowed!</a>, 
     
   
     <a href="../Godot/Object.html#explicitly_freed%3F%3ABool-instance-method" class="tooltip">
@@ -4054,6 +4184,11 @@ Node Idiomatic &amp; Generic Extensions</h1>
     live_instance</a>, 
     
   
+    <a href="../Godot/Object.html#live_pointer%28operation%3AString%3D%22%22%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>live_pointer(operation : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</span>
+    live_pointer</a>, 
+    
+  
     <a href="../Godot/Object.html#not_null%3F%3ABool-instance-method" class="tooltip">
       <span>not_null? : Bool</span>
     not_null?</a>, 
@@ -4082,6 +4217,11 @@ Node Idiomatic &amp; Generic Extensions</h1>
     <a href="../Godot/Object.html#pointer%3D%28val%3APointer%28Void%29%29-instance-method" class="tooltip">
       <span>pointer=(val : Pointer(Void))</span>
     pointer=</a>, 
+    
+  
+    <a href="../Godot/Object.html#presence%3Aself%7CNil-instance-method" class="tooltip">
+      <span>presence : <span class="k">self</span> | Nil</span>
+    presence</a>, 
     
   
     <a href="../Godot/Object.html#print%28%2Aargs%29-instance-method" class="tooltip">
@@ -4304,6 +4444,11 @@ Node Idiomatic &amp; Generic Extensions</h1>
     <a href="../Godot/Object.html#_godot_new_detached%3Aself-class-method" class="tooltip">
       <span>_godot_new_detached : <span class="k">self</span></span>
     _godot_new_detached</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_return%3Aself-class-method" class="tooltip">
+      <span>_null_return : <span class="k">self</span></span>
+    _null_return</a>, 
     
   
     <a href="../Godot/Object.html#_wrap_ptrcall_return%28ptr%3APointer%28Void%29%29%3Aself-class-method" class="tooltip">
@@ -6704,6 +6849,25 @@ Returns concrete instance type T for seamless chaining and assignment.</p>
       </div>
     </div>
   
+    <div class="entry-detail" id="create_tween?:Tween|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>create_tween?</strong> : <a href="../Godot/Tween.html">Tween</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#create_tween%3F%3ATween%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/Node.html#create_tween%3ATween-instance-method">#create_tween</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="current_scene_as(type:T.class):T|NilforallT-instance-method">
       <div class="signature">
         
@@ -6908,6 +7072,25 @@ Returns concrete instance type T for seamless chaining and assignment.</p>
       </div>
     </div>
   
+    <div class="entry-detail" id="duplicate?(flags:Int64=15_i64):Node|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>duplicate?</strong>(flags : Int64 = <span class="n">15_i64</span>) : <a href="../Godot/Node/Node.html">Node</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#duplicate%3F%28flags%3AInt64%3D15_i64%29%3ANode%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/Node.html#duplicate%28flags%3AInt64%3D15_i64%29%3ANode-instance-method">#duplicate</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="each_child(include_internal:Bool=false,&amp;block:Node-&gt;Void):Void-instance-method">
       <div class="signature">
         
@@ -6918,7 +7101,7 @@ Returns concrete instance type T for seamless chaining and assignment.</p>
       
         <div class="doc">
           
-          <p>Yields each child node without allocating an intermediate array.</p>
+          <p>Yields each active child node without allocating an intermediate array.</p>
         </div>
       
       <br/>
@@ -7694,6 +7877,25 @@ Raises NodeNotFoundError if not found.</p>
       </div>
     </div>
   
+    <div class="entry-detail" id="find_parent?(pattern:String):Node|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>find_parent?</strong>(pattern : <a href="../String.html">String</a>) : <a href="../Godot/Node/Node.html">Node</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_parent%3F%28pattern%3AString%29%3ANode%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/Node.html#find_parent%28pattern%3AString%29%3ANode-instance-method">#find_parent</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="first_child?(type:T.class):T|NilforallT-instance-method">
       <div class="signature">
         
@@ -7956,7 +8158,7 @@ Falls back to local standalone children list when unparented/headless.</p>
       
         <div class="doc">
           
-          <p>Retrieves child at specified index, or nil if not found</p>
+          <p>Retrieves child at specified index, or nil if not found or freed</p>
         </div>
       
       <br/>
@@ -8014,7 +8216,7 @@ Falls back to local standalone children list when unparented/headless.</p>
       
         <div class="doc">
           
-          <p>Returns an Array containing all child nodes belonging to this node.</p>
+          <p>Returns an Array containing all active child nodes belonging to this node.</p>
         </div>
       
       <br/>
@@ -8033,7 +8235,7 @@ Falls back to local standalone children list when unparented/headless.</p>
       
         <div class="doc">
           
-          <p>Returns all children of this node matching or cast to type T.</p>
+          <p>Returns all active children of this node matching or cast to type T.</p>
         </div>
       
       <br/>
@@ -8098,6 +8300,25 @@ Falls back to local standalone children list when unparented/headless.</p>
       </div>
     </div>
   
+    <div class="entry-detail" id="get_last_exclusive_window?:Window|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_last_exclusive_window?</strong> : <a href="../Godot/Window.html">Window</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_last_exclusive_window%3F%3AWindow%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/Node.html#get_last_exclusive_window%3AWindow-instance-method">#get_last_exclusive_window</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="get_multiplayer:MultiplayerAPI-instance-method">
       <div class="signature">
         
@@ -8105,6 +8326,25 @@ Falls back to local standalone children list when unparented/headless.</p>
 
         <a class="method-permalink" href="#get_multiplayer%3AMultiplayerAPI-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_multiplayer?:MultiplayerAPI|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_multiplayer?</strong> : <a href="../Godot/MultiplayerAPI.html">MultiplayerAPI</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_multiplayer%3F%3AMultiplayerAPI%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/Node.html#get_multiplayer%3AMultiplayerAPI-instance-method">#get_multiplayer</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
       
       <br/>
       <div>
@@ -8332,6 +8572,25 @@ Returns the node cast to <code>T</code>, or produces an error if the node does n
       </div>
     </div>
   
+    <div class="entry-detail" id="get_node_or_null?(path:NodePath|String):Node|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_node_or_null?</strong>(path : <a href="../Godot/NodePath.html">NodePath</a> | <a href="../String.html">String</a>) : <a href="../Godot/Node/Node.html">Node</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_node_or_null%3F%28path%3ANodePath%7CString%29%3ANode%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/Node.html#get_node_or_null%28path%3AString%29%3ANode%7CNil-instance-method">#get_node_or_null</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="get_node_rpc_config:Pointer(Void)-instance-method">
       <div class="signature">
         
@@ -8431,6 +8690,25 @@ enemies.each(<span class="o">&amp;</span>.alert!)</code></pre>
       </div>
     </div>
   
+    <div class="entry-detail" id="get_owner?:Node|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_owner?</strong> : <a href="../Godot/Node/Node.html">Node</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_owner%3F%3ANode%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/Node.html#get_owner%3ANode-instance-method">#get_owner</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="get_parent:Node-instance-method">
       <div class="signature">
         
@@ -8460,7 +8738,7 @@ enemies.each(<span class="o">&amp;</span>.alert!)</code></pre>
       
         <div class="doc">
           
-          <p>Returns the parent Node, or nil if orphan</p>
+          <p>Returns the parent Node, or nil if orphan, detached, or freed</p>
         </div>
       
       <br/>
@@ -8713,7 +8991,8 @@ enemies.each(<span class="o">&amp;</span>.alert!)</code></pre>
       
         <div class="doc">
           
-          <p>Returns the SceneTree containing this node, or nil if not inside the tree</p>
+          <p>Returns the SceneTree containing this node, or nil if orphan, detached, or freed
+(checks <code><a href="../Godot/Node.html#is_inside_tree%3ABool-instance-method">#is_inside_tree</a></code> first to avoid Godot C++ <code>ERR_FAIL_NULL_V(data.tree)</code> error spam).</p>
         </div>
       
       <br/>
@@ -8793,7 +9072,7 @@ enemies.each(<span class="o">&amp;</span>.alert!)</code></pre>
       
         <div class="doc">
           
-          <p>Returns the viewport this node is attached to, or nil if detached/orphan</p>
+          <p>Returns the viewport this node is attached to, or nil if detached, orphan, or freed</p>
         </div>
       
       <br/>
@@ -8809,6 +9088,25 @@ enemies.each(<span class="o">&amp;</span>.alert!)</code></pre>
 
         <a class="method-permalink" href="#get_window%3AWindow-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_window?:Window|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_window?</strong> : <a href="../Godot/Window.html">Window</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_window%3F%3AWindow%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/Node.html#get_window%3AWindow-instance-method">#get_window</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
       
       <br/>
       <div>
@@ -9755,6 +10053,25 @@ enemies.each(<span class="o">&amp;</span>.alert!)</code></pre>
       </div>
     </div>
   
+    <div class="entry-detail" id="last_exclusive_window?:Window|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>last_exclusive_window?</strong> : <a href="../Godot/Window.html">Window</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#last_exclusive_window%3F%3AWindow%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe shorthand accessor for <code><a href="../Godot/Node.html#get_last_exclusive_window%3F%3AWindow%7CNil-instance-method">#get_last_exclusive_window?</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="local_groups:Set(String)-instance-method">
       <div class="signature">
         
@@ -9814,6 +10131,25 @@ Enforces thread-safety: off-thread calls raise ThreadAffinityError when attached
         <div class="doc">
           
           <p>Property <code><a href="../Godot/Node.html#multiplayer-instance-method">#multiplayer</a></code> getter</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="multiplayer?:MultiplayerAPI|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>multiplayer?</strong> : <a href="../Godot/MultiplayerAPI.html">MultiplayerAPI</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#multiplayer%3F%3AMultiplayerAPI%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe shorthand accessor for <code><a href="../Godot/Node.html#get_multiplayer%3F%3AMultiplayerAPI%7CNil-instance-method">#get_multiplayer?</a></code></p>
         </div>
       
       <br/>
@@ -10060,6 +10396,44 @@ Enforces thread-safety: off-thread calls raise ThreadAffinityError when attached
         <div class="doc">
           
           <p>Sets the scene owner node for serialization packing.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="owner?:Node|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>owner?</strong> : <a href="../Godot/Node/Node.html">Node</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#owner%3F%3ANode%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe shorthand accessor for <code><a href="../Godot/Node.html#get_owner%3F%3ANode%7CNil-instance-method">#get_owner?</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="parent?:Node|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>parent?</strong> : <a href="../Godot/Node/Node.html">Node</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#parent%3F%3ANode%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Shorthand alias for <code><a href="../Godot/Node.html#get_parent%3F%3ANode%7CNil-instance-method">#get_parent?</a></code></p>
         </div>
       
       <br/>
@@ -11785,6 +12159,25 @@ Enforces thread-safety: off-thread calls raise ThreadAffinityError when attached
       </div>
     </div>
   
+    <div class="entry-detail" id="tree?:SceneTree|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>tree?</strong> : <a href="../Godot/SceneTree.html">SceneTree</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#tree%3F%3ASceneTree%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Shorthand alias for <code><a href="../Godot/Node.html#get_tree%3F%3ASceneTree%7CNil-instance-method">#get_tree?</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="tree_entered:Godot::TypedSignal()-instance-method">
       <div class="signature">
         
@@ -12397,6 +12790,44 @@ Enforces thread-safety: off-thread calls raise ThreadAffinityError when attached
 
         <a class="method-permalink" href="#update_configuration_warnings%3AVoid-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="viewport?:Viewport|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>viewport?</strong> : <a href="../Godot/Viewport.html">Viewport</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#viewport%3F%3AViewport%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Shorthand alias for <code><a href="../Godot/Node.html#get_viewport%3F%3AViewport%7CNil-instance-method">#get_viewport?</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="window?:Window|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>window?</strong> : <a href="../Godot/Window.html">Window</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#window%3F%3AWindow%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe shorthand accessor for <code><a href="../Godot/Node.html#get_window%3F%3AWindow%7CNil-instance-method">#get_window?</a></code></p>
+        </div>
       
       <br/>
       <div>

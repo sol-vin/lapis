@@ -433,7 +433,7 @@
       <li class="entry-summary">
         <a href="#godot_marshal_obj%28name%2Cidx%29-macro" class="signature"><strong>godot_marshal_obj</strong>(name, idx)</a>
         
-          <div class="summary"><p>Marshals a Godot Object wrapper into an unmanaged pointer-to-pointer for ptrcall</p></div>
+          <div class="summary"><p>Marshals a Godot Object wrapper into an unmanaged pointer-to-pointer for ptrcall (auto-scrubbing dead objects)</p></div>
         
       </li>
     
@@ -480,7 +480,7 @@
       <li class="entry-summary">
         <a href="#godot_ptrcall%28mb%2Ctarget_ptr%2Cargs_slice%2Cret_ptr%29-macro" class="signature"><strong>godot_ptrcall</strong>(mb, target_ptr, args_slice, ret_ptr)</a>
         
-          <div class="summary"><p>Executes a low-overhead GDExtension ptrcall</p></div>
+          <div class="summary"><p>Executes a low-overhead GDExtension ptrcall with automatic dead-pointer armor on instance receivers</p></div>
         
       </li>
     
@@ -2382,7 +2382,7 @@ resource <span class="t">CustomScript</span> <span class="o">&lt;</span> <span c
       
         <div class="doc">
           
-          <p>Marshals a Godot Object wrapper into an unmanaged pointer-to-pointer for ptrcall</p>
+          <p>Marshals a Godot Object wrapper into an unmanaged pointer-to-pointer for ptrcall (auto-scrubbing dead objects)</p>
         </div>
       
       <br/>
@@ -2511,7 +2511,7 @@ resource <span class="t">CustomScript</span> <span class="o">&lt;</span> <span c
       
         <div class="doc">
           
-          <p>Executes a low-overhead GDExtension ptrcall</p>
+          <p>Executes a low-overhead GDExtension ptrcall with automatic dead-pointer armor on instance receivers</p>
         </div>
       
       <br/>

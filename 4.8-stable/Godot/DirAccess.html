@@ -153,6 +153,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#create_temp%3F%28prefix%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3ADirAccess%7CNil-class-method" class="signature"><strong>.create_temp?</strong>(prefix : String = <span class="s">&quot;&quot;</span>, keep : Bool = <span class="n">false</span>) : DirAccess | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/DirAccess.html#create_temp%28prefix%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3ADirAccess-instance-method">#create_temp</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#dir_exists_absolute%28path%3AString%29%3ABool-class-method" class="signature"><strong>.dir_exists_absolute</strong>(path : String) : Bool</a>
         
       </li>
@@ -201,6 +208,13 @@
     
       <li class="entry-summary">
         <a href="#make_dir_recursive_absolute%28path%3AString%29%3AGodot%3A%3AError-class-method" class="signature"><strong>.make_dir_recursive_absolute</strong>(path : String) : Godot::Error</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#open%3F%28path%3AString%29%3ADirAccess%7CNil-class-method" class="signature"><strong>.open?</strong>(path : String) : DirAccess | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/DirAccess.html#open%28path%3AString%29%3ADirAccess-instance-method">#open</a></code> (returns <code>nil</code> when null or freed)</p></div>
         
       </li>
     
@@ -270,6 +284,11 @@
         <a href="#create_temp%28prefix%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3ADirAccess-instance-method" class="signature"><strong>#create_temp</strong>(prefix : String = <span class="s">&quot;&quot;</span>, keep : Bool = <span class="n">false</span>) : DirAccess</a>
         
           <div class="summary"><p>Instance convenience delegator for static method <code><a href="../Godot/DirAccess.html#create_temp%28prefix%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3ADirAccess-instance-method">#create_temp</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#create_temp%3F%28prefix%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3ADirAccess%7CNil-instance-method" class="signature"><strong>#create_temp?</strong>(prefix : String = <span class="s">&quot;&quot;</span>, keep : Bool = <span class="n">false</span>) : DirAccess | Nil</a>
         
       </li>
     
@@ -566,6 +585,11 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#open%3F%28path%3AString%29%3ADirAccess%7CNil-instance-method" class="signature"><strong>#open?</strong>(path : String) : DirAccess | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#read_link%28path%3AString%29%3AString-instance-method" class="signature"><strong>#read_link</strong>(path : String) : String</a>
         
       </li>
@@ -850,6 +874,21 @@
     _mark_destroyed_by_engine!</a>, 
     
   
+    <a href="../Godot/Object.html#_mark_null_engine_return%21%3Aself-instance-method" class="tooltip">
+      <span>_mark_null_engine_return! : <span class="k">self</span></span>
+    _mark_null_engine_return!</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_engine_return%3F%3ABool-instance-method" class="tooltip">
+      <span>_null_engine_return? : Bool</span>
+    _null_engine_return?</a>, 
+    
+  
+    <a href="../Godot/Object.html#_on_dead_engine_access%21%28operation%3AString%3D%22%22%29%3AVoid-instance-method" class="tooltip">
+      <span>_on_dead_engine_access!(operation : String = <span class="s">&quot;&quot;</span>) : Void</span>
+    _on_dead_engine_access!</a>, 
+    
+  
     <a href="../Godot/Object.html#_physics_process%28delta%3AFloat64%29%3AVoid-instance-method" class="tooltip">
       <span>_physics_process(delta : Float64) : Void</span>
     _physics_process</a>, 
@@ -863,6 +902,11 @@
     <a href="../Godot/Object.html#_ready%3AVoid-instance-method" class="tooltip">
       <span>_ready : Void</span>
     _ready</a>, 
+    
+  
+    <a href="../Godot/Object.html#_scrub_dead_pointer%21%28unregister_bridge%3ABool%3Dtrue%29%3AVoid-instance-method" class="tooltip">
+      <span>_scrub_dead_pointer!(unregister_bridge : Bool = <span class="n">true</span>) : Void</span>
+    _scrub_dead_pointer!</a>, 
     
   
     <a href="../Godot/Object.html#~%3Aself-instance-method" class="tooltip">
@@ -1123,6 +1167,11 @@
     <a href="../Godot/Object.html#engine_backed%3F%3ABool-instance-method" class="tooltip">
       <span>engine_backed? : Bool</span>
     engine_backed?</a>, 
+    
+  
+    <a href="../Godot/Object.html#ensure_operation_allowed%21%28operation%3AString%3D%22%22%29%3ABool-instance-method" class="tooltip">
+      <span>ensure_operation_allowed!(operation : String = <span class="s">&quot;&quot;</span>) : Bool</span>
+    ensure_operation_allowed!</a>, 
     
   
     <a href="../Godot/Object.html#explicitly_freed%3F%3ABool-instance-method" class="tooltip">
@@ -1430,6 +1479,11 @@
     live_instance</a>, 
     
   
+    <a href="../Godot/Object.html#live_pointer%28operation%3AString%3D%22%22%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>live_pointer(operation : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</span>
+    live_pointer</a>, 
+    
+  
     <a href="../Godot/Object.html#not_null%3F%3ABool-instance-method" class="tooltip">
       <span>not_null? : Bool</span>
     not_null?</a>, 
@@ -1458,6 +1512,11 @@
     <a href="../Godot/Object.html#pointer%3D%28val%3APointer%28Void%29%29-instance-method" class="tooltip">
       <span>pointer=(val : Pointer(Void))</span>
     pointer=</a>, 
+    
+  
+    <a href="../Godot/Object.html#presence%3Aself%7CNil-instance-method" class="tooltip">
+      <span>presence : <span class="k">self</span> | Nil</span>
+    presence</a>, 
     
   
     <a href="../Godot/Object.html#print%28%2Aargs%29-instance-method" class="tooltip">
@@ -1682,6 +1741,11 @@
     _godot_new_detached</a>, 
     
   
+    <a href="../Godot/Object.html#_null_return%3Aself-class-method" class="tooltip">
+      <span>_null_return : <span class="k">self</span></span>
+    _null_return</a>, 
+    
+  
     <a href="../Godot/Object.html#_wrap_ptrcall_return%28ptr%3APointer%28Void%29%29%3Aself-class-method" class="tooltip">
       <span>_wrap_ptrcall_return(ptr : Pointer(Void)) : <span class="k">self</span></span>
     _wrap_ptrcall_return</a>, 
@@ -1890,6 +1954,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="create_temp?(prefix:String=&quot;&quot;,keep:Bool=false):DirAccess|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>create_temp?</strong>(prefix : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, keep : Bool = <span class="n">false</span>) : <a href="../Godot/DirAccess.html">DirAccess</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#create_temp%3F%28prefix%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3ADirAccess%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/DirAccess.html#create_temp%28prefix%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3ADirAccess-instance-method">#create_temp</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="dir_exists_absolute(path:String):Bool-class-method">
       <div class="signature">
         
@@ -2028,6 +2111,25 @@
 
         <a class="method-permalink" href="#make_dir_recursive_absolute%28path%3AString%29%3AGodot%3A%3AError-class-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="open?(path:String):DirAccess|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>open?</strong>(path : <a href="../String.html">String</a>) : <a href="../Godot/DirAccess.html">DirAccess</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#open%3F%28path%3AString%29%3ADirAccess%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/DirAccess.html#open%28path%3AString%29%3ADirAccess-instance-method">#open</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
       
       <br/>
       <div>
@@ -2188,6 +2290,20 @@
           
           <p>Instance convenience delegator for static method <code><a href="../Godot/DirAccess.html#create_temp%28prefix%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3ADirAccess-instance-method">#create_temp</a></code></p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="create_temp?(prefix:String=&quot;&quot;,keep:Bool=false):DirAccess|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>create_temp?</strong>(prefix : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>, keep : Bool = <span class="n">false</span>) : <a href="../Godot/DirAccess.html">DirAccess</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#create_temp%3F%28prefix%3AString%3D%22%22%2Ckeep%3ABool%3Dfalse%29%3ADirAccess%7CNil-instance-method">#</a>
+      </div>
       
       <br/>
       <div>
@@ -2990,6 +3106,20 @@
           
           <p>Instance convenience delegator for static method <code><a href="../Godot/DirAccess.html#open%28path%3AString%29%3ADirAccess-instance-method">#open</a></code></p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="open?(path:String):DirAccess|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>open?</strong>(path : <a href="../String.html">String</a>) : <a href="../Godot/DirAccess.html">DirAccess</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#open%3F%28path%3AString%29%3ADirAccess%7CNil-instance-method">#</a>
+      </div>
       
       <br/>
       <div>

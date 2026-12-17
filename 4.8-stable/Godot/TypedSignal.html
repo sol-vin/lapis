@@ -323,7 +323,7 @@ dispatch via <code><a href="../Lapis/Core/StaticSignalTable.html">Lapis::Core::S
       <li class="entry-summary">
         <a href="#bind%28once%3ABool%3Dfalse%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method" class="signature"><strong>#bind</strong>(once : Bool = <span class="n">false</span>, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : <span class="o">*</span><span class="t">T</span> -> Void) : SignalSubscription</a>
         
-          <div class="summary"><p>Block overload for <code><a href="../Godot/TypedSignal.html#bind%28proc%3AProc%28%2AT%2CR%29%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Conce%3ABool%3Dfalse%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscriptionforallR-instance-method">#bind</a></code> delegating to <code><a href="../Godot/TypedSignal.html#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#connect</a></code> with optional <code><a href="../Godot/TypedSignal.html#once%28%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#once</a></code> flag.</p></div>
+          <div class="summary"><p>Block overload for <code><a href="../Godot/TypedSignal.html#bind%28proc%3AProc%28%2AT%2CR%29%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Conce%3ABool%3Dfalse%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscriptionforallR-instance-method">#bind</a></code> delegating to <code><a href="../Godot/TypedSignal.html#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#connect</a></code> with optional <code><a href="../Godot/TypedSignal.html#once%28receiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#once</a></code> flag.</p></div>
         
       </li>
     
@@ -356,7 +356,7 @@ dispatch via <code><a href="../Lapis/Core/StaticSignalTable.html">Lapis::Core::S
       </li>
     
       <li class="entry-summary">
-        <a href="#connect_one_shot%28%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method" class="signature"><strong>#connect_one_shot</strong>(&block : <span class="o">*</span><span class="t">T</span> -> Void) : SignalSubscription</a>
+        <a href="#connect_one_shot%28receiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method" class="signature"><strong>#connect_one_shot</strong>(receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : <span class="o">*</span><span class="t">T</span> -> Void) : SignalSubscription</a>
         
           <div class="summary"><p>Backwards-compatibility helper redirecting to ConnectFlags::OneShot</p></div>
         
@@ -370,9 +370,9 @@ dispatch via <code><a href="../Lapis/Core/StaticSignalTable.html">Lapis::Core::S
       </li>
     
       <li class="entry-summary">
-        <a href="#once%28%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method" class="signature"><strong>#once</strong>(&block : <span class="o">*</span><span class="t">T</span> -> Void) : SignalSubscription</a>
+        <a href="#once%28receiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method" class="signature"><strong>#once</strong>(receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : <span class="o">*</span><span class="t">T</span> -> Void) : SignalSubscription</a>
         
-          <div class="summary"><p>Idiomatic shorthand alias for <code><a href="../Godot/TypedSignal.html#connect_one_shot%28%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#connect_one_shot</a></code></p></div>
+          <div class="summary"><p>Idiomatic shorthand alias for <code><a href="../Godot/TypedSignal.html#connect_one_shot%28receiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#connect_one_shot</a></code></p></div>
         
       </li>
     
@@ -469,12 +469,12 @@ dispatch via <code><a href="../Lapis/Core/StaticSignalTable.html">Lapis::Core::S
     
   
     <a href="../Godot/BoundSignal.html#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Ccallback%3AProc%28Array%28Variant%29%2CVoid%29%7CNil%3Dnil%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscription-instance-method" class="tooltip">
-      <span>connect(flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, callback : Proc(Array(Variant), Void) | Nil = <span class="n">nil</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>) : SignalSubscription<br/>connect(flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : Array(Variant) -> Void) : SignalSubscription<br/>connect(receiver : Godot::Object, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, &block : Array(Variant) -> Void) : SignalSubscription<br/>connect(type0 : <span class="t">T0</span>.<span class="k">class</span>, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, &block : T0 -> Void) : SignalSubscription forall T0<br/>connect(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, &block : T0, T1 -> Void) : SignalSubscription forall T0, T1<br/>connect(listener_target : Godot::Object, method_name : Symbol, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>) : SignalSubscription</span>
+      <span>connect(flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, callback : Proc(Array(Variant), Void) | Nil = <span class="n">nil</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>) : SignalSubscription<br/>connect(flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : Array(Variant) -> Void) : SignalSubscription<br/>connect(receiver : Godot::Object, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, &block : Array(Variant) -> Void) : SignalSubscription<br/>connect(type0 : <span class="t">T0</span>.<span class="k">class</span>, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : T0 -> Void) : SignalSubscription forall T0<br/>connect(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : T0, T1 -> Void) : SignalSubscription forall T0, T1<br/>connect(listener_target : Godot::Object, method_name : Symbol, flags : ConnectFlags = <span class="t">ConnectFlags</span><span class="t">::</span><span class="t">None</span>) : SignalSubscription</span>
     connect</a>, 
     
   
-    <a href="../Godot/BoundSignal.html#connect_one_shot%28%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method" class="tooltip">
-      <span>connect_one_shot(&block : Array(Variant) -> Void) : SignalSubscription</span>
+    <a href="../Godot/BoundSignal.html#connect_one_shot%28receiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AArray%28Variant%29-%3EVoid%29%3ASignalSubscription-instance-method" class="tooltip">
+      <span>connect_one_shot(receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : Array(Variant) -> Void) : SignalSubscription</span>
     connect_one_shot</a>, 
     
   
@@ -513,8 +513,8 @@ dispatch via <code><a href="../Lapis/Core/StaticSignalTable.html">Lapis::Core::S
     name</a>, 
     
   
-    <a href="../Godot/BoundSignal.html#once%28type0%3AT0.class%2Ctype1%3AT1.class%2C%26block%3AT0%2CT1-%3EVoid%29%3ASignalSubscriptionforallT0%2CT1-instance-method" class="tooltip">
-      <span>once(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, &block : T0, T1 -> Void) : SignalSubscription forall T0, T1<br/>once(type0 : <span class="t">T0</span>.<span class="k">class</span>, &block : T0 -> Void) : SignalSubscription forall T0<br/>once(&block : Array(Variant) -> Void) : SignalSubscription</span>
+    <a href="../Godot/BoundSignal.html#once%28type0%3AT0.class%2Ctype1%3AT1.class%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3AT0%2CT1-%3EVoid%29%3ASignalSubscriptionforallT0%2CT1-instance-method" class="tooltip">
+      <span>once(type0 : <span class="t">T0</span>.<span class="k">class</span>, type1 : <span class="t">T1</span>.<span class="k">class</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : T0, T1 -> Void) : SignalSubscription forall T0, T1<br/>once(receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : Array(Variant) -> Void) : SignalSubscription<br/>once(type0 : <span class="t">T0</span>.<span class="k">class</span>, receiver : Godot::Object | Nil = <span class="n">nil</span>, &block : T0 -> Void) : SignalSubscription forall T0</span>
     once</a>, 
     
   
@@ -1092,7 +1092,7 @@ without intermediate closure wrapping on the typed fast path.</p>
       
         <div class="doc">
           
-          <p>Block overload for <code><a href="../Godot/TypedSignal.html#bind%28proc%3AProc%28%2AT%2CR%29%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Conce%3ABool%3Dfalse%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscriptionforallR-instance-method">#bind</a></code> delegating to <code><a href="../Godot/TypedSignal.html#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#connect</a></code> with optional <code><a href="../Godot/TypedSignal.html#once%28%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#once</a></code> flag.</p>
+          <p>Block overload for <code><a href="../Godot/TypedSignal.html#bind%28proc%3AProc%28%2AT%2CR%29%2Cflags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Conce%3ABool%3Dfalse%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%29%3ASignalSubscriptionforallR-instance-method">#bind</a></code> delegating to <code><a href="../Godot/TypedSignal.html#connect%28flags%3AConnectFlags%3DConnectFlags%3A%3ANone%2Creceiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#connect</a></code> with optional <code><a href="../Godot/TypedSignal.html#once%28receiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#once</a></code> flag.</p>
         </div>
       
       <br/>
@@ -1179,12 +1179,12 @@ while maintaining a synchronized <code><a href="../Godot/SignalSubscription.html
       </div>
     </div>
   
-    <div class="entry-detail" id="connect_one_shot(&amp;block:*T-&gt;Void):SignalSubscription-instance-method">
+    <div class="entry-detail" id="connect_one_shot(receiver:Godot::Object|Nil=nil,&amp;block:*T-&gt;Void):SignalSubscription-instance-method">
       <div class="signature">
         
-        def <strong>connect_one_shot</strong>(&block : <span class="o">*</span><span class="t">T</span> -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
+        def <strong>connect_one_shot</strong>(receiver : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, &block : <span class="o">*</span><span class="t">T</span> -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
 
-        <a class="method-permalink" href="#connect_one_shot%28%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#</a>
+        <a class="method-permalink" href="#connect_one_shot%28receiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#</a>
       </div>
       
         <div class="doc">
@@ -1217,17 +1217,17 @@ while maintaining a synchronized <code><a href="../Godot/SignalSubscription.html
       </div>
     </div>
   
-    <div class="entry-detail" id="once(&amp;block:*T-&gt;Void):SignalSubscription-instance-method">
+    <div class="entry-detail" id="once(receiver:Godot::Object|Nil=nil,&amp;block:*T-&gt;Void):SignalSubscription-instance-method">
       <div class="signature">
         
-        def <strong>once</strong>(&block : <span class="o">*</span><span class="t">T</span> -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
+        def <strong>once</strong>(receiver : <a href="../Godot/Object.html">Godot::Object</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, &block : <span class="o">*</span><span class="t">T</span> -> Void) : <a href="../Godot/SignalSubscription.html">SignalSubscription</a>
 
-        <a class="method-permalink" href="#once%28%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#</a>
+        <a class="method-permalink" href="#once%28receiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#</a>
       </div>
       
         <div class="doc">
           
-          <p>Idiomatic shorthand alias for <code><a href="../Godot/TypedSignal.html#connect_one_shot%28%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#connect_one_shot</a></code></p>
+          <p>Idiomatic shorthand alias for <code><a href="../Godot/TypedSignal.html#connect_one_shot%28receiver%3AGodot%3A%3AObject%7CNil%3Dnil%2C%26block%3A%2AT-%3EVoid%29%3ASignalSubscription-instance-method">#connect_one_shot</a></code></p>
         </div>
       
       <br/>

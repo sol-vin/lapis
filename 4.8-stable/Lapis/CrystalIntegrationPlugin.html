@@ -762,6 +762,18 @@
         
       </li>
     
+      <li class="entry-summary">
+        <a href="#getter%28%2Anames%2C%26block%29-macro" class="signature"><strong>getter</strong>(*names, &block)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#property%28%2Anames%2C%26block%29-macro" class="signature"><strong>property</strong>(*names, &block)</a>
+        
+          <div class="summary"><p>Intercept property and getter definitions inside <code><a href="../toplevel.html#node%28decl%2C%26block%29-macro">node</a></code> / <code><a href="../toplevel.html#resource%28decl%2C%26block%29-macro">resource</a></code> / <code><a href="../toplevel.html#gdclass%28decl%2C%26block%29-macro">gdclass</a></code> to support: 1.</p></div>
+        
+      </li>
+    
   </ul>
 
 
@@ -1105,6 +1117,11 @@
     add_control_to_bottom_panel</a>, 
     
   
+    <a href="../Godot/EditorPlugin.html#add_control_to_bottom_panel%3F%28control%3AControl%7CNil%2Ctitle%3AString%2Cshortcut%3AShortcut%7CNil%3Dnil%29%3AButton%7CNil-instance-method" class="tooltip">
+      <span>add_control_to_bottom_panel?(control : Control | Nil, title : String, shortcut : Shortcut | Nil = <span class="n">nil</span>) : Button | Nil</span>
+    add_control_to_bottom_panel?</a>, 
+    
+  
     <a href="../Godot/EditorPlugin.html#add_control_to_container%28container%3ACustomControlContainer%7CInt%2Ccontrol%3AControl%7CNil%29%3AVoid-instance-method" class="tooltip">
       <span>add_control_to_container(container : CustomControlContainer | Int, control : Control | Nil) : Void</span>
     add_control_to_container</a>, 
@@ -1280,14 +1297,29 @@
     emit_scene_saved</a>, 
     
   
+    <a href="../Godot/EditorPlugin.html#export_as_menu%3F%3APopupMenu%7CNil-instance-method" class="tooltip">
+      <span>export_as_menu? : PopupMenu | Nil</span>
+    export_as_menu?</a>, 
+    
+  
     <a href="../Godot/EditorPlugin.html#get_editor_interface%3AEditorInterface-instance-method" class="tooltip">
       <span>get_editor_interface : EditorInterface</span>
     get_editor_interface</a>, 
     
   
+    <a href="../Godot/EditorPlugin.html#get_editor_interface%3F%3AEditorInterface%7CNil-instance-method" class="tooltip">
+      <span>get_editor_interface? : EditorInterface | Nil</span>
+    get_editor_interface?</a>, 
+    
+  
     <a href="../Godot/EditorPlugin.html#get_export_as_menu%3APopupMenu-instance-method" class="tooltip">
       <span>get_export_as_menu : PopupMenu</span>
     get_export_as_menu</a>, 
+    
+  
+    <a href="../Godot/EditorPlugin.html#get_export_as_menu%3F%3APopupMenu%7CNil-instance-method" class="tooltip">
+      <span>get_export_as_menu? : PopupMenu | Nil</span>
+    get_export_as_menu?</a>, 
     
   
     <a href="../Godot/EditorPlugin.html#get_plugin_version%3AString-instance-method" class="tooltip">
@@ -1300,9 +1332,19 @@
     get_script_create_dialog</a>, 
     
   
+    <a href="../Godot/EditorPlugin.html#get_script_create_dialog%3F%3AScriptCreateDialog%7CNil-instance-method" class="tooltip">
+      <span>get_script_create_dialog? : ScriptCreateDialog | Nil</span>
+    get_script_create_dialog?</a>, 
+    
+  
     <a href="../Godot/EditorPlugin.html#get_undo_redo%3AEditorUndoRedoManager-instance-method" class="tooltip">
       <span>get_undo_redo : EditorUndoRedoManager</span>
     get_undo_redo</a>, 
+    
+  
+    <a href="../Godot/EditorPlugin.html#get_undo_redo%3F%3AEditorUndoRedoManager%7CNil-instance-method" class="tooltip">
+      <span>get_undo_redo? : EditorUndoRedoManager | Nil</span>
+    get_undo_redo?</a>, 
     
   
     <a href="../Godot/EditorPlugin.html#hide_bottom_panel%3AVoid-instance-method" class="tooltip">
@@ -1540,6 +1582,11 @@
     scene_saved_slot</a>, 
     
   
+    <a href="../Godot/EditorPlugin.html#script_create_dialog%3F%3AScriptCreateDialog%7CNil-instance-method" class="tooltip">
+      <span>script_create_dialog? : ScriptCreateDialog | Nil</span>
+    script_create_dialog?</a>, 
+    
+  
     <a href="../Godot/EditorPlugin.html#select_editor_node%28node%3AGodot%3A%3ANode%7CNil%29%3AVoid-instance-method" class="tooltip">
       <span>select_editor_node(node : Godot::Node | Nil) : Void</span>
     select_editor_node</a>, 
@@ -1588,6 +1635,11 @@
     <a href="../Godot/EditorPlugin.html#unbind_scene_saved%28callback%3AProc%28String%2CR%29%29%3ABoolforallR-instance-method" class="tooltip">
       <span>unbind_scene_saved(callback : Proc(String, R)) : Bool forall R<br/>unbind_scene_saved(token : UInt64) : Bool</span>
     unbind_scene_saved</a>, 
+    
+  
+    <a href="../Godot/EditorPlugin.html#undo_redo%3F%3AEditorUndoRedoManager%7CNil-instance-method" class="tooltip">
+      <span>undo_redo? : EditorUndoRedoManager | Nil</span>
+    undo_redo?</a>, 
     
   
     <a href="../Godot/EditorPlugin.html#update_overlays%3AInt64-instance-method" class="tooltip">
@@ -1931,6 +1983,11 @@
     create_tween</a>, 
     
   
+    <a href="../Godot/Node.html#create_tween%3F%3ATween%7CNil-instance-method" class="tooltip">
+      <span>create_tween? : Tween | Nil</span>
+    create_tween?</a>, 
+    
+  
     <a href="../Godot/Node.html#current_scene_as%28type%3AT.class%29%3AT%7CNilforallT-instance-method" class="tooltip">
       <span>current_scene_as(type : <span class="t">T</span>.<span class="k">class</span>) : T | Nil forall T</span>
     current_scene_as</a>, 
@@ -1979,6 +2036,11 @@
     <a href="../Godot/Node.html#duplicate%28flags%3AInt64%3D15_i64%29%3ANode-instance-method" class="tooltip">
       <span>duplicate(flags : Int64 = <span class="n">15_i64</span>) : Node</span>
     duplicate</a>, 
+    
+  
+    <a href="../Godot/Node.html#duplicate%3F%28flags%3AInt64%3D15_i64%29%3ANode%7CNil-instance-method" class="tooltip">
+      <span>duplicate?(flags : Int64 = <span class="n">15_i64</span>) : Node | Nil</span>
+    duplicate?</a>, 
     
   
     <a href="../Godot/Node.html#each_child%28include_internal%3ABool%3Dfalse%2C%26block%3ANode-%3EVoid%29%3AVoid-instance-method" class="tooltip">
@@ -2176,6 +2238,11 @@
     find_parent</a>, 
     
   
+    <a href="../Godot/Node.html#find_parent%3F%28pattern%3AString%29%3ANode%7CNil-instance-method" class="tooltip">
+      <span>find_parent?(pattern : String) : Node | Nil</span>
+    find_parent?</a>, 
+    
+  
     <a href="../Godot/Node.html#first_child%3F%28type%3AT.class%29%3AT%7CNilforallT-instance-method" class="tooltip">
       <span>first_child?(type : <span class="t">T</span>.<span class="k">class</span>) : T | Nil forall T<br/>first_child? : Node | Nil</span>
     first_child?</a>, 
@@ -2261,9 +2328,19 @@
     get_last_exclusive_window</a>, 
     
   
+    <a href="../Godot/Node.html#get_last_exclusive_window%3F%3AWindow%7CNil-instance-method" class="tooltip">
+      <span>get_last_exclusive_window? : Window | Nil</span>
+    get_last_exclusive_window?</a>, 
+    
+  
     <a href="../Godot/Node.html#get_multiplayer%3AMultiplayerAPI-instance-method" class="tooltip">
       <span>get_multiplayer : MultiplayerAPI</span>
     get_multiplayer</a>, 
+    
+  
+    <a href="../Godot/Node.html#get_multiplayer%3F%3AMultiplayerAPI%7CNil-instance-method" class="tooltip">
+      <span>get_multiplayer? : MultiplayerAPI | Nil</span>
+    get_multiplayer?</a>, 
     
   
     <a href="../Godot/Node.html#get_multiplayer_authority%3AInt64-instance-method" class="tooltip">
@@ -2306,6 +2383,11 @@
     get_node_or_null</a>, 
     
   
+    <a href="../Godot/Node.html#get_node_or_null%3F%28path%3ANodePath%7CString%29%3ANode%7CNil-instance-method" class="tooltip">
+      <span>get_node_or_null?(path : NodePath | String) : Node | Nil</span>
+    get_node_or_null?</a>, 
+    
+  
     <a href="../Godot/Node.html#get_node_rpc_config%3APointer%28Void%29-instance-method" class="tooltip">
       <span>get_node_rpc_config : Pointer(Void)</span>
     get_node_rpc_config</a>, 
@@ -2324,6 +2406,11 @@
     <a href="../Godot/Node.html#get_owner%3ANode-instance-method" class="tooltip">
       <span>get_owner : Node</span>
     get_owner</a>, 
+    
+  
+    <a href="../Godot/Node.html#get_owner%3F%3ANode%7CNil-instance-method" class="tooltip">
+      <span>get_owner? : Node | Nil</span>
+    get_owner?</a>, 
     
   
     <a href="../Godot/Node.html#get_parent%3ANode-instance-method" class="tooltip">
@@ -2449,6 +2536,11 @@
     <a href="../Godot/Node.html#get_window%3AWindow-instance-method" class="tooltip">
       <span>get_window : Window</span>
     get_window</a>, 
+    
+  
+    <a href="../Godot/Node.html#get_window%3F%3AWindow%7CNil-instance-method" class="tooltip">
+      <span>get_window? : Window | Nil</span>
+    get_window?</a>, 
     
   
     <a href="../Godot/Node.html#greater_than%3F%28node%3ANode%7CNil%29%3ABool-instance-method" class="tooltip">
@@ -2701,6 +2793,11 @@
     last_child?</a>, 
     
   
+    <a href="../Godot/Node.html#last_exclusive_window%3F%3AWindow%7CNil-instance-method" class="tooltip">
+      <span>last_exclusive_window? : Window | Nil</span>
+    last_exclusive_window?</a>, 
+    
+  
     <a href="../Godot/Node.html#local_groups%3ASet%28String%29-instance-method" class="tooltip">
       <span>local_groups : Set(String)</span>
     local_groups</a>, 
@@ -2714,6 +2811,11 @@
     <a href="../Godot/Node.html#multiplayer-instance-method" class="tooltip">
       <span>multiplayer</span>
     multiplayer</a>, 
+    
+  
+    <a href="../Godot/Node.html#multiplayer%3F%3AMultiplayerAPI%7CNil-instance-method" class="tooltip">
+      <span>multiplayer? : MultiplayerAPI | Nil</span>
+    multiplayer?</a>, 
     
   
     <a href="../Godot/Node.html#multiplayer_authority%3F%3ABool-instance-method" class="tooltip">
@@ -2774,6 +2876,16 @@
     <a href="../Godot/Node.html#owner%3D%28o%3ANode%7CNil%29-instance-method" class="tooltip">
       <span>owner=(o : Node | Nil)</span>
     owner=</a>, 
+    
+  
+    <a href="../Godot/Node.html#owner%3F%3ANode%7CNil-instance-method" class="tooltip">
+      <span>owner? : Node | Nil</span>
+    owner?</a>, 
+    
+  
+    <a href="../Godot/Node.html#parent%3F%3ANode%7CNil-instance-method" class="tooltip">
+      <span>parent? : Node | Nil</span>
+    parent?</a>, 
     
   
     <a href="../Godot/Node.html#part_of_edited_scene%3F%3ABool-instance-method" class="tooltip">
@@ -3256,6 +3368,11 @@
     topmost_parent</a>, 
     
   
+    <a href="../Godot/Node.html#tree%3F%3ASceneTree%7CNil-instance-method" class="tooltip">
+      <span>tree? : SceneTree | Nil</span>
+    tree?</a>, 
+    
+  
     <a href="../Godot/Node.html#tree_entered%3AGodot%3A%3ATypedSignal%28%29-instance-method" class="tooltip">
       <span>tree_entered : Godot::TypedSignal()</span>
     tree_entered</a>, 
@@ -3406,6 +3523,16 @@
     update_configuration_warnings</a>, 
     
   
+    <a href="../Godot/Node.html#viewport%3F%3AViewport%7CNil-instance-method" class="tooltip">
+      <span>viewport? : Viewport | Nil</span>
+    viewport?</a>, 
+    
+  
+    <a href="../Godot/Node.html#window%3F%3AWindow%7CNil-instance-method" class="tooltip">
+      <span>window? : Window | Nil</span>
+    window?</a>, 
+    
+  
     <a href="../Godot/Node.html#with_context%28%26%29-instance-method" class="tooltip">
       <span>with_context(&)</span>
     with_context</a>
@@ -3551,6 +3678,21 @@
     _mark_destroyed_by_engine!</a>, 
     
   
+    <a href="../Godot/Object.html#_mark_null_engine_return%21%3Aself-instance-method" class="tooltip">
+      <span>_mark_null_engine_return! : <span class="k">self</span></span>
+    _mark_null_engine_return!</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_engine_return%3F%3ABool-instance-method" class="tooltip">
+      <span>_null_engine_return? : Bool</span>
+    _null_engine_return?</a>, 
+    
+  
+    <a href="../Godot/Object.html#_on_dead_engine_access%21%28operation%3AString%3D%22%22%29%3AVoid-instance-method" class="tooltip">
+      <span>_on_dead_engine_access!(operation : String = <span class="s">&quot;&quot;</span>) : Void</span>
+    _on_dead_engine_access!</a>, 
+    
+  
     <a href="../Godot/Object.html#_physics_process%28delta%3AFloat64%29%3AVoid-instance-method" class="tooltip">
       <span>_physics_process(delta : Float64) : Void</span>
     _physics_process</a>, 
@@ -3564,6 +3706,11 @@
     <a href="../Godot/Object.html#_ready%3AVoid-instance-method" class="tooltip">
       <span>_ready : Void</span>
     _ready</a>, 
+    
+  
+    <a href="../Godot/Object.html#_scrub_dead_pointer%21%28unregister_bridge%3ABool%3Dtrue%29%3AVoid-instance-method" class="tooltip">
+      <span>_scrub_dead_pointer!(unregister_bridge : Bool = <span class="n">true</span>) : Void</span>
+    _scrub_dead_pointer!</a>, 
     
   
     <a href="../Godot/Object.html#~%3Aself-instance-method" class="tooltip">
@@ -3824,6 +3971,11 @@
     <a href="../Godot/Object.html#engine_backed%3F%3ABool-instance-method" class="tooltip">
       <span>engine_backed? : Bool</span>
     engine_backed?</a>, 
+    
+  
+    <a href="../Godot/Object.html#ensure_operation_allowed%21%28operation%3AString%3D%22%22%29%3ABool-instance-method" class="tooltip">
+      <span>ensure_operation_allowed!(operation : String = <span class="s">&quot;&quot;</span>) : Bool</span>
+    ensure_operation_allowed!</a>, 
     
   
     <a href="../Godot/Object.html#explicitly_freed%3F%3ABool-instance-method" class="tooltip">
@@ -4131,6 +4283,11 @@
     live_instance</a>, 
     
   
+    <a href="../Godot/Object.html#live_pointer%28operation%3AString%3D%22%22%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>live_pointer(operation : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</span>
+    live_pointer</a>, 
+    
+  
     <a href="../Godot/Object.html#not_null%3F%3ABool-instance-method" class="tooltip">
       <span>not_null? : Bool</span>
     not_null?</a>, 
@@ -4159,6 +4316,11 @@
     <a href="../Godot/Object.html#pointer%3D%28val%3APointer%28Void%29%29-instance-method" class="tooltip">
       <span>pointer=(val : Pointer(Void))</span>
     pointer=</a>, 
+    
+  
+    <a href="../Godot/Object.html#presence%3Aself%7CNil-instance-method" class="tooltip">
+      <span>presence : <span class="k">self</span> | Nil</span>
+    presence</a>, 
     
   
     <a href="../Godot/Object.html#print%28%2Aargs%29-instance-method" class="tooltip">
@@ -4381,6 +4543,11 @@
     <a href="../Godot/Object.html#_godot_new_detached%3Aself-class-method" class="tooltip">
       <span>_godot_new_detached : <span class="k">self</span></span>
     _godot_new_detached</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_return%3Aself-class-method" class="tooltip">
+      <span>_null_return : <span class="k">self</span></span>
+    _null_return</a>, 
     
   
     <a href="../Godot/Object.html#_wrap_ptrcall_return%28ptr%3APointer%28Void%29%29%3Aself-class-method" class="tooltip">
@@ -6193,6 +6360,43 @@ If the buffer was modified in-editor inside Godot, changes are flushed to disk.<
 
         <a class="method-permalink" href="#create%28%2A%2Akwargs%2C%26block%29-macro">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="getter(*names,&amp;block)-macro">
+      <div class="signature">
+        
+        macro <strong>getter</strong>(*names, &block)
+
+        <a class="method-permalink" href="#getter%28%2Anames%2C%26block%29-macro">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="property(*names,&amp;block)-macro">
+      <div class="signature">
+        
+        macro <strong>property</strong>(*names, &block)
+
+        <a class="method-permalink" href="#property%28%2Anames%2C%26block%29-macro">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Intercept property and getter definitions inside <code><a href="../toplevel.html#node%28decl%2C%26block%29-macro">node</a></code> / <code><a href="../toplevel.html#resource%28decl%2C%26block%29-macro">resource</a></code> / <code><a href="../toplevel.html#gdclass%28decl%2C%26block%29-macro">gdclass</a></code> to support:</p>
+<ol>
+<li>Proc-based ExportToolButtons (<code>property my_button = -&gt;some_method</code>)</li>
+<li>Automatic dead-pointer eviction on nilable <code><a href="../Godot/Object.html">Godot::Object</a>?</code> properties and getters</li>
+</ol>
+        </div>
       
       <br/>
       <div>

@@ -288,6 +288,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#create_local_device%3F%3ARenderingDevice%7CNil-instance-method" class="signature"><strong>#create_local_device?</strong> : RenderingDevice | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/RenderingDevice.html#create_local_device%3ARenderingDevice-instance-method">#create_local_device</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#draw_command_begin_label%28name%3AString%2Ccolor%3AColor%29%3AVoid-instance-method" class="signature"><strong>#draw_command_begin_label</strong>(name : String, color : Color) : Void</a>
         
       </li>
@@ -728,6 +735,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#shader_compile_spirv_from_source%3F%28shader_source%3ARDShaderSource%7CNil%2Callow_cache%3ABool%3Dtrue%29%3ARDShaderSPIRV%7CNil-instance-method" class="signature"><strong>#shader_compile_spirv_from_source?</strong>(shader_source : RDShaderSource | Nil, allow_cache : Bool = <span class="n">true</span>) : RDShaderSPIRV | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/RenderingDevice.html#shader_compile_spirv_from_source%28shader_source%3ARDShaderSource%7CNil%2Callow_cache%3ABool%3Dtrue%29%3ARDShaderSPIRV-instance-method">#shader_compile_spirv_from_source</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#shader_create_from_bytecode%28binary_data%3AGodot%3A%3APackedByteArray%7CBytes%7CArray%28UInt8%29%2Cplaceholder_rid%3AInt64%29%3AInt64-instance-method" class="signature"><strong>#shader_create_from_bytecode</strong>(binary_data : Godot::PackedByteArray | Bytes | Array(UInt8), placeholder_rid : Int64) : Int64</a>
         
       </li>
@@ -809,6 +823,13 @@
     
       <li class="entry-summary">
         <a href="#texture_get_format%28texture%3AInt64%29%3ARDTextureFormat-instance-method" class="signature"><strong>#texture_get_format</strong>(texture : Int64) : RDTextureFormat</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#texture_get_format%3F%28texture%3AInt64%29%3ARDTextureFormat%7CNil-instance-method" class="signature"><strong>#texture_get_format?</strong>(texture : Int64) : RDTextureFormat | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/RenderingDevice.html#texture_get_format%28texture%3AInt64%29%3ARDTextureFormat-instance-method">#texture_get_format</a></code> (returns <code>nil</code> when null or freed)</p></div>
         
       </li>
     
@@ -1018,6 +1039,21 @@
     _mark_destroyed_by_engine!</a>, 
     
   
+    <a href="../Godot/Object.html#_mark_null_engine_return%21%3Aself-instance-method" class="tooltip">
+      <span>_mark_null_engine_return! : <span class="k">self</span></span>
+    _mark_null_engine_return!</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_engine_return%3F%3ABool-instance-method" class="tooltip">
+      <span>_null_engine_return? : Bool</span>
+    _null_engine_return?</a>, 
+    
+  
+    <a href="../Godot/Object.html#_on_dead_engine_access%21%28operation%3AString%3D%22%22%29%3AVoid-instance-method" class="tooltip">
+      <span>_on_dead_engine_access!(operation : String = <span class="s">&quot;&quot;</span>) : Void</span>
+    _on_dead_engine_access!</a>, 
+    
+  
     <a href="../Godot/Object.html#_physics_process%28delta%3AFloat64%29%3AVoid-instance-method" class="tooltip">
       <span>_physics_process(delta : Float64) : Void</span>
     _physics_process</a>, 
@@ -1031,6 +1067,11 @@
     <a href="../Godot/Object.html#_ready%3AVoid-instance-method" class="tooltip">
       <span>_ready : Void</span>
     _ready</a>, 
+    
+  
+    <a href="../Godot/Object.html#_scrub_dead_pointer%21%28unregister_bridge%3ABool%3Dtrue%29%3AVoid-instance-method" class="tooltip">
+      <span>_scrub_dead_pointer!(unregister_bridge : Bool = <span class="n">true</span>) : Void</span>
+    _scrub_dead_pointer!</a>, 
     
   
     <a href="../Godot/Object.html#~%3Aself-instance-method" class="tooltip">
@@ -1291,6 +1332,11 @@
     <a href="../Godot/Object.html#engine_backed%3F%3ABool-instance-method" class="tooltip">
       <span>engine_backed? : Bool</span>
     engine_backed?</a>, 
+    
+  
+    <a href="../Godot/Object.html#ensure_operation_allowed%21%28operation%3AString%3D%22%22%29%3ABool-instance-method" class="tooltip">
+      <span>ensure_operation_allowed!(operation : String = <span class="s">&quot;&quot;</span>) : Bool</span>
+    ensure_operation_allowed!</a>, 
     
   
     <a href="../Godot/Object.html#explicitly_freed%3F%3ABool-instance-method" class="tooltip">
@@ -1598,6 +1644,11 @@
     live_instance</a>, 
     
   
+    <a href="../Godot/Object.html#live_pointer%28operation%3AString%3D%22%22%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>live_pointer(operation : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</span>
+    live_pointer</a>, 
+    
+  
     <a href="../Godot/Object.html#not_null%3F%3ABool-instance-method" class="tooltip">
       <span>not_null? : Bool</span>
     not_null?</a>, 
@@ -1626,6 +1677,11 @@
     <a href="../Godot/Object.html#pointer%3D%28val%3APointer%28Void%29%29-instance-method" class="tooltip">
       <span>pointer=(val : Pointer(Void))</span>
     pointer=</a>, 
+    
+  
+    <a href="../Godot/Object.html#presence%3Aself%7CNil-instance-method" class="tooltip">
+      <span>presence : <span class="k">self</span> | Nil</span>
+    presence</a>, 
     
   
     <a href="../Godot/Object.html#print%28%2Aargs%29-instance-method" class="tooltip">
@@ -1848,6 +1904,11 @@
     <a href="../Godot/Object.html#_godot_new_detached%3Aself-class-method" class="tooltip">
       <span>_godot_new_detached : <span class="k">self</span></span>
     _godot_new_detached</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_return%3Aself-class-method" class="tooltip">
+      <span>_null_return : <span class="k">self</span></span>
+    _null_return</a>, 
     
   
     <a href="../Godot/Object.html#_wrap_ptrcall_return%28ptr%3APointer%28Void%29%29%3Aself-class-method" class="tooltip">
@@ -2340,6 +2401,25 @@
 
         <a class="method-permalink" href="#create_local_device%3ARenderingDevice-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="create_local_device?:RenderingDevice|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>create_local_device?</strong> : <a href="../Godot/RenderingDevice.html">RenderingDevice</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#create_local_device%3F%3ARenderingDevice%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/RenderingDevice.html#create_local_device%3ARenderingDevice-instance-method">#create_local_device</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
       
       <br/>
       <div>
@@ -3576,6 +3656,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="shader_compile_spirv_from_source?(shader_source:RDShaderSource|Nil,allow_cache:Bool=true):RDShaderSPIRV|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>shader_compile_spirv_from_source?</strong>(shader_source : <a href="../Godot/RDShaderSource.html">RDShaderSource</a> | <a href="../Nil.html">Nil</a>, allow_cache : Bool = <span class="n">true</span>) : <a href="../Godot/RDShaderSPIRV.html">RDShaderSPIRV</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#shader_compile_spirv_from_source%3F%28shader_source%3ARDShaderSource%7CNil%2Callow_cache%3ABool%3Dtrue%29%3ARDShaderSPIRV%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/RenderingDevice.html#shader_compile_spirv_from_source%28shader_source%3ARDShaderSource%7CNil%2Callow_cache%3ABool%3Dtrue%29%3ARDShaderSPIRV-instance-method">#shader_compile_spirv_from_source</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="shader_create_from_bytecode(binary_data:Godot::PackedByteArray|Bytes|Array(UInt8),placeholder_rid:Int64):Int64-instance-method">
       <div class="signature">
         
@@ -3807,6 +3906,25 @@
 
         <a class="method-permalink" href="#texture_get_format%28texture%3AInt64%29%3ARDTextureFormat-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="texture_get_format?(texture:Int64):RDTextureFormat|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>texture_get_format?</strong>(texture : Int64) : <a href="../Godot/RDTextureFormat.html">RDTextureFormat</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#texture_get_format%3F%28texture%3AInt64%29%3ARDTextureFormat%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/RenderingDevice.html#texture_get_format%28texture%3AInt64%29%3ARDTextureFormat-instance-method">#texture_get_format</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
       
       <br/>
       <div>

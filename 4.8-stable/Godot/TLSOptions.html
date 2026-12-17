@@ -142,6 +142,39 @@
 
 
   
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#client%3F%28trusted_chain%3AX509Certificate%7CNil%3Dnil%2Ccommon_name_override%3AString%3D%22%22%29%3ATLSOptions%7CNil-class-method" class="signature"><strong>.client?</strong>(trusted_chain : X509Certificate | Nil = <span class="n">nil</span>, common_name_override : String = <span class="s">&quot;&quot;</span>) : TLSOptions | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/TLSOptions.html#client%28trusted_chain%3AX509Certificate%7CNil%3Dnil%2Ccommon_name_override%3AString%3D%22%22%29%3ATLSOptions-instance-method">#client</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#client_unsafe%3F%28trusted_chain%3AX509Certificate%7CNil%3Dnil%29%3ATLSOptions%7CNil-class-method" class="signature"><strong>.client_unsafe?</strong>(trusted_chain : X509Certificate | Nil = <span class="n">nil</span>) : TLSOptions | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/TLSOptions.html#client_unsafe%28trusted_chain%3AX509Certificate%7CNil%3Dnil%29%3ATLSOptions-instance-method">#client_unsafe</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#server%3F%28key%3ACryptoKey%7CNil%2Ccertificate%3AX509Certificate%7CNil%29%3ATLSOptions%7CNil-class-method" class="signature"><strong>.server?</strong>(key : CryptoKey | Nil, certificate : X509Certificate | Nil) : TLSOptions | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/TLSOptions.html#server%28key%3ACryptoKey%7CNil%2Ccertificate%3AX509Certificate%7CNil%29%3ATLSOptions-instance-method">#server</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+  </ul>
+
 
   
 
@@ -164,9 +197,19 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#client%3F%28trusted_chain%3AX509Certificate%7CNil%3Dnil%2Ccommon_name_override%3AString%3D%22%22%29%3ATLSOptions%7CNil-instance-method" class="signature"><strong>#client?</strong>(trusted_chain : X509Certificate | Nil = <span class="n">nil</span>, common_name_override : String = <span class="s">&quot;&quot;</span>) : TLSOptions | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#client_unsafe%28trusted_chain%3AX509Certificate%7CNil%3Dnil%29%3ATLSOptions-instance-method" class="signature"><strong>#client_unsafe</strong>(trusted_chain : X509Certificate | Nil = <span class="n">nil</span>) : TLSOptions</a>
         
           <div class="summary"><p>Instance convenience delegator for static method <code><a href="../Godot/TLSOptions.html#client_unsafe%28trusted_chain%3AX509Certificate%7CNil%3Dnil%29%3ATLSOptions-instance-method">#client_unsafe</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#client_unsafe%3F%28trusted_chain%3AX509Certificate%7CNil%3Dnil%29%3ATLSOptions%7CNil-instance-method" class="signature"><strong>#client_unsafe?</strong>(trusted_chain : X509Certificate | Nil = <span class="n">nil</span>) : TLSOptions | Nil</a>
         
       </li>
     
@@ -181,12 +224,33 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#get_own_certificate%3F%3AX509Certificate%7CNil-instance-method" class="signature"><strong>#get_own_certificate?</strong> : X509Certificate | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/TLSOptions.html#get_own_certificate%3AX509Certificate-instance-method">#get_own_certificate</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#get_private_key%3ACryptoKey-instance-method" class="signature"><strong>#get_private_key</strong> : CryptoKey</a>
         
       </li>
     
       <li class="entry-summary">
+        <a href="#get_private_key%3F%3ACryptoKey%7CNil-instance-method" class="signature"><strong>#get_private_key?</strong> : CryptoKey | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/TLSOptions.html#get_private_key%3ACryptoKey-instance-method">#get_private_key</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#get_trusted_ca_chain%3AX509Certificate-instance-method" class="signature"><strong>#get_trusted_ca_chain</strong> : X509Certificate</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_trusted_ca_chain%3F%3AX509Certificate%7CNil-instance-method" class="signature"><strong>#get_trusted_ca_chain?</strong> : X509Certificate | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/TLSOptions.html#get_trusted_ca_chain%3AX509Certificate-instance-method">#get_trusted_ca_chain</a></code> (returns <code>nil</code> when null or freed)</p></div>
         
       </li>
     
@@ -215,6 +279,20 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#own_certificate%3F%3AX509Certificate%7CNil-instance-method" class="signature"><strong>#own_certificate?</strong> : X509Certificate | Nil</a>
+        
+          <div class="summary"><p>Nil-safe shorthand accessor for <code><a href="../Godot/TLSOptions.html#get_own_certificate%3F%3AX509Certificate%7CNil-instance-method">#get_own_certificate?</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#private_key%3F%3ACryptoKey%7CNil-instance-method" class="signature"><strong>#private_key?</strong> : CryptoKey | Nil</a>
+        
+          <div class="summary"><p>Nil-safe shorthand accessor for <code><a href="../Godot/TLSOptions.html#get_private_key%3F%3ACryptoKey%7CNil-instance-method">#get_private_key?</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#server%28key%3ACryptoKey%7CNil%2Ccertificate%3AX509Certificate%7CNil%29%3ATLSOptions-instance-method" class="signature"><strong>#server</strong>(key : CryptoKey | Nil, certificate : X509Certificate | Nil) : TLSOptions</a>
         
           <div class="summary"><p>Instance convenience delegator for static method <code><a href="../Godot/TLSOptions.html#server%28key%3ACryptoKey%7CNil%2Ccertificate%3AX509Certificate%7CNil%29%3ATLSOptions-instance-method">#server</a></code></p></div>
@@ -222,9 +300,14 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#server%3F%3ABool-instance-method" class="signature"><strong>#server?</strong> : Bool</a>
+        <a href="#server%3F%28key%3ACryptoKey%7CNil%2Ccertificate%3AX509Certificate%7CNil%29%3ATLSOptions%7CNil-instance-method" class="signature"><strong>#server?</strong>(key : CryptoKey | Nil, certificate : X509Certificate | Nil) : TLSOptions | Nil</a>
         
-          <div class="summary"><p>Predicate alias for <code><a href="../Godot/TLSOptions.html#is_server%3ABool-instance-method">#is_server</a></code></p></div>
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trusted_ca_chain%3F%3AX509Certificate%7CNil-instance-method" class="signature"><strong>#trusted_ca_chain?</strong> : X509Certificate | Nil</a>
+        
+          <div class="summary"><p>Nil-safe shorthand accessor for <code><a href="../Godot/TLSOptions.html#get_trusted_ca_chain%3F%3AX509Certificate%7CNil-instance-method">#get_trusted_ca_chain?</a></code></p></div>
         
       </li>
     
@@ -481,6 +564,21 @@
     _mark_destroyed_by_engine!</a>, 
     
   
+    <a href="../Godot/Object.html#_mark_null_engine_return%21%3Aself-instance-method" class="tooltip">
+      <span>_mark_null_engine_return! : <span class="k">self</span></span>
+    _mark_null_engine_return!</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_engine_return%3F%3ABool-instance-method" class="tooltip">
+      <span>_null_engine_return? : Bool</span>
+    _null_engine_return?</a>, 
+    
+  
+    <a href="../Godot/Object.html#_on_dead_engine_access%21%28operation%3AString%3D%22%22%29%3AVoid-instance-method" class="tooltip">
+      <span>_on_dead_engine_access!(operation : String = <span class="s">&quot;&quot;</span>) : Void</span>
+    _on_dead_engine_access!</a>, 
+    
+  
     <a href="../Godot/Object.html#_physics_process%28delta%3AFloat64%29%3AVoid-instance-method" class="tooltip">
       <span>_physics_process(delta : Float64) : Void</span>
     _physics_process</a>, 
@@ -494,6 +592,11 @@
     <a href="../Godot/Object.html#_ready%3AVoid-instance-method" class="tooltip">
       <span>_ready : Void</span>
     _ready</a>, 
+    
+  
+    <a href="../Godot/Object.html#_scrub_dead_pointer%21%28unregister_bridge%3ABool%3Dtrue%29%3AVoid-instance-method" class="tooltip">
+      <span>_scrub_dead_pointer!(unregister_bridge : Bool = <span class="n">true</span>) : Void</span>
+    _scrub_dead_pointer!</a>, 
     
   
     <a href="../Godot/Object.html#~%3Aself-instance-method" class="tooltip">
@@ -754,6 +857,11 @@
     <a href="../Godot/Object.html#engine_backed%3F%3ABool-instance-method" class="tooltip">
       <span>engine_backed? : Bool</span>
     engine_backed?</a>, 
+    
+  
+    <a href="../Godot/Object.html#ensure_operation_allowed%21%28operation%3AString%3D%22%22%29%3ABool-instance-method" class="tooltip">
+      <span>ensure_operation_allowed!(operation : String = <span class="s">&quot;&quot;</span>) : Bool</span>
+    ensure_operation_allowed!</a>, 
     
   
     <a href="../Godot/Object.html#explicitly_freed%3F%3ABool-instance-method" class="tooltip">
@@ -1061,6 +1169,11 @@
     live_instance</a>, 
     
   
+    <a href="../Godot/Object.html#live_pointer%28operation%3AString%3D%22%22%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>live_pointer(operation : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</span>
+    live_pointer</a>, 
+    
+  
     <a href="../Godot/Object.html#not_null%3F%3ABool-instance-method" class="tooltip">
       <span>not_null? : Bool</span>
     not_null?</a>, 
@@ -1089,6 +1202,11 @@
     <a href="../Godot/Object.html#pointer%3D%28val%3APointer%28Void%29%29-instance-method" class="tooltip">
       <span>pointer=(val : Pointer(Void))</span>
     pointer=</a>, 
+    
+  
+    <a href="../Godot/Object.html#presence%3Aself%7CNil-instance-method" class="tooltip">
+      <span>presence : <span class="k">self</span> | Nil</span>
+    presence</a>, 
     
   
     <a href="../Godot/Object.html#print%28%2Aargs%29-instance-method" class="tooltip">
@@ -1313,6 +1431,11 @@
     _godot_new_detached</a>, 
     
   
+    <a href="../Godot/Object.html#_null_return%3Aself-class-method" class="tooltip">
+      <span>_null_return : <span class="k">self</span></span>
+    _null_return</a>, 
+    
+  
     <a href="../Godot/Object.html#_wrap_ptrcall_return%28ptr%3APointer%28Void%29%29%3Aself-class-method" class="tooltip">
       <span>_wrap_ptrcall_return(ptr : Pointer(Void)) : <span class="k">self</span></span>
     _wrap_ptrcall_return</a>, 
@@ -1512,6 +1635,73 @@
 
 
   
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="client?(trusted_chain:X509Certificate|Nil=nil,common_name_override:String=&quot;&quot;):TLSOptions|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>client?</strong>(trusted_chain : <a href="../Godot/X509Certificate.html">X509Certificate</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, common_name_override : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : <a href="../Godot/TLSOptions.html">TLSOptions</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#client%3F%28trusted_chain%3AX509Certificate%7CNil%3Dnil%2Ccommon_name_override%3AString%3D%22%22%29%3ATLSOptions%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/TLSOptions.html#client%28trusted_chain%3AX509Certificate%7CNil%3Dnil%2Ccommon_name_override%3AString%3D%22%22%29%3ATLSOptions-instance-method">#client</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="client_unsafe?(trusted_chain:X509Certificate|Nil=nil):TLSOptions|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>client_unsafe?</strong>(trusted_chain : <a href="../Godot/X509Certificate.html">X509Certificate</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Godot/TLSOptions.html">TLSOptions</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#client_unsafe%3F%28trusted_chain%3AX509Certificate%7CNil%3Dnil%29%3ATLSOptions%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/TLSOptions.html#client_unsafe%28trusted_chain%3AX509Certificate%7CNil%3Dnil%29%3ATLSOptions-instance-method">#client_unsafe</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="server?(key:CryptoKey|Nil,certificate:X509Certificate|Nil):TLSOptions|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>server?</strong>(key : <a href="../Godot/CryptoKey.html">CryptoKey</a> | <a href="../Nil.html">Nil</a>, certificate : <a href="../Godot/X509Certificate.html">X509Certificate</a> | <a href="../Nil.html">Nil</a>) : <a href="../Godot/TLSOptions.html">TLSOptions</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#server%3F%28key%3ACryptoKey%7CNil%2Ccertificate%3AX509Certificate%7CNil%29%3ATLSOptions%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/TLSOptions.html#server%28key%3ACryptoKey%7CNil%2Ccertificate%3AX509Certificate%7CNil%29%3ATLSOptions-instance-method">#server</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
 
   
 
@@ -1544,6 +1734,20 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="client?(trusted_chain:X509Certificate|Nil=nil,common_name_override:String=&quot;&quot;):TLSOptions|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>client?</strong>(trusted_chain : <a href="../Godot/X509Certificate.html">X509Certificate</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>, common_name_override : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : <a href="../Godot/TLSOptions.html">TLSOptions</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#client%3F%28trusted_chain%3AX509Certificate%7CNil%3Dnil%2Ccommon_name_override%3AString%3D%22%22%29%3ATLSOptions%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="client_unsafe(trusted_chain:X509Certificate|Nil=nil):TLSOptions-instance-method">
       <div class="signature">
         
@@ -1556,6 +1760,20 @@
           
           <p>Instance convenience delegator for static method <code><a href="../Godot/TLSOptions.html#client_unsafe%28trusted_chain%3AX509Certificate%7CNil%3Dnil%29%3ATLSOptions-instance-method">#client_unsafe</a></code></p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="client_unsafe?(trusted_chain:X509Certificate|Nil=nil):TLSOptions|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>client_unsafe?</strong>(trusted_chain : <a href="../Godot/X509Certificate.html">X509Certificate</a> | <a href="../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../Godot/TLSOptions.html">TLSOptions</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#client_unsafe%3F%28trusted_chain%3AX509Certificate%7CNil%3Dnil%29%3ATLSOptions%7CNil-instance-method">#</a>
+      </div>
       
       <br/>
       <div>
@@ -1591,6 +1809,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="get_own_certificate?:X509Certificate|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_own_certificate?</strong> : <a href="../Godot/X509Certificate.html">X509Certificate</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_own_certificate%3F%3AX509Certificate%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/TLSOptions.html#get_own_certificate%3AX509Certificate-instance-method">#get_own_certificate</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="get_private_key:CryptoKey-instance-method">
       <div class="signature">
         
@@ -1605,6 +1842,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="get_private_key?:CryptoKey|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_private_key?</strong> : <a href="../Godot/CryptoKey.html">CryptoKey</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_private_key%3F%3ACryptoKey%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/TLSOptions.html#get_private_key%3ACryptoKey-instance-method">#get_private_key</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="get_trusted_ca_chain:X509Certificate-instance-method">
       <div class="signature">
         
@@ -1612,6 +1868,25 @@
 
         <a class="method-permalink" href="#get_trusted_ca_chain%3AX509Certificate-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_trusted_ca_chain?:X509Certificate|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>get_trusted_ca_chain?</strong> : <a href="../Godot/X509Certificate.html">X509Certificate</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#get_trusted_ca_chain%3F%3AX509Certificate%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/TLSOptions.html#get_trusted_ca_chain%3AX509Certificate-instance-method">#get_trusted_ca_chain</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
       
       <br/>
       <div>
@@ -1685,6 +1960,44 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="own_certificate?:X509Certificate|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>own_certificate?</strong> : <a href="../Godot/X509Certificate.html">X509Certificate</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#own_certificate%3F%3AX509Certificate%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe shorthand accessor for <code><a href="../Godot/TLSOptions.html#get_own_certificate%3F%3AX509Certificate%7CNil-instance-method">#get_own_certificate?</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="private_key?:CryptoKey|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>private_key?</strong> : <a href="../Godot/CryptoKey.html">CryptoKey</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#private_key%3F%3ACryptoKey%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe shorthand accessor for <code><a href="../Godot/TLSOptions.html#get_private_key%3F%3ACryptoKey%7CNil-instance-method">#get_private_key?</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="server(key:CryptoKey|Nil,certificate:X509Certificate|Nil):TLSOptions-instance-method">
       <div class="signature">
         
@@ -1704,17 +2017,31 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="server?:Bool-instance-method">
+    <div class="entry-detail" id="server?(key:CryptoKey|Nil,certificate:X509Certificate|Nil):TLSOptions|Nil-instance-method">
       <div class="signature">
         
-        def <strong>server?</strong> : Bool
+        def <strong>server?</strong>(key : <a href="../Godot/CryptoKey.html">CryptoKey</a> | <a href="../Nil.html">Nil</a>, certificate : <a href="../Godot/X509Certificate.html">X509Certificate</a> | <a href="../Nil.html">Nil</a>) : <a href="../Godot/TLSOptions.html">TLSOptions</a> | <a href="../Nil.html">Nil</a>
 
-        <a class="method-permalink" href="#server%3F%3ABool-instance-method">#</a>
+        <a class="method-permalink" href="#server%3F%28key%3ACryptoKey%7CNil%2Ccertificate%3AX509Certificate%7CNil%29%3ATLSOptions%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trusted_ca_chain?:X509Certificate|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>trusted_ca_chain?</strong> : <a href="../Godot/X509Certificate.html">X509Certificate</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#trusted_ca_chain%3F%3AX509Certificate%7CNil-instance-method">#</a>
       </div>
       
         <div class="doc">
           
-          <p>Predicate alias for <code><a href="../Godot/TLSOptions.html#is_server%3ABool-instance-method">#is_server</a></code></p>
+          <p>Nil-safe shorthand accessor for <code><a href="../Godot/TLSOptions.html#get_trusted_ca_chain%3F%3AX509Certificate%7CNil-instance-method">#get_trusted_ca_chain?</a></code></p>
         </div>
       
       <br/>

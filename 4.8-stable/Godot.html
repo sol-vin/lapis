@@ -432,6 +432,11 @@ node <span class="t">Player</span> <span class="o">&lt;</span> <span class="t">C
     <br/>
   
     
+      libgodot/dead_pointer_armor.cr
+    
+    <br/>
+  
+    
       libgodot/debugger/agent.cr
     
     <br/>
@@ -543,6 +548,11 @@ node <span class="t">Player</span> <span class="o">&lt;</span> <span class="t">C
   
     
       libgodot/extensions/node.cr
+    
+    <br/>
+  
+    
+      libgodot/extensions/node_collection.cr
     
     <br/>
   
@@ -931,7 +941,7 @@ cleanup_proc <span class="o">=</span> <span class="o">-&gt;</span> <span class="
       
     
       <dt class="entry-const" id="VERSION">
-        <strong>VERSION</strong> = <code><span class="s">&quot;0.7.15&quot;</span></code>
+        <strong>VERSION</strong> = <code><span class="s">&quot;0.7.18&quot;</span></code>
       </dt>
       
     
@@ -1491,6 +1501,13 @@ cleanup_proc <span class="o">=</span> <span class="o">-&gt;</span> <span class="
         <a href="#in_typed_emit%3F%3ABool-class-method" class="signature"><strong>.in_typed_emit?</strong> : Bool</a>
         
           <div class="summary"><p>Re-entrancy guard when TypedSignal#emit dispatches through C++ Bridge.emit_signal.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#infer_signal_receiver%28_emitter%3AGodot%3A%3AObject%2Cclosure_data%3APointer%28Void%29%7CNil%3Dnil%2Callow_single_capture_env%3ABool%3Dfalse%29%3AGodot%3A%3AObject%7CNil-class-method" class="signature"><strong>.infer_signal_receiver</strong>(_emitter : Godot::Object, closure_data : Pointer(Void) | Nil = <span class="n">nil</span>, allow_single_capture_env : Bool = <span class="n">false</span>) : Godot::Object | Nil</a>
+        
+          <div class="summary"><p>Infers the subscribing <code><a href="Godot/Object.html">Godot::Object</a></code> receiver from a bound method proc's <code>closure_data</code> so subscriptions like <code>sig += -&gt;listener.on_event</code> or <code>sig.bind(-&gt;listener.on_event)</code> automatically disconnect and prune when <code>listener</code> is destroyed.</p></div>
         
       </li>
     
@@ -3570,6 +3587,27 @@ If <code><a href="toplevel.html#node%28decl%2C%26block%29-macro">node</a></code>
         <div class="doc">
           
           <p>Re-entrancy guard when TypedSignal#emit dispatches through C++ Bridge.emit_signal.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="infer_signal_receiver(_emitter:Godot::Object,closure_data:Pointer(Void)|Nil=nil,allow_single_capture_env:Bool=false):Godot::Object|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>infer_signal_receiver</strong>(_emitter : <a href="Godot/Object.html">Godot::Object</a>, closure_data : Pointer(Void) | <a href="Nil.html">Nil</a> = <span class="n">nil</span>, allow_single_capture_env : Bool = <span class="n">false</span>) : <a href="Godot/Object.html">Godot::Object</a> | <a href="Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#infer_signal_receiver%28_emitter%3AGodot%3A%3AObject%2Cclosure_data%3APointer%28Void%29%7CNil%3Dnil%2Callow_single_capture_env%3ABool%3Dfalse%29%3AGodot%3A%3AObject%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Infers the subscribing <code><a href="Godot/Object.html">Godot::Object</a></code> receiver from a bound method proc's <code>closure_data</code>
+so subscriptions like <code>sig += -&gt;listener.on_event</code> or <code>sig.bind(-&gt;listener.on_event)</code>
+automatically disconnect and prune when <code>listener</code> is destroyed.</p>
         </div>
       
       <br/>

@@ -245,6 +245,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#start_entity_discovery%3F%28spatial_context%3AInt64%2Ccomponent_data%3AEnumerable%28Godot%3A%3AOpenXRSpatialComponentData%29%2Cnext_snapshot_create%3AOpenXRStructureBase%7CNil%2Cnext_snapshot_query%3AOpenXRStructureBase%7CNil%2Cuser_callback%3APointer%28Void%29%29%3AOpenXRFutureResult%7CNil-instance-method" class="signature"><strong>#start_entity_discovery?</strong>(spatial_context : Int64, component_data : Enumerable(Godot::OpenXRSpatialComponentData), next_snapshot_create : OpenXRStructureBase | Nil, next_snapshot_query : OpenXRStructureBase | Nil, user_callback : Pointer(Void)) : OpenXRFutureResult | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/OpenXRSpatialMarkerTrackingCapability.html#start_entity_discovery%28spatial_context%3AInt64%2Ccomponent_data%3AEnumerable%28Godot%3A%3AOpenXRSpatialComponentData%29%2Cnext_snapshot_create%3AOpenXRStructureBase%7CNil%2Cnext_snapshot_query%3AOpenXRStructureBase%7CNil%2Cuser_callback%3APointer%28Void%29%29%3AOpenXRFutureResult-instance-method">#start_entity_discovery</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#stop_built_in_tracking%28clear_trackers%3ABool%3Dtrue%29%3AVoid-instance-method" class="signature"><strong>#stop_built_in_tracking</strong>(clear_trackers : Bool = <span class="n">true</span>) : Void</a>
         
       </li>
@@ -263,6 +270,16 @@
     <a href="../Godot/OpenXRExtensionWrapper.html#get_openxr_api%3AOpenXRAPIExtension-instance-method" class="tooltip">
       <span>get_openxr_api : OpenXRAPIExtension</span>
     get_openxr_api</a>, 
+    
+  
+    <a href="../Godot/OpenXRExtensionWrapper.html#get_openxr_api%3F%3AOpenXRAPIExtension%7CNil-instance-method" class="tooltip">
+      <span>get_openxr_api? : OpenXRAPIExtension | Nil</span>
+    get_openxr_api?</a>, 
+    
+  
+    <a href="../Godot/OpenXRExtensionWrapper.html#openxr_api%3F%3AOpenXRAPIExtension%7CNil-instance-method" class="tooltip">
+      <span>openxr_api? : OpenXRAPIExtension | Nil</span>
+    openxr_api?</a>, 
     
   
     <a href="../Godot/OpenXRExtensionWrapper.html#register_extension_wrapper%3AVoid-instance-method" class="tooltip">
@@ -371,6 +388,21 @@
     _mark_destroyed_by_engine!</a>, 
     
   
+    <a href="../Godot/Object.html#_mark_null_engine_return%21%3Aself-instance-method" class="tooltip">
+      <span>_mark_null_engine_return! : <span class="k">self</span></span>
+    _mark_null_engine_return!</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_engine_return%3F%3ABool-instance-method" class="tooltip">
+      <span>_null_engine_return? : Bool</span>
+    _null_engine_return?</a>, 
+    
+  
+    <a href="../Godot/Object.html#_on_dead_engine_access%21%28operation%3AString%3D%22%22%29%3AVoid-instance-method" class="tooltip">
+      <span>_on_dead_engine_access!(operation : String = <span class="s">&quot;&quot;</span>) : Void</span>
+    _on_dead_engine_access!</a>, 
+    
+  
     <a href="../Godot/Object.html#_physics_process%28delta%3AFloat64%29%3AVoid-instance-method" class="tooltip">
       <span>_physics_process(delta : Float64) : Void</span>
     _physics_process</a>, 
@@ -384,6 +416,11 @@
     <a href="../Godot/Object.html#_ready%3AVoid-instance-method" class="tooltip">
       <span>_ready : Void</span>
     _ready</a>, 
+    
+  
+    <a href="../Godot/Object.html#_scrub_dead_pointer%21%28unregister_bridge%3ABool%3Dtrue%29%3AVoid-instance-method" class="tooltip">
+      <span>_scrub_dead_pointer!(unregister_bridge : Bool = <span class="n">true</span>) : Void</span>
+    _scrub_dead_pointer!</a>, 
     
   
     <a href="../Godot/Object.html#~%3Aself-instance-method" class="tooltip">
@@ -644,6 +681,11 @@
     <a href="../Godot/Object.html#engine_backed%3F%3ABool-instance-method" class="tooltip">
       <span>engine_backed? : Bool</span>
     engine_backed?</a>, 
+    
+  
+    <a href="../Godot/Object.html#ensure_operation_allowed%21%28operation%3AString%3D%22%22%29%3ABool-instance-method" class="tooltip">
+      <span>ensure_operation_allowed!(operation : String = <span class="s">&quot;&quot;</span>) : Bool</span>
+    ensure_operation_allowed!</a>, 
     
   
     <a href="../Godot/Object.html#explicitly_freed%3F%3ABool-instance-method" class="tooltip">
@@ -951,6 +993,11 @@
     live_instance</a>, 
     
   
+    <a href="../Godot/Object.html#live_pointer%28operation%3AString%3D%22%22%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>live_pointer(operation : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</span>
+    live_pointer</a>, 
+    
+  
     <a href="../Godot/Object.html#not_null%3F%3ABool-instance-method" class="tooltip">
       <span>not_null? : Bool</span>
     not_null?</a>, 
@@ -979,6 +1026,11 @@
     <a href="../Godot/Object.html#pointer%3D%28val%3APointer%28Void%29%29-instance-method" class="tooltip">
       <span>pointer=(val : Pointer(Void))</span>
     pointer=</a>, 
+    
+  
+    <a href="../Godot/Object.html#presence%3Aself%7CNil-instance-method" class="tooltip">
+      <span>presence : <span class="k">self</span> | Nil</span>
+    presence</a>, 
     
   
     <a href="../Godot/Object.html#print%28%2Aargs%29-instance-method" class="tooltip">
@@ -1201,6 +1253,11 @@
     <a href="../Godot/Object.html#_godot_new_detached%3Aself-class-method" class="tooltip">
       <span>_godot_new_detached : <span class="k">self</span></span>
     _godot_new_detached</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_return%3Aself-class-method" class="tooltip">
+      <span>_null_return : <span class="k">self</span></span>
+    _null_return</a>, 
     
   
     <a href="../Godot/Object.html#_wrap_ptrcall_return%28ptr%3APointer%28Void%29%29%3Aself-class-method" class="tooltip">
@@ -1649,6 +1706,25 @@
 
         <a class="method-permalink" href="#start_entity_discovery%28spatial_context%3AInt64%2Ccomponent_data%3AEnumerable%28Godot%3A%3AOpenXRSpatialComponentData%29%2Cnext_snapshot_create%3AOpenXRStructureBase%7CNil%2Cnext_snapshot_query%3AOpenXRStructureBase%7CNil%2Cuser_callback%3APointer%28Void%29%29%3AOpenXRFutureResult-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="start_entity_discovery?(spatial_context:Int64,component_data:Enumerable(Godot::OpenXRSpatialComponentData),next_snapshot_create:OpenXRStructureBase|Nil,next_snapshot_query:OpenXRStructureBase|Nil,user_callback:Pointer(Void)):OpenXRFutureResult|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>start_entity_discovery?</strong>(spatial_context : Int64, component_data : Enumerable(<a href="../Godot/OpenXRSpatialComponentData.html">Godot::OpenXRSpatialComponentData</a>), next_snapshot_create : <a href="../Godot/OpenXRStructureBase.html">OpenXRStructureBase</a> | <a href="../Nil.html">Nil</a>, next_snapshot_query : <a href="../Godot/OpenXRStructureBase.html">OpenXRStructureBase</a> | <a href="../Nil.html">Nil</a>, user_callback : Pointer(Void)) : <a href="../Godot/OpenXRFutureResult.html">OpenXRFutureResult</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#start_entity_discovery%3F%28spatial_context%3AInt64%2Ccomponent_data%3AEnumerable%28Godot%3A%3AOpenXRSpatialComponentData%29%2Cnext_snapshot_create%3AOpenXRStructureBase%7CNil%2Cnext_snapshot_query%3AOpenXRStructureBase%7CNil%2Cuser_callback%3APointer%28Void%29%29%3AOpenXRFutureResult%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/OpenXRSpatialMarkerTrackingCapability.html#start_entity_discovery%28spatial_context%3AInt64%2Ccomponent_data%3AEnumerable%28Godot%3A%3AOpenXRSpatialComponentData%29%2Cnext_snapshot_create%3AOpenXRStructureBase%7CNil%2Cnext_snapshot_query%3AOpenXRStructureBase%7CNil%2Cuser_callback%3APointer%28Void%29%29%3AOpenXRFutureResult-instance-method">#start_entity_discovery</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
       
       <br/>
       <div>

@@ -528,6 +528,11 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#body_get_direct_state%3F%28body%3AInt64%29%3APhysicsDirectBodyState2D%7CNil-class-method" class="signature"><strong>.body_get_direct_state?</strong>(body : Int64) : PhysicsDirectBodyState2D | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#body_get_max_contacts_reported%28body%3AInt64%29%3AInt64-class-method" class="signature"><strong>.body_get_max_contacts_reported</strong>(body : Int64) : Int64</a>
         
           <div class="summary"><p>Class-level singleton delegator for <code><a href="../Godot/PhysicsServer2D.html#body_get_max_contacts_reported%28body%3AInt64%29%3AInt64-instance-method">#body_get_max_contacts_reported</a></code></p></div>
@@ -1009,6 +1014,11 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#space_get_direct_state%3F%28space%3AInt64%29%3APhysicsDirectSpaceState2D%7CNil-class-method" class="signature"><strong>.space_get_direct_state?</strong>(space : Int64) : PhysicsDirectSpaceState2D | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#space_get_param%28space%3AInt64%2Cparam%3ASpaceParameter%7CInt%29%3AFloat64-class-method" class="signature"><strong>.space_get_param</strong>(space : Int64, param : SpaceParameter | Int) : Float64</a>
         
           <div class="summary"><p>Class-level singleton delegator for <code><a href="../Godot/PhysicsServer2D.html#space_get_param%28space%3AInt64%2Cparam%3ASpaceParameter%7CInt%29%3AFloat64-instance-method">#space_get_param</a></code></p></div>
@@ -1313,6 +1323,13 @@
     
       <li class="entry-summary">
         <a href="#body_get_direct_state%28body%3AInt64%29%3APhysicsDirectBodyState2D-instance-method" class="signature"><strong>#body_get_direct_state</strong>(body : Int64) : PhysicsDirectBodyState2D</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#body_get_direct_state%3F%28body%3AInt64%29%3APhysicsDirectBodyState2D%7CNil-instance-method" class="signature"><strong>#body_get_direct_state?</strong>(body : Int64) : PhysicsDirectBodyState2D | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/PhysicsServer2D.html#body_get_direct_state%28body%3AInt64%29%3APhysicsDirectBodyState2D-instance-method">#body_get_direct_state</a></code> (returns <code>nil</code> when null or freed)</p></div>
         
       </li>
     
@@ -1665,6 +1682,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#space_get_direct_state%3F%28space%3AInt64%29%3APhysicsDirectSpaceState2D%7CNil-instance-method" class="signature"><strong>#space_get_direct_state?</strong>(space : Int64) : PhysicsDirectSpaceState2D | Nil</a>
+        
+          <div class="summary"><p>Nil-safe live accessor for <code><a href="../Godot/PhysicsServer2D.html#space_get_direct_state%28space%3AInt64%29%3APhysicsDirectSpaceState2D-instance-method">#space_get_direct_state</a></code> (returns <code>nil</code> when null or freed)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#space_get_param%28space%3AInt64%2Cparam%3ASpaceParameter%7CInt%29%3AFloat64-instance-method" class="signature"><strong>#space_get_param</strong>(space : Int64, param : SpaceParameter | Int) : Float64</a>
         
       </li>
@@ -1782,6 +1806,21 @@
     _mark_destroyed_by_engine!</a>, 
     
   
+    <a href="../Godot/Object.html#_mark_null_engine_return%21%3Aself-instance-method" class="tooltip">
+      <span>_mark_null_engine_return! : <span class="k">self</span></span>
+    _mark_null_engine_return!</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_engine_return%3F%3ABool-instance-method" class="tooltip">
+      <span>_null_engine_return? : Bool</span>
+    _null_engine_return?</a>, 
+    
+  
+    <a href="../Godot/Object.html#_on_dead_engine_access%21%28operation%3AString%3D%22%22%29%3AVoid-instance-method" class="tooltip">
+      <span>_on_dead_engine_access!(operation : String = <span class="s">&quot;&quot;</span>) : Void</span>
+    _on_dead_engine_access!</a>, 
+    
+  
     <a href="../Godot/Object.html#_physics_process%28delta%3AFloat64%29%3AVoid-instance-method" class="tooltip">
       <span>_physics_process(delta : Float64) : Void</span>
     _physics_process</a>, 
@@ -1795,6 +1834,11 @@
     <a href="../Godot/Object.html#_ready%3AVoid-instance-method" class="tooltip">
       <span>_ready : Void</span>
     _ready</a>, 
+    
+  
+    <a href="../Godot/Object.html#_scrub_dead_pointer%21%28unregister_bridge%3ABool%3Dtrue%29%3AVoid-instance-method" class="tooltip">
+      <span>_scrub_dead_pointer!(unregister_bridge : Bool = <span class="n">true</span>) : Void</span>
+    _scrub_dead_pointer!</a>, 
     
   
     <a href="../Godot/Object.html#~%3Aself-instance-method" class="tooltip">
@@ -2055,6 +2099,11 @@
     <a href="../Godot/Object.html#engine_backed%3F%3ABool-instance-method" class="tooltip">
       <span>engine_backed? : Bool</span>
     engine_backed?</a>, 
+    
+  
+    <a href="../Godot/Object.html#ensure_operation_allowed%21%28operation%3AString%3D%22%22%29%3ABool-instance-method" class="tooltip">
+      <span>ensure_operation_allowed!(operation : String = <span class="s">&quot;&quot;</span>) : Bool</span>
+    ensure_operation_allowed!</a>, 
     
   
     <a href="../Godot/Object.html#explicitly_freed%3F%3ABool-instance-method" class="tooltip">
@@ -2362,6 +2411,11 @@
     live_instance</a>, 
     
   
+    <a href="../Godot/Object.html#live_pointer%28operation%3AString%3D%22%22%29%3APointer%28Void%29-instance-method" class="tooltip">
+      <span>live_pointer(operation : String = <span class="s">&quot;&quot;</span>) : Pointer(Void)</span>
+    live_pointer</a>, 
+    
+  
     <a href="../Godot/Object.html#not_null%3F%3ABool-instance-method" class="tooltip">
       <span>not_null? : Bool</span>
     not_null?</a>, 
@@ -2390,6 +2444,11 @@
     <a href="../Godot/Object.html#pointer%3D%28val%3APointer%28Void%29%29-instance-method" class="tooltip">
       <span>pointer=(val : Pointer(Void))</span>
     pointer=</a>, 
+    
+  
+    <a href="../Godot/Object.html#presence%3Aself%7CNil-instance-method" class="tooltip">
+      <span>presence : <span class="k">self</span> | Nil</span>
+    presence</a>, 
     
   
     <a href="../Godot/Object.html#print%28%2Aargs%29-instance-method" class="tooltip">
@@ -2612,6 +2671,11 @@
     <a href="../Godot/Object.html#_godot_new_detached%3Aself-class-method" class="tooltip">
       <span>_godot_new_detached : <span class="k">self</span></span>
     _godot_new_detached</a>, 
+    
+  
+    <a href="../Godot/Object.html#_null_return%3Aself-class-method" class="tooltip">
+      <span>_null_return : <span class="k">self</span></span>
+    _null_return</a>, 
     
   
     <a href="../Godot/Object.html#_wrap_ptrcall_return%28ptr%3APointer%28Void%29%29%3Aself-class-method" class="tooltip">
@@ -3751,6 +3815,20 @@
           
           <p>Class-level singleton delegator for <code><a href="../Godot/PhysicsServer2D.html#body_get_direct_state%28body%3AInt64%29%3APhysicsDirectBodyState2D-instance-method">#body_get_direct_state</a></code></p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="body_get_direct_state?(body:Int64):PhysicsDirectBodyState2D|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>body_get_direct_state?</strong>(body : Int64) : <a href="../Godot/PhysicsDirectBodyState2D.html">PhysicsDirectBodyState2D</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#body_get_direct_state%3F%28body%3AInt64%29%3APhysicsDirectBodyState2D%7CNil-class-method">#</a>
+      </div>
       
       <br/>
       <div>
@@ -5064,6 +5142,20 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="space_get_direct_state?(space:Int64):PhysicsDirectSpaceState2D|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>space_get_direct_state?</strong>(space : Int64) : <a href="../Godot/PhysicsDirectSpaceState2D.html">PhysicsDirectSpaceState2D</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#space_get_direct_state%3F%28space%3AInt64%29%3APhysicsDirectSpaceState2D%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="space_get_param(space:Int64,param:SpaceParameter|Int):Float64-class-method">
       <div class="signature">
         
@@ -5885,6 +5977,25 @@
 
         <a class="method-permalink" href="#body_get_direct_state%28body%3AInt64%29%3APhysicsDirectBodyState2D-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="body_get_direct_state?(body:Int64):PhysicsDirectBodyState2D|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>body_get_direct_state?</strong>(body : Int64) : <a href="../Godot/PhysicsDirectBodyState2D.html">PhysicsDirectBodyState2D</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#body_get_direct_state%3F%28body%3AInt64%29%3APhysicsDirectBodyState2D%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/PhysicsServer2D.html#body_get_direct_state%28body%3AInt64%29%3APhysicsDirectBodyState2D-instance-method">#body_get_direct_state</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
       
       <br/>
       <div>
@@ -6857,6 +6968,25 @@
 
         <a class="method-permalink" href="#space_get_direct_state%28space%3AInt64%29%3APhysicsDirectSpaceState2D-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="space_get_direct_state?(space:Int64):PhysicsDirectSpaceState2D|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>space_get_direct_state?</strong>(space : Int64) : <a href="../Godot/PhysicsDirectSpaceState2D.html">PhysicsDirectSpaceState2D</a> | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#space_get_direct_state%3F%28space%3AInt64%29%3APhysicsDirectSpaceState2D%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Nil-safe live accessor for <code><a href="../Godot/PhysicsServer2D.html#space_get_direct_state%28space%3AInt64%29%3APhysicsDirectSpaceState2D-instance-method">#space_get_direct_state</a></code> (returns <code>nil</code> when null or freed)</p>
+        </div>
       
       <br/>
       <div>
