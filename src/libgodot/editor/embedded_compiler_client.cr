@@ -24,18 +24,14 @@ require "json"
 # Close the OS fd directly without touching `Crystal::EventLoop` (`Epoll`/`IoUring` `Thread::Mutex`).
 {% if flag?(:linux) && !flag?(:without_mt) && !flag?(:wasm) && !flag?(:interpreted) %}
   class ::IO::FileDescriptor
-    {% unless @type.has_constant?(:LAPIS_FOREIGN_THREAD_FINALIZE_GUARD) %}
-      LAPIS_FOREIGN_THREAD_FINALIZE_GUARD = true
-
-      def finalize : Nil
-        return if closed? || !close_on_finalize?
-        if ::Thread.current?.nil?
-          file_descriptor_close { }
-          return
-        end
-        previous_def
+    def finalize : Nil
+      return if closed? || !close_on_finalize?
+      if ::Thread.current?.nil?
+        file_descriptor_close { }
+        return
       end
-    {% end %}
+      previous_def
+    end
   end
 {% end %}
 
