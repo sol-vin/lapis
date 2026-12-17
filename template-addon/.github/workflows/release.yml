@@ -423,7 +423,8 @@ jobs:
               chmod +x bin/lapis
               rm -f lapis.tar.gz
             elif [ -f "lib/lapis/tools/lapis/src/lapis.cr" ]; then
-              crystal build lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis
+              WORK_ROOT="$(pwd)"
+              (cd lib/lapis && (shards install --skip-postinstall || shards install) && crystal build tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis")
             fi
           fi
           if [ -f "bin/lapis" ]; then
@@ -573,7 +574,8 @@ jobs:
               chmod +x bin/lapis
               rm -f lapis.zip
             elif [ -f "lib/lapis/tools/lapis/src/lapis.cr" ]; then
-              crystal build lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis
+              WORK_ROOT="$(pwd)"
+              (cd lib/lapis && (shards install --skip-postinstall || shards install) && crystal build tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis")
             fi
           fi
           if [ -f "bin/lapis" ]; then
@@ -711,7 +713,11 @@ jobs:
           if (-not (Test-Path "bin/lapis.exe")) {
             if (Test-Path "lib/lapis/tools/lapis/src/lapis.cr") {
               Write-Host "Compiling Lapis CLI from shard lib/lapis..."
-              crystal build lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis.exe
+              $workRoot = (Get-Location).Path
+              Push-Location "lib/lapis"
+              shards install --skip-postinstall
+              crystal build tools/lapis/src/lapis.cr -o "$workRoot/bin/lapis.exe" --link-flags "/STACK:0x2000000"
+              Pop-Location
             }
           }
           if (Test-Path "bin/lapis.exe") {
@@ -1520,11 +1526,6 @@ jobs:
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
           fi
-          if [ -d "lib/lapis/tools/lapis/src" ]; then
-            echo "Building Lapis CLI from shard..."
-            crystal build lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis --release -O3 --no-debug || \
-            crystal build lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis --no-debug || true
-          fi
           if [ ! -f "bin/lapis" ]; then
             echo "Downloading Lapis CLI release binary..."
             curl -fsSL "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/lapis-linux-x86_64.tar.gz" -o lapis.tar.gz 2>/dev/null || \
@@ -1533,6 +1534,11 @@ jobs:
               tar -xzf lapis.tar.gz -C bin/ 2>/dev/null || true
               rm -f lapis.tar.gz
             fi
+          fi
+          if [ ! -f "bin/lapis" ] && [ -d "lib/lapis/tools/lapis/src" ]; then
+            echo "Building Lapis CLI from shard..."
+            WORK_ROOT="$(pwd)"
+            (cd lib/lapis && (shards install --skip-postinstall || shards install) && (crystal build tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis" --release -O3 --no-debug || crystal build tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis" --no-debug)) || true
           fi
           if [ -f "bin/lapis" ]; then
             chmod +x bin/lapis

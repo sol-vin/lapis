@@ -272,7 +272,8 @@ jobs:
             fi
             if [ ! -f "bin/lapis" ] && [ -d "lib/lapis" ] && [ -f "lib/lapis/tools/lapis/src/lapis.cr" ]; then
               echo "Compiling Lapis CLI from shard lib/lapis..."
-              crystal build lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis --no-debug
+              WORK_ROOT="$(pwd)"
+              (cd lib/lapis && (shards install --skip-postinstall || shards install) && crystal build tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis" --no-debug)
             fi
           fi
           if [ -f "bin/lapis" ]; then
@@ -305,9 +306,6 @@ jobs:
           } elseif (Test-Path "../bin/lapis.exe") {
             Write-Host "Lapis found in parent directory"
             Copy-Item "../bin/lapis.exe" "bin/" -Force
-          } elseif (Test-Path "lib/lapis/tools/lapis/src/lapis.cr") {
-            Write-Host "Compiling Lapis CLI from shard lib/lapis..."
-            crystal build lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis.exe --no-debug
           } else {
             Write-Host "Downloading pre-compiled Lapis CLI for Windows (target $godotVer)..."
             try {
@@ -322,6 +320,14 @@ jobs:
               } catch {
                 Write-Host "Download skipped or failed: $_"
               }
+            }
+            if (-not (Test-Path "bin/lapis.exe") -and (Test-Path "lib/lapis/tools/lapis/src/lapis.cr")) {
+              Write-Host "Compiling Lapis CLI from shard lib/lapis..."
+              $workRoot = (Get-Location).Path
+              Push-Location "lib/lapis"
+              shards install --skip-postinstall
+              crystal build tools/lapis/src/lapis.cr -o "$workRoot/bin/lapis.exe" --no-debug --link-flags "/STACK:0x2000000"
+              Pop-Location
             }
           }
           if (Test-Path "bin/lapis.exe") {

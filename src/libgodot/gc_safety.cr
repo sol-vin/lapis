@@ -227,4 +227,21 @@ end
       GC.unlock_read
     end
   end
+
+  {% if flag?(:linux) %}
+    class ::IO::FileDescriptor
+      {% unless @type.has_constant?(:LAPIS_FOREIGN_THREAD_FINALIZE_GUARD) %}
+        LAPIS_FOREIGN_THREAD_FINALIZE_GUARD = true
+
+        def finalize : Nil
+          return if closed? || !close_on_finalize?
+          if ::Thread.current?.nil?
+            file_descriptor_close { }
+            return
+          end
+          previous_def
+        end
+      {% end %}
+    end
+  {% end %}
 {% end %}

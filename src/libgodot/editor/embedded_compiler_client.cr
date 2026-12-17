@@ -18,6 +18,27 @@ require "json"
   require "./web_compiler_client"
 {% end %}
 
+# On Linux, when `liblapis_compiler.so` shares `libgc.so.1` with the host (`bin/lapis` or
+# `plugin.so`), BoehmGC may invoke pending `IO::FileDescriptor` finalizers (e.g. from closed
+# `Process.run` pipes) on the persistent C++ compiler worker thread where `Thread.current?` is nil.
+# Close the OS fd directly without touching `Crystal::EventLoop` (`Epoll`/`IoUring` `Thread::Mutex`).
+{% if flag?(:linux) && !flag?(:without_mt) && !flag?(:wasm) && !flag?(:interpreted) %}
+  class ::IO::FileDescriptor
+    {% unless @type.has_constant?(:LAPIS_FOREIGN_THREAD_FINALIZE_GUARD) %}
+      LAPIS_FOREIGN_THREAD_FINALIZE_GUARD = true
+
+      def finalize : Nil
+        return if closed? || !close_on_finalize?
+        if ::Thread.current?.nil?
+          file_descriptor_close { }
+          return
+        end
+        previous_def
+      end
+    {% end %}
+  end
+{% end %}
+
 {% if flag?(:win32) %}
   lib LibKernel32DynCompiler
     fun load_library_w = LoadLibraryW(lpLibFileName : UInt16*) : Void*
@@ -181,8 +202,21 @@ module Lapis
     @@poll_fn : PollFn? = nil
     @@lld_fn : LldFn? = nil
     @@cancel_requested = Atomic(Int32).new(0)
-    @@load_mutex = ::Thread::Mutex.new
+    # Lock-free atomic spinlock (never OS-thread-affine `PTHREAD_MUTEX_ERRORCHECK`, so
+    # Crystal 1.22+ `ExecutionContext::Parallel` fiber thread-migrations never raise EPERM).
+    @@load_lock = Atomic(Int32).new(0)
     @@poll_active : Bool = false
+
+    private def self.with_load_lock(&)
+      while @@load_lock.swap(1, :acquire) != 0
+        Intrinsics.pause
+      end
+      begin
+        yield
+      ensure
+        @@load_lock.set(0, :release)
+      end
+    end
     @@active_poll_start : ::Time::Instant = ::Time.instant
     @@active_poll_ctx : BuildCallContext? = nil
     @@active_poll_complete : Proc(CompileResult, Nil)? = nil
@@ -360,16 +394,23 @@ module Lapis
       {% elsif flag?(:wasm) %}
         return false
       {% else %}
-      @@load_mutex.synchronize do
+      if !@@handle.null? && @@build_fn
+        return true
+      end
+
+      # Resolve filesystem paths outside the critical section so blocking file syscalls
+      # (`File.read("godot-version.yml")`, `Dir.children`) never execute under a lock.
+      lib_path = find_library_path(search_hint)
+      return false unless lib_path
+      {% if flag?(:darwin) %}
+        return false unless darwin_gc_compatible?
+      {% end %}
+      resolved_cdir = cache_dir || default_cache_dir
+
+      with_load_lock do
         if !@@handle.null? && @@build_fn
           return true
         end
-
-        lib_path = find_library_path(search_hint)
-        return false unless lib_path
-        {% if flag?(:darwin) %}
-          return false unless darwin_gc_compatible?
-        {% end %}
 
         h = Pointer(Void).null
         v_ptr = Pointer(Void).null
@@ -395,8 +436,7 @@ module Lapis
           load_target = lib_path
           {% if flag?(:android) %}
             load_target = stage_android_exec_library(lib_path)
-            cdir_pre = cache_dir || default_cache_dir
-            tmp_sub = File.join(cdir_pre, "tmp")
+            tmp_sub = File.join(resolved_cdir, "tmp")
             Dir.mkdir_p(tmp_sub) rescue nil
             ::ENV["TMPDIR"] = tmp_sub
             ::ENV["TMP"] = tmp_sub
@@ -433,8 +473,7 @@ module Lapis
         @@poll_fn = PollFn.new(pl_ptr, Pointer(Void).null) unless pl_ptr.null?
         @@lld_fn = LldFn.new(l_ptr, Pointer(Void).null) unless l_ptr.null?
 
-        cdir = cache_dir || default_cache_dir
-        init_rc = @@init_fn.not_nil!.call(cdir.to_unsafe)
+        init_rc = @@init_fn.not_nil!.call(resolved_cdir.to_unsafe)
         init_rc == 0
       end
       {% end %}
