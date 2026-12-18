@@ -49,7 +49,7 @@ require "./win32_bindings"
       elsif mb >= 1.0
         sprintf("%.1f MB", mb)
       else
-        sprintf("%llu KB", (bytes + 1023_u64) // 1024_u64)
+        "#{(bytes + 1023_u64) // 1024_u64} KB"
       end
     end
 

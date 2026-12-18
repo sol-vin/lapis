@@ -129,6 +129,7 @@
     ) : HWND
     fun DefWindowProcW(h_wnd : HWND, msg : UInt32, w_param : WPARAM, l_param : LPARAM) : LRESULT
     fun ShowWindow(h_wnd : HWND, n_cmd_show : Int32) : Int32
+    fun SetForegroundWindow(h_wnd : HWND) : Int32
     fun UpdateWindow(h_wnd : HWND) : Int32
     fun DestroyWindow(h_wnd : HWND) : Int32
     fun PostQuitMessage(n_exit_code : Int32) : Void
@@ -161,6 +162,23 @@
     fun DrawTextW(h_dc : HDC, lpch_text : UInt16*, cch_text : Int32, lprc : RECT*, format : UInt32) : Int32
     fun LoadCursorW(h_instance : HINSTANCE, lp_cursor_name : UInt16*) : HCURSOR
     fun LoadIconW(h_instance : HINSTANCE, lp_icon_name : UInt16*) : HICON
+    fun LoadImageW(h_inst : HINSTANCE, name : UInt16*, type : UInt32, cx : Int32, cy : Int32, fu_load : UInt32) : HANDLE
+    fun DrawIconEx(
+      hdc : HDC,
+      x_left : Int32,
+      y_top : Int32,
+      h_icon : HICON,
+      cx_width : Int32,
+      cy_width : Int32,
+      istep_if_ani_cur : UInt32,
+      hbr_flicker_free_draw : HBRUSH,
+      di_flags : UInt32,
+    ) : Int32
+    fun DestroyIcon(h_icon : HICON) : Int32
+    fun FindWindowW(lp_class_name : UInt16*, lp_window_name : UInt16*) : HWND
+    fun IsWindowVisible(h_wnd : HWND) : Int32
+    fun GetDC(h_wnd : HWND) : HDC
+    fun ReleaseDC(h_wnd : HWND, h_dc : HDC) : Int32
     fun MessageBoxW(h_wnd : HWND, lp_text : UInt16*, lp_caption : UInt16*, u_type : UInt32) : Int32
 
     # Gdi32
@@ -270,9 +288,10 @@
 
     SS_LEFT = 0x00000000_u32
 
-    SW_HIDE       = 0
-    SW_SHOWNORMAL = 1
-    SW_SHOW       = 5
+    SW_HIDE        =  0
+    SW_SHOWNORMAL  =  1
+    SW_SHOW        =  5
+    SW_SHOWDEFAULT = 10
 
     WM_CREATE         = 0x0001_u32
     WM_DESTROY        = 0x0002_u32
@@ -311,9 +330,9 @@
     MB_ICONQUESTION    = 0x00000020_u32
     MB_ICONWARNING     = 0x00000030_u32
     MB_ICONINFORMATION = 0x00000040_u32
-    IDOK               = 1
-    IDCANCEL           = 2
-    IDYES              = 6
+    IDOK               =              1
+    IDCANCEL           =              2
+    IDYES              =              6
 
     DT_LEFT       = 0x00000000_u32
     DT_VCENTER    = 0x00000004_u32
@@ -345,7 +364,28 @@
     INFINITE                = 0xFFFFFFFF_u32
 
     TOKEN_QUERY     = 0x0008_u32
-    TOKEN_ELEVATION = 20
+    TOKEN_ELEVATION =         20
+
+    IMAGE_ICON  =      1_u32
+    DI_NORMAL   = 0x0003_u32
+    SM_CXICON   =         11
+    SM_CYICON   =         12
+    SM_CXSMICON =         49
+    SM_CYSMICON =         50
+
+    # Bit-preserving conversion from signed 64-bit Win32 LPARAM to a handle/pointer.
+    # Avoids Crystal OverflowError when Windows sign-extends 32-bit HWNDs (0xFFFFFFFF_8xxxxxxx).
+    @[AlwaysInline]
+    def self.lparam_to_handle(l_param : LibWin32Installer::LPARAM) : Void*
+      Pointer(Void).new(l_param.to_u64!)
+    end
+
+    # Bit-preserving conversion from a Win32 handle/pointer (such as sign-extended GDI HBRUSH
+    # 0xFFFFFFFF_FC100F98) to signed 64-bit LRESULT without raising Crystal OverflowError.
+    @[AlwaysInline]
+    def self.handle_to_lresult(handle : Void*) : LibWin32Installer::LRESULT
+      handle.address.to_i64!
+    end
 
     def self.rgb(r : Int32, g : Int32, b : Int32) : UInt32
       (r.to_u32 & 0xFF_u32) | ((g.to_u32 & 0xFF_u32) << 8) | ((b.to_u32 & 0xFF_u32) << 16)
@@ -370,7 +410,10 @@
       w_cmd = wstr(cmd_line)
       w_dir_buf = work_dir ? wstr(work_dir) : Slice(UInt16).empty
       w_dir_ptr = work_dir ? w_dir_buf.to_unsafe : Pointer(UInt16).null
-      flags = wait ? CREATE_NO_WINDOW : (CREATE_NO_WINDOW | DETACHED_PROCESS)
+      # Note: Never combine CREATE_NO_WINDOW with DETACHED_PROCESS — MSDN specifies that
+      # CREATE_NO_WINDOW is ignored when DETACHED_PROCESS is set, causing child console
+      # utilities (such as cmd.exe -> ping.exe during self-delete) to flash a visible console window!
+      flags = CREATE_NO_WINDOW
 
       ok = LibC.CreateProcessW(
         nil,
@@ -392,7 +435,7 @@
         LibC.GetExitCodeProcess(pi.hProcess, pointerof(exit_code))
         LibC.CloseHandle(pi.hProcess)
         LibC.CloseHandle(pi.hThread)
-        exit_code.to_i32
+        exit_code.to_i32!
       else
         LibC.CloseHandle(pi.hProcess)
         LibC.CloseHandle(pi.hThread)
@@ -461,7 +504,7 @@
     def self.reg_read_string(hive : LibC::HKEY, subkey : String, value_name : String) : String?
       hkey = Pointer(Void).null.as(LibC::HKEY)
       w_sub = wstr(subkey)
-      return nil if LibC.RegOpenKeyExW(hive, w_sub.to_unsafe, 0_u32, LibC::REGSAM.new(KEY_READ.to_i32), pointerof(hkey)) != 0
+      return nil if LibC.RegOpenKeyExW(hive, w_sub.to_unsafe, 0_u32, LibC::REGSAM.new(KEY_READ.to_i32!), pointerof(hkey)) != 0
       begin
         val_type = LibC::RegistryRoutineFlags::NONE
         cb_data = 0_u32
@@ -496,7 +539,7 @@
     def self.reg_read_dword(hive : LibC::HKEY, subkey : String, value_name : String) : UInt32?
       hkey = Pointer(Void).null.as(LibC::HKEY)
       w_sub = wstr(subkey)
-      return nil if LibC.RegOpenKeyExW(hive, w_sub.to_unsafe, 0_u32, LibC::REGSAM.new(KEY_READ.to_i32), pointerof(hkey)) != 0
+      return nil if LibC.RegOpenKeyExW(hive, w_sub.to_unsafe, 0_u32, LibC::REGSAM.new(KEY_READ.to_i32!), pointerof(hkey)) != 0
       begin
         val_type = LibC::RegistryRoutineFlags::NONE
         cb_data = 4_u32
@@ -536,7 +579,7 @@
         HWND_BROADCAST,
         WM_SETTINGCHANGE,
         0_u64,
-        w_env.to_unsafe.address.to_i64,
+        w_env.to_unsafe.address.to_i64!,
         SMTO_ABORTIFHUNG,
         2000_u32,
         pointerof(res)
@@ -727,7 +770,7 @@
         exit_code = 0_u32
         LibC.GetExitCodeProcess(sei.h_process, pointerof(exit_code))
         LibC.CloseHandle(sei.h_process)
-        exit_code.to_i32
+        exit_code.to_i32!
       else
         0
       end

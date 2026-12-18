@@ -1,4 +1,9 @@
 require "./version"
+{% if flag?(:win32) %}
+  @[Link(ldflags: "\"#{__DIR__}\\..\\..\\..\\rsrc\\windows\\lapis_icon.res\"")]
+  lib LibC
+  end
+{% end %}
 require "./core/env"
 require "./core/logger"
 require "./core/text"

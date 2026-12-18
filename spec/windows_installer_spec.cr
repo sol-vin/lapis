@@ -69,6 +69,37 @@ describe Lapis::Installer do
   end
 
   {% if flag?(:win32) %}
+    describe "Win32 64-bit Sign-Extended Handle Conversions & Byte Formatting" do
+      it "formats KB, MB, and GB byte counts cleanly without invalid sprintf modifiers" do
+        Lapis::Installer::Engine.format_bytes(0_u64).should eq("0 KB")
+        Lapis::Installer::Engine.format_bytes(512_u64).should eq("1 KB")
+        Lapis::Installer::Engine.format_bytes(48_000_u64).should eq("47 KB")
+        Lapis::Installer::Engine.format_bytes(5_u64 * 1024 * 1024).should eq("5.0 MB")
+        Lapis::Installer::Engine.format_bytes(2_u64 * 1024 * 1024 * 1024).should eq("2.0 GB")
+      end
+
+      it "converts sign-extended 64-bit HBRUSH and HWND/LPARAM values without OverflowError" do
+        # 1. Exact sign-extended GDI HBRUSH address (bit 63 set, > Int64::MAX)
+        hi_brush = Pointer(Void).new(0xFFFFFFFF_FC10_0F98_u64)
+        lres = Lapis::Installer::Win32.handle_to_lresult(hi_brush)
+        lres.to_u64!.should eq(0xFFFFFFFF_FC10_0F98_u64)
+
+        # 2. Sign-extended negative LPARAM carrying an HWND with bit 31 set
+        neg_lparam = -0x7FED_1234_i64
+        hwnd_ptr = Lapis::Installer::Win32.lparam_to_handle(neg_lparam)
+        hwnd_ptr.address.should eq(neg_lparam.to_u64!)
+
+        # 3. Live GDI CreateSolidBrush batch stress test
+        32.times do |i|
+          b = ::LibWin32Installer.CreateSolidBrush(Lapis::Installer::Win32.rgb(20 + i, 40 + i, 80 + i))
+          b.null?.should be_false
+          converted = Lapis::Installer::Win32.handle_to_lresult(b)
+          converted.to_u64!.should eq(b.address)
+          ::LibWin32Installer.DeleteObject(b)
+        end
+      end
+    end
+
     describe "Windows Folder Resolution, Shortcuts & Full Install/Uninstall Lifecycle" do
       it "preselects %LOCALAPPDATA%\\Programs\\<AppName> on fresh install and detects prior registry InstallLocation on upgrades" do
         ::LibWin32Installer.w32_CoInitializeEx(nil, Lapis::Installer::Win32::COINIT_APARTMENTTHREADED)
@@ -161,7 +192,17 @@ describe Lapis::Installer do
           main_exe_rel: "bin\\demo_game.exe",
           display_icon_rel: "bin\\demo_game.exe",
           add_to_path_rel: nil,
-          add_to_path_default: false
+          add_to_path_default: false,
+          companion_tasks: [
+            Lapis::Installer::CompanionTask.new(
+              id: "git",
+              title_missing: "Install Git",
+              title_present: "Git (Verified in PATH)",
+              probe_kind: "exe_in_path",
+              probe_arg: "git.exe|--version",
+              default_when_missing: false
+            ),
+          ]
         )
 
         setup_exe = tmp_root.join("demo-game-setup.exe")
@@ -219,6 +260,83 @@ describe Lapis::Installer do
             "#{reg_prefix}\\#{app_id}",
             "DisplayName"
           ).should be_nil
+
+          # 5. Live GUI launch smoke test with DETACHED_PROCESS + null stdio handles (matching Explorer /SUBSYSTEM:WINDOWS launch, no --silent):
+          #    window must open, survive companion probes + WM_PAINT + sign-extended WM_CTLCOLORSTATIC, and close cleanly on WM_CLOSE with exit code 2
+          si = uninitialized LibC::STARTUPINFOW
+          pi = uninitialized LibC::PROCESS_INFORMATION
+          Pointer(UInt8).new(pointerof(si).address).clear(sizeof(LibC::STARTUPINFOW))
+          Pointer(UInt8).new(pointerof(pi).address).clear(sizeof(LibC::PROCESS_INFORMATION))
+          si.cb = sizeof(LibC::STARTUPINFOW).to_u32
+          w_cmd = Lapis::Installer::Win32.wstr("\"#{setup_exe}\" --reg-prefix \"#{reg_prefix}\"")
+
+          launched = LibC.CreateProcessW(
+            nil,
+            w_cmd.to_unsafe,
+            nil,
+            nil,
+            0,
+            Lapis::Installer::Win32::DETACHED_PROCESS,
+            nil,
+            nil,
+            pointerof(si),
+            pointerof(pi)
+          ) != 0
+          launched.should be_true
+          pi.hProcess.null?.should be_false
+          LibC.CloseHandle(pi.hThread) unless pi.hThread.null?
+
+          begin
+            w_cls = Lapis::Installer::Win32.wstr("LapisNativeInstallerWndClass")
+            w_title = Lapis::Installer::Win32.wstr("Demo Game Setup")
+            found_hwnd = ::LibWin32Installer::HWND.null
+            150.times do
+              break if LibC.WaitForSingleObject(pi.hProcess, 0_u32) == 0_u32
+              cand = ::LibWin32Installer.FindWindowW(w_cls.to_unsafe, w_title.to_unsafe)
+              if !cand.null? && ::LibWin32Installer.IsWindowVisible(cand) != 0
+                found_hwnd = cand
+                break
+              end
+              sleep 100.milliseconds
+            end
+
+            still_running = LibC.WaitForSingleObject(pi.hProcess, 0_u32) != 0_u32
+            if !still_running
+              early_rc = 0_u32
+              LibC.GetExitCodeProcess(pi.hProcess, pointerof(early_rc))
+              still_running.should be_true, "Detached GUI installer exited prematurely with code #{early_rc}"
+            end
+            found_hwnd.null?.should be_false, "FindWindowW did not find visible Demo Game Setup window"
+
+            # Exercise WM_CTLCOLORSTATIC with a sign-extended negative LPARAM directly against live WNDPROC
+            hdc = ::LibWin32Installer.GetDC(found_hwnd)
+            begin
+              ::LibWin32Installer.SendMessageW(
+                found_hwnd,
+                Lapis::Installer::Win32::WM_CTLCOLORSTATIC,
+                hdc.address,
+                -0x7FED_0123_i64
+              )
+            ensure
+              ::LibWin32Installer.ReleaseDC(found_hwnd, hdc) unless hdc.null?
+            end
+
+            sleep 150.milliseconds
+            (LibC.WaitForSingleObject(pi.hProcess, 0_u32) != 0_u32).should be_true
+
+            ::LibWin32Installer.PostMessageW(found_hwnd, Lapis::Installer::Win32::WM_CLOSE, 0_u64, 0_i64)
+            LibC.WaitForSingleObject(pi.hProcess, 10_000_u32)
+            close_rc = 0_u32
+            LibC.GetExitCodeProcess(pi.hProcess, pointerof(close_rc))
+            close_rc.should eq(2_u32)
+          ensure
+            if !pi.hProcess.null?
+              if LibC.WaitForSingleObject(pi.hProcess, 0_u32) != 0_u32
+                LibC.TerminateProcess(pi.hProcess, 1_u32) rescue nil
+              end
+              LibC.CloseHandle(pi.hProcess)
+            end
+          end
         ensure
           Lapis::Installer::Win32.reg_delete_tree(Lapis::Installer::Win32::HKEY_CURRENT_USER, reg_root)
           sleep 100.milliseconds

@@ -3,6 +3,47 @@ require "./win32_bindings"
 require "./engine"
 
 {% if flag?(:win32) %}
+  # Under /SUBSYSTEM:WINDOWS (double-clicked in Explorer via ShellExecuteExW or spawned without pipes),
+  # Win32 GetStdHandle returns NULL (0) or an HMONITOR handle. Crystal's default win32
+  # FileDescriptor.from_stdio wraps handle 0 directly (raising IO::Error in GetFileType(NULL)),
+  # while IO::FileDescriptor.new(closed: true) calls UInt64.new(-1) on Windows (raising OverflowError).
+  # Normalizing non-file handles to INVALID_HANDLE_VALUE yields a clean closed IO::FileDescriptor.
+  module Crystal::System::FileDescriptor
+    def self.from_stdio(fd)
+      handle = case fd
+               when 0 then LibC.GetStdHandle(LibC::STD_INPUT_HANDLE)
+               when 1 then LibC.GetStdHandle(LibC::STD_OUTPUT_HANDLE)
+               when 2 then LibC.GetStdHandle(LibC::STD_ERROR_HANDLE)
+               else        LibC::INVALID_HANDLE_VALUE
+               end
+
+      if handle.null? || handle == LibC::INVALID_HANDLE_VALUE || LibC.GetFileType(handle) == LibC::FILE_TYPE_UNKNOWN
+        return IO::FileDescriptor.new(handle: LibC::INVALID_HANDLE_VALUE.address, close_on_finalize: false, blocking: true)
+      end
+
+      console_handle = false
+      old_mode = uninitialized LibC::DWORD
+      if LibC.GetConsoleMode(handle, pointerof(old_mode)) != 0
+        console_handle = true
+        if fd == 1 || fd == 2
+          if LibC.SetConsoleMode(handle, old_mode | LibC::ENABLE_VIRTUAL_TERMINAL_PROCESSING) != 0
+            at_exit { LibC.SetConsoleMode(handle, old_mode) }
+          end
+        end
+      end
+
+      io = IO::FileDescriptor.new(handle: handle.address, close_on_finalize: false, blocking: true)
+      if console_handle
+        io.sync = true
+      else
+        io.flush_on_newline = true
+      end
+      io
+    rescue
+      IO::FileDescriptor.new(handle: LibC::INVALID_HANDLE_VALUE.address, close_on_finalize: false, blocking: true)
+    end
+  end
+
   @[Link(ldflags: "/SUBSYSTEM:WINDOWS /ENTRY:wmainCRTStartup \"#{__DIR__}\\..\\..\\rsrc\\windows\\installer_manifest.res\"")]
   lib LibWin32Installer
   end
@@ -80,14 +121,14 @@ require "./engine"
 
     class WizardApp
       # Control IDs
-      ID_EDIT_DIR     = 1001
-      ID_BTN_BROWSE   = 1002
-      ID_CHK_STARTMENU = 1003
-      ID_CHK_DESKTOP  = 1004
-      ID_CHK_PATH     = 1005
-      ID_CHK_LAUNCH   = 1006
-      ID_BTN_ACTION   = 1010
-      ID_BTN_CANCEL   = 1011
+      ID_EDIT_DIR       = 1001
+      ID_BTN_BROWSE     = 1002
+      ID_CHK_STARTMENU  = 1003
+      ID_CHK_DESKTOP    = 1004
+      ID_CHK_PATH       = 1005
+      ID_CHK_LAUNCH     = 1006
+      ID_BTN_ACTION     = 1010
+      ID_BTN_CANCEL     = 1011
       ID_COMPANION_BASE = 1100
 
       @@instance : WizardApp? = nil
@@ -115,6 +156,9 @@ require "./engine"
       @brush_accent : LibWin32Installer::HBRUSH = LibWin32Installer::HBRUSH.null
       @brush_body : LibWin32Installer::HBRUSH = LibWin32Installer::HBRUSH.null
       @brush_divider : LibWin32Installer::HBRUSH = LibWin32Installer::HBRUSH.null
+      @icon_large : LibWin32Installer::HICON = LibWin32Installer::HICON.null
+      @icon_small : LibWin32Installer::HICON = LibWin32Installer::HICON.null
+      @icon_banner : LibWin32Installer::HICON = LibWin32Installer::HICON.null
 
       # Step 1 controls
       @lbl_intro : LibWin32Installer::HWND = LibWin32Installer::HWND.null
@@ -199,19 +243,26 @@ require "./engine"
         wc.style = 0x0003_u32 # CS_HREDRAW | CS_VREDRAW
         wc.lpfn_wnd_proc = ->WizardApp.wnd_proc(LibWin32Installer::HWND, UInt32, LibWin32Installer::WPARAM, LibWin32Installer::LPARAM)
         wc.h_instance = @hinst
-        # Load embedded icon ID 101 if present, fallback to IDI_APPLICATION (32512)
-        h_icon = LibWin32Installer.LoadIconW(@hinst, Pointer(UInt16).new(101_u64))
-        h_icon = LibWin32Installer.LoadIconW(nil, Pointer(UInt16).new(32512_u64)) if h_icon.null?
-        wc.h_icon = h_icon
-        wc.h_icon_sm = h_icon
+        # Load embedded multi-size Lapis icon ID 101 at DPI-matched sizes, falling back to IDI_APPLICATION (32512)
+        cx_lg = LibWin32Installer.GetSystemMetrics(Win32::SM_CXICON)
+        cy_lg = LibWin32Installer.GetSystemMetrics(Win32::SM_CYICON)
+        cx_sm = LibWin32Installer.GetSystemMetrics(Win32::SM_CXSMICON)
+        cy_sm = LibWin32Installer.GetSystemMetrics(Win32::SM_CYSMICON)
+        @icon_large = LibWin32Installer.LoadImageW(@hinst, Pointer(UInt16).new(101_u64), Win32::IMAGE_ICON, cx_lg > 0 ? cx_lg : sc(32), cy_lg > 0 ? cy_lg : sc(32), 0_u32)
+        @icon_small = LibWin32Installer.LoadImageW(@hinst, Pointer(UInt16).new(101_u64), Win32::IMAGE_ICON, cx_sm > 0 ? cx_sm : sc(16), cy_sm > 0 ? cy_sm : sc(16), 0_u32)
+        @icon_banner = LibWin32Installer.LoadImageW(@hinst, Pointer(UInt16).new(101_u64), Win32::IMAGE_ICON, sc(44), sc(44), 0_u32)
+        fallback_icon = LibWin32Installer.LoadIconW(@hinst, Pointer(UInt16).new(101_u64))
+        fallback_icon = LibWin32Installer.LoadIconW(nil, Pointer(UInt16).new(32512_u64)) if fallback_icon.null?
+        wc.h_icon = @icon_large.null? ? fallback_icon : @icon_large
+        wc.h_icon_sm = @icon_small.null? ? wc.h_icon : @icon_small
         wc.h_cursor = LibWin32Installer.LoadCursorW(nil, Pointer(UInt16).new(32512_u64)) # IDC_ARROW
         wc.hbr_background = @brush_body
         wc.lpsz_class_name = cls_name.to_unsafe
         LibWin32Installer.RegisterClassExW(pointerof(wc))
 
         companion_count = @uninstall_mode ? 0 : (@trailer.try(&.manifest.companion_tasks.size) || 0)
-        logical_w = 620
-        logical_h = @uninstall_mode ? 340 : (companion_count > 0 ? 460 + companion_count * 24 : 420)
+        logical_w = 660
+        logical_h = @uninstall_mode ? 340 : (companion_count > 0 ? 468 + companion_count * 24 : 420)
         win_w = sc(logical_w)
         win_h = sc(logical_h)
         scr_w = LibWin32Installer.GetSystemMetrics(0)
@@ -238,7 +289,11 @@ require "./engine"
         return 1 if @hwnd.null?
 
         build_controls
+        # Win32 ignores nCmdShow on the very first ShowWindow call if the parent launcher set
+        # STARTF_USESHOWWINDOW in STARTUPINFO; calling SW_SHOWDEFAULT then SW_SHOWNORMAL guarantees visibility.
+        LibWin32Installer.ShowWindow(@hwnd, Win32::SW_SHOWDEFAULT)
         LibWin32Installer.ShowWindow(@hwnd, Win32::SW_SHOWNORMAL)
+        LibWin32Installer.SetForegroundWindow(@hwnd)
         LibWin32Installer.UpdateWindow(@hwnd)
 
         # If launched via --elevated-resume, jump straight into elevated installation!
@@ -279,6 +334,9 @@ require "./engine"
         [@brush_header, @brush_accent, @brush_body, @brush_divider].each do |b|
           LibWin32Installer.DeleteObject(b) unless b.null?
         end
+        [@icon_large, @icon_small, @icon_banner].each do |ic|
+          LibWin32Installer.DestroyIcon(ic) unless ic.null?
+        end
       end
 
       private def make_ctrl(
@@ -293,8 +351,9 @@ require "./engine"
         ex_style : UInt32 = 0_u32,
         font : LibWin32Installer::HFONT? = nil,
       ) : LibWin32Installer::HWND
+        display_text = cls == "BUTTON" ? text.gsub("&", "&&") : text
         w_cls = Win32.wstr(cls)
-        w_txt = Win32.wstr(text)
+        w_txt = Win32.wstr(display_text)
         h_ctrl = LibWin32Installer.CreateWindowExW(
           ex_style,
           w_cls.to_unsafe,
@@ -305,7 +364,7 @@ require "./engine"
           sc(w),
           sc(h),
           @hwnd,
-          LibWin32Installer::HMENU.new(id.to_u64),
+          LibWin32Installer::HMENU.new(id.to_u64!),
           @hinst,
           nil
         )
@@ -537,9 +596,9 @@ require "./engine"
       private def append_log(line : String) : Nil
         return if @edit_log.null?
         len = LibWin32Installer.GetWindowTextLengthW(@edit_log)
-        LibWin32Installer.SendMessageW(@edit_log, Win32::EM_SETSEL, len.to_u64, len.to_i64)
+        LibWin32Installer.SendMessageW(@edit_log, Win32::EM_SETSEL, len.to_u64!, len.to_i64!)
         w = Win32.wstr("#{line}\r\n")
-        LibWin32Installer.SendMessageW(@edit_log, Win32::EM_REPLACESEL, 0_u64, w.to_unsafe.address.to_i64)
+        LibWin32Installer.SendMessageW(@edit_log, Win32::EM_REPLACESEL, 0_u64, w.to_unsafe.address.to_i64!)
         LibWin32Installer.SendMessageW(@edit_log, Win32::EM_SCROLLCARET, 0_u64, 0_i64)
       end
 
@@ -776,38 +835,43 @@ require "./engine"
 
           LibWin32Installer.SetBkMode(hdc, Win32::TRANSPARENT)
 
+          text_left = sc(24)
+          unless @icon_banner.null?
+            icon_sz = sc(44)
+            LibWin32Installer.DrawIconEx(hdc, sc(20), sc(14), @icon_banner, icon_sz, icon_sz, 0_u32, nil, Win32::DI_NORMAL)
+            text_left = sc(76)
+          end
+
           # Banner Title
           old_font = LibWin32Installer.SelectObject(hdc, @font_title)
           LibWin32Installer.SetTextColor(hdc, Win32.rgb(255, 255, 255))
-          title_rc = LibWin32Installer::RECT.new(left: sc(24), top: sc(14), right: rc.right - sc(24), bottom: sc(44))
+          title_rc = LibWin32Installer::RECT.new(left: text_left, top: sc(14), right: rc.right - sc(24), bottom: sc(44))
           w_t = Win32.wstr(app_title)
           LibWin32Installer.DrawTextW(hdc, w_t.to_unsafe, -1, pointerof(title_rc), Win32::DT_LEFT | Win32::DT_SINGLELINE | Win32::DT_NOPREFIX)
 
           # Banner Subtitle
           LibWin32Installer.SelectObject(hdc, @font_sub)
           LibWin32Installer.SetTextColor(hdc, Win32.rgb(168, 198, 250))
-          sub_rc = LibWin32Installer::RECT.new(left: sc(24), top: sc(44), right: rc.right - sc(24), bottom: sc(66))
+          sub_rc = LibWin32Installer::RECT.new(left: text_left, top: sc(44), right: rc.right - sc(24), bottom: sc(66))
           w_s = Win32.wstr(header_subtitle)
           LibWin32Installer.DrawTextW(hdc, w_s.to_unsafe, -1, pointerof(sub_rc), Win32::DT_LEFT | Win32::DT_SINGLELINE | Win32::DT_NOPREFIX)
 
           LibWin32Installer.SelectObject(hdc, old_font)
           LibWin32Installer.EndPaint(hwnd, pointerof(ps))
           return 0_i64
-
         when Win32::WM_CTLCOLORSTATIC, Win32::WM_CTLCOLORBTN
           hdc = LibWin32Installer::HDC.new(w_param)
-          ctrl_hwnd = LibWin32Installer::HWND.new(l_param.to_u64)
+          ctrl_hwnd = Win32.lparam_to_handle(l_param)
           # Keep multi-line readonly log box white; static labels & checkboxes match body background cleanly
           if ctrl_hwnd != @edit_log
             LibWin32Installer.SetBkMode(hdc, Win32::TRANSPARENT)
             LibWin32Installer.SetBkColor(hdc, Win32.rgb(248, 250, 253))
             LibWin32Installer.SetTextColor(hdc, Win32.rgb(24, 32, 46))
-            return @brush_body.address.to_i64
+            return Win32.handle_to_lresult(@brush_body)
           end
-
         when Win32::WM_COMMAND
-          ctrl_id = (w_param & 0xFFFF_u64).to_i32
-          notif = ((w_param >> 16) & 0xFFFF_u64).to_u32
+          ctrl_id = (w_param & 0xFFFF_u64).to_i32!
+          notif = ((w_param >> 16) & 0xFFFF_u64).to_u32!
 
           if ctrl_id == ID_EDIT_DIR && notif == Win32::EN_CHANGE
             update_disk_space_label(ctrl_text(@edit_dir))
@@ -836,13 +900,11 @@ require "./engine"
               return 0_i64
             end
           end
-
         when Win32::WM_CLOSE
           return 0_i64 if @busy
           @exit_code = 2 if @step == 1
           LibWin32Installer.DestroyWindow(hwnd)
           return 0_i64
-
         when Win32::WM_DESTROY
           LibWin32Installer.PostQuitMessage(@exit_code)
           return 0_i64
@@ -857,6 +919,8 @@ require "./engine"
         else
           LibWin32Installer.DefWindowProcW(hwnd, msg, w_param, l_param)
         end
+      rescue
+        LibWin32Installer.DefWindowProcW(hwnd, msg, w_param, l_param)
       end
     end
 
@@ -990,7 +1054,12 @@ require "./engine"
           end
         end
       rescue ex
-        safe_console_log("[FATAL] #{ex.message}")
+        safe_console_log("[FATAL] #{ex.class}: #{ex.message}")
+        unless argv.any? { |a| u = a.upcase; a == "--silent" || a == "-s" || a == "-q" || u == "/SILENT" || u == "/VERYSILENT" || u == "/S" || u == "/Q" }
+          w_err = Win32.wstr("Lapis Setup encountered an unexpected error:\r\n\r\n#{ex.class}: #{ex.message}")
+          w_cap = Win32.wstr("Lapis Setup")
+          LibWin32Installer.MessageBoxW(nil, w_err.to_unsafe, w_cap.to_unsafe, Win32::MB_OK | Win32::MB_ICONERROR)
+        end
         1
       ensure
         LibWin32Installer.w32_CoUninitialize

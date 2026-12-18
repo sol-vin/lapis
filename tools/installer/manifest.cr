@@ -5,7 +5,7 @@ require "file_utils"
 module Lapis
   module Installer
     LPSI_MAGIC     = 0x4953504C_u32 # "LPSI" in little-endian ASCII
-    FORMAT_VERSION =           1_u32
+    FORMAT_VERSION =          1_u32
     FOOTER_SIZE    =             32
 
     struct ShortcutSpec

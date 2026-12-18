@@ -812,8 +812,8 @@ CONTROL
           end
         end
 
-        # Stage docs and license into {app}
-        ["README.md", "LICENSE"].each do |doc|
+        # Stage docs, license, and godot-version.yml into {app}
+        ["README.md", "LICENSE", "godot-version.yml"].each do |doc|
           doc_path = root.join(doc)
           safe_copy(doc_path, stage_dir.join(doc)) if File.exists?(doc_path)
         end
