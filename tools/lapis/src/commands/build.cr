@@ -22,7 +22,7 @@ module Lapis
   module Commands
     module Build
       SKIP_GD_SCAN_DIRS = Bind::Project::SKIP_SCAN_DIRS
-      SKIP_CR_SCAN_DIRS = Set{".godot", ".git", "bin", "docs", "dist", "scratch"}
+      SKIP_CR_SCAN_DIRS = Set{".godot", ".git", ".shards", ".crystal", "bin", "docs", "dist", "scratch"}
 
       @@cached_base_crystal_path : String? = nil
 
@@ -45,6 +45,8 @@ module Lapis
         entries = Dir.children(current_dir.to_s).sort!
         entries.each do |entry|
           next if SKIP_CR_SCAN_DIRS.includes?(entry)
+          next if entry == "lib" && current_dir.parent.basename == "addons"
+          next if entry == "lapis" && current_dir.basename == "lib" && current_dir.parent.parent.basename == "addons"
           child = current_dir.join(entry)
           info = File.info?(child.to_s, follow_symlinks: false)
           next unless info
@@ -249,14 +251,14 @@ module Lapis
 
         src_dir = if sp = source_path
                     Path.new(sp).expand
-                  elsif Dir.exists?(proj_lib.join("lapis/src"))
-                    proj_lib.join("lapis/src")
-                  elsif Dir.exists?(proj_lib.join("libgodot/src"))
-                    proj_lib.join("libgodot/src")
                   elsif (hl = host_lib) && Dir.exists?(hl.join("lapis/src"))
                     hl.join("lapis/src")
                   elsif (hl = host_lib) && Dir.exists?(hl.join("libgodot/src"))
                     hl.join("libgodot/src")
+                  elsif Dir.exists?(proj_lib.join("lapis/src"))
+                    proj_lib.join("lapis/src")
+                  elsif Dir.exists?(proj_lib.join("libgodot/src"))
+                    proj_lib.join("libgodot/src")
                   elsif Dir.exists?(root.join("src")) && (File.exists?(root.join("src/libgodot.cr")) || File.exists?(root.join("src/lapis.cr")))
                     root.join("src")
                   elsif (global = Core::Env.global_libgodot_path) && Dir.exists?(global.join("src"))
@@ -271,10 +273,10 @@ module Lapis
         if hp = host_proj_dir
           path_parts << hp.join("addons").to_s if Dir.exists?(hp.join("addons"))
         end
-        path_parts << proj_lib.to_s if Dir.exists?(proj_lib)
-        if (hl = host_lib) && Dir.exists?(hl) && hl != proj_lib
+        if (hl = host_lib) && Dir.exists?(hl)
           path_parts << hl.to_s
         end
+        path_parts << proj_lib.to_s if Dir.exists?(proj_lib) && proj_lib != host_lib
         path_parts << root.join("lib").to_s if Dir.exists?(root.join("lib")) && root.join("lib") != proj_lib
         if (global = Core::Env.global_libgodot_path) && Dir.exists?(global.join("lib"))
           glib = global.join("lib")
@@ -1094,17 +1096,24 @@ module Lapis
         Sync.ensure_extension_list(proj_dir)
 
         # Ensure all shard.yml dependencies (including GitHub/local addons and embedded engine libs) are installed in lib/
-        if !Core::Env.is_libgodot_repo?(root) && !Core::Env.is_libgodot_repo?(proj_dir)
-          if File.exists?(proj_dir.join("shard.yml"))
-            Commands::ShardManager.ensure_dependencies(proj_dir)
-          elsif !Core::BakedFileSystem.engine_libs_present?(proj_dir) && Core::BakedFileSystem.files_with_prefix("src").size > 0
-            Core::Logger.step("Deps", "Extracting embedded Lapis engine library into lib/lapis...")
-            Core::BakedFileSystem.extract_engine_lib(proj_dir.join("lib/lapis"), overwrite: true)
+        norm_proj = Core::WorkspaceRelocator.normalize_root(proj_dir.expand)
+        is_monorepo_subproject = Core::Env.is_libgodot_repo?(root) &&
+                                 norm_proj.starts_with?(Core::WorkspaceRelocator.normalize_root(root.expand) + "/") &&
+                                 !norm_proj.includes?("/scratch/")
+
+        if !Core::Env.is_libgodot_repo?(proj_dir) && !is_monorepo_subproject
+          if !Core::Env.is_libgodot_repo?(root)
+            if File.exists?(proj_dir.join("shard.yml"))
+              Commands::ShardManager.ensure_dependencies(proj_dir)
+            elsif !Core::BakedFileSystem.engine_libs_present?(proj_dir) && Core::BakedFileSystem.files_with_prefix("src").size > 0
+              Core::Logger.step("Deps", "Extracting embedded Lapis engine library into lib/lapis...")
+              Core::BakedFileSystem.extract_engine_lib(proj_dir.join("lib/lapis"), overwrite: true)
+            end
           end
 
           # Stage crystal_bridge and CRT DLLs prior to compilation so headless Godot GDScript dumps load cleanly
           Deps.ensure_bridge_and_plugin(proj_dir, need_plugin: false)
-          Deps.run(["-t", bin_dir.to_s])
+          Deps.run(["-t", bin_dir.to_s, "--skip-engine-extract"])
           if Dir.exists?(proj_dir.join("addons/crystal_integration"))
             Deps.run(["-t", proj_dir.join("addons/crystal_integration/bin").to_s, "--addon"])
           end
@@ -1150,8 +1159,8 @@ module Lapis
         return code if code != 0
 
         # Ensure runtime dependencies & bridge are synced into bin
-        Deps.run(["-t", bin_dir.to_s])
-        Sync.run(["-t", bin_dir.to_s, "--bins-only"])
+        Deps.run(["-t", bin_dir.to_s, "--skip-engine-extract"])
+        Sync.run(["-p", proj_dir.to_s, "-t", bin_dir.to_s, "--bins-only"])
 
         # Sync game binary & PDB to addons/crystal_integration/bin if present
         ci_bin = proj_dir.join("addons/crystal_integration/bin")
@@ -1175,8 +1184,8 @@ module Lapis
             dst_pdb = root_bin.join(output_lib.basename.to_s.sub(/\.dll$/, ".pdb"))
             Commands::Deps.safe_copy(src_pdb, dst_pdb) if File.exists?(src_pdb)
           end
-          Deps.run(["-t", root_bin.to_s])
-          Sync.run(["-t", root_bin.to_s, "--bins-only"])
+          Deps.run(["-t", root_bin.to_s, "--skip-engine-extract"])
+          Sync.run(["-p", proj_dir.to_s, "-t", root_bin.to_s, "--bins-only"])
         end
 
         Core::Logger.success("Game library compiled and synced: #{output_lib.basename}")
@@ -2835,6 +2844,25 @@ HELP
         has_output_arg = args.any? { |a| a == "-o" || a.starts_with?("-o=") || a.starts_with?("--output") }
 
         if !has_entry_arg && !has_output_arg
+          explicit_proj : Path? = nil
+          args.each_with_index do |a, i|
+            if (a == "-p" || a == "--path") && i + 1 < args.size
+              explicit_proj = Path.new(args[i + 1]).expand
+              break
+            elsif a.starts_with?("-p=") || a.starts_with?("--path=")
+              explicit_proj = Path.new(a.split("=", 2)[1]).expand
+              break
+            end
+          end
+
+          if ep = explicit_proj
+            if File.exists?(ep.join("src/main.cr"))
+              return build_game(args)
+            elsif Dir.exists?(ep.join("addons"))
+              return build_addons(args)
+            end
+          end
+
           curr = Path.new(Dir.current).expand
           root = Core::Env::ROOT_DIR
           nearest = Core::Env.find_project_dir(curr)

@@ -6,6 +6,8 @@ require "../core/godot_finder"
 require "../core/workspace_relocator"
 require "./sync"
 require "./deps"
+require "./clean"
+require "./build"
 require "./shard_manager"
 require "file_utils"
 require "option_parser"
@@ -27,6 +29,11 @@ synchronizes multiplatform CI/Release GitHub Actions workflows.
 
 Options:
   -p, --path=PATH         Target Godot project or addon directory (default: current directory)
+  --full                  One-shot upgrade (--keep-remote-shard --pull --shards --clean --build)
+  --pull / --no-pull      Normalize CRLF-only diffs and run 'git pull --ff-only' before upgrading
+  --shards / --no-shards  Run 'shards update' and purge recursive Windows junctions
+  --clean                 Clean stale build artifacts and nested addon lib/lapis before re-syncing
+  --build                 Compile all Crystal addons and game library after upgrading
   --targets-only          Only backfill .gdextension, export_presets.cfg, and Makefile Web/Android targets
   --keep-remote-shard     Keep 'github: sol-vin/lapis' (updated to branch: 4.8-stable) in shard.yml
   --workflows             Refresh .github/workflows/{ci,release}.yml with WebAssembly & Android CI jobs
@@ -37,6 +44,7 @@ Options:
 
 Examples:
   lapis upgrade
+  lapis upgrade --full
   lapis upgrade -p path/to/my_game
   lapis upgrade --keep-remote-shard --workflows
   lapis upgrade --targets-only
@@ -473,6 +481,102 @@ MAKE
         nil
       end
 
+      # Aligns any nested `addons/<name>/shard.yml` Lapis branch reference to `EMBEDDED_GODOT_VERSION`
+      # and removes redundant/stale `addons/<name>/lib/lapis` copies (never touching `addons/crystal_integration`).
+      def self.upgrade_nested_addons!(target_dir : Path) : Int32
+        addons_root = target_dir.join("addons")
+        return 0 unless Dir.exists?(addons_root)
+
+        updated_count = 0
+        Dir.children(addons_root).sort.each do |sub_name|
+          next if sub_name == "crystal_integration"
+          sub_dir = addons_root.join(sub_name)
+          next unless Dir.exists?(sub_dir)
+          sub_shard = sub_dir.join("shard.yml")
+          next unless File.exists?(sub_shard)
+
+          touched = false
+          sub_content = File.read(sub_shard) rescue ""
+          sub_mig = migrate_shard_lapis_dependency(sub_content, keep_remote_shard: true)
+          if sub_mig[:modified]
+            File.write(sub_shard, sub_mig[:content])
+            Core::Logger.step("Upgrade", "Aligned addons/#{sub_name}/shard.yml sol-vin/lapis branch to #{Core::GodotFinder::EMBEDDED_GODOT_VERSION}")
+            touched = true
+          end
+
+          nested_lapis = sub_dir.join("lib/lapis")
+          if Dir.exists?(nested_lapis) || Core::WorkspaceRelocator.reparse_point_or_symlink?(nested_lapis)
+            Commands::Clean.safe_remove_dir_or_link!(nested_lapis)
+            Core::Logger.step("Upgrade", "Removed stale nested addons/#{sub_name}/lib/lapis")
+            touched = true
+          end
+
+          nested_lib = sub_dir.join("lib")
+          if Dir.exists?(nested_lib) && !Core::WorkspaceRelocator.reparse_point_or_symlink?(nested_lib)
+            Sync.purge_recursive_shard_symlinks(sub_dir)
+            rem = (Dir.children(nested_lib) rescue ["_"]).reject { |c| c == ".gdignore" || c == ".shards.info" }
+            Commands::Clean.safe_remove_dir_or_link!(nested_lib) if rem.empty?
+          end
+
+          nested_lock = sub_dir.join("shard.lock")
+          if File.exists?(nested_lock)
+            File.delete(nested_lock) rescue nil
+            touched = true
+          end
+
+          updated_count += 1 if touched
+        end
+
+        updated_count
+      end
+
+      # Normalizes CRLF/LF-only tracked noise (common on Windows `.import` / `project.godot` files)
+      # without clobbering real user edits, then executes `git pull --ff-only` when a remote exists.
+      def self.pull_git_cleanly!(target_dir : Path) : Bool
+        has_git_meta = Dir.exists?(target_dir.join(".git")) || File.exists?(target_dir.join(".git"))
+        unless has_git_meta
+          Core::Logger.info("Skipping git pull: '#{target_dir.basename}' is not a git repository.")
+          return true
+        end
+
+        unless Process.find_executable("git")
+          Core::Logger.warn("Cannot run --pull: 'git' executable not found in PATH.")
+          return false
+        end
+
+        remotes_res = Core::ProcessRunner.capture("git", ["remote"], chdir: target_dir.to_s)
+        if !remotes_res[:status].success? || remotes_res[:output].strip.empty?
+          Core::Logger.info("Skipping git pull: no git remote configured in '#{target_dir.basename}'.")
+          return true
+        end
+
+        status_res = Core::ProcessRunner.capture("git", ["status", "--porcelain", "--untracked-files=no"], chdir: target_dir.to_s)
+        if status_res[:status].success? && !status_res[:output].strip.empty?
+          staged_res = Core::ProcessRunner.capture("git", ["diff", "--cached", "--quiet"], chdir: target_dir.to_s)
+          eol_diff_res = Core::ProcessRunner.capture("git", ["diff", "--ignore-space-at-eol", "--quiet"], chdir: target_dir.to_s)
+          if staged_res[:status].success? && eol_diff_res[:status].success?
+            Core::Logger.step("Git", "Normalizing CRLF/LF line-ending-only changes in #{target_dir.basename}...")
+            Core::ProcessRunner.capture("git", ["checkout", "--", "."], chdir: target_dir.to_s)
+          else
+            Core::Logger.warn("Local uncommitted edits detected in #{target_dir.basename}; skipping 'git checkout -- .' to preserve local work.")
+          end
+        end
+
+        Core::Logger.step("Git", "Pulling latest upstream changes in #{target_dir.basename} (git pull --ff-only)...")
+        pull_res = Core::ProcessRunner.capture("git", ["pull", "--ff-only"], chdir: target_dir.to_s)
+        if pull_res[:status].success?
+          summary = pull_res[:output].lines.last?.try(&.strip)
+          summary = "up to date" if summary.nil? || summary.empty?
+          Core::Logger.success("Git pull completed (#{summary}).")
+          true
+        else
+          err_msg = (pull_res[:error] + "\n" + pull_res[:output]).strip
+          first_err = err_msg.lines.first?.try(&.strip) || "fast-forward not possible"
+          Core::Logger.warn("Git pull --ff-only aborted: #{first_err}. Commit or stash local changes and re-run.")
+          false
+        end
+      end
+
       def self.run(args : Array(String)) : Int32
         if args.includes?("-h") || args.includes?("--help")
           print_help
@@ -485,10 +589,22 @@ MAKE
         targets_only = false
         keep_remote_shard = false
         sync_workflows = false
+        full_mode = false
+        pull_opt : Bool? = nil
+        shards_opt : Bool? = nil
+        run_clean = false
+        run_build = false
 
         OptionParser.parse(args) do |parser|
           parser.banner = "Usage: lapis upgrade [options]"
           parser.on("-p PATH", "--path=PATH", "Target Godot project directory") { |p| proj_path = p }
+          parser.on("--full", "One-shot full upgrade (--keep-remote-shard --pull --shards --clean --build)") { full_mode = true }
+          parser.on("--pull", "Normalize CRLF-only diffs and run 'git pull --ff-only' before upgrading") { pull_opt = true }
+          parser.on("--no-pull", "Skip git pull even when --full is specified") { pull_opt = false }
+          parser.on("--shards", "Run 'shards update' and clean recursive junctions") { shards_opt = true }
+          parser.on("--no-shards", "Skip running 'shards update'") { shards_opt = false }
+          parser.on("--clean", "Run clean & sync across project before staging runtime binaries") { run_clean = true }
+          parser.on("--build", "Compile Crystal addons and game binary after upgrading") { run_build = true }
           parser.on("--targets-only", "Only backfill .gdextension, export_presets.cfg, and Makefile targets") { targets_only = true }
           parser.on("--keep-remote-shard", "Keep github: sol-vin/lapis (branch: 4.8-stable) in shard.yml") { keep_remote_shard = true }
           parser.on("--workflows", "Refresh .github/workflows/{ci,release}.yml with Web & Android jobs") { sync_workflows = true }
@@ -514,19 +630,54 @@ MAKE
           return 1
         end
 
+        if full_mode
+          keep_remote_shard = true
+          run_clean = true
+          run_build = true
+        end
+
+        pull_git = if !(po = pull_opt).nil?
+                     po
+                   elsif full_mode
+                     (Dir.exists?(target_dir.join(".git")) || File.exists?(target_dir.join(".git"))) && ENV["LAPIS_OFFLINE"]? != "1"
+                   else
+                     false
+                   end
+
+        has_remote_deps = File.exists?(shard_path) && ShardManager.read_dependencies(shard_path).any? { |d| d.source_type != "path" }
+        update_shards = if !(so = shards_opt).nil?
+                          so
+                        elsif full_mode
+                          ENV["LAPIS_OFFLINE"]? != "1" && has_remote_deps
+                        elsif keep_remote_shard
+                          ENV["LAPIS_OFFLINE"]? != "1" && has_remote_deps &&
+                            (File.exists?(target_dir.join("shard.lock")) || Dir.exists?(target_dir.join("lib")))
+                        else
+                          false
+                        end
+
         addon_name = detect_standalone_addon(target_dir)
         is_addon = !addon_name.nil?
 
         Core::Logger.step("Upgrade", "Upgrading #{is_addon ? "addon '#{addon_name}'" : "project '#{target_dir.basename}'"} to Lapis v#{Lapis::VERSION}...")
 
         if dry_run
+          Core::Logger.info("[Dry Run] Would normalize CRLF-only git diffs and run 'git pull --ff-only'") if pull_git
           Core::Logger.info("[Dry Run] Would backfill Android & WebAssembly targets in .gdextension, export_presets.cfg, and Makefile")
           unless targets_only
             Core::Logger.info("[Dry Run] Would upgrade engine bindings in #{target_dir.join("lib/lapis")}") unless keep_remote_shard
-            Core::Logger.info("[Dry Run] Would update shard.yml dependencies")
+            Core::Logger.info("[Dry Run] Would update shard.yml dependencies and prune stale nested addons/*/lib/lapis")
+            Core::Logger.info("[Dry Run] Would run 'shards update' and heal Windows junctions") if update_shards
+            Core::Logger.info("[Dry Run] Would clean stale build artifacts across #{target_dir}") if run_clean
+            Core::Logger.info("[Dry Run] Would synchronize version-matched crystal_bridge & plugin runtime binaries")
           end
           Core::Logger.info("[Dry Run] Would sync .github/workflows/{ci,release}.yml") if sync_workflows
+          Core::Logger.info("[Dry Run] Would compile Crystal addons and project binary") if run_build && !targets_only
           return 0
+        end
+
+        if pull_git
+          return 1 unless pull_git_cleanly!(target_dir)
         end
 
         unless targets_only
@@ -556,6 +707,19 @@ MAKE
             File.write(rel_shard, rel_mig[:content]) if rel_mig[:modified]
           end
 
+          # 2b. Align nested addons/*/shard.yml branches and purge stale nested addons/*/lib/lapis copies
+          unless Core::Env.is_libgodot_repo?(target_dir)
+            upgrade_nested_addons!(target_dir)
+          end
+
+          # 2c. Update remote Crystal shard dependencies when enabled
+          if update_shards && File.exists?(shard_path)
+            shards_ok = ShardManager.run_shards_update(target_dir)
+            if !shards_ok && shards_opt == true
+              return 1
+            end
+          end
+
           # 3. Refresh crystal_integration GDExtension addon files (for game projects or projects already using crystal_integration)
           addon_dir = target_dir.join("addons/crystal_integration")
           if !is_addon || Dir.exists?(addon_dir)
@@ -575,36 +739,44 @@ MAKE
           end
           Sync.ensure_extension_list(target_dir) if File.exists?(godot_proj)
 
-          # 5. Synchronize runtime binaries directly onto target_dir (unless keeping a clean remote git working tree)
-          unless keep_remote_shard
-            bin_dir = target_dir.join("bin")
-            FileUtils.mkdir_p(bin_dir) unless Dir.exists?(bin_dir)
-            File.write(bin_dir.join(".gdignore"), "") unless File.exists?(bin_dir.join(".gdignore"))
+          # 5a. Optional workspace clean prior to re-staging fresh runtime & editor plugin binaries
+          if run_clean && !Core::Env.is_libgodot_repo?(target_dir)
+            Commands::Clean.run(["-p", target_dir.to_s])
+          end
 
-            need_editor_plugin = !is_addon || Dir.exists?(addon_dir)
-            Deps.ensure_bridge_and_plugin(target_dir, need_plugin: need_editor_plugin)
-            Deps.run(["-t", bin_dir.to_s])
+          # 5b. Always synchronize gitignored runtime & editor plugin binaries directly onto target_dir
+          bin_dir = target_dir.join("bin")
+          FileUtils.mkdir_p(bin_dir) unless Dir.exists?(bin_dir)
+          File.write(bin_dir.join(".gdignore"), "") unless File.exists?(bin_dir.join(".gdignore"))
 
-            if need_editor_plugin
-              addon_bin = addon_dir.join("bin")
-              FileUtils.mkdir_p(addon_bin) unless Dir.exists?(addon_bin)
-              Deps.run(["-t", addon_bin.to_s, "--addon"])
-            end
+          need_editor_plugin = !is_addon || Dir.exists?(addon_dir)
+          Deps.ensure_bridge_and_plugin(target_dir, need_plugin: need_editor_plugin, force: true)
+          deps_bin_args = ["-t", bin_dir.to_s]
+          deps_bin_args << "--skip-engine-extract" if keep_remote_shard
+          Deps.run(deps_bin_args)
 
-            if is_addon && (aname = addon_name)
-              standalone_addon_dir = target_dir.join("addons", aname)
-              if Dir.exists?(standalone_addon_dir)
-                standalone_addon_bin = standalone_addon_dir.join("bin")
-                FileUtils.mkdir_p(standalone_addon_bin) unless Dir.exists?(standalone_addon_bin)
-                Deps.run(["-t", standalone_addon_bin.to_s, "--addon"])
-              end
+          if need_editor_plugin
+            addon_bin = addon_dir.join("bin")
+            FileUtils.mkdir_p(addon_bin) unless Dir.exists?(addon_bin)
+            Deps.run(["-t", addon_bin.to_s, "--addon"])
+          end
+
+          if is_addon && (aname = addon_name)
+            standalone_addon_dir = target_dir.join("addons", aname)
+            if Dir.exists?(standalone_addon_dir)
+              standalone_addon_bin = standalone_addon_dir.join("bin")
+              FileUtils.mkdir_p(standalone_addon_bin) unless Dir.exists?(standalone_addon_bin)
+              Deps.run(["-t", standalone_addon_bin.to_s, "--addon"])
             end
           end
 
           unless Core::Env.is_libgodot_repo?(target_dir)
             Sync.purge_stray_monorepo_dirs(target_dir)
             Sync.purge_recursive_shard_symlinks(target_dir)
-            Core::WorkspaceRelocator.heal!(target_dir) unless keep_remote_shard
+            Core::WorkspaceRelocator.heal!(target_dir)
+            if run_clean
+              Sync.run(["-p", target_dir.to_s, "--bins-only"])
+            end
           end
 
           # 6. Verify pre-commit hook if .githooks directory exists
@@ -645,6 +817,21 @@ MAKE
         if sync_workflows
           wf_count = ensure_ci_workflows!(target_dir, is_addon: is_addon)
           Core::Logger.success("Synchronized #{wf_count} multiplatform GitHub Actions workflow(s) in .github/workflows/") if wf_count > 0
+        end
+
+        # 11. Optional post-upgrade compilation of addons and game binary
+        if run_build && !targets_only
+          build_code = if File.exists?(target_dir.join("src/main.cr"))
+                         Commands::Build.build_game(["-p", target_dir.to_s])
+                       elsif Dir.exists?(target_dir.join("addons"))
+                         Commands::Build.build_addons(["-p", target_dir.to_s])
+                       else
+                         0
+                       end
+          if build_code != 0
+            Core::Logger.error("Post-upgrade build failed with exit code #{build_code}.")
+            return build_code
+          end
         end
 
         puts

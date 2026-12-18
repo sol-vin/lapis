@@ -1,5 +1,6 @@
 require "../core/env"
 require "../core/logger"
+require "../core/workspace_relocator"
 require "file_utils"
 require "option_parser"
 require "opal"
@@ -33,6 +34,7 @@ module Lapis
 Usage: lapis clean [options]
 
 Options:
+  -p, --path=PATH       Target project directory to clean (default: current workspace)
   -d, -n, --dry-run     Preview files and space to be reclaimed without deleting
   -s, --shadows         Only purge stale Windows shadow DLLs (*_loaded_*.dll/pdb)
   --docs                Also purge generated HTML documentation in docs/
@@ -106,10 +108,31 @@ HELP
       private def self.dir_size(dir : Path) : Int64
         total = 0_i64
         return total unless Dir.exists?(dir)
+        return total if Core::WorkspaceRelocator.reparse_point_or_symlink?(dir)
         Dir.glob(dir.to_s.gsub('\\', '/') + "/**/*").each do |item|
+          next if Core::WorkspaceRelocator.reparse_point_or_symlink?(item)
           total += File.size(item) if File.file?(item) rescue 0_i64
         end
         total
+      end
+
+      # Safely unlinks any symlinks or Windows NTFS reparse points inside `target` (and `target` itself)
+      # before recursive removal so external link targets are never traversed or deleted.
+      def self.safe_remove_dir_or_link!(target : Path) : Nil
+        if Core::WorkspaceRelocator.reparse_point_or_symlink?(target)
+          Core::WorkspaceRelocator.unlink_reparse_point!(target)
+          return
+        end
+        return unless Dir.exists?(target)
+        Dir.each_child(target) do |entry|
+          child = target.join(entry)
+          if Core::WorkspaceRelocator.reparse_point_or_symlink?(child)
+            Core::WorkspaceRelocator.unlink_reparse_point!(child)
+          elsif Dir.exists?(child)
+            safe_remove_dir_or_link!(child)
+          end
+        end
+        FileUtils.rm_rf(target) rescue nil
       end
 
       class CleanTracker
@@ -156,8 +179,21 @@ HELP
         purge_all = args.includes?("--all")
         shadows_only = args.includes?("-s") || args.includes?("--shadows")
         clean_docs = purge_all || args.includes?("--docs")
+        proj_path : String? = nil
 
-        root = Core::Env.find_root
+        idx = 0
+        while idx < args.size
+          arg = args[idx]
+          if (arg == "-p" || arg == "--path") && idx + 1 < args.size
+            idx += 1
+            proj_path = args[idx]
+          elsif arg.starts_with?("-p=") || arg.starts_with?("--path=")
+            proj_path = arg.split("=", 2)[1]
+          end
+          idx += 1
+        end
+
+        root = (pp = proj_path) && !pp.strip.empty? ? Path.new(pp).expand : Core::Env.find_root
         is_monorepo = Core::Env.is_libgodot_repo?(root)
         tracker = CleanTracker.new(dry_run)
 
@@ -216,6 +252,45 @@ HELP
             size = dir_size(bin_addons)
             tracker.record(bin_addons, size, is_dir: true)
             FileUtils.rm_rf(bin_addons) unless dry_run rescue nil
+          end
+
+          # Prune redundant nested addons/<name>/lib/lapis copies (preserving addons/crystal_integration untouched)
+          addons_root = root.join("addons")
+          if Dir.exists?(addons_root)
+            Dir.each_child(addons_root) do |addon_name|
+              next if addon_name == "crystal_integration"
+              addon_dir = addons_root.join(addon_name)
+              next unless Dir.exists?(addon_dir) && File.exists?(addon_dir.join("shard.yml"))
+
+              if purge_all
+                nested_lib = addon_dir.join("lib")
+                if Dir.exists?(nested_lib) || Core::WorkspaceRelocator.reparse_point_or_symlink?(nested_lib)
+                  size = dir_size(nested_lib)
+                  tracker.record(nested_lib, size, is_dir: true)
+                  safe_remove_dir_or_link!(nested_lib) unless dry_run
+                end
+                nested_lock = addon_dir.join("shard.lock")
+                if File.exists?(nested_lock)
+                  size = File.size(nested_lock) rescue 0_i64
+                  tracker.record(nested_lock, size)
+                  File.delete(nested_lock) unless dry_run rescue nil
+                end
+              else
+                nested_lapis = addon_dir.join("lib/lapis")
+                if Dir.exists?(nested_lapis) || Core::WorkspaceRelocator.reparse_point_or_symlink?(nested_lapis)
+                  size = dir_size(nested_lapis)
+                  tracker.record(nested_lapis, size, is_dir: true)
+                  unless dry_run
+                    safe_remove_dir_or_link!(nested_lapis)
+                    nested_lib = addon_dir.join("lib")
+                    if Dir.exists?(nested_lib) && !Core::WorkspaceRelocator.reparse_point_or_symlink?(nested_lib)
+                      rem = (Dir.children(nested_lib) rescue ["_"]).reject { |c| c == ".gdignore" || c == ".shards.info" }
+                      safe_remove_dir_or_link!(nested_lib) if rem.empty?
+                    end
+                  end
+                end
+              end
+            end
           end
         end
 

@@ -150,6 +150,60 @@ module Lapis
         false
       end
 
+      # Extracts an embedded null-delimited Godot milestone token (e.g. "4.8-stable")
+      # directly from raw binary bytes without UTF-8 String validation or PCRE2 Regex.
+      def self.detect_embedded_godot_version(binary_path : Path | String) : String?
+        path_str = binary_path.to_s
+        return nil unless File.exists?(path_str) && !Dir.exists?(path_str)
+
+        chunk_cap = 65_536
+        overlap_cap = 40
+        buf = Bytes.new(chunk_cap + overlap_cap)
+        carry = 0
+
+        File.open(path_str, "rb") do |f|
+          loop do
+            n_read = f.read(buf[carry, chunk_cap])
+            break if n_read <= 0
+            window_len = carry + n_read
+
+            i = 0
+            while i + 4 < window_len
+              if buf[i] == 0_u8 && buf[i + 1] == '4'.ord.to_u8 && buf[i + 2] == '.'.ord.to_u8 &&
+                 buf[i + 3] >= '0'.ord.to_u8 && buf[i + 3] <= '9'.ord.to_u8
+                j = i + 4
+                while j < window_len && j - i < 36 && buf[j] >= '0'.ord.to_u8 && buf[j] <= '9'.ord.to_u8
+                  j += 1
+                end
+                if j < window_len && buf[j] == '-'.ord.to_u8
+                  k = j + 1
+                  while k < window_len && k - i < 36 &&
+                        ((buf[k] >= 'a'.ord.to_u8 && buf[k] <= 'z'.ord.to_u8) ||
+                        (buf[k] >= 'A'.ord.to_u8 && buf[k] <= 'Z'.ord.to_u8) ||
+                        (buf[k] >= '0'.ord.to_u8 && buf[k] <= '9'.ord.to_u8) ||
+                        buf[k] == '.'.ord.to_u8 || buf[k] == '_'.ord.to_u8)
+                    k += 1
+                  end
+                  if k > j + 1 && k < window_len && buf[k] == 0_u8
+                    return String.new(buf[i + 1, k - (i + 1)])
+                  end
+                elsif j < window_len && buf[j] == 0_u8
+                  return String.new(buf[i + 1, j - (i + 1)])
+                end
+              end
+              i += 1
+            end
+
+            keep = Math.min(overlap_cap, window_len)
+            buf.copy_from(buf[window_len - keep, keep])
+            carry = keep
+          end
+        end
+        nil
+      rescue
+        nil
+      end
+
       # Validates a Godot binary against the expected version.
       # Returns true if matched, false otherwise.
       def self.verify_version(binary_path : String, expected : String, strict : Bool = false) : Bool

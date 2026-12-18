@@ -420,8 +420,8 @@ module Lapis
           Core::Env.purge_foreign_binaries(stage_addon)
         end
 
-        # Include docs and license
-        ["README.md", "LICENSE", "shard.yml"].each do |f|
+        # Include docs, license, and Godot engine version manifest
+        ["README.md", "LICENSE", "shard.yml", "godot-version.yml"].each do |f|
           safe_copy(root.join(f), stage_dir.join(f))
         end
 
@@ -512,6 +512,7 @@ CONTROL
         ["README.md", "LICENSE"].each do |doc|
           safe_copy(root.join(doc), stage_dir.join("usr/share/doc/lapis/#{doc}"))
         end
+        safe_copy(root.join("godot-version.yml"), stage_dir.join("usr/share/lapis/godot-version.yml"))
 
         FileUtils.mkdir_p(deb_file.parent) unless Dir.exists?(deb_file.parent)
         File.delete(deb_file) if File.exists?(deb_file)

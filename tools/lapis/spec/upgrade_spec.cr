@@ -301,4 +301,163 @@ CR
       File.exists?(external_target.join("src/lapis.cr")).should be_false
     end
   end
+
+  it "purges stale nested addons/*/lib/lapis, preserves crystal_integration libs, syncs runtime DLLs under --keep-remote-shard, and avoids double-rebuild" do
+    LapisSpecHelper.with_temp_dir("upgrade_nested_addons_7dfps_test") do |dir|
+      proj_dir = dir.join("seven_day_fps_2026")
+      FileUtils.mkdir_p(proj_dir.join("src"))
+      FileUtils.mkdir_p(proj_dir.join("addons/crystal_integration/lib/windows"))
+      FileUtils.mkdir_p(proj_dir.join("addons/solvin-trenchbroom/lib/lapis/src"))
+      FileUtils.mkdir_p(proj_dir.join("addons/succ_cr/lib/lapis/src"))
+      FileUtils.mkdir_p(proj_dir.join("addons/succ_cr/src"))
+
+      File.write(proj_dir.join("project.godot"), "config_version=5\n[application]\nconfig/name=\"7DFPS\"\n")
+      File.write(proj_dir.join("addons/crystal_integration/lib/windows/sentinel_keep.lib"), "SENTINEL_GC_LIB_MUST_SURVIVE")
+
+      File.write(proj_dir.join("shard.yml"), <<-YAML
+name: seven_day_fps_2026
+version: 0.1.0
+dependencies:
+  lapis:
+    github: sol-vin/lapis
+    branch: 4.8-rc1
+  succ_cr:
+    path: ./addons/succ_cr
+  solvin-trenchbroom:
+    path: ./addons/solvin-trenchbroom
+targets:
+  game:
+    main: src/main.cr
+YAML
+      )
+
+      # Seed stale v0.7.4 nested lib/lapis folders (with poisoned syntax that would fail compilation if shadowed)
+      ["solvin-trenchbroom", "succ_cr"].each do |aname|
+        adir = proj_dir.join("addons", aname)
+        File.write(adir.join("shard.yml"), "name: #{aname}\nversion: 0.1.0\ndependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: 4.8-rc1\n")
+        File.write(adir.join("shard.lock"), "version: 2.0\nshards:\n  lapis:\n    version: 0.7.4\n")
+        File.write(adir.join("lib/lapis/shard.yml"), "name: lapis\nversion: 0.7.4\n")
+        File.write(adir.join("lib/lapis/src/lapis.cr"), "STALE_NESTED_LAPIS_SYNTAX_ERROR @@@\n")
+      end
+
+      File.write(proj_dir.join("addons/succ_cr/succ_cr.gdextension"), <<-GDEXT
+[configuration]
+entry_symbol = "crystal_library_init"
+compatibility_minimum = "4.1"
+reloadable = true
+
+[libraries]
+windows.debug.x86_64 = "res://addons/succ_cr/bin/crystal_bridge.dll"
+linux.debug.x86_64 = "res://addons/succ_cr/bin/crystal_bridge.so"
+macos.debug = "res://addons/succ_cr/bin/crystal_bridge.dylib"
+GDEXT
+      )
+
+      File.write(proj_dir.join("addons/succ_cr/src/main.cr"), <<-CR
+require "lapis"
+
+node SuccNestedProbe < Node3D do
+  def _ready : Void
+  end
+end
+CR
+      )
+
+      # 1. Run upgrade with --keep-remote-shard (and --no-shards for deterministic offline test)
+      res_upg = LapisSpecHelper.run_lapis(["upgrade", "--keep-remote-shard", "--no-shards", "-p", proj_dir.to_s], chdir: dir)
+      res_upg.success?.should be_true, "upgrade --keep-remote-shard failed:\n#{res_upg.all_output}"
+
+      # Stale nested lib/lapis and shard.lock removed; nested shard.yml branch aligned; crystal_integration/lib/windows/gc.lib untouched
+      Dir.exists?(proj_dir.join("addons/solvin-trenchbroom/lib/lapis")).should be_false
+      Dir.exists?(proj_dir.join("addons/succ_cr/lib/lapis")).should be_false
+      File.exists?(proj_dir.join("addons/succ_cr/shard.lock")).should be_false
+      File.read(proj_dir.join("addons/succ_cr/shard.yml")).should contain("branch: #{Lapis::Core::GodotFinder::EMBEDDED_GODOT_VERSION}")
+      File.read(proj_dir.join("addons/crystal_integration/lib/windows/sentinel_keep.lib")).should eq("SENTINEL_GC_LIB_MUST_SURVIVE")
+
+      # Runtime binaries ARE staged even under --keep-remote-shard, without extracting root lib/lapis
+      bridge_fn = Lapis::Core::Env.bridge_file
+      File.exists?(proj_dir.join("bin", bridge_fn)).should be_true
+      File.exists?(proj_dir.join("addons/crystal_integration/bin", bridge_fn)).should be_true
+      File.exists?(proj_dir.join("addons/succ_cr/bin", bridge_fn)).should be_true
+      Dir.exists?(proj_dir.join("lib/lapis")).should be_false
+
+      # 2. Verify `lapis clean -p <proj_dir>` also purges re-seeded nested addons/*/lib/lapis while preserving crystal_integration/lib/windows/gc.lib
+      FileUtils.mkdir_p(proj_dir.join("addons/succ_cr/lib/lapis/src"))
+      File.write(proj_dir.join("addons/succ_cr/lib/lapis/shard.yml"), "name: lapis\nversion: 0.7.4\n")
+      res_clean = LapisSpecHelper.run_lapis(["clean", "-p", proj_dir.to_s], chdir: dir)
+      res_clean.success?.should be_true, "clean -p failed:\n#{res_clean.all_output}"
+      Dir.exists?(proj_dir.join("addons/succ_cr/lib/lapis")).should be_false
+      File.read(proj_dir.join("addons/crystal_integration/lib/windows/sentinel_keep.lib")).should eq("SENTINEL_GC_LIB_MUST_SURVIVE")
+
+      # 3. Verify Deps.run('-t addons/succ_cr/bin --addon') does NOT re-extract addons/succ_cr/lib/lapis
+      res_deps = LapisSpecHelper.run_lapis(["deps", "-t", proj_dir.join("addons/succ_cr/bin").to_s, "--addon"], chdir: proj_dir)
+      res_deps.success?.should be_true
+      Dir.exists?(proj_dir.join("addons/succ_cr/lib/lapis")).should be_false
+
+      # 4. Seed root lib/lapis (simulating shards update), compile nested addon, and verify second build is a 0.0s cache hit (zero double-rebuild)
+      Lapis::Core::BakedFileSystem.extract_engine_lib(proj_dir.join("lib/lapis"), overwrite: true)
+      res_b1 = LapisSpecHelper.run_lapis(["build", "addons", "-p", proj_dir.to_s], chdir: proj_dir)
+      res_b1.success?.should be_true, "First addon build failed:\n#{res_b1.all_output}"
+      Dir.exists?(proj_dir.join("addons/succ_cr/lib/lapis")).should be_false
+      File.exists?(proj_dir.join("addons/succ_cr/bin", "succ_cr.#{Lapis::Core::Env.dll_ext}")).should be_true
+
+      res_b2 = LapisSpecHelper.run_lapis(["build", "addons", "-p", proj_dir.to_s], chdir: proj_dir)
+      res_b2.success?.should be_true, "Second addon build failed:\n#{res_b2.all_output}"
+      res_b2.all_output.should contain("is up to date")
+    end
+  end
+
+  it "normalizes CRLF-only git diffs and fast-forwards on 'lapis upgrade --pull' while preserving real local edits" do
+    if Process.find_executable("git")
+      LapisSpecHelper.with_temp_dir("upgrade_git_pull_crlf_test") do |dir|
+        origin_dir = dir.join("origin.git")
+        seed_dir = dir.join("seed")
+        clone_dir = dir.join("clone_proj")
+
+        Process.run("git", ["init", "--bare", origin_dir.to_s]).success?.should be_true
+        Process.run("git", ["clone", origin_dir.to_s, seed_dir.to_s]).success?.should be_true
+        [
+          ["config", "user.email", "spec@lapis.dev"],
+          ["config", "user.name", "Lapis Spec"],
+          ["config", "core.autocrlf", "false"],
+        ].each { |cfg| Process.run("git", cfg, chdir: seed_dir.to_s).success?.should be_true }
+
+        File.write(seed_dir.join("project.godot"), "config_version=5\n[application]\nconfig/name=\"PullTest\"\n")
+        File.write(seed_dir.join("icon.svg.import"), "[remap]\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\n")
+        File.write(seed_dir.join("shard.yml"), "name: pull_test\nversion: 0.1.0\ndependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: 4.8-stable\n")
+        Process.run("git", ["add", "."], chdir: seed_dir.to_s).success?.should be_true
+        Process.run("git", ["commit", "-m", "initial"], chdir: seed_dir.to_s).success?.should be_true
+        Process.run("git", ["push", "-u", "origin", "HEAD"], chdir: seed_dir.to_s).success?.should be_true
+
+        Process.run("git", ["clone", origin_dir.to_s, clone_dir.to_s]).success?.should be_true
+        Process.run("git", ["config", "core.autocrlf", "false"], chdir: clone_dir.to_s).success?.should be_true
+
+        # Push an upstream commit modifying icon.svg.import and adding upstream_marker.txt
+        File.write(seed_dir.join("icon.svg.import"), "[remap]\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://updated\"\n")
+        File.write(seed_dir.join("upstream_marker.txt"), "UPSTREAM_V2")
+        Process.run("git", ["add", "."], chdir: seed_dir.to_s).success?.should be_true
+        Process.run("git", ["commit", "-m", "upstream v2"], chdir: seed_dir.to_s).success?.should be_true
+        Process.run("git", ["push"], chdir: seed_dir.to_s).success?.should be_true
+
+        # Introduce pure LF -> CRLF noise in clone_dir/icon.svg.import (dirty git status, 0 non-EOL diff lines)
+        File.write(clone_dir.join("icon.svg.import"), "[remap]\r\nimporter=\"texture\"\r\ntype=\"CompressedTexture2D\"\r\n")
+
+        res_pull = LapisSpecHelper.run_lapis(["upgrade", "--keep-remote-shard", "--no-shards", "--pull", "-p", clone_dir.to_s], chdir: dir)
+        res_pull.success?.should be_true, "upgrade --pull failed on CRLF noise:\n#{res_pull.all_output}"
+        File.exists?(clone_dir.join("upstream_marker.txt")).should be_true
+        File.read(clone_dir.join("upstream_marker.txt")).should eq("UPSTREAM_V2")
+
+        # Now push conflicting v3 upstream while writing a REAL uncommitted edit in clone_dir: must NOT discard real user work!
+        File.write(seed_dir.join("icon.svg.import"), "[remap]\nimporter=\"texture\"\nuid=\"uid://v3\"\n")
+        Process.run("git", ["add", "."], chdir: seed_dir.to_s).success?.should be_true
+        Process.run("git", ["commit", "-m", "upstream v3"], chdir: seed_dir.to_s).success?.should be_true
+        Process.run("git", ["push"], chdir: seed_dir.to_s).success?.should be_true
+
+        File.write(clone_dir.join("icon.svg.import"), "USER_REAL_UNCOMMITTED_EDIT\n")
+        res_dirty = LapisSpecHelper.run_lapis(["upgrade", "--keep-remote-shard", "--no-shards", "--pull", "-p", clone_dir.to_s], chdir: dir)
+        res_dirty.success?.should be_false
+        File.read(clone_dir.join("icon.svg.import")).should eq("USER_REAL_UNCOMMITTED_EDIT\n")
+      end
+    end
+  end
 end

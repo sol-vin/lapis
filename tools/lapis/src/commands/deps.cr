@@ -256,7 +256,7 @@ module Lapis
       # Ensures crystal_bridge.<ext> and (when need_plugin is true) plugin.<ext> plus CRT DLLs
       # matching the project's expected Godot version are available on the host and staged into
       # the standalone project's bin/ and addons/ directories. Returns true if stale binaries were purged.
-      def self.ensure_bridge_and_plugin(project_dir : Path, need_plugin : Bool = true) : Bool
+      def self.ensure_bridge_and_plugin(project_dir : Path, need_plugin : Bool = true, force : Bool = false) : Bool
         proj = project_dir.expand
         return false if Core::Env.is_libgodot_repo?(proj)
 
@@ -267,6 +267,7 @@ module Lapis
 
         expected_ver = Core::GodotFinder.expected_version(proj.to_s)
         purged_stale = purge_mismatched_project_binaries(proj, expected_ver)
+        effective_force = force || purged_stale
 
         cand_dirs = Core::Env.candidate_runtime_dirs(proj)
         bridge_src = cand_dirs.compact_map do |d|
@@ -314,11 +315,11 @@ module Lapis
         File.write(proj_bin.join(".gdignore"), "") unless File.exists?(proj_bin.join(".gdignore"))
 
         if bs = bridge_src
-          copy_versioned_binary(bs, proj_bin.join(bridge_file), expected_ver, force: purged_stale)
+          copy_versioned_binary(bs, proj_bin.join(bridge_file), expected_ver, force: effective_force)
           if has_ci_addon
             ci_bin = proj.join("addons/crystal_integration/bin")
             FileUtils.mkdir_p(ci_bin) unless Dir.exists?(ci_bin)
-            copy_versioned_binary(bs, ci_bin.join(bridge_file), expected_ver, force: purged_stale)
+            copy_versioned_binary(bs, ci_bin.join(bridge_file), expected_ver, force: effective_force)
           end
 
           addons_parent = proj.join("addons")
@@ -331,7 +332,7 @@ module Lapis
               if gdexts.any? { |gf| (File.read(gf) rescue "").includes?("crystal_bridge") }
                 sub_bin = sub_dir.join("bin")
                 FileUtils.mkdir_p(sub_bin) unless Dir.exists?(sub_bin)
-                copy_versioned_binary(bs, sub_bin.join(bridge_file), expected_ver, force: purged_stale)
+                copy_versioned_binary(bs, sub_bin.join(bridge_file), expected_ver, force: effective_force)
               end
             end
           end
@@ -340,8 +341,8 @@ module Lapis
         if effective_need_plugin && (ps = plugin_src)
           ci_bin = proj.join("addons/crystal_integration/bin")
           FileUtils.mkdir_p(ci_bin) unless Dir.exists?(ci_bin)
-          copy_versioned_binary(ps, ci_bin.join(plugin_file), expected_ver, force: purged_stale)
-          copy_versioned_binary(ps, proj_bin.join(plugin_file), expected_ver, force: purged_stale)
+          copy_versioned_binary(ps, ci_bin.join(plugin_file), expected_ver, force: effective_force)
+          copy_versioned_binary(ps, proj_bin.join(plugin_file), expected_ver, force: effective_force)
         end
 
         # Also stage embedded compiler & companion runtime shared/static libs when present in candidate_runtime_dirs
@@ -433,7 +434,9 @@ module Lapis
           dst_path = dst.to_s
           dst_dir = File.dirname(dst_path)
           FileUtils.mkdir_p(dst_dir) unless Dir.exists?(dst_dir)
+          src_mtime = File.info?(src.to_s).try(&.modification_time)
           FileUtils.cp(src.to_s, dst_path)
+          File.touch(dst_path, src_mtime) if src_mtime rescue nil
           File.chmod(dst_path, 0o755) unless Core::Env.windows?
           Core::Logger.debug("Copied version-verified #{src} -> #{dst}")
           true
@@ -452,11 +455,11 @@ module Lapis
           if Core::WorkspaceRelocator.reparse_point_or_symlink?(dst_path)
             Core::WorkspaceRelocator.unlink_reparse_point!(dst_path)
           end
-          # Only copy if dst doesn't exist or size/mtime differs
+          src_info = File.info(src)
+          # Only skip copy if dst exists with identical size and modification_time
           if File.exists?(dst_path)
-            src_info = File.info(src)
             dst_info = File.info(dst_path)
-            if src_info.size == dst_info.size && src_info.modification_time <= dst_info.modification_time
+            if src_info.size == dst_info.size && src_info.modification_time == dst_info.modification_time
               return true
             end
           end
@@ -464,6 +467,7 @@ module Lapis
           dst_dir = File.dirname(dst_path)
           FileUtils.mkdir_p(dst_dir) unless Dir.exists?(dst_dir)
           FileUtils.cp(src.to_s, dst_path)
+          File.touch(dst_path, src_info.modification_time) rescue nil
           Core::Logger.debug("Copied #{src} -> #{dst}")
           true
         rescue ex
@@ -498,10 +502,12 @@ HELP
 
         target_bin : String? = nil
         addon_only = false
+        skip_engine_extract = false
         OptionParser.parse(args) do |parser|
           parser.banner = "Usage: lapis deps [options]"
           parser.on("-t DIR", "--target-bin=DIR", "Explicit target bin directory") { |dir| target_bin = dir }
           parser.on("--addon", "Stage only GDExtension addon dependencies (crystal_bridge & CRT, excluding libgodot)") { addon_only = true }
+          parser.on("--skip-engine-extract", "Do not extract embedded lib/lapis when absent") { skip_engine_extract = true }
           parser.on("-h", "--help", "Show help") { print_help; exit 0 }
         end
 
@@ -511,8 +517,20 @@ HELP
 
         root = Core::Env::ROOT_DIR
         proj_dir = Core::Env.find_project_dir((tb = target_bin) ? Path.new(tb).expand : root) || root
+        host_proj_dir : Path? = if proj_dir.parent.basename == "addons" &&
+                                   (File.exists?(proj_dir.parent.parent.join("project.godot")) || File.exists?(proj_dir.parent.parent.join("shard.yml")))
+          proj_dir.parent.parent
+        else
+          nil
+        end
+        is_nested_addon = !host_proj_dir.nil?
+        ver_proj = (!File.exists?(proj_dir.join("godot-version.yml")) && (hp = host_proj_dir)) ? hp : proj_dir
         bin_dirs = Core::Env.collect_target_bin_dirs(root, target_bin)
-        candidate_dirs = (Core::Env.candidate_runtime_dirs(proj_dir) + Core::Env.candidate_runtime_dirs(root)).uniq
+        raw_cands = Core::Env.candidate_runtime_dirs(proj_dir)
+        if hp = host_proj_dir
+          raw_cands = Core::Env.candidate_runtime_dirs(hp) + raw_cands
+        end
+        candidate_dirs = (raw_cands + Core::Env.candidate_runtime_dirs(root)).uniq
         is_repo = Core::Env.is_libgodot_repo?(root)
 
         root_bin = root.join("bin")
@@ -604,7 +622,7 @@ HELP
           end
 
           # 3. Locate crystal_bridge.dll matching expected Godot version
-          expected_ver = Core::GodotFinder.expected_version(proj_dir.to_s)
+          expected_ver = Core::GodotFinder.expected_version(ver_proj.to_s)
           bridge_src = candidate_dirs.compact_map do |d|
             cand = d.join(Core::Env.bridge_file)
             cand if File.exists?(cand) && Core::GodotFinder.binary_matches_godot_version?(cand, expected_ver)
@@ -664,7 +682,7 @@ HELP
             end
           end
 
-          expected_ver = Core::GodotFinder.expected_version(proj_dir.to_s)
+          expected_ver = Core::GodotFinder.expected_version(ver_proj.to_s)
           bridge_file = Core::Env.bridge_file
           bridge_src = candidate_dirs.compact_map do |d|
             cand = d.join(bridge_file)
@@ -682,8 +700,11 @@ HELP
           end
         end
 
-        # Ensure lib/lapis engine bindings exist for the project
-        if File.exists?(proj_dir.join("shard.yml")) && !Dir.exists?(proj_dir.join("lib/lapis/src")) && !Core::Env.is_libgodot_repo?(proj_dir)
+        # Ensure lib/lapis engine bindings exist for root standalone projects (never extract into nested addons/*/lib/lapis)
+        if !addon_only && !is_nested_addon && !skip_engine_extract &&
+           File.exists?(proj_dir.join("shard.yml")) &&
+           !Dir.exists?(proj_dir.join("lib/lapis/src")) &&
+           !Core::Env.is_libgodot_repo?(proj_dir)
           if Core::BakedFileSystem.files_with_prefix("src").size > 0
             Core::Logger.step("Deps", "Extracting embedded Lapis engine library into #{proj_dir.basename}/lib/lapis...")
             Core::BakedFileSystem.extract_engine_lib(proj_dir.join("lib/lapis"))

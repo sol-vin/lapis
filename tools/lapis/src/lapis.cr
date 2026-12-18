@@ -45,43 +45,43 @@ require "./tui/hub"
 module Lapis
   # Canonical registry of all subcommands with concise descriptions.
   COMMAND_DESCRIPTIONS = {
-    "cli"         => "Launch interactive TUI terminal command hub and dashboard",
-    "driver"      => "In-Editor Action Driver controller, interactive REPL & AI vision",
-    "dirs"        => "Ensure project and binary output directories exist",
-    "deps"        => "Verify and copy Crystal runtime dependencies & libgodot DLLs",
-    "sync"        => "Synchronize binaries, addons, and manifests across all targets",
-    "build"       => "Compile Crystal game libraries, plugins, or standalone executables",
-    "log"         => "Manage, view, tail, search, export, and inspect diagnostic logs",
-    "bind"        => "Generate typed bindings for Godot engine or custom nodes",
-    "generate"    => "Alias for bind",
-    "clean"       => "Remove compiled game/bridge binaries or shadow DLLs",
-    "test"        => "Run test suites and headless verification",
-    "spec"        => "Run Crystal unit specs",
-    "editor"      => "Launch Godot Editor with log monitoring and debugger",
-    "run"         => "Run Godot project standalone",
-    "decompile"   => "Decompile functions or disassemble binaries using native radare2",
-    "analyze"     => "Perform deep static and dynamic radare2 binary and security analysis",
-    "lint"        => "Run built-in Ameba static linter and Ameba-Security vulnerability rules",
-    "lsp"         => "Start built-in Ameba & Security Language Server Protocol (LSP) over stdio",
-    "setup"       => "Download and configure targeted Godot engine binary",
-    "doctor"      => "Diagnose toolchain environment and project health",
-    "init"        => "Initialize Crystal integration in an existing Godot project",
-    "upgrade"     => "Upgrade an existing Godot project to latest Lapis engine",
-    "addon"       => "Install, uninstall, or manage Godot GDExtension addons",
-    "shard"       => "Manage Crystal shard dependencies in Godot project (list, install, uninstall, prune)",
-    "ide"         => "Configure VS Code, Cursor, Zed, or Neovim with built-in Lapis LSP",
-    "scaffold"    => "Scaffold a new game, addon, or example",
-    "new"         => "Alias for scaffold",
-    "package"     => "Create distribution archives or playable standalone game",
-    "docs"        => "Generate HTML API documentation",
-    "install"     => "Install Lapis CLI globally into system/user PATH",
-    "uninstall"   => "Uninstall Lapis CLI globally from computer",
-    "get"         => "Download Lapis source code or compiled release packages",
-    "update"      => "Update Lapis executable and Crystal compiler",
-    "benchmarks"  => "Run benchmarks, export HTML reports, and track progression",
-    "bench"       => "Alias for benchmarks",
-    "profile"     => "Deploy & hardware-profile game on physical Android USB-C device",
-    "explore"     => "Launch interactive terminal file dialog & project explorer (Opal)",
+    "cli"              => "Launch interactive TUI terminal command hub and dashboard",
+    "driver"           => "In-Editor Action Driver controller, interactive REPL & AI vision",
+    "dirs"             => "Ensure project and binary output directories exist",
+    "deps"             => "Verify and copy Crystal runtime dependencies & libgodot DLLs",
+    "sync"             => "Synchronize binaries, addons, and manifests across all targets",
+    "build"            => "Compile Crystal game libraries, plugins, or standalone executables",
+    "log"              => "Manage, view, tail, search, export, and inspect diagnostic logs",
+    "bind"             => "Generate typed bindings for Godot engine or custom nodes",
+    "generate"         => "Alias for bind",
+    "clean"            => "Remove compiled game/bridge binaries or shadow DLLs",
+    "test"             => "Run test suites and headless verification",
+    "spec"             => "Run Crystal unit specs",
+    "editor"           => "Launch Godot Editor with log monitoring and debugger",
+    "run"              => "Run Godot project standalone",
+    "decompile"        => "Decompile functions or disassemble binaries using native radare2",
+    "analyze"          => "Perform deep static and dynamic radare2 binary and security analysis",
+    "lint"             => "Run built-in Ameba static linter and Ameba-Security vulnerability rules",
+    "lsp"              => "Start built-in Ameba & Security Language Server Protocol (LSP) over stdio",
+    "setup"            => "Download and configure targeted Godot engine binary",
+    "doctor"           => "Diagnose toolchain environment and project health",
+    "init"             => "Initialize Crystal integration in an existing Godot project",
+    "upgrade"          => "Upgrade an existing Godot project to latest Lapis engine",
+    "addon"            => "Install, uninstall, or manage Godot GDExtension addons",
+    "shard"            => "Manage Crystal shard dependencies in Godot project (list, install, update, uninstall, prune)",
+    "ide"              => "Configure VS Code, Cursor, Zed, or Neovim with built-in Lapis LSP",
+    "scaffold"         => "Scaffold a new game, addon, or example",
+    "new"              => "Alias for scaffold",
+    "package"          => "Create distribution archives or playable standalone game",
+    "docs"             => "Generate HTML API documentation",
+    "install"          => "Install Lapis CLI globally into system/user PATH",
+    "uninstall"        => "Uninstall Lapis CLI globally from computer",
+    "get"              => "Download Lapis source code or compiled release packages",
+    "update"           => "Update Lapis executable and Crystal compiler",
+    "benchmarks"       => "Run benchmarks, export HTML reports, and track progression",
+    "bench"            => "Alias for benchmarks",
+    "profile"          => "Deploy & hardware-profile game on physical Android USB-C device",
+    "explore"          => "Launch interactive terminal file dialog & project explorer (Opal)",
     "template"         => "Manage global project templates (save, list, remove, clean, export, import)",
     "templates"        => "Alias for template",
     "export-templates" => "Inspect, explain, install, and verify Godot & Crystal export templates",
@@ -169,6 +169,7 @@ module Lapis
       cli.command :clean do |cmd|
         cmd.category "Build & Synchronization Commands"
         cmd.description COMMAND_DESCRIPTIONS["clean"]
+        cmd.option :path, "--path=PATH", "-p", description: "Target project directory to clean"
         cmd.flag :shadows, "--shadows", "-s", description: "Only purge stale Windows shadow DLLs"
         cmd.flag :dry_run, "--dry-run", "-d", description: "Preview files to be reclaimed without deleting"
         cmd.flag :all, "--all", description: "Purge all build artifacts and caches"
@@ -298,13 +299,22 @@ module Lapis
             Commands::ShardManager.list(remaining)
           when "install", "add"
             Commands::ShardManager.install(remaining)
+          when "update", "up"
+            Commands::ShardManager.update(remaining)
           when "uninstall", "remove", "-u"
             Commands::ShardManager.uninstall(remaining)
           when "prune"
             proj = Path.new(Dir.current).expand
+            remaining.each_with_index do |a, i|
+              if (a == "-p" || a == "--project" || a == "--path") && i + 1 < remaining.size
+                proj = Path.new(remaining[i + 1]).expand
+              elsif a.starts_with?("-p=") || a.starts_with?("--project=") || a.starts_with?("--path=")
+                proj = Path.new(a.split("=", 2)[1]).expand
+              end
+            end
             Commands::ShardManager.run_shards_prune(proj) ? 0 : 1
           else
-            valid_subcmds = ["list", "ls", "install", "add", "uninstall", "remove", "prune"]
+            valid_subcmds = ["list", "ls", "install", "add", "update", "up", "uninstall", "remove", "prune"]
             if subcmd.starts_with?("-")
               Commands::ShardManager.print_help
               0
@@ -677,25 +687,25 @@ HELP
     cmd_name = selected.split[1]?.try(&.downcase) || ""
 
     case cmd_name
-    when "build"       then Commands::Build.run([] of String)
-    when "test"        then Commands::Test.run(["--tui"])
+    when "build" then Commands::Build.run([] of String)
+    when "test"  then Commands::Test.run(["--tui"])
     when "explore"
       Opal.file_dialog(initial_path: ".")
       0
-    when "doctor"      then Commands::Doctor.run([] of String)
-    when "editor"      then Commands::Editor.run([] of String)
-    when "scaffold"    then Commands::Scaffold.run([] of String)
-    when "log"         then Commands::Log.run([] of String)
-    when "benchmarks"  then Commands::Benchmarks.run([] of String)
-    when "clean"       then Commands::Clean.run([] of String)
-    when "addon"       then Commands::InstallAddon.run(["list"])
-    when "sync"        then Commands::Sync.run([] of String)
-    when "decompile"   then Commands::Decompile.run([] of String)
-    when "lint"        then Commands::Lint.run([] of String)
-    when "package"     then Commands::Package.run([] of String)
-    when "docs"        then Commands::Docs.run([] of String)
-    when "setup"       then Commands::Setup.run([] of String)
-    when "update"      then Commands::Update.run([] of String)
+    when "doctor"     then Commands::Doctor.run([] of String)
+    when "editor"     then Commands::Editor.run([] of String)
+    when "scaffold"   then Commands::Scaffold.run([] of String)
+    when "log"        then Commands::Log.run([] of String)
+    when "benchmarks" then Commands::Benchmarks.run([] of String)
+    when "clean"      then Commands::Clean.run([] of String)
+    when "addon"      then Commands::InstallAddon.run(["list"])
+    when "sync"       then Commands::Sync.run([] of String)
+    when "decompile"  then Commands::Decompile.run([] of String)
+    when "lint"       then Commands::Lint.run([] of String)
+    when "package"    then Commands::Package.run([] of String)
+    when "docs"       then Commands::Docs.run([] of String)
+    when "setup"      then Commands::Setup.run([] of String)
+    when "update"     then Commands::Update.run([] of String)
     else
       0
     end

@@ -639,6 +639,93 @@ YAML
         false
       end
 
+      # Executes shards update in target directory and purges recursive Windows shard junctions immediately afterwards
+      def self.run_shards_update(project_dir : Path, shard_names : Array(String) = [] of String) : Bool
+        lib_dir = project_dir.join("lib")
+        if Core::WorkspaceRelocator.reparse_point_or_symlink?(lib_dir)
+          Core::WorkspaceRelocator.unlink_reparse_point!(lib_dir)
+        elsif Dir.exists?(lib_dir)
+          Dir.each_child(lib_dir) do |child|
+            cp = lib_dir.join(child)
+            if Core::WorkspaceRelocator.broken_or_foreign_link?(cp, project_dir)
+              Core::WorkspaceRelocator.unlink_reparse_point!(cp)
+            end
+          end
+        end
+
+        if shards_bin = Process.find_executable("shards")
+          target_desc = shard_names.empty? ? "all Crystal dependencies" : shard_names.join(", ")
+          Core::Logger.step("Shards", "Updating #{target_desc} in #{project_dir}...")
+          res = Core::ProcessRunner.capture(shards_bin, ["update", "--skip-postinstall"] + shard_names, chdir: project_dir.to_s)
+          combined_output = (res[:error] + "\n" + res[:output]).strip
+          if !res[:status].success? && combined_output.includes?("skip-postinstall")
+            res = Core::ProcessRunner.capture(shards_bin, ["update"] + shard_names, chdir: project_dir.to_s)
+            combined_output = (res[:error] + "\n" + res[:output]).strip
+          end
+
+          Commands::Sync.purge_recursive_shard_symlinks(project_dir)
+          unless Core::Env.is_libgodot_repo?(project_dir)
+            Core::WorkspaceRelocator.heal!(project_dir)
+            Core::WorkspaceRelocator.materialize_path_shards!(project_dir)
+          end
+          if Dir.exists?(lib_dir)
+            gdignore = lib_dir.join(".gdignore")
+            File.write(gdignore, "") unless File.exists?(gdignore)
+          end
+
+          if res[:status].success?
+            Core::Logger.success("Dependencies updated successfully with 'shards update'.")
+            return true
+          end
+
+          err_line = combined_output.lines.find { |l| l.strip.starts_with?("E:") || l.strip.starts_with?("Error") } || combined_output.lines.last? || "Unknown error"
+          Core::Logger.warn("Notice: 'shards update' exited with #{res[:status].exit_code}: #{err_line.strip}")
+          false
+        else
+          Commands::Sync.purge_recursive_shard_symlinks(project_dir)
+          Core::WorkspaceRelocator.heal!(project_dir) unless Core::Env.is_libgodot_repo?(project_dir)
+          Core::Logger.info("Tip: 'shards' executable not found in PATH. Run 'shards update' manually once installed.")
+          true
+        end
+      rescue ex
+        Core::Logger.warn("Failed to run shards update: #{ex.message}")
+        false
+      end
+
+      # CLI entry point for `lapis shard update`
+      def self.update(args : Array(String)) : Int32
+        if args.includes?("-h") || args.includes?("--help")
+          puts "Usage: lapis shard update [shard_names...] [-p DIR]"
+          return 0
+        end
+
+        project_dir_arg : String? = nil
+        parser = OptionParser.new do |opts|
+          opts.banner = "Usage: lapis shard update [shard_names...] [options]"
+          opts.on("-p DIR", "--project=DIR", "Target project directory (default: .)") { |d| project_dir_arg = d }
+          opts.on("--path=DIR", "Target project directory alias") { |d| project_dir_arg = d }
+          opts.on("-h", "--help", "Show help screen") { puts opts; exit 0 }
+        end
+
+        remaining = [] of String
+        parser.unknown_args { |r| remaining = r }
+        parser.parse(args)
+
+        target_project = if (p = project_dir_arg) && !p.empty?
+                           Path.new(p).expand
+                         else
+                           Path.new(Dir.current).expand
+                         end
+
+        shard_path = target_project.join("shard.yml")
+        unless File.exists?(shard_path)
+          Core::Logger.error("No shard.yml found in #{target_project}")
+          return 1
+        end
+
+        run_shards_update(target_project, remaining) ? 0 : 1
+      end
+
       # Executes shards prune in target directory
       def self.run_shards_prune(project_dir : Path) : Bool
         if shards_bin = Process.find_executable("shards")
@@ -1014,6 +1101,7 @@ YAML
 Usage:
   lapis shard list [options]
   lapis shard install <specifier> [options]
+  lapis shard update [names...] [options]
   lapis shard uninstall <name> [options]
   lapis shard prune [options]
   lapis install shard <specifier> [options]
@@ -1022,6 +1110,7 @@ Usage:
 Subcommands:
   list, ls                        List declared dependencies and installation status
   install, add <specifier>        Add and install a dependency
+  update, up [names...]           Update locked git/remote shard dependencies and heal junctions
   uninstall, remove <name>        Remove a dependency and prune lib/
   prune                           Prune unused dependencies from lib/
 

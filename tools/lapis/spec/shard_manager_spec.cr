@@ -393,5 +393,22 @@ YAML
       res.exit_code.should eq(1)
       res.all_output.should contain("Unknown shard subcommand: 'invalid_subcmd_xyz'")
     end
+
+    it "exposes 'lapis shard update' CLI subcommand and fails cleanly when shard.yml is missing" do
+      res_help = LapisSpecHelper.run_lapis(["shard", "--help"])
+      res_help.success?.should be_true
+      res_help.output.should contain("lapis shard update")
+
+      res_up_help = LapisSpecHelper.run_lapis(["shard", "update", "--help"])
+      res_up_help.success?.should be_true
+      res_up_help.output.should contain("lapis shard update [names...] [options]")
+
+      LapisSpecHelper.with_temp_dir("shard_update_missing_yml") do |empty_dir|
+        res_missing = LapisSpecHelper.run_lapis(["shard", "update", "-p", empty_dir.to_s])
+        res_missing.success?.should be_false
+        res_missing.exit_code.should eq(1)
+        res_missing.all_output.should contain("No shard.yml found")
+      end
+    end
   end
 end

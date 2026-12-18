@@ -2,6 +2,7 @@ require "../core/env"
 require "../core/logger"
 require "../core/process_runner"
 require "../core/tool_checker"
+require "../core/godot_finder"
 require "../core/baked_file_system"
 require "./install"
 require "./get"
@@ -30,8 +31,11 @@ Subcommands:
   lsp                   Verify built-in Lapis Ameba & Security LSP status
   crystal               Check and update Crystal programming language compiler
   project, upgrade      Upgrade the current Godot + Crystal project (alias for 'lapis upgrade')
+  all                   Update toolchain (self, LSP, Crystal) and run full project upgrade ('lapis upgrade --full')
 
 Options:
+  --all                 Include full project upgrade after toolchain update (same as 'lapis update all')
+  -p, --path=DIR        Target Godot project directory for 'project' or 'all'
   --check               Check for available updates without applying them
   -f, --force           Force reinstallation even if already up to date
   -y, --yes             Automatically accept package manager prompts
@@ -41,6 +45,7 @@ Options:
 
 Examples:
   lapis update
+  lapis update all
   lapis update self
   lapis update crystal
   lapis update project
@@ -128,14 +133,15 @@ HELP
           fn = File.basename(lib_path)
           next if fn.starts_with?("game.")
           if fn.starts_with?("crystal_bridge.") && detected_godot_ver.nil?
-            raw_str = String.new(File.read(lib_path).to_slice) rescue ""
-            if m = raw_str.match(/\x00(4\.\d+(?:-[a-z0-9.]+)?)\x00/)
-              detected_godot_ver = m[1]
-            end
+            detected_godot_ver = Core::GodotFinder.detect_embedded_godot_version(lib_path)
           end
           target_lib = dest_dir.join(fn)
-          FileUtils.cp(lib_path, target_lib.to_s) rescue nil
-          File.chmod(target_lib, 0o755) unless Core::Env.windows?
+          begin
+            FileUtils.cp(lib_path, target_lib.to_s)
+            File.chmod(target_lib, 0o755) unless Core::Env.windows?
+          rescue ex
+            Core::Logger.warn("Could not overwrite #{target_lib} (close Godot Editor and re-run 'lapis update self'): #{ex.message}")
+          end
         end
 
         cache_dir = Core::Env.user_runtime_cache_dir(detected_godot_ver || Core::Env::EMBEDDED_REPO_GODOT_VERSION)
@@ -143,12 +149,23 @@ HELP
         Dir.glob(temp_extracted_dir.to_s.gsub('\\', '/') + "/**/*.{dll,so,dylib,a}").each do |lib_path|
           fn = File.basename(lib_path)
           next if fn.starts_with?("game.")
-          FileUtils.cp(lib_path, cache_dir.join(fn).to_s) rescue nil
-          File.chmod(cache_dir.join(fn), 0o755) if !Core::Env.windows? && !fn.ends_with?(".a")
+          cache_target = cache_dir.join(fn)
+          begin
+            FileUtils.cp(lib_path, cache_target.to_s)
+            File.chmod(cache_target, 0o755) if !Core::Env.windows? && !fn.ends_with?(".a")
+          rescue ex
+            Core::Logger.warn("Could not overwrite #{cache_target} (close Godot Editor and re-run 'lapis update self'): #{ex.message}")
+          end
           {% if flag?(:windows) %}
             if !isolated && (local_app_data = ENV["LOCALAPPDATA"]?) && !local_app_data.empty?
               prog_bin = Path.new(local_app_data).join("Programs", "Lapis", "bin")
-              FileUtils.cp(lib_path, prog_bin.join(fn).to_s) if Dir.exists?(prog_bin) rescue nil
+              if Dir.exists?(prog_bin) && prog_bin.expand != dest_dir.expand
+                begin
+                  FileUtils.cp(lib_path, prog_bin.join(fn).to_s)
+                rescue ex
+                  Core::Logger.warn("Could not overwrite #{prog_bin.join(fn)} (close Godot Editor and re-run 'lapis update self'): #{ex.message}")
+                end
+              end
             end
           {% end %}
         end
@@ -161,7 +178,9 @@ HELP
           win_libs_glob = Dir.glob(temp_extracted_dir.to_s.gsub('\\', '/') + "/**/*.lib")
           unless win_libs_glob.empty?
             cache_wlib = cache_dir.join("lib/windows")
+            cache_lib = cache_dir.join("lib")
             FileUtils.mkdir_p(cache_wlib) rescue nil
+            FileUtils.mkdir_p(cache_lib) rescue nil
             app_wlib = dest_dir.basename.downcase == "bin" ? dest_dir.parent.join("lib") : nil
             if aw = app_wlib
               FileUtils.mkdir_p(aw) if Dir.exists?(aw) || Dir.exists?(dest_dir.parent.join("addons")) rescue nil
@@ -169,6 +188,7 @@ HELP
             win_libs_glob.each do |lp|
               bname = File.basename(lp)
               FileUtils.cp(lp, cache_wlib.join(bname).to_s) rescue nil
+              FileUtils.cp(lp, cache_lib.join(bname).to_s) rescue nil
               if (aw = app_wlib) && Dir.exists?(aw)
                 FileUtils.cp(lp, aw.join(bname).to_s) rescue nil
               end
@@ -566,7 +586,9 @@ HELP
         force = false
         auto_yes = false
         target_version : String? = nil
+        proj_path : String? = nil
         build_local = false
+        run_all = false
         filtered_args = [] of String
         unknown_flag : String? = nil
 
@@ -582,6 +604,16 @@ HELP
             auto_yes = true
           when "--build"
             build_local = true
+          when "--all"
+            run_all = true
+          when "-p", "--path"
+            if idx + 1 < args.size && !args[idx + 1].starts_with?("-")
+              idx += 1
+              proj_path = args[idx]
+            else
+              Core::Logger.error("Option '#{arg}' requires a project directory argument.")
+              return 1
+            end
           when "-v", "--version"
             if idx + 1 < args.size && !args[idx + 1].starts_with?("-")
               idx += 1
@@ -593,6 +625,8 @@ HELP
           else
             if arg.starts_with?("-v=") || arg.starts_with?("--version=")
               target_version = arg.split("=", 2)[1]
+            elsif arg.starts_with?("-p=") || arg.starts_with?("--path=")
+              proj_path = arg.split("=", 2)[1]
             elsif arg.starts_with?("-")
               unknown_flag ||= arg
             else
@@ -610,6 +644,7 @@ HELP
         end
 
         subcmd = filtered_args.first?
+        subcmd = "all" if subcmd.nil? && run_all
 
         case subcmd.try(&.downcase)
         when "self", "cli", "lapis"
@@ -619,7 +654,64 @@ HELP
         when "crystal"
           update_crystal(check_only, auto_yes, force)
         when "project", "upgrade"
-          Commands::Upgrade.run(check_only ? ["--dry-run"] : [] of String)
+          upg_args = [] of String
+          upg_args << "--dry-run" if check_only
+          upg_args << "--force" if force
+          if pp = proj_path
+            upg_args << "-p" << pp
+          end
+          Commands::Upgrade.run(upg_args)
+        when "all"
+          Core::Logger.step("Update", "Performing full Lapis toolchain & project update...\n")
+          code_self = update_self(check_only, force, target_version, build_local)
+          puts
+          code_lsp = update_lsp(check_only)
+          puts
+          code_crystal = update_crystal(check_only, auto_yes, force)
+          puts
+
+          code_proj = 0
+          target_proj = if (pp = proj_path) && !pp.strip.empty?
+                          Path.new(pp).expand
+                        else
+                          Path.new(Dir.current).expand
+                        end
+          has_explicit_proj = !(proj_path.nil? || proj_path.not_nil!.strip.empty?)
+          should_upgrade_proj = has_explicit_proj || (!Core::Env.is_libgodot_repo?(target_proj) && Core::Env.is_standalone_project?(target_proj))
+
+          if should_upgrade_proj
+            if code_self != 0 && !check_only
+              Core::Logger.warn("Skipping project upgrade because toolchain self-update returned exit code #{code_self}.")
+              code_proj = 1
+            else
+              updated_exe = resolve_active_lapis_binary(Core::Env::ROOT_DIR)
+              if updated_exe && File.exists?(updated_exe)
+                child_args = ["upgrade", "--full"]
+                child_args << "--dry-run" if check_only
+                child_args << "--force" if force
+                child_args << "-p" << target_proj.to_s
+                Core::Logger.step("Update:Project", "Spawning updated Lapis CLI (#{updated_exe}) for full project upgrade...")
+                run_cwd = Dir.exists?(target_proj) ? target_proj.to_s : Dir.current
+                status = Core::ProcessRunner.run(updated_exe.to_s, child_args, chdir: run_cwd)
+                code_proj = status.success? ? 0 : (status.normal_exit? ? status.exit_code : 1)
+                puts
+              else
+                Core::Logger.error("Could not locate updated Lapis CLI binary to execute project upgrade.")
+                code_proj = 1
+              end
+            end
+          else
+            Core::Logger.info("No standalone Lapis project detected in '#{target_proj}' (skipping project upgrade step).")
+            puts
+          end
+
+          if code_self == 0 && code_lsp == 0 && code_crystal == 0 && code_proj == 0
+            Core::Logger.success("All toolchain and project components updated successfully!")
+            0
+          else
+            Core::Logger.warn("One or more update steps reported errors or non-zero status.")
+            1
+          end
         when nil
           # Full toolchain update
           Core::Logger.step("Update", "Performing full Lapis toolchain check & update...\n")
@@ -632,7 +724,7 @@ HELP
 
           curr = Path.new(Dir.current).expand
           if !Core::Env.is_libgodot_repo?(curr) && Core::Env.is_standalone_project?(curr)
-            Core::Logger.info("Tip: Detected Lapis project '#{curr.basename}' in current directory. Run 'lapis upgrade' (or 'lapis update project') to upgrade project engine bindings and runtime binaries.")
+            Core::Logger.info("Tip: Detected Lapis project '#{curr.basename}' in current directory. Run 'lapis upgrade' (or 'lapis update all') to upgrade project engine bindings and runtime binaries.")
             puts
           end
 
@@ -644,7 +736,7 @@ HELP
             1
           end
         else
-          Core::Logger.error("Unknown update target: '#{subcmd}'. Expected 'self', 'lsp', 'crystal', or 'project'.")
+          Core::Logger.error("Unknown update target: '#{subcmd}'. Expected 'self', 'lsp', 'crystal', 'project', or 'all'.")
           puts
           print_help
           1

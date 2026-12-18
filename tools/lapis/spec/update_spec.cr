@@ -401,7 +401,6 @@ describe "Lapis Update & Archive / Shim Infrastructure" do
     end
 
     {% if flag?(:windows) %}
-
       it "extracts nested portable Crystal zip archive into Programs/Crystal on Windows" do
         LapisSpecHelper.with_temp_dir("win_portable_crystal_test") do |sandbox|
           stage = sandbox.join("crystal_zip_stage", "crystal-1.22.3-1")
@@ -507,6 +506,216 @@ YAML
         res_upg.success?.should be_true, "lapis update project failed:\n#{res_upg.all_output}"
         File.read(proj_dir.join("shard.yml")).should contain("path: lib/lapis")
         File.exists?(proj_dir.join("lib/lapis/src/lapis.cr")).should be_true
+      end
+    end
+
+    it "extracts embedded Godot version from raw non-UTF-8 binary crystal_bridge when godot-version.yml is omitted" do
+      LapisSpecHelper.with_temp_dir("update_non_utf8_bridge") do |sandbox|
+        source_lapis = LapisSpecHelper.lapis_bin
+        exe_name = "lapis#{Lapis::Core::Env.exe_ext}"
+        bridge_fn = Lapis::Core::Env.bridge_file
+        plugin_fn = Lapis::Core::Env.plugin_file
+        expected_gv = Lapis::Core::Env::EMBEDDED_REPO_GODOT_VERSION
+
+        # 1. Direct unit check across exact 64KB chunk boundary surrounded by invalid UTF-8 bytes
+        boundary_bin = sandbox.join("chunk_boundary_bridge.bin")
+        File.open(boundary_bin.to_s, "wb") do |io|
+          prefix = Bytes.new(65_533) { |idx| ((idx & 1) == 0 ? 0x80_u8 : 0xFF_u8) }
+          io.write(prefix)
+          io.write_byte(0_u8)
+          io.write(expected_gv.to_slice)
+          io.write_byte(0_u8)
+          io.write(Bytes[0xFE_u8, 0xC0_u8, 0x80_u8, 0xFF_u8])
+        end
+        Lapis::Core::GodotFinder.detect_embedded_godot_version(boundary_bin).should eq(expected_gv)
+
+        # 2. Build release archive WITHOUT godot-version.yml and with >70KB invalid UTF-8 binary bridge & plugin
+        stage_dir = sandbox.join("release_stage_no_yml")
+        stage_addon_bin = stage_dir.join("addons/crystal_integration/bin")
+        FileUtils.mkdir_p(stage_addon_bin)
+        FileUtils.cp(source_lapis.to_s, stage_dir.join(exe_name).to_s)
+        File.chmod(stage_dir.join(exe_name), 0o755) unless Lapis::Core::Env.windows?
+        File.write(stage_dir.join("shard.yml"), "name: lapis\nversion: 99.99.98\n")
+        File.write(stage_dir.join("addons/crystal_integration/plugin.cfg"), "[plugin]\nname=\"Crystal\"\n")
+
+        File.open(stage_addon_bin.join(bridge_fn).to_s, "wb") do |io|
+          io.write(Bytes[0x4D_u8, 0x5A_u8, 0x90_u8, 0x00_u8, 0x80_u8, 0xFF_u8, 0xFE_u8, 0xC1_u8])
+          io.write(Bytes.new(70_000, 0x80_u8))
+          io.write_byte(0_u8)
+          io.write(expected_gv.to_slice)
+          io.write_byte(0_u8)
+          io.write(Bytes.new(512, 0xFF_u8))
+        end
+        File.open(stage_addon_bin.join(plugin_fn).to_s, "wb") do |io|
+          io.write(Bytes[0x7F_u8, 0x45_u8, 0x4C_u8, 0x46_u8, 0x80_u8, 0xFE_u8])
+          io.write(Bytes.new(8192, 0x9F_u8))
+          io.write_byte(0_u8)
+          io.write(expected_gv.to_slice)
+          io.write_byte(0_u8)
+        end
+
+        if Lapis::Core::Env.windows?
+          FileUtils.mkdir_p(stage_dir.join("lib"))
+          File.write(stage_dir.join("lib/gc.lib"), "FAKE_GC_STATIC_LIB_98")
+        end
+
+        archive_name = UpdateSpecServer.expected_cli_archive_name
+        built_archive = sandbox.join("assets_no_yml", archive_name)
+        UpdateSpecServer.build_archive(stage_dir, built_archive)
+
+        install_app = sandbox.join("Programs", "Lapis")
+        install_bin = install_app.join("bin")
+        FileUtils.mkdir_p(install_bin)
+        installed_exe = install_bin.join(exe_name)
+        FileUtils.cp(source_lapis.to_s, installed_exe.to_s)
+        File.chmod(installed_exe, 0o755) unless Lapis::Core::Env.windows?
+
+        # Seed stale v0.7.10 companion DLLs to confirm they are overwritten cleanly
+        File.write(install_bin.join(plugin_fn), "STALE_PLUGIN_V0_7_10")
+        File.write(install_bin.join(bridge_fn), "STALE_BRIDGE_V0_7_10")
+
+        server = HTTP::Server.new do |ctx|
+          if ctx.request.path == "/#{archive_name}"
+            ctx.response.content_type = "application/octet-stream"
+            File.open(built_archive, "rb") { |f| IO.copy(f, ctx.response) }
+          else
+            ctx.response.status_code = 404
+          end
+        end
+        addr = server.bind_tcp("127.0.0.1", 0)
+        ready = Channel(Nil).new(1)
+        spawn do
+          ready.send(nil)
+          server.listen rescue nil
+        end
+        ready.receive
+
+        begin
+          env = UpdateSpecServer.isolated_env(sandbox, {"LAPIS_UPDATE_BASE_URL" => "http://127.0.0.1:#{addr.port}"})
+          work_dir = sandbox.join("work_cwd")
+          FileUtils.mkdir_p(work_dir)
+
+          out_io = IO::Memory.new
+          err_io = IO::Memory.new
+          status = Process.run(
+            installed_exe.to_s,
+            ["update", "self"],
+            chdir: work_dir.to_s,
+            env: env,
+            output: out_io,
+            error: err_io
+          )
+          combined = "#{out_io}\n#{err_io}"
+          status.success?.should be_true, "update self crashed on non-UTF-8 bridge:\n#{combined}"
+          combined.should_not contain("UTF-8 error")
+          combined.should_not contain("Regex match error")
+
+          File.size(install_bin.join(bridge_fn)).should be > 70_000
+          File.size(install_bin.join(plugin_fn)).should be > 8_000
+
+          expected_cache = if Lapis::Core::Env.windows?
+                             Path.new(env["LOCALAPPDATA"]).join("lapis", "runtime", expected_gv)
+                           elsif Lapis::Core::Env.macos?
+                             Path.new(env["HOME"]).join("Library", "Caches", "lapis", "runtime", expected_gv)
+                           else
+                             Path.new(env["XDG_CACHE_HOME"]).join("lapis", "runtime", expected_gv)
+                           end
+          File.size(expected_cache.join(bridge_fn)).should be > 70_000
+          File.size(expected_cache.join(plugin_fn)).should be > 8_000
+          if Lapis::Core::Env.windows?
+            File.exists?(expected_cache.join("lib/windows/gc.lib")).should be_true
+            File.exists?(expected_cache.join("lib/gc.lib")).should be_true
+          end
+        ensure
+          server.close rescue nil
+        end
+      end
+    end
+
+    it "replaces CLI binary first and spawns the newly replaced executable in 'lapis update all'" do
+      LapisSpecHelper.with_temp_dir("update_all_reexec") do |sandbox|
+        source_lapis = LapisSpecHelper.lapis_bin
+        exe_name = "lapis#{Lapis::Core::Env.exe_ext}"
+        bridge_fn = Lapis::Core::Env.bridge_file
+        plugin_fn = Lapis::Core::Env.plugin_file
+        expected_gv = Lapis::Core::Env::EMBEDDED_REPO_GODOT_VERSION
+        archive_name = UpdateSpecServer.expected_cli_archive_name
+
+        # Build release archive containing real Lapis binary + valid >=4KB version-stamped companion binaries
+        stage_dir = sandbox.join("release_stage_all")
+        stage_addon_bin = stage_dir.join("addons/crystal_integration/bin")
+        FileUtils.mkdir_p(stage_addon_bin)
+        FileUtils.cp(source_lapis.to_s, stage_dir.join(exe_name).to_s)
+        File.chmod(stage_dir.join(exe_name), 0o755) unless Lapis::Core::Env.windows?
+        File.write(stage_dir.join("shard.yml"), "name: lapis\nversion: 99.99.99\n")
+        File.write(stage_dir.join("godot-version.yml"), "version: \"#{expected_gv}\"\n")
+
+        [bridge_fn, plugin_fn].each do |bf|
+          File.open(stage_addon_bin.join(bf).to_s, "wb") do |io|
+            io.write(Bytes.new(4500, 0x80_u8))
+            io.write_byte(0_u8)
+            io.write(expected_gv.to_slice)
+            io.write_byte(0_u8)
+          end
+        end
+        built_archive = sandbox.join("assets_all", archive_name)
+        UpdateSpecServer.build_archive(stage_dir, built_archive)
+
+        # Start target_exe as non-executable placeholder bytes: child spawn ONLY succeeds if update_self replaced it first!
+        target_exe = sandbox.join("Programs", "Lapis", "bin", exe_name)
+        FileUtils.mkdir_p(target_exe.parent)
+        File.write(target_exe, "UNEXECUTABLE_OLD_PLACEHOLDER_BYTES")
+
+        # Create standalone project with stale nested addon lib/lapis & remote shard.yml
+        proj_dir = sandbox.join("reexec_game")
+        FileUtils.mkdir_p(proj_dir.join("addons/crystal_integration"))
+        FileUtils.mkdir_p(proj_dir.join("addons/nested_tool/lib/lapis/src"))
+        File.write(proj_dir.join("project.godot"), "config_version=5\n[application]\nconfig/name=\"ReExec\"\n")
+        File.write(proj_dir.join("shard.yml"), "name: reexec_game\nversion: 0.1.0\ndependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: 4.8-rc1\n")
+        File.write(proj_dir.join("addons/nested_tool/shard.yml"), "name: nested_tool\nversion: 0.1.0\ndependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: 4.8-rc1\n")
+        File.write(proj_dir.join("addons/nested_tool/lib/lapis/shard.yml"), "name: lapis\nversion: 0.7.4\n")
+
+        server = HTTP::Server.new do |ctx|
+          if ctx.request.path == "/#{archive_name}"
+            File.open(built_archive, "rb") { |f| IO.copy(f, ctx.response) }
+          else
+            ctx.response.status_code = 404
+          end
+        end
+        addr = server.bind_tcp("127.0.0.1", 0)
+        ready = Channel(Nil).new(1)
+        spawn do
+          ready.send(nil)
+          server.listen rescue nil
+        end
+        ready.receive
+
+        begin
+          emb_file = sandbox.join(Lapis::Core::ToolChecker.embedded_compiler_filename)
+          File.write(emb_file, "FAKE_EMBEDDED_LAPIS_COMPILER")
+
+          env = UpdateSpecServer.isolated_env(sandbox, {
+            "LAPIS_UPDATE_TARGET_EXE" => target_exe.to_s,
+            "LAPIS_UPDATE_BASE_URL"   => "http://127.0.0.1:#{addr.port}",
+            "LAPIS_COMPILER_LIB"      => emb_file.to_s,
+            "LAPIS_OFFLINE"           => "1",
+            "LAPIS_NO_AUTO_GODOT"     => "1",
+          })
+
+          res = LapisSpecHelper.run_lapis(["update", "all", "-p", proj_dir.to_s], chdir: proj_dir, env: env)
+          res.success?.should be_true, "lapis update all failed:\n#{res.all_output}"
+          res.all_output.should contain("Spawning updated Lapis CLI")
+
+          # Project was upgraded by the spawned child binary with --full (--keep-remote-shard + clean + runtime sync)
+          upgraded_shard = File.read(proj_dir.join("shard.yml"))
+          upgraded_shard.should contain("github: sol-vin/lapis")
+          upgraded_shard.should contain("branch: #{expected_gv}")
+          Dir.exists?(proj_dir.join("addons/nested_tool/lib/lapis")).should be_false
+          File.exists?(proj_dir.join("bin", bridge_fn)).should be_true
+          File.exists?(proj_dir.join("addons/crystal_integration/bin", plugin_fn)).should be_true
+        ensure
+          server.close rescue nil
+        end
       end
     end
   end
