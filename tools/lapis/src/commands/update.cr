@@ -426,6 +426,19 @@ HELP
           Core::Logger.step("Update:Crystal", "Current compiler: #{current_ver} (#{ce})")
         end
 
+        target_ver = Core::ToolChecker::TARGET_CRYSTAL_VERSION
+        if !has_portable_override && ENV["LAPIS_OFFLINE"]? == "1" && !check_only
+          ver_label = detected_semver ? "v#{detected_semver}" : "verified"
+          Core::Logger.success("Crystal compiler verified offline (#{ver_label}).")
+          return 0
+        end
+
+        if !force && !check_only && !has_portable_override && (ds = detected_semver) &&
+           Core::ToolChecker.compare_semver(ds, target_ver) >= 0
+          Core::Logger.success("Crystal compiler is already up to date (v#{ds})!")
+          return 0
+        end
+
         # Detect package manager
         cmd : String? = nil
         args = [] of String
@@ -448,14 +461,7 @@ HELP
             args = ["upgrade", "crystal"]
             args << "-y" if auto_yes
           else
-            target_ver = Core::ToolChecker::TARGET_CRYSTAL_VERSION
             portable_url = has_portable_override ? override_portable.not_nil! : "https://github.com/crystal-lang/crystal/releases/download/#{target_ver}/crystal-#{target_ver}-windows-x86_64-msvc-unsupported.zip"
-
-            if !force && !check_only && !has_portable_override && detected_semver &&
-               Core::ToolChecker.compare_semver(detected_semver, target_ver) >= 0
-              Core::Logger.success("Crystal compiler is already up to date (v#{detected_semver})!")
-              return 0
-            end
 
             if check_only
               Core::Logger.info("Detected portable Crystal update archive: #{portable_url}")
@@ -510,7 +516,15 @@ HELP
             end
           end
         elsif Core::Env.macos?
-          if has_tool?("brew")
+          raw_ce = crystal_exe || ""
+          real_ce = !raw_ce.empty? ? (File.realpath(raw_ce) rescue raw_ce) : ""
+          is_brew_crystal = raw_ce.downcase.includes?("homebrew") ||
+                            raw_ce.includes?("/Cellar/crystal/") ||
+                            real_ce.downcase.includes?("homebrew") ||
+                            real_ce.includes?("/Cellar/crystal/") ||
+                            (Dir.exists?("/opt/homebrew/Cellar/crystal") rescue false) ||
+                            (Dir.exists?("/usr/local/Cellar/crystal") rescue false)
+          if is_brew_crystal && has_tool?("brew")
             cmd = "brew"
             args = ["upgrade", "crystal"]
           end

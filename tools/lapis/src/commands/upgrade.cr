@@ -774,9 +774,6 @@ MAKE
             Sync.purge_stray_monorepo_dirs(target_dir)
             Sync.purge_recursive_shard_symlinks(target_dir)
             Core::WorkspaceRelocator.heal!(target_dir)
-            if run_clean
-              Sync.run(["-p", target_dir.to_s, "--bins-only"])
-            end
           end
 
           # 6. Verify pre-commit hook if .githooks directory exists

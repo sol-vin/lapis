@@ -711,6 +711,7 @@ YAML
           upgraded_shard.should contain("github: sol-vin/lapis")
           upgraded_shard.should contain("branch: #{expected_gv}")
           Dir.exists?(proj_dir.join("addons/nested_tool/lib/lapis")).should be_false
+          Dir.exists?(proj_dir.join("lib/lapis")).should be_false
           File.exists?(proj_dir.join("bin", bridge_fn)).should be_true
           File.exists?(proj_dir.join("addons/crystal_integration/bin", plugin_fn)).should be_true
         ensure
