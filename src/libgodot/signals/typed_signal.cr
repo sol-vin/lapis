@@ -44,7 +44,6 @@ module Godot
           {% end %}
         {% end %}
       end
-      sub.typed_fast_path = true
       sub.proc_pointer = cb.pointer
       sub.proc_closure_data = cb.closure_data
       token = ::Lapis::Core::StaticSignalTable.global.bind_by_hash(
@@ -55,6 +54,7 @@ module Godot
         subscription: sub
       )
       sub.static_slot_token = token
+      sub.typed_fast_path = (token != 0_u64)
       sub
     end
 
@@ -69,7 +69,7 @@ module Godot
       proc : Proc(*T, R),
       flags : ConnectFlags = ConnectFlags::None,
       once : Bool = false,
-      receiver : Godot::Object? = nil
+      receiver : Godot::Object? = nil,
     ) : SignalSubscription forall R
       actual_flags = once ? (flags | ConnectFlags::OneShot) : flags
       resolved_receiver = receiver || ::Godot.infer_signal_receiver(@target, proc.closure_data, allow_single_capture_env: true)
@@ -90,7 +90,6 @@ module Godot
           {% end %}
         {% end %}
       end
-      sub.typed_fast_path = true
       sub.proc_pointer = proc.pointer
       sub.proc_closure_data = proc.closure_data
       token = ::Lapis::Core::StaticSignalTable.global.bind_by_hash(
@@ -101,6 +100,7 @@ module Godot
         subscription: sub
       )
       sub.static_slot_token = token
+      sub.typed_fast_path = (token != 0_u64)
       sub
     end
 
@@ -378,5 +378,4 @@ module Godot
   def self.emit(signal : Godot::BoundSignal, *args) : Void
     signal.emit(*args)
   end
-
 end

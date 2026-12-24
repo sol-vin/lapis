@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+#### `StaticSignalTable` Tombstone Recycling, 70% Load-Factor Rehashing & `TypedSignal` Fallback (`v0.7.24`)
+- **Open-Addressed Slot Tombstone Recycling & Load-Factor Rehashing (`src/lapis/core/static_signal_table.cr`)**:
+  - Marked emptied signal slots (`active_count == 0` in `deactivate_record` and `clear_slot_at`) as tombstones (`occupied = true`, `emitter_id = 0_u64`), decrementing `@active_slots` while tracking `@occupied_slots` separately for probe-chain occupancy (`StaticSignalTableStats#occupied_slots`).
+  - Updated `find_or_create_slot` to reuse the first tombstone encountered along a probe chain and trigger `rehash_slots!` at `>= 70%` probe load (`@occupied_slots * 10 >= @slot_capacity * 7`), compacting tombstones in-place at the current capacity when `<= 50%` live or doubling `@slot_capacity` when `> 50%` live while synchronizing `SignalListenerRecord#slot_index` and re-entrant emission state—keeping the `emit` hot path 100% zero-allocation.
+- **Graceful `TypedSignal` Fast-Path Fallback (`src/libgodot/signals/typed_signal.cr`)**:
+  - Guarded `sub.typed_fast_path = (token != 0_u64)` after `StaticSignalTable.global.bind_by_hash(...)` in both `TypedSignal#connect` and `TypedSignal#bind` so any failed fast-path bind (`token == 0_u64`) cleanly falls back to `Godot.notify_untyped_signal` instead of silently dropping signal emissions.
+
 #### WebAssembly LLVM Root Spilling (`Crystal::WasmGC`), Asyncify + WASM EH Dominance & Embedded Compiler Isolation (`v0.7.23`)
 - **LLVM-Level WebAssembly Boehm GC Root Spilling & `--spill-pointers` Removal (`tools/lapis/src/commands/build.cr`, `scripts/build_web_editor_compiler.*`, `rsrc/compiler/stdlib_vfs.zip`)**:
   - Synced with `sol-vin/crystal` (`wasm32-emscripten`) `Crystal::WasmGC` LLVM IR root spilling (covering raw pointers, pointer-carrier structs, and mixed scalar/pointer Crystal unions with entry zero-initialization and lifetime kills) and refreshed `rsrc/compiler/stdlib_vfs.zip` (`src/gc/boehm.cr` `wasm32` fork/pthread guards).

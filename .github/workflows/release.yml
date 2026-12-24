@@ -166,6 +166,7 @@ jobs:
         shell: pwsh
         run: |
           crystal spec spec/core_spec.cr spec/math_spec.cr spec/features_spec.cr spec/ergonomics_spec.cr spec/safety_and_bindings_spec.cr spec/platform_isolation_spec.cr spec/debugger_multiplayer_spec.cr spec/debugger_plugin_addon_spec.cr spec/debugger_context_aware_spec.cr spec/debugger_execution_control_spec.cr spec/thread_safety_spec.cr spec/await_status_spec.cr spec/coroutine_spec.cr
+          crystal spec -Dwithout_mt spec/frame_arena_static_signal_spec.cr spec/signal_operators_spec.cr
 
       - name: Run Architectural Specifications
         shell: pwsh
@@ -235,6 +236,7 @@ jobs:
       - name: Run Fast Language & Bindings Specs
         run: |
           crystal spec spec/core_spec.cr spec/math_spec.cr spec/features_spec.cr spec/ergonomics_spec.cr spec/safety_and_bindings_spec.cr spec/platform_isolation_spec.cr spec/debugger_multiplayer_spec.cr spec/debugger_plugin_addon_spec.cr spec/debugger_context_aware_spec.cr spec/debugger_execution_control_spec.cr spec/thread_safety_spec.cr spec/await_status_spec.cr spec/coroutine_spec.cr
+          crystal spec -Dwithout_mt spec/frame_arena_static_signal_spec.cr spec/signal_operators_spec.cr
 
       - name: Run Architectural Specifications
         run: |
@@ -296,6 +298,7 @@ jobs:
       - name: Run Fast Language & Bindings Specs
         run: |
           crystal spec spec/core_spec.cr spec/math_spec.cr spec/features_spec.cr spec/ergonomics_spec.cr spec/safety_and_bindings_spec.cr spec/platform_isolation_spec.cr spec/debugger_multiplayer_spec.cr spec/debugger_plugin_addon_spec.cr spec/debugger_context_aware_spec.cr spec/debugger_execution_control_spec.cr spec/thread_safety_spec.cr spec/await_status_spec.cr spec/coroutine_spec.cr
+          crystal spec -Dwithout_mt spec/frame_arena_static_signal_spec.cr spec/signal_operators_spec.cr
 
       - name: Run Architectural Specifications
         run: |

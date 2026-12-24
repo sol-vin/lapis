@@ -27,6 +27,7 @@ module Lapis
     # Telemetry snapshot for `StaticSignalTable`.
     struct StaticSignalTableStats
       getter active_slots : Int32
+      getter occupied_slots : Int32
       getter active_listeners : Int32
       getter total_emissions : UInt64
       getter slot_capacity : Int32
@@ -38,6 +39,7 @@ module Lapis
         @total_emissions : UInt64,
         @slot_capacity : Int32,
         @listener_capacity : Int32,
+        @occupied_slots : Int32 = @active_slots,
       )
       end
     end
@@ -125,6 +127,7 @@ module Lapis
       getter slot_capacity : Int32
       getter listener_capacity : Int32
       getter active_slots : Int32 = 0
+      getter occupied_slots : Int32 = 0
       getter active_listeners : Int32 = 0
       getter total_emissions : UInt64 = 0_u64
 
@@ -134,6 +137,7 @@ module Lapis
       @listener_cursor : Int32 = 0
       @free_listener_head : Int32 = -1
       @next_token : UInt64 = 1_u64
+      @rehash_epoch : UInt64 = 0_u64
 
       @@global : StaticSignalTable? = nil
       @@anon_emitter_counter : UInt64 = 0x8000_0000_0000_0000_u64
@@ -455,7 +459,7 @@ module Lapis
               sub.mark_completed!
             end
             if rec.once
-              deactivate_record(slot_idx, rec_idx)
+              deactivate_record(rec.slot_index, rec_idx)
             end
             if raw_cb = rec.raw_callback
               raw_cb.call(emitter_id, payload_ptr, payload_bytes)
@@ -509,7 +513,7 @@ module Lapis
               sub.mark_completed!
             end
             if rec.once
-              deactivate_record(slot_idx, rec_idx)
+              deactivate_record(rec.slot_index, rec_idx)
             end
             if raw_cb = rec.raw_callback
               raw_cb.call(emitter_id, payload_ptr, payload_size)
@@ -522,7 +526,7 @@ module Lapis
               invoked += 1
             end
           elsif rec.active
-            deactivate_record(slot_idx, rec_idx)
+            deactivate_record(rec.slot_index, rec_idx)
           end
           idx += 1
         end
@@ -547,6 +551,7 @@ module Lapis
         slot = @slots.unsafe_fetch(slot_idx)
         return 0 if slot.active_count <= 0
 
+        epoch = @rehash_epoch
         snapshot = uninitialized StaticArray(Int32, MAX_STACK_SNAPSHOT)
         snap_count = collect_active_indices(slot_idx, snapshot.to_unsafe, MAX_STACK_SNAPSHOT)
         invoked = 0
@@ -556,7 +561,7 @@ module Lapis
           rec = @listeners.unsafe_fetch(rec_idx)
           if rec.active && rec.subscription.nil?
             if rec.once
-              deactivate_record(slot_idx, rec_idx)
+              deactivate_record(rec.slot_index, rec_idx)
             end
             if rec.arity == 0 && !rec.proc_pointer.null?
               invoke_zero_arg_proc(rec.proc_pointer, rec.proc_closure_data)
@@ -569,9 +574,12 @@ module Lapis
           idx += 1
         end
         if invoked > 0
-          slot = @slots.unsafe_fetch(slot_idx)
-          slot.emission_count &+= 1_u64
-          @slots.unsafe_put(slot_idx, slot)
+          target_slot_idx = (@rehash_epoch == epoch) ? slot_idx : find_slot_index(emitter_id, sig_hash)
+          if target_slot_idx >= 0
+            slot = @slots.unsafe_fetch(target_slot_idx)
+            slot.emission_count &+= 1_u64
+            @slots.unsafe_put(target_slot_idx, slot)
+          end
           @total_emissions &+= 1_u64
         end
         invoked
@@ -743,6 +751,7 @@ module Lapis
         end
 
         @active_slots = 0
+        @occupied_slots = 0
         @active_listeners = 0
         @listener_cursor = 0
         @free_listener_head = -1
@@ -808,7 +817,8 @@ module Lapis
           active_listeners: @active_listeners,
           total_emissions: @total_emissions,
           slot_capacity: @slot_capacity,
-          listener_capacity: @listener_capacity
+          listener_capacity: @listener_capacity,
+          occupied_slots: @occupied_slots
         )
       end
 
@@ -820,6 +830,7 @@ module Lapis
       @[HotPath]
       @[AlwaysInline]
       private def find_slot_index(emitter_id : UInt64, signal_hash : UInt64) : Int32
+        return -1 if emitter_id == 0_u64
         probe = self.class.combine_key(emitter_id, signal_hash) & @slot_mask
         steps = 0
         cap = @slot_capacity
@@ -837,30 +848,130 @@ module Lapis
       end
 
       private def find_or_create_slot(emitter_id : UInt64, signal_hash : UInt64) : Int32
+        return -1 if emitter_id == 0_u64
         probe = self.class.combine_key(emitter_id, signal_hash) & @slot_mask
         steps = 0
         cap = @slot_capacity
+        first_tombstone = -1
+        virgin_idx = -1
+
         while steps < cap
           idx = probe.to_i32
           entry = @slots.unsafe_fetch(idx)
           if !entry.occupied
-            entry.occupied = true
-            entry.emitter_id = emitter_id
-            entry.signal_hash = signal_hash
-            entry.head_index = -1
-            entry.tail_index = -1
-            entry.active_count = 0
-            entry.emission_count = 0_u64
-            @slots.unsafe_put(idx, entry)
-            @active_slots += 1
-            return idx
+            virgin_idx = idx
+            break
+          elsif entry.emitter_id == 0_u64
+            first_tombstone = idx if first_tombstone < 0
           elsif entry.emitter_id == emitter_id && entry.signal_hash == signal_hash
             return idx
           end
           probe = (probe &+ 1_u64) & @slot_mask
           steps += 1
         end
+
+        # Key is not present; rehash if probe load >= 70% or table has no usable bucket.
+        if (@occupied_slots * 10 >= @slot_capacity * 7) || (first_tombstone < 0 && virgin_idx < 0)
+          target_cap = (@active_slots * 2 > @slot_capacity) ? (@slot_capacity * 2) : @slot_capacity
+          rehash_slots!(target_cap)
+          return insert_fresh_slot(emitter_id, signal_hash)
+        end
+
+        target_idx = first_tombstone >= 0 ? first_tombstone : virgin_idx
+        return -1 if target_idx < 0
+
+        entry = SignalSlotEntry.new(
+          emitter_id: emitter_id,
+          signal_hash: signal_hash,
+          head_index: -1,
+          tail_index: -1,
+          active_count: 0,
+          emission_count: 0_u64,
+          occupied: true
+        )
+        @slots.unsafe_put(target_idx, entry)
+        @active_slots += 1
+        @occupied_slots += 1 if first_tombstone < 0
+        target_idx
+      end
+
+      private def insert_fresh_slot(emitter_id : UInt64, signal_hash : UInt64) : Int32
+        probe = self.class.combine_key(emitter_id, signal_hash) & @slot_mask
+        steps = 0
+        cap = @slot_capacity
+        while steps < cap
+          idx = probe.to_i32
+          entry = @slots.unsafe_fetch(idx)
+          unless entry.occupied
+            @slots.unsafe_put(
+              idx,
+              SignalSlotEntry.new(
+                emitter_id: emitter_id,
+                signal_hash: signal_hash,
+                head_index: -1,
+                tail_index: -1,
+                active_count: 0,
+                emission_count: 0_u64,
+                occupied: true
+              )
+            )
+            @active_slots += 1
+            @occupied_slots += 1
+            return idx
+          end
+          probe = (probe &+ 1_u64) & @slot_mask
+          steps += 1
+        end
         -1
+      end
+
+      private def rehash_slots!(new_capacity : Int32) : Void
+        @rehash_epoch &+= 1_u64
+
+        if @active_slots == 0 && new_capacity == @slot_capacity
+          idx = 0
+          while idx < @slot_capacity
+            @slots.unsafe_put(idx, SignalSlotEntry.empty)
+            idx += 1
+          end
+          @occupied_slots = 0
+          return
+        end
+
+        new_mask = (new_capacity - 1).to_u64
+        new_slice = Slice(SignalSlotEntry).new(new_capacity, SignalSlotEntry.empty)
+        live_count = 0
+        old_cap = @slot_capacity
+        old_idx = 0
+
+        while old_idx < old_cap
+          slot = @slots.unsafe_fetch(old_idx)
+          if slot.occupied && slot.emitter_id != 0_u64 && slot.active_count > 0
+            probe = self.class.combine_key(slot.emitter_id, slot.signal_hash) & new_mask
+            while new_slice.unsafe_fetch(probe.to_i32).occupied
+              probe = (probe &+ 1_u64) & new_mask
+            end
+            new_idx = probe.to_i32
+            new_slice.unsafe_put(new_idx, slot)
+
+            curr = slot.head_index
+            while curr >= 0
+              rec = @listeners.unsafe_fetch(curr)
+              rec.slot_index = new_idx
+              @listeners.unsafe_put(curr, rec)
+              curr = rec.next_index
+            end
+
+            live_count += 1
+          end
+          old_idx += 1
+        end
+
+        @slots = new_slice
+        @slot_capacity = new_capacity
+        @slot_mask = new_mask
+        @active_slots = live_count
+        @occupied_slots = live_count
       end
 
       private def acquire_listener_record : Int32
@@ -1033,6 +1144,16 @@ module Lapis
 
         if slot.active_count > 0
           slot.active_count -= 1
+          if slot.active_count == 0
+            slot.emitter_id = 0_u64
+            slot.signal_hash = 0_u64
+            slot.head_index = -1
+            slot.tail_index = -1
+            slot.emission_count = 0_u64
+            if @active_slots > 0
+              @active_slots -= 1
+            end
+          end
         end
         @slots.unsafe_put(slot_idx, slot)
 
@@ -1055,6 +1176,7 @@ module Lapis
 
       private def clear_slot_at(slot_idx : Int32) : Int32
         slot = @slots.unsafe_fetch(slot_idx)
+        was_live = slot.occupied && slot.emitter_id != 0_u64
         curr = slot.head_index
         removed = 0
         while curr >= 0
@@ -1083,10 +1205,16 @@ module Lapis
           curr = next_idx
         end
 
+        slot.emitter_id = 0_u64
+        slot.signal_hash = 0_u64
         slot.head_index = -1
         slot.tail_index = -1
         slot.active_count = 0
+        slot.emission_count = 0_u64
         @slots.unsafe_put(slot_idx, slot)
+        if was_live && @active_slots > 0
+          @active_slots -= 1
+        end
         removed
       end
     end

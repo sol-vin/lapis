@@ -24,6 +24,18 @@ class ArenaSignalTestNode < Godot::Node
   signal complex_event(code : Int32, factor : Float64, vec : Godot::Vector2)
 end
 
+class FallbackSignalTestNode < ArenaSignalTestNode
+  property tid_zero_on_call : Int32 = 0
+
+  def signal_target_id : UInt64
+    if @tid_zero_on_call > 0
+      @tid_zero_on_call -= 1
+      return 0_u64 if @tid_zero_on_call == 0
+    end
+    super
+  end
+end
+
 record DamageEventPayload,
   attacker_id : UInt64,
   damage : Int32,
@@ -248,6 +260,165 @@ describe "WO-064: Lapis::Core::FrameArena & StaticSignalTable (Zero-Allocation)"
       total.should be >= 160_000
       Lapis::Core::FrameArena.current.used.should eq(0)
     end
+
+    it "marks emptied slots as tombstones, preserves collision probe chains, and reuses first tombstones" do
+      table = Lapis::Core::StaticSignalTable.new(max_slots: 16)
+      table.slot_capacity.should eq(16)
+      sig_hash = Lapis::Core::StaticSignalTable.fnv1a_64("collision_probe")
+      mask = 15_u64
+
+      # Find 3 distinct emitter IDs hashing to the exact same initial bucket (probe chain length 3)
+      target_bucket = Lapis::Core::StaticSignalTable.combine_key(1_u64, sig_hash) & mask
+      colliding_ids = [1_u64]
+      cand = 2_u64
+      while colliding_ids.size < 3
+        if (Lapis::Core::StaticSignalTable.combine_key(cand, sig_hash) & mask) == target_bucket
+          colliding_ids << cand
+        end
+        cand += 1_u64
+      end
+
+      e0, e1, e2 = colliding_ids[0], colliding_ids[1], colliding_ids[2]
+      seen = [] of UInt64
+
+      t0 = table.connect(e0, "collision_probe", Int32) { |v| seen << (e0 * 10_u64 + v.to_u64) }
+      t1 = table.connect(e1, "collision_probe", Int32) { |v| seen << (e1 * 10_u64 + v.to_u64) }
+      table.active_slots.should eq(2)
+      table.occupied_slots.should eq(2)
+
+      # Unbind e0 (head of probe chain) -> becomes tombstone, e1 behind it must remain reachable!
+      table.unbind(t0).should be_true
+      table.active_slots.should eq(1)
+      table.occupied_slots.should eq(2)
+      table.stats.occupied_slots.should eq(2)
+
+      table.emit(e0, "collision_probe", 1).should eq(0)
+      table.emit(e1, "collision_probe", 2).should eq(1)
+      seen.should eq([e1 * 10_u64 + 2_u64])
+
+      # Binding e2 (same home bucket) must reuse e0's tombstone without increasing occupied_slots
+      t2 = table.connect(e2, "collision_probe", Int32) { |v| seen << (e2 * 10_u64 + v.to_u64) }
+      t2.should be > 0_u64
+      table.active_slots.should eq(2)
+      table.occupied_slots.should eq(2)
+      table.slot_capacity.should eq(16)
+
+      seen.clear
+      table.emit(e1, "collision_probe", 3).should eq(1)
+      table.emit(e2, "collision_probe", 4).should eq(1)
+      seen.should eq([e1 * 10_u64 + 3_u64, e2 * 10_u64 + 4_u64])
+
+      # Clearing via clear_signal and clear_emitter also converts slots into tombstones
+      table.clear_signal(e1, "collision_probe").should eq(1)
+      table.active_slots.should eq(1)
+      table.clear_emitter(e2).should eq(1)
+      table.active_slots.should eq(0)
+      table.occupied_slots.should eq(2)
+      table.unbind(t1).should be_false
+    end
+
+    it "compacts tombstones in-place without capacity bloat across >1,024 sequential slot churns" do
+      table = Lapis::Core::StaticSignalTable.new
+      initial_cap = table.slot_capacity
+      initial_cap.should eq(1024)
+
+      fired = 0
+      cb = ->(val : Int32) {
+        fired += val
+        nil
+      }
+
+      # 5,000 distinct (emitter_id, signal_hash) bind -> emit -> unbind cycles (nearly 5x DEFAULT_MAX_SLOTS)
+      5_000.times do |i|
+        eid = (i + 10_000).to_u64
+        tok = table.bind(eid, "churn_tick", cb)
+        tok.should be > 0_u64
+        table.emit(eid, "churn_tick", 1).should eq(1)
+        table.unbind(tok).should be_true
+      end
+
+      fired.should eq(5_000)
+      table.active_slots.should eq(0)
+      # Because <= 50% of slots were live at every 70% threshold, capacity stayed at 1,024!
+      table.slot_capacity.should eq(initial_cap)
+      table.occupied_slots.should be < (initial_cap * 7 // 10)
+    end
+
+    it "doubles slot capacity past 1,024 concurrent live slots, updates listener slot_index, handles re-entrant rehashing, and keeps emit zero-allocation" do
+      table = Lapis::Core::StaticSignalTable.new
+      table.slot_capacity.should eq(1024)
+
+      persistent_hits = 0
+      once_hits = 0
+      persistent_tokens = Array(UInt64).new(2_500)
+
+      2_500.times do |i|
+        eid = (i + 50_000).to_u64
+        if i < 400
+          once_tok = table.once(eid, "live_wave", Int32) { |v| once_hits += v }
+          once_tok.should be > 0_u64
+        end
+        tok = table.connect(eid, "live_wave", Int32) { |v| persistent_hits += v }
+        tok.should be > 0_u64
+        persistent_tokens << tok
+      end
+
+      # 2,500 live slots (> 50% at 717 and 1,434 thresholds) -> 1024 -> 2048 -> 4096
+      table.slot_capacity.should eq(4096)
+      table.active_slots.should eq(2_500)
+      table.occupied_slots.should eq(2_500)
+
+      # Pre-rehash `once: true` listeners must fire once and cleanly unlink via updated rec.slot_index
+      2_500.times do |i|
+        eid = (i + 50_000).to_u64
+        expected = i < 400 ? 2 : 1
+        table.emit(eid, "live_wave", 1).should eq(expected)
+      end
+      once_hits.should eq(400)
+      persistent_hits.should eq(2_500)
+
+      # Second wave: all 400 one-shot records must be gone, persistent records intact
+      2_500.times do |i|
+        eid = (i + 50_000).to_u64
+        table.emit(eid, "live_wave", 1).should eq(1)
+      end
+      once_hits.should eq(400)
+      persistent_hits.should eq(5_000)
+
+      # Post-growth hot-path emission must remain strictly 0 GC heap allocations
+      hot_slot = table.slot(50_123_u64, "live_wave", Int32)
+      assert_zero_allocation("Post-Rehash 4096-Slot StaticSignalSlot#emit", iterations: 10_000, warmup: 20) do
+        hot_slot.emit(1)
+      end
+
+      # Unbinding pre-rehash tokens must cleanly deactivate every slot back to 0 active_slots
+      persistent_tokens.each do |tok|
+        table.unbind(tok).should be_true
+      end
+      table.active_slots.should eq(0)
+
+      # Re-entrant bind causing multiple capacity doublings inside an active emit callback
+      small_table = Lapis::Core::StaticSignalTable.new(max_slots: 16)
+      reentrant_outer = 0
+      reentrant_inner = 0
+      small_table.once(1_u64, "spawn_burst") do
+        reentrant_outer += 1
+        40.times do |k|
+          child_id = (k + 100).to_u64
+          small_table.connect(child_id, "child_ready") { reentrant_inner += 1 }
+        end
+      end
+      small_table.connect(1_u64, "spawn_burst") { reentrant_outer += 10 }
+
+      small_table.emit_standalone_zero_arg(1_u64, "spawn_burst").should eq(2)
+      reentrant_outer.should eq(11)
+      small_table.slot_capacity.should eq(64)
+      small_table.emission_count(1_u64, "spawn_burst").should eq(1_u64)
+      40.times do |k|
+        small_table.emit((k + 100).to_u64, "child_ready").should eq(1)
+      end
+      reentrant_inner.should eq(40)
+    end
   end
 
   describe "TypedSignal(*T), `signal` macro, and `on_signal` macro Zero-Allocation Dispatch" do
@@ -308,6 +479,45 @@ describe "WO-064: Lapis::Core::FrameArena & StaticSignalTable (Zero-Allocation)"
       sub.unsubscribed?.should be_true
       sub.completed?.should be_false
       sub.active?.should be_false
+    end
+
+    it "guards TypedSignal#connect and #bind typed_fast_path on token != 0_u64 and falls back to notify_untyped_signal" do
+      node = FallbackSignalTestNode.new
+      real_tid = node.signal_target_id
+      real_tid.should be > 0_u64
+
+      connect_events = [] of Tuple(Int32, Int32)
+      bind_events = [] of Tuple(Int32, Int32)
+
+      # Call 1 inside Object#connect uses real_tid (registering active subscription);
+      # Call 2 inside TypedSignal#connect -> target_id returns 0_u64 so bind_by_hash returns 0_u64!
+      node.tid_zero_on_call = 2
+      sub_connect = node.health_changed.connect do |hp, max|
+        connect_events << {hp, max}
+      end
+      sub_connect.active?.should be_true
+      sub_connect.static_slot_token.should eq(0_u64)
+      sub_connect.typed_fast_path?.should be_false
+
+      bind_proc = ->(hp : Int32, max : Int32) {
+        bind_events << {hp, max}
+        nil
+      }
+      node.tid_zero_on_call = 2
+      sub_bind = node.health_changed.bind(bind_proc)
+      sub_bind.active?.should be_true
+      sub_bind.static_slot_token.should eq(0_u64)
+      sub_bind.typed_fast_path?.should be_false
+
+      Godot.has_untyped_signal_subscribers?(real_tid, "health_changed").should be_true
+
+      # Both TypedSignal#emit and macro-synthesized emit_<name> must deliver via notify_untyped_signal!
+      node.health_changed.emit(35, 100)
+      node.emit_health_changed(70, 120)
+      connect_events.should eq([{35, 100}, {70, 120}])
+      bind_events.should eq([{35, 100}, {70, 120}])
+
+      node.disconnect_all
     end
   end
 end
