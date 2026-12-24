@@ -102,7 +102,7 @@ if [ "$SKIP_PLUGIN_WASM" != "1" ]; then
     -o "$WORK_DIR/plugin"
 
   NO_THREADS_DIR="$REPO_ROOT/rsrc/web/nothreads"
-  em++ -sSIDE_MODULE=2 --profiling-funcs -fwasm-exceptions -fvisibility=hidden -Wl,--gc-sections -Wl,-Bsymbolic \
+  em++ -sSIDE_MODULE=2 --profiling-funcs -fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1 -fvisibility=hidden -Wl,--gc-sections -Wl,-Bsymbolic \
     -sEXPORTED_FUNCTIONS=_crystal_library_init,_crystal_godot_init,_lapis_web_load_game_dylib \
     "$NO_THREADS_DIR/crystal_bridge.o" \
     "$WORK_DIR/plugin.o" \
@@ -119,7 +119,6 @@ if [ "$SKIP_PLUGIN_WASM" != "1" ]; then
     --enable-nontrapping-float-to-int \
     --enable-reference-types \
     --enable-multivalue \
-    --spill-pointers \
     --asyncify \
     --pass-arg=asyncify-ignore-imports \
     --pass-arg=asyncify-onlylist@*__crystal_wasm_fiber_swap* \
@@ -243,7 +242,7 @@ SHARD_EOF
     ! -name '*Exegesis*' ! -name '*ExecutionEngine*' ! -name '*Interpreter*' ! -name '*MCJIT*' ! -name '*Orc*' ! -name '*JITLink*' ! -name '*XRay*' | sort)
 
   NO_THREADS_DIR="$REPO_ROOT/rsrc/web/nothreads"
-  em++ -Os --profiling-funcs -fwasm-exceptions \
+  em++ -Os --profiling-funcs -fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1 \
     -sENVIRONMENT=worker,node \
     -sMODULARIZE=1 \
     -sEXPORT_NAME=LapisCompilerModule \
@@ -256,7 +255,7 @@ SHARD_EOF
     -sFILESYSTEM=1 \
     -sFORCE_FILESYSTEM=1 \
     -sERROR_ON_UNDEFINED_SYMBOLS=0 \
-    -sBINARYEN_EXTRA_PASSES=--spill-pointers,--asyncify,--pass-arg=asyncify-ignore-imports,--pass-arg=asyncify-onlylist@__lapis_no_asyncify_fibers__,-O1,--strip-debug,--strip-producers \
+    -sBINARYEN_EXTRA_PASSES=--asyncify,--pass-arg=asyncify-ignore-imports,--pass-arg=asyncify-onlylist@__lapis_no_asyncify_fibers__,-O1,--strip-debug,--strip-producers \
     -sEXPORTED_FUNCTIONS=_lapis_compiler_wasm_init,_lapis_compiler_wasm_build,_lapis_compiler_lld,_lapis_compiler_version,_malloc,_free \
     -sEXPORTED_RUNTIME_METHODS=ccall,cwrap,FS,UTF8ToString,stringToUTF8,lengthBytesUTF8 \
     -Wl,--gc-sections \

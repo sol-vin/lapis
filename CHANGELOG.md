@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+#### WebAssembly LLVM Root Spilling (`Crystal::WasmGC`), Asyncify + WASM EH Dominance & Embedded Compiler Isolation (`v0.7.22`)
+- **LLVM-Level WebAssembly Boehm GC Root Spilling & `--spill-pointers` Removal (`tools/lapis/src/commands/build.cr`, `scripts/build_web_editor_compiler.*`, `rsrc/compiler/stdlib_vfs.zip`)**:
+  - Synced with `sol-vin/crystal` (`wasm32-emscripten`) `Crystal::WasmGC` LLVM IR root spilling (covering raw pointers, pointer-carrier structs, and mixed scalar/pointer Crystal unions with entry zero-initialization and lifetime kills) and refreshed `rsrc/compiler/stdlib_vfs.zip` (`src/gc/boehm.cr` `wasm32` fork/pthread guards).
+  - Removed redundant Binaryen `--spill-pointers` passes across `lapis build web`, `libplugin.wasm`, `lapis_compiler.wasm`, and `scripts/verify_wasm32_abi.ps1`, eliminating dead-root retention leaks and C++/LLVM false-positive stack spilling while shrinking compiled `.wasm` modules.
+  - Updated `Lapis::Core::CrystalToolchain.probe_capabilities` (`wasm32_emscripten_fibers`) to require `compiler/crystal/wasm_gc.cr` so stale pre-`WasmGC` cached toolchains are automatically flagged by `lapis doctor --crystal-readiness`.
+- **WebAssembly Exception Handling + Binaryen Asyncify Fiber Yields (`tools/lapis/src/commands/build.cr`)**:
+  - Integrated the `sol-vin/crystal` WASM EH `catchpad` dominance fix allowing cooperative fiber yields (`Fiber.yield`, `Godot.await`) inside `rescue` and exceptional `ensure` blocks under `-O0` through `-O3` (`--release`), and paired `-fwasm-exceptions` with explicit `-sWASM_LEGACY_EXCEPTIONS=1` across Emscripten `SIDE_MODULE=2` and Web Worker compiler link pipelines.
+- **Embedded Compiler Cross-Target `cl::opt` Reset & Windows `DbgHelp` Pre-Initialization (`src/compiler/lld_bridge.cpp`, `src/libgodot/editor/embedded_compiler_client.cr`)**:
+  - Added `llvm::cl::ResetAllOptionOccurrences()` after each in-process LLD invocation in `lapis_lld_link` so `wasm-ld`'s `-mllvm -exception-model=wasm` options never leak into subsequent native `x86_64`/`aarch64` compilations on the persistent compiler thread.
+  - Pre-initialized host `Exception::CallStack` (`SymInitializeW`) on Windows before `LoadLibraryW` maps `lapis_compiler.dll`, preventing `DbgHelp` symbol-invasion stack overflows on the first post-compile exception unwind.
+
 #### Parked-Fiber Boehm GC Root Scanning & Crystal `1.22.x` vs. `1.23+` Runtime Bootstrap Parity ([`#12`](https://github.com/sol-vin/lapis/issues/12))
 - **Idempotent Per-Module `GC.init` & Unified `Crystal.lapis_init_runtime` (`src/libgodot/gc_safety.cr`, `src/libgodot/bridge.cr`, `src/compiler/lapis_compiler_lib.cr`)**:
   - Resolved a severe use-after-free regression introduced in `0.6.50` / `0.7.9` where GDExtension shared libraries (`game.so`/`.dll`/`.dylib`, `plugin.*`, and CI-built addons) compiled with official Crystal `<= 1.22.3` booted via `crystal_godot_init` without invoking `GC.init` (because upstream Crystal `1.23-dev` / `stdlib_vfs` moved `GC.init` inside `Crystal.init_runtime`, whereas Crystal `<= 1.22.3` only invoked `GC.init` inside `Crystal.main`).

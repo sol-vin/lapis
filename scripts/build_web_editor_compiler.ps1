@@ -2,7 +2,7 @@ param(
   [string]$EmsdkDir = $(if ($env:EMSDK) { $env:EMSDK } else { "C:\SolVinCache\tools\emsdk" }),
   [string]$LlvmSrc = $(if ($env:LAPIS_LLVM24_SRC) { $env:LAPIS_LLVM24_SRC } else { "C:\SolVinCache\tools\llvm-24-src" }),
   [string]$LlvmEmscriptenBuild = $(if ($env:LAPIS_LLVM_EMSCRIPTEN_BUILD) { $env:LAPIS_LLVM_EMSCRIPTEN_BUILD } elseif (Test-Path "C:\SolVinCache\tools") { "C:\SolVinCache\tools\llvm-24-emscripten" } else { Join-Path $env:LOCALAPPDATA "lapis\llvm-24-emscripten" }),
-  [string]$CrystalRepo = $(if ($env:LAPIS_CRYSTAL_SRC_REPO) { $env:LAPIS_CRYSTAL_SRC_REPO } else { "C:\Users\sol.vin\github\crystal" }),
+  [string]$CrystalRepo = $(if ($env:LAPIS_CRYSTAL_SRC_REPO) { $env:LAPIS_CRYSTAL_SRC_REPO } else { Join-Path (Resolve-Path "$PSScriptRoot\..\..").Path "crystal" }),
   [switch]$BuildCompilerWasm,
   [switch]$SkipPluginWasm,
   [switch]$DebugCompiler,
@@ -160,6 +160,7 @@ if (-not $SkipPluginWasm) {
         -sSIDE_MODULE=2 `
         --profiling-funcs `
         -fwasm-exceptions `
+        -sWASM_LEGACY_EXCEPTIONS=1 `
         -fvisibility=hidden `
         "-Wl,--gc-sections" `
         "-Wl,-Bsymbolic" `
@@ -182,7 +183,6 @@ if (-not $SkipPluginWasm) {
         --enable-nontrapping-float-to-int `
         --enable-reference-types `
         --enable-multivalue `
-        --spill-pointers `
         --asyncify `
         --pass-arg=asyncify-ignore-imports `
         --pass-arg=asyncify-onlylist@*__crystal_wasm_fiber_swap* `
@@ -331,6 +331,7 @@ if ($BuildCompilerWasm) {
     "-Os",
     "--profiling-funcs",
     "-fwasm-exceptions",
+    "-sWASM_LEGACY_EXCEPTIONS=1",
     "-sENVIRONMENT=worker,node",
     "-sMODULARIZE=1",
     "-sEXPORT_NAME=LapisCompilerModule",
@@ -343,7 +344,7 @@ if ($BuildCompilerWasm) {
     "-sFILESYSTEM=1",
     "-sFORCE_FILESYSTEM=1",
     "-sERROR_ON_UNDEFINED_SYMBOLS=0",
-    "-sBINARYEN_EXTRA_PASSES=--spill-pointers,--asyncify,--pass-arg=asyncify-ignore-imports,--pass-arg=asyncify-onlylist@__lapis_no_asyncify_fibers__,-O1,--strip-debug,--strip-producers",
+    "-sBINARYEN_EXTRA_PASSES=--asyncify,--pass-arg=asyncify-ignore-imports,--pass-arg=asyncify-onlylist@__lapis_no_asyncify_fibers__,-O1,--strip-debug,--strip-producers",
     "-sEXPORTED_FUNCTIONS=_lapis_compiler_wasm_init,_lapis_compiler_wasm_build,_lapis_compiler_lld,_lapis_compiler_version,_malloc,_free",
     "-sEXPORTED_RUNTIME_METHODS=ccall,cwrap,FS,UTF8ToString,stringToUTF8,lengthBytesUTF8",
     "-Wl,--gc-sections",

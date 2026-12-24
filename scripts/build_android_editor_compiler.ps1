@@ -5,7 +5,7 @@ param(
   [switch]$Force,
   [switch]$ReleaseCompiler,
   [string]$LlvmSrc = $(if ($env:LAPIS_LLVM24_SRC) { $env:LAPIS_LLVM24_SRC } else { "C:\SolVinCache\tools\llvm-24-src" }),
-  [string]$CrystalRepo = $(if ($env:LAPIS_CRYSTAL_SRC_REPO) { $env:LAPIS_CRYSTAL_SRC_REPO } else { "C:\Users\sol.vin\github\crystal" })
+  [string]$CrystalRepo = $(if ($env:LAPIS_CRYSTAL_SRC_REPO) { $env:LAPIS_CRYSTAL_SRC_REPO } else { Join-Path (Resolve-Path "$PSScriptRoot\..\..").Path "crystal" })
 )
 
 $ErrorActionPreference = "Stop"

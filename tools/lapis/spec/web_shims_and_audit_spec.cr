@@ -124,8 +124,9 @@ describe "Lapis Web Browser Shims & WebAudit" do
 
           node MiniWasmNode < Node do
             def _ready : Void
+              mixed = [1, "hello-wasm-gc", 2, "roots"] of Int32 | String
               cb = ->(x : Int32) { x + 1 }
-              Godot.print("WASM ready: \#{cb.call(41)}")
+              Godot.print("WASM ready: \#{cb.call(41)} \#{mixed[1]}")
             end
           end
         CR
@@ -149,7 +150,7 @@ describe "Lapis Web Browser Shims & WebAudit" do
         bytes[0, 4].should eq(Bytes[0x00, 0x61, 0x73, 0x6d]) # "\0asm" magic
 
         if node_bin = wtc.node_bin
-          js_check = "const fs=require('fs');const b=fs.readFileSync(process.argv[1]);if(!WebAssembly.validate(b))process.exit(2);const m=new WebAssembly.Module(b);const dylink=WebAssembly.Module.customSections(m,'dylink.0');if(dylink.length===0)process.exit(4);const im=WebAssembly.Module.imports(m).map(i=>i.name);if(im.includes('sbrk'))process.exit(6);const ex=WebAssembly.Module.exports(m).map(e=>e.name);if(!ex.includes('crystal_library_init')&&!ex.includes('_crystal_library_init'))process.exit(3);"
+          js_check = "const fs=require('fs');const b=fs.readFileSync(process.argv[1]);if(!WebAssembly.validate(b))process.exit(2);const m=new WebAssembly.Module(b);const dylink=WebAssembly.Module.customSections(m,'dylink.0');if(dylink.length===0)process.exit(4);const ims=WebAssembly.Module.imports(m);if(ims.some(i=>i.name==='sbrk'))process.exit(6);if(ims.some(i=>i.module==='asyncify'))process.exit(7);const ex=WebAssembly.Module.exports(m).map(e=>e.name);if(!ex.includes('crystal_library_init')&&!ex.includes('_crystal_library_init'))process.exit(3);"
           v_res = Lapis::Core::ProcessRunner.capture(node_bin, ["-e", js_check, wasm_file.to_s])
           v_res[:status].success?.should be_true
         end
@@ -169,7 +170,25 @@ describe "Lapis Web Browser Shims & WebAudit" do
         File.copy(root.join("addons/crystal_integration/crystal.gdextension").to_s, proj.join("addons/crystal_integration/crystal.gdextension").to_s)
         File.write(proj.join("project.godot"), "config_version=5\n[application]\nconfig/name=\"MiniFiberWasm\"\nconfig/features=PackedStringArray(\"4.8\")\n")
         File.write(proj.join("godot-version.yml"), "version: \"4.8-stable\"\n")
-        File.write(proj.join("src/main.cr"), "require \"lapis\"\n\nnode MiniFiberWasmNode < Node do\n  def _ready : Void\n    Fiber.yield\n    Godot.print(\"Fiber WASM ready\")\n  end\nend\n")
+        File.write(proj.join("src/main.cr"), <<-CR)
+          require "lapis"
+
+          node MiniFiberWasmNode < Node do
+            def _ready : Void
+              mixed : Int32 | String = "rescue-fiber-root"
+              begin
+                Fiber.yield
+                raise "boom" if mixed.is_a?(Int32)
+              rescue ex
+                Fiber.yield
+                Godot.print("Rescued: \#{ex.message} \#{mixed}")
+              ensure
+                Fiber.yield
+              end
+              Godot.print("Fiber WASM ready: \#{mixed}")
+            end
+          end
+        CR
 
         prev_wasm_bin = ENV["CRYSTAL_WASM_BIN"]?
         prev_linker = ENV["LAPIS_WEB_LINKER"]?
@@ -186,7 +205,7 @@ describe "Lapis Web Browser Shims & WebAudit" do
         wasm_file = proj.join("addons/crystal_integration/bin/web/game.wasm")
         File.exists?(wasm_file).should be_true
         if node_bin = wtc.node_bin
-          js_check = "const fs=require('fs');const b=fs.readFileSync(process.argv[1]);if(!WebAssembly.validate(b))process.exit(2);const m=new WebAssembly.Module(b);const im=WebAssembly.Module.imports(m).map(i=>i.name);if(im.includes('sbrk'))process.exit(6);const ex=WebAssembly.Module.exports(m).map(e=>e.name);if(!ex.includes('crystal_library_init')||!ex.includes('crystal_godot_init'))process.exit(3);if(!ex.includes('asyncify_start_unwind'))process.exit(5);"
+          js_check = "const fs=require('fs');const b=fs.readFileSync(process.argv[1]);if(!WebAssembly.validate(b))process.exit(2);const m=new WebAssembly.Module(b);const ims=WebAssembly.Module.imports(m);if(ims.some(i=>i.name==='sbrk'))process.exit(6);if(ims.some(i=>i.module==='asyncify'))process.exit(7);const ex=WebAssembly.Module.exports(m).map(e=>e.name);if(!ex.includes('crystal_library_init')||!ex.includes('crystal_godot_init'))process.exit(3);if(!ex.includes('asyncify_start_unwind'))process.exit(5);"
           v_res = Lapis::Core::ProcessRunner.capture(node_bin, ["-e", js_check, wasm_file.to_s])
           v_res[:status].success?.should be_true
         end

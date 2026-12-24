@@ -1886,6 +1886,7 @@ module Lapis
           link_args = [
             "-sSIDE_MODULE=2",
             "-fwasm-exceptions",
+            "-sWASM_LEGACY_EXCEPTIONS=1",
             "-fvisibility=hidden",
             "-Wl,--gc-sections",
             "-Wl,-Bsymbolic",
@@ -1918,7 +1919,7 @@ module Lapis
         end
 
         FileUtils.mkdir_p(primary_out.parent) unless Dir.exists?(primary_out.parent)
-        Core::Logger.step("WebBuild", "Running Binaryen wasm-opt #{threads ? "optimization" : (use_fibers ? "pointer-spilling + full Asyncify fiber" : "pointer-spilling + fast DCE")} pass...")
+        Core::Logger.step("WebBuild", "Running Binaryen wasm-opt #{threads ? "optimization" : (use_fibers ? "Asyncify fiber + optimization" : "fast DCE + optimization")} pass...")
         opt_args = [
           raw_wasm.to_s,
           "--no-validation",
@@ -1932,7 +1933,6 @@ module Lapis
         ]
         if !threads
           opt_args += [
-            "--spill-pointers",
             "--asyncify",
             "--pass-arg=asyncify-ignore-imports",
           ]

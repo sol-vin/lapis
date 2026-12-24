@@ -95,7 +95,7 @@ module Lapis
         crystal_candidates << root.parent.join("crystal", ".build", "crystal#{exe_ext}").to_s
         crystal_candidates << project_dir.parent.join("crystal", ".build", "crystal#{exe_ext}").to_s
         if Core::Env.windows?
-          crystal_candidates << "C:/Users/sol.vin/GitHub/crystal/.build/crystal.exe"
+          crystal_candidates << "Z:/crystal/.build/crystal.exe"
           crystal_candidates << "C:/SolVinCache/tools/crystal-wasm/crystal.exe"
         end
         if path_cr = Process.find_executable("crystal")
@@ -563,7 +563,7 @@ module Lapis
               _, str_off, str_sz, _, _ = sections[sh_link.to_i]
               ent_sz = sh_entsize > 0 ? sh_entsize : 24_u64
               count = sh_size // ent_sz
-              count.times do | idx |
+              count.times do |idx|
                 soff = sh_offset + idx * ent_sz
                 break if soff + 24 > bytes.size.to_u64
                 st_name = IO::ByteFormat::LittleEndian.decode(UInt32, bytes[soff.to_i, 4])

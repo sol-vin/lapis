@@ -1,6 +1,6 @@
 param(
-  [string]$WasmCrystal = $(if ($env:CRYSTAL_WASM_BIN) { $env:CRYSTAL_WASM_BIN } else { "C:\Users\sol.vin\GitHub\crystal\.build\crystal.exe" }),
-  [string]$WasmCrystalSrc = $(if ($env:CRYSTAL_WASM_PATH) { $env:CRYSTAL_WASM_PATH } else { "C:\Users\sol.vin\GitHub\crystal\src;C:\Users\sol.vin\GitHub\crystal\lib" }),
+  [string]$WasmCrystal = $(if ($env:CRYSTAL_WASM_BIN) { $env:CRYSTAL_WASM_BIN } else { Join-Path (Resolve-Path "$PSScriptRoot\..\..").Path "crystal\.build\crystal.exe" }),
+  [string]$WasmCrystalSrc = $(if ($env:CRYSTAL_WASM_PATH) { $env:CRYSTAL_WASM_PATH } else { $crRoot = Join-Path (Resolve-Path "$PSScriptRoot\..\..").Path "crystal"; "$crRoot\src;$crRoot\lib" }),
   [string]$EmsdkDir = $(if ($env:EMSDK) { $env:EMSDK } else { "C:\SolVinCache\tools\emsdk" }),
   [string]$LlvmDllDir = "C:\SolVinCache\tools\llvm-24-wasm\dlls"
 )
@@ -18,7 +18,7 @@ $pyDir = Split-Path $pyExe
 $env:EMSDK_PYTHON = $pyExe
 $env:PATH = "$EmsdkDir\upstream\emscripten;$EmsdkDir\upstream\bin;$nodeDir;$pyDir;$LlvmDllDir;C:\SolVinCache\tools\crystal;C:\SolVinCache\tools\crystal\lib;$env:PATH"
 
-$empp = "$EmsdkDir\upstream\emscripten\em++.exe"
+$empp = if (Test-Path "$EmsdkDir\upstream\emscripten\em++.bat") { "$EmsdkDir\upstream\emscripten\em++.bat" } else { "$EmsdkDir\upstream\emscripten\em++.exe" }
 $wasmOpt = "$EmsdkDir\upstream\bin\wasm-opt.exe"
 
 # 1. C++ vs Crystal 32-bit wasm32 struct layout parity test
@@ -109,7 +109,7 @@ try {
   if ($LASTEXITCODE -ne 0) { throw "crystal_bridge.cpp compile failed" }
 
   $rawWasm = Join-Path $workDir "game.raw.wasm"
-  & $empp -sSIDE_MODULE=2 -fwasm-exceptions -fvisibility=hidden --profiling-funcs "-Wl,--gc-sections" "-Wl,-Bsymbolic" "-Wl,--export-if-defined=crystal_godot_frame" "-Wl,--export-if-defined=crystal_godot_main_loop_shutdown" "-sEXPORTED_FUNCTIONS=_crystal_library_init,_crystal_godot_init" $bridgeObj $demoObj "$repoRoot\rsrc\web\nothreads\libgc.a" "$repoRoot\rsrc\web\nothreads\libpcre2-8.a" -o $rawWasm
+  & $empp -sSIDE_MODULE=2 -fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1 -fvisibility=hidden --profiling-funcs "-Wl,--gc-sections" "-Wl,-Bsymbolic" "-Wl,--export-if-defined=crystal_godot_frame" "-Wl,--export-if-defined=crystal_godot_main_loop_shutdown" "-sEXPORTED_FUNCTIONS=_crystal_library_init,_crystal_godot_init" $bridgeObj $demoObj "$repoRoot\rsrc\web\nothreads\libgc.a" "$repoRoot\rsrc\web\nothreads\libpcre2-8.a" -o $rawWasm
   if ($LASTEXITCODE -ne 0) { throw "SIDE_MODULE=2 link failed" }
 
   $wasmDis = "$EmsdkDir\upstream\bin\wasm-dis.exe"
@@ -122,7 +122,7 @@ try {
   }
 
   $finalWasm = Join-Path $workDir "game.wasm"
-  & $wasmOpt $rawWasm --enable-exception-handling --enable-bulk-memory --enable-sign-ext --enable-mutable-globals --enable-nontrapping-float-to-int --enable-reference-types --enable-multivalue --spill-pointers --asyncify --pass-arg=asyncify-ignore-imports "--pass-arg=asyncify-removelist@__crystal_wasm_fiber_trampoline" "--pass-arg=asyncify-removelist@GC_*" "--pass-arg=asyncify-removelist@platform_get_mem" -O2 -o $finalWasm
+  & $wasmOpt $rawWasm --enable-exception-handling --enable-bulk-memory --enable-sign-ext --enable-mutable-globals --enable-nontrapping-float-to-int --enable-reference-types --enable-multivalue --asyncify --pass-arg=asyncify-ignore-imports "--pass-arg=asyncify-removelist@__crystal_wasm_fiber_trampoline" "--pass-arg=asyncify-removelist@GC_*" "--pass-arg=asyncify-removelist@platform_get_mem" -O2 -o $finalWasm
   if ($LASTEXITCODE -ne 0) { throw "wasm-opt Asyncify pass failed" }
 
   & $nodeExe -e "const fs=require('fs'); const b=fs.readFileSync(process.argv[1]); if(!WebAssembly.validate(b)) process.exit(1); const m=new WebAssembly.Module(b); const imps=WebAssembly.Module.imports(m); const exps=WebAssembly.Module.exports(m); console.log('  [OK] V8 WebAssembly.validate passed for SIDE_MODULE=2 game.wasm (' + b.length + ' bytes, ' + imps.length + ' imports, ' + exps.length + ' exports)'); console.log('  Exports:', exps.map(e=>e.name).join(', ')); const cppImps=imps.filter(i=>i.name.startsWith('_Z')); if(cppImps.length) console.log('  C++ ABI imports:', cppImps.map(i=>i.module+'.'+i.name).join(', '));" $finalWasm

@@ -16,6 +16,7 @@
 
 #include "lld/Common/Driver.h"
 #include "llvm/ADT/ArrayRef.h"
+#include "llvm/Support/CommandLine.h"
 #include "llvm/Support/CrashRecoveryContext.h"
 #include "llvm/Support/raw_ostream.h"
 
@@ -497,6 +498,12 @@ LAPIS_EXPORT int lapis_lld_link(int argc, const char **argv, char *diag_buf,
   ret_code =
       lld::unsafeLldMain(args, out_os, err_os, drivers, /*exitEarly=*/false);
 #endif
+
+  // Reset any process-wide `-mllvm` cl::opt mutations (such as `wasm-ld`'s
+  // `-exception-model=wasm`, `-wasm-enable-sjlj`, `-wasm-use-legacy-eh`, or
+  // `-disable-lsr`) back to their defaults so subsequent native x86_64/aarch64
+  // TargetMachine compilations on the persistent compiler thread stay isolated.
+  llvm::cl::ResetAllOptionOccurrences();
 
   out_os.flush();
   err_os.flush();

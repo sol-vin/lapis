@@ -213,6 +213,7 @@ module Lapis
         @@load_lock.set(0, :release)
       end
     end
+
     @@active_poll_start : ::Time::Instant = ::Time.instant
     @@active_poll_ctx : BuildCallContext? = nil
     @@active_poll_complete : Proc(CompileResult, Nil)? = nil
@@ -418,6 +419,9 @@ module Lapis
         l_ptr = Pointer(Void).null
 
         {% if flag?(:win32) %}
+          # Pre-initialize the host module's DbgHelp SymInitializeW / CallStack state
+          # before mapping the 85+ MB LLVM/LLD compiler DLL into the process.
+          ::Exception::CallStack.new
           wpath = lib_path.gsub('/', '\\').to_utf16
           h = LibKernel32DynCompiler.load_library_w(wpath.to_unsafe)
           return false if h.null?

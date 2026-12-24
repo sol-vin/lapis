@@ -6,7 +6,7 @@ require "compress/zip"
 require "digest/sha256"
 require "file_utils"
 
-crystal_src = Path.new(ARGV[0]? || "C:/Users/sol.vin/github/crystal/src").expand
+crystal_src = Path.new(ARGV[0]? || ENV["LAPIS_CRYSTAL_SRC_REPO"]?.try { |r| File.join(r, "src") } || File.expand_path("../../crystal/src", __DIR__)).expand
 out_zip = Path.new(ARGV[1]? || File.expand_path("../rsrc/compiler/stdlib_vfs.zip", __DIR__)).expand
 
 unless Dir.exists?(crystal_src)

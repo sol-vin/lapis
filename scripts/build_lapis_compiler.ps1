@@ -5,7 +5,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $RepoRoot = (Resolve-Path "$PSScriptRoot\..").Path
-$CrystalRepo = if ($env:LAPIS_CRYSTAL_SRC_REPO) { $env:LAPIS_CRYSTAL_SRC_REPO } else { "C:\Users\sol.vin\github\crystal" }
+$CrystalRepo = if ($env:LAPIS_CRYSTAL_SRC_REPO) { $env:LAPIS_CRYSTAL_SRC_REPO } else { Join-Path (Split-Path $RepoRoot -Parent) "crystal" }
 $LlvmSrc = if ($env:LAPIS_LLVM24_SRC) { $env:LAPIS_LLVM24_SRC } else { "C:\SolVinCache\tools\llvm-24-src" }
 $LlvmBuild = if ($env:LAPIS_LLVM24_BUILD) { $env:LAPIS_LLVM24_BUILD } else { "$LlvmSrc\build" }
 $HostRuntimeLibs = if ($env:LAPIS_WINDOWS_RUNTIME_LIBS -and (Test-Path $env:LAPIS_WINDOWS_RUNTIME_LIBS)) {

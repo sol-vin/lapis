@@ -62,6 +62,7 @@ describe Lapis::Core::CrystalToolchain do
       File.write(ready_src.join("lib_c.cr"), "{% if flag?(\"android_api_29\") %}\n")
       File.write(ready_src.join("compiler/crystal/compiler.cr"), "property custom_linker; property? emit_obj_only; # asyncify\n")
       File.write(ready_src.join("compiler/crystal/virtual_fs.cr"), "module Crystal::VirtualFS; end\n")
+      File.write(ready_src.join("compiler/crystal/wasm_gc.cr"), "module Crystal::WasmGC; end\n")
       File.write(ready_src.join("compiler/crystal/codegen/target.cr"), "def emscripten?; true; end\n")
       File.write(ready_src.join("compiler/crystal/semantic/flags.cr"), "flags << \"android_api_29\"\n")
       File.write(ready_src.join("crystal/system/wasm32/fiber.cr"), "# wasm32 fibers\n")

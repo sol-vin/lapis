@@ -182,19 +182,21 @@ module Lapis
 
         # 3. wasm32_emscripten_fibers
         wasm_fiber = resolved_src.try(&.join("crystal/system/wasm32/fiber.cr"))
+        wasm_gc_cr = resolved_src.try(&.join("compiler/crystal/wasm_gc.cr"))
         target_cr = resolved_src.try(&.join("compiler/crystal/codegen/target.cr"))
-        has_wasm_fibers = if wasm_fiber && File.exists?(wasm_fiber)
-                            true
-                          elsif target_cr && File.exists?(target_cr)
-                            t_txt = File.read(target_cr) rescue ""
-                            t_txt.includes?("emscripten?") && ((File.read(comp_cr.not_nil!) rescue "").includes?("asyncify"))
-                          else
-                            false
-                          end
+        has_wasm_gc = !!(wasm_gc_cr && File.exists?(wasm_gc_cr))
+        has_wasm_fibers = has_wasm_gc && if wasm_fiber && File.exists?(wasm_fiber)
+          true
+        elsif target_cr && File.exists?(target_cr)
+          t_txt = File.read(target_cr) rescue ""
+          t_txt.includes?("emscripten?") && ((File.read(comp_cr.not_nil!) rescue "").includes?("asyncify"))
+        else
+          false
+        end
         statuses << CapabilityStatus.new(
           "wasm32_emscripten_fibers",
           has_wasm_fibers,
-          has_wasm_fibers ? "wasm32-unknown-emscripten + Asyncify fiber support present" : "Missing wasm32-unknown-emscripten Asyncify fiber support"
+          has_wasm_fibers ? "wasm32-unknown-emscripten + LLVM WasmGC root spilling + Asyncify fiber support present" : "Missing wasm32-unknown-emscripten LLVM WasmGC root spilling or Asyncify fiber support"
         )
 
         # 4. android_bionic_api_flags

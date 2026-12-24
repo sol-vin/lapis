@@ -48,7 +48,7 @@ module Lapis
         crystal_candidates << root.parent.join("crystal", ".build", "crystal#{exe_ext}").to_s
         crystal_candidates << project_dir.parent.join("crystal", ".build", "crystal#{exe_ext}").to_s
         if Core::Env.windows?
-          crystal_candidates << "C:/Users/sol.vin/GitHub/crystal/.build/crystal.exe"
+          crystal_candidates << "Z:/crystal/.build/crystal.exe"
           crystal_candidates << "C:/SolVinCache/tools/crystal-wasm/crystal.exe"
         end
         if path_cr = Process.find_executable("crystal")
