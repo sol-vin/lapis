@@ -130,7 +130,7 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#new%28active_slots%3AInt32%2Cactive_listeners%3AInt32%2Ctotal_emissions%3AUInt64%2Cslot_capacity%3AInt32%2Clistener_capacity%3AInt32%29-class-method" class="signature"><strong>.new</strong>(active_slots : Int32, active_listeners : Int32, total_emissions : UInt64, slot_capacity : Int32, listener_capacity : Int32)</a>
+        <a href="#new%28active_slots%3AInt32%2Cactive_listeners%3AInt32%2Ctotal_emissions%3AUInt64%2Cslot_capacity%3AInt32%2Clistener_capacity%3AInt32%2Coccupied_slots%3AInt32%3D%40active_slots%29-class-method" class="signature"><strong>.new</strong>(active_slots : Int32, active_listeners : Int32, total_emissions : UInt64, slot_capacity : Int32, listener_capacity : Int32, occupied_slots : Int32 = @active_slots)</a>
         
       </li>
     
@@ -164,6 +164,11 @@
     
       <li class="entry-summary">
         <a href="#listener_capacity%3AInt32-instance-method" class="signature"><strong>#listener_capacity</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#occupied_slots%3AInt32-instance-method" class="signature"><strong>#occupied_slots</strong> : Int32</a>
         
       </li>
     
@@ -243,12 +248,12 @@
     Constructor Detail
   </h2>
   
-    <div class="entry-detail" id="new(active_slots:Int32,active_listeners:Int32,total_emissions:UInt64,slot_capacity:Int32,listener_capacity:Int32)-class-method">
+    <div class="entry-detail" id="new(active_slots:Int32,active_listeners:Int32,total_emissions:UInt64,slot_capacity:Int32,listener_capacity:Int32,occupied_slots:Int32=@active_slots)-class-method">
       <div class="signature">
         
-        def self.<strong>new</strong>(active_slots : Int32, active_listeners : Int32, total_emissions : UInt64, slot_capacity : Int32, listener_capacity : Int32)
+        def self.<strong>new</strong>(active_slots : Int32, active_listeners : Int32, total_emissions : UInt64, slot_capacity : Int32, listener_capacity : Int32, occupied_slots : Int32 = @active_slots)
 
-        <a class="method-permalink" href="#new%28active_slots%3AInt32%2Cactive_listeners%3AInt32%2Ctotal_emissions%3AUInt64%2Cslot_capacity%3AInt32%2Clistener_capacity%3AInt32%29-class-method">#</a>
+        <a class="method-permalink" href="#new%28active_slots%3AInt32%2Cactive_listeners%3AInt32%2Ctotal_emissions%3AUInt64%2Cslot_capacity%3AInt32%2Clistener_capacity%3AInt32%2Coccupied_slots%3AInt32%3D%40active_slots%29-class-method">#</a>
       </div>
       
       <br/>
@@ -307,6 +312,20 @@
         def <strong>listener_capacity</strong> : Int32
 
         <a class="method-permalink" href="#listener_capacity%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="occupied_slots:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>occupied_slots</strong> : Int32
+
+        <a class="method-permalink" href="#occupied_slots%3AInt32-instance-method">#</a>
       </div>
       
       <br/>
