@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-#### WebAssembly LLVM Root Spilling (`Crystal::WasmGC`), Asyncify + WASM EH Dominance & Embedded Compiler Isolation (`v0.7.22`)
+#### WebAssembly LLVM Root Spilling (`Crystal::WasmGC`), Asyncify + WASM EH Dominance & Embedded Compiler Isolation (`v0.7.23`)
 - **LLVM-Level WebAssembly Boehm GC Root Spilling & `--spill-pointers` Removal (`tools/lapis/src/commands/build.cr`, `scripts/build_web_editor_compiler.*`, `rsrc/compiler/stdlib_vfs.zip`)**:
   - Synced with `sol-vin/crystal` (`wasm32-emscripten`) `Crystal::WasmGC` LLVM IR root spilling (covering raw pointers, pointer-carrier structs, and mixed scalar/pointer Crystal unions with entry zero-initialization and lifetime kills) and refreshed `rsrc/compiler/stdlib_vfs.zip` (`src/gc/boehm.cr` `wasm32` fork/pthread guards).
   - Removed redundant Binaryen `--spill-pointers` passes across `lapis build web`, `libplugin.wasm`, `lapis_compiler.wasm`, and `scripts/verify_wasm32_abi.ps1`, eliminating dead-root retention leaks and C++/LLVM false-positive stack spilling while shrinking compiled `.wasm` modules.

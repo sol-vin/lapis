@@ -1,5 +1,5 @@
 name: lapis
-version: 0.7.22
+version: 0.7.23
 crystal: ">= 1.22.3, < 2.0.0"
 
 
@@ -39,4 +39,4 @@ dependencies:
     branch: main
   ameba-ls:
     github: crystal-ameba/ameba-ls
-    branch: master
+    commit: 6db365c53c27e3565b80e9bdbe1e46f4ee2e322b
