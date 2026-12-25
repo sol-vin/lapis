@@ -1,11 +1,11 @@
 ---
 name: cradare2-debugger
-description: Native debugger, decompiler, crash forensics, and multiplayer lockstep debugging engine for Lapis and Godot using cradare2 and radare2. Covers lapis decompile, pdc/pdf, the 7 in-editor session tabs, registers, hardware watchpoints, crash forensics, and multiplayer packet auditing.
+description: Native debugger, PDB/DWARF symbol & variable engine, hardware watchpoint & tracepoint variable tracer, decompiler, crash forensics, and multiplayer lockstep debugging engine for Lapis and Godot using cradare2 and radare2.
 ---
 
 # `cradare2` & radare2 Native Debugger, Decompiler & Forensics Guide
 
-This skill is the operational manual for native debugging, Ghidra decompilation, memory forensics, and multiplayer synchronization in Crystal and Godot using **[`cradare2`](https://github.com/sol-vin/cradare2)** and **radare2**.
+This skill is the operational manual for native debugging, PDB/DWARF variable inspection, hardware watchpoint & non-stopping tracepoint variable tracing, Ghidra/r2 decompilation, memory forensics, and multiplayer synchronization in Crystal and Godot using **[`cradare2`](https://github.com/sol-vin/cradare2)** and **radare2**.
 
 ---
 
@@ -20,181 +20,165 @@ This skill is the operational manual for native debugging, Ghidra decompilation,
   </thead>
   <tbody>
     <tr>
-      <td><a href="#1-process-attachment-launch-workflows"><strong>1. Process Attachment & Launch Workflows</strong></a></td>
+      <td><a href="#1-process-attachment-pre-ready-handshake"><strong>1. Process Attachment & Pre-`_ready` Handshake</strong></a></td>
       <td>### Launching Under radare2 via Lapis CLI</td>
-      <td align="center"><code>L62–L81</code></td>
+      <td align="center"><code>L62–L86</code></td>
     </tr>
     <tr>
       <td><a href="#2-native-decompiler-mapping-pdc-pdf"><strong>2. Native Decompiler Mapping (`pdc` / `pdf`)</strong></a></td>
-      <td>Lapis integrates radare2's native disassembly engine and the Ghidra decompiler plugin via cradare2.</td>
-      <td align="center"><code>L82–L106</code></td>
+      <td>Lapis integrates radare2's native disassembly engine and pseudo-C decompiler via cradare2.</td>
+      <td align="center"><code>L87–L111</code></td>
     </tr>
     <tr>
-      <td><a href="#3-in-editor-radare2-session-tabs-7-tabs"><strong>3. In-Editor Radare2 Session Tabs (7 Tabs)</strong></a></td>
-      <td>The Godot Editor Crystal debugger dock (CrystalDebuggerPlugin) provides 7 interactive tabs:</td>
-      <td align="center"><code>L107–L167</code></td>
+      <td><a href="#3-in-editor-crystal-radare2-debugger-dock-7-sub-tabs"><strong>3. In-Editor `Crystal radare2` Debugger Dock & 7 Sub-Tabs</strong></a></td>
+      <td>Each active Godot debug session embeds a CrystalRadareSessionTab inside Godot's bottom Debugger dock (Left:...</td>
+      <td align="center"><code>L112–L164</code></td>
     </tr>
     <tr>
-      <td><a href="#4-breakpoints-hardware-watchpoints"><strong>4. Breakpoints & Hardware Watchpoints</strong></a></td>
-      <td>### Setting Source-Line Breakpoints</td>
-      <td align="center"><code>L168–L192</code></td>
+      <td><a href="#4-relocated-breakpoints-variable-tracing-dbw-tracepoints"><strong>4. Relocated Breakpoints & Variable Tracing (`dbw` & Tracepoints)</strong></a></td>
+      <td>### Relocated Source-Line Breakpoints (SymbolEngine)</td>
+      <td align="center"><code>L165–L176</code></td>
     </tr>
     <tr>
       <td><a href="#5-automated-crash-forensics-dead-pointer-analysis"><strong>5. Automated Crash Forensics & Dead-Pointer Analysis</strong></a></td>
-      <td>Whenever an unhandled EXCEPTION_ACCESS_VIOLATION (0xC0000005) occurs:</td>
-      <td align="center"><code>L193–L211</code></td>
+      <td>Whenever an unhandled EXCEPTION_ACCESS_VIOLATION (0xC0000005) or SIGSEGV occurs:</td>
+      <td align="center"><code>L177–L195</code></td>
     </tr>
     <tr>
       <td><a href="#6-multiplayer-lockstep-debugging"><strong>6. Multiplayer Lockstep Debugging</strong></a></td>
       <td>The debugger supports concurrent multi-process debugging across a dedicated Server and multiple Clients:</td>
-      <td align="center"><code>L212–L221</code></td>
+      <td align="center"><code>L196–L204</code></td>
     </tr>
     <tr>
-      <td><a href="#7-export-debug-packaging-automated-crash-reports"><strong>7. Export Debug Packaging & Automated Crash Reports</strong></a></td>
-      <td>When distributing a test build to testers or friends who experience unhandled crashes or access violations,...</td>
-      <td align="center"><code>L222–L247</code></td>
+      <td><a href="#7-windowed-editor-ui-automation-export-debug-packaging"><strong>7. Windowed Editor UI Automation & Export Debug Packaging</strong></a></td>
+      <td>### Automated Live & Windowed UI Testing (ActionDriver + DriverServer)</td>
+      <td align="center"><code>L205–L218</code></td>
     </tr>
   </tbody>
 </table>
 
 ---
 
-## 1. Process Attachment & Launch Workflows
+## 1. Process Attachment & Pre-`_ready` Handshake
 
 ### Launching Under radare2 via Lapis CLI
 ```bash
-lapis run -d                     # Run game with radare2 attached
-lapis editor -d                  # Open Godot Editor under radare2
-lapis editor -r -d               # Launch editor with debug attachment and log monitoring
+lapis run -d                       # Run game with radare2 attached
+lapis editor -d                    # Open Godot Editor under radare2
+lapis editor -r -d                 # Launch editor with debug attachment and log monitoring
 lapis analyze bin/game.dll --chart # Interactive binary metrics chart
 lapis analyze bin/game.dll --tui   # Full TUI binary inspector
 ```
 
 ### Attaching to an Active Process via PID
+Pass the target PID as the positional target argument (do **not** pass `-p <PID>`, which selects a radare2 project name):
 ```bash
-r2 -d -p <PID>
+r2 -d -w -q0 <PID>
 # In radare2 prompt:
-[0x00007ff812345678]> dc         # Continue execution
+[0x00007ff812345678]> dc           # Continue execution
 ```
+
+### Zero-Overhead Pre-`_ready` Editor Handshake & Thread-Safe Pipe Transport
+- **`NativePipeTransport`** (`src/libgodot/debugger/native_pipe_transport.cr`): Wraps `r2 -d -w -q0 <PID>` over synchronous raw OS pipes (`CreatePipe`/`ReadFile`/`WriteFile` on Windows; blocking `read`/`write`/`poll` on POSIX) protected by `::Thread::Mutex`, allowing `RadareDriver` worker threads (`::Thread.new`) to block inside `dc` without touching Crystal's fiber `ExecutionContext` or IOCP `EventLoop`.
+- **Pre-`_ready` Startup Handshake** (`Agent.initialize_agent` + `CrystalDebuggerPlugin`): When launching a scene from the Godot Editor with `Auto-Attach` enabled, the Editor writes `.godot/crystal_debugger_session.json`. Once `game.dll` is mapped into the child process, `Lapis::Debugger::Agent` writes `.godot/crystal_debugger_ready_<pid>.json` and waits up to 3.0s for `.godot/crystal_debugger_ack_<pid>` while `CrystalDebuggerPlugin` attaches `radare2`, relocates and arms all `.cr` breakpoints, and auto-continues past Windows' injected `ntdll!DbgBreakPoint` thread—guaranteeing breakpoints inside `_ready` stop reliably on frame 0 with zero overhead in standalone or headless runs.
 
 ---
 
 ## 2. Native Decompiler Mapping (`pdc` / `pdf`)
 
-Lapis integrates radare2's native disassembly engine and the Ghidra decompiler plugin via `cradare2`.
+Lapis integrates radare2's native disassembly engine and pseudo-C decompiler via `cradare2`.
 
 ### CLI Decompiler Commands
 ```bash
-# Decompile a function to Ghidra pseudo-C
+# Decompile a function to pseudo-C
 lapis decompile bin/game.dll sym.Player#_physics_process
 
-# Side-by-side disassembly (pdf) and Ghidra pseudo-C (pdc)
+# Side-by-side disassembly (pdf) and pseudo-C (pdc)
 lapis decompile bin/game.dll sym.Player#take_damage --side-by-side
 
 # Filter symbols dynamically
 lapis decompile bin/game.dll --filter="Player"
 ```
 
-### radare2 Decompiler Primitives:
+### radare2 Decompiler Primitives
 - `pdf`: Disassemble function (assembly instructions, register assignments, branching jumps).
-- `pdc`: Decompile function to C pseudo-code using Ghidra decompiler.
+- `pdc`: Decompile function to C pseudo-code.
 - `pdca`: Decompile function with annotated variable types and offsets.
 - `af`: Analyze function at current seek offset.
 - `afl`: List all analyzed functions in binary.
 
 ---
 
-## 3. In-Editor Radare2 Session Tabs (7 Tabs)
+## 3. In-Editor `Crystal radare2` Debugger Dock & 7 Sub-Tabs
 
-The Godot Editor Crystal debugger dock (`CrystalDebuggerPlugin`) provides 7 interactive tabs:
+Each active Godot debug session embeds a `CrystalRadareSessionTab` inside Godot's bottom **Debugger** dock (`Left: CallStackTree + BreakpointsTree`, `Center: DebuggerSubTabs`, `Right: RegistersTree` with `*` delta markers):
 
 <table>
   <thead>
     <tr>
-      <th align="left">Tab #</th>
-      <th align="left">Tab Name</th>
-      <th align="left">Shortcut</th>
-      <th align="left">Function &amp; radare2 Command</th>
+      <th align="left">Sub-Tab</th>
+      <th align="left">Key Controls</th>
+      <th align="left">Function &amp; Native Backend</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Tab 1</td>
-      <td><strong>Disassembly</strong></td>
-      <td><code>1</code></td>
-      <td>Displays full assembly instructions via <code>pdf</code> with syntax coloring</td>
+      <td><strong>Variables</strong></td>
+      <td><code>VariablesTree</code>, <code>WatchVarInput</code>, <code>TraceWriteWatchButton</code></td>
+      <td>Scoped parameters, local variables, and expanded <code>self.@ivar</code> fields + <code>[Godot Object] [ALIVE] ObjectID=...</code> decoded via <code>SymbolEngine</code> (dynamic <code>DbgHelp.dll</code> PDB TPI / DWARF)</td>
     </tr>
     <tr>
-      <td>Tab 2</td>
-      <td><strong>Decompiler</strong></td>
-      <td><code>2</code></td>
-      <td>Live Ghidra pseudo-C decompilation via <code>pdc</code></td>
+      <td><strong>Variable Trace</strong></td>
+      <td><code>ActiveWatchesTree</code>, <code>TraceHistoryTree</code>, <code>AddTracepointButton</code></td>
+      <td>Live hardware read/write watchpoints (<code>dbw &lt;addr&gt; w|rw</code>) and non-stopping line tracepoints logging <code>old_value -&gt; new_value</code> transitions</td>
     </tr>
     <tr>
-      <td>Tab 3</td>
-      <td><strong>Memory &amp; Hex</strong></td>
-      <td><code>3</code></td>
-      <td>Memory hex dump (<code>px 512</code>) around current instruction pointer</td>
+      <td><strong>Source</strong></td>
+      <td><code>SourceContextLog</code></td>
+      <td>Crystal <code>.cr</code> source window around the active instruction pointer with <code>=&gt;</code> line cursor</td>
     </tr>
     <tr>
-      <td>Tab 4</td>
-      <td><strong>Registers</strong></td>
-      <td><code>4</code></td>
-      <td>Live CPU registers (<code>dr=</code>): <code>RAX</code>, <code>RCX</code>, <code>RDX</code>, <code>RBX</code>, <code>RSP</code>, <code>RBP</code>, <code>RSI</code>, <code>RDI</code>, <code>RIP</code></td>
+      <td><strong>Decompiler (pdc)</strong></td>
+      <td><code>DecompilerLog</code></td>
+      <td>Live pseudo-C decompilation of the selected stack frame via <code>pdc</code></td>
     </tr>
     <tr>
-      <td>Tab 5</td>
-      <td><strong>Backtrace</strong></td>
-      <td><code>5</code></td>
-      <td>Call stack backtrace via <code>dbt</code> showing frame addresses and symbols</td>
+      <td><strong>Disassembly (pdf)</strong></td>
+      <td><code>DisassemblyLog</code></td>
+      <td>Live native disassembly around the selected stack frame via <code>pdf</code> / <code>pd</code></td>
     </tr>
     <tr>
-      <td>Tab 6</td>
-      <td><strong>Watchpoints</strong></td>
-      <td><code>6</code></td>
-      <td>Active software breakpoints (<code>db</code>) and hardware watchpoints (<code>rw</code>)</td>
+      <td><strong>Memory (px)</strong></td>
+      <td><code>MemoryAddressInput</code>, <code>MemoryReadButton</code>, <code>MemoryHexLog</code></td>
+      <td>Interactive hex + ASCII memory dump (<code>px 128 @ &lt;addr|reg&gt;</code>)</td>
     </tr>
     <tr>
-      <td>Tab 7</td>
-      <td><strong>Binary Metrics</strong></td>
-      <td><code>7</code></td>
-      <td>Visual section distribution bar chart, top functions, and security hardening flags (<code>Opal::UI::BinaryMetrics</code>)</td>
+      <td><strong>Console</strong></td>
+      <td><code>ConsoleLog</code>, <code>CommandInput</code>, <code>ExecuteCommandButton</code></td>
+      <td>Direct interactive radare2 command execution (<code>drj</code>, <code>dbj</code>, <code>pdc</code>, <code>px</code>)</td>
     </tr>
   </tbody>
 </table>
 
 ---
 
-## 4. Breakpoints & Hardware Watchpoints
+## 4. Relocated Breakpoints & Variable Tracing (`dbw` & Tracepoints)
 
-### Setting Source-Line Breakpoints
-```text
-[0x...]> dbl player.cr:42         # Set breakpoint at player.cr line 42
-[0x...]> dbl                      # List active breakpoints
-[0x...]> db- player.cr:42         # Delete breakpoint
-```
+### Relocated Source-Line Breakpoints (`SymbolEngine`)
+Desktop debug builds emit full `Crystal::Debug::All` (`LineNumbers | Variables`) symbols. `Lapis::Debugger::SymbolEngine` (`src/libgodot/debugger/pdb_symbol_engine.cr`) loads each module's PDB (via dynamic `LoadLibraryA("dbghelp.dll")`) or DWARF `CLj` table at its live ASLR base address (`mod.base_address + rva`), skips function prologue entries so stack arguments are spilled, arms `db 0x<addr>`, and verifies resolution via `dbj`.
 
-### Setting Symbol Breakpoints
-```text
-[0x...]> db sym.crystal_godot_init
-[0x...]> db "sym.Player#_physics_process:Float64"
-```
-
-### Hardware Watchpoints for Memory Corruption
-If a variable, instance pointer, or struct address becomes corrupted:
-```text
-[0x...]> rw 0x0000021b3759c2f0    # Break on write to this memory address
-[0x...]> dc                       # Continue execution
-```
-radare2 breaks immediately at the exact machine instruction performing the illegal memory write!
+### Hardware Read/Write Watchpoints & Non-Stopping Tracepoints (`VariableTracer`)
+`Lapis::Debugger::VariableTracer` (`src/libgodot/debugger/variable_tracer.cr`) supports two complementary tracing modes:
+1. **Hardware Watchpoints (`WatchMode::Write` / `ReadWrite` / `Read`)**: Resolves any local variable, `self.@ivar` heap field (`obj_ptr + field_offset`), or `0x...` address and arms `dbw 0x<addr> w` (or `rw`/`r`), pausing execution with `StopReason::Watchpoint` at the exact CPU instruction mutating the field and recording `VariableTraceEvent` (`old_value -> new_value`).
+2. **Non-Stopping Line Tracepoints (`add_line_tracepoint`)**: Samples target variables whenever `(file, line)` executes, pushes `VariableTraceEvent` entries to `TraceHistoryTree`, steps past the trap, and immediately continues execution without freezing gameplay.
 
 ---
 
 ## 5. Automated Crash Forensics & Dead-Pointer Analysis
 
-Whenever an unhandled `EXCEPTION_ACCESS_VIOLATION` (`0xC0000005`) occurs:
+Whenever an unhandled `EXCEPTION_ACCESS_VIOLATION` (`0xC0000005`) or `SIGSEGV` occurs:
 
-```
+```text
 [CrashForensics] Analyzing crash state at RIP=0x7ffb2a14e210...
   Faulting Address : 0x0000000000000018 (Read Access Violation)
   Faulting Module  : game.dll (Offset: 0x4e210)
@@ -202,9 +186,9 @@ Whenever an unhandled `EXCEPTION_ACCESS_VIOLATION` (`0xC0000005`) occurs:
   Classification   : Dead-Pointer Call on Freed Godot Node!
 ```
 
-### Forensics Protocol:
-1. **Inspect `RCX` and `RDI`**: Godot passes the native `this` / instance pointer in `RCX` (Windows x64) or `RDI` (Linux x64).
-2. **Instance ID Verification**: Verify whether the monotonic 64-bit instance ID in `ObjectDB` still matches the object wrapper.
+### Forensics Protocol
+1. **Inspect `RCX` and `RDI`**: Godot passes the native `this` / instance pointer in `RCX` (Windows x64) or `RDI` (Linux/macOS SysV x64).
+2. **Instance ID Verification**: Verify whether the monotonic 64-bit instance ID in `ObjectDB` still matches the object wrapper (`[Godot Object]` row in `VariablesTree`).
 3. **Remedy**: Ensure the caller checks `#alive?` before dispatch, or call `check_alive!` before invoking engine methods.
 
 ---
@@ -214,33 +198,20 @@ Whenever an unhandled `EXCEPTION_ACCESS_VIOLATION` (`0xC0000005`) occurs:
 The debugger supports concurrent multi-process debugging across a dedicated Server and multiple Clients:
 - **Server Session Tab**: Attached to the host game instance (`--server`).
 - **Client Session Tabs**: Attached to client instances (`--client-1`, `--client-2`).
-- **Role Badges**: Server (Cyan), Client (Green/Yellow).
-- **Wireshark-Style Packet Tracing**: Inspects RPC packets, transfer modes (`reliable`/`unreliable`), and channel multiplexing in real time.
+- **Cooperative Lockstep (`LockstepCheck`)**: When any peer hits a breakpoint or hardware watchpoint, `CrystalDebuggerPlugin` automatically interrupts sibling sessions to prevent multiplayer heartbeat timeouts and resumes them together on Continue.
 
 ---
 
-## 7. Export Debug Packaging & Automated Crash Reports
+## 7. Windowed Editor UI Automation & Export Debug Packaging
 
-When distributing a test build to testers or friends who experience unhandled crashes or access violations, standard release builds cannot provide actionable stack traces or memory diagnostics.
+### Automated Live & Windowed UI Testing (`ActionDriver` + `DriverServer`)
+- **Live Debugger Engine Spec**: `crystal spec spec/radare_live_debugger_spec.cr`
+- **Windowed Godot Editor UI Spec**: `crystal spec spec/editor_window_debugger_ui_spec.cr` (launches a real visible Godot Editor + Game window via `EditorDriver.run_windowed_debugger_ui_tests`, operates ScriptEditor gutter breakpoints and `CrystalRadareSessionTab` buttons/trees over `DriverServer` JSON-RPC actions `set_breakpoint`, `play_main_scene`, `debugger_snapshot`, `debugger_click`, `debugger_watch_var`, and saves PNG screenshots + AI Vision manifests to `reports/debugger_ui/`).
 
-Lapis provides **Export Debug Packaging**:
+### Export Debug Packaging
 ```bash
-# Package game with portable radare2, debug symbols, and automated crash dump harness:
 lapis package --debug
 # or via Makefile
 make package-game DEBUG=1
 ```
-
-### What's Bundled in the Debug Package:
-1. **Full Debug Binaries**: Game executable compiled with `-d` (debug symbols) and unstripped PDB/DWARF data.
-2. **Portable radare2 Toolchain (`bin/r2/`)**: Portable `r2.exe` / `r2` standalone binary bundled directly inside the archive.
-3. **Automated Diagnostic Launcher (`run_debug.bat` / `run_debug.sh`)**:
-   - Launches the game under radare2 supervisor mode (`r2 -d <game>`).
-   - If a crash (`EXCEPTION_ACCESS_VIOLATION` / `SIGSEGV`) occurs, automatically extracts:
-     - Full register state (`dr*`)
-     - Call backtrace (`dbt`)
-     - Disassembly of the crash site (`pd 20`)
-     - Decompiled pseudo-C of the faulting routine (`pdc`)
-     - Godot instance ID analysis
-   - Bundles all diagnostics and logs into `crash_reports/crash_report_<timestamp>.zip`.
-   - The player simply sends back the generated `.zip` for instant root-cause analysis!
+Bundles full debug binaries with PDB/DWARF data, portable `r2`, and an automated diagnostic launcher that captures registers, backtraces, `pd 20`, and `pdc` into `crash_reports/crash_report_<timestamp>.zip`.

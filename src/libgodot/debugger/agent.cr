@@ -2,10 +2,11 @@
 # LibGodot - Crystal Game Instance Debug Agent
 # =============================================================================
 # Runs inside the running game process (game.dll or standalone game.exe).
-# Communicates with the Godot Editor via EngineDebugger TCP messaging,
-# reporting the OS Process ID (PID) and multiplayer role to ensure radare2
-# attaches to the correct session.
+# Communicates with the Godot Editor via EngineDebugger TCP messaging and a
+# zero-overhead pre-`_ready` file handshake so radare2 attaches and arms
+# breakpoints BEFORE the very first scene node `_enter_tree` or `_ready` executes.
 
+require "json"
 require "../generated/singletons"
 
 module Lapis
@@ -21,6 +22,19 @@ module Lapis
       def self.initialize_agent : Bool
         return true if @@initialized
 
+        # Never trigger inside the -Deditor plugin DLL (`crystal_integration.dll`) or inside the Editor host itself.
+        # Only the actual runtime game module initializes the debug agent once `game.dll` is mapped in memory.
+        {% if flag?(:editor) %}
+          return false
+        {% end %}
+
+        if !Godot::Engine.singleton_ptr.null?
+          eng = Godot::Engine.new(Godot::Engine.singleton_ptr)
+          if (eng.call_bool("is_editor_hint") rescue false)
+            return false
+          end
+        end
+
         if !Godot::EngineDebugger.singleton_ptr.null?
           ed = Godot::EngineDebugger.new(Godot::EngineDebugger.singleton_ptr)
           if ed.call_bool("is_active")
@@ -31,6 +45,7 @@ module Lapis
             ed.call("send_message", msg, empty_data)
             @@initialized = true
             Godot.print("[CrystalDebugAgent] Connected to editor debugger. Reported PID: #{pid}, Role: #{role}")
+            perform_pre_ready_handshake(pid, role)
             return true
           end
         end
@@ -75,11 +90,72 @@ module Lapis
         debug_break(can_continue, is_error)
       end
 
+      # Synchronizes with the Godot Editor's CrystalDebuggerPlugin so radare2 attaches
+      # and sets `.cr` breakpoints before `_enter_tree` / `_ready` runs.
+      # Zero overhead when running standalone, headless, or when auto-attach is disabled.
+      private def self.perform_pre_ready_handshake(pid : Int64, role : String) : Void
+        {% unless flag?(:wasm) || flag?(:web) || flag?(:android) || flag?(:no_debugger) %}
+          return if ENV["LAPIS_DEBUGGER_NO_WAIT"]? == "1"
+
+          godot_dir = resolve_dot_godot_dir
+          return unless godot_dir && Dir.exists?(godot_dir)
+
+          session_file = File.join(godot_dir, "crystal_debugger_session.json")
+          return unless File.file?(session_file)
+
+          parsed = ::JSON.parse(File.read(session_file)) rescue nil
+          return unless parsed
+          auto_attach = parsed["auto_attach"]?.try(&.as_bool?) || false
+          return unless auto_attach
+
+          ts_ms = parsed["timestamp_ms"]?.try(&.as_i64?) || 0_i64
+          now_ms = ::Time.utc.to_unix_ms
+          # Ignore stale session manifests from previous editor crashes (> 45 seconds old)
+          return if ts_ms <= 0_i64 || (now_ms - ts_ms).abs > 45_000_i64
+
+          ready_file = File.join(godot_dir, "crystal_debugger_ready_#{pid}.json")
+          ack_file = File.join(godot_dir, "crystal_debugger_ack_#{pid}")
+
+          File.delete(ack_file) if File.exists?(ack_file)
+          payload = {
+            "pid"          => pid,
+            "role"         => role,
+            "peer_id"      => @@cached_peer_id,
+            "timestamp_ms" => now_ms,
+          }.to_json
+          File.write(ready_file, payload)
+
+          deadline = ::Time.instant + 3.seconds
+          while ::Time.instant < deadline
+            break if File.exists?(ack_file)
+            Crystal::System::Thread.sleep(10.milliseconds)
+          end
+
+          File.delete(ready_file) if File.exists?(ready_file)
+          File.delete(ack_file) if File.exists?(ack_file)
+        {% end %}
+      rescue
+      end
+
+      private def self.resolve_dot_godot_dir : String?
+        if !Godot::ProjectSettings.singleton_ptr.null?
+          ps = Godot::ProjectSettings.new(Godot::ProjectSettings.singleton_ptr)
+          proj_root = (ps.call_str("globalize_path", "res://") rescue "").strip
+          if !proj_root.empty?
+            cand = File.join(proj_root, ".godot")
+            return cand if Dir.exists?(cand)
+          end
+        end
+        local_cand = File.join(Dir.current, ".godot")
+        Dir.exists?(local_cand) ? local_cand : nil
+      rescue
+        nil
+      end
+
       # Automatically determines if this game instance is Server, Client, or Standalone
       private def self.detect_role : String
         return @@cached_role if @@cached_role != "Peer"
 
-        # Check command line arguments for common multiplayer flags
         begin
           ARGV.each do |arg|
             if arg.includes?("--server") || arg.includes?("-server") || arg.includes?("dedicated")

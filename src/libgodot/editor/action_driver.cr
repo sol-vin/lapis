@@ -455,6 +455,440 @@ module Lapis
       end
 
       # =======================================================================
+      # 3b. Native Debugger & Game Execution Workflows
+      # =======================================================================
+
+      # Opens `path` in ScriptEditor and toggles a 1-based gutter breakpoint in CodeEdit + CrystalDebuggerPlugin
+      def set_script_breakpoint(path : String, line : Int32, enabled : Bool = true) : Bool
+        target_line = line > 0 ? line : 1
+        opened = open_script(path, target_line, 0)
+        res_path = normalize_to_res_path(path)
+
+        if ce = get_active_code_edit
+          row_0 = (target_line - 1).clamp(0, 1_000_000).to_i64
+          ce.call("set_line_as_breakpoint", row_0, enabled) rescue nil
+        end
+
+        {% unless flag?(:android) || flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+          if dbg = Godot::CrystalDebuggerPlugin.instance
+            dbg.handle_breakpoint_toggle(res_path, target_line, enabled)
+            dbg.sync_editor_breakpoints rescue nil
+          end
+        {% end %}
+
+        log_action("#{enabled ? "Set" : "Cleared"} script breakpoint at #{res_path}:#{target_line}")
+        opened || !Godot::EditorInterface.singleton_ptr.null?
+      rescue ex
+        log_action("Failed to set breakpoint at #{path}:#{line}: #{ex.message}")
+        false
+      end
+
+      # Clears all gutter breakpoints in the active CodeEdit and CrystalDebuggerPlugin
+      def clear_script_breakpoints : Void
+        if ce = get_active_code_edit
+          ce.call("clear_breakpointed_lines") rescue nil
+        end
+        if !Godot::EditorInterface.singleton_ptr.null?
+          ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
+          if script_ed = (ed_iface.get_script_editor rescue nil)
+            if !script_ed.pointer.null?
+              open_eds = script_ed.call("get_open_script_editors") rescue nil
+              if open_eds.is_a?(Array(Godot::Variant))
+                open_eds.each do |v|
+                  if eo = (v.as_object rescue nil)
+                    if !eo.pointer.null?
+                      if be = (eo.call_obj("get_base_editor") rescue nil)
+                        be.call("clear_breakpointed_lines") rescue nil unless be.pointer.null?
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+        {% unless flag?(:android) || flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+          Godot::CrystalDebuggerPlugin.instance.try(&.handle_breakpoints_cleared)
+        {% end %}
+        log_action("Cleared all script breakpoints")
+      end
+
+      # Starts running the project's main scene from the Editor (F5)
+      def play_main_scene : Bool
+        return false if Godot::EditorInterface.singleton_ptr.null?
+        ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
+        log_action("Play main scene")
+        ed_iface.play_main_scene
+        true
+      rescue
+        false
+      end
+
+      # Starts running the currently edited scene from the Editor (F6)
+      def play_current_scene : Bool
+        return false if Godot::EditorInterface.singleton_ptr.null?
+        ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
+        log_action("Play current scene")
+        ed_iface.play_current_scene
+        true
+      rescue
+        false
+      end
+
+      # Starts running a custom scene resource path from the Editor
+      def play_custom_scene(res_path : String) : Bool
+        return false if Godot::EditorInterface.singleton_ptr.null?
+        ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
+        norm = normalize_to_res_path(res_path)
+        log_action("Play custom scene '#{norm}'")
+        ed_iface.play_custom_scene(norm)
+        true
+      rescue
+        false
+      end
+
+      # Stops the currently playing game instance from the Editor (F8)
+      def stop_playing_scene : Bool
+        return false if Godot::EditorInterface.singleton_ptr.null?
+        ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
+        log_action("Stop playing scene")
+        ed_iface.stop_playing_scene
+        true
+      rescue
+        false
+      end
+
+      # Returns true if the Editor currently has a running child scene instance
+      def is_playing_scene? : Bool
+        return false if Godot::EditorInterface.singleton_ptr.null?
+        ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
+        ed_iface.is_playing_scene
+      rescue
+        false
+      end
+
+      # Opens Godot's bottom "Debugger" panel and switches its outer session TabContainer to "Crystal radare2"
+      def open_debugger_dock(session_index : Int32 = 0) : Bool
+        {% unless flag?(:android) || flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+          if dbg = Godot::CrystalDebuggerPlugin.instance
+            if ctrl = (dbg.sessions[session_index]? || dbg.sessions.values.first?)
+              ctrl.reveal_debugger_tab
+            end
+          end
+
+          if tab = find_radare_session_tab(session_index)
+            p = tab.get_parent rescue nil
+            if p && !p.pointer.null? && (Godot::Bridge.object_is_class(p.pointer, "TabContainer") rescue false)
+              tc = Godot::Control.new(p.pointer)
+              select_tab(tc, "Crystal radare2")
+            end
+
+            dock_node : Godot::Control? = nil
+            curr : Godot::Node? = tab
+            14.times do
+              break unless c_node = curr
+              cls = c_node.get_class rescue ""
+              if cls == "EditorDock" || (Godot::Bridge.object_is_class(c_node.pointer, "EditorDock") rescue false)
+                dock_node = Godot::Control.new(c_node.pointer)
+                break
+              end
+              parent = c_node.get_parent rescue nil
+              break unless parent && !parent.pointer.null?
+              curr = parent
+            end
+
+            if dk = dock_node
+              cur_min = dk.custom_minimum_size rescue Godot::Vector2.new(0.0_f32, 0.0_f32)
+              if cur_min.y < 320.0_f32
+                dk.custom_minimum_size = Godot::Vector2.new(cur_min.x, 340.0_f32) rescue nil
+              end
+              if dk.has_method("make_visible")
+                dk.call("make_visible") rescue nil
+              else
+                Godot::CrystalIntegrationPlugin.reveal_bottom_panel_control(dk)
+              end
+            end
+            return true
+          end
+        {% end %}
+
+        if dbg_btn = find_bottom_panel_button("Debugger")
+          dbg_btn.button_pressed = true rescue nil
+          click(dbg_btn)
+          return true
+        end
+        false
+      rescue
+        false
+      end
+
+      {% unless flag?(:android) || flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+        # Locates the embedded CrystalRadareSessionTab for `session_index`
+        def find_radare_session_tab(session_index : Int32 = 0) : Godot::CrystalRadareSessionTab?
+          if dbg = Godot::CrystalDebuggerPlugin.instance
+            if ctrl = dbg.sessions[session_index]?
+              if t = ctrl.tab
+                return t if !t.pointer.null? && t.alive?
+              end
+            end
+            dbg.sessions.each_value do |c|
+              if t = c.tab
+                return t if !t.pointer.null? && t.alive?
+              end
+            end
+          end
+
+          if found = find_control("Crystal radare2", root: @base_control)
+            return Godot::CrystalRadareSessionTab.new(found.pointer)
+          end
+          nil
+        end
+      {% end %}
+
+      # Extracts all rows and columns from a Godot::Tree (recursively traversing nested child items)
+      def read_tree_rows(tree : Godot::Tree) : Array(Array(String))
+        rows = [] of Array(String)
+        return rows if tree.pointer.null? || !tree.alive?
+        cols = (tree.call_i64("get_columns") rescue 1_i64).to_i32.clamp(1, 16)
+        root = tree.get_root rescue nil
+        return rows unless root && !root.pointer.null?
+
+        hide_root = (tree.hide_root rescue true)
+        unless hide_root
+          row = [] of String
+          0.upto(cols - 1) { |c| row << (root.get_text(c.to_i64) rescue "") }
+          rows << row
+        end
+
+        child = root.get_first_child rescue nil
+        while child && !child.pointer.null?
+          collect_tree_item_rows(child, cols, 0, rows)
+          child = child.get_next rescue nil
+        end
+        rows
+      end
+
+      private def collect_tree_item_rows(
+        item : Godot::TreeItem,
+        cols : Int32,
+        depth : Int32,
+        rows : Array(Array(String)),
+      ) : Void
+        row = [] of String
+        0.upto(cols - 1) do |c|
+          txt = item.get_text(c.to_i64) rescue ""
+          if c == 0 && depth > 0
+            txt = ("  " * depth) + txt
+          end
+          row << txt
+        end
+        rows << row
+
+        sub = item.get_first_child rescue nil
+        while sub && !sub.pointer.null?
+          collect_tree_item_rows(sub, cols, depth + 1, rows)
+          sub = sub.get_next rescue nil
+        end
+      end
+
+      # Switches the inner `DebuggerSubTabs` TabContainer inside `CrystalRadareSessionTab`
+      def select_debugger_subtab(tab_title : String, session_index : Int32 = 0) : Bool
+        {% if flag?(:android) || flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+          false
+        {% else %}
+          tab = find_radare_session_tab(session_index)
+          return false unless tab
+          open_debugger_dock(session_index)
+          if sub_tc = find_control_where(tab, max_depth: 6) { |c| c.name == "DebuggerSubTabs" }
+            select_tab(sub_tc, tab_title)
+            return true
+          end
+          false
+        {% end %}
+      end
+
+      # Clicks a named button inside `CrystalRadareSessionTab` (e.g. "ContinueButton", "StepOverButton")
+      def click_debugger_button(button_name : String, session_index : Int32 = 0) : Bool
+        {% if flag?(:android) || flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+          false
+        {% else %}
+          tab = find_radare_session_tab(session_index)
+          return false unless tab
+          if btn = find_button(button_name, root: tab)
+            btn.check_alive!
+            log_action("Click debugger button '#{btn.name}'")
+            btn.emit_signal("pressed")
+            return true
+          end
+          false
+        {% end %}
+      end
+
+      # Drives the Variables sub-tab UI to arm a hardware watchpoint or watched expression
+      def trace_variable_via_ui(var_name : String, mode : String = "write", session_index : Int32 = 0) : Bool
+        {% if flag?(:android) || flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+          false
+        {% else %}
+          tab = find_radare_session_tab(session_index)
+          return false unless tab
+          select_debugger_subtab("Variables", session_index)
+          if inp = find_line_edit("WatchVarInput", root: tab)
+            type_text(inp, var_name)
+          else
+            return false
+          end
+
+          btn_name = case mode.downcase
+                     when "rw", "readwrite", "read_write"
+                       "TraceReadWriteButton"
+                     when "watch", "trace", "tracelog"
+                       "AddWatchExprButton"
+                     else
+                       "TraceWriteWatchButton"
+                     end
+          click_debugger_button(btn_name, session_index)
+        {% end %}
+      end
+
+      # Drives the Variable Trace sub-tab UI to arm a non-stopping line tracepoint
+      def add_line_tracepoint_via_ui(file_and_line : String, vars_csv : String, session_index : Int32 = 0) : Bool
+        {% if flag?(:android) || flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+          false
+        {% else %}
+          tab = find_radare_session_tab(session_index)
+          return false unless tab
+          select_debugger_subtab("Variable Trace", session_index)
+          f_in = find_line_edit("TracepointFileInput", root: tab)
+          v_in = find_line_edit("TracepointVarsInput", root: tab)
+          return false unless f_in && v_in
+          type_text(f_in, file_and_line)
+          type_text(v_in, vars_csv)
+          click_debugger_button("AddTracepointButton", session_index)
+        {% end %}
+      end
+
+      # Captures a structured JSON-ready snapshot of all live controls in `CrystalRadareSessionTab`
+      def get_debugger_ui_snapshot(session_index : Int32 = 0) : Hash(String, ::JSON::Any)
+        snap = Hash(String, ::JSON::Any).new
+        snap["is_playing"] = ::JSON::Any.new(is_playing_scene?)
+
+        {% if flag?(:android) || flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+          snap["found_tab"] = ::JSON::Any.new(false)
+          return snap
+        {% else %}
+          tab = find_radare_session_tab(session_index)
+          unless tab
+            snap["found_tab"] = ::JSON::Any.new(false)
+            return snap
+          end
+
+          snap["found_tab"] = ::JSON::Any.new(true)
+          if dbg = Godot::CrystalDebuggerPlugin.instance
+            if ctrl = (dbg.sessions[session_index]? || dbg.sessions.values.first?)
+              snap["driver_state"] = ::JSON::Any.new(ctrl.driver.state.to_s)
+              snap["target_pid"] = ::JSON::Any.new((ctrl.target_pid || 0_i64))
+              snap["attached_pid"] = ::JSON::Any.new((ctrl.driver.attached_pid || 0_i64))
+            end
+          end
+
+          status_lbl = find_control_where(tab, max_depth: 5) { |c| c.name == "StatusLabel" }
+          role_lbl = find_control_where(tab, max_depth: 5) { |c| c.name == "RoleBadge" }
+          snap["status_text"] = ::JSON::Any.new(status_lbl ? (status_lbl.call_str("get_text") rescue "") : "")
+          snap["role_text"] = ::JSON::Any.new(role_lbl ? (role_lbl.call_str("get_text") rescue "") : "")
+
+          ["ContinueButton", "PauseButton", "StepOverButton", "StepInButton", "StepOutButton", "AttachButton"].each do |bname|
+            if btn = find_button(bname, root: tab)
+              snap["#{bname}_disabled"] = ::JSON::Any.new((btn.disabled rescue false))
+              snap["#{bname}_text"] = ::JSON::Any.new((btn.text rescue ""))
+            end
+          end
+
+          {
+            "stack_rows"         => "CallStackTree",
+            "breakpoint_rows"    => "BreakpointsTree",
+            "variable_rows"      => "VariablesTree",
+            "active_watch_rows"  => "ActiveWatchesTree",
+            "trace_history_rows" => "TraceHistoryTree",
+            "register_rows"      => "RegistersTree",
+          }.each do |json_key, tree_name|
+            if tr = find_tree(tree_name, root: tab)
+              raw_rows = read_tree_rows(tr)
+              json_rows = raw_rows.map do |r|
+                ::JSON::Any.new(r.map { |cell| ::JSON::Any.new(cell) })
+              end
+              snap[json_key] = ::JSON::Any.new(json_rows)
+            else
+              snap[json_key] = ::JSON::Any.new([] of ::JSON::Any)
+            end
+          end
+
+          {
+            "source_text"      => "SourceContextLog",
+            "decompiler_text"  => "DecompilerLog",
+            "disassembly_text" => "DisassemblyLog",
+            "memory_text"      => "MemoryHexLog",
+            "console_text"     => "ConsoleLog",
+          }.each do |json_key, rtl_name|
+            if rtl = find_control_where(tab, max_depth: 8) { |c| c.name == rtl_name }
+              txt = (rtl.call_str("get_parsed_text") rescue "")
+              txt = (rtl.call_str("get_text") rescue "") if txt.empty?
+              snap[json_key] = ::JSON::Any.new(txt)
+            else
+              snap[json_key] = ::JSON::Any.new("")
+            end
+          end
+
+          snap
+        {% end %}
+      end
+
+      # Cleanly stops any running child game, detaches debugger sessions, and exits the Godot Editor
+      def quit_editor(exit_code : Int32 = 0) : Void
+        if is_playing_scene?
+          stop_playing_scene
+        end
+        {% unless flag?(:android) || flag?(:wasm) || flag?(:web) || flag?(:no_debugger) %}
+          if dbg = Godot::CrystalDebuggerPlugin.instance
+            dbg.sessions.each_value { |c| c.detach rescue nil }
+          end
+        {% end %}
+        if ctrl = @base_control
+          if ctrl.alive?
+            if tree = (ctrl.get_tree rescue nil)
+              tree.quit(exit_code.to_i64) rescue nil
+            end
+          end
+        end
+      end
+
+      private def find_bottom_panel_button(label : String) : Godot::Button?
+        ctrl = find_control_where(@base_control, max_depth: 14) do |c|
+          if c.get_class == "Button" || c.is_a?(Godot::Button)
+            btxt = (c.call_str("get_text") rescue "")
+            p_cls = (c.get_parent.try(&.get_class) rescue "") || ""
+            btxt == label && (p_cls.includes?("BottomPanel") || p_cls.includes?("BoxContainer"))
+          else
+            false
+          end
+        end
+        ctrl ? Godot::Button.new(ctrl.pointer) : find_button(label)
+      end
+
+      private def normalize_to_res_path(path : String) : String
+        if path.starts_with?("res://")
+          path
+        elsif path.starts_with?("./")
+          "res://#{path[2..]}"
+        elsif !Godot::ProjectSettings.singleton_ptr.null? && (path.starts_with?("/") || path.includes?(":"))
+          ps = Godot::ProjectSettings.new(Godot::ProjectSettings.singleton_ptr)
+          loc = (ps.call_str("localize_path", path) rescue "")
+          loc.empty? ? path : loc
+        else
+          "res://#{path.lchop('/')}"
+        end
+      end
+
+      # =======================================================================
       # 4. Waiters & Assertions
       # =======================================================================
 

@@ -12,6 +12,10 @@
 # =============================================================================
 
 require "spec"
+require "json"
+{% unless flag?(:wasm) %}
+  require "socket"
+{% end %}
 require "./testing"
 require "./profiler"
 
@@ -780,6 +784,444 @@ CFG
       rescue ex
         DriverResult.new(success: false, output: "Addon scaffolding failed: #{ex.message}", exit_code: -1)
       end
+
+      {% unless flag?(:wasm) || flag?(:web) || flag?(:android) %}
+        # Returns true when the current host has a graphical windowing display capable of launching
+        # a real non-headless Godot Editor and Game window.
+        def self.windowed_display_available? : Bool
+          return false if ENV["LAPIS_SKIP_WINDOWED_TESTS"]? == "1"
+          {% if flag?(:linux) %}
+            disp = ENV["DISPLAY"]? || ""
+            way = ENV["WAYLAND_DISPLAY"]? || ""
+            return !disp.empty? || !way.empty?
+          {% else %}
+            true
+          {% end %}
+        end
+
+        # Stages a self-contained runnable Godot + Crystal project in `proj_dir` from `spec/fixtures/debugger_target/target_template.cr`
+        # and compiles `bin/game.{dll,so,dylib}` with full desktop debug symbols (`game.pdb` / DWARF).
+        def self.stage_debugger_test_project(workspace_root : String, proj_dir : String) : NamedTuple(ok: Bool, log: String, src_main: String, game_bin: String)
+          ext = {% if flag?(:win32) %} "dll" {% elsif flag?(:darwin) %} "dylib" {% else %} "so" {% end %}
+          lapis_exe = {% if flag?(:win32) %} File.join(workspace_root, "bin", "lapis.exe") {% else %} File.join(workspace_root, "bin", "lapis") {% end %}
+          template_cr = File.join(workspace_root, "spec", "fixtures", "debugger_target", "target_template.cr")
+
+          unless File.file?(lapis_exe) && File.file?(template_cr)
+            return {ok: false, log: "Missing lapis CLI (#{lapis_exe}) or fixture (#{template_cr})", src_main: "", game_bin: ""}
+          end
+
+          FileUtils.mkdir_p(File.join(proj_dir, "src"))
+          FileUtils.mkdir_p(File.join(proj_dir, "bin"))
+          addon_dst = File.join(proj_dir, "addons", "crystal_integration")
+          addon_bin_dst = File.join(addon_dst, "bin")
+          FileUtils.mkdir_p(addon_bin_dst)
+
+          addon_src = File.join(workspace_root, "addons", "crystal_integration")
+          if Dir.exists?(addon_src)
+            Dir.each_child(addon_src) do |entry|
+              src_p = File.join(addon_src, entry)
+              if File.file?(src_p)
+                FileUtils.cp(src_p, File.join(addon_dst, entry))
+              end
+            end
+          end
+
+          addon_bin_src = File.join(addon_src, "bin")
+          if Dir.exists?(addon_bin_src)
+            Dir.each_child(addon_bin_src) do |entry|
+              next if entry.starts_with?("lapis_compiler")
+              next if entry.includes?("_loaded_")
+              src_p = File.join(addon_bin_src, entry)
+              if File.file?(src_p)
+                FileUtils.cp(src_p, File.join(addon_bin_dst, entry))
+                if entry.starts_with?("gc.") || entry.starts_with?("pcre2") || entry.starts_with?("iconv") || entry.starts_with?("crystal_bridge")
+                  FileUtils.cp(src_p, File.join(proj_dir, "bin", entry))
+                end
+              end
+            end
+          end
+
+          proj_godot = <<-GODOT
+          config_version=5
+
+          [application]
+
+          config/name="Lapis Windowed Debugger Test"
+          run/main_scene="res://main.tscn"
+          config/features=PackedStringArray("4.8")
+
+          [display]
+
+          window/size/viewport_width=820
+          window/size/viewport_height=420
+
+          [editor_plugins]
+
+          enabled=PackedStringArray("res://addons/crystal_integration/plugin.cfg")
+          GODOT
+          FileUtils.mkdir_p(File.join(proj_dir, ".godot"))
+          File.write(File.join(proj_dir, ".godot", "extension_list.cfg"), "res://addons/crystal_integration/crystal.gdextension\n")
+          File.write(File.join(proj_dir, "project.godot"), proj_godot)
+
+          main_tscn = <<-TSCN
+          [gd_scene format=3]
+
+          [node name="DebuggerHero" type="DebuggerHero"]
+          TSCN
+          File.write(File.join(proj_dir, "main.tscn"), main_tscn)
+
+          shard_yml = <<-SHARD
+          name: debugger_target_test
+          version: 0.1.0
+          dependencies:
+            lapis:
+              path: #{workspace_root.gsub('\\', '/')}
+          SHARD
+          File.write(File.join(proj_dir, "shard.yml"), shard_yml)
+
+          src_main = File.join(proj_dir, "src", "main.cr")
+          FileUtils.cp(template_cr, src_main)
+
+          game_bin = File.join(proj_dir, "bin", "game.#{ext}")
+          link_flags = {% if flag?(:win32) %}
+                         "/DLL /ENTRY:_DllMainCRTStartup /EXPORT:crystal_godot_init"
+                       {% elsif flag?(:darwin) %}
+                         "-dynamiclib -Wl,-exported_symbol,_crystal_godot_init"
+                       {% else %}
+                         "-shared"
+                       {% end %}
+
+          src_paths = [
+            File.join(workspace_root, "src"),
+            File.join(workspace_root, "lib"),
+          ].join(Process::PATH_DELIMITER)
+
+          build_out = IO::Memory.new
+          build_err = IO::Memory.new
+          build_cache = File.join(Dir.tempdir, "lapis_dbg_spec_crystal_cache")
+          Dir.mkdir_p(build_cache)
+
+          status = Process.run(
+            lapis_exe,
+            [
+              "build",
+              "--entry", src_main,
+              "--output", game_bin,
+              "--link-flags", link_flags,
+              "--source-path", src_paths,
+            ],
+            chdir: proj_dir,
+            env: {"CRYSTAL_CACHE_DIR" => build_cache},
+            output: build_out,
+            error: build_err
+          )
+
+          log_text = build_out.to_s + "\n" + build_err.to_s
+          unless status.success? && File.file?(game_bin)
+            return {ok: false, log: "Failed to build debugger target game binary:\n#{log_text}", src_main: src_main, game_bin: game_bin}
+          end
+
+          # Copy game binary (+ companion .pdb on Windows) into addons/crystal_integration/bin as well
+          FileUtils.cp(game_bin, File.join(addon_bin_dst, "game.#{ext}"))
+          {% if flag?(:win32) %}
+            pdb_path = File.join(proj_dir, "bin", "game.pdb")
+            if File.file?(pdb_path)
+              FileUtils.cp(pdb_path, File.join(addon_bin_dst, "game.pdb"))
+            end
+          {% end %}
+
+          {ok: true, log: log_text, src_main: src_main, game_bin: game_bin}
+        end
+
+        private def self.find_marker_line(source_file : String, marker : String) : Int32
+          File.read_lines(source_file).each_with_index do |line, idx|
+            return idx + 1 if line.includes?(marker)
+          end
+          0
+        end
+
+        private def self.allocate_ephemeral_port : Int32
+          srv = ::TCPServer.new("127.0.0.1", 0)
+          port = srv.local_address.port
+          srv.close
+          port
+        end
+
+        private def self.driver_rpc(port : Int32, payload : Hash(String, ::JSON::Any) | NamedTuple) : ::JSON::Any?
+          sock = ::TCPSocket.new("127.0.0.1", port, connect_timeout: 2.seconds)
+          sock.read_timeout = 8.seconds
+          sock.write_timeout = 5.seconds
+          begin
+            sock.puts(payload.to_json)
+            sock.flush
+            raw = sock.gets
+            raw ? ::JSON.parse(raw) : nil
+          ensure
+            sock.close rescue nil
+          end
+        rescue
+          nil
+        end
+
+        # Launches a REAL WINDOWED Godot Editor (without `--headless`), opens `src/main.cr`,
+        # sets gutter breakpoints, runs the windowed game via F5/Play, verifies pre-`_ready`
+        # and runtime breakpoint stops, inspects stack/variables/`self.@ivar`/registers/`pdc`
+        # decompilation, steps over source lines, traces `@hp` mutations via a live `dbw`
+        # hardware write watchpoint in the UI, captures screenshots + AI Vision manifest,
+        # and verifies clean zero-leak Editor shutdown.
+        def self.run_windowed_debugger_ui_tests(
+          workspace_root : String = ".",
+          godot_path : String? = nil,
+          report_dir : String = "reports/debugger_ui",
+        ) : DriverResult
+          abs_root = File.expand_path(workspace_root)
+          exe = resolve_godot(godot_path)
+          return DriverResult.new(success: false, output: "Godot executable not found", exit_code: -1) unless exe
+
+          abs_report = File.expand_path(report_dir, abs_root)
+          FileUtils.mkdir_p(abs_report)
+
+          temp_proj = File.join(Dir.tempdir, "lapis_win_dbg_#{Process.pid}_#{::Time.utc.to_unix_ms}")
+          staged = stage_debugger_test_project(abs_root, temp_proj)
+          unless staged[:ok]
+            FileUtils.rm_rf(temp_proj) rescue nil
+            return DriverResult.new(success: false, output: staged[:log], exit_code: -1)
+          end
+
+          src_main = staged[:src_main]
+          bp_ready_line = find_marker_line(src_main, "# BP_READY_LINE")
+          bp_tick_line = find_marker_line(src_main, "# BP_TICK_ENTRY_LINE")
+          if bp_ready_line <= 0 || bp_tick_line <= 0
+            FileUtils.rm_rf(temp_proj) rescue nil
+            return DriverResult.new(success: false, output: "Marker lines missing in staged src/main.cr", exit_code: -1)
+          end
+
+          port = allocate_ephemeral_port
+          out_file = File.tempfile("win_dbg_stdout")
+          err_file = File.tempfile("win_dbg_stderr")
+          milestones = [] of String
+          observed_game_pid : Int64 = 0_i64
+          proc : Process? = nil
+
+          begin
+            env = {
+              "LIBGODOT_ENABLE_EDITOR_UI" => "1",
+              "GODOT_DRIVER_PORT"         => port.to_s,
+              "LAPIS_DEBUGGER_AUTO_ATTACH" => "1",
+            }
+            # Real windowed Godot Editor (NO --headless!)
+            args = [
+              "--audio-driver", "Dummy",
+              "--rendering-driver", "opengl3",
+              "--editor",
+              "--path", temp_proj,
+            ]
+            proc = Process.new(exe, args, chdir: temp_proj, env: env, output: out_file, error: err_file)
+
+            # 1. Wait for DriverServer JSON-RPC readiness inside the windowed Editor
+            ready_ok = false
+            deadline_boot = ::Time.instant + 35.seconds
+            while ::Time.instant < deadline_boot
+              break if proc.not_nil!.terminated?
+              if pong = driver_rpc(port, {action: "status"})
+                if pong["status"]?.try(&.as_s?) == "ok" && pong["editor"]?.try(&.as_bool?) == true
+                  ready_ok = true
+                  break
+                end
+              end
+              Crystal::System::Thread.sleep(200.milliseconds)
+            end
+            raise "Windowed Editor DriverServer did not respond on port #{port}" unless ready_ok
+            milestones << "[PASS] Windowed Godot Editor booted & DriverServer IPC connected on port #{port}"
+
+            # Give Editor docks 0.8s to finish initial layout
+            Crystal::System::Thread.sleep(800.milliseconds)
+
+            # 2. Open src/main.cr and set gutter breakpoints in _ready and apply_damage_tick
+            driver_rpc(port, {action: "switch_main_screen", screen: "Script"})
+            bp1_res = driver_rpc(port, {action: "set_breakpoint", path: "res://src/main.cr", line: bp_ready_line, enabled: true})
+            bp2_res = driver_rpc(port, {action: "set_breakpoint", path: "res://src/main.cr", line: bp_tick_line, enabled: true})
+            raise "Failed to set editor gutter breakpoints" unless bp1_res && bp2_res
+            driver_rpc(port, {action: "open_debugger_dock", session: 0})
+            Crystal::System::Thread.sleep(350.milliseconds)
+
+            shot1 = File.join(abs_report, "01_editor_breakpoint_set.png").gsub('\\', '/')
+            driver_rpc(port, {action: "screenshot", path: shot1})
+            milestones << "[PASS] Set ScriptEditor gutter breakpoints at main.cr:#{bp_ready_line} (_ready) and main.cr:#{bp_tick_line} (apply_damage_tick)"
+
+            # 3. Launch windowed game from Editor (Play Main Scene) and wait for pre-_ready breakpoint hit!
+            play_res = driver_rpc(port, {action: "play_main_scene"})
+            raise "Failed to trigger play_main_scene" unless play_res && play_res["status"]?.try(&.as_s?) == "ok"
+
+            ready_snap : ::JSON::Any? = nil
+            last_poll_snap : ::JSON::Any? = nil
+            deadline_bp1 = ::Time.instant + 35.seconds
+            while ::Time.instant < deadline_bp1
+              if snap = driver_rpc(port, {action: "debugger_snapshot", session: 0})
+                last_poll_snap = snap
+                tpid = snap["attached_pid"]?.try(&.as_i64?) || snap["target_pid"]?.try(&.as_i64?) || 0_i64
+                observed_game_pid = tpid if tpid > 0_i64
+                dstate = snap["driver_state"]?.try(&.as_s?) || ""
+                stext = snap["status_text"]?.try(&.as_s?) || ""
+                if dstate == "Paused" && stext.includes?("Paused")
+                  ready_snap = snap
+                  break
+                end
+              end
+              Crystal::System::Thread.sleep(200.milliseconds)
+            end
+
+            dot_g_files = (Dir.children(File.join(temp_proj, ".godot")) rescue [] of String)
+            raise "Debugger did not pause at pre-_ready breakpoint within 35s (last_snap=#{last_poll_snap.try(&.to_json)}, .godot=#{dot_g_files})" unless s1 = ready_snap
+            driver_rpc(port, {action: "open_debugger_dock", session: 0})
+            driver_rpc(port, {action: "select_debugger_subtab", tab: "Variables", session: 0})
+            Crystal::System::Thread.sleep(350.milliseconds)
+            s1 = driver_rpc(port, {action: "debugger_snapshot", session: 0}) || s1
+
+            stack1_txt = s1["stack_rows"].to_json
+            vars1_txt = s1["variable_rows"].to_json
+            raise "Expected CallStackTree to show _ready or main.cr, got: #{stack1_txt} (snap=#{s1.to_json})" unless stack1_txt.includes?("_ready") || stack1_txt.includes?("main.cr")
+            raise "Expected VariablesTree to show @hp / CrystalKnight, got: #{vars1_txt} (snap=#{s1.to_json})" unless vars1_txt.includes?("hp") && vars1_txt.includes?("100")
+
+            shot2 = File.join(abs_report, "02_paused_at_ready_breakpoint.png").gsub('\\', '/')
+            driver_rpc(port, {action: "screenshot", path: shot2})
+            milestones << "[PASS] Auto-attached before _ready() and paused at main.cr:#{bp_ready_line} with live stack & self.@ivar values"
+
+            # 4. Click ContinueButton in UI -> hit apply_damage_tick breakpoint -> verify locals + StepOverButton!
+            driver_rpc(port, {action: "debugger_click", button: "ContinueButton", session: 0})
+            tick_snap : ::JSON::Any? = nil
+            deadline_bp2 = ::Time.instant + 20.seconds
+            while ::Time.instant < deadline_bp2
+              Crystal::System::Thread.sleep(200.milliseconds)
+              if snap = driver_rpc(port, {action: "debugger_snapshot", session: 0})
+                dstate = snap["driver_state"]?.try(&.as_s?) || ""
+                stack_s = snap["stack_rows"].to_json
+                if dstate == "Paused" && stack_s.includes?("apply_damage_tick")
+                  tick_snap = snap
+                  break
+                end
+              end
+            end
+            raise "Debugger did not pause at apply_damage_tick breakpoint" unless s2 = tick_snap
+            vars2_txt = s2["variable_rows"].to_json
+            regs2_rows = s2["register_rows"].as_a
+            raise "Expected typed parameters/self in VariablesTree at apply_damage_tick, got: #{vars2_txt}" unless vars2_txt.includes?("raw_damage") || vars2_txt.includes?("hp")
+            raise "Expected populated CPU RegistersTree" if regs2_rows.empty?
+
+            # Click StepOverButton and verify Paused (Step)
+            driver_rpc(port, {action: "debugger_click", button: "StepOverButton", session: 0})
+            step_snap : ::JSON::Any? = nil
+            deadline_step = ::Time.instant + 12.seconds
+            while ::Time.instant < deadline_step
+              Crystal::System::Thread.sleep(150.milliseconds)
+              if snap = driver_rpc(port, {action: "debugger_snapshot", session: 0})
+                st = snap["status_text"]?.try(&.as_s?) || ""
+                if (snap["driver_state"]?.try(&.as_s?) == "Paused") && st.includes?("Step")
+                  step_snap = snap
+                  break
+                end
+              end
+            end
+            raise "StepOverButton did not complete source-line step" unless step_snap
+
+            shot3 = File.join(abs_report, "03_stepped_variables_and_registers.png").gsub('\\', '/')
+            driver_rpc(port, {action: "screenshot", path: shot3})
+            milestones << "[PASS] Paused at apply_damage_tick, verified locals/registers, and executed source-line Step Over via UI button"
+
+            # 5. Inspect Source, Decompiler (pdc), and Disassembly (pdf) sub-tabs
+            driver_rpc(port, {action: "select_debugger_subtab", tab: "Decompiler (pdc)", session: 0})
+            Crystal::System::Thread.sleep(300.milliseconds)
+            decomp_snap = driver_rpc(port, {action: "debugger_snapshot", session: 0})
+            raise "Expected non-empty DecompilerLog (pdc)" if (decomp_snap.try { |d| d["decompiler_text"]?.try(&.as_s?) } || "").strip.empty?
+            raise "Expected non-empty DisassemblyLog (pdf)" if (decomp_snap.try { |d| d["disassembly_text"]?.try(&.as_s?) } || "").strip.empty?
+            raise "Expected non-empty SourceContextLog" if (decomp_snap.try { |d| d["source_text"]?.try(&.as_s?) } || "").strip.empty?
+
+            shot4 = File.join(abs_report, "04_decompiler_pdc_view.png").gsub('\\', '/')
+            driver_rpc(port, {action: "screenshot", path: shot4})
+            milestones << "[PASS] Verified live Source context, Ghidra/pdc pseudo-C decompiler, and pdf disassembly sub-tabs"
+
+            # 6. Variable Tracing via UI: arm hardware write watchpoint on `@hp`, clear line breakpoints, Continue twice!
+            watch_res = driver_rpc(port, {action: "debugger_watch_var", variable: "@hp", mode: "write", session: 0})
+            raise "Failed to arm @hp write watchpoint via UI" unless watch_res && watch_res["status"]?.try(&.as_s?) == "ok"
+
+            driver_rpc(port, {action: "clear_breakpoints"})
+            driver_rpc(port, {action: "select_debugger_subtab", tab: "Variable Trace", session: 0})
+            Crystal::System::Thread.sleep(200.milliseconds)
+
+            2.times do |hit_idx|
+              driver_rpc(port, {action: "debugger_click", button: "ContinueButton", session: 0})
+              wp_hit = false
+              deadline_wp = ::Time.instant + 15.seconds
+              while ::Time.instant < deadline_wp
+                Crystal::System::Thread.sleep(150.milliseconds)
+                if snap = driver_rpc(port, {action: "debugger_snapshot", session: 0})
+                  dstate = snap["driver_state"]?.try(&.as_s?) || ""
+                  hist = snap["trace_history_rows"].as_a
+                  if dstate == "Paused" && hist.size >= (hit_idx + 1)
+                    wp_hit = true
+                    break
+                  end
+                end
+              end
+              raise "Hardware write watchpoint on @hp did not trigger hit ##{hit_idx + 1}" unless wp_hit
+            end
+
+            trace_snap = driver_rpc(port, {action: "debugger_snapshot", session: 0})
+            raise "Missing trace snapshot" unless ts = trace_snap
+            trace_json = ts["trace_history_rows"].to_json
+            raise "Expected TraceHistoryTree to record 100 -> 88 -> 76 transitions, got: #{trace_json}" unless trace_json.includes?("88") && trace_json.includes?("76")
+
+            shot5 = File.join(abs_report, "05_variable_trace_watchpoint_hit.png").gsub('\\', '/')
+            driver_rpc(port, {action: "screenshot", path: shot5})
+            vision_dir = File.join(abs_report, "vision").gsub('\\', '/')
+            driver_rpc(port, {action: "vision", output_dir: vision_dir})
+            milestones << "[PASS] Verified live hardware write watchpoint tracing @hp (100 -> 88 -> 76) in TraceHistoryTree & captured Vision manifest"
+
+            # 7. Stop running game scene and quit Editor cleanly
+            driver_rpc(port, {action: "stop_scene"})
+            Crystal::System::Thread.sleep(400.milliseconds)
+            driver_rpc(port, {action: "quit_editor", exit_code: 0})
+
+            status, timed_out = wait_process(proc.not_nil!, 25.0)
+            out_file.rewind
+            err_file.rewind
+            full_log = milestones.join("\n") + "\n--- GODOT OUTPUT ---\n" + out_file.gets_to_end + "\n" + err_file.gets_to_end
+
+            exit_ok = !timed_out && status.normal_exit? && status.exit_code == 0
+            zero_leak = !full_log.includes?("Unreferenced static string")
+            passed = exit_ok && zero_leak
+
+            DriverResult.new(
+              success: passed,
+              output: full_log,
+              exit_code: status.normal_exit? ? status.exit_code : -1,
+              passed_count: milestones.size,
+              total_count: 6
+            )
+          rescue ex
+            if p = proc
+              p.terminate(graceful: false) rescue nil
+              p.wait rescue nil
+            end
+            out_file.rewind rescue nil
+            err_file.rewind rescue nil
+            err_out = milestones.join("\n") + "\n[ERROR] #{ex.message}\n" + (out_file.gets_to_end rescue "") + "\n" + (err_file.gets_to_end rescue "")
+            DriverResult.new(success: false, output: err_out, exit_code: -1, passed_count: milestones.size, total_count: 6)
+          ensure
+            if observed_game_pid > 0_i64
+              {% if flag?(:win32) %}
+                Process.run("taskkill", ["/F", "/PID", observed_game_pid.to_s], output: Process::Redirect::Close, error: Process::Redirect::Close) rescue nil
+              {% else %}
+                Process.signal(::Signal::KILL, observed_game_pid.to_i) rescue nil
+              {% end %}
+            end
+            out_file.delete rescue nil
+            err_file.delete rescue nil
+            Crystal::System::Thread.sleep(250.milliseconds)
+            FileUtils.rm_rf(temp_proj) rescue nil
+          end
+        end
+      {% end %}
     end
   end
 end

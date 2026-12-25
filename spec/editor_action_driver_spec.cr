@@ -181,11 +181,64 @@ describe Lapis::Editor::ActionDriver do
       json6["status"].as_s.should eq("ok")
       json6["scripts"].as_a.should be_empty
 
+      # 7. Debugger snapshot RPC when no active debugger session exists
+      client.puts({"action" => "debugger_snapshot", "session" => 0}.to_json)
+      client.flush
+      res7 = client.gets
+      res7.should_not be_nil
+      json7 = ::JSON.parse(res7.not_nil!)
+      json7["status"].as_s.should eq("ok")
+      json7["found_tab"].as_bool.should be_false
+
+      # 8. Clear breakpoints RPC
+      client.puts({"action" => "clear_breakpoints"}.to_json)
+      client.flush
+      res8 = client.gets
+      res8.should_not be_nil
+      json8 = ::JSON.parse(res8.not_nil!)
+      json8["status"].as_s.should eq("ok")
+
       client.close
     ensure
       server.stop
       server.running?.should be_false
     end
+  end
+
+  it "reads hierarchical Tree rows and debugger UI snapshot safely in mock and live modes" do
+    tree = Godot.create(Godot::Tree)
+    tree.call("set_columns", 3_i64)
+    tree.hide_root = true
+    root = tree.create_item
+    if root && !root.pointer.null?
+      self_item = tree.create_item(root)
+      if self_item && !self_item.pointer.null?
+        self_item.set_text(0_i64, "self")
+        self_item.set_text(1_i64, "DebuggerHero")
+        self_item.set_text(2_i64, "0x12340000")
+        hp_item = tree.create_item(self_item)
+        if hp_item && !hp_item.pointer.null?
+          hp_item.set_text(0_i64, "@hp")
+          hp_item.set_text(1_i64, "Int32")
+          hp_item.set_text(2_i64, "100")
+        end
+      end
+    end
+
+    driver = Lapis::Editor::ActionDriver.new(tree)
+    rows = driver.read_tree_rows(tree)
+    if (live_root = (tree.get_root rescue nil)) && !live_root.pointer.null?
+      rows.size.should eq(2)
+      rows[0].should eq(["self", "DebuggerHero", "0x12340000"])
+      rows[1].should eq(["  @hp", "Int32", "100"])
+    else
+      rows.should be_empty
+    end
+
+    snap = driver.get_debugger_ui_snapshot
+    snap["found_tab"].as_bool.should be_false
+
+    tree.destroy
   end
 
   it "resolves active CodeEdit control or handles its absence safely" do

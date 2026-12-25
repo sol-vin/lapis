@@ -2,11 +2,16 @@
 # LibGodot - radare2 Native Debugger Driver
 # =============================================================================
 # High-performance native debugger driver wrapping cradare2 and radare2.
-# Manages process attachment, source-line DWARF/PDB breakpoints, execution controls,
-# worker thread event loops, multiplayer lockstep coordination, and crash forensics.
+# Manages process attachment, DWARF/PDB relocated source-line breakpoints,
+# hardware read/write variable watchpoints, non-stopping line tracepoints,
+# execution controls, worker thread event loops, multiplayer lockstep
+# coordination, and four-boundary crash forensics.
 
 require "cradare2"
 require "signal"
+require "./native_pipe_transport"
+require "./pdb_symbol_engine"
+require "./variable_tracer"
 require "./decompiler"
 require "./plugin_forensics"
 require "./context_classifier"
@@ -28,6 +33,8 @@ module Lapis
   module Debugger
     enum StopReason
       Breakpoint
+      Watchpoint
+      Tracepoint
       Signal
       Step
       Exception
@@ -52,7 +59,7 @@ module Lapis
         @line : Int32,
         @address : String = "",
         @module_name : String = "",
-        @context : ExecutionContext? = nil
+        @context : ExecutionContext? = nil,
       )
       end
 
@@ -82,15 +89,6 @@ module Lapis
         @resolved : Bool = false,
         @address : UInt64 = 0_u64,
       )
-      end
-    end
-
-    class VariableInfo
-      property name : String
-      property type_name : String
-      property value : String
-
-      def initialize(@name : String, @type_name : String, @value : String)
       end
     end
 
@@ -125,33 +123,50 @@ module Lapis
       getter breakpoints : Hash(Int32, BreakpointInfo) = Hash(Int32, BreakpointInfo).new
       getter client : Cradare2::Client? = nil
       getter decompiler : Decompiler? = nil
+      getter symbol_engine : SymbolEngine = SymbolEngine.new
+      getter tracer : VariableTracer = VariableTracer.new
+      property project_dir : String = ""
+      getter last_variables : Array(VariableInfo) = [] of VariableInfo
 
       property on_stop : Proc(StopInfo, Nil)? = nil
       property on_continue : Proc(Nil)? = nil
       property on_output : Proc(String, Nil)? = nil
       property on_exit : Proc(Int32, Nil)? = nil
       property on_backtrace : Proc(Array(StackFrame), Nil)? = nil
+      property on_variables : Proc(Array(VariableInfo), Nil)? = nil
+      property on_trace_event : Proc(VariableTraceEvent, Nil)? = nil
 
       # Indicates whether the current pause was triggered by a cooperative peer lockstep break
       property lockstep_paused_externally : Bool = false
 
       getter classifier : ContextClassifier = ContextClassifier.new
 
+      @@live_attach_cached : Bool? = nil
+
       @worker_thread : ::Thread? = nil
-      @event_channel : ::Channel(StopInfo) = ::Channel(StopInfo).new(64)
+      @queue_mutex : ::Thread::Mutex = ::Thread::Mutex.new
+      @dc_wakeups : Array(Tuple(Bool, String)) = [] of Tuple(Bool, String)
+      @stop_queue : Array(StopInfo) = [] of StopInfo
+      @trace_queue : Array(VariableTraceEvent) = [] of VariableTraceEvent
+      @exit_queue : Array(Int32) = [] of Int32
+      @output_queue : Array(String) = [] of String
       @mutex : ::Thread::Mutex = ::Thread::Mutex.new
       @r2_path : String = "r2"
+      @next_bp_id : Int32 = 0
+      @user_interrupt_requested : Bool = false
       @pending_stop_reason : StopReason? = nil
       @collecting_backtrace : Bool = false
       @backtrace_frames : Array(StackFrame) = [] of StackFrame
 
-      def initialize(r2_path : String = "r2")
+      def initialize(r2_path : String = "r2", @project_dir : String = "")
         @r2_path = r2_path
+        @symbol_engine.add_project_dir(@project_dir) unless @project_dir.empty?
       end
 
       # Discovers radare2 executable path on system
       def self.find_radare2(custom_path : String? = nil) : String?
-        Cradare2::Util::Locator.find_r2(custom_path) rescue nil
+        eff = (custom_path.nil? || custom_path.empty? || custom_path == "r2" || custom_path == "radare2") ? nil : custom_path
+        Cradare2::Util::Locator.find_r2(eff) rescue (Cradare2::Util::Locator.find_r2(nil) rescue nil)
       end
 
       # Returns true if radare2 is installed and functional
@@ -159,70 +174,124 @@ module Lapis
         !find_radare2(custom_path).nil?
       end
 
-      # Spawns radare2 session and attaches to target process ID
-      def attach(pid : Int64) : Bool
+      # Returns true if radare2 is installed AND the host OS security policy
+      # (e.g. macOS SIP / Linux Yama ptrace_scope / container capabilities)
+      # permits attaching to a live user-owned child process.
+      def self.can_attach_live_process?(custom_path : String? = nil) : Bool
+        {% if flag?(:wasm) || flag?(:web) || flag?(:android) || flag?(:no_debugger) %}
+          false
+        {% elsif flag?(:win32) %}
+          available?(custom_path)
+        {% else %}
+          if cached = @@live_attach_cached
+            return cached
+          end
+          r2_bin = find_radare2(custom_path)
+          unless r2_bin
+            @@live_attach_cached = false
+            return false
+          end
+
+          allowed = begin
+            sleeper = Process.new("sleep", ["3"])
+            ok = false
+            begin
+              out_io = IO::Memory.new
+              err_io = IO::Memory.new
+              st = Process.run(
+                r2_bin,
+                ["-d", "-q0", "-c", "q!", sleeper.pid.to_s],
+                output: out_io,
+                error: err_io
+              )
+              combined = (out_io.to_s + "\n" + err_io.to_s).downcase
+              ok = st.success? && !combined.includes?("cannot attach") && !combined.includes?("operation not permitted")
+            ensure
+              sleeper.terminate(graceful: false) rescue nil
+              sleeper.wait rescue nil
+            end
+            ok
+          rescue
+            false
+          end
+          @@live_attach_cached = allowed
+          allowed
+        {% end %}
+      end
+
+      # Spawns radare2 session and attaches to target process ID.
+      # When `auto_continue` is true, breakpoints and watchpoints are armed immediately
+      # while paused on OS attach, and target execution is resumed automatically so the
+      # user only stops at genuine `.cr` breakpoints, watchpoints, crashes, or manual pauses.
+      def attach(pid : Int64, auto_continue : Bool = false) : Bool
         return false if @state != DriverState::Detached && @state != DriverState::Terminated
 
-        @state = DriverState::Attaching
-        @attached_pid = pid
+        {% if flag?(:wasm) || flag?(:web) || flag?(:android) || flag?(:no_debugger) %}
+          return false
+        {% else %}
+          @state = DriverState::Attaching
+          @attached_pid = pid
+          @user_interrupt_requested = false
 
-        begin
-          # Open radare2 with process attachment
-          # Transport attaches to target process PID in debug mode
-          transport = Cradare2::Transport::ProcessTransport.new(
-            target: "",
-            flags: ["-p", pid.to_s],
-            debug: true,
-            write: true,
-            r2_path: @r2_path
-          )
+          begin
+            r2_resolved = self.class.find_radare2(@r2_path) || @r2_path
+            transport = NativePipeTransport.attach(pid, r2_path: r2_resolved)
+            c = Cradare2::Client.new(transport)
+            @client = c
+            @decompiler = Decompiler.new(c)
 
-          c = Cradare2::Client.new(transport)
-          @client = c
-          @decompiler = Decompiler.new(c)
+            @symbol_engine.add_project_dir(@project_dir) unless @project_dir.empty?
+            @symbol_engine.refresh_modules(c)
 
-          # Auto-load Windows PDB symbols if present
-          {% if flag?(:windows) %}
-            c.cmd(".idpi*") rescue nil
-          {% end %}
+            # Synchronize queued breakpoints & variable watches/tracepoints
+            sync_all_breakpoints
+            @tracer.sync_to_client(c, @symbol_engine)
 
-          # Synchronize queued breakpoints
-          sync_all_breakpoints
+            @state = DriverState::Paused
+            if cb = @on_output
+              cb.call("[radare2] Attached successfully to PID #{pid}.\n")
+            end
 
-          @state = DriverState::Paused
-          if cb = @on_output
-            cb.call("[radare2] Attached successfully to PID #{pid}.\n")
+            if auto_continue
+              continue_exec
+            else
+              frame = current_stack_frame
+              @last_variables = (@symbol_engine.inspect_variables(c) rescue [] of VariableInfo)
+              stop_info = StopInfo.new(
+                reason: StopReason::Breakpoint,
+                thread_id: 1,
+                frame: frame,
+                description: "Process attached (PID #{pid})"
+              )
+              enqueue_stop(stop_info)
+            end
+
+            true
+          rescue ex
+            @state = DriverState::Detached
+            @attached_pid = nil
+            @client.try { |cl| cl.close rescue nil }
+            @client = nil
+            @decompiler = nil
+            @symbol_engine.cleanup
+            if cb = @on_output
+              cb.call("[radare2 Error] Failed to attach to PID #{pid}: #{ex.message}\n")
+            end
+            false
           end
-
-          # Initial attach notification: process begins paused by debugger
-          frame = current_stack_frame
-          stop_info = StopInfo.new(
-            reason: StopReason::Breakpoint,
-            thread_id: 1,
-            frame: frame,
-            description: "Process attached (PID #{pid})"
-          )
-          @event_channel.send(stop_info) rescue nil
-
-          true
-        rescue ex
-          @state = DriverState::Detached
-          @attached_pid = nil
-          @client = nil
-          @decompiler = nil
-          if cb = @on_output
-            cb.call("[radare2 Error] Failed to attach to PID #{pid}: #{ex.message}\n")
-          end
-          false
-        end
+        {% end %}
       end
 
       # Detaches radare2 cleanly
       def detach : Void
         return if @state == DriverState::Detached
 
-        if @state == DriverState::Running
-          interrupt_exec
+        was_running = (@state == DriverState::Running)
+        @state = DriverState::Detached
+
+        if was_running
+          send_os_break_signal
+          Crystal::System::Thread.sleep(25.milliseconds)
         end
 
         if c = @client
@@ -232,8 +301,9 @@ module Lapis
 
         @client = nil
         @decompiler = nil
-        @state = DriverState::Detached
+        @symbol_engine.cleanup
         @attached_pid = nil
+        @user_interrupt_requested = false
         @lockstep_paused_externally = false
 
         if cb = @on_output
@@ -241,23 +311,32 @@ module Lapis
         end
       end
 
+      # Refresh module symbol tables (e.g. after hot-reload loads a new shadow DLL)
+      def refresh_symbols : Void
+        c = @client
+        return unless c && !c.closed?
+        @symbol_engine.add_project_dir(@project_dir) unless @project_dir.empty?
+        @symbol_engine.refresh_modules(c)
+        sync_all_breakpoints
+        @tracer.sync_to_client(c, @symbol_engine)
+      end
+
       # Synchronizes all cached breakpoints to the active radare2 process
       def sync_all_breakpoints : Void
         c = @client
         return unless c && !c.closed?
 
-        @mutex.synchronize do
-          @breakpoints.each_value do |bp|
-            if bp.enabled && bp.line > 0
-              base_name = File.basename(bp.file)
-              c.cmd("dbl #{base_name}:#{bp.line}") rescue nil
-              bp.resolved = true
-            end
-          end
+        snapshot = @mutex.synchronize { @breakpoints.values.dup }
+        return if snapshot.empty?
+
+        @symbol_engine.refresh_modules(c)
+        snapshot.each do |bp|
+          next unless bp.enabled && bp.line > 0
+          apply_breakpoint_to_client(c, bp)
         end
       end
 
-      # Sets a breakpoint at the given file and line
+      # Sets a breakpoint at the given file and 1-based line
       def set_breakpoint(file : String, line : Int32) : BreakpointInfo
         clean_file = file.gsub('\\', '/')
 
@@ -266,16 +345,25 @@ module Lapis
         end
         return existing if existing
 
-        if line > 0 && (c = @client) && !c.closed? && @state != DriverState::Attaching
-          base_name = File.basename(clean_file)
-          c.cmd("dbl #{base_name}:#{line}") rescue nil
+        bp = @mutex.synchronize do
+          @next_bp_id += 1
+          id = @next_bp_id
+          while @breakpoints.has_key?(id)
+            @next_bp_id += 1
+            id = @next_bp_id
+          end
+          b = BreakpointInfo.new(id, clean_file, line, enabled: true, resolved: false)
+          @breakpoints[id] = b
+          b
         end
 
-        id = @breakpoints.size + 1
-        bp = BreakpointInfo.new(id, clean_file, line, enabled: true, resolved: true)
-        @mutex.synchronize do
-          @breakpoints[id] = bp
+        if line > 0 && (c = @client) && !c.closed? && @state != DriverState::Attaching
+          was_running = (@state == DriverState::Running)
+          if !was_running
+            apply_breakpoint_to_client(c, bp)
+          end
         end
+
         bp
       end
 
@@ -284,9 +372,13 @@ module Lapis
         target_bp = @mutex.synchronize { @breakpoints.delete(id) }
         return false unless target_bp
 
-        if (c = @client) && !c.closed?
-          base_name = File.basename(target_bp.file)
-          c.cmd("db- #{base_name}:#{target_bp.line}") rescue nil
+        if (c = @client) && !c.closed? && @state != DriverState::Running
+          if target_bp.address > 0_u64
+            c.debug.remove_breakpoint(target_bp.address) rescue nil
+          else
+            base_name = File.basename(target_bp.file)
+            c.cmd("db- #{base_name}:#{target_bp.line}") rescue nil
+          end
         end
         true
       end
@@ -311,11 +403,49 @@ module Lapis
         end
       end
 
+      # Arms a hardware watchpoint (`Write`, `ReadWrite`, `Read`) or watched expression (`TraceLog`)
+      def watch_variable(
+        var_name : String,
+        mode : WatchMode = WatchMode::Write,
+        explicit_type : String = "Int32",
+        explicit_size : Int32 = 4,
+      ) : WatchedVariable?
+        w = @tracer.watch_variable(@client, @symbol_engine, var_name, mode, explicit_type, explicit_size)
+        if w && (cb = @on_output)
+          addr_label = w.address > 0_u64 ? " @ 0x#{w.address.to_s(16)}" : ""
+          cb.call("[radare2 Trace] Watching #{w.name} (#{w.type_name}, #{w.mode})#{addr_label} = #{w.last_value}\n")
+        end
+        w
+      end
+
+      # Arms a non-stopping source-line tracepoint that logs `var_names` whenever `(file, line)` executes
+      def add_line_tracepoint(file : String, line : Int32, var_names : Array(String)) : WatchedVariable?
+        w = @tracer.add_line_tracepoint(@client, @symbol_engine, file, line, var_names)
+        if w && (cb = @on_output)
+          addr_label = w.tracepoint_address > 0_u64 ? " @ 0x#{w.tracepoint_address.to_s(16)}" : ""
+          cb.call("[radare2 Tracepoint] Added non-stop tracepoint #{w.name}#{addr_label}\n")
+        end
+        w
+      end
+
+      def remove_watch(id : Int32) : Bool
+        @tracer.remove_watch(id, @client)
+      end
+
+      def clear_watches : Void
+        @tracer.clear_watches(@client)
+      end
+
+      def clear_trace_history : Void
+        @tracer.clear_history
+      end
+
       # Resumes execution in the target process asynchronously via worker thread
       def continue_exec : Void
         return unless @state == DriverState::Paused
 
         @state = DriverState::Running
+        @user_interrupt_requested = false
         @lockstep_paused_externally = false
 
         if cb = @on_continue
@@ -325,109 +455,168 @@ module Lapis
         c = @client
         return unless c && !c.closed?
 
-        # Launch blocking 'dc' in background worker thread
-        @worker_thread = ::Thread.new do
-          begin
-            # Continues execution until breakpoint, signal, or process exit
-            c.debug.continue rescue c.cmd("dc")
+        # Ensure any breakpoints queued while running or just prior to continue are synced
+        sync_pending_unresolved_breakpoints(c)
 
-            # Execution stopped - parse registers and state
-            info = parse_current_stop_state
-            @event_channel.send(info) rescue nil
-          rescue ex
-            # Process terminated or session closed
-            if @state != DriverState::Detached
-              @state = DriverState::Terminated
-            end
-          end
-        end
+        spawn_dc_worker(c)
       end
 
       # Interrupts/pauses the target process
       def interrupt_exec : Void
         return unless @state == DriverState::Running
-        pid = @attached_pid
-        return unless pid
-
-        {% if flag?(:windows) %}
-          handle = LibKernel32.OpenProcess(0x1F0FFF_u32, 0, pid.to_u32)
-          if handle && !handle.null?
-            LibKernel32.DebugBreakProcess(handle)
-            LibKernel32.CloseHandle(handle)
-          end
-        {% else %}
-          Process.signal(::Signal::INT, pid.to_i) rescue nil
-        {% end %}
+        @user_interrupt_requested = true
+        send_os_break_signal
       end
 
-      # Single instruction step
+      # Single CPU instruction step (`ds`)
       def step_instruction : Void
         return unless @state == DriverState::Paused
         c = @client
         if c && !c.closed?
           c.debug.step rescue c.cmd("ds")
-          info = parse_current_stop_state(StopReason::Step)
-          @event_channel.send(info) rescue nil
+          info = build_stop_state_and_inspect(c, StopReason::Step)
+          enqueue_stop(info)
         end
       end
 
-      # Step over source call
+      # Source-line step over (`dso` until `.cr:line` changes or breakpoint/watchpoint hits)
       def step_over : Void
         return unless @state == DriverState::Paused
         c = @client
-        if c && !c.closed?
+        return unless c && !c.closed?
+
+        start_pc = c.debug.registers.pc rescue 0_u64
+        start_loc = start_pc > 0_u64 ? @symbol_engine.resolve_address_to_location(start_pc, c) : nil
+        start_file = start_loc ? start_loc.file : ""
+        start_line = start_loc ? start_loc.line : 0
+
+        48.times do |iter|
           c.debug.step_over rescue c.cmd("dso")
-          info = parse_current_stop_state(StopReason::Step)
-          @event_channel.send(info) rescue nil
+          cur_pc = c.debug.registers.pc rescue 0_u64
+          break if cur_pc == 0_u64
+          break if user_breakpoint_at?(cur_pc)
+
+          cur_loc = @symbol_engine.resolve_address_to_location(cur_pc, c)
+          break if start_line <= 0 # Assembly-only frame: single step-over
+          if cur_loc && cur_loc.line > 0
+            if cur_loc.line != start_line || cur_loc.file != start_file
+              break
+            end
+          elsif iter >= 12
+            break
+          end
         end
+
+        info = build_stop_state_and_inspect(c, StopReason::Step)
+        enqueue_stop(info)
       end
 
-      # Step into source call
+      # Source-line step into (`ds` until `.cr:line` changes or enters called Crystal frame)
       def step_into : Void
         return unless @state == DriverState::Paused
         c = @client
-        if c && !c.closed?
+        return unless c && !c.closed?
+
+        start_pc = c.debug.registers.pc rescue 0_u64
+        start_loc = start_pc > 0_u64 ? @symbol_engine.resolve_address_to_location(start_pc, c) : nil
+        start_file = start_loc ? start_loc.file : ""
+        start_line = start_loc ? start_loc.line : 0
+
+        48.times do |iter|
           c.debug.step rescue c.cmd("ds")
-          info = parse_current_stop_state(StopReason::Step)
-          @event_channel.send(info) rescue nil
+          cur_pc = c.debug.registers.pc rescue 0_u64
+          break if cur_pc == 0_u64
+          break if user_breakpoint_at?(cur_pc)
+
+          cur_loc = @symbol_engine.resolve_address_to_location(cur_pc, c)
+          break if start_line <= 0
+          if cur_loc && cur_loc.line > 0
+            if cur_loc.line != start_line || cur_loc.file != start_file
+              break
+            end
+          elsif iter >= 16
+            break
+          end
         end
+
+        info = build_stop_state_and_inspect(c, StopReason::Step)
+        enqueue_stop(info)
       end
 
-      # Step out of current function
+      # Step out of current function (`dsf`)
       def step_out : Void
         return unless @state == DriverState::Paused
         c = @client
         if c && !c.closed?
-          c.cmd("dsu") rescue (c.debug.step_over rescue c.cmd("dso"))
-          info = parse_current_stop_state(StopReason::Step)
-          @event_channel.send(info) rescue nil
+          c.debug.step_out rescue (c.debug.step_over rescue c.cmd("dso"))
+          info = build_stop_state_and_inspect(c, StopReason::Step)
+          enqueue_stop(info)
         end
       end
 
-      # Evaluates an expression in radare2
+      # Evaluates an expression or variable name in the paused frame
       def evaluate(expr : String) : String
+        clean = expr.strip
+        return "" if clean.empty?
         c = @client
         return "" unless c && !c.closed?
-        c.cmd("?v #{expr}").strip rescue ""
+
+        if !@last_variables.empty?
+          if found = @symbol_engine.find_variable(@last_variables, clean)
+            return "#{found.value} (#{found.type_name})"
+          end
+        end
+
+        c.cmd("?v #{clean}").strip rescue ""
       end
 
-      # Requests local variables for active frame
+      # Requests scoped local variables, parameters, and `self.@ivar` properties for active frame
       def request_variables(frame_index : Int32 = 0) : Array(VariableInfo)
         c = @client
         return [] of VariableInfo unless c && !c.closed?
 
-        vars = [] of VariableInfo
-        output = c.cmd("afvd") rescue ""
-        output.each_line do |line|
-          line = line.strip
-          next if line.empty?
-          if m = line.match(/^([a-zA-Z0-9_]+)\s*:\s*([^\s=]+)\s*=\s*(.*)$/)
-            vars << VariableInfo.new(m[1], m[2], m[3])
-          elsif m = line.match(/^([a-zA-Z0-9_]+)\s*=\s*(.*)$/)
-            vars << VariableInfo.new(m[1], "unknown", m[2])
-          end
+        vars = @symbol_engine.inspect_variables(c)
+        @last_variables = vars
+        if cb = @on_variables
+          cb.call(vars)
         end
         vars
+      rescue
+        [] of VariableInfo
+      end
+
+      # Reads formatted hex memory dump (`px`) at `address_expr`
+      def read_memory_hex(address_expr : String, length : Int32 = 128) : String
+        c = @client
+        return "" unless c && !c.closed?
+        clean_addr = address_expr.strip
+        clean_addr = "rip" if clean_addr.empty?
+        clamped = length.clamp(16, 2048)
+        c.cmd("px #{clamped} @ #{clean_addr}") rescue ""
+      end
+
+      # Reads source lines surrounding `(file, line)` with an active-line `=>` cursor marker
+      def source_context(file : String, line : Int32, radius : Int32 = 6) : String
+        return "" if file.empty? || line <= 0
+        disk_path = resolve_source_file_on_disk(file)
+        return "" unless disk_path && File.file?(disk_path)
+
+        all_lines = File.read_lines(disk_path)
+        return "" if all_lines.empty?
+
+        first_ln = (line - radius).clamp(1, all_lines.size)
+        last_ln = (line + radius).clamp(1, all_lines.size)
+
+        String.build do |io|
+          io << "# " << disk_path << ":" << line << "\n"
+          (first_ln..last_ln).each do |ln|
+            prefix = (ln == line) ? "=> " : "   "
+            num_str = ln.to_s.rjust(4)
+            io << prefix << num_str << " | " << all_lines[ln - 1] << "\n"
+          end
+        end
+      rescue
+        ""
       end
 
       # Requests call stack frames and dispatches on_backtrace
@@ -461,19 +650,92 @@ module Lapis
       def poll : Void
         Fiber.yield
 
-        loop do
-          select
-          when stop = @event_channel.receive?
-            if stop
-              @state = DriverState::Paused
-              if cb = @on_stop
-                cb.call(stop)
-              end
-            else
-              break
-            end
+        # 1. Process raw OS-thread `dc` completion wakeups on the main thread
+        #    (where ExecutionContext, DbgHelp, and File I/O are 100% safe!)
+        wakeups = @queue_mutex.synchronize do
+          if @dc_wakeups.empty?
+            nil
           else
-            break
+            items = @dc_wakeups.dup
+            @dc_wakeups.clear
+            items
+          end
+        end
+
+        if wakeups
+          wakeups.each do |ok, err_msg|
+            handle_dc_wakeup_on_main_thread(ok, err_msg)
+          end
+        end
+
+        # 2. Drain queued console output messages
+        outputs = @queue_mutex.synchronize do
+          if @output_queue.empty?
+            nil
+          else
+            items = @output_queue.dup
+            @output_queue.clear
+            items
+          end
+        end
+        if outputs && (ocb = @on_output)
+          outputs.each { |msg| ocb.call(msg) }
+        end
+
+        # 3. Drain variable trace events
+        traces = @queue_mutex.synchronize do
+          if @trace_queue.empty?
+            nil
+          else
+            items = @trace_queue.dup
+            @trace_queue.clear
+            items
+          end
+        end
+        if traces && (tcb = @on_trace_event)
+          traces.each { |ev| tcb.call(ev) }
+        end
+
+        # 4. Drain stop notifications
+        stops = @queue_mutex.synchronize do
+          if @stop_queue.empty?
+            nil
+          else
+            items = @stop_queue.dup
+            @stop_queue.clear
+            items
+          end
+        end
+        if stops
+          stops.each do |stop|
+            @state = DriverState::Paused
+            if cb = @on_stop
+              cb.call(stop)
+            end
+            if vcb = @on_variables
+              vcb.call(@last_variables)
+            end
+          end
+        end
+
+        # 5. Drain process exit notifications
+        exits = @queue_mutex.synchronize do
+          if @exit_queue.empty?
+            nil
+          else
+            items = @exit_queue.dup
+            @exit_queue.clear
+            items
+          end
+        end
+        if exits
+          exits.each do |exit_code|
+            if @state != DriverState::Detached && @state != DriverState::Terminated
+              @state = DriverState::Terminated
+              if ecb = @on_exit
+                ecb.call(exit_code)
+              end
+            end
           end
         end
 
@@ -550,7 +812,6 @@ module Lapis
 
         reason = parse_stop_reason(line)
         if reason != StopReason::Unknown
-          # Check if inline frame info exists on same line
           if line.includes?("frame #")
             frame = parse_frame_line(line)
             @state = DriverState::Paused
@@ -559,7 +820,6 @@ module Lapis
               cb.call(info)
             end
           else
-            # Wait for subsequent frame line
             @pending_stop_reason = reason
           end
         end
@@ -567,7 +827,11 @@ module Lapis
 
       def parse_stop_reason(line : String) : StopReason
         lowered = line.downcase
-        if lowered.includes?("breakpoint")
+        if lowered.includes?("watchpoint")
+          StopReason::Watchpoint
+        elsif lowered.includes?("tracepoint")
+          StopReason::Tracepoint
+        elsif lowered.includes?("breakpoint")
           StopReason::Breakpoint
         elsif lowered.includes?("signal") || lowered.includes?("sig") || lowered.includes?("exception")
           StopReason::Signal
@@ -608,30 +872,244 @@ module Lapis
         StackFrame.new(idx, fn, file, line_num, addr, module_name: "", context: ctx)
       end
 
-      # Queries radare2 state to construct current StopInfo
-      private def parse_current_stop_state(explicit_reason : StopReason? = nil) : StopInfo
+      private def send_os_break_signal : Void
+        pid = @attached_pid
+        return unless pid
+
+        {% if flag?(:windows) %}
+          handle = LibKernel32.OpenProcess(0x1F0FFF_u32, 0, pid.to_u32)
+          if handle && !handle.null?
+            LibKernel32.DebugBreakProcess(handle)
+            LibKernel32.CloseHandle(handle)
+          end
+        {% else %}
+          Process.signal(::Signal::INT, pid.to_i) rescue nil
+        {% end %}
+      end
+
+      private def apply_breakpoint_to_client(c : Cradare2::Client, bp : BreakpointInfo) : Void
+        if res = @symbol_engine.resolve_line_to_address(bp.file, bp.line, c)
+          c.debug.breakpoint(res.address) rescue nil
+          bp.address = res.address
+          bp.line = res.line if res.line > 0
+          active_bps = c.debug.breakpoints rescue [] of Cradare2::Model::Breakpoint
+          bp.resolved = active_bps.any? { |ab| ab.address == res.address } || res.address > 0_u64
+        else
+          base_name = File.basename(bp.file)
+          c.cmd("dbl #{base_name}:#{bp.line}") rescue nil
+          active_bps = c.debug.breakpoints rescue [] of Cradare2::Model::Breakpoint
+          if matched = active_bps.last?
+            bp.address = matched.address
+            bp.resolved = matched.address > 0_u64
+          else
+            bp.resolved = false
+          end
+        end
+      end
+
+      private def sync_pending_unresolved_breakpoints(c : Cradare2::Client) : Void
+        pending = @mutex.synchronize { @breakpoints.values.select { |b| b.enabled && !b.resolved } }
+        return if pending.empty?
+        @symbol_engine.refresh_modules(c)
+        pending.each { |bp| apply_breakpoint_to_client(c, bp) }
+      end
+
+      private def user_breakpoint_at?(pc : UInt64) : BreakpointInfo?
+        return nil if pc == 0_u64
+        @mutex.synchronize do
+          @breakpoints.values.find { |b| b.enabled && b.address != 0_u64 && (b.address == pc || (pc > b.address && (pc - b.address) <= 1_u64)) }
+        end
+      end
+
+      private def transient_system_break?(c : Cradare2::Client, pc : UInt64) : Bool
+        return false if pc == 0_u64
+        return false if @user_interrupt_requested
+        return false if user_breakpoint_at?(pc)
+        return false if @tracer.tracepoint_at(pc)
+
+        mod = c.debug.module_at(pc) rescue nil
+        mod_name = mod ? mod.name.downcase : ""
+        map_info = (c.cmd("dm. @ 0x#{pc.to_s(16)}") rescue "").downcase
+        sym_info = (c.cmd("fd @ 0x#{pc.to_s(16)}") rescue "").downcase
+        combined = "#{mod_name} #{map_info} #{sym_info}"
+
+        if combined.includes?("ntdll") || combined.includes?("kernelbase") ||
+           combined.includes?("dbgbreakpoint") || combined.includes?("dbguiremotebreakin")
+          d_stat = (c.cmd("d?") rescue "").downcase
+          unless d_stat.includes?("access violation") || d_stat.includes?("0xc0000005") || d_stat.includes?("sigsegv")
+            return true
+          end
+        end
+        false
+      end
+
+      private def enqueue_stop(info : StopInfo) : Void
+        @queue_mutex.synchronize { @stop_queue << info }
+      end
+
+      private def enqueue_trace(ev : VariableTraceEvent) : Void
+        @queue_mutex.synchronize { @trace_queue << ev }
+      end
+
+      private def enqueue_exit(code : Int32) : Void
+        @queue_mutex.synchronize { @exit_queue << code }
+      end
+
+      private def enqueue_output(msg : String) : Void
+        @queue_mutex.synchronize { @output_queue << msg }
+      end
+
+      private def target_process_terminated?(c : Cradare2::Client, pc : UInt64) : Bool
+        return true if c.closed?
+        {% if flag?(:win32) %}
+          if pid = @attached_pid
+            handle = LibKernel32.OpenProcess(0x1000_u32, 0, pid.to_u32) # PROCESS_QUERY_LIMITED_INFORMATION
+            if handle.null?
+              return pc == 0_u64
+            end
+            exit_code = 0_u32
+            ok = LibC.GetExitCodeProcess(handle, pointerof(exit_code))
+            LibKernel32.CloseHandle(handle)
+            return ok != 0 && exit_code != 259_u32 # STILL_ACTIVE = 259
+          end
+        {% else %}
+          if pid = @attached_pid
+            return true unless Process.exists?(pid.to_i)
+          end
+        {% end %}
+        pc == 0_u64
+      rescue
+        false
+      end
+
+      # Launches a minimal ExecutionContext-free OS worker thread that ONLY performs
+      # raw pipe `dc` I/O and appends a wakeup tuple under `@queue_mutex`.
+      private def spawn_dc_worker(c : Cradare2::Client) : Void
+        @worker_thread = ::Thread.new do
+          ok = true
+          err_msg = ""
+          begin
+            c.cmd("dc")
+          rescue ex
+            ok = false
+            err_msg = ex.message || "dc transport closed"
+          end
+          @queue_mutex.synchronize do
+            @dc_wakeups << {ok, err_msg}
+          end
+        end
+      end
+
+      # Synchronizes radare2's active thread selection (`dp=<tid>`) and register flags (`.dr*`)
+      # with the thread that actually triggered the latest debug stop event (`dij`).
+      private def sync_stopped_thread_and_registers(c : Cradare2::Client) : Void
+        raw_dij = (c.cmd("dij") rescue "").strip
+        if !raw_dij.empty? && raw_dij.starts_with?("{")
+          if parsed = (::JSON.parse(raw_dij) rescue nil)
+            if tid = parsed["tid"]?.try(&.as_i64?)
+              if tid > 0_i64
+                c.cmd("dp=#{tid}") rescue nil
+              end
+            end
+          end
+        end
+        c.cmd(".dr*") rescue nil
+      end
+
+      # Evaluates why `dc` stopped directly on the main thread (100% Fiber / DbgHelp / File safe)
+      private def handle_dc_wakeup_on_main_thread(dc_ok : Bool, err_msg : String) : Void
+        return if @state == DriverState::Detached
         c = @client
-        unless c
-          return StopInfo.new(reason: StopReason::Unknown)
+        unless c && dc_ok && !c.closed?
+          enqueue_output("[radare2] Session ended (#{err_msg})\n") unless err_msg.empty?
+          enqueue_exit(0)
+          return
         end
 
+        sync_stopped_thread_and_registers(c)
+        regs = c.debug.registers rescue nil
+        pc = regs ? regs.pc : 0_u64
+
+        if target_process_terminated?(c, pc)
+          enqueue_exit(0)
+          return
+        end
+
+        # 1. Auto-continue past Windows injected DbgUiRemoteBreakin / ntdll system stops
+        if transient_system_break?(c, pc)
+          sync_pending_unresolved_breakpoints(c)
+          spawn_dc_worker(c)
+          return
+        end
+
+        # 2. Non-stopping line tracepoints: sample variables, queue trace event, step past trap & continue!
+        if tp = @tracer.tracepoint_at(pc)
+          loc = @symbol_engine.resolve_address_to_location(pc, c)
+          events = @tracer.record_tracepoint_hit(tp, c, @symbol_engine, pc, loc)
+          events.each { |ev| enqueue_trace(ev) }
+
+          c.debug.remove_breakpoint(pc) rescue nil
+          c.debug.step rescue c.cmd("ds")
+          c.debug.breakpoint(pc) rescue nil
+          spawn_dc_worker(c)
+          return
+        end
+
+        # 3. Genuine stop (breakpoint, hardware watchpoint, manual pause, or crash exception)
+        explicit = @user_interrupt_requested ? StopReason::UserInterrupt : nil
+        @user_interrupt_requested = false
+        info = build_stop_state_and_inspect(c, explicit)
+        enqueue_stop(info)
+      rescue ex
+        enqueue_output("[radare2 Error] Stop inspection exception: #{ex.message}\n")
+        enqueue_exit(0) if @state != DriverState::Detached
+      end
+
+      # Queries radare2 + SymbolEngine + VariableTracer to construct StopInfo and refresh variable/trace state
+      private def build_stop_state_and_inspect(c : Cradare2::Client, explicit_reason : StopReason? = nil) : StopInfo
+        sync_stopped_thread_and_registers(c)
         regs = c.debug.registers
         pc = regs.pc
-        frame = current_stack_frame
+        loc = @symbol_engine.resolve_address_to_location(pc, c)
+        frame = build_frame_from_pc(c, 0, pc, loc)
 
         reason = explicit_reason || StopReason::Breakpoint
-        report : CrashReport? = nil
+        if bp = user_breakpoint_at?(pc)
+          @mutex.synchronize { bp.hit_count += 1 }
+          reason = StopReason::Breakpoint unless explicit_reason
+        end
 
-        # If faulting PC indicates crash / exception
-        if pc < 0x1000 || c.cmd("d?").includes?("exception") || c.cmd("d?").includes?("signal")
+        vars = (@symbol_engine.inspect_variables(c, pc) rescue [] of VariableInfo)
+        @last_variables = vars
+
+        trace_events, hit_hw_wp = @tracer.evaluate_on_stop(c, @symbol_engine, pc, loc, vars)
+        trace_events.each { |ev| enqueue_trace(ev) }
+        if hit_hw_wp && explicit_reason.nil?
+          reason = StopReason::Watchpoint
+        end
+
+        report : CrashReport? = nil
+        d_status = (c.cmd("d?") rescue "").downcase
+        if pc < 0x1000_u64 || d_status.includes?("access violation") || d_status.includes?("sigsegv") || d_status.includes?("0xc0000005")
           reason = StopReason::Exception
           report = PluginForensics.diagnose_crash(c) rescue nil
         end
 
-        desc = "Stopped at 0x#{pc.to_s(16)}"
-        if f = frame
-          desc += " in #{f.function} (#{File.basename(f.file)}:#{f.line})"
-        end
+        desc = case reason
+               when .watchpoint?
+                 if last_ev = trace_events.last?
+                   "Watchpoint triggered: #{last_ev.summary}"
+                 else
+                   "Hardware watchpoint triggered at 0x#{pc.to_s(16)}"
+                 end
+               else
+                 base = "Stopped at 0x#{pc.to_s(16)}"
+                 if f = frame
+                   loc_part = !f.file.empty? && f.line > 0 ? " (#{File.basename(f.file)}:#{f.line})" : ""
+                   base += " in #{f.function}#{loc_part}"
+                 end
+                 base
+               end
 
         StopInfo.new(
           reason: reason,
@@ -648,62 +1126,88 @@ module Lapis
 
         regs = c.debug.registers
         pc = regs.pc
-        return nil if pc == 0
+        return nil if pc == 0_u64
 
-        # Query code line info for PC
-        line_info = c.cmd("CL. @ 0x#{pc.to_s(16)}").strip rescue ""
-        file_path = ""
-        line_num = 0
+        loc = @symbol_engine.resolve_address_to_location(pc, c)
+        build_frame_from_pc(c, 0, pc, loc)
+      end
 
-        if m = line_info.match(/([^\s:]+):(\d+)/)
-          file_path = m[1].gsub('\\', '/')
-          line_num = m[2].to_i32 rescue 0
-        end
+      private def build_frame_from_pc(
+        c : Cradare2::Client,
+        idx : Int32,
+        addr : UInt64,
+        loc : ResolvedLocation? = nil,
+        fallback_fn : String? = nil,
+      ) : StackFrame
+        resolved = loc || @symbol_engine.resolve_address_to_location(addr, c)
+        file_path = resolved ? resolved.file : ""
+        line_num = resolved ? resolved.line : 0
 
-        fn_name = c.cmd("fd @ 0x#{pc.to_s(16)}").strip rescue "0x#{pc.to_s(16)}"
-        demangled = Cradare2::Util::Demangler.demangle(fn_name, c.transport)
+        fn_name = if resolved && !resolved.function.empty? && !resolved.function.starts_with?("0x")
+                    resolved.function
+                  elsif fallback_fn && !fallback_fn.empty? && fallback_fn != "unknown"
+                    fallback_fn
+                  else
+                    raw_fn = c.cmd("fd @ 0x#{addr.to_s(16)}").strip rescue "0x#{addr.to_s(16)}"
+                    Cradare2::Util::Demangler.demangle(raw_fn, c.transport)
+                  end
 
-        mod = c.debug.module_at(pc) rescue nil
-        mod_name = mod ? mod.name : ""
-        ctx = @classifier.classify(file_path, demangled, mod_name, pc)
+        mod_name = if resolved && !resolved.module_name.empty?
+                     resolved.module_name
+                   else
+                     (c.debug.module_at(addr) rescue nil).try(&.name) || ""
+                   end
 
-        StackFrame.new(0, demangled, file_path, line_num, "0x#{pc.to_s(16)}", module_name: mod_name, context: ctx)
+        ctx = @classifier.classify(file_path, fn_name, mod_name, addr)
+        StackFrame.new(idx, fn_name, file_path, line_num, "0x#{addr.to_s(16)}", module_name: mod_name, context: ctx)
       end
 
       private def current_backtrace : Array(StackFrame)
         c = @client
         return [] of StackFrame unless c
 
+        c.cmd(".dr*") rescue nil
+        top = current_stack_frame
         frames = [] of StackFrame
         r2_bt = c.crystal.demangled_backtrace rescue [] of Cradare2::Model::StackFrame
 
-        r2_bt.each_with_index do |f, idx|
-          line_info = c.cmd("CL. @ 0x#{f.address.to_s(16)}").strip rescue ""
-          file_path = ""
-          line_num = 0
+        if r2_bt.empty?
+          frames << top if top
+          return frames
+        end
 
-          if m = line_info.match(/([^\s:]+):(\d+)/)
-            file_path = m[1].gsub('\\', '/')
-            line_num = m[2].to_i32 rescue 0
+        top_addr = top ? (top.address.lchop("0x").to_u64?(16) || 0_u64) : 0_u64
+        offset_idx = 0
+        if t = top
+          if r2_bt.first.address != top_addr && top_addr > 0_u64
+            frames << t
+            offset_idx = 1
           end
+        end
 
-          mod = c.debug.module_at(f.address) rescue nil
-          mod_name = mod ? mod.name : ""
-          fn = f.function_name || "unknown"
-          ctx = @classifier.classify(file_path, fn, mod_name, f.address)
-
-          frames << StackFrame.new(
-            index: idx,
-            function: fn,
-            file: file_path,
-            line: line_num,
-            address: "0x#{f.address.to_s(16)}",
-            module_name: mod_name,
-            context: ctx
-          )
+        r2_bt.each_with_index do |f, idx|
+          if idx == 0 && offset_idx == 0 && (t = top)
+            frames << t
+          else
+            loc = @symbol_engine.resolve_address_to_location(f.address, c)
+            frames << build_frame_from_pc(c, idx + offset_idx, f.address, loc, f.function_name)
+          end
         end
 
         frames
+      end
+
+      private def resolve_source_file_on_disk(file : String) : String?
+        clean = file.strip.gsub('\\', '/')
+        return clean if File.file?(clean)
+
+        rel = clean.starts_with?("res://") ? clean.lchop("res://") : clean
+        if !@project_dir.empty?
+          cand = File.join(@project_dir, rel)
+          return cand if File.file?(cand)
+        end
+        return rel if File.file?(rel)
+        nil
       end
     end
   end

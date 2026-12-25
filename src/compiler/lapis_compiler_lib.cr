@@ -1356,7 +1356,20 @@ module LapisEmbeddedCompiler
       compiler.link_flags = req.link_flags
       compiler.mcpu = req.mcpu
       compiler.mattr = req.mattr
-      compiler.debug = req.debug ? Crystal::Debug::Default : Crystal::Debug::None
+      {% if flag?(:wasm) %}
+        compiler.debug = (req.debug && !req.release) ? Crystal::Debug::Default : Crystal::Debug::None
+      {% else %}
+        is_non_desktop = if t_str = req.target_triple.presence
+                           t_str.includes?("wasm") || t_str.includes?("android")
+                         else
+                           false
+                         end
+        compiler.debug = if req.debug && !req.release
+                           is_non_desktop ? Crystal::Debug::Default : Crystal::Debug::All
+                         else
+                           Crystal::Debug::None
+                         end
+      {% end %}
 
       if req.release
         compiler.release!

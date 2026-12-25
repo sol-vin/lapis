@@ -468,6 +468,7 @@ HELP
                 "spec/plugin_forensics_spec.cr",
                 "spec/debugger_breakpoints_spec.cr",
                 "spec/radare_integration_spec.cr",
+                "spec/radare_live_debugger_spec.cr",
               ]
               active_dbg_specs = debugger_specs.select { |f| File.exists?(root.join(f)) }
               if active_dbg_specs.any?

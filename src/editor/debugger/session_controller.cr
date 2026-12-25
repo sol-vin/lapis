@@ -3,7 +3,8 @@
 # =============================================================================
 # Bridges a Godot EditorDebuggerSession with an external radare2 driver and UI tab.
 # Coordinates breakpoint synchronization, script editor line highlighting,
-# live pdc decompilation, and multiplayer lockstep break/resume across peer sessions.
+# scoped variable & `self.@ivar` inspection, hardware watchpoint / tracepoint
+# variable tracing, live pdc decompilation, and multiplayer lockstep break/resume.
 
 require "../../lapis"
 require "../../libgodot/debugger/radare_driver"
@@ -23,9 +24,15 @@ module Godot
 
     # Callback invoked when this session stops or resumes: (origin_session_id, is_paused)
     property on_lockstep_signal : Proc(Int32, Bool, Nil)? = nil
+    property on_auto_attach_changed : Proc(Bool, Nil)? = nil
 
-    def initialize(@session_id : Int32, @session : EditorDebuggerSession, r2_path : String = "r2")
-      @driver = Debugger::RadareDriver.new(r2_path)
+    def initialize(
+      @session_id : Int32,
+      @session : EditorDebuggerSession,
+      r2_path : String = "r2",
+      project_dir : String = "",
+    )
+      @driver = Debugger::RadareDriver.new(r2_path, project_dir: project_dir)
       setup_driver_callbacks
     end
 
@@ -56,25 +63,62 @@ module Godot
 
       tab.set_on_frame_select do |frame|
         jump_to_source_frame(frame)
-        update_frame_decompilation(frame)
+        update_frame_views(frame)
       end
 
       tab.set_on_lockstep_toggle do |enabled|
         @lockstep_enabled = enabled
       end
 
+      tab.set_on_auto_attach_toggle do |enabled|
+        if cb = @on_auto_attach_changed
+          cb.call(enabled)
+        end
+      end
+
       tab.set_on_attach_request do
         if @driver.state == Debugger::DriverState::Detached || @driver.state == Debugger::DriverState::Terminated
           if pid = @target_pid
-            attach(pid)
+            attach(pid, auto_continue: false)
           end
         else
           detach
         end
       end
 
+      tab.set_on_watch_request do |var_name, mode|
+        if w = @driver.watch_variable(var_name, mode)
+          tab.update_watches(@driver.tracer.watches.values)
+          tab.append_console("[Variable Trace] Armed #{w.mode} watch on #{w.name} (#{w.type_name}) @ 0x#{w.address.to_s(16)}\n")
+        else
+          tab.append_console("[Variable Trace] Could not resolve concrete address for '#{var_name}' in current frame.\n")
+        end
+      end
+
+      tab.set_on_tracepoint_request do |file, ln, vars|
+        if w = @driver.add_line_tracepoint(file, ln, vars)
+          tab.update_watches(@driver.tracer.watches.values)
+          tab.append_console("[Variable Trace] Armed non-stopping tracepoint #{w.name}\n")
+        end
+      end
+
+      tab.set_on_remove_watch_request do |id|
+        @driver.remove_watch(id)
+        tab.update_watches(@driver.tracer.watches.values)
+      end
+
+      tab.set_on_clear_trace_request do
+        @driver.clear_trace_history
+        tab.clear_trace_events
+      end
+
+      tab.set_on_memory_read_request do |addr_expr|
+        tab.update_memory_hex(@driver.read_memory_hex(addr_expr, 128), addr_expr)
+      end
+
       @session.add_session_tab(tab)
       @tab = tab
+      tab.update_breakpoints(@driver.breakpoints.values)
       tab
     rescue ex
       Godot.printerr("[CrystalDebuggerPlugin] create_and_add_tab exception: #{ex.message}")
@@ -82,12 +126,18 @@ module Godot
     end
 
     # Attaches radare2 to the target process ID
-    def attach(pid : Int64) : Bool
+    def attach(pid : Int64, auto_continue : Bool = false) : Bool
       @target_pid = pid
-      success = @driver.attach(pid)
+      success = @driver.attach(pid, auto_continue: auto_continue)
       if success
-        @tab.try(&.update_status("Attached (PID: #{pid})", true, is_paused: true))
-        @tab.try(&.append_console("[radare2] Attached successfully to PID #{pid}.\n"))
+        @tab.try(&.update_breakpoints(@driver.breakpoints.values))
+        @tab.try(&.update_watches(@driver.tracer.watches.values))
+        if auto_continue
+          @tab.try(&.update_status("Running (PID: #{pid})", true, is_paused: false))
+        else
+          @tab.try(&.update_status("Attached (PID: #{pid})", true, is_paused: true))
+        end
+        @tab.try(&.append_console("[radare2] Attached successfully to PID #{pid} (auto_continue=#{auto_continue}).\n"))
       else
         @tab.try(&.update_status("Failed to attach", false))
       end
@@ -111,22 +161,14 @@ module Godot
     # Synchronizes a breakpoint with this session's radare2 instance
     def set_breakpoint(file : String, line : Int32) : Void
       @driver.set_breakpoint(file, line)
+      @tab.try(&.update_breakpoints(@driver.breakpoints.values))
       @tab.try(&.append_console("[radare2] Breakpoint added: #{File.basename(file)}:#{line}\n"))
     end
 
     # Removes a breakpoint from this session's radare2 instance
     def remove_breakpoint(file : String, line : Int32) : Void
-      clean_file = file.gsub('\\', '/')
-      found_id = -1
-      @driver.breakpoints.each do |id, bp|
-        if bp.file == clean_file && bp.line == line
-          found_id = id
-          break
-        end
-      end
-
-      if found_id > 0
-        @driver.remove_breakpoint(found_id)
+      if @driver.remove_breakpoint(file, line)
+        @tab.try(&.update_breakpoints(@driver.breakpoints.values))
         @tab.try(&.append_console("[radare2] Breakpoint removed: #{File.basename(file)}:#{line}\n"))
       end
     end
@@ -162,40 +204,134 @@ module Godot
     # Highlights the source file and line in Godot's Script Editor
     private def jump_to_source_frame(frame : Debugger::StackFrame) : Void
       return if frame.file.empty? || frame.line <= 0
+      return if Godot::EditorInterface.singleton_ptr.null?
 
-      res_path = frame.file
-      if !res_path.starts_with?("res://") && !Godot::ProjectSettings.singleton_ptr.null?
-        ps = Godot::ProjectSettings.new(Godot::ProjectSettings.singleton_ptr)
-        localized = ps.call_str("localize_path", frame.file)
-        res_path = localized unless localized.empty?
+      norm_frame_file = frame.file.gsub('\\', '/')
+      # Uppercase Windows drive letter ("c:/..." -> "C:/...") so Godot's case-sensitive localize_path matches
+      if norm_frame_file.size >= 2 && norm_frame_file[1] == ':'
+        norm_frame_file = norm_frame_file[0].upcase.to_s + norm_frame_file[1..]
       end
 
-      if !Godot::EditorInterface.singleton_ptr.null?
-        ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
-        res = Godot.load(res_path, "Script")
-        if res && !res.pointer.null?
-          target_line = (frame.line > 0 ? frame.line - 1 : 0).to_i64
-          ed_iface.edit_script(Godot::Script.new(res.pointer), target_line, 0_i64, true)
+      res_path = norm_frame_file
+      ps = !Godot::ProjectSettings.singleton_ptr.null? ? Godot::ProjectSettings.new(Godot::ProjectSettings.singleton_ptr) : nil
+      if !res_path.starts_with?("res://") && ps
+        localized = (ps.call_str("localize_path", norm_frame_file) rescue "")
+        res_path = localized if localized.starts_with?("res://")
+      end
+
+      ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
+      ed_iface.call("set_main_screen_editor", "Script") rescue nil
+
+      # Prefer reusing an already-open Script instance from ScriptEditor so duplicate/unsaved tabs are never created
+      existing_script : Godot::Script? = nil
+      if script_ed = (ed_iface.get_script_editor rescue nil)
+        if !script_ed.pointer.null?
+          open_scripts = script_ed.call("get_open_scripts") rescue nil
+          if open_scripts.is_a?(Array(Godot::Variant))
+            target_down = norm_frame_file.downcase
+            res_down = res_path.downcase
+            base_down = File.basename(norm_frame_file).downcase
+            open_scripts.each do |sv|
+              if sobj = (sv.as_object rescue nil)
+                next if sobj.pointer.null?
+                sp = (sobj.call_str("get_path") rescue "")
+                next if sp.empty?
+                glob_sp = ps ? ((ps.call_str("globalize_path", sp) rescue sp).gsub('\\', '/')) : sp
+                if sp.downcase == res_down || glob_sp.downcase == target_down || File.basename(sp).downcase == base_down
+                  existing_script = Godot::Script.new(sobj.pointer)
+                  break
+                end
+              end
+            end
+          end
         end
+      end
+
+      target_script = existing_script
+      if target_script.nil? && res_path.starts_with?("res://")
+        if loaded = (Godot.load(res_path, "Script") rescue nil)
+          target_script = Godot::Script.new(loaded.pointer) unless loaded.pointer.null?
+        end
+      end
+
+      if scr = target_script
+        target_line = (frame.line > 0 ? frame.line - 1 : 0).to_i64
+        ed_iface.edit_script(scr, target_line, 0_i64, true)
       end
     rescue
     end
 
-    # Updates the decompiler and disassembly tabs for the selected stack frame
-    private def update_frame_decompilation(frame : Debugger::StackFrame) : Void
-      return unless decompiler = @driver.decompiler
+    # Updates source context, pdc decompilation, pdf disassembly, and stack memory preview for `frame`
+    private def update_frame_views(frame : Debugger::StackFrame) : Void
+      if !frame.file.empty? && frame.line > 0
+        src_ctx = @driver.source_context(frame.file, frame.line, radius: 7)
+        @tab.try(&.update_source_context(src_ctx)) unless src_ctx.empty?
+      end
 
-      addr = if frame.address.starts_with?("0x") || frame.address.starts_with?("0X")
-               frame.address[2..].to_u64?(16) || 0_u64
-             else
-               frame.address.to_u64? || 0_u64
-             end
+      if decompiler = @driver.decompiler
+        addr = if frame.address.starts_with?("0x") || frame.address.starts_with?("0X")
+                 frame.address[2..].to_u64?(16) || 0_u64
+               else
+                 frame.address.to_u64? || 0_u64
+               end
 
-      if addr > 0
-        decomp = decompiler.decompile_at(addr)
-        disasm = decompiler.disassemble_function(addr)
-        @tab.try(&.update_decompiled_code(decomp))
-        @tab.try(&.update_disassembly(disasm))
+        if addr > 0_u64
+          decomp = decompiler.decompile_at(addr)
+          disasm = decompiler.disassemble_function(addr)
+          @tab.try(&.update_decompiled_code(decomp))
+          @tab.try(&.update_disassembly(disasm))
+        end
+      end
+
+      mem_dump = @driver.read_memory_hex("rsp", 128)
+      @tab.try(&.update_memory_hex(mem_dump, "rsp")) unless mem_dump.empty?
+    rescue
+    end
+
+    # Reveals Godot's bottom "Debugger" panel and activates this session's "Crystal radare2" tab
+    def reveal_debugger_tab : Void
+      t = @tab
+      return unless t && !t.pointer.null? && t.alive?
+
+      # Select "Crystal radare2" on the enclosing EditorDebuggerSession TabContainer
+      p = t.get_parent rescue nil
+      if p && !p.pointer.null? && (Godot::Bridge.object_is_class(p.pointer, "TabContainer") rescue false)
+        tc = Godot::Control.new(p.pointer)
+        count = (tc.call_i64("get_tab_count") rescue 0_i64).to_i32
+        0.upto(count - 1) do |i|
+          title = tc.call_str("get_tab_title", i.to_i64) rescue ""
+          if title.includes?("Crystal radare2")
+            tc.call("set_current_tab", i.to_i64) rescue nil
+            break
+          end
+        end
+      end
+
+      # Walk up to the enclosing Godot 4.8 `EditorDock` (or direct child of `EditorBottomPanel`) and reveal it
+      dock_node : Godot::Control? = nil
+      curr : Godot::Node? = t
+      14.times do
+        break unless c_node = curr
+        cls = c_node.get_class rescue ""
+        if cls == "EditorDock" || (Godot::Bridge.object_is_class(c_node.pointer, "EditorDock") rescue false)
+          dock_node = Godot::Control.new(c_node.pointer)
+          break
+        end
+        parent = c_node.get_parent rescue nil
+        break unless parent && !parent.pointer.null?
+        curr = parent
+      end
+
+      if dk = dock_node
+        cur_min = dk.custom_minimum_size rescue Vector2.new(0.0_f32, 0.0_f32)
+        if cur_min.y < 320.0_f32
+          dk.custom_minimum_size = Vector2.new(cur_min.x, 340.0_f32) rescue nil
+        end
+        if dk.has_method("make_visible")
+          dk.call("make_visible") rescue nil
+        else
+          Godot::CrystalIntegrationPlugin.reveal_bottom_panel_control(dk)
+        end
       end
     rescue
     end
@@ -203,8 +339,11 @@ module Godot
     private def setup_driver_callbacks : Void
       @driver.on_stop = ->(info : Debugger::StopInfo) {
         @driver.state = Debugger::DriverState::Paused
+        reveal_debugger_tab
         status_label = @driver.lockstep_paused_externally ? "Paused (Peer Break)" : "Paused (#{info.reason})"
         @tab.try(&.update_status(status_label, true, is_paused: true))
+        @tab.try(&.update_breakpoints(@driver.breakpoints.values))
+        @tab.try(&.update_watches(@driver.tracer.watches.values))
         @tab.try(&.append_console("[radare2] #{info.description}\n"))
 
         if rep = info.crash_report
@@ -218,25 +357,32 @@ module Godot
 
         if frame = info.frame
           jump_to_source_frame(frame)
-          update_frame_decompilation(frame)
+          update_frame_views(frame)
           @tab.try(&.update_stack_frames([frame]))
         end
 
-        # Update CPU registers on UI
         if client = @driver.client
-          regs = client.debug.registers
-          @tab.try(&.update_registers(regs.values))
+          regs = client.debug.registers rescue nil
+          @tab.try(&.update_registers(regs.values)) if regs
         end
 
-        # Request full backtrace
         @driver.request_backtrace
 
-        # Notify multiplayer peers only if this was an origin break (not an echo of an external lockstep pause)
         if @lockstep_enabled && !@driver.lockstep_paused_externally
           if cb = @on_lockstep_signal
             cb.call(@session_id, true)
           end
         end
+      }
+
+      @driver.on_variables = ->(vars : Array(Debugger::VariableInfo)) {
+        @tab.try(&.update_variables(vars))
+      }
+
+      @driver.on_trace_event = ->(ev : Debugger::VariableTraceEvent) {
+        @tab.try(&.append_trace_event(ev))
+        @tab.try(&.update_watches(@driver.tracer.watches.values))
+        @tab.try(&.append_console("#{ev.summary}\n"))
       }
 
       @driver.on_backtrace = ->(frames : Array(Debugger::StackFrame)) {

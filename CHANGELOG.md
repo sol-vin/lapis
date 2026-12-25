@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+#### Native `radare2` Debugger Attach, PDB/DWARF `SymbolEngine`, Live `VariableTracer` & Windowed Editor UI Verification (`v0.7.26`)
+- **Thread-Safe `NativePipeTransport`, Desktop `Crystal::Debug::All` & Multi-Threaded Stop Sync (`src/libgodot/debugger/native_pipe_transport.cr`, `src/libgodot/debugger/radare_driver.cr`, `src/compiler/lapis_compiler_lib.cr`)**:
+  - Added `NativePipeTransport` over raw blocking Win32/POSIX pipes with `::Thread::Mutex` and `ExecutionContext`-free `@dc_wakeups` polling in `RadareDriver`, auto-continuing past transient Windows `ntdll!DbgBreakPoint` attach breaks and synchronizing stopped thread registers via `dij` -> `dp=<tid>` + `.dr*`.
+  - Enabled `Crystal::Debug::All` (`LineNumbers | Variables`) on native desktop debug targets in `LapisEmbeddedCompiler` while preserving `Crystal::Debug::Default` on WebAssembly/Android and `Crystal::Debug::None` on release builds.
+- **Dynamic `DbgHelp` PDB / DWARF `SymbolEngine` & Hardware Watchpoint `VariableTracer` (`src/libgodot/debugger/pdb_symbol_engine.cr`, `src/libgodot/debugger/variable_tracer.cr`)**:
+  - Added runtime-loaded `DbgHelp` PDB and DWARF source-line relocation (`select_post_prologue_entry`), typed local/parameter decoding, `self.@ivar` heap dereferencing, Godot `ObjectDB` `ObjectID` liveness tagging, hardware watchpoints (`dbw 0x<addr> w|rw|r`), and non-stopping line tracepoints.
+- **Pre-`_ready` Handshake, Godot 4.8 `EditorDock` Session UI & Live Windowed UI Testing (`src/libgodot/debugger/agent.cr`, `src/editor/debugger/`, `src/libgodot/editor/action_driver.cr`, `spec/radare_live_debugger_spec.cr`, `spec/editor_window_debugger_ui_spec.cr`)**:
+  - Added zero-race `.godot/crystal_debugger_ready_<pid>.json` pre-`_ready` attachment, decoupled child window embedding during native `radare2` debugging, upgraded the 7-sub-tab `CrystalRadareSessionTab` UI, fixed `src/lapis.cr` `LAPIS_CORE_LOADED` include-guard ordering, and added automated live `radare2` and visible Windowed Godot Editor UI test suites.
+
 #### Crystal `1.23-dev` Upstream Sync (`cc6bf35dc`), Cross-Module `@[AlwaysInline]`, Wasm32 `AttributeRef` ABI & RFC 0014 `select` Timers (`v0.7.25`)
 - **Upstream `crystal-lang/crystal` Sync (`b2a582595` → `cc6bf35dc`) & Embedded Stdlib VFS (`rsrc/compiler/stdlib_vfs.zip`, `src/compiler/lapis_compiler_lib.cr`)**:
   - Synchronized `sol-vin/crystal` (`wasm32-emscripten`) and Lapis's embedded `stdlib_vfs.zip` with 28 upstream Crystal `1.23-dev` commits, including `Crystal::ABI::ArgType` `LibLLVM::AttributeRef` attributes (preserving Clang-aligned Wasm32 `sret`/`byval` and single-scalar aggregate unwrapping), RFC 0014 `Channel.select` timeout unification (`EventLoop::Emscripten#timeout`), cross-module `@[AlwaysInline]` inlining, `io_uring`/polling timer lifetime fixes, and parser/lexer AST location fixes.

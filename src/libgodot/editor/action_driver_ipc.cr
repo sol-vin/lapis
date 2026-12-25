@@ -86,6 +86,7 @@ module Lapis
             client.puts(response)
             client.flush
           end
+        rescue IO::Error
         ensure
           client.close rescue nil
         end
@@ -209,6 +210,66 @@ module Lapis
             "screenshot_path" => manifest[:screenshot_path],
             "element_count"   => manifest[:count],
           }.to_json
+        when "set_breakpoint"
+          path = data["path"]?.try(&.as_s?) || ""
+          line = data["line"]?.try(&.as_i?) || 1
+          enabled = data["enabled"]?.try(&.as_bool?)
+          en = enabled.nil? ? true : enabled
+          ok = @driver.set_script_breakpoint(path, line, en)
+          {"status" => ok ? "ok" : "error", "path" => path, "line" => line, "enabled" => en}.to_json
+        when "clear_breakpoints"
+          @driver.clear_script_breakpoints
+          {"status" => "ok", "message" => "Cleared all breakpoints"}.to_json
+        when "play_main_scene"
+          ok = @driver.play_main_scene
+          {"status" => ok ? "ok" : "error", "playing" => ok}.to_json
+        when "play_current_scene"
+          ok = @driver.play_current_scene
+          {"status" => ok ? "ok" : "error", "playing" => ok}.to_json
+        when "play_custom_scene"
+          path = data["path"]?.try(&.as_s?) || ""
+          ok = @driver.play_custom_scene(path)
+          {"status" => ok ? "ok" : "error", "path" => path}.to_json
+        when "stop_scene"
+          ok = @driver.stop_playing_scene
+          {"status" => ok ? "ok" : "error"}.to_json
+        when "is_playing"
+          {"status" => "ok", "playing" => @driver.is_playing_scene?}.to_json
+        when "open_debugger_dock"
+          sess = data["session"]?.try(&.as_i?) || 0
+          ok = @driver.open_debugger_dock(sess)
+          {"status" => "ok", "opened" => ok}.to_json
+        when "select_debugger_subtab"
+          tab = data["tab"]?.try(&.as_s?) || "Variables"
+          sess = data["session"]?.try(&.as_i?) || 0
+          ok = @driver.select_debugger_subtab(tab, sess)
+          {"status" => ok ? "ok" : "error", "tab" => tab}.to_json
+        when "debugger_click"
+          btn = data["button"]?.try(&.as_s?) || ""
+          sess = data["session"]?.try(&.as_i?) || 0
+          ok = @driver.click_debugger_button(btn, sess)
+          {"status" => ok ? "ok" : "error", "button" => btn}.to_json
+        when "debugger_watch_var"
+          var_name = data["variable"]?.try(&.as_s?) || ""
+          mode = data["mode"]?.try(&.as_s?) || "write"
+          sess = data["session"]?.try(&.as_i?) || 0
+          ok = @driver.trace_variable_via_ui(var_name, mode, sess)
+          {"status" => ok ? "ok" : "error", "variable" => var_name, "mode" => mode}.to_json
+        when "debugger_add_tracepoint"
+          loc = data["location"]?.try(&.as_s?) || ""
+          vars = data["variables"]?.try(&.as_s?) || "self"
+          sess = data["session"]?.try(&.as_i?) || 0
+          ok = @driver.add_line_tracepoint_via_ui(loc, vars, sess)
+          {"status" => ok ? "ok" : "error", "location" => loc, "variables" => vars}.to_json
+        when "debugger_snapshot"
+          sess = data["session"]?.try(&.as_i?) || 0
+          snap = @driver.get_debugger_ui_snapshot(sess)
+          snap["status"] = ::JSON::Any.new("ok")
+          snap.to_json
+        when "quit_editor"
+          code = data["exit_code"]?.try(&.as_i?) || 0
+          @driver.quit_editor(code)
+          {"status" => "ok", "quitting" => true}.to_json
         else
           {"status" => "error", "message" => "Unknown action '#{action}'"}.to_json
         end

@@ -1,4 +1,5 @@
-{% unless @top_level.has_constant?(:Godot) %}
+{% unless @top_level.has_constant?(:LAPIS_CORE_LOADED) %}
+LAPIS_CORE_LOADED = true
 require "./libgodot/platform"
 {% unless flag?(:wasm) || flag?(:web) %}
   require "file_utils"

@@ -87,6 +87,21 @@ module Lapis
       @@instance = self
     end
 
+    def self.instance : CrystalIntegrationPlugin?
+      @@instance
+    end
+
+    def self.reveal_bottom_panel_control(item : Godot::Control) : Bool
+      if (inst = @@instance) && !inst.pointer.null? && inst.alive?
+        inst.make_bottom_panel_item_visible(item)
+        true
+      else
+        false
+      end
+    rescue
+      false
+    end
+
     def self.has_editor_interface? : Bool
       return false if Godot::Engine.singleton_ptr.null?
       engine = Godot::Engine.new(Godot::Engine.singleton_ptr)
