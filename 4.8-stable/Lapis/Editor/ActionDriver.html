@@ -152,6 +152,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#add_line_tracepoint_via_ui%28file_and_line%3AString%2Cvars_csv%3AString%2Csession_index%3AInt32%3D0%29%3ABool-instance-method" class="signature"><strong>#add_line_tracepoint_via_ui</strong>(file_and_line : String, vars_csv : String, session_index : Int32 = <span class="n">0</span>) : Bool</a>
+        
+          <div class="summary"><p>Drives the Variable Trace sub-tab UI to arm a non-stopping line tracepoint</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#base_control%3AGodot%3A%3AControl%7CNil-instance-method" class="signature"><strong>#base_control</strong> : Godot::Control | Nil</a>
         
       </li>
@@ -160,6 +167,13 @@
         <a href="#capture_ai_manifest%28output_dir%3AString%3D%22reports/ai_vision%22%29%3ANamedTuple%28manifest_path%3AString%2Cscreenshot_path%3AString%2Ccount%3AInt32%29-instance-method" class="signature"><strong>#capture_ai_manifest</strong>(output_dir : String = <span class="s">&quot;reports/ai_vision&quot;</span>) : NamedTuple(manifest_path: String, screenshot_path: String, count: Int32)</a>
         
           <div class="summary"><p>Discovers all visible interactive controls, saves crops, full screenshot, and a JSON manifest</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clear_script_breakpoints%3AVoid-instance-method" class="signature"><strong>#clear_script_breakpoints</strong> : Void</a>
+        
+          <div class="summary"><p>Clears all gutter breakpoints in the active CodeEdit and CrystalDebuggerPlugin</p></div>
         
       </li>
     
@@ -174,6 +188,13 @@
         <a href="#click_crystal_build_button%3ABool-instance-method" class="signature"><strong>#click_crystal_build_button</strong> : Bool</a>
         
           <div class="summary"><p>Clicks the &quot;Build Crystal&quot; toolbar button</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#click_debugger_button%28button_name%3AString%2Csession_index%3AInt32%3D0%29%3ABool-instance-method" class="signature"><strong>#click_debugger_button</strong>(button_name : String, session_index : Int32 = <span class="n">0</span>) : Bool</a>
+        
+          <div class="summary"><p>Clicks a named button inside <code><a href="../../Godot/CrystalRadareSessionTab.html">CrystalRadareSessionTab</a></code> (e.g.</p></div>
         
       </li>
     
@@ -262,6 +283,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#find_radare_session_tab%28session_index%3AInt32%3D0%29%3AGodot%3A%3ACrystalRadareSessionTab%7CNil-instance-method" class="signature"><strong>#find_radare_session_tab</strong>(session_index : Int32 = <span class="n">0</span>) : Godot::CrystalRadareSessionTab | Nil</a>
+        
+          <div class="summary"><p>Locates the embedded CrystalRadareSessionTab for <code>session_index</code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#find_tree%28name_or_class%3AString%3D%22Tree%22%2Croot%3AGodot%3A%3ANode%7CNil%3Dnil%29%3AGodot%3A%3ATree%7CNil-instance-method" class="signature"><strong>#find_tree</strong>(name_or_class : String = <span class="s">&quot;Tree&quot;</span>, root : Godot::Node | Nil = <span class="n">nil</span>) : Godot::Tree | Nil</a>
         
           <div class="summary"><p>Finds a Tree control by name or class</p></div>
@@ -279,6 +307,13 @@
         <a href="#get_current_script_path%3AString%7CNil-instance-method" class="signature"><strong>#get_current_script_path</strong> : String | Nil</a>
         
           <div class="summary"><p>Returns the resource path of the currently active script in ScriptEditor, or nil</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#get_debugger_ui_snapshot%28session_index%3AInt32%3D0%29%3AHash%28String%2C%3A%3AJSON%3A%3AAny%29-instance-method" class="signature"><strong>#get_debugger_ui_snapshot</strong>(session_index : Int32 = <span class="n">0</span>) : Hash(String, ::JSON::Any)</a>
+        
+          <div class="summary"><p>Captures a structured JSON-ready snapshot of all live controls in <code><a href="../../Godot/CrystalRadareSessionTab.html">CrystalRadareSessionTab</a></code></p></div>
         
       </li>
     
@@ -311,6 +346,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#is_playing_scene%3F%3ABool-instance-method" class="signature"><strong>#is_playing_scene?</strong> : Bool</a>
+        
+          <div class="summary"><p>Returns true if the Editor currently has a running child scene instance</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#log_action%28msg%3AString%29%3AVoid-instance-method" class="signature"><strong>#log_action</strong>(msg : String) : Void</a>
         
       </li>
@@ -319,6 +361,13 @@
         <a href="#open_crystal_main_screen%3ABool-instance-method" class="signature"><strong>#open_crystal_main_screen</strong> : Bool</a>
         
           <div class="summary"><p>Switches the active main screen tab to Crystal</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#open_debugger_dock%28session_index%3AInt32%3D0%29%3ABool-instance-method" class="signature"><strong>#open_debugger_dock</strong>(session_index : Int32 = <span class="n">0</span>) : Bool</a>
+        
+          <div class="summary"><p>Opens Godot's bottom &quot;Debugger&quot; panel and switches its outer session TabContainer to &quot;Crystal radare2&quot;</p></div>
         
       </li>
     
@@ -333,6 +382,41 @@
         <a href="#open_script%28path%3AString%2Cline%3AInt32%3D1%2Ccol%3AInt32%3D0%29%3ABool-instance-method" class="signature"><strong>#open_script</strong>(path : String, line : Int32 = <span class="n">1</span>, col : Int32 = <span class="n">0</span>) : Bool</a>
         
           <div class="summary"><p>Opens a script in the editor's ScriptEditor and jumps to the line/column</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#play_current_scene%3ABool-instance-method" class="signature"><strong>#play_current_scene</strong> : Bool</a>
+        
+          <div class="summary"><p>Starts running the currently edited scene from the Editor (F6)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#play_custom_scene%28res_path%3AString%29%3ABool-instance-method" class="signature"><strong>#play_custom_scene</strong>(res_path : String) : Bool</a>
+        
+          <div class="summary"><p>Starts running a custom scene resource path from the Editor</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#play_main_scene%3ABool-instance-method" class="signature"><strong>#play_main_scene</strong> : Bool</a>
+        
+          <div class="summary"><p>Starts running the project's main scene from the Editor (F5)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#quit_editor%28exit_code%3AInt32%3D0%29%3AVoid-instance-method" class="signature"><strong>#quit_editor</strong>(exit_code : Int32 = <span class="n">0</span>) : Void</a>
+        
+          <div class="summary"><p>Cleanly stops any running child game, detaches debugger sessions, and exits the Godot Editor</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#read_tree_rows%28tree%3AGodot%3A%3ATree%29%3AArray%28Array%28String%29%29-instance-method" class="signature"><strong>#read_tree_rows</strong>(tree : Godot::Tree) : Array(Array(String))</a>
+        
+          <div class="summary"><p>Extracts all rows and columns from a Godot::Tree (recursively traversing nested child items)</p></div>
         
       </li>
     
@@ -358,6 +442,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#select_debugger_subtab%28tab_title%3AString%2Csession_index%3AInt32%3D0%29%3ABool-instance-method" class="signature"><strong>#select_debugger_subtab</strong>(tab_title : String, session_index : Int32 = <span class="n">0</span>) : Bool</a>
+        
+          <div class="summary"><p>Switches the inner <code>DebuggerSubTabs</code> TabContainer inside <code><a href="../../Godot/CrystalRadareSessionTab.html">CrystalRadareSessionTab</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#select_node_in_scene%28node_name_or_path%3AString%29%3AVoid-instance-method" class="signature"><strong>#select_node_in_scene</strong>(node_name_or_path : String) : Void</a>
         
           <div class="summary"><p>Selects an edited scene node by name or path</p></div>
@@ -372,6 +463,20 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#set_script_breakpoint%28path%3AString%2Cline%3AInt32%2Cenabled%3ABool%3Dtrue%29%3ABool-instance-method" class="signature"><strong>#set_script_breakpoint</strong>(path : String, line : Int32, enabled : Bool = <span class="n">true</span>) : Bool</a>
+        
+          <div class="summary"><p>Opens <code>path</code> in ScriptEditor and toggles a 1-based gutter breakpoint in CodeEdit + CrystalDebuggerPlugin</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#stop_playing_scene%3ABool-instance-method" class="signature"><strong>#stop_playing_scene</strong> : Bool</a>
+        
+          <div class="summary"><p>Stops the currently playing game instance from the Editor (F8)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#switch_to_main_screen%28screen_name%3AString%29%3AVoid-instance-method" class="signature"><strong>#switch_to_main_screen</strong>(screen_name : String) : Void</a>
         
           <div class="summary"><p>Switches the Godot Editor Main Screen tab (e.g.</p></div>
@@ -382,6 +487,13 @@
         <a href="#take_screenshot%28output_path%3AString%3D%22reports/screenshots/editor.png%22%29%3AString%7CNil-instance-method" class="signature"><strong>#take_screenshot</strong>(output_path : String = <span class="s">&quot;reports/screenshots/editor.png&quot;</span>) : String | Nil</a>
         
           <div class="summary"><p>Captures full editor viewport screenshot and saves to file</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trace_variable_via_ui%28var_name%3AString%2Cmode%3AString%3D%22write%22%2Csession_index%3AInt32%3D0%29%3ABool-instance-method" class="signature"><strong>#trace_variable_via_ui</strong>(var_name : String, mode : String = <span class="s">&quot;write&quot;</span>, session_index : Int32 = <span class="n">0</span>) : Bool</a>
+        
+          <div class="summary"><p>Drives the Variables sub-tab UI to arm a hardware watchpoint or watched expression</p></div>
         
       </li>
     
@@ -510,6 +622,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="add_line_tracepoint_via_ui(file_and_line:String,vars_csv:String,session_index:Int32=0):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>add_line_tracepoint_via_ui</strong>(file_and_line : <a href="../../String.html">String</a>, vars_csv : <a href="../../String.html">String</a>, session_index : Int32 = <span class="n">0</span>) : Bool
+
+        <a class="method-permalink" href="#add_line_tracepoint_via_ui%28file_and_line%3AString%2Cvars_csv%3AString%2Csession_index%3AInt32%3D0%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Drives the Variable Trace sub-tab UI to arm a non-stopping line tracepoint</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="base_control:Godot::Control|Nil-instance-method">
       <div class="signature">
         
@@ -535,6 +666,25 @@
         <div class="doc">
           
           <p>Discovers all visible interactive controls, saves crops, full screenshot, and a JSON manifest</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clear_script_breakpoints:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>clear_script_breakpoints</strong> : Void
+
+        <a class="method-permalink" href="#clear_script_breakpoints%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Clears all gutter breakpoints in the active CodeEdit and CrystalDebuggerPlugin</p>
         </div>
       
       <br/>
@@ -573,6 +723,25 @@
         <div class="doc">
           
           <p>Clicks the &quot;Build Crystal&quot; toolbar button</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="click_debugger_button(button_name:String,session_index:Int32=0):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>click_debugger_button</strong>(button_name : <a href="../../String.html">String</a>, session_index : Int32 = <span class="n">0</span>) : Bool
+
+        <a class="method-permalink" href="#click_debugger_button%28button_name%3AString%2Csession_index%3AInt32%3D0%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Clicks a named button inside <code><a href="../../Godot/CrystalRadareSessionTab.html">CrystalRadareSessionTab</a></code> (e.g. &quot;ContinueButton&quot;, &quot;StepOverButton&quot;)</p>
         </div>
       
       <br/>
@@ -809,6 +978,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="find_radare_session_tab(session_index:Int32=0):Godot::CrystalRadareSessionTab|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>find_radare_session_tab</strong>(session_index : Int32 = <span class="n">0</span>) : <a href="../../Godot/CrystalRadareSessionTab.html">Godot::CrystalRadareSessionTab</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_radare_session_tab%28session_index%3AInt32%3D0%29%3AGodot%3A%3ACrystalRadareSessionTab%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Locates the embedded CrystalRadareSessionTab for <code>session_index</code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="find_tree(name_or_class:String=&quot;Tree&quot;,root:Godot::Node|Nil=nil):Godot::Tree|Nil-instance-method">
       <div class="signature">
         
@@ -858,6 +1046,25 @@
         <div class="doc">
           
           <p>Returns the resource path of the currently active script in ScriptEditor, or nil</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="get_debugger_ui_snapshot(session_index:Int32=0):Hash(String,::JSON::Any)-instance-method">
+      <div class="signature">
+        
+        def <strong>get_debugger_ui_snapshot</strong>(session_index : Int32 = <span class="n">0</span>) : <a href="../../Hash.html">Hash</a>(<a href="../../String.html">String</a>, ::JSON::Any)
+
+        <a class="method-permalink" href="#get_debugger_ui_snapshot%28session_index%3AInt32%3D0%29%3AHash%28String%2C%3A%3AJSON%3A%3AAny%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Captures a structured JSON-ready snapshot of all live controls in <code><a href="../../Godot/CrystalRadareSessionTab.html">CrystalRadareSessionTab</a></code></p>
         </div>
       
       <br/>
@@ -942,6 +1149,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="is_playing_scene?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>is_playing_scene?</strong> : Bool
+
+        <a class="method-permalink" href="#is_playing_scene%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if the Editor currently has a running child scene instance</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="log_action(msg:String):Void-instance-method">
       <div class="signature">
         
@@ -967,6 +1193,25 @@
         <div class="doc">
           
           <p>Switches the active main screen tab to Crystal</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="open_debugger_dock(session_index:Int32=0):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>open_debugger_dock</strong>(session_index : Int32 = <span class="n">0</span>) : Bool
+
+        <a class="method-permalink" href="#open_debugger_dock%28session_index%3AInt32%3D0%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Opens Godot's bottom &quot;Debugger&quot; panel and switches its outer session TabContainer to &quot;Crystal radare2&quot;</p>
         </div>
       
       <br/>
@@ -1005,6 +1250,101 @@
         <div class="doc">
           
           <p>Opens a script in the editor's ScriptEditor and jumps to the line/column</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="play_current_scene:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>play_current_scene</strong> : Bool
+
+        <a class="method-permalink" href="#play_current_scene%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Starts running the currently edited scene from the Editor (F6)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="play_custom_scene(res_path:String):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>play_custom_scene</strong>(res_path : <a href="../../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#play_custom_scene%28res_path%3AString%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Starts running a custom scene resource path from the Editor</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="play_main_scene:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>play_main_scene</strong> : Bool
+
+        <a class="method-permalink" href="#play_main_scene%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Starts running the project's main scene from the Editor (F5)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="quit_editor(exit_code:Int32=0):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>quit_editor</strong>(exit_code : Int32 = <span class="n">0</span>) : Void
+
+        <a class="method-permalink" href="#quit_editor%28exit_code%3AInt32%3D0%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Cleanly stops any running child game, detaches debugger sessions, and exits the Godot Editor</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="read_tree_rows(tree:Godot::Tree):Array(Array(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>read_tree_rows</strong>(tree : <a href="../../Godot/Tree.html">Godot::Tree</a>) : <a href="../../Array.html">Array</a>(<a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>))
+
+        <a class="method-permalink" href="#read_tree_rows%28tree%3AGodot%3A%3ATree%29%3AArray%28Array%28String%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Extracts all rows and columns from a Godot::Tree (recursively traversing nested child items)</p>
         </div>
       
       <br/>
@@ -1070,6 +1410,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="select_debugger_subtab(tab_title:String,session_index:Int32=0):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>select_debugger_subtab</strong>(tab_title : <a href="../../String.html">String</a>, session_index : Int32 = <span class="n">0</span>) : Bool
+
+        <a class="method-permalink" href="#select_debugger_subtab%28tab_title%3AString%2Csession_index%3AInt32%3D0%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Switches the inner <code>DebuggerSubTabs</code> TabContainer inside <code><a href="../../Godot/CrystalRadareSessionTab.html">CrystalRadareSessionTab</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="select_node_in_scene(node_name_or_path:String):Void-instance-method">
       <div class="signature">
         
@@ -1108,6 +1467,44 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="set_script_breakpoint(path:String,line:Int32,enabled:Bool=true):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>set_script_breakpoint</strong>(path : <a href="../../String.html">String</a>, line : Int32, enabled : Bool = <span class="n">true</span>) : Bool
+
+        <a class="method-permalink" href="#set_script_breakpoint%28path%3AString%2Cline%3AInt32%2Cenabled%3ABool%3Dtrue%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Opens <code>path</code> in ScriptEditor and toggles a 1-based gutter breakpoint in CodeEdit + CrystalDebuggerPlugin</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="stop_playing_scene:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>stop_playing_scene</strong> : Bool
+
+        <a class="method-permalink" href="#stop_playing_scene%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Stops the currently playing game instance from the Editor (F8)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="switch_to_main_screen(screen_name:String):Void-instance-method">
       <div class="signature">
         
@@ -1138,6 +1535,25 @@
         <div class="doc">
           
           <p>Captures full editor viewport screenshot and saves to file</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trace_variable_via_ui(var_name:String,mode:String=&quot;write&quot;,session_index:Int32=0):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>trace_variable_via_ui</strong>(var_name : <a href="../../String.html">String</a>, mode : <a href="../../String.html">String</a> = <span class="s">&quot;write&quot;</span>, session_index : Int32 = <span class="n">0</span>) : Bool
+
+        <a class="method-permalink" href="#trace_variable_via_ui%28var_name%3AString%2Cmode%3AString%3D%22write%22%2Csession_index%3AInt32%3D0%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Drives the Variables sub-tab UI to arm a hardware watchpoint or watched expression</p>
         </div>
       
       <br/>

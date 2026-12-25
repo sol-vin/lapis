@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Debugger::VariableTracer - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Lapis::<wbr>Debugger::<wbr>VariableTracer
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/Debugger/VariableTracer.html">Lapis::Debugger::VariableTracer</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/debugger/variable_tracer.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#add_line_tracepoint%28client%3ACradare2%3A%3AClient%7CNil%2Csymbol_engine%3ASymbolEngine%2Cfile%3AString%2Cline%3AInt32%2Cvar_names%3AArray%28String%29%29%3AWatchedVariable%7CNil-instance-method" class="signature"><strong>#add_line_tracepoint</strong>(client : Cradare2::Client | Nil, symbol_engine : SymbolEngine, file : String, line : Int32, var_names : Array(String)) : WatchedVariable | Nil</a>
+        
+          <div class="summary"><p>Registers a non-stopping source-line tracepoint that samples <code>var_names</code> whenever <code>(file, line)</code> is executed.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clear_history%3ANil-instance-method" class="signature"><strong>#clear_history</strong> : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clear_watches%28client%3ACradare2%3A%3AClient%7CNil%3Dnil%29%3ANil-instance-method" class="signature"><strong>#clear_watches</strong>(client : Cradare2::Client | Nil = <span class="n">nil</span>) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#evaluate_on_stop%28client%3ACradare2%3A%3AClient%2Csymbol_engine%3ASymbolEngine%2Cpc%3AUInt64%2Cloc%3AResolvedLocation%7CNil%2Clive_vars%3AArray%28VariableInfo%29%7CNil%3Dnil%29%3ATuple%28Array%28VariableTraceEvent%29%2CBool%29-instance-method" class="signature"><strong>#evaluate_on_stop</strong>(client : Cradare2::Client, symbol_engine : SymbolEngine, pc : UInt64, loc : ResolvedLocation | Nil, live_vars : Array(VariableInfo) | Nil = <span class="n">nil</span>) : Tuple(Array(VariableTraceEvent), Bool)</a>
+        
+          <div class="summary"><p>Evaluates all active hardware watchpoints and watched expressions on a debugger stop/step, recording a <code><a href="../../Lapis/Debugger/VariableTraceEvent.html">VariableTraceEvent</a></code> whenever a watched variable's value changed (or read watchpoint triggered).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#history%3AArray%28VariableTraceEvent%29-instance-method" class="signature"><strong>#history</strong> : Array(VariableTraceEvent)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#record_tracepoint_hit%28watch%3AWatchedVariable%2Cclient%3ACradare2%3A%3AClient%2Csymbol_engine%3ASymbolEngine%2Cpc%3AUInt64%2Cloc%3AResolvedLocation%7CNil%29%3AArray%28VariableTraceEvent%29-instance-method" class="signature"><strong>#record_tracepoint_hit</strong>(watch : WatchedVariable, client : Cradare2::Client, symbol_engine : SymbolEngine, pc : UInt64, loc : ResolvedLocation | Nil) : Array(VariableTraceEvent)</a>
+        
+          <div class="summary"><p>Samples a non-stopping line tracepoint when hit during execution and returns generated trace events.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#remove_watch%28id%3AInt32%2Cclient%3ACradare2%3A%3AClient%7CNil%3Dnil%29%3ABool-instance-method" class="signature"><strong>#remove_watch</strong>(id : Int32, client : Cradare2::Client | Nil = <span class="n">nil</span>) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sync_to_client%28client%3ACradare2%3A%3AClient%2Csymbol_engine%3ASymbolEngine%29%3ANil-instance-method" class="signature"><strong>#sync_to_client</strong>(client : Cradare2::Client, symbol_engine : SymbolEngine) : Nil</a>
+        
+          <div class="summary"><p>Synchronizes any queued hardware watchpoints and line tracepoints after process attach.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tracepoint_at%28pc%3AUInt64%29%3AWatchedVariable%7CNil-instance-method" class="signature"><strong>#tracepoint_at</strong>(pc : UInt64) : WatchedVariable | Nil</a>
+        
+          <div class="summary"><p>Returns the active non-stopping tracepoint matching <code>pc</code>, if any.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#watch_variable%28client%3ACradare2%3A%3AClient%7CNil%2Csymbol_engine%3ASymbolEngine%2Cvar_name%3AString%2Cmode%3AWatchMode%3DWatchMode%3A%3AWrite%2Cexplicit_type%3AString%3D%22Int32%22%2Cexplicit_size%3AInt32%3D4%29%3AWatchedVariable%7CNil-instance-method" class="signature"><strong>#watch_variable</strong>(client : Cradare2::Client | Nil, symbol_engine : SymbolEngine, var_name : String, mode : WatchMode = <span class="t">WatchMode</span><span class="t">::</span><span class="t">Write</span>, explicit_type : String = <span class="s">&quot;Int32&quot;</span>, explicit_size : Int32 = <span class="n">4</span>) : WatchedVariable | Nil</a>
+        
+          <div class="summary"><p>Traces a local variable, <code>self.@ivar</code> instance field, or explicit <code>0x...</code> address.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#watches%3AHash%28Int32%2CWatchedVariable%29-instance-method" class="signature"><strong>#watches</strong> : Hash(Int32, WatchedVariable)</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="add_line_tracepoint(client:Cradare2::Client|Nil,symbol_engine:SymbolEngine,file:String,line:Int32,var_names:Array(String)):WatchedVariable|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>add_line_tracepoint</strong>(client : Cradare2::Client | <a href="../../Nil.html">Nil</a>, symbol_engine : <a href="../../Lapis/Debugger/SymbolEngine.html">SymbolEngine</a>, file : <a href="../../String.html">String</a>, line : Int32, var_names : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>)) : <a href="../../Lapis/Debugger/WatchedVariable.html">WatchedVariable</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#add_line_tracepoint%28client%3ACradare2%3A%3AClient%7CNil%2Csymbol_engine%3ASymbolEngine%2Cfile%3AString%2Cline%3AInt32%2Cvar_names%3AArray%28String%29%29%3AWatchedVariable%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Registers a non-stopping source-line tracepoint that samples <code>var_names</code> whenever <code>(file, line)</code> is executed.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clear_history:Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>clear_history</strong> : <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#clear_history%3ANil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clear_watches(client:Cradare2::Client|Nil=nil):Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>clear_watches</strong>(client : Cradare2::Client | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#clear_watches%28client%3ACradare2%3A%3AClient%7CNil%3Dnil%29%3ANil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="evaluate_on_stop(client:Cradare2::Client,symbol_engine:SymbolEngine,pc:UInt64,loc:ResolvedLocation|Nil,live_vars:Array(VariableInfo)|Nil=nil):Tuple(Array(VariableTraceEvent),Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>evaluate_on_stop</strong>(client : Cradare2::Client, symbol_engine : <a href="../../Lapis/Debugger/SymbolEngine.html">SymbolEngine</a>, pc : UInt64, loc : <a href="../../Lapis/Debugger/ResolvedLocation.html">ResolvedLocation</a> | <a href="../../Nil.html">Nil</a>, live_vars : <a href="../../Array.html">Array</a>(<a href="../../Lapis/Debugger/VariableInfo.html">VariableInfo</a>) | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../../Tuple.html">Tuple</a>(<a href="../../Array.html">Array</a>(<a href="../../Lapis/Debugger/VariableTraceEvent.html">VariableTraceEvent</a>), Bool)
+
+        <a class="method-permalink" href="#evaluate_on_stop%28client%3ACradare2%3A%3AClient%2Csymbol_engine%3ASymbolEngine%2Cpc%3AUInt64%2Cloc%3AResolvedLocation%7CNil%2Clive_vars%3AArray%28VariableInfo%29%7CNil%3Dnil%29%3ATuple%28Array%28VariableTraceEvent%29%2CBool%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Evaluates all active hardware watchpoints and watched expressions on a debugger stop/step,
+recording a <code><a href="../../Lapis/Debugger/VariableTraceEvent.html">VariableTraceEvent</a></code> whenever a watched variable's value changed (or read watchpoint triggered).</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="history:Array(VariableTraceEvent)-instance-method">
+      <div class="signature">
+        
+        def <strong>history</strong> : <a href="../../Array.html">Array</a>(<a href="../../Lapis/Debugger/VariableTraceEvent.html">VariableTraceEvent</a>)
+
+        <a class="method-permalink" href="#history%3AArray%28VariableTraceEvent%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="record_tracepoint_hit(watch:WatchedVariable,client:Cradare2::Client,symbol_engine:SymbolEngine,pc:UInt64,loc:ResolvedLocation|Nil):Array(VariableTraceEvent)-instance-method">
+      <div class="signature">
+        
+        def <strong>record_tracepoint_hit</strong>(watch : <a href="../../Lapis/Debugger/WatchedVariable.html">WatchedVariable</a>, client : Cradare2::Client, symbol_engine : <a href="../../Lapis/Debugger/SymbolEngine.html">SymbolEngine</a>, pc : UInt64, loc : <a href="../../Lapis/Debugger/ResolvedLocation.html">ResolvedLocation</a> | <a href="../../Nil.html">Nil</a>) : <a href="../../Array.html">Array</a>(<a href="../../Lapis/Debugger/VariableTraceEvent.html">VariableTraceEvent</a>)
+
+        <a class="method-permalink" href="#record_tracepoint_hit%28watch%3AWatchedVariable%2Cclient%3ACradare2%3A%3AClient%2Csymbol_engine%3ASymbolEngine%2Cpc%3AUInt64%2Cloc%3AResolvedLocation%7CNil%29%3AArray%28VariableTraceEvent%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Samples a non-stopping line tracepoint when hit during execution and returns generated trace events.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="remove_watch(id:Int32,client:Cradare2::Client|Nil=nil):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>remove_watch</strong>(id : Int32, client : Cradare2::Client | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>) : Bool
+
+        <a class="method-permalink" href="#remove_watch%28id%3AInt32%2Cclient%3ACradare2%3A%3AClient%7CNil%3Dnil%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sync_to_client(client:Cradare2::Client,symbol_engine:SymbolEngine):Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>sync_to_client</strong>(client : Cradare2::Client, symbol_engine : <a href="../../Lapis/Debugger/SymbolEngine.html">SymbolEngine</a>) : <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#sync_to_client%28client%3ACradare2%3A%3AClient%2Csymbol_engine%3ASymbolEngine%29%3ANil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Synchronizes any queued hardware watchpoints and line tracepoints after process attach.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tracepoint_at(pc:UInt64):WatchedVariable|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>tracepoint_at</strong>(pc : UInt64) : <a href="../../Lapis/Debugger/WatchedVariable.html">WatchedVariable</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#tracepoint_at%28pc%3AUInt64%29%3AWatchedVariable%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns the active non-stopping tracepoint matching <code>pc</code>, if any.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="watch_variable(client:Cradare2::Client|Nil,symbol_engine:SymbolEngine,var_name:String,mode:WatchMode=WatchMode::Write,explicit_type:String=&quot;Int32&quot;,explicit_size:Int32=4):WatchedVariable|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>watch_variable</strong>(client : Cradare2::Client | <a href="../../Nil.html">Nil</a>, symbol_engine : <a href="../../Lapis/Debugger/SymbolEngine.html">SymbolEngine</a>, var_name : <a href="../../String.html">String</a>, mode : <a href="../../Lapis/Debugger/WatchMode.html">WatchMode</a> = <span class="t">WatchMode</span><span class="t">::</span><span class="t">Write</span>, explicit_type : <a href="../../String.html">String</a> = <span class="s">&quot;Int32&quot;</span>, explicit_size : Int32 = <span class="n">4</span>) : <a href="../../Lapis/Debugger/WatchedVariable.html">WatchedVariable</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#watch_variable%28client%3ACradare2%3A%3AClient%7CNil%2Csymbol_engine%3ASymbolEngine%2Cvar_name%3AString%2Cmode%3AWatchMode%3DWatchMode%3A%3AWrite%2Cexplicit_type%3AString%3D%22Int32%22%2Cexplicit_size%3AInt32%3D4%29%3AWatchedVariable%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Traces a local variable, <code>self.@ivar</code> instance field, or explicit <code>0x...</code> address.
+For hardware watchpoint modes (<code>Write</code>, <code>ReadWrite</code>, <code>Read</code>), immediately arms <code>dbw</code> in radare2.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="watches:Hash(Int32,WatchedVariable)-instance-method">
+      <div class="signature">
+        
+        def <strong>watches</strong> : <a href="../../Hash.html">Hash</a>(Int32, <a href="../../Lapis/Debugger/WatchedVariable.html">WatchedVariable</a>)
+
+        <a class="method-permalink" href="#watches%3AHash%28Int32%2CWatchedVariable%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

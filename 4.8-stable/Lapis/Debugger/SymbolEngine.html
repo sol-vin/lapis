@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Debugger::SymbolEngine - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Lapis::<wbr>Debugger::<wbr>SymbolEngine
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/Debugger/SymbolEngine.html">Lapis::Debugger::SymbolEngine</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/debugger/pdb_symbol_engine.cr
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="IGNORED_MODULE_SUBSTRINGS">
+        <strong>IGNORED_MODULE_SUBSTRINGS</strong> = <code>[<span class="s">&quot;ntdll&quot;</span>, <span class="s">&quot;kernel32&quot;</span>, <span class="s">&quot;kernelbase&quot;</span>, <span class="s">&quot;ucrtbase&quot;</span>, <span class="s">&quot;msvcrt&quot;</span>, <span class="s">&quot;vcruntime&quot;</span>, <span class="s">&quot;msvcp&quot;</span>, <span class="s">&quot;user32&quot;</span>, <span class="s">&quot;gdi32&quot;</span>, <span class="s">&quot;ole32&quot;</span>, <span class="s">&quot;oleaut32&quot;</span>, <span class="s">&quot;combase&quot;</span>, <span class="s">&quot;shell32&quot;</span>, <span class="s">&quot;advapi32&quot;</span>, <span class="s">&quot;rpcrt4&quot;</span>, <span class="s">&quot;sechost&quot;</span>, <span class="s">&quot;ws2_32&quot;</span>, <span class="s">&quot;dbghelp&quot;</span>, <span class="s">&quot;imm32&quot;</span>, <span class="s">&quot;win32u&quot;</span>, <span class="s">&quot;bcrypt&quot;</span>, <span class="s">&quot;cryptbase&quot;</span>, <span class="s">&quot;opengl32&quot;</span>, <span class="s">&quot;vulkan&quot;</span>, <span class="s">&quot;d3d11&quot;</span>, <span class="s">&quot;d3d12&quot;</span>, <span class="s">&quot;dxgi&quot;</span>, <span class="s">&quot;nvoglv&quot;</span>, <span class="s">&quot;atio6axx&quot;</span>, <span class="s">&quot;igxelpicd&quot;</span>, <span class="s">&quot;gc.dll&quot;</span>, <span class="s">&quot;libgc&quot;</span>, <span class="s">&quot;iconv&quot;</span>, <span class="s">&quot;pcre2&quot;</span>, <span class="s">&quot;libcrypto&quot;</span>, <span class="s">&quot;libssl&quot;</span>, <span class="s">&quot;libffi&quot;</span>, <span class="s">&quot;yaml.dll&quot;</span>, <span class="s">&quot;libz&quot;</span>, <span class="s">&quot;lapis_compiler&quot;</span>]</code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#normalize_source_path%28path%3AString%29%3AString-class-method" class="signature"><strong>.normalize_source_path</strong>(path : String) : String</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#add_project_dir%28dir%3AString%29%3ANil-instance-method" class="signature"><strong>#add_project_dir</strong>(dir : String) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cleanup%3ANil-instance-method" class="signature"><strong>#cleanup</strong> : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_variable%28vars%3AArray%28VariableInfo%29%2Cquery%3AString%29%3AVariableInfo%7CNil-instance-method" class="signature"><strong>#find_variable</strong>(vars : Array(VariableInfo), query : String) : VariableInfo | Nil</a>
+        
+          <div class="summary"><p>Searches a hierarchical variable snapshot by variable name, <code>@ivar</code>, or <code>self.@ivar</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#inspect_variables%28client%3ACradare2%3A%3AClient%2Cpc%3AUInt64%3D0_u64%29%3AArray%28VariableInfo%29-instance-method" class="signature"><strong>#inspect_variables</strong>(client : Cradare2::Client, pc : UInt64 = <span class="n">0_u64</span>) : Array(VariableInfo)</a>
+        
+          <div class="summary"><p>Inspects all scoped parameters, local variables, and <code>self.@ivar</code> fields at the current execution point.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#read_typed_value_at%28client%3ACradare2%3A%3AClient%2Caddress%3AUInt64%2Ctype_name%3AString%2Cbyte_size%3AInt32%29%3AString-instance-method" class="signature"><strong>#read_typed_value_at</strong>(client : Cradare2::Client, address : UInt64, type_name : String, byte_size : Int32) : String</a>
+        
+          <div class="summary"><p>Reads and formats a typed value directly from target process memory at <code>address</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#refresh_modules%28client%3ACradare2%3A%3AClient%2Cextra_search_dirs%3AArray%28String%29%3D%5B%5DofString%29%3ANil-instance-method" class="signature"><strong>#refresh_modules</strong>(client : Cradare2::Client, extra_search_dirs : Array(String) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>) : Nil</a>
+        
+          <div class="summary"><p>Scans loaded modules in the debugged process and indexes their source line tables relocated to their exact live ASLR base addresses.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#resolve_address_to_location%28address%3AUInt64%2Cclient%3ACradare2%3A%3AClient%7CNil%3Dnil%29%3AResolvedLocation%7CNil-instance-method" class="signature"><strong>#resolve_address_to_location</strong>(address : UInt64, client : Cradare2::Client | Nil = <span class="n">nil</span>) : ResolvedLocation | Nil</a>
+        
+          <div class="summary"><p>Resolves a live instruction pointer to its original Crystal source file, 1-based line, and demangled function.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#resolve_line_to_address%28file%3AString%2Cline%3AInt32%2Cclient%3ACradare2%3A%3AClient%7CNil%3Dnil%29%3AResolvedLine%7CNil-instance-method" class="signature"><strong>#resolve_line_to_address</strong>(file : String, line : Int32, client : Cradare2::Client | Nil = <span class="n">nil</span>) : ResolvedLine | Nil</a>
+        
+          <div class="summary"><p>Resolves a source file and 1-based line number to a live target virtual memory address.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="normalize_source_path(path:String):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>normalize_source_path</strong>(path : <a href="../../String.html">String</a>) : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#normalize_source_path%28path%3AString%29%3AString-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="add_project_dir(dir:String):Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>add_project_dir</strong>(dir : <a href="../../String.html">String</a>) : <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#add_project_dir%28dir%3AString%29%3ANil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cleanup:Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>cleanup</strong> : <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#cleanup%3ANil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_variable(vars:Array(VariableInfo),query:String):VariableInfo|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>find_variable</strong>(vars : <a href="../../Array.html">Array</a>(<a href="../../Lapis/Debugger/VariableInfo.html">VariableInfo</a>), query : <a href="../../String.html">String</a>) : <a href="../../Lapis/Debugger/VariableInfo.html">VariableInfo</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#find_variable%28vars%3AArray%28VariableInfo%29%2Cquery%3AString%29%3AVariableInfo%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Searches a hierarchical variable snapshot by variable name, <code>@ivar</code>, or <code>self.@ivar</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="inspect_variables(client:Cradare2::Client,pc:UInt64=0_u64):Array(VariableInfo)-instance-method">
+      <div class="signature">
+        
+        def <strong>inspect_variables</strong>(client : Cradare2::Client, pc : UInt64 = <span class="n">0_u64</span>) : <a href="../../Array.html">Array</a>(<a href="../../Lapis/Debugger/VariableInfo.html">VariableInfo</a>)
+
+        <a class="method-permalink" href="#inspect_variables%28client%3ACradare2%3A%3AClient%2Cpc%3AUInt64%3D0_u64%29%3AArray%28VariableInfo%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Inspects all scoped parameters, local variables, and <code>self.@ivar</code> fields at the current execution point.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="read_typed_value_at(client:Cradare2::Client,address:UInt64,type_name:String,byte_size:Int32):String-instance-method">
+      <div class="signature">
+        
+        def <strong>read_typed_value_at</strong>(client : Cradare2::Client, address : UInt64, type_name : <a href="../../String.html">String</a>, byte_size : Int32) : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#read_typed_value_at%28client%3ACradare2%3A%3AClient%2Caddress%3AUInt64%2Ctype_name%3AString%2Cbyte_size%3AInt32%29%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Reads and formats a typed value directly from target process memory at <code>address</code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="refresh_modules(client:Cradare2::Client,extra_search_dirs:Array(String)=[]ofString):Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>refresh_modules</strong>(client : Cradare2::Client, extra_search_dirs : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>) : <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#refresh_modules%28client%3ACradare2%3A%3AClient%2Cextra_search_dirs%3AArray%28String%29%3D%5B%5DofString%29%3ANil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Scans loaded modules in the debugged process and indexes their source line tables
+relocated to their exact live ASLR base addresses.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="resolve_address_to_location(address:UInt64,client:Cradare2::Client|Nil=nil):ResolvedLocation|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>resolve_address_to_location</strong>(address : UInt64, client : Cradare2::Client | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../../Lapis/Debugger/ResolvedLocation.html">ResolvedLocation</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#resolve_address_to_location%28address%3AUInt64%2Cclient%3ACradare2%3A%3AClient%7CNil%3Dnil%29%3AResolvedLocation%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resolves a live instruction pointer to its original Crystal source file, 1-based line, and demangled function.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="resolve_line_to_address(file:String,line:Int32,client:Cradare2::Client|Nil=nil):ResolvedLine|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>resolve_line_to_address</strong>(file : <a href="../../String.html">String</a>, line : Int32, client : Cradare2::Client | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../../Lapis/Debugger/ResolvedLine.html">ResolvedLine</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#resolve_line_to_address%28file%3AString%2Cline%3AInt32%2Cclient%3ACradare2%3A%3AClient%7CNil%3Dnil%29%3AResolvedLine%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resolves a source file and 1-based line number to a live target virtual memory address.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

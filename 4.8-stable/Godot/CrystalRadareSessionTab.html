@@ -98,12 +98,12 @@
   </h2>
   
     
-      editor/debugger/debugger_session_tab.cr:15
+      editor/debugger/debugger_session_tab.cr:17
     
     <br/>
   
     
-      editor/debugger/debugger_session_tab.cr:22
+      editor/debugger/debugger_session_tab.cr:24
     
     <br/>
   
@@ -260,9 +260,21 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#append_trace_event%28ev%3ADebugger%3A%3AVariableTraceEvent%29%3AVoid-instance-method" class="signature"><strong>#append_trace_event</strong>(ev : Debugger::VariableTraceEvent) : Void</a>
+        
+          <div class="summary"><p>Appends a live variable mutation / tracepoint sample to the Variable Trace timeline</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#apply_dictionary_properties%21%28dict%3AGodot%3A%3ADictionary%29%3AVoid-instance-method" class="signature"><strong>#apply_dictionary_properties!</strong>(dict : Godot::Dictionary) : Void</a>
         
           <div class="summary"><p>Populates <code>@[<a href="../Export.html">Export</a>]</code> properties on this object from a <code><a href="../Godot/Dictionary.html">Godot::Dictionary</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clear_trace_events%3AVoid-instance-method" class="signature"><strong>#clear_trace_events</strong> : Void</a>
         
       </li>
     
@@ -304,7 +316,22 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#set_auto_attach_checked%28enabled%3ABool%29%3AVoid-instance-method" class="signature"><strong>#set_auto_attach_checked</strong>(enabled : Bool) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#set_on_attach_request%28%26block%3A-%3ENil%29%3AVoid-instance-method" class="signature"><strong>#set_on_attach_request</strong>(&block :  -> Nil) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_on_auto_attach_toggle%28%26block%3ABool-%3ENil%29%3AVoid-instance-method" class="signature"><strong>#set_on_auto_attach_toggle</strong>(&block : Bool -> Nil) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_on_clear_trace_request%28%26block%3A-%3ENil%29%3AVoid-instance-method" class="signature"><strong>#set_on_clear_trace_request</strong>(&block :  -> Nil) : Void</a>
         
       </li>
     
@@ -324,6 +351,26 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#set_on_memory_read_request%28%26block%3AString-%3ENil%29%3AVoid-instance-method" class="signature"><strong>#set_on_memory_read_request</strong>(&block : String -> Nil) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_on_remove_watch_request%28%26block%3AInt32-%3ENil%29%3AVoid-instance-method" class="signature"><strong>#set_on_remove_watch_request</strong>(&block : Int32 -> Nil) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_on_tracepoint_request%28%26block%3AString%2CInt32%2CArray%28String%29-%3ENil%29%3AVoid-instance-method" class="signature"><strong>#set_on_tracepoint_request</strong>(&block : String, Int32, Array(String) -> Nil) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_on_watch_request%28%26block%3AString%2CDebugger%3A%3AWatchMode-%3ENil%29%3AVoid-instance-method" class="signature"><strong>#set_on_watch_request</strong>(&block : String, Debugger::WatchMode -> Nil) : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#setup%28session_id%3AInt32%2Crole%3AString%3D%22Instance%22%2Cdriver%3ADebugger%3A%3ARadareDriver%7CNil%3Dnil%29%3AVoid-instance-method" class="signature"><strong>#setup</strong>(session_id : Int32, role : String = <span class="s">&quot;Instance&quot;</span>, driver : Debugger::RadareDriver | Nil = <span class="n">nil</span>) : Void</a>
         
       </li>
@@ -335,6 +382,13 @@
     
       <li class="entry-summary">
         <a href="#target_pid%3D%28target_pid%3AInt64%29-instance-method" class="signature"><strong>#target_pid=</strong>(target_pid : Int64)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#update_breakpoints%28bps%3AArray%28Debugger%3A%3ABreakpointInfo%29%29%3AVoid-instance-method" class="signature"><strong>#update_breakpoints</strong>(bps : Array(Debugger::BreakpointInfo)) : Void</a>
+        
+          <div class="summary"><p>Populates active breakpoints table with resolved live addresses and hit counts</p></div>
         
       </li>
     
@@ -353,16 +407,30 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#update_memory_hex%28hex_text%3AString%2Caddr_expr%3AString%3D%22%22%29%3AVoid-instance-method" class="signature"><strong>#update_memory_hex</strong>(hex_text : String, addr_expr : String = <span class="s">&quot;&quot;</span>) : Void</a>
+        
+          <div class="summary"><p>Updates hex memory dump view</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#update_registers%28regs%3AHash%28String%2CUInt64%29%29%3AVoid-instance-method" class="signature"><strong>#update_registers</strong>(regs : Hash(String, UInt64)) : Void</a>
         
-          <div class="summary"><p>Updates CPU registers table</p></div>
+          <div class="summary"><p>Updates CPU registers table with changed-value <code>*</code> markers</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#update_role%28role%3AString%2Cpid%3AInt64%29%3AVoid-instance-method" class="signature"><strong>#update_role</strong>(role : String, pid : Int64) : Void</a>
         
-          <div class="summary"><p>Updates the multiplayer role badge with distinct coloring</p></div>
+          <div class="summary"><p>Updates the multiplayer role badge</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#update_source_context%28source_text%3AString%29%3AVoid-instance-method" class="signature"><strong>#update_source_context</strong>(source_text : String) : Void</a>
+        
+          <div class="summary"><p>Updates <code>.cr</code> source context view</p></div>
         
       </li>
     
@@ -377,6 +445,20 @@
         <a href="#update_status%28status_text%3AString%2Cis_attached%3ABool%2Cis_paused%3ABool%3Dfalse%29%3AVoid-instance-method" class="signature"><strong>#update_status</strong>(status_text : String, is_attached : Bool, is_paused : Bool = <span class="n">false</span>) : Void</a>
         
           <div class="summary"><p>Updates status indicator and button enabled states</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#update_variables%28vars%3AArray%28Debugger%3A%3AVariableInfo%29%29%3AVoid-instance-method" class="signature"><strong>#update_variables</strong>(vars : Array(Debugger::VariableInfo)) : Void</a>
+        
+          <div class="summary"><p>Populates hierarchical variables tree (parameters, locals, and expanded <code>self.@ivar</code> children)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#update_watches%28watches%3AArray%28Debugger%3A%3AWatchedVariable%29%29%3AVoid-instance-method" class="signature"><strong>#update_watches</strong>(watches : Array(Debugger::WatchedVariable)) : Void</a>
+        
+          <div class="summary"><p>Updates active hardware watchpoints &amp; non-stopping tracepoints table</p></div>
         
       </li>
     
@@ -7125,6 +7207,25 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
       </div>
     </div>
   
+    <div class="entry-detail" id="append_trace_event(ev:Debugger::VariableTraceEvent):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>append_trace_event</strong>(ev : <a href="../Lapis/Debugger/VariableTraceEvent.html">Debugger::VariableTraceEvent</a>) : Void
+
+        <a class="method-permalink" href="#append_trace_event%28ev%3ADebugger%3A%3AVariableTraceEvent%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Appends a live variable mutation / tracepoint sample to the Variable Trace timeline</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="apply_dictionary_properties!(dict:Godot::Dictionary):Void-instance-method">
       <div class="signature">
         
@@ -7141,6 +7242,20 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
           
           <p>Populates <code>@[<a href="../Export.html">Export</a>]</code> properties on this object from a <code><a href="../Godot/Dictionary.html">Godot::Dictionary</a></code>.</p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clear_trace_events:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>clear_trace_events</strong> : Void
+
+        <a class="method-permalink" href="#clear_trace_events%3AVoid-instance-method">#</a>
+      </div>
       
       <br/>
       <div>
@@ -7255,12 +7370,54 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
       </div>
     </div>
   
+    <div class="entry-detail" id="set_auto_attach_checked(enabled:Bool):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>set_auto_attach_checked</strong>(enabled : Bool) : Void
+
+        <a class="method-permalink" href="#set_auto_attach_checked%28enabled%3ABool%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="set_on_attach_request(&amp;block:-&gt;Nil):Void-instance-method">
       <div class="signature">
         
         def <strong>set_on_attach_request</strong>(&block :  -> <a href="../Nil.html">Nil</a>) : Void
 
         <a class="method-permalink" href="#set_on_attach_request%28%26block%3A-%3ENil%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_on_auto_attach_toggle(&amp;block:Bool-&gt;Nil):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>set_on_auto_attach_toggle</strong>(&block : Bool -> <a href="../Nil.html">Nil</a>) : Void
+
+        <a class="method-permalink" href="#set_on_auto_attach_toggle%28%26block%3ABool-%3ENil%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_on_clear_trace_request(&amp;block:-&gt;Nil):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>set_on_clear_trace_request</strong>(&block :  -> <a href="../Nil.html">Nil</a>) : Void
+
+        <a class="method-permalink" href="#set_on_clear_trace_request%28%26block%3A-%3ENil%29%3AVoid-instance-method">#</a>
       </div>
       
       <br/>
@@ -7311,6 +7468,62 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
       </div>
     </div>
   
+    <div class="entry-detail" id="set_on_memory_read_request(&amp;block:String-&gt;Nil):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>set_on_memory_read_request</strong>(&block : <a href="../String.html">String</a> -> <a href="../Nil.html">Nil</a>) : Void
+
+        <a class="method-permalink" href="#set_on_memory_read_request%28%26block%3AString-%3ENil%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_on_remove_watch_request(&amp;block:Int32-&gt;Nil):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>set_on_remove_watch_request</strong>(&block : Int32 -> <a href="../Nil.html">Nil</a>) : Void
+
+        <a class="method-permalink" href="#set_on_remove_watch_request%28%26block%3AInt32-%3ENil%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_on_tracepoint_request(&amp;block:String,Int32,Array(String)-&gt;Nil):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>set_on_tracepoint_request</strong>(&block : <a href="../String.html">String</a>, Int32, <a href="../Array.html">Array</a>(<a href="../String.html">String</a>) -> <a href="../Nil.html">Nil</a>) : Void
+
+        <a class="method-permalink" href="#set_on_tracepoint_request%28%26block%3AString%2CInt32%2CArray%28String%29-%3ENil%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_on_watch_request(&amp;block:String,Debugger::WatchMode-&gt;Nil):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>set_on_watch_request</strong>(&block : <a href="../String.html">String</a>, <a href="../Lapis/Debugger/WatchMode.html">Debugger::WatchMode</a> -> <a href="../Nil.html">Nil</a>) : Void
+
+        <a class="method-permalink" href="#set_on_watch_request%28%26block%3AString%2CDebugger%3A%3AWatchMode-%3ENil%29%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="setup(session_id:Int32,role:String=&quot;Instance&quot;,driver:Debugger::RadareDriver|Nil=nil):Void-instance-method">
       <div class="signature">
         
@@ -7346,6 +7559,25 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
 
         <a class="method-permalink" href="#target_pid%3D%28target_pid%3AInt64%29-instance-method">#</a>
       </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="update_breakpoints(bps:Array(Debugger::BreakpointInfo)):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>update_breakpoints</strong>(bps : <a href="../Array.html">Array</a>(<a href="../Lapis/Debugger/BreakpointInfo.html">Debugger::BreakpointInfo</a>)) : Void
+
+        <a class="method-permalink" href="#update_breakpoints%28bps%3AArray%28Debugger%3A%3ABreakpointInfo%29%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Populates active breakpoints table with resolved live addresses and hit counts</p>
+        </div>
       
       <br/>
       <div>
@@ -7391,6 +7623,25 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
       </div>
     </div>
   
+    <div class="entry-detail" id="update_memory_hex(hex_text:String,addr_expr:String=&quot;&quot;):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>update_memory_hex</strong>(hex_text : <a href="../String.html">String</a>, addr_expr : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>) : Void
+
+        <a class="method-permalink" href="#update_memory_hex%28hex_text%3AString%2Caddr_expr%3AString%3D%22%22%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Updates hex memory dump view</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="update_registers(regs:Hash(String,UInt64)):Void-instance-method">
       <div class="signature">
         
@@ -7401,7 +7652,7 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
       
         <div class="doc">
           
-          <p>Updates CPU registers table</p>
+          <p>Updates CPU registers table with changed-value <code>*</code> markers</p>
         </div>
       
       <br/>
@@ -7420,7 +7671,26 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
       
         <div class="doc">
           
-          <p>Updates the multiplayer role badge with distinct coloring</p>
+          <p>Updates the multiplayer role badge</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="update_source_context(source_text:String):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>update_source_context</strong>(source_text : <a href="../String.html">String</a>) : Void
+
+        <a class="method-permalink" href="#update_source_context%28source_text%3AString%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Updates <code>.cr</code> source context view</p>
         </div>
       
       <br/>
@@ -7459,6 +7729,44 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
         <div class="doc">
           
           <p>Updates status indicator and button enabled states</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="update_variables(vars:Array(Debugger::VariableInfo)):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>update_variables</strong>(vars : <a href="../Array.html">Array</a>(<a href="../Lapis/Debugger/VariableInfo.html">Debugger::VariableInfo</a>)) : Void
+
+        <a class="method-permalink" href="#update_variables%28vars%3AArray%28Debugger%3A%3AVariableInfo%29%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Populates hierarchical variables tree (parameters, locals, and expanded <code>self.@ivar</code> children)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="update_watches(watches:Array(Debugger::WatchedVariable)):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>update_watches</strong>(watches : <a href="../Array.html">Array</a>(<a href="../Lapis/Debugger/WatchedVariable.html">Debugger::WatchedVariable</a>)) : Void
+
+        <a class="method-permalink" href="#update_watches%28watches%3AArray%28Debugger%3A%3AWatchedVariable%29%29%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Updates active hardware watchpoints &amp; non-stopping tracepoints table</p>
         </div>
       
       <br/>

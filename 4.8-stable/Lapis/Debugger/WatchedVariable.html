@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="4.8-stable-dev">
+<meta name="crystal_docs.project_name" content="lapis">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="lapis">
+  <title>Lapis::Debugger::WatchedVariable - lapis 4.8-stable-dev</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          lapis
+        </a>
+      </h1>
+
+      <span class="project-version">
+        4.8-stable-dev
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list" data-current-id="lapis/Lapis"></div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    class
+  </span> Lapis::<wbr>Debugger::<wbr>WatchedVariable
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Lapis/Debugger/WatchedVariable.html">Lapis::Debugger::WatchedVariable</a></li><li class="superclass">Reference</li><li class="superclass"><a href="../../Object.html">Object</a></li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      libgodot/debugger/variable_tracer.cr
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28id%3AInt32%2Cname%3AString%2Ctype_name%3AString%2Caddress%3AUInt64%2Csize%3AInt32%3D8%2Cmode%3AWatchMode%3DWatchMode%3A%3AWrite%2Clast_value%3AString%3D%22%22%2Chit_count%3AInt32%3D0%2Cenabled%3ABool%3Dtrue%2Ctrace_file%3AString%3D%22%22%2Ctrace_line%3AInt32%3D0%2Ctracepoint_address%3AUInt64%3D0_u64%2Ctracepoint_vars%3AArray%28String%29%3D%5B%5DofString%29-class-method" class="signature"><strong>.new</strong>(id : Int32, name : String, type_name : String, address : UInt64, size : Int32 = <span class="n">8</span>, mode : WatchMode = <span class="t">WatchMode</span><span class="t">::</span><span class="t">Write</span>, last_value : String = <span class="s">&quot;&quot;</span>, hit_count : Int32 = <span class="n">0</span>, enabled : Bool = <span class="n">true</span>, trace_file : String = <span class="s">&quot;&quot;</span>, trace_line : Int32 = <span class="n">0</span>, tracepoint_address : UInt64 = <span class="n">0_u64</span>, tracepoint_vars : Array(String) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#address%3AUInt64-instance-method" class="signature"><strong>#address</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#address%3D%28address%3AUInt64%29-instance-method" class="signature"><strong>#address=</strong>(address : UInt64)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#enabled%3ABool-instance-method" class="signature"><strong>#enabled</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#enabled%3D%28enabled%3ABool%29-instance-method" class="signature"><strong>#enabled=</strong>(enabled : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hit_count%3AInt32-instance-method" class="signature"><strong>#hit_count</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hit_count%3D%28hit_count%3AInt32%29-instance-method" class="signature"><strong>#hit_count=</strong>(hit_count : Int32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#id%3AInt32-instance-method" class="signature"><strong>#id</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#id%3D%28id%3AInt32%29-instance-method" class="signature"><strong>#id=</strong>(id : Int32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#last_value%3AString-instance-method" class="signature"><strong>#last_value</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#last_value%3D%28last_value%3AString%29-instance-method" class="signature"><strong>#last_value=</strong>(last_value : String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#mode%3AWatchMode-instance-method" class="signature"><strong>#mode</strong> : WatchMode</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#mode%3D%28mode%3AWatchMode%29-instance-method" class="signature"><strong>#mode=</strong>(mode : WatchMode)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#name%3AString-instance-method" class="signature"><strong>#name</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#name%3D%28name%3AString%29-instance-method" class="signature"><strong>#name=</strong>(name : String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#size%3AInt32-instance-method" class="signature"><strong>#size</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#size%3D%28size%3AInt32%29-instance-method" class="signature"><strong>#size=</strong>(size : Int32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trace_file%3AString-instance-method" class="signature"><strong>#trace_file</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trace_file%3D%28trace_file%3AString%29-instance-method" class="signature"><strong>#trace_file=</strong>(trace_file : String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trace_line%3AInt32-instance-method" class="signature"><strong>#trace_line</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trace_line%3D%28trace_line%3AInt32%29-instance-method" class="signature"><strong>#trace_line=</strong>(trace_line : Int32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tracepoint%3F%3ABool-instance-method" class="signature"><strong>#tracepoint?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tracepoint_address%3AUInt64-instance-method" class="signature"><strong>#tracepoint_address</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tracepoint_address%3D%28tracepoint_address%3AUInt64%29-instance-method" class="signature"><strong>#tracepoint_address=</strong>(tracepoint_address : UInt64)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tracepoint_vars%3AArray%28String%29-instance-method" class="signature"><strong>#tracepoint_vars</strong> : Array(String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tracepoint_vars%3D%28tracepoint_vars%3AArray%28String%29%29-instance-method" class="signature"><strong>#tracepoint_vars=</strong>(tracepoint_vars : Array(String))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#type_name%3AString-instance-method" class="signature"><strong>#type_name</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#type_name%3D%28type_name%3AString%29-instance-method" class="signature"><strong>#type_name=</strong>(type_name : String)</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+  <h3>Instance methods inherited from class <code><a href="../../Object.html">Object</a></code></h3>
+  
+  
+    <a href="../../Object.html#try%3F%28%26%29-instance-method" class="tooltip">
+      <span>try?(&)<br/>try?</span>
+    try?</a>
+    
+  
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(id:Int32,name:String,type_name:String,address:UInt64,size:Int32=8,mode:WatchMode=WatchMode::Write,last_value:String=&quot;&quot;,hit_count:Int32=0,enabled:Bool=true,trace_file:String=&quot;&quot;,trace_line:Int32=0,tracepoint_address:UInt64=0_u64,tracepoint_vars:Array(String)=[]ofString)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(id : Int32, name : <a href="../../String.html">String</a>, type_name : <a href="../../String.html">String</a>, address : UInt64, size : Int32 = <span class="n">8</span>, mode : <a href="../../Lapis/Debugger/WatchMode.html">WatchMode</a> = <span class="t">WatchMode</span><span class="t">::</span><span class="t">Write</span>, last_value : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>, hit_count : Int32 = <span class="n">0</span>, enabled : Bool = <span class="n">true</span>, trace_file : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>, trace_line : Int32 = <span class="n">0</span>, tracepoint_address : UInt64 = <span class="n">0_u64</span>, tracepoint_vars : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>)
+
+        <a class="method-permalink" href="#new%28id%3AInt32%2Cname%3AString%2Ctype_name%3AString%2Caddress%3AUInt64%2Csize%3AInt32%3D8%2Cmode%3AWatchMode%3DWatchMode%3A%3AWrite%2Clast_value%3AString%3D%22%22%2Chit_count%3AInt32%3D0%2Cenabled%3ABool%3Dtrue%2Ctrace_file%3AString%3D%22%22%2Ctrace_line%3AInt32%3D0%2Ctracepoint_address%3AUInt64%3D0_u64%2Ctracepoint_vars%3AArray%28String%29%3D%5B%5DofString%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="address:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>address</strong> : UInt64
+
+        <a class="method-permalink" href="#address%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="address=(address:UInt64)-instance-method">
+      <div class="signature">
+        
+        def <strong>address=</strong>(address : UInt64)
+
+        <a class="method-permalink" href="#address%3D%28address%3AUInt64%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="enabled:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>enabled</strong> : Bool
+
+        <a class="method-permalink" href="#enabled%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="enabled=(enabled:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>enabled=</strong>(enabled : Bool)
+
+        <a class="method-permalink" href="#enabled%3D%28enabled%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hit_count:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>hit_count</strong> : Int32
+
+        <a class="method-permalink" href="#hit_count%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hit_count=(hit_count:Int32)-instance-method">
+      <div class="signature">
+        
+        def <strong>hit_count=</strong>(hit_count : Int32)
+
+        <a class="method-permalink" href="#hit_count%3D%28hit_count%3AInt32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="id:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>id</strong> : Int32
+
+        <a class="method-permalink" href="#id%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="id=(id:Int32)-instance-method">
+      <div class="signature">
+        
+        def <strong>id=</strong>(id : Int32)
+
+        <a class="method-permalink" href="#id%3D%28id%3AInt32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="last_value:String-instance-method">
+      <div class="signature">
+        
+        def <strong>last_value</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#last_value%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="last_value=(last_value:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>last_value=</strong>(last_value : <a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#last_value%3D%28last_value%3AString%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="mode:WatchMode-instance-method">
+      <div class="signature">
+        
+        def <strong>mode</strong> : <a href="../../Lapis/Debugger/WatchMode.html">WatchMode</a>
+
+        <a class="method-permalink" href="#mode%3AWatchMode-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="mode=(mode:WatchMode)-instance-method">
+      <div class="signature">
+        
+        def <strong>mode=</strong>(mode : <a href="../../Lapis/Debugger/WatchMode.html">WatchMode</a>)
+
+        <a class="method-permalink" href="#mode%3D%28mode%3AWatchMode%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="name:String-instance-method">
+      <div class="signature">
+        
+        def <strong>name</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#name%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="name=(name:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>name=</strong>(name : <a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#name%3D%28name%3AString%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="size:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>size</strong> : Int32
+
+        <a class="method-permalink" href="#size%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="size=(size:Int32)-instance-method">
+      <div class="signature">
+        
+        def <strong>size=</strong>(size : Int32)
+
+        <a class="method-permalink" href="#size%3D%28size%3AInt32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trace_file:String-instance-method">
+      <div class="signature">
+        
+        def <strong>trace_file</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#trace_file%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trace_file=(trace_file:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>trace_file=</strong>(trace_file : <a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#trace_file%3D%28trace_file%3AString%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trace_line:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>trace_line</strong> : Int32
+
+        <a class="method-permalink" href="#trace_line%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trace_line=(trace_line:Int32)-instance-method">
+      <div class="signature">
+        
+        def <strong>trace_line=</strong>(trace_line : Int32)
+
+        <a class="method-permalink" href="#trace_line%3D%28trace_line%3AInt32%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tracepoint?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>tracepoint?</strong> : Bool
+
+        <a class="method-permalink" href="#tracepoint%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tracepoint_address:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>tracepoint_address</strong> : UInt64
+
+        <a class="method-permalink" href="#tracepoint_address%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tracepoint_address=(tracepoint_address:UInt64)-instance-method">
+      <div class="signature">
+        
+        def <strong>tracepoint_address=</strong>(tracepoint_address : UInt64)
+
+        <a class="method-permalink" href="#tracepoint_address%3D%28tracepoint_address%3AUInt64%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tracepoint_vars:Array(String)-instance-method">
+      <div class="signature">
+        
+        def <strong>tracepoint_vars</strong> : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#tracepoint_vars%3AArray%28String%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tracepoint_vars=(tracepoint_vars:Array(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>tracepoint_vars=</strong>(tracepoint_vars : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>))
+
+        <a class="method-permalink" href="#tracepoint_vars%3D%28tracepoint_vars%3AArray%28String%29%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="type_name:String-instance-method">
+      <div class="signature">
+        
+        def <strong>type_name</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#type_name%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="type_name=(type_name:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>type_name=</strong>(type_name : <a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#type_name%3D%28type_name%3AString%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

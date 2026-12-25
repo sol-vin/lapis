@@ -452,12 +452,12 @@ node <span class="t">Player</span> <span class="o">&lt;</span> <span class="t">C
     <br/>
   
     
-      libgodot/debugger/radare_driver.cr:14
+      libgodot/debugger/radare_driver.cr:19
     
     <br/>
   
     
-      libgodot/debugger/radare_driver.cr:712
+      libgodot/debugger/radare_driver.cr:1216
     
     <br/>
   
@@ -904,6 +904,12 @@ call(<span class="s">&quot;set_h_size_flags&quot;</span>, <span class="n">3_i64<
 call(<span class="s">&quot;set_v_size_flags&quot;</span>, <span class="n">3_i64</span>)
 call(<span class="s">&quot;set_custom_minimum_size&quot;</span>, <span class="t">Vector2</span>.new(<span class="n">0_f32</span>, <span class="n">180_f32</span>))
 ], <span class="s">&quot;Lapis::CrystalPanel&quot;</span> <span class="o">=&gt;</span> [@@instance <span class="o">=</span> <span class="k">self</span>], <span class="s">&quot;Godot::CrystalDebuggerPlugin&quot;</span> <span class="o">=&gt;</span> [@@instance <span class="o">=</span> <span class="k">self</span>
+<span class="k">if</span> <span class="o">!</span><span class="t">Godot</span><span class="t">::</span><span class="t">EditorInterface</span>.singleton_ptr.null?
+  @auto_attach <span class="o">=</span> resolve_editor_auto_attach_default
+  configure_editor_native_debug_window_mode
+  write_session_handshake_manifest
+<span class="k">end</span>
+
 cleanup_proc <span class="o">=</span> <span class="o">-&gt;</span> <span class="k">do</span>
   <span class="k">if</span> inst <span class="o">=</span> @@instance
     @@instance <span class="o">=</span> <span class="n">nil</span>
@@ -941,7 +947,7 @@ cleanup_proc <span class="o">=</span> <span class="o">-&gt;</span> <span class="
       
     
       <dt class="entry-const" id="VERSION">
-        <strong>VERSION</strong> = <code><span class="s">&quot;0.7.25&quot;</span></code>
+        <strong>VERSION</strong> = <code><span class="s">&quot;0.7.26&quot;</span></code>
       </dt>
       
     

@@ -119,7 +119,7 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#new%28session_id%3AInt32%2Csession%3AEditorDebuggerSession%2Cr2_path%3AString%3D%22r2%22%29-class-method" class="signature"><strong>.new</strong>(session_id : Int32, session : EditorDebuggerSession, r2_path : String = <span class="s">&quot;r2&quot;</span>)</a>
+        <a href="#new%28session_id%3AInt32%2Csession%3AEditorDebuggerSession%2Cr2_path%3AString%3D%22r2%22%2Cproject_dir%3AString%3D%22%22%29-class-method" class="signature"><strong>.new</strong>(session_id : Int32, session : EditorDebuggerSession, r2_path : String = <span class="s">&quot;r2&quot;</span>, project_dir : String = <span class="s">&quot;&quot;</span>)</a>
         
       </li>
     
@@ -147,7 +147,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#attach%28pid%3AInt64%29%3ABool-instance-method" class="signature"><strong>#attach</strong>(pid : Int64) : Bool</a>
+        <a href="#attach%28pid%3AInt64%2Cauto_continue%3ABool%3Dfalse%29%3ABool-instance-method" class="signature"><strong>#attach</strong>(pid : Int64, auto_continue : Bool = <span class="n">false</span>) : Bool</a>
         
           <div class="summary"><p>Attaches radare2 to the target process ID</p></div>
         
@@ -239,6 +239,16 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#on_auto_attach_changed%3AProc%28Bool%2CNil%29%7CNil-instance-method" class="signature"><strong>#on_auto_attach_changed</strong> : Proc(Bool, Nil) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_auto_attach_changed%3D%28on_auto_attach_changed%3AProc%28Bool%2CNil%29%7CNil%29-instance-method" class="signature"><strong>#on_auto_attach_changed=</strong>(on_auto_attach_changed : Proc(Bool, Nil) | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#on_lockstep_signal%3AProc%28Int32%2CBool%2CNil%29%7CNil-instance-method" class="signature"><strong>#on_lockstep_signal</strong> : Proc(Int32, Bool, Nil) | Nil</a>
         
           <div class="summary"><p>Callback invoked when this session stops or resumes: (origin_session_id, is_paused)</p></div>
@@ -263,6 +273,13 @@
         <a href="#remove_breakpoint%28file%3AString%2Cline%3AInt32%29%3AVoid-instance-method" class="signature"><strong>#remove_breakpoint</strong>(file : String, line : Int32) : Void</a>
         
           <div class="summary"><p>Removes a breakpoint from this session's radare2 instance</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#reveal_debugger_tab%3AVoid-instance-method" class="signature"><strong>#reveal_debugger_tab</strong> : Void</a>
+        
+          <div class="summary"><p>Reveals Godot's bottom &quot;Debugger&quot; panel and activates this session's &quot;Crystal radare2&quot; tab</p></div>
         
       </li>
     
@@ -363,12 +380,12 @@
     Constructor Detail
   </h2>
   
-    <div class="entry-detail" id="new(session_id:Int32,session:EditorDebuggerSession,r2_path:String=&quot;r2&quot;)-class-method">
+    <div class="entry-detail" id="new(session_id:Int32,session:EditorDebuggerSession,r2_path:String=&quot;r2&quot;,project_dir:String=&quot;&quot;)-class-method">
       <div class="signature">
         
-        def self.<strong>new</strong>(session_id : Int32, session : <a href="../Godot/EditorDebuggerSession.html">EditorDebuggerSession</a>, r2_path : <a href="../String.html">String</a> = <span class="s">&quot;r2&quot;</span>)
+        def self.<strong>new</strong>(session_id : Int32, session : <a href="../Godot/EditorDebuggerSession.html">EditorDebuggerSession</a>, r2_path : <a href="../String.html">String</a> = <span class="s">&quot;r2&quot;</span>, project_dir : <a href="../String.html">String</a> = <span class="s">&quot;&quot;</span>)
 
-        <a class="method-permalink" href="#new%28session_id%3AInt32%2Csession%3AEditorDebuggerSession%2Cr2_path%3AString%3D%22r2%22%29-class-method">#</a>
+        <a class="method-permalink" href="#new%28session_id%3AInt32%2Csession%3AEditorDebuggerSession%2Cr2_path%3AString%3D%22r2%22%2Cproject_dir%3AString%3D%22%22%29-class-method">#</a>
       </div>
       
       <br/>
@@ -407,12 +424,12 @@
       </div>
     </div>
   
-    <div class="entry-detail" id="attach(pid:Int64):Bool-instance-method">
+    <div class="entry-detail" id="attach(pid:Int64,auto_continue:Bool=false):Bool-instance-method">
       <div class="signature">
         
-        def <strong>attach</strong>(pid : Int64) : Bool
+        def <strong>attach</strong>(pid : Int64, auto_continue : Bool = <span class="n">false</span>) : Bool
 
-        <a class="method-permalink" href="#attach%28pid%3AInt64%29%3ABool-instance-method">#</a>
+        <a class="method-permalink" href="#attach%28pid%3AInt64%2Cauto_continue%3ABool%3Dfalse%29%3ABool-instance-method">#</a>
       </div>
       
         <div class="doc">
@@ -658,6 +675,34 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="on_auto_attach_changed:Proc(Bool,Nil)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>on_auto_attach_changed</strong> : Proc(Bool, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#on_auto_attach_changed%3AProc%28Bool%2CNil%29%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_auto_attach_changed=(on_auto_attach_changed:Proc(Bool,Nil)|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>on_auto_attach_changed=</strong>(on_auto_attach_changed : Proc(Bool, <a href="../Nil.html">Nil</a>) | <a href="../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#on_auto_attach_changed%3D%28on_auto_attach_changed%3AProc%28Bool%2CNil%29%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="on_lockstep_signal:Proc(Int32,Bool,Nil)|Nil-instance-method">
       <div class="signature">
         
@@ -726,6 +771,25 @@
         <div class="doc">
           
           <p>Removes a breakpoint from this session's radare2 instance</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="reveal_debugger_tab:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>reveal_debugger_tab</strong> : Void
+
+        <a class="method-permalink" href="#reveal_debugger_tab%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Reveals Godot's bottom &quot;Debugger&quot; panel and activates this session's &quot;Crystal radare2&quot; tab</p>
         </div>
       
       <br/>

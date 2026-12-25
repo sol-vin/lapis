@@ -98,12 +98,12 @@
   </h2>
   
     
-      editor/debugger/crystal_debugger_plugin.cr:14
+      editor/debugger/crystal_debugger_plugin.cr:16
     
     <br/>
   
     
-      editor/debugger/crystal_debugger_plugin.cr:19
+      editor/debugger/crystal_debugger_plugin.cr:21
     
     <br/>
   
@@ -344,7 +344,7 @@
       <li class="entry-summary">
         <a href="#handle_breakpoint_toggle%28res_path%3AString%2Cline%3AInt32%2Cenabled%3ABool%29%3AVoid-instance-method" class="signature"><strong>#handle_breakpoint_toggle</strong>(res_path : String, line : Int32, enabled : Bool) : Void</a>
         
-          <div class="summary"><p>Handles gutter breakpoint click events from Godot's Script Editor Godot's EditorDebuggerNode passes 1-based line numbers (p_row + 1)</p></div>
+          <div class="summary"><p>Handles gutter breakpoint click events from Godot's Script Editor (1-based line numbers)</p></div>
         
       </li>
     
@@ -409,6 +409,11 @@
         <a href="#sessions_for_role%28role%3AString%29%3AArray%28DebuggerSessionController%29-instance-method" class="signature"><strong>#sessions_for_role</strong>(role : String) : Array(DebuggerSessionController)</a>
         
           <div class="summary"><p>Returns all sessions matching a specific role name</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_auto_attach%28enabled%3ABool%29%3AVoid-instance-method" class="signature"><strong>#set_auto_attach</strong>(enabled : Bool) : Void</a>
         
       </li>
     
@@ -2285,8 +2290,7 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
       
         <div class="doc">
           
-          <p>Handles gutter breakpoint click events from Godot's Script Editor
-Godot's EditorDebuggerNode passes 1-based line numbers (p_row + 1)</p>
+          <p>Handles gutter breakpoint click events from Godot's Script Editor (1-based line numbers)</p>
         </div>
       
       <br/>
@@ -2463,6 +2467,20 @@ Godot's EditorDebuggerNode passes 1-based line numbers (p_row + 1)</p>
           
           <p>Returns all sessions matching a specific role name</p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_auto_attach(enabled:Bool):Void-instance-method">
+      <div class="signature">
+        
+        def <strong>set_auto_attach</strong>(enabled : Bool) : Void
+
+        <a class="method-permalink" href="#set_auto_attach%28enabled%3ABool%29%3AVoid-instance-method">#</a>
+      </div>
       
       <br/>
       <div>

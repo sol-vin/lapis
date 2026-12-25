@@ -120,33 +120,43 @@
       </dt>
       
     
+      <dt class="entry-const" id="Watchpoint">
+        <strong>Watchpoint</strong> = <code><span class="n">1</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="Tracepoint">
+        <strong>Tracepoint</strong> = <code><span class="n">2</span></code>
+      </dt>
+      
+    
       <dt class="entry-const" id="Signal">
-        <strong>Signal</strong> = <code><span class="n">1</span></code>
+        <strong>Signal</strong> = <code><span class="n">3</span></code>
       </dt>
       
     
       <dt class="entry-const" id="Step">
-        <strong>Step</strong> = <code><span class="n">2</span></code>
+        <strong>Step</strong> = <code><span class="n">4</span></code>
       </dt>
       
     
       <dt class="entry-const" id="Exception">
-        <strong>Exception</strong> = <code><span class="n">3</span></code>
+        <strong>Exception</strong> = <code><span class="n">5</span></code>
       </dt>
       
     
       <dt class="entry-const" id="UserInterrupt">
-        <strong>UserInterrupt</strong> = <code><span class="n">4</span></code>
+        <strong>UserInterrupt</strong> = <code><span class="n">6</span></code>
       </dt>
       
     
       <dt class="entry-const" id="Exited">
-        <strong>Exited</strong> = <code><span class="n">5</span></code>
+        <strong>Exited</strong> = <code><span class="n">7</span></code>
       </dt>
       
     
       <dt class="entry-const" id="Unknown">
-        <strong>Unknown</strong> = <code><span class="n">6</span></code>
+        <strong>Unknown</strong> = <code><span class="n">8</span></code>
       </dt>
       
     
@@ -207,6 +217,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#tracepoint%3F-instance-method" class="signature"><strong>#tracepoint?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Lapis/Debugger/StopReason.html#Tracepoint">Tracepoint</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#unknown%3F-instance-method" class="signature"><strong>#unknown?</strong></a>
         
           <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Lapis/Debugger/StopReason.html#Unknown">Unknown</a></code></p></div>
@@ -217,6 +234,13 @@
         <a href="#user_interrupt%3F-instance-method" class="signature"><strong>#user_interrupt?</strong></a>
         
           <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Lapis/Debugger/StopReason.html#UserInterrupt">UserInterrupt</a></code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#watchpoint%3F-instance-method" class="signature"><strong>#watchpoint?</strong></a>
+        
+          <div class="summary"><p>Returns <code>true</code> if this enum value equals <code><a href="../../Lapis/Debugger/StopReason.html#Watchpoint">Watchpoint</a></code></p></div>
         
       </li>
     
@@ -414,6 +438,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="tracepoint?-instance-method">
+      <div class="signature">
+        
+        def <strong>tracepoint?</strong>
+
+        <a class="method-permalink" href="#tracepoint%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Lapis/Debugger/StopReason.html#Tracepoint">Tracepoint</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="unknown?-instance-method">
       <div class="signature">
         
@@ -444,6 +487,25 @@
         <div class="doc">
           
           <p>Returns <code>true</code> if this enum value equals <code><a href="../../Lapis/Debugger/StopReason.html#UserInterrupt">UserInterrupt</a></code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="watchpoint?-instance-method">
+      <div class="signature">
+        
+        def <strong>watchpoint?</strong>
+
+        <a class="method-permalink" href="#watchpoint%3F-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>true</code> if this enum value equals <code><a href="../../Lapis/Debugger/StopReason.html#Watchpoint">Watchpoint</a></code></p>
         </div>
       
       <br/>

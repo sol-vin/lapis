@@ -119,7 +119,7 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#new%28r2_path%3AString%3D%22r2%22%29-class-method" class="signature"><strong>.new</strong>(r2_path : String = <span class="s">&quot;r2&quot;</span>)</a>
+        <a href="#new%28r2_path%3AString%3D%22r2%22%2Cproject_dir%3AString%3D%22%22%29-class-method" class="signature"><strong>.new</strong>(r2_path : String = <span class="s">&quot;r2&quot;</span>, project_dir : String = <span class="s">&quot;&quot;</span>)</a>
         
       </li>
     
@@ -141,6 +141,13 @@
         <a href="#available%3F%28custom_path%3AString%7CNil%3Dnil%29%3ABool-class-method" class="signature"><strong>.available?</strong>(custom_path : String | Nil = <span class="n">nil</span>) : Bool</a>
         
           <div class="summary"><p>Returns true if radare2 is installed and functional</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#can_attach_live_process%3F%28custom_path%3AString%7CNil%3Dnil%29%3ABool-class-method" class="signature"><strong>.can_attach_live_process?</strong>(custom_path : String | Nil = <span class="n">nil</span>) : Bool</a>
+        
+          <div class="summary"><p>Returns true if radare2 is installed AND the host OS security policy (e.g.</p></div>
         
       </li>
     
@@ -168,9 +175,16 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#attach%28pid%3AInt64%29%3ABool-instance-method" class="signature"><strong>#attach</strong>(pid : Int64) : Bool</a>
+        <a href="#add_line_tracepoint%28file%3AString%2Cline%3AInt32%2Cvar_names%3AArray%28String%29%29%3AWatchedVariable%7CNil-instance-method" class="signature"><strong>#add_line_tracepoint</strong>(file : String, line : Int32, var_names : Array(String)) : WatchedVariable | Nil</a>
         
-          <div class="summary"><p>Spawns radare2 session and attaches to target process ID</p></div>
+          <div class="summary"><p>Arms a non-stopping source-line tracepoint that logs <code>var_names</code> whenever <code>(file, line)</code> executes</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#attach%28pid%3AInt64%2Cauto_continue%3ABool%3Dfalse%29%3ABool-instance-method" class="signature"><strong>#attach</strong>(pid : Int64, auto_continue : Bool = <span class="n">false</span>) : Bool</a>
+        
+          <div class="summary"><p>Spawns radare2 session and attaches to target process ID.</p></div>
         
       </li>
     
@@ -186,6 +200,16 @@
     
       <li class="entry-summary">
         <a href="#classifier%3AContextClassifier-instance-method" class="signature"><strong>#classifier</strong> : ContextClassifier</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clear_trace_history%3AVoid-instance-method" class="signature"><strong>#clear_trace_history</strong> : Void</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#clear_watches%3AVoid-instance-method" class="signature"><strong>#clear_watches</strong> : Void</a>
         
       </li>
     
@@ -216,7 +240,7 @@
       <li class="entry-summary">
         <a href="#evaluate%28expr%3AString%29%3AString-instance-method" class="signature"><strong>#evaluate</strong>(expr : String) : String</a>
         
-          <div class="summary"><p>Evaluates an expression in radare2</p></div>
+          <div class="summary"><p>Evaluates an expression or variable name in the paused frame</p></div>
         
       </li>
     
@@ -224,6 +248,11 @@
         <a href="#interrupt_exec%3AVoid-instance-method" class="signature"><strong>#interrupt_exec</strong> : Void</a>
         
           <div class="summary"><p>Interrupts/pauses the target process</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#last_variables%3AArray%28VariableInfo%29-instance-method" class="signature"><strong>#last_variables</strong> : Array(VariableInfo)</a>
         
       </li>
     
@@ -292,6 +321,26 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#on_trace_event%3AProc%28VariableTraceEvent%2CNil%29%7CNil-instance-method" class="signature"><strong>#on_trace_event</strong> : Proc(VariableTraceEvent, Nil) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_trace_event%3D%28on_trace_event%3AProc%28VariableTraceEvent%2CNil%29%7CNil%29-instance-method" class="signature"><strong>#on_trace_event=</strong>(on_trace_event : Proc(VariableTraceEvent, Nil) | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_variables%3AProc%28Array%28VariableInfo%29%2CNil%29%7CNil-instance-method" class="signature"><strong>#on_variables</strong> : Proc(Array(VariableInfo), Nil) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_variables%3D%28on_variables%3AProc%28Array%28VariableInfo%29%2CNil%29%7CNil%29-instance-method" class="signature"><strong>#on_variables=</strong>(on_variables : Proc(Array(VariableInfo), Nil) | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#parse_frame_line%28line%3AString%29%3AStackFrame%7CNil-instance-method" class="signature"><strong>#parse_frame_line</strong>(line : String) : StackFrame | Nil</a>
         
       </li>
@@ -323,6 +372,30 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#project_dir%3AString-instance-method" class="signature"><strong>#project_dir</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#project_dir%3D%28project_dir%3AString%29-instance-method" class="signature"><strong>#project_dir=</strong>(project_dir : String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#read_memory_hex%28address_expr%3AString%2Clength%3AInt32%3D128%29%3AString-instance-method" class="signature"><strong>#read_memory_hex</strong>(address_expr : String, length : Int32 = <span class="n">128</span>) : String</a>
+        
+          <div class="summary"><p>Reads formatted hex memory dump (<code>px</code>) at <code>address_expr</code></p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#refresh_symbols%3AVoid-instance-method" class="signature"><strong>#refresh_symbols</strong> : Void</a>
+        
+          <div class="summary"><p>Refresh module symbol tables (e.g.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#remove_breakpoint%28file%3AString%2Cline%3AInt32%29%3ABool-instance-method" class="signature"><strong>#remove_breakpoint</strong>(file : String, line : Int32) : Bool</a>
         
           <div class="summary"><p>Removes a breakpoint by file and line</p></div>
@@ -337,6 +410,11 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#remove_watch%28id%3AInt32%29%3ABool-instance-method" class="signature"><strong>#remove_watch</strong>(id : Int32) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#request_backtrace%3AVoid-instance-method" class="signature"><strong>#request_backtrace</strong> : Void</a>
         
           <div class="summary"><p>Requests call stack frames and dispatches on_backtrace</p></div>
@@ -346,7 +424,7 @@
       <li class="entry-summary">
         <a href="#request_variables%28frame_index%3AInt32%3D0%29%3AArray%28VariableInfo%29-instance-method" class="signature"><strong>#request_variables</strong>(frame_index : Int32 = <span class="n">0</span>) : Array(VariableInfo)</a>
         
-          <div class="summary"><p>Requests local variables for active frame</p></div>
+          <div class="summary"><p>Requests scoped local variables, parameters, and <code>self.@ivar</code> properties for active frame</p></div>
         
       </li>
     
@@ -360,7 +438,14 @@
       <li class="entry-summary">
         <a href="#set_breakpoint%28file%3AString%2Cline%3AInt32%29%3ABreakpointInfo-instance-method" class="signature"><strong>#set_breakpoint</strong>(file : String, line : Int32) : BreakpointInfo</a>
         
-          <div class="summary"><p>Sets a breakpoint at the given file and line</p></div>
+          <div class="summary"><p>Sets a breakpoint at the given file and 1-based line</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#source_context%28file%3AString%2Cline%3AInt32%2Cradius%3AInt32%3D6%29%3AString-instance-method" class="signature"><strong>#source_context</strong>(file : String, line : Int32, radius : Int32 = <span class="n">6</span>) : String</a>
+        
+          <div class="summary"><p>Reads source lines surrounding <code>(file, line)</code> with an active-line <code>=&gt;</code> cursor marker</p></div>
         
       </li>
     
@@ -377,28 +462,33 @@
       <li class="entry-summary">
         <a href="#step_instruction%3AVoid-instance-method" class="signature"><strong>#step_instruction</strong> : Void</a>
         
-          <div class="summary"><p>Single instruction step</p></div>
+          <div class="summary"><p>Single CPU instruction step (<code>ds</code>)</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#step_into%3AVoid-instance-method" class="signature"><strong>#step_into</strong> : Void</a>
         
-          <div class="summary"><p>Step into source call</p></div>
+          <div class="summary"><p>Source-line step into (<code>ds</code> until <code>.cr:line</code> changes or enters called Crystal frame)</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#step_out%3AVoid-instance-method" class="signature"><strong>#step_out</strong> : Void</a>
         
-          <div class="summary"><p>Step out of current function</p></div>
+          <div class="summary"><p>Step out of current function (<code>dsf</code>)</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#step_over%3AVoid-instance-method" class="signature"><strong>#step_over</strong> : Void</a>
         
-          <div class="summary"><p>Step over source call</p></div>
+          <div class="summary"><p>Source-line step over (<code>dso</code> until <code>.cr:line</code> changes or breakpoint/watchpoint hits)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#symbol_engine%3ASymbolEngine-instance-method" class="signature"><strong>#symbol_engine</strong> : SymbolEngine</a>
         
       </li>
     
@@ -406,6 +496,18 @@
         <a href="#sync_all_breakpoints%3AVoid-instance-method" class="signature"><strong>#sync_all_breakpoints</strong> : Void</a>
         
           <div class="summary"><p>Synchronizes all cached breakpoints to the active radare2 process</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tracer%3AVariableTracer-instance-method" class="signature"><strong>#tracer</strong> : VariableTracer</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#watch_variable%28var_name%3AString%2Cmode%3AWatchMode%3DWatchMode%3A%3AWrite%2Cexplicit_type%3AString%3D%22Int32%22%2Cexplicit_size%3AInt32%3D4%29%3AWatchedVariable%7CNil-instance-method" class="signature"><strong>#watch_variable</strong>(var_name : String, mode : WatchMode = <span class="t">WatchMode</span><span class="t">::</span><span class="t">Write</span>, explicit_type : String = <span class="s">&quot;Int32&quot;</span>, explicit_size : Int32 = <span class="n">4</span>) : WatchedVariable | Nil</a>
+        
+          <div class="summary"><p>Arms a hardware watchpoint (<code>Write</code>, <code>ReadWrite</code>, <code>Read</code>) or watched expression (<code>TraceLog</code>)</p></div>
         
       </li>
     
@@ -462,12 +564,12 @@
     Constructor Detail
   </h2>
   
-    <div class="entry-detail" id="new(r2_path:String=&quot;r2&quot;)-class-method">
+    <div class="entry-detail" id="new(r2_path:String=&quot;r2&quot;,project_dir:String=&quot;&quot;)-class-method">
       <div class="signature">
         
-        def self.<strong>new</strong>(r2_path : <a href="../../String.html">String</a> = <span class="s">&quot;r2&quot;</span>)
+        def self.<strong>new</strong>(r2_path : <a href="../../String.html">String</a> = <span class="s">&quot;r2&quot;</span>, project_dir : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>)
 
-        <a class="method-permalink" href="#new%28r2_path%3AString%3D%22r2%22%29-class-method">#</a>
+        <a class="method-permalink" href="#new%28r2_path%3AString%3D%22r2%22%2Cproject_dir%3AString%3D%22%22%29-class-method">#</a>
       </div>
       
       <br/>
@@ -499,6 +601,27 @@
         <div class="doc">
           
           <p>Returns true if radare2 is installed and functional</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="can_attach_live_process?(custom_path:String|Nil=nil):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>can_attach_live_process?</strong>(custom_path : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>) : Bool
+
+        <a class="method-permalink" href="#can_attach_live_process%3F%28custom_path%3AString%7CNil%3Dnil%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if radare2 is installed AND the host OS security policy
+(e.g. macOS SIP / Linux Yama ptrace_scope / container capabilities)
+permits attaching to a live user-owned child process.</p>
         </div>
       
       <br/>
@@ -540,17 +663,39 @@
     Instance Method Detail
   </h2>
   
-    <div class="entry-detail" id="attach(pid:Int64):Bool-instance-method">
+    <div class="entry-detail" id="add_line_tracepoint(file:String,line:Int32,var_names:Array(String)):WatchedVariable|Nil-instance-method">
       <div class="signature">
         
-        def <strong>attach</strong>(pid : Int64) : Bool
+        def <strong>add_line_tracepoint</strong>(file : <a href="../../String.html">String</a>, line : Int32, var_names : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>)) : <a href="../../Lapis/Debugger/WatchedVariable.html">WatchedVariable</a> | <a href="../../Nil.html">Nil</a>
 
-        <a class="method-permalink" href="#attach%28pid%3AInt64%29%3ABool-instance-method">#</a>
+        <a class="method-permalink" href="#add_line_tracepoint%28file%3AString%2Cline%3AInt32%2Cvar_names%3AArray%28String%29%29%3AWatchedVariable%7CNil-instance-method">#</a>
       </div>
       
         <div class="doc">
           
-          <p>Spawns radare2 session and attaches to target process ID</p>
+          <p>Arms a non-stopping source-line tracepoint that logs <code>var_names</code> whenever <code>(file, line)</code> executes</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="attach(pid:Int64,auto_continue:Bool=false):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>attach</strong>(pid : Int64, auto_continue : Bool = <span class="n">false</span>) : Bool
+
+        <a class="method-permalink" href="#attach%28pid%3AInt64%2Cauto_continue%3ABool%3Dfalse%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Spawns radare2 session and attaches to target process ID.
+When <code>auto_continue</code> is true, breakpoints and watchpoints are armed immediately
+while paused on OS attach, and target execution is resumed automatically so the
+user only stops at genuine <code>.cr</code> breakpoints, watchpoints, crashes, or manual pauses.</p>
         </div>
       
       <br/>
@@ -593,6 +738,34 @@
         def <strong>classifier</strong> : <a href="../../Lapis/Debugger/ContextClassifier.html">ContextClassifier</a>
 
         <a class="method-permalink" href="#classifier%3AContextClassifier-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clear_trace_history:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>clear_trace_history</strong> : Void
+
+        <a class="method-permalink" href="#clear_trace_history%3AVoid-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="clear_watches:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>clear_watches</strong> : Void
+
+        <a class="method-permalink" href="#clear_watches%3AVoid-instance-method">#</a>
       </div>
       
       <br/>
@@ -677,7 +850,7 @@
       
         <div class="doc">
           
-          <p>Evaluates an expression in radare2</p>
+          <p>Evaluates an expression or variable name in the paused frame</p>
         </div>
       
       <br/>
@@ -698,6 +871,20 @@
           
           <p>Interrupts/pauses the target process</p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="last_variables:Array(VariableInfo)-instance-method">
+      <div class="signature">
+        
+        def <strong>last_variables</strong> : <a href="../../Array.html">Array</a>(<a href="../../Lapis/Debugger/VariableInfo.html">VariableInfo</a>)
+
+        <a class="method-permalink" href="#last_variables%3AArray%28VariableInfo%29-instance-method">#</a>
+      </div>
       
       <br/>
       <div>
@@ -883,6 +1070,62 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="on_trace_event:Proc(VariableTraceEvent,Nil)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>on_trace_event</strong> : Proc(<a href="../../Lapis/Debugger/VariableTraceEvent.html">VariableTraceEvent</a>, <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#on_trace_event%3AProc%28VariableTraceEvent%2CNil%29%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_trace_event=(on_trace_event:Proc(VariableTraceEvent,Nil)|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>on_trace_event=</strong>(on_trace_event : Proc(<a href="../../Lapis/Debugger/VariableTraceEvent.html">VariableTraceEvent</a>, <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#on_trace_event%3D%28on_trace_event%3AProc%28VariableTraceEvent%2CNil%29%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_variables:Proc(Array(VariableInfo),Nil)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>on_variables</strong> : Proc(<a href="../../Array.html">Array</a>(<a href="../../Lapis/Debugger/VariableInfo.html">VariableInfo</a>), <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#on_variables%3AProc%28Array%28VariableInfo%29%2CNil%29%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_variables=(on_variables:Proc(Array(VariableInfo),Nil)|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>on_variables=</strong>(on_variables : Proc(<a href="../../Array.html">Array</a>(<a href="../../Lapis/Debugger/VariableInfo.html">VariableInfo</a>), <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#on_variables%3D%28on_variables%3AProc%28Array%28VariableInfo%29%2CNil%29%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="parse_frame_line(line:String):StackFrame|Nil-instance-method">
       <div class="signature">
         
@@ -968,6 +1211,72 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="project_dir:String-instance-method">
+      <div class="signature">
+        
+        def <strong>project_dir</strong> : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#project_dir%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="project_dir=(project_dir:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>project_dir=</strong>(project_dir : <a href="../../String.html">String</a>)
+
+        <a class="method-permalink" href="#project_dir%3D%28project_dir%3AString%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="read_memory_hex(address_expr:String,length:Int32=128):String-instance-method">
+      <div class="signature">
+        
+        def <strong>read_memory_hex</strong>(address_expr : <a href="../../String.html">String</a>, length : Int32 = <span class="n">128</span>) : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#read_memory_hex%28address_expr%3AString%2Clength%3AInt32%3D128%29%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Reads formatted hex memory dump (<code>px</code>) at <code>address_expr</code></p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="refresh_symbols:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>refresh_symbols</strong> : Void
+
+        <a class="method-permalink" href="#refresh_symbols%3AVoid-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Refresh module symbol tables (e.g. after hot-reload loads a new shadow DLL)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="remove_breakpoint(file:String,line:Int32):Bool-instance-method">
       <div class="signature">
         
@@ -1006,6 +1315,20 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="remove_watch(id:Int32):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>remove_watch</strong>(id : Int32) : Bool
+
+        <a class="method-permalink" href="#remove_watch%28id%3AInt32%29%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="request_backtrace:Void-instance-method">
       <div class="signature">
         
@@ -1035,7 +1358,7 @@
       
         <div class="doc">
           
-          <p>Requests local variables for active frame</p>
+          <p>Requests scoped local variables, parameters, and <code>self.@ivar</code> properties for active frame</p>
         </div>
       
       <br/>
@@ -1073,7 +1396,26 @@
       
         <div class="doc">
           
-          <p>Sets a breakpoint at the given file and line</p>
+          <p>Sets a breakpoint at the given file and 1-based line</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="source_context(file:String,line:Int32,radius:Int32=6):String-instance-method">
+      <div class="signature">
+        
+        def <strong>source_context</strong>(file : <a href="../../String.html">String</a>, line : Int32, radius : Int32 = <span class="n">6</span>) : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#source_context%28file%3AString%2Cline%3AInt32%2Cradius%3AInt32%3D6%29%3AString-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Reads source lines surrounding <code>(file, line)</code> with an active-line <code>=&gt;</code> cursor marker</p>
         </div>
       
       <br/>
@@ -1120,7 +1462,7 @@
       
         <div class="doc">
           
-          <p>Single instruction step</p>
+          <p>Single CPU instruction step (<code>ds</code>)</p>
         </div>
       
       <br/>
@@ -1139,7 +1481,7 @@
       
         <div class="doc">
           
-          <p>Step into source call</p>
+          <p>Source-line step into (<code>ds</code> until <code>.cr:line</code> changes or enters called Crystal frame)</p>
         </div>
       
       <br/>
@@ -1158,7 +1500,7 @@
       
         <div class="doc">
           
-          <p>Step out of current function</p>
+          <p>Step out of current function (<code>dsf</code>)</p>
         </div>
       
       <br/>
@@ -1177,8 +1519,22 @@
       
         <div class="doc">
           
-          <p>Step over source call</p>
+          <p>Source-line step over (<code>dso</code> until <code>.cr:line</code> changes or breakpoint/watchpoint hits)</p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="symbol_engine:SymbolEngine-instance-method">
+      <div class="signature">
+        
+        def <strong>symbol_engine</strong> : <a href="../../Lapis/Debugger/SymbolEngine.html">SymbolEngine</a>
+
+        <a class="method-permalink" href="#symbol_engine%3ASymbolEngine-instance-method">#</a>
+      </div>
       
       <br/>
       <div>
@@ -1197,6 +1553,39 @@
         <div class="doc">
           
           <p>Synchronizes all cached breakpoints to the active radare2 process</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tracer:VariableTracer-instance-method">
+      <div class="signature">
+        
+        def <strong>tracer</strong> : <a href="../../Lapis/Debugger/VariableTracer.html">VariableTracer</a>
+
+        <a class="method-permalink" href="#tracer%3AVariableTracer-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="watch_variable(var_name:String,mode:WatchMode=WatchMode::Write,explicit_type:String=&quot;Int32&quot;,explicit_size:Int32=4):WatchedVariable|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>watch_variable</strong>(var_name : <a href="../../String.html">String</a>, mode : <a href="../../Lapis/Debugger/WatchMode.html">WatchMode</a> = <span class="t">WatchMode</span><span class="t">::</span><span class="t">Write</span>, explicit_type : <a href="../../String.html">String</a> = <span class="s">&quot;Int32&quot;</span>, explicit_size : Int32 = <span class="n">4</span>) : <a href="../../Lapis/Debugger/WatchedVariable.html">WatchedVariable</a> | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#watch_variable%28var_name%3AString%2Cmode%3AWatchMode%3DWatchMode%3A%3AWrite%2Cexplicit_type%3AString%3D%22Int32%22%2Cexplicit_size%3AInt32%3D4%29%3AWatchedVariable%7CNil-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Arms a hardware watchpoint (<code>Write</code>, <code>ReadWrite</code>, <code>Read</code>) or watched expression (<code>TraceLog</code>)</p>
         </div>
       
       <br/>
