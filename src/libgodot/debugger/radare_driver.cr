@@ -79,6 +79,7 @@ module Lapis
       property enabled : Bool
       property resolved : Bool
       property address : UInt64
+      property last_attempt_version : UInt64
 
       def initialize(
         @id : Int32,
@@ -88,6 +89,54 @@ module Lapis
         @enabled : Bool = true,
         @resolved : Bool = false,
         @address : UInt64 = 0_u64,
+        @last_attempt_version : UInt64 = 0_u64,
+      )
+      end
+    end
+
+    struct DebugStopEvent
+      getter tid : Int64
+      getter type : String
+      getter stopreason : String
+      getter signal : Int32
+
+      def initialize(
+        @tid : Int64 = 0_i64,
+        @type : String = "",
+        @stopreason : String = "",
+        @signal : Int32 = 0,
+      )
+      end
+
+      def crash_fault? : Bool
+        t = @type.downcase
+        sr = @stopreason.downcase
+        t.includes?("segfault") || t.includes?("access violation") || t.includes?("sigsegv") ||
+          t.includes?("sigbus") || t.includes?("sigabrt") || t.includes?("0xc0000005") ||
+          sr.includes?("access violation") || sr.includes?("0xc0000005") || sr.includes?("sigsegv") ||
+          @signal == 11 || @signal == 6 || @signal == 7
+      end
+    end
+
+    struct AttachResult
+      getter generation : UInt64
+      getter pid : Int64
+      getter auto_continue : Bool
+      getter success : Bool
+      getter client : Cradare2::Client?
+      getter decompiler : Decompiler?
+      getter error_message : String
+      getter on_complete : Proc(Bool, Nil)?
+
+      def initialize(
+        @generation : UInt64,
+        @pid : Int64,
+        @auto_continue : Bool,
+        @success : Bool,
+        @client : Cradare2::Client? = nil,
+        @decompiler : Decompiler? = nil,
+        @error_message : String = "",
+        @on_complete : Proc(Bool, Nil)? = nil,
       )
       end
     end
@@ -141,10 +190,15 @@ module Lapis
 
       getter classifier : ContextClassifier = ContextClassifier.new
 
+      DEFAULT_CMD_TIMEOUT = 15.seconds
+
       @@live_attach_cached : Bool? = nil
 
       @worker_thread : ::Thread? = nil
+      @attach_thread : ::Thread? = nil
+      @attach_generation : UInt64 = 0_u64
       @queue_mutex : ::Thread::Mutex = ::Thread::Mutex.new
+      @attach_results : Array(AttachResult) = [] of AttachResult
       @dc_wakeups : Array(Tuple(Bool, String)) = [] of Tuple(Bool, String)
       @stop_queue : Array(StopInfo) = [] of StopInfo
       @trace_queue : Array(VariableTraceEvent) = [] of VariableTraceEvent
@@ -232,10 +286,11 @@ module Lapis
           @state = DriverState::Attaching
           @attached_pid = pid
           @user_interrupt_requested = false
+          @attach_generation += 1_u64
 
           begin
             r2_resolved = self.class.find_radare2(@r2_path) || @r2_path
-            transport = NativePipeTransport.attach(pid, r2_path: r2_resolved)
+            transport = NativePipeTransport.attach(pid, r2_path: r2_resolved, timeout: DEFAULT_CMD_TIMEOUT)
             c = Cradare2::Client.new(transport)
             @client = c
             @decompiler = Decompiler.new(c)
@@ -282,11 +337,90 @@ module Lapis
         {% end %}
       end
 
+      # Non-blocking background attach for the Godot Editor UI thread.
+      # Spawns radare2, loads PDB module headers, and resolves queued breakpoints on an OS worker
+      # thread so the Editor main loop never freezes; finalization runs inside `poll()`.
+      def attach_async(pid : Int64, auto_continue : Bool = false, &on_complete : Bool -> Nil) : Bool
+        attach_async_impl(pid, auto_continue, on_complete)
+      end
+
+      def attach_async(pid : Int64, auto_continue : Bool = false) : Bool
+        attach_async_impl(pid, auto_continue, nil)
+      end
+
+      private def attach_async_impl(
+        pid : Int64,
+        auto_continue : Bool,
+        on_complete : Proc(Bool, Nil)?,
+      ) : Bool
+        return false if @state != DriverState::Detached && @state != DriverState::Terminated
+
+        {% if flag?(:wasm) || flag?(:web) || flag?(:android) || flag?(:no_debugger) %}
+          on_complete.try(&.call(false))
+          return false
+        {% else %}
+          @state = DriverState::Attaching
+          @attached_pid = pid
+          @user_interrupt_requested = false
+          @attach_generation += 1_u64
+          gen = @attach_generation
+          r2_resolved = self.class.find_radare2(@r2_path) || @r2_path
+          proj_dir = @project_dir
+
+          @attach_thread = ::Thread.new do
+            c : Cradare2::Client? = nil
+            begin
+              transport = NativePipeTransport.attach(pid, r2_path: r2_resolved, timeout: DEFAULT_CMD_TIMEOUT)
+              client = Cradare2::Client.new(transport)
+              c = client
+              dec = Decompiler.new(client)
+
+              @symbol_engine.add_project_dir(proj_dir) unless proj_dir.empty?
+              @symbol_engine.refresh_modules(client)
+
+              snapshot = @mutex.synchronize { @breakpoints.values.dup }
+              snapshot.each do |bp|
+                next unless bp.enabled && bp.line > 0
+                apply_breakpoint_to_client(client, bp)
+              end
+              @tracer.sync_to_client(client, @symbol_engine)
+
+              @queue_mutex.synchronize do
+                @attach_results << AttachResult.new(
+                  generation: gen,
+                  pid: pid,
+                  auto_continue: auto_continue,
+                  success: true,
+                  client: client,
+                  decompiler: dec,
+                  on_complete: on_complete
+                )
+              end
+            rescue ex
+              c.try { |cl| cl.close rescue nil }
+              @queue_mutex.synchronize do
+                @attach_results << AttachResult.new(
+                  generation: gen,
+                  pid: pid,
+                  auto_continue: auto_continue,
+                  success: false,
+                  error_message: ex.message || ex.class.name,
+                  on_complete: on_complete
+                )
+              end
+            end
+          end
+
+          true
+        {% end %}
+      end
+
       # Detaches radare2 cleanly
       def detach : Void
         return if @state == DriverState::Detached
 
         was_running = (@state == DriverState::Running)
+        @attach_generation += 1_u64
         @state = DriverState::Detached
 
         if was_running
@@ -329,7 +463,9 @@ module Lapis
         snapshot = @mutex.synchronize { @breakpoints.values.dup }
         return if snapshot.empty?
 
-        @symbol_engine.refresh_modules(c)
+        if @symbol_engine.loaded_module_count == 0
+          @symbol_engine.refresh_modules(c)
+        end
         snapshot.each do |bp|
           next unless bp.enabled && bp.line > 0
           apply_breakpoint_to_client(c, bp)
@@ -650,6 +786,23 @@ module Lapis
       def poll : Void
         Fiber.yield
 
+        # 0. Finalize any completed background `attach_async` handshakes on the main thread
+        attaches = @queue_mutex.synchronize do
+          if @attach_results.empty?
+            nil
+          else
+            items = @attach_results.dup
+            @attach_results.clear
+            items
+          end
+        end
+
+        if attaches
+          attaches.each do |res|
+            handle_attach_result_on_main_thread(res)
+          end
+        end
+
         # 1. Process raw OS-thread `dc` completion wakeups on the main thread
         #    (where ExecutionContext, DbgHelp, and File I/O are 100% safe!)
         wakeups = @queue_mutex.synchronize do
@@ -888,30 +1041,42 @@ module Lapis
       end
 
       private def apply_breakpoint_to_client(c : Cradare2::Client, bp : BreakpointInfo) : Void
+        bp.last_attempt_version = @symbol_engine.loaded_bases_version
         if res = @symbol_engine.resolve_line_to_address(bp.file, bp.line, c)
           c.debug.breakpoint(res.address) rescue nil
           bp.address = res.address
           bp.line = res.line if res.line > 0
-          active_bps = c.debug.breakpoints rescue [] of Cradare2::Model::Breakpoint
-          bp.resolved = active_bps.any? { |ab| ab.address == res.address } || res.address > 0_u64
+          bp.resolved = res.address > 0_u64
         else
-          base_name = File.basename(bp.file)
-          c.cmd("dbl #{base_name}:#{bp.line}") rescue nil
-          active_bps = c.debug.breakpoints rescue [] of Cradare2::Model::Breakpoint
-          if matched = active_bps.last?
-            bp.address = matched.address
-            bp.resolved = matched.address > 0_u64
-          else
+          {% if flag?(:win32) %}
             bp.resolved = false
-          end
+          {% else %}
+            base_name = File.basename(bp.file)
+            c.cmd("dbl #{base_name}:#{bp.line}") rescue nil
+            active_bps = c.debug.breakpoints rescue [] of Cradare2::Model::Breakpoint
+            if matched = active_bps.last?
+              bp.address = matched.address
+              bp.resolved = matched.address > 0_u64
+            else
+              bp.resolved = false
+            end
+          {% end %}
         end
       end
 
-      private def sync_pending_unresolved_breakpoints(c : Cradare2::Client) : Void
+      private def sync_pending_unresolved_breakpoints(c : Cradare2::Client, force_refresh : Bool = false) : Void
         pending = @mutex.synchronize { @breakpoints.values.select { |b| b.enabled && !b.resolved } }
         return if pending.empty?
-        @symbol_engine.refresh_modules(c)
-        pending.each { |bp| apply_breakpoint_to_client(c, bp) }
+
+        if force_refresh || @symbol_engine.loaded_module_count == 0
+          @symbol_engine.refresh_modules(c)
+        end
+
+        cur_ver = @symbol_engine.loaded_bases_version
+        to_try = pending.select { |b| b.last_attempt_version != cur_ver || cur_ver == 0_u64 }
+        return if to_try.empty?
+
+        to_try.each { |bp| apply_breakpoint_to_client(c, bp) }
       end
 
       private def user_breakpoint_at?(pc : UInt64) : BreakpointInfo?
@@ -921,26 +1086,25 @@ module Lapis
         end
       end
 
-      private def transient_system_break?(c : Cradare2::Client, pc : UInt64) : Bool
+      private def transient_system_break?(c : Cradare2::Client, pc : UInt64, stop_ev : DebugStopEvent) : Bool
         return false if pc == 0_u64
         return false if @user_interrupt_requested
         return false if user_breakpoint_at?(pc)
         return false if @tracer.tracepoint_at(pc)
+        return false if stop_ev.crash_fault?
 
         mod = c.debug.module_at(pc) rescue nil
         mod_name = mod ? mod.name.downcase : ""
+        if mod_name.includes?("ntdll") || mod_name.includes?("kernelbase") || mod_name.includes?("kernel32")
+          return true
+        end
+
         map_info = (c.cmd("dm. @ 0x#{pc.to_s(16)}") rescue "").downcase
         sym_info = (c.cmd("fd @ 0x#{pc.to_s(16)}") rescue "").downcase
         combined = "#{mod_name} #{map_info} #{sym_info}"
 
-        if combined.includes?("ntdll") || combined.includes?("kernelbase") ||
-           combined.includes?("dbgbreakpoint") || combined.includes?("dbguiremotebreakin")
-          d_stat = (c.cmd("d?") rescue "").downcase
-          unless d_stat.includes?("access violation") || d_stat.includes?("0xc0000005") || d_stat.includes?("sigsegv")
-            return true
-          end
-        end
-        false
+        combined.includes?("ntdll") || combined.includes?("kernelbase") ||
+          combined.includes?("dbgbreakpoint") || combined.includes?("dbguiremotebreakin")
       end
 
       private def enqueue_stop(info : StopInfo) : Void
@@ -983,13 +1147,21 @@ module Lapis
       end
 
       # Launches a minimal ExecutionContext-free OS worker thread that ONLY performs
-      # raw pipe `dc` I/O and appends a wakeup tuple under `@queue_mutex`.
+      # raw pipe `dc` I/O (with no timeout so gameplay can run indefinitely) and appends a wakeup tuple under `@queue_mutex`.
       private def spawn_dc_worker(c : Cradare2::Client) : Void
         @worker_thread = ::Thread.new do
           ok = true
           err_msg = ""
           begin
-            c.cmd("dc")
+            {% unless flag?(:wasm) || flag?(:web) || flag?(:android) || flag?(:no_debugger) %}
+              if tr = c.transport.as?(NativePipeTransport)
+                tr.cmd_with_timeout("dc", nil)
+              else
+                c.cmd("dc")
+              end
+            {% else %}
+              c.cmd("dc")
+            {% end %}
           rescue ex
             ok = false
             err_msg = ex.message || "dc transport closed"
@@ -1000,20 +1172,78 @@ module Lapis
         end
       end
 
+      # Finalizes a background `attach_async` result on the Godot main thread.
+      private def handle_attach_result_on_main_thread(res : AttachResult) : Void
+        if res.generation != @attach_generation || @state != DriverState::Attaching
+          if stale_c = res.client
+            stale_c.debug.detach rescue nil
+            stale_c.close rescue nil
+          end
+          res.on_complete.try(&.call(false))
+          return
+        end
+
+        if res.success && (c = res.client)
+          @client = c
+          @decompiler = res.decompiler
+          @state = DriverState::Paused
+          if cb = @on_output
+            cb.call("[radare2] Attached successfully to PID #{res.pid}.\n")
+          end
+
+          res.on_complete.try(&.call(true))
+
+          if res.auto_continue
+            continue_exec
+          else
+            frame = current_stack_frame
+            @last_variables = (@symbol_engine.inspect_variables(c) rescue [] of VariableInfo)
+            stop_info = StopInfo.new(
+              reason: StopReason::Breakpoint,
+              thread_id: 1,
+              frame: frame,
+              description: "Process attached (PID #{res.pid})"
+            )
+            enqueue_stop(stop_info)
+          end
+        else
+          @state = DriverState::Detached
+          @attached_pid = nil
+          @client = nil
+          @decompiler = nil
+          @symbol_engine.cleanup
+          if cb = @on_output
+            cb.call("[radare2 Error] Failed to attach to PID #{res.pid}: #{res.error_message}\n")
+          end
+          res.on_complete.try(&.call(false))
+        end
+      end
+
       # Synchronizes radare2's active thread selection (`dp=<tid>`) and register flags (`.dr*`)
-      # with the thread that actually triggered the latest debug stop event (`dij`).
-      private def sync_stopped_thread_and_registers(c : Cradare2::Client) : Void
+      # with the thread that actually triggered the latest debug stop event (`dij`), and returns
+      # the parsed stop event so callers don't need extra pipe round-trips.
+      private def sync_stopped_thread_and_registers(c : Cradare2::Client) : DebugStopEvent
+        tid = 0_i64
+        ev_type = ""
+        stopreason = ""
+        sig = 0
+
         raw_dij = (c.cmd("dij") rescue "").strip
         if !raw_dij.empty? && raw_dij.starts_with?("{")
           if parsed = (::JSON.parse(raw_dij) rescue nil)
-            if tid = parsed["tid"]?.try(&.as_i64?)
-              if tid > 0_i64
-                c.cmd("dp=#{tid}") rescue nil
-              end
+            tid = parsed["tid"]?.try(&.as_i64?) || 0_i64
+            ev_type = parsed["type"]?.try(&.as_s?) || ""
+            if sr = parsed["stopreason"]?
+              stopreason = sr.as_s? || sr.to_s
+            end
+            sig = parsed["signal"]?.try(&.as_i?) || 0
+            if tid > 0_i64
+              c.cmd("dp=#{tid}") rescue nil
             end
           end
         end
         c.cmd(".dr*") rescue nil
+        DebugStopEvent.new(tid: tid, type: ev_type, stopreason: stopreason, signal: sig)
       end
 
       # Evaluates why `dc` stopped directly on the main thread (100% Fiber / DbgHelp / File safe)
@@ -1026,7 +1256,7 @@ module Lapis
           return
         end
 
-        sync_stopped_thread_and_registers(c)
+        stop_ev = sync_stopped_thread_and_registers(c)
         regs = c.debug.registers rescue nil
         pc = regs ? regs.pc : 0_u64
 
@@ -1036,7 +1266,7 @@ module Lapis
         end
 
         # 1. Auto-continue past Windows injected DbgUiRemoteBreakin / ntdll system stops
-        if transient_system_break?(c, pc)
+        if transient_system_break?(c, pc, stop_ev)
           sync_pending_unresolved_breakpoints(c)
           spawn_dc_worker(c)
           return
@@ -1058,7 +1288,7 @@ module Lapis
         # 3. Genuine stop (breakpoint, hardware watchpoint, manual pause, or crash exception)
         explicit = @user_interrupt_requested ? StopReason::UserInterrupt : nil
         @user_interrupt_requested = false
-        info = build_stop_state_and_inspect(c, explicit)
+        info = build_stop_state_and_inspect(c, explicit, stop_ev)
         enqueue_stop(info)
       rescue ex
         enqueue_output("[radare2 Error] Stop inspection exception: #{ex.message}\n")
@@ -1066,8 +1296,12 @@ module Lapis
       end
 
       # Queries radare2 + SymbolEngine + VariableTracer to construct StopInfo and refresh variable/trace state
-      private def build_stop_state_and_inspect(c : Cradare2::Client, explicit_reason : StopReason? = nil) : StopInfo
-        sync_stopped_thread_and_registers(c)
+      private def build_stop_state_and_inspect(
+        c : Cradare2::Client,
+        explicit_reason : StopReason? = nil,
+        existing_stop_ev : DebugStopEvent? = nil,
+      ) : StopInfo
+        stop_ev = existing_stop_ev || sync_stopped_thread_and_registers(c)
         regs = c.debug.registers
         pc = regs.pc
         loc = @symbol_engine.resolve_address_to_location(pc, c)
@@ -1089,8 +1323,7 @@ module Lapis
         end
 
         report : CrashReport? = nil
-        d_status = (c.cmd("d?") rescue "").downcase
-        if pc < 0x1000_u64 || d_status.includes?("access violation") || d_status.includes?("sigsegv") || d_status.includes?("0xc0000005")
+        if pc < 0x1000_u64 || stop_ev.crash_fault?
           reason = StopReason::Exception
           report = PluginForensics.diagnose_crash(c) rescue nil
         end

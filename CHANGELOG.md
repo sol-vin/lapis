@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+#### Non-Blocking Async `radare2` Attach, On-Demand Win32 PDB Indexing & Large-Project Editor Stability (`v0.7.27`)
+- **On-Demand Win32 `DbgHelp` PDB Resolution (`src/libgodot/debugger/pdb_symbol_engine.cr`)**:
+  - Replaced eager unfiltered `SymEnumLines(NULL, NULL)` full-PDB scans (which indexed 888,909+ stdlib/binding entries and pinned 444+ MB on the Editor Boehm GC heap for 47 MB+ game PDBs) with `SymLoadModuleEx` header loading (~34 ms, 0 MB line heap) plus lazy file-filtered `SymEnumLines` per requested `.cr` file (~15–30 ms) with miss caching per loaded-module version.
+  - Guarded `CLj` / `CL.` DWARF fallbacks with `{% unless flag?(:win32) %}` so unresolved files or non-PDB engine frames on Windows never trigger 20s+ / infinite `radare2` stalls.
+- **Fast `NativePipeTransport` Attach & Stderr Pipe Drain (`src/libgodot/debugger/native_pipe_transport.cr`)**:
+  - Enabled lightweight Windows attach flags (`-n`, `bin.dbginfo=false`, `bin.relocs.apply=false`, `bin.demangle=false`, `bin.strings=false`, `dbg.exitkills=false`), cutting attach latency ~14× (5.6–7.0 s → ~400 ms) and `r2` RAM ~6× (181 MB → ~30 MB) without killing the target process on detach.
+  - Added `cmd_with_timeout` (15 s safety timeout for inspection commands, unlimited for worker `dc`) and a background OS-thread stderr pipe drain into a bounded 16 KB buffer to prevent 4 KB Win32 anonymous pipe deadlocks.
+- **Async Background Attach, `dij` Stop-Event Parsing & `.cr`-Only Breakpoint Hygiene (`src/libgodot/debugger/radare_driver.cr`, `src/editor/debugger/session_controller.cr`, `src/editor/debugger/crystal_debugger_plugin.cr`, `src/libgodot/editor.cr`)**:
+  - Added `RadareDriver#attach_async` and `DebuggerSessionController#attach_async` so attaching `radare2` never blocks the Godot Editor main loop; deduplicated PID handshakes across TCP capture and file polling; replaced broken `c.cmd("d?")` help-text checks with parsed `dij` JSON `DebugStopEvent` inspection; filtered editor breakpoints strictly to `.cr` files; gated Auto-Attach to active `.cr` breakpoints/watches by default (with `LAPIS_DEBUGGER_AUTO_ATTACH=always` override); throttled SMB handshake/cache polling and removed redundant `dbg.call("poll")`.
+
 #### Native `radare2` Debugger Attach, PDB/DWARF `SymbolEngine`, Live `VariableTracer` & Windowed Editor UI Verification (`v0.7.26`)
 - **Thread-Safe `NativePipeTransport`, Desktop `Crystal::Debug::All` & Multi-Threaded Stop Sync (`src/libgodot/debugger/native_pipe_transport.cr`, `src/libgodot/debugger/radare_driver.cr`, `src/compiler/lapis_compiler_lib.cr`)**:
   - Added `NativePipeTransport` over raw blocking Win32/POSIX pipes with `::Thread::Mutex` and `ExecutionContext`-free `@dc_wakeups` polling in `RadareDriver`, auto-continuing past transient Windows `ntdll!DbgBreakPoint` attach breaks and synchronizing stopped thread registers via `dij` -> `dp=<tid>` + `.dr*`.

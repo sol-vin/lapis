@@ -39,7 +39,25 @@
         getter pid : Int64 = 0_i64
         getter? closed : Bool = false
 
+        DEFAULT_WIN32_ATTACH_FLAGS = [
+          "-n",
+          "-e", "bin.dbginfo=false",
+          "-e", "bin.relocs.apply=false",
+          "-e", "bin.demangle=false",
+          "-e", "bin.strings=false",
+          "-e", "dbg.exitkills=false",
+        ]
+
+        DEFAULT_POSIX_ATTACH_FLAGS = [
+          "-e", "dbg.exitkills=false",
+        ]
+
+        STDERR_BUFFER_CAP = 16_384
+
         @mutex : ::Thread::Mutex = ::Thread::Mutex.new
+        @stderr_mutex : ::Thread::Mutex = ::Thread::Mutex.new
+        @stderr_buf : IO::Memory = IO::Memory.new
+        @stderr_thread : ::Thread? = nil
         @read_buf : Bytes = Bytes.new(4096)
         @buf_pos : Int32 = 0
         @buf_len : Int32 = 0
@@ -93,10 +111,20 @@
           r2_path : String? = nil,
           flags : Array(String) = [] of String,
           timeout : Time::Span? = nil,
+          fast_attach : Bool = true,
         ) : self
+          eff_flags = [] of String
+          if fast_attach
+            {% if flag?(:win32) %}
+              eff_flags.concat(DEFAULT_WIN32_ATTACH_FLAGS) unless flags.includes?("-n")
+            {% else %}
+              eff_flags.concat(DEFAULT_POSIX_ATTACH_FLAGS)
+            {% end %}
+          end
+          eff_flags.concat(flags)
           new(
             target: target_pid.to_s,
-            flags: flags,
+            flags: eff_flags,
             debug: true,
             write: true,
             r2_path: r2_path,
@@ -126,12 +154,16 @@
         end
 
         def cmd(command : String) : String
+          cmd_with_timeout(command, @timeout)
+        end
+
+        def cmd_with_timeout(command : String, span : Time::Span?) : String
           raise Cradare2::SessionClosedError.new("Cannot execute command on a closed radare2 session") if @closed
 
           @mutex.synchronize do
             raise Cradare2::SessionClosedError.new("Cannot execute command on a closed radare2 session") if @closed
             write_command(command)
-            read_until_nul(@timeout)
+            read_until_nul(span)
           end
         end
 
@@ -310,55 +342,66 @@
         end
 
         private def read_stderr_diagnostic : String
-          {% if flag?(:win32) %}
-            return "" if @h_stderr_read == LibC::INVALID_HANDLE_VALUE
-            peek_fn = @@fn_peek_pipe
-            return "" unless peek_fn
-            io = IO::Memory.new
-            tmp = Bytes.new(1024)
-            3.times do
-              avail = 0_u32
-              ok = peek_fn.call(@h_stderr_read, Pointer(Void).null, 0_u32, Pointer(UInt32).null, pointerof(avail), Pointer(UInt32).null)
-              if ok != 0 && avail > 0_u32
-                while avail > 0_u32
-                  to_read = avail < tmp.size.to_u32 ? avail : tmp.size.to_u32
-                  got = 0_u32
-                  rok = LibC.ReadFile(@h_stderr_read, tmp.to_unsafe, to_read, pointerof(got), Pointer(LibC::OVERLAPPED).null)
-                  break if rok == 0 || got == 0_u32
-                  io.write(tmp[0, got.to_i32])
-                  ok2 = peek_fn.call(@h_stderr_read, Pointer(Void).null, 0_u32, Pointer(UInt32).null, pointerof(avail), Pointer(UInt32).null)
-                  break if ok2 == 0
-                end
-                break
-              end
-              Crystal::System::Thread.sleep(10.milliseconds)
-            end
-            err_text = io.to_s.strip
-            err_text.empty? ? "" : "\nRadare2 stderr:\n#{err_text}"
-          {% elsif flag?(:unix) %}
-            return "" if @err_fd < 0
-            io = IO::Memory.new
-            tmp = Bytes.new(1024)
-            pfd = LibR2NativeUnix::PollFd.new
-            pfd.fd = @err_fd
-            pfd.events = LibR2NativeUnix::POLLIN
-            pfd.revents = 0_i16
-            if LibR2NativeUnix.r2_native_poll(pointerof(pfd).as(Void*), 1_u64, 30) > 0
-              loop do
-                n = LibC.read(@err_fd, tmp.to_unsafe.as(Void*), tmp.size)
-                break if n <= 0
-                io.write(tmp[0, n.to_i32])
-                pfd.revents = 0_i16
-                break if LibR2NativeUnix.r2_native_poll(pointerof(pfd).as(Void*), 1_u64, 0) <= 0
-              end
-            end
-            err_text = io.to_s.strip
-            err_text.empty? ? "" : "\nRadare2 stderr:\n#{err_text}"
-          {% else %}
-            ""
-          {% end %}
+          Crystal::System::Thread.sleep(10.milliseconds)
+          err_text = @stderr_mutex.synchronize { @stderr_buf.to_s.strip }
+          err_text.empty? ? "" : "\nRadare2 stderr:\n#{err_text}"
         rescue
           ""
+        end
+
+        private def append_stderr_chunk(slice : Bytes) : Nil
+          return if slice.empty?
+          @stderr_mutex.synchronize do
+            if @stderr_buf.size + slice.size > STDERR_BUFFER_CAP
+              existing = @stderr_buf.to_slice
+              keep = STDERR_BUFFER_CAP // 2
+              tail = existing.size > keep ? existing[existing.size - keep, keep].dup : existing.dup
+              @stderr_buf.clear
+              @stderr_buf.write(tail) unless tail.empty?
+            end
+            @stderr_buf.write(slice)
+          end
+        end
+
+        # Continuously drains radare2's stderr pipe on an ExecutionContext-free OS thread so the
+        # 4 KB Win32 anonymous pipe (or POSIX pipe) can never fill and deadlock radare2 during attach/dc.
+        private def start_stderr_drain_thread : Nil
+          {% if flag?(:win32) %}
+            h_err = @h_stderr_read
+            return if h_err == LibC::INVALID_HANDLE_VALUE
+            @stderr_thread = ::Thread.new do
+              tmp = Bytes.new(1024)
+              loop do
+                break if @closed
+                got = 0_u32
+                ok = LibC.ReadFile(
+                  h_err,
+                  tmp.to_unsafe,
+                  tmp.size.to_u32,
+                  pointerof(got),
+                  Pointer(LibC::OVERLAPPED).null
+                )
+                break if ok == 0 || got == 0_u32
+                append_stderr_chunk(tmp[0, got.to_i32])
+              end
+            end
+          {% elsif flag?(:unix) %}
+            fd = @err_fd
+            return if fd < 0
+            @stderr_thread = ::Thread.new do
+              tmp = Bytes.new(1024)
+              loop do
+                break if @closed
+                n = LibC.read(fd, tmp.to_unsafe.as(Void*), tmp.size)
+                if n < 0
+                  next if Errno.value == Errno::EINTR
+                  break
+                end
+                break if n == 0
+                append_stderr_chunk(tmp[0, n.to_i32])
+              end
+            end
+          {% end %}
         end
 
         private def spawn_raw_process(bin : String, args : Array(String)) : Nil
@@ -442,6 +485,7 @@
             @h_stderr_read = err_r
             @h_process = pi.hProcess
             @pid = pi.dwProcessId.to_i64
+            start_stderr_drain_thread
           {% else %}
             proc = Process.new(
               command: bin,
@@ -467,6 +511,7 @@
                 end
               {% end %}
             end
+            start_stderr_drain_thread
           {% end %}
         rescue ex : Cradare2::TransportError
           raise ex

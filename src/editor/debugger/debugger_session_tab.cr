@@ -411,7 +411,7 @@ module Godot
         chk_auto.name = "AutoAttachCheck"
         chk_auto.text = "Auto-Attach"
         chk_auto.button_pressed = true
-        chk_auto.tooltip_text = "Automatically attach radare2 before _ready() when launching scenes from the editor."
+        chk_auto.tooltip_text = "Automatically attach radare2 before _ready() when .cr breakpoints or watches are set (manual Attach always works on demand)."
         chk_auto.toggled.connect do |val|
           if cb = @on_auto_attach_toggle_callback
             cb.call(val)

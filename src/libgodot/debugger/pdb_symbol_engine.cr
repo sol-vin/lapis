@@ -90,6 +90,18 @@ module Lapis
         def refresh_modules(client : Cradare2::Client, extra_search_dirs : Array(String) = [] of String) : Nil
         end
 
+        def loaded_module_count : Int32
+          0
+        end
+
+        def loaded_bases_version : UInt64
+          0_u64
+        end
+
+        def indexed_line_count : Int32
+          0
+        end
+
         def resolve_line_to_address(file : String, line : Int32, client : Cradare2::Client? = nil) : ResolvedLine?
           nil
         end
@@ -240,6 +252,7 @@ module Lapis
           alias SymUnloadModule64Fn = (Void*, UInt64) -> Int32
           alias SymEnumLinesFn = (Void*, UInt64, UInt8*, UInt8*, Void*, Void*) -> Int32
           alias SymGetLineFromAddr64Fn = (Void*, UInt64, UInt32*, LibDbgHelpDyn::ImagehlpLine64*) -> Int32
+          alias SymGetLineFromName64Fn = (Void*, UInt8*, UInt8*, UInt32, Int64*, LibDbgHelpDyn::ImagehlpLine64*) -> Int32
           alias SymFromAddrFn = (Void*, UInt64, UInt64*, LibDbgHelpDyn::SymbolInfoBuf*) -> Int32
           alias SymSetContextFn = (Void*, LibDbgHelpDyn::ImagehlpStackFrame*, Void*) -> Int32
           alias SymEnumSymbolsFn = (Void*, UInt64, UInt8*, Void*, Void*) -> Int32
@@ -256,6 +269,7 @@ module Lapis
           @@fn_sym_unload_mod : SymUnloadModule64Fn? = nil
           @@fn_sym_enum_lines : SymEnumLinesFn? = nil
           @@fn_sym_get_line : SymGetLineFromAddr64Fn? = nil
+          @@fn_sym_get_line_name : SymGetLineFromName64Fn? = nil
           @@fn_sym_from_addr : SymFromAddrFn? = nil
           @@fn_sym_set_ctx : SymSetContextFn? = nil
           @@fn_sym_enum_syms : SymEnumSymbolsFn? = nil
@@ -280,6 +294,7 @@ module Lapis
             p_unload = LibDbgHelpDyn.GetProcAddress(h_dbg, "SymUnloadModule64")
             p_elines = LibDbgHelpDyn.GetProcAddress(h_dbg, "SymEnumLines")
             p_gline = LibDbgHelpDyn.GetProcAddress(h_dbg, "SymGetLineFromAddr64")
+            p_gline_name = LibDbgHelpDyn.GetProcAddress(h_dbg, "SymGetLineFromName64")
             p_faddr = LibDbgHelpDyn.GetProcAddress(h_dbg, "SymFromAddr")
             p_sctx = LibDbgHelpDyn.GetProcAddress(h_dbg, "SymSetContext")
             p_esyms = LibDbgHelpDyn.GetProcAddress(h_dbg, "SymEnumSymbols")
@@ -298,6 +313,7 @@ module Lapis
             @@fn_sym_unload_mod = SymUnloadModule64Fn.new(p_unload, Pointer(Void).null)
             @@fn_sym_enum_lines = SymEnumLinesFn.new(p_elines, Pointer(Void).null)
             @@fn_sym_get_line = SymGetLineFromAddr64Fn.new(p_gline, Pointer(Void).null)
+            @@fn_sym_get_line_name = p_gline_name.null? ? nil : SymGetLineFromName64Fn.new(p_gline_name, Pointer(Void).null)
             @@fn_sym_from_addr = SymFromAddrFn.new(p_faddr, Pointer(Void).null)
             @@fn_sym_set_ctx = SymSetContextFn.new(p_sctx, Pointer(Void).null)
             @@fn_sym_enum_syms = SymEnumSymbolsFn.new(p_esyms, Pointer(Void).null)
@@ -309,7 +325,10 @@ module Lapis
 
         @lines_by_file : Hash(String, Array(LineEntry)) = Hash(String, Array(LineEntry)).new
         @lines_by_basename : Hash(String, Array(LineEntry)) = Hash(String, Array(LineEntry)).new
+        @indexed_files : Set(String) = Set(String).new
+        @loaded_bases_version : UInt64 = 0_u64
         @project_dirs : Array(String) = [] of String
+        @data_mutex : ::Thread::Mutex = ::Thread::Mutex.new
 
         IGNORED_MODULE_SUBSTRINGS = [
           "ntdll", "kernel32", "kernelbase", "ucrtbase", "msvcrt", "vcruntime",
@@ -330,7 +349,25 @@ module Lapis
         def add_project_dir(dir : String) : Nil
           clean = dir.strip.gsub('\\', '/').rstrip('/')
           return if clean.empty?
-          @project_dirs << clean unless @project_dirs.includes?(clean)
+          @data_mutex.synchronize do
+            @project_dirs << clean unless @project_dirs.includes?(clean)
+          end
+        end
+
+        def loaded_module_count : Int32
+          {% if flag?(:win32) %}
+            @@dbg_mutex.synchronize { @loaded_bases.size }
+          {% else %}
+            @data_mutex.synchronize { @lines_by_file.empty? ? 0 : 1 }
+          {% end %}
+        end
+
+        def loaded_bases_version : UInt64
+          @data_mutex.synchronize { @loaded_bases_version }
+        end
+
+        def indexed_line_count : Int32
+          @data_mutex.synchronize { @lines_by_file.values.sum(&.size) }
         end
 
         # Scans loaded modules in the debugged process and indexes their source line tables
@@ -369,15 +406,23 @@ module Lapis
         # Resolves a source file and 1-based line number to a live target virtual memory address.
         def resolve_line_to_address(file : String, line : Int32, client : Cradare2::Client? = nil) : ResolvedLine?
           return nil if line <= 0
-          if (@lines_by_file.empty? && client)
-            refresh_modules(client)
-          end
 
-          entries = matching_file_entries(file)
-          if entries.empty? && client
-            refresh_modules(client)
-            entries = matching_file_entries(file)
-          end
+          {% if flag?(:win32) %}
+            if loaded_module_count == 0 && client
+              refresh_modules(client)
+            end
+            ensure_file_lines_indexed_win32(file)
+            entries = @data_mutex.synchronize { matching_file_entries_unlocked(file) }
+          {% else %}
+            if @data_mutex.synchronize { @lines_by_file.empty? } && client
+              refresh_modules(client)
+            end
+            entries = @data_mutex.synchronize { matching_file_entries_unlocked(file) }
+            if entries.empty? && client
+              refresh_modules(client)
+              entries = @data_mutex.synchronize { matching_file_entries_unlocked(file) }
+            end
+          {% end %}
 
           if !entries.empty?
             # 1. Exact line match
@@ -396,13 +441,15 @@ module Lapis
             end
           end
 
-          # Fallback: query Cradare2 DWARF/CLj directly if available
-          if c = client
-            mappings = c.crystal.lines.for_line(file, line) rescue [] of Cradare2::Lines::InstructionMapping
-            if m = mappings.first?
-              return ResolvedLine.new(file, line, m.address, "")
+          {% unless flag?(:win32) %}
+            # Fallback: query Cradare2 DWARF/CLj directly on POSIX where DWARF is present
+            if c = client
+              mappings = c.crystal.lines.for_line(file, line) rescue [] of Cradare2::Lines::InstructionMapping
+              if m = mappings.first?
+                return ResolvedLine.new(file, line, m.address, "")
+              end
             end
-          end
+          {% end %}
 
           nil
         end
@@ -415,35 +462,36 @@ module Lapis
             if loc = resolve_address_win32(address, client)
               return loc
             end
+            return nil
+          {% else %}
+            if c = client
+              line_info = c.cmd("CL. @ 0x#{address.to_s(16)}").strip rescue ""
+              file_path = ""
+              line_num = 0
+              if m = line_info.match(/(.+):(\d+)/)
+                cand_f = m[1].strip.gsub('\\', '/')
+                if cand_f != "??" && !cand_f.includes?("Cannot")
+                  file_path = cand_f
+                  line_num = m[2].to_i32? || 0
+                end
+              end
+              if file_path.empty?
+                if loc_m = (c.crystal.lines.at(address) rescue nil)
+                  file_path = loc_m.normalized_file
+                  line_num = loc_m.line
+                end
+              end
+              raw_fn = c.cmd("fd @ 0x#{address.to_s(16)}").strip rescue ""
+              demangled = raw_fn.empty? ? "0x#{address.to_s(16)}" : Cradare2::Util::Demangler.demangle(raw_fn, c.transport)
+              mod = c.debug.module_at(address) rescue nil
+              mod_name = mod ? mod.name : ""
+              if !file_path.empty? && line_num > 0
+                return ResolvedLocation.new(file_path, line_num, demangled, mod_name, address)
+              end
+            end
+
+            nil
           {% end %}
-
-          if c = client
-            line_info = c.cmd("CL. @ 0x#{address.to_s(16)}").strip rescue ""
-            file_path = ""
-            line_num = 0
-            if m = line_info.match(/(.+):(\d+)/)
-              cand_f = m[1].strip.gsub('\\', '/')
-              if cand_f != "??" && !cand_f.includes?("Cannot")
-                file_path = cand_f
-                line_num = m[2].to_i32? || 0
-              end
-            end
-            if file_path.empty?
-              if loc_m = (c.crystal.lines.at(address) rescue nil)
-                file_path = loc_m.normalized_file
-                line_num = loc_m.line
-              end
-            end
-            raw_fn = c.cmd("fd @ 0x#{address.to_s(16)}").strip rescue ""
-            demangled = raw_fn.empty? ? "0x#{address.to_s(16)}" : Cradare2::Util::Demangler.demangle(raw_fn, c.transport)
-            mod = c.debug.module_at(address) rescue nil
-            mod_name = mod ? mod.name : ""
-            if !file_path.empty? && line_num > 0
-              return ResolvedLocation.new(file_path, line_num, demangled, mod_name, address)
-            end
-          end
-
-          nil
         end
 
         # Inspects all scoped parameters, local variables, and `self.@ivar` fields at the current execution point.
@@ -452,7 +500,7 @@ module Lapis
           active_pc = pc > 0_u64 ? pc : regs.pc
           return [] of VariableInfo if active_pc == 0_u64
 
-          if @lines_by_file.empty?
+          if loaded_module_count == 0
             refresh_modules(client)
           end
 
@@ -606,8 +654,12 @@ module Lapis
               @session_handle = Pointer(Void).null
             end
           {% end %}
-          @lines_by_file.clear
-          @lines_by_basename.clear
+          @data_mutex.synchronize do
+            @lines_by_file.clear
+            @lines_by_basename.clear
+            @indexed_files.clear
+            @loaded_bases_version = 0_u64
+          end
         end
 
         private def format_crystal_string(client : Cradare2::Client, str_ptr : UInt64) : String
@@ -623,22 +675,25 @@ module Lapis
           "0x#{str_ptr.to_s(16)}"
         end
 
-        private def matching_file_entries(file : String) : Array(LineEntry)
+        private def matching_file_entries_unlocked(file : String) : Array(LineEntry)
           norm = self.class.normalize_source_path(file)
           if exact = @lines_by_file[norm]?
-            return exact
+            return exact.dup
           end
 
           # Suffix match (e.g. "src/main.cr" matching "z:/lapis/spec/fixtures/.../src/main.cr")
           suffix = norm.starts_with?('/') ? norm : "/#{norm}"
           @lines_by_file.each do |k, list|
             if k == norm || k.ends_with?(suffix) || norm.ends_with?("/#{k}")
-              return list
+              return list.dup
             end
           end
 
           base = File.basename(norm)
-          @lines_by_basename[base]? || [] of LineEntry
+          if by_base = @lines_by_basename[base]?
+            return by_base.dup
+          end
+          [] of LineEntry
         end
 
         private def select_post_prologue_entry(entries : Array(LineEntry)) : LineEntry
@@ -676,8 +731,10 @@ module Lapis
           norm = self.class.normalize_source_path(file)
           base = File.basename(norm)
           entry = LineEntry.new(file.gsub('\\', '/'), norm, base, line, address, module_name)
-          (@lines_by_file[norm] ||= [] of LineEntry) << entry
-          (@lines_by_basename[base] ||= [] of LineEntry) << entry
+          @data_mutex.synchronize do
+            (@lines_by_file[norm] ||= [] of LineEntry) << entry
+            (@lines_by_basename[base] ||= [] of LineEntry) << entry
+          end
         end
 
         private def inspect_variables_fallback(client : Cradare2::Client, regs : Cradare2::Model::Registers) : Array(VariableInfo)
@@ -706,8 +763,12 @@ module Lapis
 
         {% unless flag?(:win32) %}
           private def refresh_modules_dwarf(client : Cradare2::Client, mods : Array(Cradare2::Model::ModuleInfo)) : Nil
-            @lines_by_file.clear
-            @lines_by_basename.clear
+            @data_mutex.synchronize do
+              @lines_by_file.clear
+              @lines_by_basename.clear
+              @indexed_files.clear
+              @loaded_bases_version += 1_u64
+            end
 
             # Query live r2 CLj if already populated
             clj_raw = client.cmd("CLj").strip rescue ""
@@ -724,7 +785,7 @@ module Lapis
               end
             end
 
-            return unless @lines_by_file.empty?
+            return unless @data_mutex.synchronize { @lines_by_file.empty? }
 
             # Offline DWARF CLj extraction per loaded module, relocated to mod.base_address
             mods.each do |mod|
@@ -790,8 +851,9 @@ module Lapis
             @@dbg_mutex.synchronize do
               return unless self.class.ensure_dbghelp_loaded!
 
+              proj_dirs_snap = @data_mutex.synchronize { @project_dirs.dup }
               search_dirs = [] of String
-              @project_dirs.each do |pd|
+              proj_dirs_snap.each do |pd|
                 search_dirs << pd.gsub('/', '\\')
                 search_dirs << File.join(pd, "bin").gsub('/', '\\')
                 search_dirs << File.join(pd, "addons", "crystal_integration", "bin").gsub('/', '\\')
@@ -821,12 +883,9 @@ module Lapis
                 @session_initialized = true
               end
 
-              @lines_by_file.clear
-              @lines_by_basename.clear
-
               load_fn = @@fn_sym_load_mod.not_nil!
               unload_fn = @@fn_sym_unload_mod.not_nil!
-              enum_lines_fn = @@fn_sym_enum_lines.not_nil!
+              bases_changed = false
 
               # Unload any stale module bases that changed across hot-reload
               current_bases = mods.map(&.base_address).to_set
@@ -834,42 +893,107 @@ module Lapis
               stale_bases.each do |sb|
                 unload_fn.call(@session_handle, sb)
                 @loaded_bases.delete(sb)
+                bases_changed = true
               end
 
+              # Load PDB headers only (O(modules), ~30ms) — never eagerly enumerate all PDB lines!
+              # Individual source files are indexed lazily on demand via file-filtered SymEnumLines.
               mods.each do |mod|
+                next if @loaded_bases.has_key?(mod.base_address)
                 mod_path = resolve_disk_module_path(mod)
                 next unless mod_path && File.file?(mod_path)
 
-                if !@loaded_bases.has_key?(mod.base_address)
-                  fsize = File.size(mod_path).to_u32
-                  loaded_base = load_fn.call(
-                    @session_handle,
-                    Pointer(Void).null,
-                    mod_path.to_unsafe,
-                    mod.name.to_unsafe,
-                    mod.base_address,
-                    fsize,
-                    Pointer(Void).null,
-                    0_u32
-                  )
-                  if loaded_base != 0_u64
-                    @loaded_bases[loaded_base] = mod.name
-                  end
-                end
-
-                if @loaded_bases.has_key?(mod.base_address)
-                  collector = WinLineCollector.new(self, mod.name)
-                  cb = ->(info_ptr : LibDbgHelpDyn::SrcCodeInfo*, ctx_ptr : Void*) : Int32 {
-                    c = ctx_ptr.as(WinLineCollector)
-                    fname = String.new(info_ptr.value.file_name.to_unsafe)
-                    lnum = info_ptr.value.line_number.to_i32
-                    addr = info_ptr.value.address
-                    c.engine.record_win_line_from_cb(fname, lnum, addr, c.mod_name)
-                    1
-                  }
-                  enum_lines_fn.call(@session_handle, mod.base_address, Pointer(UInt8).null, Pointer(UInt8).null, cb.pointer, collector.as(Void*))
+                fsize = File.size(mod_path).to_u32
+                loaded_base = load_fn.call(
+                  @session_handle,
+                  Pointer(Void).null,
+                  mod_path.to_unsafe,
+                  mod.name.to_unsafe,
+                  mod.base_address,
+                  fsize,
+                  Pointer(Void).null,
+                  0_u32
+                )
+                if loaded_base != 0_u64
+                  @loaded_bases[loaded_base] = mod.name
+                  bases_changed = true
                 end
               end
+
+              if bases_changed
+                @data_mutex.synchronize do
+                  @lines_by_file.clear
+                  @lines_by_basename.clear
+                  @indexed_files.clear
+                  @loaded_bases_version += 1_u64
+                end
+              end
+            end
+          end
+
+          # Lazily indexes PDB line entries for a single requested source file via file-filtered SymEnumLines.
+          # Caches both hits and misses per `@loaded_bases_version` so large PDBs (45+ MB) resolve in ~15-30ms
+          # with hundreds of entries instead of scanning 900,000+ stdlib/engine lines.
+          private def ensure_file_lines_indexed_win32(file : String) : Nil
+            norm = self.class.normalize_source_path(file)
+            return if norm.empty?
+            already = @data_mutex.synchronize { @indexed_files.includes?(norm) }
+            return if already
+
+            @@dbg_mutex.synchronize do
+              return unless @session_initialized
+              enum_lines_fn = @@fn_sym_enum_lines
+              return unless enum_lines_fn
+              return if @loaded_bases.empty?
+
+              already_locked = @data_mutex.synchronize { @indexed_files.includes?(norm) }
+              return if already_locked
+
+              proj_dirs_snap = @data_mutex.synchronize { @project_dirs.dup }
+              clean_fwd = file.strip.gsub('\\', '/')
+              clean_fwd = clean_fwd.lchop("res://") if clean_fwd.starts_with?("res://")
+              clean_fwd = clean_fwd.lchop("./") if clean_fwd.starts_with?("./")
+              base_name = File.basename(clean_fwd)
+
+              # Build ordered filter masks: exact Windows path first (~25ms), then wildcard basename (~90ms)
+              masks = [] of String
+              if clean_fwd.size >= 2 && clean_fwd[1] == ':'
+                win_exact = clean_fwd[0].upcase.to_s + clean_fwd[1..].gsub('/', '\\')
+                masks << win_exact
+              else
+                proj_dirs_snap.each do |pd|
+                  cand = File.join(pd, clean_fwd).gsub('/', '\\')
+                  if cand.size >= 2 && cand[1] == ':'
+                    cand = cand[0].upcase.to_s + cand[1..]
+                  end
+                  masks << cand unless masks.includes?(cand)
+                end
+              end
+              wildcard_mask = "*#{base_name}"
+              masks << wildcard_mask unless base_name.empty? || masks.includes?(wildcard_mask)
+
+              cb = ->(info_ptr : LibDbgHelpDyn::SrcCodeInfo*, ctx_ptr : Void*) : Int32 {
+                c = ctx_ptr.as(WinLineCollector)
+                fname = String.new(info_ptr.value.file_name.to_unsafe)
+                lnum = info_ptr.value.line_number.to_i32
+                addr = info_ptr.value.address
+                c.engine.record_win_line_from_cb(fname, lnum, addr, c.mod_name)
+                1
+              }
+
+              found_any = false
+              masks.each do |mask|
+                @loaded_bases.each do |mod_base, mod_name|
+                  before_cnt = @data_mutex.synchronize { @lines_by_file.values.sum(&.size) }
+                  collector = WinLineCollector.new(self, mod_name)
+                  enum_lines_fn.call(@session_handle, mod_base, Pointer(UInt8).null, mask.to_unsafe, cb.pointer, collector.as(Void*))
+                  after_cnt = @data_mutex.synchronize { @lines_by_file.values.sum(&.size) }
+                  found_any = true if after_cnt > before_cnt
+                end
+                break if found_any
+              end
+
+              @data_mutex.synchronize { @indexed_files.add(norm) }
             end
           end
 
@@ -881,7 +1005,8 @@ module Lapis
             if (mpath = mod.path) && !mpath.empty? && File.file?(mpath)
               return mpath
             end
-            @project_dirs.each do |pd|
+            proj_dirs_snap = @data_mutex.synchronize { @project_dirs.dup }
+            proj_dirs_snap.each do |pd|
               [
                 File.join(pd, "addons", "crystal_integration", "bin", mod.name),
                 File.join(pd, "bin", mod.name),

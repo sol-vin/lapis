@@ -95,12 +95,35 @@ describe "Live radare2 Breakpoints, Symbols & Variable Tracing" do
         end
         target_pid = File.read(pid_file).strip.to_i64
 
-        # 1. Queue source-line breakpoint BEFORE attach and attach with auto_continue
+        # 1. Queue source-line breakpoint BEFORE attach and attach asynchronously with auto_continue
         bp = driver.set_breakpoint(src_main, bp_tick_entry)
-        attached = driver.attach(target_pid, auto_continue: true)
-        attached.should be_true, "driver.attach(#{target_pid}) failed: #{driver_logs.join}"
+        attach_done = false
+        attach_ok = false
+        started = driver.attach_async(target_pid, auto_continue: true) do |ok|
+          attach_ok = ok
+          attach_done = true
+        end
+        started.should be_true
+        attach_deadline = Time.instant + 20.seconds
+        while !attach_done && Time.instant < attach_deadline
+          driver.poll
+          sleep 15.milliseconds
+        end
+        attach_done.should be_true, "driver.attach_async(#{target_pid}) did not finish in time (state=#{driver.state}, logs=#{driver_logs.join})"
+        attach_ok.should be_true, "driver.attach_async(#{target_pid}) failed: #{driver_logs.join}"
         bp.resolved.should be_true, "Breakpoint at #{src_main}:#{bp_tick_entry} did not resolve (addr=0x#{bp.address.to_s(16)}, mods=#{(driver.client.try(&.debug.modules.map(&.name)) rescue nil)}, logs=#{driver_logs.join})"
         bp.address.should be > 0_u64
+        {% if flag?(:win32) %}
+          # On Windows, lazy per-file SymEnumLines only indexes files with breakpoints, never the entire PDB
+          driver.symbol_engine.indexed_line_count.should be > 0
+          driver.symbol_engine.indexed_line_count.should be < 50_000
+        {% end %}
+
+        # Verify unresolved / non-existent file lookup returns nil rapidly without CLj stall
+        t_miss = Time.instant
+        missing_res = driver.symbol_engine.resolve_line_to_address("Z:/nonexistent/fake_script.gd", 42, driver.client)
+        missing_res.should be_nil
+        (Time.instant - t_miss).total_seconds.should be < 3.0
 
         # Release the gate so _process invokes apply_damage_tick(12, 1)
         File.write(gate_file, "go")
@@ -235,5 +258,12 @@ describe "Live radare2 Breakpoints, Symbols & Variable Tracing" do
         FileUtils.rm_rf(temp_proj) rescue nil
       end
     {% end %}
+  end
+
+  it "parses DebugStopEvent crash faults accurately from dij stop reasons" do
+    Lapis::Debugger::DebugStopEvent.new(tid: 1_i64, type: "breakpoint", stopreason: "breakpoint", signal: 5).crash_fault?.should be_false
+    Lapis::Debugger::DebugStopEvent.new(tid: 1_i64, type: "segfault", stopreason: "", signal: 0).crash_fault?.should be_true
+    Lapis::Debugger::DebugStopEvent.new(tid: 1_i64, type: "exception", stopreason: "0xc0000005 access violation", signal: 0).crash_fault?.should be_true
+    Lapis::Debugger::DebugStopEvent.new(tid: 1_i64, type: "signal", stopreason: "", signal: 11).crash_fault?.should be_true
   end
 end

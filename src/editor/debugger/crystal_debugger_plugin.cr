@@ -24,8 +24,11 @@ module Godot
     getter sessions : Hash(Int32, DebuggerSessionController) = Hash(Int32, DebuggerSessionController).new
     getter active_breakpoints : Hash(String, Set(Int32)) = Hash(String, Set(Int32)).new
     @handled_handshake_pids : Set(Int64) = Set(Int64).new
+    @handshake_poll_counter : Int32 = 0
     @manifest_refresh_counter : Int32 = 0
     @breakpoints_explicitly_cleared : Bool = false
+    @cached_script_cache_sig : Tuple(Int64, Int64)? = nil
+    @cached_script_cache_bps : Hash(String, Set(Int32)) = Hash(String, Set(Int32)).new
 
     godot_initialize do
       @@instance = self
@@ -249,13 +252,22 @@ module Godot
 
         if ctrl = @sessions[session_id]?
           ctrl.update_role(role, pid)
-          if @auto_attach && pid > 0 && !ctrl.session.pointer.null?
-            if ctrl.driver.state == Debugger::DriverState::Detached || ctrl.driver.state == Debugger::DriverState::Terminated
-              sync_editor_breakpoints rescue nil
-              push_breakpoints_to_controller(ctrl)
-              ctrl.attach(pid, auto_continue: true)
+          if pid > 0 && !ctrl.session.pointer.null?
+            if !@handled_handshake_pids.includes?(pid)
+              if should_auto_attach_now? &&
+                 (ctrl.driver.state == Debugger::DriverState::Detached || ctrl.driver.state == Debugger::DriverState::Terminated)
+                @handled_handshake_pids.add(pid)
+                sync_editor_breakpoints rescue nil
+                push_breakpoints_to_controller(ctrl)
+                ctrl.attach_async(pid, auto_continue: true) do |_ok|
+                  write_handshake_ack(pid)
+                end
+              else
+                write_handshake_ack(pid)
+              end
+            else
+              write_handshake_ack(pid)
             end
-            write_handshake_ack(pid)
           end
         end
         return true
@@ -307,9 +319,28 @@ module Godot
       false
     end
 
+    # Returns true if `path` is a Crystal source file eligible for native PDB/DWARF breakpoints
+    def self.crystal_source_path?(path : String) : Bool
+      path.strip.downcase.ends_with?(".cr")
+    end
+
+    # Returns true if Auto-Attach should actively spawn radare2 on Play.
+    # By default, only attaches automatically when at least one `.cr` breakpoint or variable watch/tracepoint
+    # is armed so 0-breakpoint playtests incur zero Windows DebugActiveProcess startup pause.
+    # Set `LAPIS_DEBUGGER_AUTO_ATTACH=always` to force unconditional auto-attach even with 0 breakpoints.
+    def should_auto_attach_now? : Bool
+      return false unless @auto_attach
+      return true if ENV["LAPIS_DEBUGGER_AUTO_ATTACH"]?.try(&.downcase) == "always"
+      return true if @active_breakpoints.any? { |_, lines| !lines.empty? }
+      return true if @sessions.values.any? { |s| !s.driver.tracer.watches.empty? }
+      false
+    end
+
     # Handles gutter breakpoint click events from Godot's Script Editor (1-based line numbers)
     def handle_breakpoint_toggle(res_path : String, line : Int32, enabled : Bool) : Void
       clean_path = globalize_res_path(res_path)
+      return unless self.class.crystal_source_path?(clean_path)
+
       lines = @active_breakpoints[clean_path] ||= Set(Int32).new
       target_line = line > 0 ? line : 1
 
@@ -322,6 +353,7 @@ module Godot
         Godot.log_trace("Debugger", "[CrystalDebuggerPlugin] Breakpoint set: #{File.basename(clean_path)}:#{target_line}")
       else
         lines.delete(target_line)
+        @active_breakpoints.delete(clean_path) if lines.empty?
         @sessions.each_value do |ctrl|
           ctrl.remove_breakpoint(clean_path, target_line)
         end
@@ -341,6 +373,7 @@ module Godot
         end
       end
       @active_breakpoints.clear
+      write_session_handshake_manifest
       Godot.log_debug("Debugger", "[CrystalDebuggerPlugin] All native breakpoints cleared.")
     end
 
@@ -348,11 +381,18 @@ module Godot
 
     # Polling hook called from plugin _process
     def poll : Void
-      poll_handshake_ready_files if @auto_attach
       @sessions.each_value(&.poll)
 
+      if @auto_attach
+        @handshake_poll_counter += 1
+        if @handshake_poll_counter >= 6
+          @handshake_poll_counter = 0
+          poll_handshake_ready_files
+        end
+      end
+
       @poll_counter += 1
-      if @poll_counter >= 20
+      if @poll_counter >= 60
         @poll_counter = 0
         sync_editor_breakpoints rescue nil
       end
@@ -383,6 +423,7 @@ module Godot
           next if token.empty?
           if r_idx = token.rindex(':')
             res_path = token[0...r_idx].strip
+            next unless self.class.crystal_source_path?(res_path)
             if l = token[(r_idx + 1)..-1].to_i?
               clean_path = globalize_res_path(res_path)
               (found_bps[clean_path] ||= Set(Int32).new).add(l > 0 ? l : 1)
@@ -431,6 +472,7 @@ module Godot
             res_path = script_paths_by_idx[idx]
           end
           next if res_path.empty?
+          next unless self.class.crystal_source_path?(res_path)
           clean_path = globalize_res_path(res_path)
           open_global_paths.add(clean_path)
 
@@ -448,34 +490,47 @@ module Godot
       rescue
       end
 
-      # 3. Read cached breakpoints from .godot/editor/script_editor_cache.cfg ONLY for unopened scripts
-      #    when breakpoints have not been explicitly cleared in the current session.
+      # 3. Read cached `.cr` breakpoints from .godot/editor/script_editor_cache.cfg ONLY for unopened scripts
+      #    when breakpoints have not been explicitly cleared in the current session, caching by (mtime, size).
       if !@breakpoints_explicitly_cleared
         begin
           proj_dir = resolve_project_dir
           cache_file = proj_dir.empty? ? ".godot/editor/script_editor_cache.cfg" : File.join(proj_dir, ".godot", "editor", "script_editor_cache.cfg")
-          if File.exists?(cache_file)
-            curr_sec = ""
-            File.each_line(cache_file) do |cline|
-              sline = cline.strip
-              if sline.starts_with?('[') && sline.ends_with?(']')
-                curr_sec = sline[1...-1]
-              elsif curr_sec.starts_with?("res://") && sline.includes?("\"breakpoints\":")
-                clean_path = globalize_res_path(curr_sec)
-                next if open_global_paths.includes?(clean_path)
-                if bp_match = sline.match(/\"breakpoints\"\s*:\s*(?:PackedInt32Array|Array)?\s*[\(\[]([^\)\]]*)[\)\]]/)
-                  bp_match[1].scan(/\d+/).each do |match|
-                    if l0 = match[0].to_i?
-                      (found_bps[clean_path] ||= Set(Int32).new).add(l0 + 1)
+          if (fi = File.info?(cache_file))
+            sig = {fi.modification_time.to_unix_ms, fi.size.to_i64}
+            if @cached_script_cache_sig != sig
+              @cached_script_cache_sig = sig
+              parsed_cache = Hash(String, Set(Int32)).new
+              curr_sec = ""
+              File.each_line(cache_file) do |cline|
+                sline = cline.strip
+                if sline.starts_with?('[') && sline.ends_with?(']')
+                  curr_sec = sline[1...-1]
+                elsif curr_sec.starts_with?("res://") && self.class.crystal_source_path?(curr_sec) && sline.includes?("\"breakpoints\":")
+                  clean_path = globalize_res_path(curr_sec)
+                  if bp_match = sline.match(/\"breakpoints\"\s*:\s*(?:PackedInt32Array|Array)?\s*[\(\[]([^\)\]]*)[\)\]]/)
+                    bp_match[1].scan(/\d+/).each do |match|
+                      if l0 = match[0].to_i?
+                        (parsed_cache[clean_path] ||= Set(Int32).new).add(l0 + 1)
+                      end
                     end
                   end
                 end
               end
+              @cached_script_cache_bps = parsed_cache
+            end
+
+            @cached_script_cache_bps.each do |clean_path, lines|
+              next if open_global_paths.includes?(clean_path)
+              target = found_bps[clean_path] ||= Set(Int32).new
+              lines.each { |ln| target.add(ln) }
             end
           end
         rescue
         end
       end
+
+      changed = false
 
       # Add newly discovered breakpoints
       found_bps.each do |path, lines|
@@ -483,6 +538,7 @@ module Godot
         lines.each do |line|
           unless existing.includes?(line)
             existing.add(line)
+            changed = true
             @sessions.each_value do |ctrl|
               ctrl.set_breakpoint(path, line)
             end
@@ -492,17 +548,23 @@ module Godot
       end
 
       # Remove cleared breakpoints
+      empty_paths = [] of String
       @active_breakpoints.each do |path, existing|
         found = found_bps[path]? || Set(Int32).new
         to_remove = existing - found
         to_remove.each do |line|
           existing.delete(line)
+          changed = true
           @sessions.each_value do |ctrl|
             ctrl.remove_breakpoint(path, line)
           end
           Godot.log_trace("Debugger", "[CrystalDebuggerPlugin] Cleared editor breakpoint: #{File.basename(path)}:#{line}")
         end
+        empty_paths << path if existing.empty?
       end
+      empty_paths.each { |p| @active_breakpoints.delete(p) }
+
+      write_session_handshake_manifest if changed
     end
 
     private def push_breakpoints_to_controller(ctrl : DebuggerSessionController) : Void
@@ -534,10 +596,16 @@ module Godot
           if ctrl
             @handled_handshake_pids.add(pid)
             sync_editor_breakpoints rescue nil
-            push_breakpoints_to_controller(ctrl)
-            ctrl.update_role(role, pid)
-            ctrl.attach(pid, auto_continue: true)
-            write_handshake_ack(pid)
+            if should_auto_attach_now?
+              push_breakpoints_to_controller(ctrl)
+              ctrl.update_role(role, pid)
+              ctrl.attach_async(pid, auto_continue: true) do |_ok|
+                write_handshake_ack(pid)
+              end
+            else
+              ctrl.update_role(role, pid)
+              write_handshake_ack(pid)
+            end
           end
         end
       {% end %}
@@ -562,11 +630,12 @@ module Godot
         Dir.mkdir_p(dot_godot) unless Dir.exists?(dot_godot)
 
         manifest_path = File.join(dot_godot, "crystal_debugger_session.json")
-        enabled = @auto_attach && Debugger::RadareDriver.available?(@r2_path)
+        enabled = should_auto_attach_now? && Debugger::RadareDriver.available?(@r2_path)
         payload = {
-          "auto_attach"  => enabled,
-          "editor_pid"   => Process.pid.to_i64,
-          "timestamp_ms" => ::Time.utc.to_unix_ms,
+          "auto_attach"     => enabled,
+          "has_breakpoints" => @active_breakpoints.any? { |_, lines| !lines.empty? },
+          "editor_pid"      => Process.pid.to_i64,
+          "timestamp_ms"    => ::Time.utc.to_unix_ms,
         }.to_json
         File.write(manifest_path, payload)
       {% end %}

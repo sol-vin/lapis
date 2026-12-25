@@ -79,7 +79,7 @@ module Godot
       tab.set_on_attach_request do
         if @driver.state == Debugger::DriverState::Detached || @driver.state == Debugger::DriverState::Terminated
           if pid = @target_pid
-            attach(pid, auto_continue: false)
+            attach_async(pid, auto_continue: false)
           end
         else
           detach
@@ -125,10 +125,37 @@ module Godot
       nil
     end
 
-    # Attaches radare2 to the target process ID
+    # Attaches radare2 synchronously to the target process ID (used by headless specs/CLI)
     def attach(pid : Int64, auto_continue : Bool = false) : Bool
       @target_pid = pid
       success = @driver.attach(pid, auto_continue: auto_continue)
+      apply_attach_ui_result(pid, auto_continue, success)
+      success
+    end
+
+    # Non-blocking background attach for the Godot Editor UI thread
+    def attach_async(pid : Int64, auto_continue : Bool = false, &on_done : Bool -> Nil) : Bool
+      attach_async_impl(pid, auto_continue, on_done)
+    end
+
+    def attach_async(pid : Int64, auto_continue : Bool = false) : Bool
+      attach_async_impl(pid, auto_continue, nil)
+    end
+
+    private def attach_async_impl(pid : Int64, auto_continue : Bool, on_done : Proc(Bool, Nil)?) : Bool
+      @target_pid = pid
+      @tab.try(&.update_status("Attaching (PID: #{pid})...", true, is_paused: false))
+      started = @driver.attach_async(pid, auto_continue: auto_continue) do |success|
+        apply_attach_ui_result(pid, auto_continue, success)
+        on_done.try(&.call(success))
+      end
+      unless started
+        on_done.try(&.call(false))
+      end
+      started
+    end
+
+    private def apply_attach_ui_result(pid : Int64, auto_continue : Bool, success : Bool) : Void
       if success
         @tab.try(&.update_breakpoints(@driver.breakpoints.values))
         @tab.try(&.update_watches(@driver.tracer.watches.values))
@@ -141,7 +168,6 @@ module Godot
       else
         @tab.try(&.update_status("Failed to attach", false))
       end
-      success
     end
 
     # Detaches radare2 from the process

@@ -3549,9 +3549,6 @@ GDSCRIPT
       if poll_proc = @@on_poll
         poll_proc.call rescue nil
       end
-      if dbg = @@debugger_plugin
-        dbg.call("poll") rescue nil
-      end
 
       if Godot.editor_hint?
         if ::ENV["LIBGODOT_TEST_BUILD_BUTTON"]? == "1" || !::ENV["LIBGODOT_TEST_RELOAD_CYCLES"]?.nil?
