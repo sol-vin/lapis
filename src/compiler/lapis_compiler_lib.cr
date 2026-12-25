@@ -166,12 +166,12 @@ class Crystal::MainVisitor
 end
 
 class Crystal::CodeGenVisitor
-  def target_def_fun(target_def, self_type)
+  def target_def_fun(target_def, self_type, *, direct_call = false)
     if LapisEmbeddedCompiler.tick_codegen_fun!
       LapisEmbeddedCompiler.check_cancel!
       LapisEmbeddedCompiler.emit_subprogress("emitting LLVM IR (#{LapisEmbeddedCompiler.codegen_funs} functions)")
     end
-    previous_def(target_def, self_type)
+    previous_def(target_def, self_type, direct_call: direct_call)
   end
 
   {% if flag?(:wasm) %}
@@ -184,7 +184,8 @@ class Crystal::CodeGenVisitor
       self_type : Type,
       fun_module_info : ModuleInfo,
       typed_fun : LLVMTypedFunction,
-      args : Array(Arg)
+      args : Array(Arg),
+      available_externally : Bool
 
     @lapis_codegen_depth : Int32 = 0
     @lapis_deferred_bodies : Deque(DeferredFunBody)? = nil
@@ -193,7 +194,7 @@ class Crystal::CodeGenVisitor
       @lapis_deferred_bodies ||= Deque(DeferredFunBody).new
     end
 
-    def codegen_fun(mangled_name, target_def, self_type, is_exported_fun = false, fun_module_info = type_module(self_type), is_fun_literal = false, is_closure = false)
+    def codegen_fun(mangled_name, target_def, self_type, is_exported_fun = false, fun_module_info = type_module(self_type), is_fun_literal = false, is_closure = false, available_externally = false)
       can_defer = !is_closure && !is_fun_literal && !is_exported_fun && !target_def.is_a?(External)
       if can_defer && @lapis_codegen_depth > 0
         old_position = insert_block
@@ -208,6 +209,7 @@ class Crystal::CodeGenVisitor
           context.type = self_type
           context.vars = LLVMVars.new
           context.block_context = nil
+          context.proc_literal_counts = cross_module_inlinable_def?(target_def) ? Hash(UInt64, Int32).new(0) : nil
 
           @llvm_mod = fun_module_info.mod
           @llvm_context = @llvm_mod.context
@@ -215,8 +217,11 @@ class Crystal::CodeGenVisitor
           @builder = fun_module_info.builder
 
           args = codegen_fun_signature(mangled_name, target_def, self_type, false, false)
+          if available_externally
+            context.fun.linkage = LLVM::Linkage::AvailableExternally
+          end
           tf = LLVMTypedFunction.new(context.fun_type, context.fun)
-          lapis_deferred_queue << DeferredFunBody.new(mangled_name, target_def, self_type, fun_module_info, tf, args)
+          lapis_deferred_queue << DeferredFunBody.new(mangled_name, target_def, self_type, fun_module_info, tf, args, available_externally)
           tf
         end
 
@@ -243,7 +248,7 @@ class Crystal::CodeGenVisitor
 
       @lapis_codegen_depth += 1
       res = begin
-        previous_def(mangled_name, target_def, self_type, is_exported_fun, fun_module_info, is_fun_literal, is_closure)
+        previous_def(mangled_name, target_def, self_type, is_exported_fun, fun_module_info, is_fun_literal, is_closure, available_externally)
       ensure
         @lapis_codegen_depth -= 1
       end
@@ -297,8 +302,12 @@ class Crystal::CodeGenVisitor
         context.type = self_type
         context.vars = LLVMVars.new
         context.block_context = nil
+        context.proc_literal_counts = cross_module_inlinable_def?(target_def) ? Hash(UInt64, Int32).new(0) : nil
         context.fun = job.typed_fun.func
         context.fun_type = job.typed_fun.type
+        if job.available_externally
+          context.fun.linkage = LLVM::Linkage::AvailableExternally
+        end
 
         @llvm_mod = fun_module_info.mod
         @llvm_context = @llvm_mod.context

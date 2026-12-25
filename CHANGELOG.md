@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+#### Crystal `1.23-dev` Upstream Sync (`cc6bf35dc`), Cross-Module `@[AlwaysInline]`, Wasm32 `AttributeRef` ABI & RFC 0014 `select` Timers (`v0.7.25`)
+- **Upstream `crystal-lang/crystal` Sync (`b2a582595` → `cc6bf35dc`) & Embedded Stdlib VFS (`rsrc/compiler/stdlib_vfs.zip`, `src/compiler/lapis_compiler_lib.cr`)**:
+  - Synchronized `sol-vin/crystal` (`wasm32-emscripten`) and Lapis's embedded `stdlib_vfs.zip` with 28 upstream Crystal `1.23-dev` commits, including `Crystal::ABI::ArgType` `LibLLVM::AttributeRef` attributes (preserving Clang-aligned Wasm32 `sret`/`byval` and single-scalar aggregate unwrapping), RFC 0014 `Channel.select` timeout unification (`EventLoop::Emscripten#timeout`), cross-module `@[AlwaysInline]` inlining, `io_uring`/polling timer lifetime fixes, and parser/lexer AST location fixes.
+  - Updated `LapisEmbeddedCompiler`'s `Crystal::CodeGenVisitor#target_def_fun` (`*, direct_call = false`) and WebAssembly iterative worklist (`#codegen_fun(..., available_externally = false)` and `DeferredFunBody`) to propagate `context.proc_literal_counts` and `LLVM::Linkage::AvailableExternally` across multi-module `-O3` builds.
+  - Aligned `Ameba::Security::Flow::DiskFiles#collect` override in `tools/lapis/src/core/ameba_ext.cr` (`found = Array(String).new`, `: Array(String)`) with upstream `ameba-security` under Crystal `1.23-dev` `-Dpreview_overload_order`.
+
 #### `StaticSignalTable` Tombstone Recycling, 70% Load-Factor Rehashing & `TypedSignal` Fallback (`v0.7.24`)
 - **Open-Addressed Slot Tombstone Recycling & Load-Factor Rehashing (`src/lapis/core/static_signal_table.cr`)**:
   - Marked emptied signal slots (`active_count == 0` in `deactivate_record` and `clear_slot_at`) as tombstones (`occupied = true`, `emitter_id = 0_u64`), decrementing `@active_slots` while tracking `@occupied_slots` separately for probe-chain occupancy (`StaticSignalTableStats#occupied_slots`).

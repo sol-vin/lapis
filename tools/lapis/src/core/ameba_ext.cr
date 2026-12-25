@@ -117,7 +117,7 @@ class Ameba::Security::Flow::DiskFiles
     "recordings",
   }
 
-  private def collect(folder : Path, found : Array(String)) : Nil
+  private def collect(folder : Path, found = Array(String).new) : Array(String)
     Dir.each_child(File.join(@root, folder.to_s)) do |name|
       next if name.starts_with?('.')
       next if SKIPPED_FOLDERS.includes?(name)
@@ -132,8 +132,9 @@ class Ameba::Security::Flow::DiskFiles
         found << relative.to_s
       end
     end
+    found
   rescue File::Error
-    nil
+    found
   end
 end
 
