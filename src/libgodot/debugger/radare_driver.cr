@@ -739,22 +739,152 @@ module Lapis
         enqueue_stop(info)
       end
 
+      protected def self.skip_json_value(pull : ::JSON::PullParser) : Void
+        case pull.kind
+        when .int?, .float?, .null?, .bool?, .string?
+          pull.read_next
+        when .begin_array?
+          pull.read_array { skip_json_value(pull) }
+        when .begin_object?
+          pull.read_object { |_k| skip_json_value(pull) }
+        else
+          pull.read_next
+        end
+      end
+
+      protected def self.parse_dbtj_caller_pc(raw_bt : String) : UInt64
+        clean = raw_bt.strip
+        idx = clean.index('[')
+        return 0_u64 unless idx
+        caller_pc = 0_u64
+        frame_idx = 0
+        begin
+          pull = ::JSON::PullParser.new(clean[idx..-1])
+          pull.read_array do
+            if frame_idx == 1 && pull.kind.begin_object?
+              pc_val = 0_u64
+              addr_val = 0_u64
+              pull.read_object do |key|
+                if (key == "pc" || key == "addr") && (pull.kind.int? || pull.kind.string?)
+                  raw = pull.kind.int? ? pull.raw_value : pull.string_value
+                  pull.read_next
+                  parsed_u64 = if raw.starts_with?("0x") || raw.starts_with?("0X")
+                                 raw[2..].to_u64?(16) || 0_u64
+                               else
+                                 raw.to_u64? || raw.to_i64?.try(&.to_u64!) || 0_u64
+                               end
+                  if key == "pc"
+                    pc_val = parsed_u64
+                  else
+                    addr_val = parsed_u64
+                  end
+                else
+                  skip_json_value(pull)
+                end
+              end
+              caller_pc = pc_val > 0_u64 ? pc_val : addr_val
+            else
+              skip_json_value(pull)
+            end
+            frame_idx += 1
+          end
+        rescue
+        end
+        caller_pc
+      end
+
+      protected def self.parse_dij_stop_event(raw_dij : String) : DebugStopEvent
+        tid = 0_i64
+        ev_type = ""
+        stopreason = ""
+        sig = 0
+        inbp = 0_u64
+        signum = 0
+        has_inbp = false
+
+        clean = raw_dij.strip
+        if idx = clean.rindex('{')
+          begin
+            pull = ::JSON::PullParser.new(clean[idx..-1])
+            pull.read_object do |key|
+              case key
+              when "tid"
+                if pull.kind.int?
+                  tid = pull.raw_value.to_i64? || pull.raw_value.to_u64?.try(&.to_i64!) || 0_i64
+                  pull.read_next
+                else
+                  skip_json_value(pull)
+                end
+              when "type"
+                if pull.kind.string?
+                  ev_type = pull.read_string
+                else
+                  skip_json_value(pull)
+                end
+              when "stopreason"
+                if pull.kind.string?
+                  stopreason = pull.read_string
+                elsif pull.kind.int?
+                  stopreason = pull.raw_value
+                  pull.read_next
+                else
+                  skip_json_value(pull)
+                end
+              when "signal"
+                if pull.kind.int?
+                  sig = pull.raw_value.to_i32? || 0
+                  pull.read_next
+                elsif pull.kind.string?
+                  sig = pull.read_string.to_i32? || 0
+                else
+                  skip_json_value(pull)
+                end
+              when "inbp"
+                has_inbp = true
+                if pull.kind.int?
+                  inbp = pull.raw_value.to_u64? || pull.raw_value.to_i64?.try(&.to_u64!) || 0_u64
+                  pull.read_next
+                elsif pull.kind.bool?
+                  inbp = pull.read_bool ? 1_u64 : 0_u64
+                elsif pull.kind.string?
+                  s = pull.read_string
+                  inbp = (s.starts_with?("0x") || s.starts_with?("0X")) ? (s[2..].to_u64?(16) || 0_u64) : (s.to_u64? || 0_u64)
+                else
+                  skip_json_value(pull)
+                end
+              when "signum"
+                if pull.kind.int?
+                  signum = pull.raw_value.to_i32? || 0
+                  pull.read_next
+                else
+                  skip_json_value(pull)
+                end
+              else
+                skip_json_value(pull)
+              end
+            end
+          rescue
+          end
+        end
+
+        DebugStopEvent.new(
+          tid: tid,
+          type: ev_type,
+          stopreason: stopreason,
+          signal: sig,
+          inbp: inbp,
+          signum: signum,
+          has_inbp: has_inbp
+        )
+      end
+
       # Step out of current function (`dbtj` caller-frame return breakpoint under `-n` fast-attach, falling back to `dsf`)
       def step_out : Void
         return unless @state == DriverState::Paused
         c = @client
         return unless c && !c.closed?
 
-        caller_pc = 0_u64
-        raw_bt = (c.cmd("dbtj") rescue "").strip
-        if raw_bt.starts_with?("[")
-          if arr = (::JSON.parse(raw_bt).as_a? rescue nil)
-            if arr.size >= 2
-              f1 = arr[1]
-              caller_pc = (f1["pc"]? || f1["addr"]?).try { |v| v.as_i64?.try(&.to_u64!) || v.to_s.to_u64? } || 0_u64
-            end
-          end
-        end
+        caller_pc = self.class.parse_dbtj_caller_pc((c.cmd("dbtj") rescue ""))
 
         if caller_pc > 0x1000_u64
           had_bp = user_breakpoint_at?(caller_pc) != nil
@@ -1377,43 +1507,15 @@ module Lapis
       # with the thread that actually triggered the latest debug stop event (`dij`), and returns
       # the parsed stop event so callers don't need extra pipe round-trips.
       private def sync_stopped_thread_and_registers(c : Cradare2::Client) : DebugStopEvent
-        tid = 0_i64
-        ev_type = ""
-        stopreason = ""
-        sig = 0
-        inbp = 0_u64
-        signum = 0
-        has_inbp = false
-
-        raw_dij = (c.cmd("dij") rescue "").strip
-        if !raw_dij.empty? && raw_dij.starts_with?("{")
-          if parsed = (::JSON.parse(raw_dij) rescue nil)
-            tid = parsed["tid"]?.try(&.as_i64?) || 0_i64
-            ev_type = parsed["type"]?.try(&.as_s?) || ""
-            if sr = parsed["stopreason"]?
-              stopreason = sr.as_s? || sr.to_s
-            end
-            sig = parsed["signal"]?.try(&.as_i?) || 0
-            if inbp_v = parsed["inbp"]?
-              has_inbp = true
-              inbp = inbp_v.as_i64?.try(&.to_u64!) || inbp_v.to_s.to_u64? || 0_u64
-            end
-            signum = parsed["signum"]?.try(&.as_i?) || 0
-            if tid > 0_i64
-              c.cmd("dp=#{tid}") rescue nil
-            end
+        raw_dij = (c.cmd("dij") rescue "")
+        stop_ev = self.class.parse_dij_stop_event(raw_dij)
+        {% unless flag?(:win32) %}
+          if stop_ev.tid > 0_i64
+            c.cmd("dp=#{stop_ev.tid}") rescue nil
           end
-        end
+        {% end %}
         c.cmd(".dr*") rescue nil
-        DebugStopEvent.new(
-          tid: tid,
-          type: ev_type,
-          stopreason: stopreason,
-          signal: sig,
-          inbp: inbp,
-          signum: signum,
-          has_inbp: has_inbp
-        )
+        stop_ev
       end
 
       # Evaluates why `dc` stopped directly on the main thread (100% Fiber / DbgHelp / File safe)

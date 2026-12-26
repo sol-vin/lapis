@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+#### Win32 `UInt64::MAX` `dij`/`dbtj` `JSON::PullParser` & Process-vs-Thread (`dp` vs `tid`) Fix (`v0.7.30`)
+- **Overflow-Safe `dij` & `dbtj` Parsing (`src/libgodot/debugger/radare_driver.cr`, `spec/debugger_breakpoints_spec.cr`)**:
+  - Replaced `JSON.parse` on `dij` and `dbtj` outputs with `JSON::PullParser` (`RadareDriver.parse_dij_stop_event` and `RadareDriver.parse_dbtj_caller_pc`), tolerating `radare2` stdout `(pid) loading library...` prefixes and unsigned 64-bit JSON fields exceeding `Int64::MAX` (such as Win32 `"uid": 18446744073709551615, "gid": 18446744073709551615`).
+  - Guarded `dp=<tid>` in `sync_stopped_thread_and_registers` with `{% unless flag?(:win32) %}` so Win32 thread IDs never overwrite `radare2`'s target process ID (`dbg->pid`), where `w32_dbg_wait` already selects `dbg->tid` automatically. Verified 16/16 live `radare2` breakpoint, generic specialization, signal, closure, hardware watchpoint, tracepoint, and pre-`_ready` scenarios pass unpatched on Windows x64.
+
 #### `~/.radare2rc` Architecture Override Isolation, Win32 Non-Breakpoint Debug Event Filtering, Fast-Attach `step_out` & Editor Play-Build Crash Fix (`v0.7.29`)
 - **`radare2` `-N` Startup Isolation (`src/libgodot/debugger/native_pipe_transport.cr`, `src/libgodot/debugger/radare_driver.cr`)**:
   - Prepended `-N` (`Do not load ~/.radare2rc`) across `NativePipeTransport` (`DEFAULT_WIN32_ATTACH_FLAGS`, `DEFAULT_POSIX_ATTACH_FLAGS`, and `NativePipeTransport#initialize`) and `RadareDriver.can_attach_live_process?`, and upgraded `cradare2` to `v0.2.37`. Prevents user `~/.radare2rc` architecture/bitness overrides (e.g., 32-bit MIPS PS2 configs) from replacing x86_64 1-byte `0xCC` breakpoints with 4-byte trap instructions or truncating 64-bit `rip`.

@@ -222,4 +222,21 @@ describe "Debugger Breakpoints Management" do
     ev_bp.has_inbp?.should be_true
     ev_bp.inbp.should eq(1_u64)
   end
+
+  it "parses Win32 dij JSON with UInt64::MAX uid/gid and stdout DLL-load prefixes without overflow" do
+    raw_win32_dij = "(19332) loading library at 0x00007FFD38690000 (C:\\Windows\\System32\\ntdll.dll) ntdll.dll\n" \
+                    "{\"stopreason\":\"unknown\",\"type\":\"unknown\",\"signal\":\"none\",\"signum\":0,\"sigstr\":\"unhandled\"," \
+                    "\"sigpid\":19332,\"addr\":0,\"inbp\":0,\"baddr\":140695772266496,\"stopaddr\":0,\"pid\":19332,\"tid\":23456," \
+                    "\"uid\":18446744073709551615,\"gid\":18446744073709551615}"
+    ev = Lapis::Debugger::RadareDriver.parse_dij_stop_event(raw_win32_dij)
+    ev.tid.should eq(23456_i64)
+    ev.stopreason.should eq("unknown")
+    ev.has_inbp?.should be_true
+    ev.inbp.should eq(0_u64)
+    ev.signum.should eq(0)
+    ev.crash_fault?.should be_false
+
+    raw_bt = "[{\"pc\":140723151494244,\"sp\":18446744073709551615},{\"pc\":140723151263871,\"sp\":987654321}]"
+    Lapis::Debugger::RadareDriver.parse_dbtj_caller_pc(raw_bt).should eq(140723151263871_u64)
+  end
 end
