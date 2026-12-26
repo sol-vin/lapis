@@ -149,7 +149,19 @@
       <li class="entry-summary">
         <a href="#attach%28pid%3AInt64%2Cauto_continue%3ABool%3Dfalse%29%3ABool-instance-method" class="signature"><strong>#attach</strong>(pid : Int64, auto_continue : Bool = <span class="n">false</span>) : Bool</a>
         
-          <div class="summary"><p>Attaches radare2 to the target process ID</p></div>
+          <div class="summary"><p>Attaches radare2 synchronously to the target process ID (used by headless specs/CLI)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#attach_async%28pid%3AInt64%2Cauto_continue%3ABool%3Dfalse%2C%26on_done%3ABool-%3ENil%29%3ABool-instance-method" class="signature"><strong>#attach_async</strong>(pid : Int64, auto_continue : Bool = <span class="n">false</span>, &on_done : Bool -> Nil) : Bool</a>
+        
+          <div class="summary"><p>Non-blocking background attach for the Godot Editor UI thread</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#attach_async%28pid%3AInt64%2Cauto_continue%3ABool%3Dfalse%29%3ABool-instance-method" class="signature"><strong>#attach_async</strong>(pid : Int64, auto_continue : Bool = <span class="n">false</span>) : Bool</a>
         
       </li>
     
@@ -434,8 +446,41 @@
       
         <div class="doc">
           
-          <p>Attaches radare2 to the target process ID</p>
+          <p>Attaches radare2 synchronously to the target process ID (used by headless specs/CLI)</p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="attach_async(pid:Int64,auto_continue:Bool=false,&amp;on_done:Bool-&gt;Nil):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>attach_async</strong>(pid : Int64, auto_continue : Bool = <span class="n">false</span>, &on_done : Bool -> <a href="../Nil.html">Nil</a>) : Bool
+
+        <a class="method-permalink" href="#attach_async%28pid%3AInt64%2Cauto_continue%3ABool%3Dfalse%2C%26on_done%3ABool-%3ENil%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Non-blocking background attach for the Godot Editor UI thread</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="attach_async(pid:Int64,auto_continue:Bool=false):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>attach_async</strong>(pid : Int64, auto_continue : Bool = <span class="n">false</span>) : Bool
+
+        <a class="method-permalink" href="#attach_async%28pid%3AInt64%2Cauto_continue%3ABool%3Dfalse%29%3ABool-instance-method">#</a>
+      </div>
       
       <br/>
       <div>

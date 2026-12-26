@@ -160,6 +160,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#crystal_source_path%3F%28path%3AString%29%3ABool-class-method" class="signature"><strong>.crystal_source_path?</strong>(path : String) : Bool</a>
+        
+          <div class="summary"><p>Returns true if <code>path</code> is a Crystal source file eligible for native PDB/DWARF breakpoints</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#godot_class_name%3AString-class-method" class="signature"><strong>.godot_class_name</strong> : String</a>
         
       </li>
@@ -421,6 +428,13 @@
         <a href="#setup_session_controller%28session_id%3AInt32%2Cexplicit_session%3AEditorDebuggerSession%7CNil%3Dnil%29%3ADebuggerSessionController%7CNil-instance-method" class="signature"><strong>#setup_session_controller</strong>(session_id : Int32, explicit_session : EditorDebuggerSession | Nil = <span class="n">nil</span>) : DebuggerSessionController | Nil</a>
         
           <div class="summary"><p>Called whenever Godot creates a new debug session (e.g.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#should_auto_attach_now%3F%3ABool-instance-method" class="signature"><strong>#should_auto_attach_now?</strong> : Bool</a>
+        
+          <div class="summary"><p>Returns true if Auto-Attach should actively spawn radare2 on Play.</p></div>
         
       </li>
     
@@ -1803,6 +1817,25 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="crystal_source_path?(path:String):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>crystal_source_path?</strong>(path : <a href="../String.html">String</a>) : Bool
+
+        <a class="method-permalink" href="#crystal_source_path%3F%28path%3AString%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if <code>path</code> is a Crystal source file eligible for native PDB/DWARF breakpoints</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="godot_class_name:String-class-method">
       <div class="signature">
         
@@ -2499,6 +2532,28 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
         <div class="doc">
           
           <p>Called whenever Godot creates a new debug session (e.g. Session 0 for Server, Session 1 for Client)</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="should_auto_attach_now?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>should_auto_attach_now?</strong> : Bool
+
+        <a class="method-permalink" href="#should_auto_attach_now%3F%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns true if Auto-Attach should actively spawn radare2 on Play.
+By default, only attaches automatically when at least one <code>.cr</code> breakpoint or variable watch/tracepoint
+is armed so 0-breakpoint playtests incur zero Windows DebugActiveProcess startup pause.
+Set <code>LAPIS_DEBUGGER_AUTO_ATTACH=always</code> to force unconditional auto-attach even with 0 breakpoints.</p>
         </div>
       
       <br/>

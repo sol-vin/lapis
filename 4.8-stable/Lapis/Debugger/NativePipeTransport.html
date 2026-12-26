@@ -105,6 +105,35 @@
 
 
 
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="DEFAULT_POSIX_ATTACH_FLAGS">
+        <strong>DEFAULT_POSIX_ATTACH_FLAGS</strong> = <code>[<span class="s">&quot;-e&quot;</span>, <span class="s">&quot;dbg.exitkills=false&quot;</span>]</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="DEFAULT_WIN32_ATTACH_FLAGS">
+        <strong>DEFAULT_WIN32_ATTACH_FLAGS</strong> = <code>[<span class="s">&quot;-n&quot;</span>, <span class="s">&quot;-e&quot;</span>, <span class="s">&quot;bin.dbginfo=false&quot;</span>, <span class="s">&quot;-e&quot;</span>, <span class="s">&quot;bin.relocs.apply=false&quot;</span>, <span class="s">&quot;-e&quot;</span>, <span class="s">&quot;bin.demangle=false&quot;</span>, <span class="s">&quot;-e&quot;</span>, <span class="s">&quot;bin.strings=false&quot;</span>, <span class="s">&quot;-e&quot;</span>, <span class="s">&quot;dbg.exitkills=false&quot;</span>]</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="STDERR_BUFFER_CAP">
+        <strong>STDERR_BUFFER_CAP</strong> = <code><span class="n">16384</span></code>
+      </dt>
+      
+    
+  </dl>
+
 
 
   
@@ -119,7 +148,7 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#attach%28target_pid%3AInt64%7CInt32%2Cr2_path%3AString%7CNil%3Dnil%2Cflags%3AArray%28String%29%3D%5B%5DofString%2Ctimeout%3ATime%3A%3ASpan%7CNil%3Dnil%29%3Aself-class-method" class="signature"><strong>.attach</strong>(target_pid : Int64 | Int32, r2_path : String | Nil = <span class="n">nil</span>, flags : Array(String) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, timeout : Time::Span | Nil = <span class="n">nil</span>) : <span class="k">self</span></a>
+        <a href="#attach%28target_pid%3AInt64%7CInt32%2Cr2_path%3AString%7CNil%3Dnil%2Cflags%3AArray%28String%29%3D%5B%5DofString%2Ctimeout%3ATime%3A%3ASpan%7CNil%3Dnil%2Cfast_attach%3ABool%3Dtrue%29%3Aself-class-method" class="signature"><strong>.attach</strong>(target_pid : Int64 | Int32, r2_path : String | Nil = <span class="n">nil</span>, flags : Array(String) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, timeout : Time::Span | Nil = <span class="n">nil</span>, fast_attach : Bool = <span class="n">true</span>) : <span class="k">self</span></a>
         
       </li>
     
@@ -164,6 +193,11 @@
         <a href="#cmd%28command%3AString%29%3AString-instance-method" class="signature"><strong>#cmd</strong>(command : String) : String</a>
         
           <div class="summary"><p>Executes a command string in radare2 and returns the response string.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cmd_with_timeout%28command%3AString%2Cspan%3ATime%3A%3ASpan%7CNil%29%3AString-instance-method" class="signature"><strong>#cmd_with_timeout</strong>(command : String, span : Time::Span | Nil) : String</a>
         
       </li>
     
@@ -243,12 +277,12 @@
     Constructor Detail
   </h2>
   
-    <div class="entry-detail" id="attach(target_pid:Int64|Int32,r2_path:String|Nil=nil,flags:Array(String)=[]ofString,timeout:Time::Span|Nil=nil):self-class-method">
+    <div class="entry-detail" id="attach(target_pid:Int64|Int32,r2_path:String|Nil=nil,flags:Array(String)=[]ofString,timeout:Time::Span|Nil=nil,fast_attach:Bool=true):self-class-method">
       <div class="signature">
         
-        def self.<strong>attach</strong>(target_pid : Int64 | Int32, r2_path : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, flags : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, timeout : <a href="../../Godot/Time/Span.html">Time::Span</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>) : <span class="k">self</span>
+        def self.<strong>attach</strong>(target_pid : Int64 | Int32, r2_path : <a href="../../String.html">String</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, flags : <a href="../../Array.html">Array</a>(<a href="../../String.html">String</a>) = <span class="o">[]</span> <span class="k">of</span> <span class="t">String</span>, timeout : <a href="../../Godot/Time/Span.html">Time::Span</a> | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>, fast_attach : Bool = <span class="n">true</span>) : <span class="k">self</span>
 
-        <a class="method-permalink" href="#attach%28target_pid%3AInt64%7CInt32%2Cr2_path%3AString%7CNil%3Dnil%2Cflags%3AArray%28String%29%3D%5B%5DofString%2Ctimeout%3ATime%3A%3ASpan%7CNil%3Dnil%29%3Aself-class-method">#</a>
+        <a class="method-permalink" href="#attach%28target_pid%3AInt64%7CInt32%2Cr2_path%3AString%7CNil%3Dnil%2Cflags%3AArray%28String%29%3D%5B%5DofString%2Ctimeout%3ATime%3A%3ASpan%7CNil%3Dnil%2Cfast_attach%3ABool%3Dtrue%29%3Aself-class-method">#</a>
       </div>
       
       <br/>
@@ -349,6 +383,20 @@
           
           <p>Executes a command string in radare2 and returns the response string.</p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cmd_with_timeout(command:String,span:Time::Span|Nil):String-instance-method">
+      <div class="signature">
+        
+        def <strong>cmd_with_timeout</strong>(command : <a href="../../String.html">String</a>, span : <a href="../../Godot/Time/Span.html">Time::Span</a> | <a href="../../Nil.html">Nil</a>) : <a href="../../String.html">String</a>
+
+        <a class="method-permalink" href="#cmd_with_timeout%28command%3AString%2Cspan%3ATime%3A%3ASpan%7CNil%29%3AString-instance-method">#</a>
+      </div>
       
       <br/>
       <div>

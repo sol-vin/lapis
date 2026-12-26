@@ -105,6 +105,25 @@
 
 
 
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="DEFAULT_CMD_TIMEOUT">
+        <strong>DEFAULT_CMD_TIMEOUT</strong> = <code><span class="n">15</span>.seconds</code>
+      </dt>
+      
+    
+  </dl>
+
 
 
   
@@ -185,6 +204,18 @@
         <a href="#attach%28pid%3AInt64%2Cauto_continue%3ABool%3Dfalse%29%3ABool-instance-method" class="signature"><strong>#attach</strong>(pid : Int64, auto_continue : Bool = <span class="n">false</span>) : Bool</a>
         
           <div class="summary"><p>Spawns radare2 session and attaches to target process ID.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#attach_async%28pid%3AInt64%2Cauto_continue%3ABool%3Dfalse%2C%26on_complete%3ABool-%3ENil%29%3ABool-instance-method" class="signature"><strong>#attach_async</strong>(pid : Int64, auto_continue : Bool = <span class="n">false</span>, &on_complete : Bool -> Nil) : Bool</a>
+        
+          <div class="summary"><p>Non-blocking background attach for the Godot Editor UI thread.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#attach_async%28pid%3AInt64%2Cauto_continue%3ABool%3Dfalse%29%3ABool-instance-method" class="signature"><strong>#attach_async</strong>(pid : Int64, auto_continue : Bool = <span class="n">false</span>) : Bool</a>
         
       </li>
     
@@ -697,6 +728,41 @@ When <code>auto_continue</code> is true, breakpoints and watchpoints are armed i
 while paused on OS attach, and target execution is resumed automatically so the
 user only stops at genuine <code>.cr</code> breakpoints, watchpoints, crashes, or manual pauses.</p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="attach_async(pid:Int64,auto_continue:Bool=false,&amp;on_complete:Bool-&gt;Nil):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>attach_async</strong>(pid : Int64, auto_continue : Bool = <span class="n">false</span>, &on_complete : Bool -> <a href="../../Nil.html">Nil</a>) : Bool
+
+        <a class="method-permalink" href="#attach_async%28pid%3AInt64%2Cauto_continue%3ABool%3Dfalse%2C%26on_complete%3ABool-%3ENil%29%3ABool-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Non-blocking background attach for the Godot Editor UI thread.
+Spawns radare2, loads PDB module headers, and resolves queued breakpoints on an OS worker
+thread so the Editor main loop never freezes; finalization runs inside <code><a href="../../Lapis/Debugger/RadareDriver.html#poll%3AVoid-instance-method">#poll()</a></code>.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="attach_async(pid:Int64,auto_continue:Bool=false):Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>attach_async</strong>(pid : Int64, auto_continue : Bool = <span class="n">false</span>) : Bool
+
+        <a class="method-permalink" href="#attach_async%28pid%3AInt64%2Cauto_continue%3ABool%3Dfalse%29%3ABool-instance-method">#</a>
+      </div>
       
       <br/>
       <div>
