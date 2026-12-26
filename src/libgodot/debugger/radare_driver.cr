@@ -79,6 +79,7 @@ module Lapis
       property enabled : Bool
       property resolved : Bool
       property address : UInt64
+      property addresses : Array(UInt64)
       property last_attempt_version : UInt64
 
       def initialize(
@@ -90,7 +91,27 @@ module Lapis
         @resolved : Bool = false,
         @address : UInt64 = 0_u64,
         @last_attempt_version : UInt64 = 0_u64,
+        @addresses : Array(UInt64) = [] of UInt64,
       )
+        if @address > 0_u64 && @addresses.empty?
+          @addresses << @address
+        end
+      end
+
+      def matches_pc?(pc : UInt64) : Bool
+        return false if pc == 0_u64
+        if !@addresses.empty?
+          return @addresses.any? { |a| a != 0_u64 && (a == pc || (pc > a && (pc - a) <= 1_u64)) }
+        end
+        @address != 0_u64 && (@address == pc || (pc > @address && (pc - @address) <= 1_u64))
+      end
+
+      def reset_resolution! : Void
+        @resolved = false
+        @address = 0_u64
+        @addresses.clear
+        @last_attempt_version = 0_u64
+        @hit_count = 0
       end
     end
 
@@ -184,6 +205,7 @@ module Lapis
       property on_backtrace : Proc(Array(StackFrame), Nil)? = nil
       property on_variables : Proc(Array(VariableInfo), Nil)? = nil
       property on_trace_event : Proc(VariableTraceEvent, Nil)? = nil
+      property on_breakpoints_changed : Proc(Nil)? = nil
 
       # Indicates whether the current pause was triggered by a cooperative peer lockstep break
       property lockstep_paused_externally : Bool = false
@@ -199,7 +221,7 @@ module Lapis
       @attach_generation : UInt64 = 0_u64
       @queue_mutex : ::Thread::Mutex = ::Thread::Mutex.new
       @attach_results : Array(AttachResult) = [] of AttachResult
-      @dc_wakeups : Array(Tuple(Bool, String)) = [] of Tuple(Bool, String)
+      @dc_wakeups : Array(Tuple(UInt64, Bool, String)) = [] of Tuple(UInt64, Bool, String)
       @stop_queue : Array(StopInfo) = [] of StopInfo
       @trace_queue : Array(VariableTraceEvent) = [] of VariableTraceEvent
       @exit_queue : Array(Int32) = [] of Int32
@@ -208,6 +230,8 @@ module Lapis
       @r2_path : String = "r2"
       @next_bp_id : Int32 = 0
       @user_interrupt_requested : Bool = false
+      @pending_bp_sync_resume : Bool = false
+      @pending_bp_removals : Array(UInt64) = [] of UInt64
       @pending_stop_reason : StopReason? = nil
       @collecting_backtrace : Bool = false
       @backtrace_frames : Array(StackFrame) = [] of StackFrame
@@ -438,7 +462,21 @@ module Lapis
         @symbol_engine.cleanup
         @attached_pid = nil
         @user_interrupt_requested = false
+        @pending_bp_sync_resume = false
         @lockstep_paused_externally = false
+        @mutex.synchronize do
+          @pending_bp_removals.clear
+          @breakpoints.each_value(&.reset_resolution!)
+        end
+        @queue_mutex.synchronize do
+          @dc_wakeups.clear
+          @stop_queue.clear
+          @exit_queue.clear
+        end
+
+        if cb = @on_breakpoints_changed
+          cb.call
+        end
 
         if cb = @on_output
           cb.call("[radare2] Detached from process.\n")
@@ -494,9 +532,11 @@ module Lapis
         end
 
         if line > 0 && (c = @client) && !c.closed? && @state != DriverState::Attaching
-          was_running = (@state == DriverState::Running)
-          if !was_running
+          if @state == DriverState::Paused
             apply_breakpoint_to_client(c, bp)
+            @on_breakpoints_changed.try(&.call)
+          elsif @state == DriverState::Running
+            request_live_breakpoint_sync!
           end
         end
 
@@ -508,12 +548,23 @@ module Lapis
         target_bp = @mutex.synchronize { @breakpoints.delete(id) }
         return false unless target_bp
 
-        if (c = @client) && !c.closed? && @state != DriverState::Running
-          if target_bp.address > 0_u64
-            c.debug.remove_breakpoint(target_bp.address) rescue nil
-          else
-            base_name = File.basename(target_bp.file)
-            c.cmd("db- #{base_name}:#{target_bp.line}") rescue nil
+        addrs = [] of UInt64
+        target_bp.addresses.each { |a| addrs << a if a > 0_u64 && !addrs.includes?(a) }
+        addrs << target_bp.address if target_bp.address > 0_u64 && !addrs.includes?(target_bp.address)
+
+        if (c = @client) && !c.closed?
+          if @state == DriverState::Running
+            if !addrs.empty?
+              @mutex.synchronize { @pending_bp_removals.concat(addrs) }
+              request_live_breakpoint_sync!
+            end
+          elsif @state == DriverState::Paused
+            if !addrs.empty?
+              addrs.each { |a| c.debug.remove_breakpoint(a) rescue nil }
+            else
+              base_name = File.basename(target_bp.file)
+              c.cmd("db- #{base_name}:#{target_bp.line}") rescue nil
+            end
           end
         end
         true
@@ -591,8 +642,11 @@ module Lapis
         c = @client
         return unless c && !c.closed?
 
-        # Ensure any breakpoints queued while running or just prior to continue are synced
-        sync_pending_unresolved_breakpoints(c)
+        # Ensure any breakpoint removals or newly queued breakpoints are synced before resuming
+        flush_pending_breakpoint_removals(c)
+        if sync_pending_unresolved_breakpoints(c)
+          @on_breakpoints_changed.try(&.call)
+        end
 
         spawn_dc_worker(c)
       end
@@ -816,8 +870,8 @@ module Lapis
         end
 
         if wakeups
-          wakeups.each do |ok, err_msg|
-            handle_dc_wakeup_on_main_thread(ok, err_msg)
+          wakeups.each do |gen, ok, err_msg|
+            handle_dc_wakeup_on_main_thread(gen, ok, err_msg)
           end
         end
 
@@ -1040,15 +1094,49 @@ module Lapis
         {% end %}
       end
 
+      private def request_live_breakpoint_sync! : Void
+        return unless @state == DriverState::Running
+        already = @pending_bp_sync_resume
+        @pending_bp_sync_resume = true
+        send_os_break_signal unless already
+      end
+
+      private def flush_pending_breakpoint_removals(c : Cradare2::Client) : Bool
+        addrs = @mutex.synchronize do
+          if @pending_bp_removals.empty?
+            nil
+          else
+            list = @pending_bp_removals.uniq
+            @pending_bp_removals.clear
+            list
+          end
+        end
+        return false unless addrs
+        addrs.each { |a| c.debug.remove_breakpoint(a) rescue nil }
+        true
+      end
+
       private def apply_breakpoint_to_client(c : Cradare2::Client, bp : BreakpointInfo) : Void
         bp.last_attempt_version = @symbol_engine.loaded_bases_version
-        if res = @symbol_engine.resolve_line_to_address(bp.file, bp.line, c)
-          c.debug.breakpoint(res.address) rescue nil
-          bp.address = res.address
-          bp.line = res.line if res.line > 0
-          bp.resolved = res.address > 0_u64
+        resolved_list = @symbol_engine.resolve_line_to_addresses(bp.file, bp.line, c)
+        if !resolved_list.empty?
+          armed = [] of UInt64
+          resolved_list.each do |res|
+            next if res.address == 0_u64 || armed.includes?(res.address)
+            begin
+              c.debug.breakpoint(res.address)
+              armed << res.address
+            rescue
+            end
+          end
+          bp.addresses = armed
+          bp.address = armed.first? || 0_u64
+          bp.line = resolved_list.first.line if resolved_list.first.line > 0
+          bp.resolved = !armed.empty?
         else
           {% if flag?(:win32) %}
+            bp.addresses.clear
+            bp.address = 0_u64
             bp.resolved = false
           {% else %}
             base_name = File.basename(bp.file)
@@ -1056,17 +1144,20 @@ module Lapis
             active_bps = c.debug.breakpoints rescue [] of Cradare2::Model::Breakpoint
             if matched = active_bps.last?
               bp.address = matched.address
+              bp.addresses = matched.address > 0_u64 ? [matched.address] : [] of UInt64
               bp.resolved = matched.address > 0_u64
             else
+              bp.addresses.clear
+              bp.address = 0_u64
               bp.resolved = false
             end
           {% end %}
         end
       end
 
-      private def sync_pending_unresolved_breakpoints(c : Cradare2::Client, force_refresh : Bool = false) : Void
+      private def sync_pending_unresolved_breakpoints(c : Cradare2::Client, force_refresh : Bool = false) : Bool
         pending = @mutex.synchronize { @breakpoints.values.select { |b| b.enabled && !b.resolved } }
-        return if pending.empty?
+        return false if pending.empty?
 
         if force_refresh || @symbol_engine.loaded_module_count == 0
           @symbol_engine.refresh_modules(c)
@@ -1074,15 +1165,20 @@ module Lapis
 
         cur_ver = @symbol_engine.loaded_bases_version
         to_try = pending.select { |b| b.last_attempt_version != cur_ver || cur_ver == 0_u64 }
-        return if to_try.empty?
+        return false if to_try.empty?
 
-        to_try.each { |bp| apply_breakpoint_to_client(c, bp) }
+        any_resolved = false
+        to_try.each do |bp|
+          apply_breakpoint_to_client(c, bp)
+          any_resolved = true if bp.resolved
+        end
+        any_resolved
       end
 
       private def user_breakpoint_at?(pc : UInt64) : BreakpointInfo?
         return nil if pc == 0_u64
         @mutex.synchronize do
-          @breakpoints.values.find { |b| b.enabled && b.address != 0_u64 && (b.address == pc || (pc > b.address && (pc - b.address) <= 1_u64)) }
+          @breakpoints.values.find { |b| b.enabled && b.matches_pc?(pc) }
         end
       end
 
@@ -1149,6 +1245,7 @@ module Lapis
       # Launches a minimal ExecutionContext-free OS worker thread that ONLY performs
       # raw pipe `dc` I/O (with no timeout so gameplay can run indefinitely) and appends a wakeup tuple under `@queue_mutex`.
       private def spawn_dc_worker(c : Cradare2::Client) : Void
+        gen = @attach_generation
         @worker_thread = ::Thread.new do
           ok = true
           err_msg = ""
@@ -1167,7 +1264,7 @@ module Lapis
             err_msg = ex.message || "dc transport closed"
           end
           @queue_mutex.synchronize do
-            @dc_wakeups << {ok, err_msg}
+            @dc_wakeups << {gen, ok, err_msg}
           end
         end
       end
@@ -1187,6 +1284,9 @@ module Lapis
           @client = c
           @decompiler = res.decompiler
           @state = DriverState::Paused
+          flush_pending_breakpoint_removals(c)
+          sync_pending_unresolved_breakpoints(c)
+          @on_breakpoints_changed.try(&.call)
           if cb = @on_output
             cb.call("[radare2] Attached successfully to PID #{res.pid}.\n")
           end
@@ -1247,8 +1347,9 @@ module Lapis
       end
 
       # Evaluates why `dc` stopped directly on the main thread (100% Fiber / DbgHelp / File safe)
-      private def handle_dc_wakeup_on_main_thread(dc_ok : Bool, err_msg : String) : Void
-        return if @state == DriverState::Detached
+      private def handle_dc_wakeup_on_main_thread(gen : UInt64, dc_ok : Bool, err_msg : String) : Void
+        return if gen != @attach_generation
+        return if @state == DriverState::Detached || @state == DriverState::Attaching
         c = @client
         unless c && dc_ok && !c.closed?
           enqueue_output("[radare2] Session ended (#{err_msg})\n") unless err_msg.empty?
@@ -1265,9 +1366,26 @@ module Lapis
           return
         end
 
+        # 0. Transparent live breakpoint sync: arm newly added breakpoints & remove cleared traps
+        removed_any = flush_pending_breakpoint_removals(c)
+        resolved_any = sync_pending_unresolved_breakpoints(c)
+        if removed_any || resolved_any
+          @on_breakpoints_changed.try(&.call)
+        end
+
+        if @pending_bp_sync_resume
+          @pending_bp_sync_resume = false
+          if !@user_interrupt_requested && !user_breakpoint_at?(pc) && !@tracer.tracepoint_at(pc) && !stop_ev.crash_fault?
+            spawn_dc_worker(c)
+            return
+          end
+        end
+
         # 1. Auto-continue past Windows injected DbgUiRemoteBreakin / ntdll system stops
         if transient_system_break?(c, pc, stop_ev)
-          sync_pending_unresolved_breakpoints(c)
+          if sync_pending_unresolved_breakpoints(c)
+            @on_breakpoints_changed.try(&.call)
+          end
           spawn_dc_worker(c)
           return
         end

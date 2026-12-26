@@ -173,6 +173,7 @@ module Godot
     # Detaches radare2 from the process
     def detach : Void
       @driver.detach
+      clear_editor_executing_lines
       @tab.try(&.update_status("Detached", false))
       @tab.try(&.append_console("[radare2] Detached from process.\n"))
     end
@@ -250,26 +251,25 @@ module Godot
 
       # Prefer reusing an already-open Script instance from ScriptEditor so duplicate/unsaved tabs are never created
       existing_script : Godot::Script? = nil
-      if script_ed = (ed_iface.get_script_editor rescue nil)
-        if !script_ed.pointer.null?
-          open_scripts = script_ed.call("get_open_scripts") rescue nil
-          if open_scripts.is_a?(Array(Godot::Variant))
-            target_down = norm_frame_file.downcase
-            res_down = res_path.downcase
-            base_down = File.basename(norm_frame_file).downcase
-            open_scripts.each do |sv|
-              if sobj = (sv.as_object rescue nil)
-                next if sobj.pointer.null?
-                sp = (sobj.call_str("get_path") rescue "")
-                next if sp.empty?
-                glob_sp = ps ? ((ps.call_str("globalize_path", sp) rescue sp).gsub('\\', '/')) : sp
-                if sp.downcase == res_down || glob_sp.downcase == target_down || File.basename(sp).downcase == base_down
-                  existing_script = Godot::Script.new(sobj.pointer)
-                  break
-                end
-              end
+      script_ed = ed_iface.get_script_editor rescue nil
+      if script_ed && !script_ed.pointer.null?
+        begin
+          open_scripts = script_ed.get_open_scripts
+          target_down = norm_frame_file.downcase
+          res_down = res_path.downcase
+          base_down = File.basename(norm_frame_file).downcase
+          0_i64.upto(open_scripts.size - 1_i64) do |i|
+            sobj = open_scripts[i]
+            next if sobj.pointer.null?
+            sp = (sobj.call_str("get_path") rescue "")
+            next if sp.empty?
+            glob_sp = ps ? ((ps.call_str("globalize_path", sp) rescue sp).gsub('\\', '/')) : sp
+            if sp.downcase == res_down || glob_sp.downcase == target_down || File.basename(sp).downcase == base_down
+              existing_script = sobj
+              break
             end
           end
+        rescue
         end
       end
 
@@ -281,8 +281,46 @@ module Godot
       end
 
       if scr = target_script
-        target_line = (frame.line > 0 ? frame.line - 1 : 0).to_i64
-        ed_iface.edit_script(scr, target_line, 0_i64, true)
+        clear_editor_executing_lines
+        # EditorInterface#edit_script expects a 1-based line number (internally calls goto_line(line - 1))
+        ed_iface.edit_script(scr, frame.line.to_i64, 0_i64, true)
+        # Highlight the active paused line in CodeEdit's gutter (0-based line index)
+        if script_ed && !script_ed.pointer.null?
+          if curr_ed = (script_ed.get_current_editor? rescue nil)
+            if base_ed = (curr_ed.get_base_editor? rescue nil)
+              row_0 = (frame.line > 0 ? frame.line - 1 : 0).to_i64
+              base_ed.call("clear_executing_lines") rescue nil
+              base_ed.call("set_line_as_executing", row_0, true) rescue nil
+              base_ed.call("center_viewport_to_caret") rescue nil
+            end
+          end
+        end
+      end
+    rescue
+    end
+
+    # Clears active execution-line gutter highlights across open ScriptEditor tabs
+    private def clear_editor_executing_lines : Void
+      return if Godot::EditorInterface.singleton_ptr.null?
+      ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
+      script_ed = ed_iface.get_script_editor rescue nil
+      return unless script_ed && !script_ed.pointer.null?
+
+      if curr_ed = (script_ed.get_current_editor? rescue nil)
+        if base_ed = (curr_ed.get_base_editor? rescue nil)
+          base_ed.call("clear_executing_lines") rescue nil
+        end
+      end
+
+      open_eds = script_ed.get_open_script_editors rescue nil
+      if open_eds
+        0_i64.upto(open_eds.size - 1_i64) do |i|
+          ed_obj = open_eds[i]
+          next if ed_obj.pointer.null?
+          if base_ed = (ed_obj.get_base_editor? rescue nil)
+            base_ed.call("clear_executing_lines") rescue nil
+          end
+        end
       end
     rescue
     end
@@ -359,6 +397,12 @@ module Godot
           Godot::CrystalIntegrationPlugin.reveal_bottom_panel_control(dk)
         end
       end
+
+      # Surface the Godot Editor window above the paused game window when a breakpoint hits
+      if !Godot::DisplayServer.singleton_ptr.null?
+        ds = Godot::DisplayServer.new(Godot::DisplayServer.singleton_ptr)
+        ds.window_move_to_foreground(0_i64) rescue nil
+      end
     rescue
     end
 
@@ -415,8 +459,13 @@ module Godot
         @tab.try(&.update_stack_frames(frames))
       }
 
+      @driver.on_breakpoints_changed = -> {
+        @tab.try(&.update_breakpoints(@driver.breakpoints.values))
+      }
+
       @driver.on_continue = -> {
         @driver.state = Debugger::DriverState::Running
+        clear_editor_executing_lines
         @tab.try(&.update_status("Running", true, is_paused: false))
         if @lockstep_enabled && !@driver.lockstep_paused_externally
           if cb = @on_lockstep_signal
@@ -430,6 +479,7 @@ module Godot
       }
 
       @driver.on_exit = ->(exit_code : Int32) {
+        clear_editor_executing_lines
         @tab.try(&.update_status("Terminated (Exit: #{exit_code})", false))
         @tab.try(&.append_console("[radare2] Process terminated with exit code #{exit_code}.\n"))
       }

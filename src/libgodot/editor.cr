@@ -70,6 +70,7 @@ module Lapis
     @@hooked_run_bar_buttons : Array(Godot::Node) = [] of Godot::Node
     class_property on_cleanup : Proc(Void)? = nil
     class_property on_poll : Proc(Void)? = nil
+    class_property on_before_play : Proc(Void)? = nil
 
     def self.building? : Bool
       @@building || Lapis::CompileProgressController.instance.active?
@@ -1363,8 +1364,8 @@ GDSCRIPT
       end
 
       save_open_editor_files
-      if (dbg = @@debugger_plugin) && !dbg.pointer.null?
-        dbg.call("sync_editor_breakpoints") rescue nil
+      if bp_proc = @@on_before_play
+        bp_proc.call rescue nil
       end
 
       proj_root = resolve_active_project_root
@@ -1855,16 +1856,17 @@ GDSCRIPT
             end
           end
 
-          # Inspect any open script editors list if available
-          open_editors = script_ed.call("get_open_script_editors") rescue nil
-          if open_editors.is_a?(Array(Godot::Variant))
-            open_editors.each do |ed_var|
-              ed_obj = ed_var.as_object rescue nil
-              next unless ed_obj && !ed_obj.pointer.null?
-              base_ed = ed_obj.call_obj("get_base_editor") rescue nil
-              next unless base_ed && !base_ed.pointer.null?
-              scr = ed_obj.call_obj("get_current_script") rescue nil
-              next unless scr && !scr.pointer.null?
+          # Inspect any open script editors list using typed ScriptEditor bindings
+          typed_script_ed = Godot::ScriptEditor.new(script_ed.pointer)
+          open_editors = typed_script_ed.get_open_script_editors rescue nil
+          open_scripts = typed_script_ed.get_open_scripts rescue nil
+          if open_editors && open_scripts && open_editors.size == open_scripts.size
+            0_i64.upto(open_editors.size - 1_i64) do |i|
+              ed_obj = open_editors[i]
+              scr = open_scripts[i]
+              next if ed_obj.pointer.null? || scr.pointer.null?
+              base_ed = ed_obj.get_base_editor? rescue nil
+              next unless base_ed
               p = scr.call_str("get_path") rescue ""
               sync_script_file(base_ed, p) unless p.empty?
             end
@@ -2765,8 +2767,8 @@ GDSCRIPT
       end
 
       self.class.save_open_editor_files
-      if (dbg = @@debugger_plugin) && !dbg.pointer.null?
-        dbg.call("sync_editor_breakpoints") rescue nil
+      if bp_proc = @@on_before_play
+        bp_proc.call rescue nil
       end
 
       proj_root = self.class.resolve_active_project_root
@@ -4335,8 +4337,8 @@ GDSCRIPT
       end
 
       save_open_editor_files
-      if (dbg = @@debugger_plugin) && !dbg.pointer.null?
-        dbg.call("sync_editor_breakpoints") rescue nil
+      if bp_proc = @@on_before_play
+        bp_proc.call rescue nil
       end
 
       proj_root = resolve_active_project_root

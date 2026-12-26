@@ -228,7 +228,12 @@ module Godot
         item = tree.create_item(root)
         next unless item
         loc_str = "#{File.basename(bp.file)}:#{bp.line}"
-        addr_str = bp.resolved && bp.address > 0_u64 ? "0x#{bp.address.to_s(16)}" : "Queued"
+        addr_str = if bp.resolved && bp.address > 0_u64
+                     extra = bp.addresses.size > 1 ? " (+#{bp.addresses.size - 1})" : ""
+                     "0x#{bp.address.to_s(16)}#{extra}"
+                   else
+                     "Queued"
+                   end
         state_str = "#{bp.resolved ? "Resolved" : "Pending"} (hits: #{bp.hit_count})"
         item.set_text(0_i64, loc_str)
         item.set_text(1_i64, addr_str)
@@ -527,7 +532,7 @@ module Godot
       left_split = Godot.create(Godot::VSplitContainer)
       if left_split
         left_split.name = "LeftStackAndBreakpoints"
-        left_split.call("set_custom_minimum_size", Vector2.new(250.0_f32, 120.0_f32))
+        left_split.call("set_custom_minimum_size", Vector2.new(340.0_f32, 120.0_f32))
         left_split.call("set_v_size_flags", 3)
         main_split.add_child(left_split)
 
@@ -572,6 +577,9 @@ module Godot
             bp_tree.call("set_column_title", 0, "Location")
             bp_tree.call("set_column_title", 1, "Address")
             bp_tree.call("set_column_title", 2, "Status")
+            bp_tree.call("set_column_expand_ratio", 0, 3_i64)
+            bp_tree.call("set_column_expand_ratio", 1, 2_i64)
+            bp_tree.call("set_column_expand_ratio", 2, 2_i64)
             bp_tree.call("set_column_titles_visible", true)
             bp_tree.call("set_h_size_flags", 3)
             bp_tree.call("set_v_size_flags", 3)
@@ -712,6 +720,10 @@ module Godot
         v_tree.call("set_column_title", 1, "Type")
         v_tree.call("set_column_title", 2, "Value")
         v_tree.call("set_column_title", 3, "Address")
+        v_tree.call("set_column_expand_ratio", 0, 2_i64)
+        v_tree.call("set_column_expand_ratio", 1, 2_i64)
+        v_tree.call("set_column_expand_ratio", 2, 3_i64)
+        v_tree.call("set_column_expand_ratio", 3, 2_i64)
         v_tree.call("set_column_titles_visible", true)
         v_tree.call("set_h_size_flags", 3)
         v_tree.call("set_v_size_flags", 3)

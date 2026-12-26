@@ -106,6 +106,10 @@ module Lapis
           nil
         end
 
+        def resolve_line_to_addresses(file : String, line : Int32, client : Cradare2::Client? = nil) : Array(ResolvedLine)
+          [] of ResolvedLine
+        end
+
         def resolve_address_to_location(address : UInt64, client : Cradare2::Client? = nil) : ResolvedLocation?
           nil
         end
@@ -403,9 +407,17 @@ module Lapis
           lower_name.ends_with?(".exe") || !lower_name.includes?(".")
         end
 
-        # Resolves a source file and 1-based line number to a live target virtual memory address.
+        # Resolves a source file and 1-based line number to its primary live target virtual memory address.
         def resolve_line_to_address(file : String, line : Int32, client : Cradare2::Client? = nil) : ResolvedLine?
-          return nil if line <= 0
+          resolve_line_to_addresses(file, line, client).first?
+        end
+
+        # Resolves a source file and 1-based line number to ALL live target virtual memory addresses
+        # across every monomorphized specialization / inlined copy of that line (1 post-prologue address
+        # per distinct enclosing function, capped at 32 specializations).
+        def resolve_line_to_addresses(file : String, line : Int32, client : Cradare2::Client? = nil) : Array(ResolvedLine)
+          results = [] of ResolvedLine
+          return results if line <= 0
 
           {% if flag?(:win32) %}
             if loaded_module_count == 0 && client
@@ -425,19 +437,17 @@ module Lapis
           {% end %}
 
           if !entries.empty?
-            # 1. Exact line match
+            # 1. Exact line matches
             exact = entries.select { |e| e.line == line }.sort_by(&.address)
             if !exact.empty?
-              chosen = select_post_prologue_entry(exact)
-              return ResolvedLine.new(chosen.file, chosen.line, chosen.address, chosen.module_name)
+              return pick_per_function_entries(exact)
             end
 
             # 2. Snap forward within 10 lines for comment / blank / signature lines
             nearby = entries.select { |e| e.line > line && e.line <= (line + 10) }.sort_by { |e| {e.line, e.address} }
             if first_near = nearby.first?
-              same_near = nearby.select { |e| e.line == first_near.line }
-              chosen = select_post_prologue_entry(same_near)
-              return ResolvedLine.new(chosen.file, chosen.line, chosen.address, chosen.module_name)
+              same_near = nearby.select { |e| e.line == first_near.line }.sort_by(&.address)
+              return pick_per_function_entries(same_near)
             end
           end
 
@@ -445,13 +455,82 @@ module Lapis
             # Fallback: query Cradare2 DWARF/CLj directly on POSIX where DWARF is present
             if c = client
               mappings = c.crystal.lines.for_line(file, line) rescue [] of Cradare2::Lines::InstructionMapping
-              if m = mappings.first?
-                return ResolvedLine.new(file, line, m.address, "")
+              seen = Set(UInt64).new
+              mappings.each do |m|
+                next if m.address == 0_u64 || seen.includes?(m.address)
+                seen.add(m.address)
+                results << ResolvedLine.new(file, line, m.address, "")
+                break if results.size >= 32
               end
             end
           {% end %}
 
-          nil
+          results
+        end
+
+        private def pick_per_function_entries(sorted_entries : Array(LineEntry)) : Array(ResolvedLine)
+          return [] of ResolvedLine if sorted_entries.empty?
+
+          groups = [] of Array(LineEntry)
+          {% if flag?(:win32) %}
+            by_fn_base = Hash(UInt64, Array(LineEntry)).new
+            fn_order = [] of UInt64
+            @@dbg_mutex.synchronize do
+              faddr_fn = @session_initialized ? @@fn_sym_from_addr : nil
+              sym_buf = LibDbgHelpDyn::SymbolInfoBuf.new
+              sorted_entries.each do |e|
+                key = 0_u64
+                if faddr_fn
+                  sym_buf.header.size_of_struct = sizeof(LibDbgHelpDyn::SymbolInfoHeader).to_u32
+                  sym_buf.header.max_name_len = 512_u32
+                  disp = 0_u64
+                  ok = faddr_fn.call(@session_handle, e.address, pointerof(disp), pointerof(sym_buf))
+                  if ok != 0 && e.address >= disp
+                    key = e.address - disp
+                  end
+                end
+                if key == 0_u64
+                  # Fallback cluster by 64-byte gap if SymFromAddr didn't resolve a symbol
+                  if last_key = fn_order.last?
+                    last_addr = by_fn_base[last_key].last.address
+                    if e.address >= last_addr && (e.address - last_addr) <= 64_u64
+                      key = last_key
+                    end
+                  end
+                  key = e.address if key == 0_u64
+                end
+                unless by_fn_base.has_key?(key)
+                  by_fn_base[key] = [] of LineEntry
+                  fn_order << key
+                end
+                by_fn_base[key] << e
+              end
+            end
+            fn_order.each { |k| groups << by_fn_base[k] }
+          {% else %}
+            current = [sorted_entries.first]
+            sorted_entries[1..].each do |e|
+              prev = current.last
+              if e.address >= prev.address && (e.address - prev.address) <= 64_u64
+                current << e
+              else
+                groups << current
+                current = [e]
+              end
+            end
+            groups << current
+          {% end %}
+
+          seen_addrs = Set(UInt64).new
+          resolved = [] of ResolvedLine
+          groups.each do |grp|
+            chosen = select_post_prologue_entry(grp)
+            next if chosen.address == 0_u64 || seen_addrs.includes?(chosen.address)
+            seen_addrs.add(chosen.address)
+            resolved << ResolvedLine.new(chosen.file, chosen.line, chosen.address, chosen.module_name)
+            break if resolved.size >= 32
+          end
+          resolved
         end
 
         # Resolves a live instruction pointer to its original Crystal source file, 1-based line, and demangled function.

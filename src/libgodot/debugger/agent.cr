@@ -108,10 +108,17 @@ module Lapis
           auto_attach = parsed["auto_attach"]?.try(&.as_bool?) || false
           return unless auto_attach
 
+          editor_pid = parsed["editor_pid"]?.try(&.as_i64?) || 0_i64
+          if editor_pid > 0_i64
+            alive_ed = (Process.exists?(editor_pid.to_i) rescue true)
+            return unless alive_ed
+          end
+
           ts_ms = parsed["timestamp_ms"]?.try(&.as_i64?) || 0_i64
           now_ms = ::Time.utc.to_unix_ms
-          # Ignore stale session manifests from previous editor crashes (> 45 seconds old)
-          return if ts_ms <= 0_i64 || (now_ms - ts_ms).abs > 45_000_i64
+          # Ignore stale session manifests from previous editor crashes (> 5 min if editor alive, > 45s otherwise)
+          max_age_ms = editor_pid > 0_i64 ? 300_000_i64 : 45_000_i64
+          return if ts_ms <= 0_i64 || (now_ms - ts_ms).abs > max_age_ms
 
           ready_file = File.join(godot_dir, "crystal_debugger_ready_#{pid}.json")
           ack_file = File.join(godot_dir, "crystal_debugger_ack_#{pid}")
@@ -125,7 +132,7 @@ module Lapis
           }.to_json
           File.write(ready_file, payload)
 
-          deadline = ::Time.instant + 3.seconds
+          deadline = ::Time.instant + 6.seconds
           while ::Time.instant < deadline
             break if File.exists?(ack_file)
             Crystal::System::Thread.sleep(10.milliseconds)

@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+#### Reliable In-Editor Breakpoints, Multi-Specialization PDB Resolution, Live Mid-Run Sync & Execution-Line Highlighting (`v0.7.28`)
+- **Typed `ScriptEditor` Breakpoint Sync, Pre-Play Flush & Handshake Race Fix (`src/editor/debugger/crystal_debugger_plugin.cr`, `src/libgodot/editor.cr`, `src/libgodot/editor/action_driver.cr`, `src/libgodot/debugger/agent.cr`)**:
+  - Replaced dead `call("get_open_script_editors").is_a?(Array(Godot::Variant))` checks and broken `ScriptEditorBase#get_edited_resource` pairing with typed `Godot::ScriptEditor` ptrcall bindings (`get_breakpoints`, `get_current_script?`, `get_current_editor?`, `get_open_scripts`, `get_open_script_editors`).
+  - Wired `CrystalIntegrationPlugin.on_before_play` so breakpoints and `.godot/crystal_debugger_session.json` flush synchronously right before Play; ran `sync_editor_breakpoints` *before* checking `should_auto_attach_now?` in `handle_capture`; separated `@attaching_handshake_pids` from `@handled_handshake_pids` so `poll_handshake_ready_files` never writes `crystal_debugger_ack_<pid>` before `attach_async` finishes arming breakpoints; replaced frame-counter polling with wall-clock `Time.instant` intervals immune to Godot Editor Low-Processor Mode; added `editor_pid` liveness checks and 6 s handshake wait in `Agent`.
+- **Multi-Specialization PDB Breakpoints & Live Mid-Run Breakpoint Sync (`src/libgodot/debugger/pdb_symbol_engine.cr`, `src/libgodot/debugger/radare_driver.cr`)**:
+  - Added `SymbolEngine#resolve_line_to_addresses` grouping line entries per enclosing function (`SymFromAddr` base on Windows / gap clustering on POSIX) so monomorphized/overloaded Crystal methods arm breakpoints across every specialization (displayed as `0x7ffb... (+N)` in `BreakpointsTree`).
+  - Added transparent live mid-run breakpoint arming/removal (`request_live_breakpoint_sync!` via `DebugBreakProcess` -> flush adds/removals -> resume) and `try_late_auto_attach_running_sessions!` when setting a breakpoint after launching the game; tagged `@dc_wakeups` with `@attach_generation` and reset breakpoint resolution state cleanly on `detach`.
+- **Exact Executing-Line Highlighting & Debugger Dock Polish (`src/editor/debugger/session_controller.cr`, `src/editor/debugger/debugger_session_tab.cr`, `spec/editor_debugger_plugin_hooks_spec.cr`)**:
+  - Passed 1-based `frame.line` to `EditorInterface#edit_script`, highlighted paused lines with `CodeEdit#set_line_as_executing` (cleared on continue/detach/exit), widened the left Call Stack / Breakpoints split to `340px` with balanced column ratios, and surfaced the Editor window (`DisplayServer#window_move_to_foreground`) on breakpoint hit.
+
 #### Non-Blocking Async `radare2` Attach, On-Demand Win32 PDB Indexing & Large-Project Editor Stability (`v0.7.27`)
 - **On-Demand Win32 `DbgHelp` PDB Resolution (`src/libgodot/debugger/pdb_symbol_engine.cr`)**:
   - Replaced eager unfiltered `SymEnumLines(NULL, NULL)` full-PDB scans (which indexed 888,909+ stdlib/binding entries and pinned 444+ MB on the Editor Boehm GC heap for 47 MB+ game PDBs) with `SymLoadModuleEx` header loading (~34 ms, 0 MB line heap) plus lazy file-filtered `SymEnumLines` per requested `.cr` file (~15–30 ms) with miss caching per loaded-module version.

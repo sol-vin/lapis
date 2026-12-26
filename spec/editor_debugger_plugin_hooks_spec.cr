@@ -59,7 +59,7 @@ describe "Godot EditorDebuggerPlugin Direct Hooks" do
 
       # Toggle off
       plugin.handle_breakpoint_toggle("res://src/player.cr", 42, false)
-      plugin.active_breakpoints["res://src/player.cr"].includes?(42).should be_false
+      (plugin.active_breakpoints["res://src/player.cr"]?.try(&.includes?(42)) || false).should be_false
 
       # Clear all
       plugin.handle_breakpoint_toggle("res://src/player.cr", 10, true)

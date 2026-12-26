@@ -363,13 +363,11 @@ module Lapis
           end
         end
 
-        open_editors = script_ed.call("get_open_script_editors") rescue nil
-        if open_editors.is_a?(Array(Godot::Variant))
-          open_editors.each do |ed_var|
-            ed_obj = ed_var.as_object rescue nil
-            next unless ed_obj && !ed_obj.pointer.null?
-            scr = ed_obj.call_obj("get_current_script") rescue nil
-            next unless scr && !scr.pointer.null?
+        open_scripts = script_ed.get_open_scripts rescue nil
+        if open_scripts
+          0_i64.upto(open_scripts.size - 1_i64) do |i|
+            scr = open_scripts[i]
+            next if scr.pointer.null?
             p = scr.call_str("get_path") rescue ""
             paths << p unless p.empty? || paths.includes?(p)
           end
@@ -492,15 +490,13 @@ module Lapis
           ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
           if script_ed = (ed_iface.get_script_editor rescue nil)
             if !script_ed.pointer.null?
-              open_eds = script_ed.call("get_open_script_editors") rescue nil
-              if open_eds.is_a?(Array(Godot::Variant))
-                open_eds.each do |v|
-                  if eo = (v.as_object rescue nil)
-                    if !eo.pointer.null?
-                      if be = (eo.call_obj("get_base_editor") rescue nil)
-                        be.call("clear_breakpointed_lines") rescue nil unless be.pointer.null?
-                      end
-                    end
+              open_eds = script_ed.get_open_script_editors rescue nil
+              if open_eds
+                0_i64.upto(open_eds.size - 1_i64) do |i|
+                  eo = open_eds[i]
+                  next if eo.pointer.null?
+                  if be = (eo.get_base_editor? rescue nil)
+                    be.call("clear_breakpointed_lines") rescue nil
                   end
                 end
               end
