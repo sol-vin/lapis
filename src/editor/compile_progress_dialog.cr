@@ -160,11 +160,17 @@ module Lapis
       @cancelling = false
       if dlg = @dialog
         if !dlg.pointer.null? && dlg.alive?
+          dlg.call("set_exclusive", false) rescue nil
+          dlg.call("set_transient", false) rescue nil
           dlg.hide rescue nil
-          if (parent = dlg.get_parent rescue nil) && parent.alive?
-            parent.call("remove_child", dlg) rescue nil
+          if Godot::Bridge.reloading?
+            if (parent = dlg.get_parent rescue nil) && parent.alive?
+              parent.call("remove_child", dlg) rescue nil
+            end
+            dlg.destroy rescue nil
+          else
+            dlg.call_deferred("free") rescue (dlg.queue_free rescue nil)
           end
-          dlg.destroy rescue nil
         end
       end
       @dialog = nil

@@ -183,6 +183,43 @@ describe "Debugger Breakpoints Management" do
     resumed_peers[2].should eq([0, 1, 3])
     resumed_peers[2].includes?(2).should be_false
   end
+
+  it "includes -N in NativePipeTransport attach flags to isolate from ~/.radare2rc" do
+    Lapis::Debugger::NativePipeTransport::DEFAULT_WIN32_ATTACH_FLAGS.includes?("-N").should be_true
+    Lapis::Debugger::NativePipeTransport::DEFAULT_POSIX_ATTACH_FLAGS.includes?("-N").should be_true
+
+    r2_bin = Process.find_executable("r2") || Process.find_executable("radare2")
+    exe_path = Process.executable_path
+    if r2_bin && exe_path && File.exists?(exe_path)
+      tr = Lapis::Debugger::NativePipeTransport.new(exe_path, flags: ["-n"])
+      begin
+        tr.cmd("e asm.bits").strip.to_i?.should eq(sizeof(Pointer(Void)) * 8)
+        {% if flag?(:x86_64) %}
+          tr.cmd("e asm.arch").strip.should eq("x86")
+        {% elsif flag?(:aarch64) %}
+          tr.cmd("e asm.arch").strip.should eq("arm")
+        {% end %}
+      ensure
+        tr.close
+      end
+    end
+  end
+
+  it "tracks dij inbp and signum fields on DebugStopEvent" do
+    ev_default = Lapis::Debugger::DebugStopEvent.new
+    ev_default.has_inbp?.should be_false
+    ev_default.inbp.should eq(0_u64)
+    ev_default.signum.should eq(0)
+    ev_default.crash_fault?.should be_false
+
+    ev_transient = Lapis::Debugger::DebugStopEvent.new(tid: 42_i64, inbp: 0_u64, signum: 0, has_inbp: true)
+    ev_transient.has_inbp?.should be_true
+    ev_transient.inbp.should eq(0_u64)
+    ev_transient.signum.should eq(0)
+    ev_transient.crash_fault?.should be_false
+
+    ev_bp = Lapis::Debugger::DebugStopEvent.new(tid: 42_i64, inbp: 1_u64, signum: 0, has_inbp: true)
+    ev_bp.has_inbp?.should be_true
+    ev_bp.inbp.should eq(1_u64)
+  end
 end
-
-

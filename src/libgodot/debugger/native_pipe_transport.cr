@@ -40,6 +40,7 @@
         getter? closed : Bool = false
 
         DEFAULT_WIN32_ATTACH_FLAGS = [
+          "-N",
           "-n",
           "-e", "bin.dbginfo=false",
           "-e", "bin.relocs.apply=false",
@@ -49,6 +50,7 @@
         ]
 
         DEFAULT_POSIX_ATTACH_FLAGS = [
+          "-N",
           "-e", "dbg.exitkills=false",
         ]
 
@@ -143,6 +145,7 @@
           eff_r2 = (r2_path.nil? || r2_path.empty? || r2_path == "r2" || r2_path == "radare2") ? nil : r2_path
           bin = (Cradare2::Util::Locator.find_r2(eff_r2) rescue nil) || Cradare2::Util::Locator.find_r2(nil)
           args = [] of String
+          args << "-N" unless flags.includes?("-N")
           args.concat(flags)
           args << "-d" if debug
           args << "-w" if write

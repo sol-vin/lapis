@@ -120,12 +120,18 @@ module Lapis
       getter type : String
       getter stopreason : String
       getter signal : Int32
+      getter inbp : UInt64
+      getter signum : Int32
+      getter? has_inbp : Bool
 
       def initialize(
         @tid : Int64 = 0_i64,
         @type : String = "",
         @stopreason : String = "",
         @signal : Int32 = 0,
+        @inbp : UInt64 = 0_u64,
+        @signum : Int32 = 0,
+        @has_inbp : Bool = false,
       )
       end
 
@@ -278,7 +284,7 @@ module Lapis
               err_io = IO::Memory.new
               st = Process.run(
                 r2_bin,
-                ["-d", "-q0", "-c", "q!", sleeper.pid.to_s],
+                ["-N", "-d", "-q0", "-c", "q!", sleeper.pid.to_s],
                 output: out_io,
                 error: err_io
               )
@@ -733,15 +739,43 @@ module Lapis
         enqueue_stop(info)
       end
 
-      # Step out of current function (`dsf`)
+      # Step out of current function (`dbtj` caller-frame return breakpoint under `-n` fast-attach, falling back to `dsf`)
       def step_out : Void
         return unless @state == DriverState::Paused
         c = @client
-        if c && !c.closed?
-          c.debug.step_out rescue (c.debug.step_over rescue c.cmd("dso"))
-          info = build_stop_state_and_inspect(c, StopReason::Step)
-          enqueue_stop(info)
+        return unless c && !c.closed?
+
+        caller_pc = 0_u64
+        raw_bt = (c.cmd("dbtj") rescue "").strip
+        if raw_bt.starts_with?("[")
+          if arr = (::JSON.parse(raw_bt).as_a? rescue nil)
+            if arr.size >= 2
+              f1 = arr[1]
+              caller_pc = (f1["pc"]? || f1["addr"]?).try { |v| v.as_i64?.try(&.to_u64!) || v.to_s.to_u64? } || 0_u64
+            end
+          end
         end
+
+        if caller_pc > 0x1000_u64
+          had_bp = user_breakpoint_at?(caller_pc) != nil
+          (c.debug.breakpoint(caller_pc) rescue nil) unless had_bp
+          begin
+            loop do
+              c.cmd("dc") rescue break
+              stop_ev = sync_stopped_thread_and_registers(c)
+              cur_pc = c.debug.registers.pc rescue 0_u64
+              break if cur_pc == 0_u64 || cur_pc == caller_pc || user_breakpoint_at?(cur_pc) || stop_ev.crash_fault?
+              break unless transient_system_break?(c, cur_pc, stop_ev)
+            end
+          ensure
+            (c.debug.remove_breakpoint(caller_pc) rescue nil) unless had_bp
+          end
+        else
+          c.debug.step_out rescue (c.debug.step_over rescue c.cmd("dso"))
+        end
+
+        info = build_stop_state_and_inspect(c, StopReason::Step)
+        enqueue_stop(info)
       end
 
       # Evaluates an expression or variable name in the paused frame
@@ -1189,6 +1223,26 @@ module Lapis
         return false if @tracer.tracepoint_at(pc)
         return false if stop_ev.crash_fault?
 
+        {% if flag?(:win32) %}
+          # On Windows, w32 WaitForDebugEvent returns from `dc` on CREATE_THREAD / EXIT_THREAD /
+          # LOAD_DLL / UNLOAD_DLL with dij reporting `inbp == 0` and `signum == 0` while the
+          # active thread's RIP may sit inside godot.exe, gc.dll, or game.dll. Auto-continue
+          # unless an armed hardware watchpoint triggered.
+          if pc >= 0x1000_u64 && stop_ev.has_inbp? && stop_ev.inbp == 0_u64 && stop_ev.signum == 0
+            if @tracer.watches.empty?
+              return true
+            else
+              any_watch_triggered = @tracer.watches.values.any? do |w|
+                next false unless w.enabled && w.mode.hardware? && w.address > 0_u64
+                next true if w.mode.read? || w.mode.read_write?
+                cur_val = @symbol_engine.read_typed_value_at(c, w.address, w.type_name, w.size)
+                !cur_val.empty? && cur_val != w.last_value
+              end
+              return true unless any_watch_triggered
+            end
+          end
+        {% end %}
+
         mod = c.debug.module_at(pc) rescue nil
         mod_name = mod ? mod.name.downcase : ""
         if mod_name.includes?("ntdll") || mod_name.includes?("kernelbase") || mod_name.includes?("kernel32")
@@ -1327,6 +1381,9 @@ module Lapis
         ev_type = ""
         stopreason = ""
         sig = 0
+        inbp = 0_u64
+        signum = 0
+        has_inbp = false
 
         raw_dij = (c.cmd("dij") rescue "").strip
         if !raw_dij.empty? && raw_dij.starts_with?("{")
@@ -1337,13 +1394,26 @@ module Lapis
               stopreason = sr.as_s? || sr.to_s
             end
             sig = parsed["signal"]?.try(&.as_i?) || 0
+            if inbp_v = parsed["inbp"]?
+              has_inbp = true
+              inbp = inbp_v.as_i64?.try(&.to_u64!) || inbp_v.to_s.to_u64? || 0_u64
+            end
+            signum = parsed["signum"]?.try(&.as_i?) || 0
             if tid > 0_i64
               c.cmd("dp=#{tid}") rescue nil
             end
           end
         end
         c.cmd(".dr*") rescue nil
-        DebugStopEvent.new(tid: tid, type: ev_type, stopreason: stopreason, signal: sig)
+        DebugStopEvent.new(
+          tid: tid,
+          type: ev_type,
+          stopreason: stopreason,
+          signal: sig,
+          inbp: inbp,
+          signum: signum,
+          has_inbp: has_inbp
+        )
       end
 
       # Evaluates why `dc` stopped directly on the main thread (100% Fiber / DbgHelp / File safe)

@@ -1027,12 +1027,25 @@ module Lapis
       script_ed = ed_iface.get_script_editor rescue nil
       return unless script_ed && !script_ed.pointer.null?
 
+      curr_script = script_ed.get_current_script rescue nil
+      is_crystal = if curr_script && !curr_script.pointer.null?
+                     s_path = (curr_script.call_str("get_path") rescue "")
+                     s_path = (curr_script.call_str("get_resource_path") rescue "") if s_path.empty?
+                     s_cls = (curr_script.call_str("get_class") rescue "")
+                     s_path.ends_with?(".cr") || s_cls == "CrystalScript"
+                   else
+                     false
+                   end
+      return unless is_crystal
+
       curr_ed = script_ed.call_obj("get_current_editor") rescue nil
       return unless curr_ed && !curr_ed.pointer.null?
       base_ed = curr_ed.call_obj("get_base_editor") rescue nil
       return unless base_ed && !base_ed.pointer.null?
 
       if base_ed.get_class == "CodeEdit"
+        base_ed.call("set_indent_use_spaces", true) rescue nil
+        base_ed.call("set_indent_size", 2_i64) rescue nil
         base_ed.call("set_code_completion_enabled", true) rescue nil
         prefixes = base_ed.call_obj("get_code_completion_prefixes") rescue nil
         if prefixes && !prefixes.pointer.null?
@@ -3628,6 +3641,8 @@ GDSCRIPT
             base_ed.call("queue_redraw") rescue nil
           end
         end
+        base_ed.call("set_indent_use_spaces", true) rescue nil
+        base_ed.call("set_indent_size", 2_i64) rescue nil
         base_ed.call("set_code_completion_enabled", true) rescue nil
       end
     rescue
@@ -4408,16 +4423,16 @@ GDSCRIPT
           Godot.print("[CrystalIntegrationPlugin] Crystal build succeeded in #{outcome.elapsed_sec.round(2)}s!")
           case post_action
           in .play_main_scene?, .play_current_scene?
+            # Launch the separate Play child process directly without reloading a duplicate
+            # shadow game.dll into the Editor's shared Boehm GC heap or colliding
+            # EditorFileSystem::scan_sources / ProgressDialog::add_task with Play launch.
             if !Godot::Engine.singleton_ptr.null?
               eng = Godot::Engine.new(Godot::Engine.singleton_ptr)
               eng.call("set_meta", "crystal_pending_play_mode", post_action.play_current_scene? ? "current" : "main") rescue nil
             end
-            reloaded = trigger_extension_reload
-            unless reloaded
-              @@building = false
-              set_toolbar_button_state("Build", disabled: false)
-              consume_pending_play_launch!
-            end
+            @@building = false
+            set_toolbar_button_state("Build", disabled: false)
+            consume_pending_play_launch!
           in .reload_extensions?
             reloaded = trigger_extension_reload
             unless reloaded

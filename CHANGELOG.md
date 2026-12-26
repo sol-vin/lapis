@@ -5,9 +5,20 @@ All notable changes to the Lapis for Crystal framework are documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [4.8-stable] - 2026-12-10
+## [4.8-stable] - 2026-12-25
 
 ### Fixed
+
+#### `~/.radare2rc` Architecture Override Isolation, Win32 Non-Breakpoint Debug Event Filtering, Fast-Attach `step_out` & Editor Play-Build Crash Fix (`v0.7.29`)
+- **`radare2` `-N` Startup Isolation (`src/libgodot/debugger/native_pipe_transport.cr`, `src/libgodot/debugger/radare_driver.cr`)**:
+  - Prepended `-N` (`Do not load ~/.radare2rc`) across `NativePipeTransport` (`DEFAULT_WIN32_ATTACH_FLAGS`, `DEFAULT_POSIX_ATTACH_FLAGS`, and `NativePipeTransport#initialize`) and `RadareDriver.can_attach_live_process?`, and upgraded `cradare2` to `v0.2.37`. Prevents user `~/.radare2rc` architecture/bitness overrides (e.g., 32-bit MIPS PS2 configs) from replacing x86_64 1-byte `0xCC` breakpoints with 4-byte trap instructions or truncating 64-bit `rip`.
+- **Win32 Transient Debug-Event Auto-Continue & Fast-Attach `step_out` (`src/libgodot/debugger/radare_driver.cr`)**:
+  - Parsed `inbp` and `signum` directly from `dij` in `sync_stopped_thread_and_registers` (`DebugStopEvent#has_inbp?`, `#inbp`, `#signum`) and updated `transient_system_break?` on Win32 to auto-continue non-breakpoint / non-watchpoint / non-crash OS thread & DLL debug events (`inbp == 0 && signum == 0`) regardless of which module `RIP` happens to execute in.
+  - Updated `RadareDriver#step_out` to resolve caller frame `#1`'s return address via `dbtj` and run to a temporary return breakpoint (skipping transient OS events while honoring user breakpoints and crash faults), fixing `step_out` under `-n` fast-attach where `dsf` lacks pre-analyzed function bounds.
+- **Editor `F5`/`F6` Play-Build Crash Fix & 2-Space `.cr` Indentation Guard (`src/libgodot/editor.cr`, `src/editor/compile_progress_dialog.cr`)**:
+  - Launched deferred `PlayMainScene` / `PlayCurrentScene` child processes directly after compilation in `start_editor_build_session` without reloading a duplicate shadow `game.dll` into the Editor's shared Boehm GC heap or colliding `EditorFileSystem::scan_sources` (`ProgressDialog::add_task`) with Play startup.
+  - Cleared `exclusive` and `transient` flags before hiding `CompileProgressDialog` and deferred freeing via `call_deferred("free")` during normal live editor frames instead of synchronous `remove_child` + `memdelete` mid-`_process`.
+  - Configured `.cr` `CodeEdit` tabs in `ScriptEditor` (`set_indent_use_spaces(true)`, `set_indent_size(2)`) so opening Crystal scripts in Godot never rewrites 2-space files with tabs or triggers spurious Play rebuilds.
 
 #### Reliable In-Editor Breakpoints, Multi-Specialization PDB Resolution, Live Mid-Run Sync & Execution-Line Highlighting (`v0.7.28`)
 - **Typed `ScriptEditor` Breakpoint Sync, Pre-Play Flush & Handshake Race Fix (`src/editor/debugger/crystal_debugger_plugin.cr`, `src/libgodot/editor.cr`, `src/libgodot/editor/action_driver.cr`, `src/libgodot/debugger/agent.cr`)**:
