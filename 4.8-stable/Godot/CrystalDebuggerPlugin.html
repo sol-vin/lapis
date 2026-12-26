@@ -372,7 +372,12 @@
       <li class="entry-summary">
         <a href="#poll%3AVoid-instance-method" class="signature"><strong>#poll</strong> : Void</a>
         
-          <div class="summary"><p>Polling hook called from plugin _process</p></div>
+          <div class="summary"><p>Polling hook called from plugin _process (uses wall-clock intervals so Godot Editor's default Low-Processor Mode never delays handshakes, breakpoint syncing, or manifest refreshes)</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#prepare_for_play%3AVoid-instance-method" class="signature"><strong>#prepare_for_play</strong> : Void</a>
         
       </li>
     
@@ -2380,8 +2385,23 @@ Delta timestep is received with 64-bit precision (<code><a href="../Float64.html
       
         <div class="doc">
           
-          <p>Polling hook called from plugin _process</p>
+          <p>Polling hook called from plugin _process (uses wall-clock intervals so Godot Editor's
+default Low-Processor Mode never delays handshakes, breakpoint syncing, or manifest refreshes)</p>
         </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="prepare_for_play:Void-instance-method">
+      <div class="signature">
+        
+        def <strong>prepare_for_play</strong> : Void
+
+        <a class="method-permalink" href="#prepare_for_play%3AVoid-instance-method">#</a>
+      </div>
       
       <br/>
       <div>

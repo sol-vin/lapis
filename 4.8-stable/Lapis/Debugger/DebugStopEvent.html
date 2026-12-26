@@ -119,7 +119,7 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#new%28tid%3AInt64%3D0_i64%2Ctype%3AString%3D%22%22%2Cstopreason%3AString%3D%22%22%2Csignal%3AInt32%3D0%29-class-method" class="signature"><strong>.new</strong>(tid : Int64 = <span class="n">0_i64</span>, type : String = <span class="s">&quot;&quot;</span>, stopreason : String = <span class="s">&quot;&quot;</span>, signal : Int32 = <span class="n">0</span>)</a>
+        <a href="#new%28tid%3AInt64%3D0_i64%2Ctype%3AString%3D%22%22%2Cstopreason%3AString%3D%22%22%2Csignal%3AInt32%3D0%2Cinbp%3AUInt64%3D0_u64%2Csignum%3AInt32%3D0%2Chas_inbp%3ABool%3Dfalse%29-class-method" class="signature"><strong>.new</strong>(tid : Int64 = <span class="n">0_i64</span>, type : String = <span class="s">&quot;&quot;</span>, stopreason : String = <span class="s">&quot;&quot;</span>, signal : Int32 = <span class="n">0</span>, inbp : UInt64 = <span class="n">0_u64</span>, signum : Int32 = <span class="n">0</span>, has_inbp : Bool = <span class="n">false</span>)</a>
         
       </li>
     
@@ -147,7 +147,22 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#has_inbp%3F%3ABool-instance-method" class="signature"><strong>#has_inbp?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#inbp%3AUInt64-instance-method" class="signature"><strong>#inbp</strong> : UInt64</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#signal%3AInt32-instance-method" class="signature"><strong>#signal</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#signum%3AInt32-instance-method" class="signature"><strong>#signum</strong> : Int32</a>
         
       </li>
     
@@ -232,12 +247,12 @@
     Constructor Detail
   </h2>
   
-    <div class="entry-detail" id="new(tid:Int64=0_i64,type:String=&quot;&quot;,stopreason:String=&quot;&quot;,signal:Int32=0)-class-method">
+    <div class="entry-detail" id="new(tid:Int64=0_i64,type:String=&quot;&quot;,stopreason:String=&quot;&quot;,signal:Int32=0,inbp:UInt64=0_u64,signum:Int32=0,has_inbp:Bool=false)-class-method">
       <div class="signature">
         
-        def self.<strong>new</strong>(tid : Int64 = <span class="n">0_i64</span>, type : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>, stopreason : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>, signal : Int32 = <span class="n">0</span>)
+        def self.<strong>new</strong>(tid : Int64 = <span class="n">0_i64</span>, type : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>, stopreason : <a href="../../String.html">String</a> = <span class="s">&quot;&quot;</span>, signal : Int32 = <span class="n">0</span>, inbp : UInt64 = <span class="n">0_u64</span>, signum : Int32 = <span class="n">0</span>, has_inbp : Bool = <span class="n">false</span>)
 
-        <a class="method-permalink" href="#new%28tid%3AInt64%3D0_i64%2Ctype%3AString%3D%22%22%2Cstopreason%3AString%3D%22%22%2Csignal%3AInt32%3D0%29-class-method">#</a>
+        <a class="method-permalink" href="#new%28tid%3AInt64%3D0_i64%2Ctype%3AString%3D%22%22%2Cstopreason%3AString%3D%22%22%2Csignal%3AInt32%3D0%2Cinbp%3AUInt64%3D0_u64%2Csignum%3AInt32%3D0%2Chas_inbp%3ABool%3Dfalse%29-class-method">#</a>
       </div>
       
       <br/>
@@ -276,12 +291,54 @@
       </div>
     </div>
   
+    <div class="entry-detail" id="has_inbp?:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>has_inbp?</strong> : Bool
+
+        <a class="method-permalink" href="#has_inbp%3F%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="inbp:UInt64-instance-method">
+      <div class="signature">
+        
+        def <strong>inbp</strong> : UInt64
+
+        <a class="method-permalink" href="#inbp%3AUInt64-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="signal:Int32-instance-method">
       <div class="signature">
         
         def <strong>signal</strong> : Int32
 
         <a class="method-permalink" href="#signal%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="signum:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>signum</strong> : Int32
+
+        <a class="method-permalink" href="#signum%3AInt32-instance-method">#</a>
       </div>
       
       <br/>

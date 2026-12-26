@@ -223,7 +223,14 @@
       <li class="entry-summary">
         <a href="#resolve_line_to_address%28file%3AString%2Cline%3AInt32%2Cclient%3ACradare2%3A%3AClient%7CNil%3Dnil%29%3AResolvedLine%7CNil-instance-method" class="signature"><strong>#resolve_line_to_address</strong>(file : String, line : Int32, client : Cradare2::Client | Nil = <span class="n">nil</span>) : ResolvedLine | Nil</a>
         
-          <div class="summary"><p>Resolves a source file and 1-based line number to a live target virtual memory address.</p></div>
+          <div class="summary"><p>Resolves a source file and 1-based line number to its primary live target virtual memory address.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#resolve_line_to_addresses%28file%3AString%2Cline%3AInt32%2Cclient%3ACradare2%3A%3AClient%7CNil%3Dnil%29%3AArray%28ResolvedLine%29-instance-method" class="signature"><strong>#resolve_line_to_addresses</strong>(file : String, line : Int32, client : Cradare2::Client | Nil = <span class="n">nil</span>) : Array(ResolvedLine)</a>
+        
+          <div class="summary"><p>Resolves a source file and 1-based line number to ALL live target virtual memory addresses across every monomorphized specialization / inlined copy of that line (1 post-prologue address per distinct enclosing function, capped at 32 specializations).</p></div>
         
       </li>
     
@@ -486,7 +493,28 @@ relocated to their exact live ASLR base addresses.</p>
       
         <div class="doc">
           
-          <p>Resolves a source file and 1-based line number to a live target virtual memory address.</p>
+          <p>Resolves a source file and 1-based line number to its primary live target virtual memory address.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="resolve_line_to_addresses(file:String,line:Int32,client:Cradare2::Client|Nil=nil):Array(ResolvedLine)-instance-method">
+      <div class="signature">
+        
+        def <strong>resolve_line_to_addresses</strong>(file : <a href="../../String.html">String</a>, line : Int32, client : Cradare2::Client | <a href="../../Nil.html">Nil</a> = <span class="n">nil</span>) : <a href="../../Array.html">Array</a>(<a href="../../Lapis/Debugger/ResolvedLine.html">ResolvedLine</a>)
+
+        <a class="method-permalink" href="#resolve_line_to_addresses%28file%3AString%2Cline%3AInt32%2Cclient%3ACradare2%3A%3AClient%7CNil%3Dnil%29%3AArray%28ResolvedLine%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Resolves a source file and 1-based line number to ALL live target virtual memory addresses
+across every monomorphized specialization / inlined copy of that line (1 post-prologue address
+per distinct enclosing function, capped at 32 specializations).</p>
         </div>
       
       <br/>

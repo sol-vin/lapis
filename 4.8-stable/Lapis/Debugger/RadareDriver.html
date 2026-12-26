@@ -312,6 +312,16 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#on_breakpoints_changed%3AProc%28Nil%29%7CNil-instance-method" class="signature"><strong>#on_breakpoints_changed</strong> : Proc(Nil) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#on_breakpoints_changed%3D%28on_breakpoints_changed%3AProc%28Nil%29%7CNil%29-instance-method" class="signature"><strong>#on_breakpoints_changed=</strong>(on_breakpoints_changed : Proc(Nil) | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#on_continue%3AProc%28Nil%29%7CNil-instance-method" class="signature"><strong>#on_continue</strong> : Proc(Nil) | Nil</a>
         
       </li>
@@ -507,7 +517,7 @@
       <li class="entry-summary">
         <a href="#step_out%3AVoid-instance-method" class="signature"><strong>#step_out</strong> : Void</a>
         
-          <div class="summary"><p>Step out of current function (<code>dsf</code>)</p></div>
+          <div class="summary"><p>Step out of current function (<code>dbtj</code> caller-frame return breakpoint under <code>-n</code> fast-attach, falling back to <code>dsf</code>)</p></div>
         
       </li>
     
@@ -1016,6 +1026,34 @@ thread so the Editor main loop never freezes; finalization runs inside <code><a 
         def <strong>on_backtrace=</strong>(on_backtrace : Proc(<a href="../../Array.html">Array</a>(<a href="../../Lapis/Debugger/StackFrame.html">StackFrame</a>), <a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>)
 
         <a class="method-permalink" href="#on_backtrace%3D%28on_backtrace%3AProc%28Array%28StackFrame%29%2CNil%29%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_breakpoints_changed:Proc(Nil)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>on_breakpoints_changed</strong> : Proc(<a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>
+
+        <a class="method-permalink" href="#on_breakpoints_changed%3AProc%28Nil%29%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="on_breakpoints_changed=(on_breakpoints_changed:Proc(Nil)|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>on_breakpoints_changed=</strong>(on_breakpoints_changed : Proc(<a href="../../Nil.html">Nil</a>) | <a href="../../Nil.html">Nil</a>)
+
+        <a class="method-permalink" href="#on_breakpoints_changed%3D%28on_breakpoints_changed%3AProc%28Nil%29%7CNil%29-instance-method">#</a>
       </div>
       
       <br/>
@@ -1566,7 +1604,7 @@ thread so the Editor main loop never freezes; finalization runs inside <code><a 
       
         <div class="doc">
           
-          <p>Step out of current function (<code>dsf</code>)</p>
+          <p>Step out of current function (<code>dbtj</code> caller-frame return breakpoint under <code>-n</code> fast-attach, falling back to <code>dsf</code>)</p>
         </div>
       
       <br/>
